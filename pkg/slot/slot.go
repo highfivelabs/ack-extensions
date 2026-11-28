@@ -141,6 +141,7 @@ var TaggedKinds = map[string]bool{
 	"Volume.ec2.aws.hfl.dev":                   true,
 	"VPNConnection.ec2.aws.hfl.dev":            true,
 	"VPNGateway.ec2.aws.hfl.dev":               true,
+	"KeyPair.ec2.aws.hfl.dev":                  true,
 	"LaunchTemplate.ec2.aws.hfl.dev":           true,
 	"ReplicaKey.kms.aws.hfl.dev":               true,
 	"ReplicationGroup.elasticache.aws.hfl.dev": true,
