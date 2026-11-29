@@ -119,6 +119,10 @@ func (r *results) tierRows() []tierRow {
 		t.attrOfficial += s.attrOfficial
 		t.attrOursBeyond += s.attrOursBeyond
 		t.attrUncov += s.attrUncov
+		t.dTotal += s.dTotal
+		t.dOfficial += s.dOfficial
+		t.dOursBeyond += s.dOursBeyond
+		t.dUncov += s.dUncov
 	}
 	for _, x := range r.tfRows {
 		rows[r.tierOf(x.service)-1].tf.add(x.tfCounts)
@@ -154,6 +158,10 @@ func (r *results) categoryRows() []tierRow {
 		t.attrOfficial += s.attrOfficial
 		t.attrOursBeyond += s.attrOursBeyond
 		t.attrUncov += s.attrUncov
+		t.dTotal += s.dTotal
+		t.dOfficial += s.dOfficial
+		t.dOursBeyond += s.dOursBeyond
+		t.dUncov += s.dUncov
 	}
 	for _, x := range r.tfRows {
 		rows[idx[r.categoryOf(x.service)]].tf.add(x.tfCounts)
@@ -174,11 +182,12 @@ func rollupCSV(first string, in []tierRow, key func(tierRow) string) []byte {
 		"attributes_total", "attributes_official", "attributes_ours_beyond", "attributes_uncovered",
 		"pct_attributes_official", "pct_attributes_ours_beyond", "pct_attributes_uncovered",
 		"pct_resources_official", "pct_resources_ours_beyond", "pct_resources_uncovered"}}
+	rows[0] = append(rows[0], distinctCols...)
 	for _, t := range in {
-		rows = append(rows, []string{key(t), itoa(t.services), itoa(t.resTotal), itoa(t.resOfficial), itoa(t.resOursBeyond), itoa(t.resUncov()),
+		rows = append(rows, append([]string{key(t), itoa(t.services), itoa(t.resTotal), itoa(t.resOfficial), itoa(t.resOursBeyond), itoa(t.resUncov()),
 			itoa(t.attrTotal), itoa(t.attrOfficial), itoa(t.attrOursBeyond), itoa(t.attrUncov),
 			pct1(t.attrOfficial, t.attrTotal), pct1(t.attrOursBeyond, t.attrTotal), pct1(t.attrUncov, t.attrTotal),
-			pct1(t.resOfficial, t.resTotal), pct1(t.resOursBeyond, t.resTotal), pct1(t.resUncov(), t.resTotal)})
+			pct1(t.resOfficial, t.resTotal), pct1(t.resOursBeyond, t.resTotal), pct1(t.resUncov(), t.resTotal)}, t.distinctCSV()...))
 	}
 	return writeCSV(rows)
 }
@@ -187,7 +196,7 @@ var tierNames = map[int]string{1: "Tier 1", 2: "Tier 2", 3: "Tier 3"}
 
 // tiersSVG is one card: for each tier, an attributes bar and a resources bar.
 func tiersSVG(rows []tierRow) []byte {
-	return rollupSVG(rows, func(t tierRow) string { return t.label })
+	return rollupSVG(distinctRows(rows), func(t tierRow) string { return t.label })
 }
 
 // rollupSVG draws one pair of bars per row.
