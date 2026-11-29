@@ -106,7 +106,7 @@ func (r *results) countDistinct(m *model, spans map[string][2]int) {
 						first[an.ref] = res.TypeName
 					}
 					if len(a.Path) > len(an.base) {
-						n[occ{an.ref, an.base}]++
+						n[occ(an)]++
 					}
 					if j > 0 {
 						u := use{a.Anchors[j-1].ref, an.ref}
@@ -237,7 +237,7 @@ func (s svcRow) distinct() svcRow {
 func distinctRows(in []tierRow) []tierRow {
 	out := make([]tierRow, len(in))
 	for i, t := range in {
-		t.svcRow = t.svcRow.distinct()
+		t.svcRow = t.distinct()
 		out[i] = t
 	}
 	return out
