@@ -4,6 +4,8 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"sort"
 	"strings"
@@ -18,6 +20,15 @@ type attr struct {
 	Type     string
 	Required bool
 	Free     bool // a free-form value: an object with no known properties
+	// Anchors are the schemas entered along the path, outermost first (the
+	// resource type, then each definition, as defKey), with the path at
+	// which each was entered; Ident is resolved from them (distinct.go).
+	Anchors []identAnchor
+	// Items are the definitions (defKey) of the array and map items along
+	// the path, outermost first.
+	Items []string
+	// Ident is the attribute's identity (distinct.go).
+	Ident string
 }
 
 func (a attr) key() string { return strings.Join(a.Segs, ".") }
@@ -33,6 +44,9 @@ type cfnResource struct {
 	ReadOnlyLeaves int
 	// Cut counts recursive references cut where a definition contains itself.
 	Cut int
+	// Body is the shape (defShape) of the resource's own properties, to find
+	// it as the items of another resource's array (distinct.go).
+	Body string
 }
 
 type jm = map[string]any
@@ -55,6 +69,45 @@ type cfnWalker struct {
 	out      []attr
 	roLeaves int
 	cut      int
+	anchors  []identAnchor
+	items    []string
+	service  string
+}
+
+// defKey names a definition for distinct counting: its name and its shape,
+// so two resource types of a service whose definitions of the same name have
+// the same properties share it (CloudFormation schemas repeat a definition
+// in every type that uses it).
+func (w *cfnWalker) defKey(name string) string {
+	d, _ := w.defs[name].(jm)
+	return name + "~" + defShape(d)
+}
+
+// defShape is a short digest of a schema's property names and their types or
+// definition names.
+func defShape(d jm) string {
+	props, _ := d["properties"].(jm)
+	var parts []string
+	for _, k := range sortedKeys(props) {
+		v, _ := props[k].(jm)
+		t := typeString(v)
+		if ref, ok := v["$ref"].(string); ok {
+			t = strings.TrimPrefix(ref, "#/definitions/")
+		}
+		if it, ok := v["items"].(jm); ok {
+			if ref, ok := it["$ref"].(string); ok {
+				t += "[]" + strings.TrimPrefix(ref, "#/definitions/")
+			} else {
+				t += "[]" + typeString(it)
+			}
+		}
+		parts = append(parts, k+":"+t)
+	}
+	if len(parts) == 0 {
+		parts = append(parts, typeString(d))
+	}
+	h := sha256.Sum256([]byte(strings.Join(parts, ",")))
+	return hex.EncodeToString(h[:4])
 }
 
 func parseCFN(b []byte) (*cfnResource, error) {
@@ -67,8 +120,9 @@ func parseCFN(b []byte) (*cfnResource, error) {
 	if len(parts) != 3 {
 		return nil, fmt.Errorf("odd typeName %q", tn)
 	}
-	w := &cfnWalker{root: doc}
+	w := &cfnWalker{root: doc, service: strings.ToLower(parts[1])}
 	w.defs, _ = doc["definitions"].(jm)
+	w.anchors = []identAnchor{{tn, ""}}
 	for _, p := range strList(doc["readOnlyProperties"]) {
 		w.readOnly = append(w.readOnly, pointerNames(p))
 	}
@@ -78,7 +132,7 @@ func parseCFN(b []byte) (*cfnResource, error) {
 		child, _ := props[name].(jm)
 		w.walk(child, name, []string{name}, []string{normName(name)}, req[name], nil)
 	}
-	r := &cfnResource{TypeName: tn, Service: strings.ToLower(parts[1]), Name: parts[2], Attrs: w.out, ReadOnlyLeaves: w.roLeaves, Cut: w.cut}
+	r := &cfnResource{TypeName: tn, Service: strings.ToLower(parts[1]), Name: parts[2], Attrs: w.out, ReadOnlyLeaves: w.roLeaves, Cut: w.cut, Body: defShape(doc)}
 	for _, p := range strList(doc["primaryIdentifier"]) {
 		if n := pointerNames(p); len(n) == 1 {
 			r.Primary = append(r.Primary, n[0])
@@ -178,6 +232,10 @@ func (w *cfnWalker) walk(n jm, path string, names, segs []string, required bool,
 		return
 	}
 	stack = append(append([]string(nil), stack...), refs...)
+	if len(refs) > 0 {
+		w.anchors = append(w.anchors, identAnchor{w.defKey(refs[len(refs)-1]), path})
+		defer func() { w.anchors = w.anchors[:len(w.anchors)-1] }()
+	}
 
 	mem := w.members(n, stack, 0)
 	props := jm{}
@@ -213,6 +271,10 @@ func (w *cfnWalker) walk(n jm, path string, names, segs []string, required bool,
 		return
 	}
 	if items, ok := n["items"].(jm); ok {
+		if _, irefs := w.deref(items); len(irefs) > 0 {
+			w.items = append(w.items, w.defKey(irefs[len(irefs)-1]))
+			defer func() { w.items = w.items[:len(w.items)-1] }()
+		}
 		w.walk(items, path+"[]", names, markLast(segs, "[]"), required, stack)
 		return
 	}
@@ -245,7 +307,8 @@ func (w *cfnWalker) leaf(path string, names, segs []string, t string, required, 
 	if t == "" {
 		t = "object"
 	}
-	w.out = append(w.out, attr{Path: path, Names: names, Segs: segs, Type: t, Required: required, Free: free})
+	w.out = append(w.out, attr{Path: path, Names: names, Segs: segs, Type: t, Required: required, Free: free,
+		Anchors: append([]identAnchor(nil), w.anchors...), Items: append([]string(nil), w.items...)})
 }
 
 func typeString(n jm) string {

@@ -6,31 +6,68 @@ This directory measures how much of AWS is covered by Kubernetes kinds: by the c
 
 ![Total](bars/_total.svg)
 
-| | Resources | Attributes |
-| --- | ---: | ---: |
-| In the CloudFormation schemas (the denominator) | 1,878 | 85,831 |
-| Covered by an official ACK kind | 267 | 6,044 (7.0%) |
-| Covered by ours, beyond official | 1,390 | 20,164 (23.5%) |
-| Covered by neither | 221 | 59,623 (69.5%) |
-| Matched by the Terraform `aws` provider (estimate, [below](#terraform)) | | about 55,279 (64.4%), at least 41,864 (48.8%) |
+| | Resources | Attributes (each field once) | Attributes per path |
+| --- | ---: | ---: | ---: |
+| In the CloudFormation schemas (the denominator) | 1,878 | 31,805 | 85,831 |
+| Covered by an official ACK kind | 267 | 5,316 (16.7%) | 6,044 (7.0%) |
+| Covered by ours, beyond official | 1,390 | 18,909 (59.5%) | 20,164 (23.5%) |
+| Covered by neither | 221 | 7,580 (23.8%) | 59,623 (69.5%) |
+| Matched by the Terraform `aws` provider (estimate, [below](#terraform), of the per-path attributes) | | | about 55,279 (64.4%), at least 41,864 (48.8%) |
 
 ## Files
 
 | File | One row per | Columns |
 | --- | --- | --- |
-| [services.csv](services.csv) | service | `service,resources_total,resources_official,resources_ours_beyond,attributes_total,attributes_official,attributes_ours_beyond,attributes_uncovered,pct_official,pct_ours_beyond,pct_uncovered` |
-| [resources.csv](resources.csv) | resource | `service,resource,attributes_total,official_kinds,attributes_official,ours_kinds,attributes_ours_beyond,attributes_uncovered,ours_from_upstream_pr,notes` |
-| [attributes.csv](attributes.csv) | attribute | `service,resource,attribute,type,required,covered_by,official_path,ours_path` |
+| [services.csv](services.csv) | service | `service,resources_total,resources_official,resources_ours_beyond,attributes_total,attributes_official,attributes_ours_beyond,attributes_uncovered,pct_official,pct_ours_beyond,pct_uncovered,attributes_distinct_total,attributes_distinct_official,attributes_distinct_ours_beyond,attributes_distinct_uncovered,pct_distinct_official,pct_distinct_ours_beyond,pct_distinct_uncovered` |
+| [resources.csv](resources.csv) | resource | `service,resource,attributes_total,official_kinds,attributes_official,ours_kinds,attributes_ours_beyond,attributes_uncovered,ours_from_upstream_pr,notes,attributes_distinct_total,attributes_distinct_official,attributes_distinct_ours_beyond,attributes_distinct_uncovered` |
+| [attributes.csv](attributes.csv) | attribute | `service,resource,attribute,type,required,covered_by,official_path,ours_path,identity,counted` |
 | `bars/<service>.svg`, `bars/_total.svg` | service, and all | stacked bars: official blue, ours beyond official green, uncovered light grey; under them the Terraform estimate in purple with its strict floor as a dark tick (see Terraform); `_total.svg` shows attributes, resources and Terraform |
 | [priority.csv](priority.csv) | service | `service,tier,category,rationale,source`: the tier and category of each service, **hand-edited input** (see Tiers); a service not in it is tier 3, category `other` |
 | [upjet.md](upjet.md), [tested.csv](tested.csv), [upjet-gaps.csv](upjet-gaps.csv) | | what the **Upjet facts** (`hack/upjet`) turned into: references wired, examples on the fake and checks, before and after; the per-kind **tested where** ledger with Upjet's tested flag beside it (HFL-701); and the API resources Upjet has a resource for and nothing here serves, ranked |
 | [foundation.md](foundation.md) | | the ranked **foundation gap report**: the work queue for the kind agents (platform-foundation and security-adjacent resources: what ACK and we cover, what upstream has or is building, moto, size, proposed kinds) |
 | [categories.csv](categories.csv), `bars/_categories.svg` | category | the same columns as `tiers.csv`, for `platform-foundation`, `security-adjacent`, `application`, `other` |
-| [tiers.csv](tiers.csv), `bars/_tiers.svg` | tier | `tier,services,resources_total,resources_official,resources_ours_beyond,resources_uncovered,attributes_total,attributes_official,attributes_ours_beyond,attributes_uncovered,pct_attributes_official,pct_attributes_ours_beyond,pct_attributes_uncovered,pct_resources_official,pct_resources_ours_beyond,pct_resources_uncovered` |
+| [tiers.csv](tiers.csv), `bars/_tiers.svg` | tier | `tier,services,resources_total,resources_official,resources_ours_beyond,resources_uncovered,attributes_total,attributes_official,attributes_ours_beyond,attributes_uncovered,pct_attributes_official,pct_attributes_ours_beyond,pct_attributes_uncovered,pct_resources_official,pct_resources_ours_beyond,pct_resources_uncovered`, then the `attributes_distinct_*` and `pct_distinct_*` columns of `services.csv` |
 | [inputs/terraform/terraform.csv](inputs/terraform/terraform.csv), [inputs/terraform/terraform-resources.csv](inputs/terraform/terraform-resources.csv) | service, and resource | the Terraform estimate, **pinned input** copied from the krm-packages repository (see Terraform); its columns are in krm-packages' `docs/terraform/README.md` |
 | [sources.yaml](sources.yaml) | | every pinned input: the schema zip, each ACK controller's release and commit, and the krm-packages commit of the Terraform estimate |
 
-In `attributes.csv`, `covered_by` is `official` (an official ACK kind covers it and ours does not), `ours` (ours covers it and official does not), `both`, or `none`; `official_path` and `ours_path` are the CRD `spec` path that covers it (`;`-separated, with the kind in front when several kinds of that side cover the resource). In `services.csv` and `resources.csv`, `attributes_official` counts `official` and `both`, `attributes_ours_beyond` counts `ours` only, and the three percentages are of `attributes_total` (so each row adds to 100.0, give or take rounding). `resources_official` counts resources with an official kind; `resources_ours_beyond` counts resources with a kind of ours and none official. `notes` carries `official_unmapped=N` and `ours_unmapped=N` (spec paths of the CRDs that matched no CloudFormation property), the kind of ours that is a property of a larger resource, and `outside-denominator`.
+In `attributes.csv`, `covered_by` is `official` (an official ACK kind covers it and ours does not), `ours` (ours covers it and official does not), `both`, or `none`; `official_path` and `ours_path` are the CRD `spec` path that covers it (`;`-separated, with the kind in front when several kinds of that side cover the resource). In `services.csv` and `resources.csv`, `attributes_official` counts `official` and `both`, `attributes_ours_beyond` counts `ours` only, and the three percentages are of `attributes_total` (so each row adds to 100.0, give or take rounding). `resources_official` counts resources with an official kind; `resources_ours_beyond` counts resources with a kind of ours and none official. `notes` carries `official_unmapped=N` and `ours_unmapped=N` (spec paths of the CRDs that matched no CloudFormation property), the kind of ours that is a property of a larger resource, and `outside-denominator`. The headline percentages are the distinct ones (`pct_distinct_*`, of `attributes_distinct_total`; see Distinct attributes); the per-path columns before them are kept.
+
+## Distinct attributes
+
+Since 2026-11-29 (HFL-918) the README tables, the bars and the rollup tables here count each field **once**, not once per path (an item's figures in [foundation.md](foundation.md) are still per path). `attributes.csv` still has one row per path; two columns say how the row is counted:
+
+- **`identity`**: the schema that declares the field and its path inside it. A top-level property's schema is its resource type, `AWS::EC2::Instance.ImageId`; a property inside a definition is the definition, shown as the first resource type of the service that has it, `AWS::QuickSight::Analysis#NumericSeparatorConfiguration.DecimalSeparator`. CloudFormation repeats a definition in every resource type that uses it, so a definition is named by its name and its shape (its property names and their types): two types of a service whose definitions of one name have the same properties share it. QuickSight's analysis, dashboard and template share one visual definition, so its fields count once, not three times and once per visual.
+- A small definition, one with at most three leaves wherever it is used in the service (a `Tag`, a key and value, a reference), is a value, not a record: its fields count at each place it is used, under the schema around it, so `Tags[].Key` counts in every resource. So does a definition its parent uses for more than one field (two sibling settings of one type): those count under the parent, so two settings stay two. Reuse under different parents still collapses.
+- **`counted`**: `true` on the one row per identity and service that is counted. It is the row in the resource where the field sits at the fewest path segments (then the first resource in `resources.csv` order). A path inside an **embedded child collection** never counts while another path does: an array whose items have the shape of another resource type's properties (the child counts it, not also the parent). `resources.csv` notes these as `embedded-child=<resource>:<paths>`.
+
+An identity is **official** when an official kind covers it at any of its paths, else **ours beyond official** when one of ours does, else **uncovered**. Resource counts do not change.
+
+| | Resources (official / ours beyond) | Attributes | Official | Ours beyond | Uncovered |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Per path (before) | 1,878 (267 / 1,390) | 85,831 | 7.0% | 23.5% | 69.5% |
+| Distinct (after) | 1,878 (267 / 1,390) | 31,805 | 16.7% | 59.5% | 23.8% |
+
+The services that move most, by attributes (per path, then distinct):
+
+| Service | Attributes | Official | Ours beyond | Uncovered |
+| --- | --- | --- | --- | --- |
+| `quicksight` | 51,640 → 2,943 | 0.8% → 11.7% | 1.6% → 28.0% | 97.6% → 60.3% |
+| `lex` | 2,018 → 292 | 0.0% → 0.0% | 1.2% → 8.2% | 98.8% → 91.8% |
+| `wafv2` | 657 → 250 | 82.6% → 72.8% | 2.9% → 7.6% | 14.5% → 19.6% |
+| `amplifyuibuilder` | 569 → 252 | 0.0% → 0.0% | 0.0% → 0.0% | 100.0% → 100.0% |
+| `sagemaker` | 1,469 → 1,177 | 49.9% → 47.7% | 25.4% → 28.5% | 24.7% → 23.7% |
+| `medialive` | 1,115 → 917 | 0.0% → 0.0% | 12.9% → 15.7% | 87.1% → 84.3% |
+| `batch` | 456 → 288 | 0.0% → 0.0% | 100.0% → 100.0% | 0.0% → 0.0% |
+| `emr` | 375 → 211 | 0.5% → 0.9% | 9.3% → 16.6% | 90.1% → 82.5% |
+| `pinpoint` | 494 → 335 | 0.0% → 0.0% | 7.5% → 9.3% | 92.5% → 90.7% |
+| `bedrockagentcore` | 833 → 701 | 36.4% → 43.2% | 31.9% → 35.4% | 31.7% → 21.4% |
+
+Limits of the rule:
+
+- **Covered anywhere is covered.** A field a kind covers at one of its paths counts covered even where another path of it is not; so a resource's distinct columns may credit coverage from another resource's kind. The service totals are right.
+- **Only arrays are found as embedded children**, not a single property that holds another resource's body; and a definition must have exactly the child type's properties, which is rare (a child type has its parent's identifier besides).
+- **The three-leaf line is a judgement.** It keeps values per use and dedupes records; a small record is counted per use.
+- **The shape is a name match.** Two same-named definitions with the same property names and types are one, even where their descriptions differ.
 
 ## Definitions
 
@@ -56,16 +93,16 @@ Services do not matter equally: `quicksight` alone has more attributes than all 
 
 | Category | Services | Resources | ACK | Ours beyond | Attributes | ACK | Ours beyond | Terraform (estimate) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| platform-foundation | 16 | 241 | 22.8% | 61.0% | 2,418 | 28.0% | 43.3% | ~51.5% (≥43.5%) |
-| security-adjacent | 18 | 112 | 12.5% | 67.9% | 2,082 | 37.6% | 50.9% | ~74.1% (≥72.0%) |
-| application | 33 | 263 | 40.3% | 45.2% | 4,788 | 47.9% | 31.7% | ~50.8% (≥46.4%) |
-| other | 238 | 1,262 | 7.3% | 83.0% | 76,543 | 3.0% | 21.6% | ~65.4% (≥48.5%) |
+| platform-foundation | 16 | 241 | 22.8% | 61.0% | 2,301 | 29.2% | 44.6% | ~51.5% (≥43.5%) |
+| security-adjacent | 18 | 112 | 12.5% | 67.9% | 1,595 | 22.3% | 65.5% | ~74.1% (≥72.0%) |
+| application | 33 | 263 | 40.3% | 45.2% | 4,615 | 48.8% | 31.7% | ~50.8% (≥46.4%) |
+| other | 238 | 1,262 | 7.3% | 83.0% | 23,294 | 8.7% | 66.0% | ~65.4% (≥48.5%) |
 
 | Tier | Services | Resources | ACK | Ours beyond | Attributes | ACK | Ours beyond | Terraform (estimate) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 16 | 241 | 22.8% | 61.0% | 2,418 | 28.0% | 43.3% | ~51.5% (≥43.5%) |
-| 2 | 51 | 375 | 32.0% | 52.0% | 6,870 | 44.8% | 37.5% | ~57.9% (≥54.2%) |
-| 3 | 238 | 1,262 | 7.3% | 83.0% | 76,543 | 3.0% | 21.6% | ~65.4% (≥48.5%) |
+| 1 | 16 | 241 | 22.8% | 61.0% | 2,301 | 29.2% | 44.6% | ~51.5% (≥43.5%) |
+| 2 | 51 | 375 | 32.0% | 52.0% | 6,210 | 42.0% | 40.4% | ~57.9% (≥54.2%) |
+| 3 | 238 | 1,262 | 7.3% | 83.0% | 23,294 | 8.7% | 66.0% | ~65.4% (≥48.5%) |
 
 **The foundation gap report.** [foundation.md](foundation.md) ranks every resource of the platform-foundation and security-adjacent categories as a work queue for the kind agents: ACK coverage, ours, what is missing (whole resources first, then the attributes that matter), whether upstream has it or is building it (ACK controller releases, `generator.yaml` ignore lists, open pull requests and `community` issues, all read-only), how many of the 40 tracked terraform-aws-modules need it, whether moto 5.2.5 implements the API (we can only prove kinds against moto), a size estimate and the proposed kinds. Its numbers are regenerated; its research is `hack/coverage/foundation.yaml`.
 

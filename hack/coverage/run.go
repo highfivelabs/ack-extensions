@@ -55,12 +55,13 @@ func outputs(c config, m *model, r *results) (map[string][]byte, error) {
 	for i := range r.svcs {
 		s := r.svcs[i]
 		tf, ok := r.tf[s.service]
-		files[dir+"bars/"+s.service+".svg"] = barSVG(barTitle(s.service, s, tf, ok), s, tf, ok)
+		d := s.distinct()
+		files[dir+"bars/"+s.service+".svg"] = barSVG(barTitle(s.service, d, tf, ok), d, tf, ok)
 	}
-	files[dir+"bars/_total.svg"] = totalSVG(r.total, "ACK", r.tfTotal)
+	files[dir+"bars/_total.svg"] = totalSVG(r.total.distinct(), "ACK", r.tfTotal)
 	files[dir+"bars/_tiers.svg"] = tiersSVG(r.tierRows())
 	files[dir+"tiers.csv"] = r.tiersCSV()
-	files[dir+"bars/_categories.svg"] = rollupSVG(r.categoryRows(), func(t tierRow) string { return t.label })
+	files[dir+"bars/_categories.svg"] = rollupSVG(distinctRows(r.categoryRows()), func(t tierRow) string { return t.label })
 	files[dir+"categories.csv"] = r.categoriesCSV()
 	files[dir+"README.md"] = docsReadme(m, r)
 	fr, err := m.foundationReport(r)

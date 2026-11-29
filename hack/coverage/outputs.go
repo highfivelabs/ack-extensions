@@ -40,13 +40,17 @@ type resRow struct {
 	oursBeyondPR      int // of oursBeyond, covered only by kinds copied from an unreleased upstream PR
 	notes             []string
 	outside           bool
+	// distinct (distinct.go)
+	dTotal, dOfficial, dOursBeyond, dUncov int
 }
 
 type svcRow struct {
 	oursBeyondPR                                       int
 	service                                            string
 	resTotal, resOfficial, resOursBeyond               int
-	attrTotal, attrOfficial, attrOursBeyond, attrUncov int
+	attrTotal, attrOfficial, attrOursBeyond, attrUncov int // per path
+	// distinct (distinct.go): the headline figures
+	dTotal, dOfficial, dOursBeyond, dUncov int
 }
 
 func (s svcRow) pct(n int) float64 {
@@ -73,6 +77,11 @@ type results struct {
 	total    svcRow
 	outside  []resRow
 	svcIndex map[string]*svcRow
+	resIndex map[string]*resRow // "service/Name", the denominator's rows
+	// counted marks the attrs rows that count distinctly; embedded names the
+	// child resource of a row inside an embedded child collection.
+	counted  []bool
+	embedded []string
 	priority map[string]priorityEntry // service to tier and category, from priority.csv
 	// The Terraform estimate (terraform.go): every aws row, by service, and
 	// the sum of every row (services the dashboard no longer has included).
@@ -95,8 +104,10 @@ func (m *model) compute() *results {
 	for i := range r.svcs {
 		r.svcIndex[r.svcs[i].service] = &r.svcs[i]
 	}
+	spans := map[string][2]int{}
 	for _, key := range m.cfnKeys {
 		res := m.cfn[key]
+		start := len(r.attrs)
 		offs, ours := m.official[key], m.ours[key]
 		rr := resRow{service: res.Service, resource: res.Name, total: len(res.Attrs)}
 		for _, cv := range offs {
@@ -155,6 +166,7 @@ func (m *model) compute() *results {
 			rr.notes = append(rr.notes, n)
 		}
 		r.res = append(r.res, rr)
+		spans[key] = [2]int{start, len(r.attrs)}
 
 		sv := r.svcIndex[res.Service]
 		sv.resTotal++
@@ -199,6 +211,11 @@ func (m *model) compute() *results {
 		r.total.attrUncov += sv.attrUncov
 	}
 	r.total.service = "_total"
+	r.resIndex = map[string]*resRow{}
+	for i := range r.res {
+		r.resIndex[r.res[i].service+"/"+r.res[i].resource] = &r.res[i]
+	}
+	r.countDistinct(m, spans)
 	// Rows of resources.csv: the denominator's rows and the outside rows, by service then resource.
 	all := append(append([]resRow(nil), r.res...), r.outside...)
 	sort.SliceStable(all, func(i, j int) bool {
@@ -262,30 +279,32 @@ func writeCSV(rows [][]string) []byte {
 
 func (r *results) servicesCSV() []byte {
 	rows := [][]string{{"service", "resources_total", "resources_official", "resources_ours_beyond", "attributes_total", "attributes_official", "attributes_ours_beyond", "attributes_uncovered", "pct_official", "pct_ours_beyond", "pct_uncovered"}}
+	rows[0] = append(rows[0], distinctCols...)
 	for _, s := range r.svcs {
-		rows = append(rows, []string{s.service, itoa(s.resTotal), itoa(s.resOfficial), itoa(s.resOursBeyond), itoa(s.attrTotal), itoa(s.attrOfficial), itoa(s.attrOursBeyond), itoa(s.attrUncov),
-			pct1(s.attrOfficial, s.attrTotal), pct1(s.attrOursBeyond, s.attrTotal), pct1(s.attrUncov, s.attrTotal)})
+		rows = append(rows, append([]string{s.service, itoa(s.resTotal), itoa(s.resOfficial), itoa(s.resOursBeyond), itoa(s.attrTotal), itoa(s.attrOfficial), itoa(s.attrOursBeyond), itoa(s.attrUncov),
+			pct1(s.attrOfficial, s.attrTotal), pct1(s.attrOursBeyond, s.attrTotal), pct1(s.attrUncov, s.attrTotal)}, s.distinctCSV()...))
 	}
 	return writeCSV(rows)
 }
 
 func (r *results) resourcesCSV() []byte {
-	rows := [][]string{{"service", "resource", "attributes_total", "official_kinds", "attributes_official", "ours_kinds", "attributes_ours_beyond", "attributes_uncovered", "ours_from_upstream_pr", "notes"}}
+	rows := [][]string{{"service", "resource", "attributes_total", "official_kinds", "attributes_official", "ours_kinds", "attributes_ours_beyond", "attributes_uncovered", "ours_from_upstream_pr", "notes",
+		"attributes_distinct_total", "attributes_distinct_official", "attributes_distinct_ours_beyond", "attributes_distinct_uncovered"}}
 	for _, x := range r.res {
 		rows = append(rows, []string{x.service, x.resource, itoa(x.total), strings.Join(x.officialKinds, ";"), itoa(x.official), strings.Join(x.oursKinds, ";"), itoa(x.oursBeyond), itoa(x.uncovered),
-			strconv.FormatBool(x.fromPR), strings.Join(x.notes, ";")})
+			strconv.FormatBool(x.fromPR), strings.Join(x.notes, ";"), itoa(x.dTotal), itoa(x.dOfficial), itoa(x.dOursBeyond), itoa(x.dUncov)})
 	}
 	return writeCSV(rows)
 }
 
 // attributesCSV returns the attribute rows of the given services.
 func (r *results) attributesCSV(filter func(service string) bool) []byte {
-	rows := [][]string{{"service", "resource", "attribute", "type", "required", "covered_by", "official_path", "ours_path"}}
-	for _, a := range r.attrs {
+	rows := [][]string{{"service", "resource", "attribute", "type", "required", "covered_by", "official_path", "ours_path", "identity", "counted"}}
+	for i, a := range r.attrs {
 		if filter != nil && !filter(a.service) {
 			continue
 		}
-		rows = append(rows, []string{a.service, a.resource, a.a.Path, a.a.Type, strconv.FormatBool(a.a.Required), a.covered, a.officialPath, a.oursPath})
+		rows = append(rows, []string{a.service, a.resource, a.a.Path, a.a.Type, strconv.FormatBool(a.a.Required), a.covered, a.officialPath, a.oursPath, a.a.Ident, strconv.FormatBool(r.counted[i])})
 	}
 	return writeCSV(rows)
 }
