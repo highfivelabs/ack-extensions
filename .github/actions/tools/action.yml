@@ -11,7 +11,7 @@ description: Go, task, kind, ko, crane, kubectl and helm at pinned versions
 runs:
   using: composite
   steps:
-    - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
       with:
         go-version-file: go.mod
         # Cached below per job: the check and operator-e2e jobs build
