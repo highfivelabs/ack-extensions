@@ -5,3 +5,6 @@
 
 # Local environment identifiers (.env.example lists them).
 /.env
+
+# Local git worktrees: highfivelabs/workspace rule (HFL-862).
+/.worktrees/
