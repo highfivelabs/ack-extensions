@@ -122,6 +122,26 @@ spec:
                 - message: 'ipamScopeId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
+              ipamScopeRef:
+                description: 'A reference to a IPAMScope (ec2.cloudcontrol.aws.hfl.dev)
+                  whose status.ipamScopeId fills ipamScopeId: its Kubernetes name,
+                  and namespace when another (cross-namespace references need the
+                  manager''s --enable-cross-namespace). The value is read once that
+                  object is synced. Give this or ipamScopeId, not both.'
+                properties:
+                  from:
+                    description: The referenced object.
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
+                x-kubernetes-validations:
+                - message: 'ipamScopeRef is create-only, as ipamScopeId is: it cannot
+                    change after the resource is made'
+                  rule: self == oldSelf
               locale:
                 description: The region of this pool. If not set, this will default
                   to "None" which will disable non-custom allocations. If the locale
@@ -172,6 +192,26 @@ spec:
                 x-kubernetes-validations:
                 - message: 'sourceIpamPoolId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
+                  rule: self == oldSelf
+              sourceIpamPoolRef:
+                description: 'A reference to a IPAMPool (ec2.cloudcontrol.aws.hfl.dev)
+                  whose status.ipamPoolId fills sourceIpamPoolId: its Kubernetes name,
+                  and namespace when another (cross-namespace references need the
+                  manager''s --enable-cross-namespace). The value is read once that
+                  object is synced. Give this or sourceIpamPoolId, not both.'
+                properties:
+                  from:
+                    description: The referenced object.
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
+                x-kubernetes-validations:
+                - message: 'sourceIpamPoolRef is create-only, as sourceIpamPoolId
+                    is: it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceResource:
                 description: The resource associated with this pool's space. Depending
@@ -227,7 +267,6 @@ spec:
                 type: array
             required:
             - addressFamily
-            - ipamScopeId
             type: object
             x-kubernetes-validations:
             - message: 'addressFamily is create-only (CloudFormation createOnlyProperties):
@@ -254,6 +293,18 @@ spec:
             - message: 'sourceResource is create-only (CloudFormation createOnlyProperties):
                 it cannot be added or removed after the resource is made'
               rule: has(self.sourceResource) == has(oldSelf.sourceResource)
+            - message: one of ipamScopeId or ipamScopeRef is required
+              rule: has(self.ipamScopeId) || has(self.ipamScopeRef)
+            - message: ipamScopeId and ipamScopeRef cannot both be given
+              rule: '!(has(self.ipamScopeId) && has(self.ipamScopeRef))'
+            - message: 'ipamScopeRef is create-only, as ipamScopeId is: it cannot
+                be added or removed after the resource is made'
+              rule: has(self.ipamScopeRef) == has(oldSelf.ipamScopeRef)
+            - message: sourceIpamPoolId and sourceIpamPoolRef cannot both be given
+              rule: '!(has(self.sourceIpamPoolId) && has(self.sourceIpamPoolRef))'
+            - message: 'sourceIpamPoolRef is create-only, as sourceIpamPoolId is:
+                it cannot be added or removed after the resource is made'
+              rule: has(self.sourceIpamPoolRef) == has(oldSelf.sourceIpamPoolRef)
           status:
             properties:
               ackResourceMetadata:

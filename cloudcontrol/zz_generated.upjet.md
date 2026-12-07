@@ -7,213 +7,236 @@
 | | Count |
 | --- | ---: |
 | Cloud Control kinds served | 1366 |
-| with an Upjet resource | 471 |
-| of those, not tested by Upjet's maintainers | 85 |
+| with an Upjet resource | 499 |
+| of those, not tested by Upjet's maintainers | 83 |
 | kinds with a reference field, before (the overlay alone) | 7 |
-| kinds with a reference field, after (with Upjet's) | 155 |
+| kinds with a reference field, after (with Upjet's) | 173 |
 | reference fields, before | 16 |
-| reference fields, after | 204 |
-| Upjet references applied | 188 |
-| Upjet references the overlay already had | 24 |
-| Upjet references that disagree (listed, not applied) | 2 |
-| Upjet references not applied (reason in the CSV) | 434 |
-| example checks | fixture 173, not-expressible 392 |
-| id checks | agrees 302, differs 97, listed 132 |
-| late-init checks | agrees 5, n/a 4 |
+| reference fields, after | 227 |
+| Upjet references applied | 211 |
+| Upjet references the overlay already had | 14 |
+| Upjet references that disagree (listed, not applied) | 0 |
+| Upjet references not applied (reason in the CSV) | 443 |
+| example checks | fixture 183, not-expressible 392 |
+| id checks | agrees 307, differs 92, listed 131 |
+| late-init checks | agrees 6, n/a 11 |
 | secret checks | listed 1, n/a 2 |
 
 ## References applied
 
 | Type | Property | Reference field | Target | Path | Slice | Upjet |
 | --- | --- | --- | --- | --- | --- | --- |
-| `AWS::EC2::TransitGatewayRouteTable` | `TransitGatewayId` | `transitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.transitGatewayID` | `hack/upjet/provider-upjet-aws.json:31053` | `apis/cluster/ec2/v1beta1/zz_transitgatewaypolicytable_types.go:79` |
-| `AWS::EC2::TransitGatewayRoute` | `TransitGatewayAttachmentId` | `transitGatewayAttachmentRef` | `TransitGatewayVPCAttachment.ec2.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:30884` | `apis/cluster/ec2/v1beta1/zz_transitgatewayprefixlistreference_types.go:115` |
-| `AWS::EC2::TransitGatewayRoute` | `TransitGatewayRouteTableId` | `transitGatewayRouteTableRef` | `TransitGatewayRouteTable.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayRouteTableId` | `hack/upjet/provider-upjet-aws.json:30982` | `config/cluster/ec2/config.go:77` |
-| `AWS::EC2::TransitGatewayRouteTableAssociation` | `TransitGatewayAttachmentId` | `transitGatewayAttachmentRef` | `TransitGatewayVPCAttachment.ec2.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:31196` | `apis/cluster/ec2/v1beta1/zz_transitgatewayprefixlistreference_types.go:115` |
-| `AWS::EC2::TransitGatewayRouteTableAssociation` | `TransitGatewayRouteTableId` | `transitGatewayRouteTableRef` | `TransitGatewayRouteTable.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayRouteTableId` | `hack/upjet/provider-upjet-aws.json:31294` | `config/cluster/ec2/config.go:92` |
-| `AWS::EC2::TransitGatewayRouteTablePropagation` | `TransitGatewayAttachmentId` | `transitGatewayAttachmentRef` | `TransitGatewayVPCAttachment.ec2.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:31449` | `apis/cluster/ec2/v1beta1/zz_transitgatewayprefixlistreference_types.go:115` |
-| `AWS::EC2::TransitGatewayRouteTablePropagation` | `TransitGatewayRouteTableId` | `transitGatewayRouteTableRef` | `TransitGatewayRouteTable.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayRouteTableId` | `hack/upjet/provider-upjet-aws.json:31547` | `config/cluster/ec2/config.go:92` |
-| `AWS::EC2::TransitGatewayPeeringAttachment` | `PeerTransitGatewayId` | `peerTransitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.transitGatewayID` | `hack/upjet/provider-upjet-aws.json:30561` | `apis/cluster/ec2/v1beta1/zz_transitgatewaypeeringattachment_types.go:133` |
-| `AWS::EC2::TransitGatewayPeeringAttachment` | `TransitGatewayId` | `transitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.transitGatewayID` | `hack/upjet/provider-upjet-aws.json:30569` | `apis/cluster/ec2/v1beta1/zz_transitgatewaypeeringattachment_types.go:157` |
-| `AWS::Route53Resolver::ResolverConfig` | `ResourceId` | `resourceRef` | `VPC.ec2.services.k8s.aws` | `status.vpcID` | `hack/upjet/provider-upjet-aws.json:63007` | `apis/cluster/route53/v1beta1/zz_resolverconfig_types.go:69` |
-| `AWS::Config::ConfigurationRecorder` | `RoleARN` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:19765` | `apis/cluster/configservice/v1beta2/zz_configurationrecorder_types.go:74` |
-| `AWS::Config::DeliveryChannel` | `S3BucketName` | `s3BucketRef` | `Bucket.s3.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:19915` | `apis/cluster/configservice/v1beta2/zz_deliverychannel_types.go:76` |
-| `AWS::GuardDuty::Filter` | `DetectorId` | `detectorRef` | `Detector.guardduty.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:40960` | `apis/cluster/guardduty/v1beta2/zz_filter_types.go:183` |
-| `AWS::GuardDuty::Member` | `DetectorId` | `detectorRef` | `Detector.guardduty.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:41277` | `apis/cluster/guardduty/v1beta1/zz_member_types.go:107` |
-| `AWS::GuardDuty::MalwareProtectionPlan` | `Role` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:41161` | `apis/cluster/guardduty/v1beta1/zz_malwareprotectionplan_types.go:115` |
+| `AWS::EC2::TransitGatewayRouteTable` | `TransitGatewayId` | `transitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.transitGatewayID` | `hack/upjet/provider-upjet-aws.json:33166` | `config/cluster/ec2/config.go:83` |
+| `AWS::EC2::TransitGatewayRoute` | `TransitGatewayAttachmentId` | `transitGatewayAttachmentRef` | `TransitGatewayVPCAttachment.ec2.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:32998` | `apis/cluster/ec2/v1beta1/zz_transitgatewayprefixlistreference_types.go:115` |
+| `AWS::EC2::TransitGatewayRoute` | `TransitGatewayRouteTableId` | `transitGatewayRouteTableRef` | `TransitGatewayRouteTable.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayRouteTableId` | `hack/upjet/provider-upjet-aws.json:33096` | `config/cluster/ec2/config.go:77` |
+| `AWS::EC2::TransitGatewayRouteTableAssociation` | `TransitGatewayAttachmentId` | `transitGatewayAttachmentRef` | `TransitGatewayVPCAttachment.ec2.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:33237` | `apis/cluster/ec2/v1beta1/zz_transitgatewayprefixlistreference_types.go:115` |
+| `AWS::EC2::TransitGatewayRouteTableAssociation` | `TransitGatewayRouteTableId` | `transitGatewayRouteTableRef` | `TransitGatewayRouteTable.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayRouteTableId` | `hack/upjet/provider-upjet-aws.json:33335` | `config/cluster/ec2/config.go:92` |
+| `AWS::EC2::TransitGatewayRouteTablePropagation` | `TransitGatewayAttachmentId` | `transitGatewayAttachmentRef` | `TransitGatewayVPCAttachment.ec2.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:33412` | `apis/cluster/ec2/v1beta1/zz_transitgatewayprefixlistreference_types.go:115` |
+| `AWS::EC2::TransitGatewayRouteTablePropagation` | `TransitGatewayRouteTableId` | `transitGatewayRouteTableRef` | `TransitGatewayRouteTable.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayRouteTableId` | `hack/upjet/provider-upjet-aws.json:33510` | `config/cluster/ec2/config.go:332` |
+| `AWS::EC2::TransitGatewayPeeringAttachment` | `PeerTransitGatewayId` | `peerTransitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.transitGatewayID` | `hack/upjet/provider-upjet-aws.json:32737` | `apis/cluster/ec2/v1beta1/zz_transitgatewaypeeringattachment_types.go:133` |
+| `AWS::EC2::TransitGatewayPeeringAttachment` | `TransitGatewayId` | `transitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.transitGatewayID` | `hack/upjet/provider-upjet-aws.json:32745` | `apis/cluster/ec2/v1beta1/zz_transitgatewaypeeringattachment_types.go:157` |
+| `AWS::Route53Resolver::ResolverConfig` | `ResourceId` | `resourceRef` | `VPC.ec2.services.k8s.aws` | `status.vpcID` | `hack/upjet/provider-upjet-aws.json:67930` | `apis/cluster/route53/v1beta1/zz_resolverconfig_types.go:69` |
+| `AWS::Config::ConfigurationRecorder` | `RoleARN` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:21263` | `apis/cluster/configservice/v1beta2/zz_configurationrecorder_types.go:74` |
+| `AWS::Config::DeliveryChannel` | `S3BucketName` | `s3BucketRef` | `Bucket.s3.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:21413` | `apis/cluster/configservice/v1beta2/zz_deliverychannel_types.go:76` |
+| `AWS::GuardDuty::Filter` | `DetectorId` | `detectorRef` | `Detector.guardduty.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:45253` | `apis/cluster/guardduty/v1beta2/zz_filter_types.go:183` |
+| `AWS::GuardDuty::Member` | `DetectorId` | `detectorRef` | `Detector.guardduty.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:45570` | `apis/cluster/guardduty/v1beta1/zz_member_types.go:107` |
+| `AWS::GuardDuty::MalwareProtectionPlan` | `Role` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:45454` | `apis/cluster/guardduty/v1beta1/zz_malwareprotectionplan_types.go:115` |
 | `AWS::ACMPCA::Permission` | `CertificateAuthorityArn` | `certificateAuthorityRef` | `CertificateAuthority.acmpca.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:487` | `apis/cluster/acmpca/v1beta1/zz_permission_types.go:78` |
-| `AWS::NetworkFirewall::LoggingConfiguration` | `FirewallArn` | `firewallRef` | `Firewall.networkfirewall.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:55420` | `apis/cluster/networkfirewall/v1beta2/zz_loggingconfiguration_types.go:128` |
-| `AWS::WAFv2::LoggingConfiguration` | `ResourceArn` | `resourceRef` | `WebACL.wafv2.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:77145` | `apis/cluster/wafv2/v1beta1/zz_webaclloggingconfiguration_types.go:334` |
-| `AWS::RAM::PrincipalAssociation` | `ResourceShareArn` | `resourceShareRef` | `ResourceShare.ram.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:59468` | `apis/cluster/ram/v1beta1/zz_principalassociation_types.go:86` |
-| `AWS::RAM::ResourceAssociation` | `ResourceShareArn` | `resourceShareRef` | `ResourceShare.ram.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:59545` | `apis/cluster/ram/v1beta1/zz_resourceassociation_types.go:66` |
-| `AWS::Route53::TrafficPolicyInstance` | `HostedZoneId` | `hostedZoneRef` | `HostedZone.route53.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:63974` | `config/cluster/route53/config.go:17` |
-| `AWS::Route53Profiles::ProfileAssociation` | `ProfileId` | `profileRef` | `Profile.route53profiles.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:62236` | `apis/cluster/route53profiles/v1beta1/zz_association_types.go:99` |
-| `AWS::Route53Profiles::ProfileAssociation` | `ResourceId` | `resourceRef` | `VPC.ec2.services.k8s.aws` | `status.vpcID` | `hack/upjet/provider-upjet-aws.json:62244` | `apis/cluster/route53profiles/v1beta1/zz_association_types.go:118` |
-| `AWS::Route53Profiles::ProfileResourceAssociation` | `ProfileId` | `profileRef` | `Profile.route53profiles.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:62331` | `apis/cluster/route53profiles/v1beta1/zz_resourceassociation_types.go:85` |
-| `AWS::EC2::GatewayRouteTableAssociation` | `RouteTableId` | `routeTableRef` | `RouteTable.ec2.services.k8s.aws` | `status.routeTableID` | `hack/upjet/provider-upjet-aws.json:26347` | `config/cluster/ec2/config.go:323` |
-| `AWS::EC2::GatewayRouteTableAssociation` | `GatewayId` | `gatewayRef` | `InternetGateway.ec2.services.k8s.aws` | `status.internetGatewayID` | `hack/upjet/provider-upjet-aws.json:26426` | `apis/cluster/ec2/v1beta1/zz_routetableassociation_types.go:81` |
-| `AWS::EC2::NetworkInsightsAnalysis` | `NetworkInsightsPathId` | `networkInsightsPathRef` | `NetworkInsightsPath.ec2.cloudcontrol.aws.hfl.dev` | `status.networkInsightsPathId` | `hack/upjet/provider-upjet-aws.json:27958` | `apis/cluster/ec2/v1beta1/zz_networkinsightsanalysis_types.go:836` |
-| `AWS::EC2::NetworkInterface` | `SubnetId` | `subnetRef` | `Subnet.ec2.services.k8s.aws` | `status.subnetID` | `hack/upjet/provider-upjet-aws.json:28126` | `config/cluster/ec2/config.go:183` |
-| `AWS::EC2::NetworkInterfaceAttachment` | `InstanceId` | `instanceRef` | `Instance.ec2.services.k8s.aws` | `status.instanceID` | `hack/upjet/provider-upjet-aws.json:28225` | `apis/cluster/ec2/v1beta1/zz_networkinterfaceattachment_types.go:88` |
-| `AWS::EC2::NetworkInterfaceAttachment` | `NetworkInterfaceId` | `networkInterfaceRef` | `NetworkInterface.ec2.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:28233` | `apis/cluster/ec2/v1beta1/zz_networkinterfaceattachment_types.go:106` |
-| `AWS::EC2::SubnetCidrReservation` | `SubnetId` | `subnetRef` | `Subnet.ec2.services.k8s.aws` | `status.subnetID` | `hack/upjet/provider-upjet-aws.json:29377` | `apis/cluster/ec2/v1beta1/zz_subnetcidrreservation_types.go:87` |
-| `AWS::EC2::TrafficMirrorFilterRule` | `TrafficMirrorFilterId` | `trafficMirrorFilterRef` | `TrafficMirrorFilter.ec2.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:29680` | `apis/cluster/ec2/v1beta2/zz_trafficmirrorfilterrule_types.go:207` |
-| `AWS::EC2::TransitGatewayConnectPeer` | `TransitGatewayAttachmentId` | `transitGatewayAttachmentRef` | `TransitGatewayConnect.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayAttachmentId` | `hack/upjet/provider-upjet-aws.json:29984` | `apis/cluster/ec2/v1beta1/zz_transitgatewayconnectpeer_types.go:126` |
-| `AWS::EC2::TransitGatewayMulticastDomain` | `TransitGatewayId` | `transitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.transitGatewayID` | `hack/upjet/provider-upjet-aws.json:30066` | `config/cluster/ec2/config.go:384` |
-| `AWS::EC2::TransitGatewayMulticastDomainAssociation` | `SubnetId` | `subnetRef` | `Subnet.ec2.services.k8s.aws` | `status.subnetID` | `hack/upjet/provider-upjet-aws.json:30147` | `apis/cluster/ec2/v1beta1/zz_transitgatewaymulticastdomainassociation_types.go:86` |
-| `AWS::EC2::TransitGatewayMulticastDomainAssociation` | `TransitGatewayAttachmentId` | `transitGatewayAttachmentRef` | `TransitGatewayVPCAttachment.ec2.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:30154` | `apis/cluster/ec2/v1beta1/zz_transitgatewaymulticastdomainassociation_types.go:100` |
-| `AWS::EC2::TransitGatewayMulticastDomainAssociation` | `TransitGatewayMulticastDomainId` | `transitGatewayMulticastDomainRef` | `TransitGatewayMulticastDomain.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayMulticastDomainId` | `hack/upjet/provider-upjet-aws.json:30162` | `apis/cluster/ec2/v1beta1/zz_transitgatewaymulticastdomainassociation_types.go:114` |
-| `AWS::EC2::TransitGatewayMulticastGroupMember` | `NetworkInterfaceId` | `networkInterfaceRef` | `NetworkInterface.ec2.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:30241` | `apis/cluster/ec2/v1beta1/zz_transitgatewaymulticastgroupmember_types.go:77` |
-| `AWS::EC2::TransitGatewayMulticastGroupMember` | `TransitGatewayMulticastDomainId` | `transitGatewayMulticastDomainRef` | `TransitGatewayMulticastDomain.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayMulticastDomainId` | `hack/upjet/provider-upjet-aws.json:30249` | `apis/cluster/ec2/v1beta1/zz_transitgatewaymulticastgroupmember_types.go:96` |
-| `AWS::EC2::TransitGatewayMulticastGroupSource` | `NetworkInterfaceId` | `networkInterfaceRef` | `NetworkInterface.ec2.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:30401` | `apis/cluster/ec2/v1beta1/zz_transitgatewaymulticastgroupmember_types.go:77` |
-| `AWS::EC2::TransitGatewayMulticastGroupSource` | `TransitGatewayMulticastDomainId` | `transitGatewayMulticastDomainRef` | `TransitGatewayMulticastDomain.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayMulticastDomainId` | `hack/upjet/provider-upjet-aws.json:30409` | `apis/cluster/ec2/v1beta1/zz_transitgatewaymulticastgroupmember_types.go:96` |
-| `AWS::EC2::TransitGatewayPolicyTable` | `TransitGatewayId` | `transitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.transitGatewayID` | `hack/upjet/provider-upjet-aws.json:30722` | `apis/cluster/ec2/v1beta1/zz_transitgatewaypolicytable_types.go:79` |
-| `AWS::Logs::Destination` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:50046` | `apis/cluster/cloudwatchlogs/v1beta1/zz_destination_types.go:86` |
-| `AWS::Logs::SubscriptionFilter` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:50504` | `apis/cluster/cloudwatchlogs/v1beta1/zz_subscriptionfilter_types.go:148` |
-| `AWS::ApiGatewayV2::IntegrationResponse` | `ApiId` | `apiRef` | `API.apigatewayv2.services.k8s.aws` | `status.apiID` | `hack/upjet/provider-upjet-aws.json:1540` | `config/cluster/apigatewayv2/config.go:60` |
-| `AWS::ApiGatewayV2::IntegrationResponse` | `IntegrationId` | `integrationRef` | `Integration.apigatewayv2.services.k8s.aws` | `status.integrationID` | `hack/upjet/provider-upjet-aws.json:1547` | `config/cluster/apigatewayv2/config.go:63` |
-| `AWS::ApiGatewayV2::Model` | `ApiId` | `apiRef` | `API.apigatewayv2.services.k8s.aws` | `status.apiID` | `hack/upjet/provider-upjet-aws.json:1601` | `config/cluster/apigatewayv2/config.go:68` |
-| `AWS::ApiGatewayV2::RouteResponse` | `ApiId` | `apiRef` | `API.apigatewayv2.services.k8s.aws` | `status.apiID` | `hack/upjet/provider-upjet-aws.json:1727` | `config/cluster/apigatewayv2/config.go:85` |
-| `AWS::ApiGatewayV2::RouteResponse` | `RouteId` | `routeRef` | `Route.apigatewayv2.services.k8s.aws` | `status.routeID` | `hack/upjet/provider-upjet-aws.json:1734` | `config/cluster/apigatewayv2/config.go:88` |
-| `AWS::AutoScaling::LifecycleHook` | `AutoScalingGroupName` | `autoScalingGroupRef` | `AutoScalingGroup.autoscaling.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:8562` | `apis/cluster/autoscaling/v1beta1/zz_lifecyclehook_types.go:82` |
-| `AWS::AutoScaling::LifecycleHook` | `RoleARN` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:8569` | `apis/cluster/autoscaling/v1beta1/zz_lifecyclehook_types.go:121` |
-| `AWS::CloudFront::MonitoringSubscription` | `DistributionId` | `distributionRef` | `Distribution.cloudfront.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:15485` | `apis/cluster/cloudfront/v1beta2/zz_monitoringsubscription_types.go:72` |
-| `AWS::CodeDeploy::DeploymentGroup` | `ServiceRoleArn` | `serviceRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:17346` | `apis/cluster/deploy/v1beta2/zz_deploymentgroup_types.go:341` |
-| `AWS::Lambda::NetworkConnector` | `OperatorRole` | `operatorRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:47925` | `config/cluster/lambdacore/config.go:26` |
-| `AWS::Logs::LogStream` | `LogGroupName` | `logGroupRef` | `LogGroup.cloudwatchlogs.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:50210` | `apis/cluster/cloudwatchlogs/v1beta1/zz_stream_types.go:57` |
-| `AWS::MSK::BatchScramSecret` | `ClusterArn` | `clusterRef` | `Cluster.kafka.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:52420` | `apis/cluster/kafka/v1beta1/zz_scramsecretassociation_types.go:70` |
-| `AWS::MSK::ClusterPolicy` | `ClusterArn` | `clusterRef` | `Cluster.kafka.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:53177` | `apis/cluster/kafka/v1beta1/zz_clusterpolicy_types.go:47` |
-| `AWS::S3Files::FileSystemPolicy` | `FileSystemId` | `fileSystemRef` | `FileSystem.efs.services.k8s.aws` | `status.fileSystemID` | `hack/upjet/provider-upjet-aws.json:64331` | `config/cluster/efs/config.go:43` |
-| `AWS::SSM::MaintenanceWindowTarget` | `WindowId` | `windowRef` | `MaintenanceWindow.ssm.cloudcontrol.aws.hfl.dev` | `status.windowId` | `hack/upjet/provider-upjet-aws.json:72537` | `apis/cluster/ssm/v1beta1/zz_maintenancewindowtarget_types.go:109` |
-| `AWS::SSM::MaintenanceWindowTask` | `ServiceRoleArn` | `serviceRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:72630` | `apis/cluster/ssm/v1beta2/zz_maintenancewindowtask_types.go:266` |
-| `AWS::SSM::MaintenanceWindowTask` | `TaskArn` | `taskRef` | `Function.lambda.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:72646` | `apis/cluster/ssm/v1beta2/zz_maintenancewindowtask_types.go:284` |
-| `AWS::SSM::MaintenanceWindowTask` | `WindowId` | `windowRef` | `MaintenanceWindow.ssm.cloudcontrol.aws.hfl.dev` | `status.windowId` | `hack/upjet/provider-upjet-aws.json:72686` | `apis/cluster/ssm/v1beta2/zz_maintenancewindowtask_types.go:306` |
-| `AWS::S3Tables::TablePolicy` | `TableARN` | `tableRef` | `Table.s3tables.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:65127` | `apis/cluster/s3tables/v1beta1/zz_tablereplication_types.go:136` |
-| `AWS::SSM::ResourcePolicy` | `ResourceArn` | `resourceRef` | `Table.dynamodb.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:73105` | `config/cluster/dynamodb/config.go:49` |
-| `AWS::MSK::Replicator` | `ServiceExecutionRoleArn` | `serviceExecutionRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:53388` | `apis/cluster/kafka/v1beta1/zz_replicator_types.go:758` |
-| `AWS::Amplify::App` | `ComputeRoleArn` | `computeRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:651` | `apis/cluster/amplify/v1beta2/zz_app_types.go:222` |
-| `AWS::ApiGateway::Account` | `CloudWatchRoleArn` | `cloudWatchRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:2086` | `apis/cluster/apigateway/v1beta1/zz_account_types.go:60` |
-| `AWS::ApiGateway::DocumentationPart` | `RestApiId` | `restApiRef` | `RestAPI.apigateway.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:2480` | `apis/cluster/apigateway/v1beta2/zz_documentationpart_types.go:79` |
-| `AWS::ApiGateway::DocumentationVersion` | `RestApiId` | `restApiRef` | `RestAPI.apigateway.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:2539` | `apis/cluster/apigateway/v1beta1/zz_documentationversion_types.go:71` |
-| `AWS::ApiGateway::GatewayResponse` | `RestApiId` | `restApiRef` | `RestAPI.apigateway.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:2754` | `apis/cluster/apigateway/v1beta1/zz_gatewayresponse_types.go:96` |
-| `AWS::ApiGateway::RequestValidator` | `RestApiId` | `restApiRef` | `RestAPI.apigateway.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:3151` | `apis/cluster/apigateway/v1beta1/zz_requestvalidator_types.go:78` |
-| `AWS::ApiGateway::UsagePlanKey` | `KeyId` | `keyRef` | `APIKey.apigateway.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:3608` | `apis/cluster/apigateway/v1beta1/zz_usageplankey_types.go:79` |
-| `AWS::ApiGateway::UsagePlanKey` | `UsagePlanId` | `usagePlanRef` | `UsagePlan.apigateway.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:3616` | `apis/cluster/apigateway/v1beta1/zz_usageplankey_types.go:102` |
-| `AWS::AppConfig::ConfigurationProfile` | `ApplicationId` | `applicationRef` | `Application.appconfig.cloudcontrol.aws.hfl.dev` | `status.applicationId` | `hack/upjet/provider-upjet-aws.json:3830` | `apis/cluster/appconfig/v1beta1/zz_configurationprofile_types.go:121` |
-| `AWS::AppConfig::ConfigurationProfile` | `RetrievalRoleArn` | `retrievalRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:3838` | `apis/cluster/appconfig/v1beta1/zz_configurationprofile_types.go:156` |
-| `AWS::AppConfig::Deployment` | `ApplicationId` | `applicationRef` | `Application.appconfig.cloudcontrol.aws.hfl.dev` | `status.applicationId` | `hack/upjet/provider-upjet-aws.json:3925` | `apis/cluster/appconfig/v1beta1/zz_deployment_types.go:161` |
-| `AWS::AppConfig::Deployment` | `DeploymentStrategyId` | `deploymentStrategyRef` | `DeploymentStrategy.appconfig.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:3949` | `apis/cluster/appconfig/v1beta1/zz_deployment_types.go:203` |
-| `AWS::AppConfig::Deployment` | `KmsKeyIdentifier` | `kmsKeyIdentifierRef` | `Key.kms.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:3965` | `apis/cluster/appconfig/v1beta1/zz_deployment_types.go:235` |
-| `AWS::AppConfig::Environment` | `ApplicationId` | `applicationRef` | `Application.appconfig.cloudcontrol.aws.hfl.dev` | `status.applicationId` | `hack/upjet/provider-upjet-aws.json:4141` | `apis/cluster/appconfig/v1beta1/zz_environment_types.go:90` |
-| `AWS::AppConfig::HostedConfigurationVersion` | `ApplicationId` | `applicationRef` | `Application.appconfig.cloudcontrol.aws.hfl.dev` | `status.applicationId` | `hack/upjet/provider-upjet-aws.json:4462` | `apis/cluster/appconfig/v1beta1/zz_hostedconfigurationversion_types.go:94` |
-| `AWS::AppStream::Fleet` | `IamRoleArn` | `iamRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:6391` | `apis/cluster/appstream/v1beta2/zz_fleet_types.go:262` |
-| `AWS::AppStream::ImageBuilder` | `IamRoleArn` | `iamRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:6572` | `apis/cluster/appstream/v1beta2/zz_imagebuilder_types.go:211` |
-| `AWS::AppSync::GraphQLApi` | `MergedApiExecutionRoleArn` | `mergedApiExecutionRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:7559` | `apis/cluster/appsync/v1beta2/zz_graphqlapi_types.go:364` |
-| `AWS::Batch::ComputeEnvironment` | `ServiceRole` | `serviceRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:9590` | `apis/cluster/batch/v1beta1/zz_computeenvironment_types.go:117` |
-| `AWS::Batch::JobQueue` | `SchedulingPolicyArn` | `schedulingPolicyRef` | `SchedulingPolicy.batch.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:9791` | `apis/cluster/batch/v1beta1/zz_jobqueue_types.go:155` |
-| `AWS::Bedrock::Guardrail` | `KmsKeyArn` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:12790` | `config/cluster/bedrock/config.go:89` |
-| `AWS::BedrockAgentCore::OnlineEvaluationConfig` | `EvaluationExecutionRoleArn` | `evaluationExecutionRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:11718` | `apis/cluster/bedrockagentcore/v1beta1/zz_onlineevaluationconfig_types.go:281` |
-| `AWS::BedrockAgentCore::ResourcePolicy` | `ResourceArn` | `resourceRef` | `Table.dynamodb.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:12082` | `config/cluster/dynamodb/config.go:49` |
-| `AWS::Budgets::BudgetsAction` | `ExecutionRoleArn` | `executionRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:13387` | `apis/cluster/budgets/v1beta2/zz_budgetaction_types.go:187` |
-| `AWS::Cloud9::EnvironmentEC2` | `SubnetId` | `subnetRef` | `Subnet.ec2.services.k8s.aws` | `status.subnetID` | `hack/upjet/provider-upjet-aws.json:13942` | `apis/cluster/cloud9/v1beta1/zz_environmentec2_types.go:142` |
-| `AWS::CloudFormation::StackSet` | `AdministrationRoleARN` | `administrationRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:14137` | `apis/cluster/cloudformation/v1beta2/zz_stackset_types.go:266` |
-| `AWS::CodeBuild::Project` | `ServiceRole` | `serviceRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:16816` | `apis/cluster/codebuild/v1beta1/zz_project_types.go:1077` |
-| `AWS::CodeCommit::Repository` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:17140` | `apis/cluster/codecommit/v1beta1/zz_repository_types.go:92` |
-| `AWS::CodeStarNotifications::NotificationRule` | `Resource` | `resourceRef` | `Repository.codecommit.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:17930` | `apis/cluster/codestarnotifications/v1beta1/zz_notificationrule_types.go:119` |
-| `AWS::Cognito::IdentityPoolPrincipalTag` | `IdentityPoolId` | `identityPoolRef` | `IdentityPool.cognito.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:18098` | `apis/cluster/cognitoidentity/v1beta1/zz_cognitoidentitypoolproviderprincipaltag_types.go:79` |
-| `AWS::Cognito::IdentityPoolRoleAttachment` | `IdentityPoolId` | `identityPoolRef` | `IdentityPool.cognito.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:18192` | `apis/cluster/cognitoidentity/v1beta1/zz_poolrolesattachment_types.go:134` |
-| `AWS::Cognito::LogDeliveryConfiguration` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:18340` | `apis/cluster/cognitoidp/v1beta1/zz_logdeliveryconfiguration_types.go:201` |
-| `AWS::Cognito::UserPoolDomain` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:18832` | `config/cluster/cognitoidp/config.go:21` |
-| `AWS::Cognito::UserPoolGroup` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:18888` | `apis/cluster/cognitoidp/v1beta1/zz_usergroup_types.go:100` |
-| `AWS::Cognito::UserPoolGroup` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:18896` | `config/cluster/cognitoidp/config.go:26` |
-| `AWS::Cognito::UserPoolIdentityProvider` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:18980` | `config/cluster/cognitoidp/config.go:36` |
-| `AWS::Cognito::UserPoolRiskConfigurationAttachment` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:19144` | `apis/cluster/cognitoidp/v1beta2/zz_riskconfiguration_types.go:488` |
-| `AWS::Cognito::UserPoolUICustomizationAttachment` | `ClientId` | `clientRef` | `UserPoolClient.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:19246` | `config/cluster/cognitoidp/config.go:41` |
-| `AWS::Cognito::UserPoolUICustomizationAttachment` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:19253` | `config/cluster/cognitoidp/config.go:44` |
-| `AWS::Cognito::UserPoolUser` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:19337` | `apis/cluster/cognitoidp/v1beta1/zz_user_types.go:148` |
-| `AWS::Cognito::UserPoolUserToGroupAttachment` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:19414` | `apis/cluster/cognitoidp/v1beta1/zz_useringroup_types.go:100` |
-| `AWS::Connect::PhoneNumber` | `TargetArn` | `targetRef` | `Instance.connect.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:20864` | `apis/cluster/connect/v1beta1/zz_phonenumber_types.go:118` |
-| `AWS::CUR::ReportDefinition` | `S3Bucket` | `s3BucketRef` | `Bucket.s3.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:21867` | `config/cluster/cur/config.go:14` |
-| `AWS::DataSync::LocationS3` | `S3BucketArn` | `s3BucketRef` | `Bucket.s3.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:22249` | `apis/cluster/datasync/v1beta2/zz_locations3_types.go:104` |
-| `AWS::DataSync::Task` | `CloudWatchLogGroupArn` | `cloudWatchLogGroupRef` | `LogGroup.cloudwatchlogs.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:22360` | `config/cluster/datasync/config.go:22` |
-| `AWS::DAX::Cluster` | `IAMRoleARN` | `iamRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:22475` | `apis/cluster/dax/v1beta2/zz_cluster_types.go:211` |
-| `AWS::DLM::LifecyclePolicy` | `ExecutionRoleArn` | `executionRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:23338` | `apis/cluster/dlm/v1beta2/zz_lifecyclepolicy_types.go:582` |
-| `AWS::DocDB::EventSubscription` | `SnsTopicArn` | `snsTopicRef` | `Topic.sns.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:24577` | `apis/cluster/docdb/v1beta1/zz_eventsubscription_types.go:121` |
-| `AWS::FIS::ExperimentTemplate` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:37547` | `apis/cluster/fis/v1beta2/zz_experimenttemplate_types.go:356` |
-| `AWS::GameLift::Fleet` | `BuildId` | `buildRef` | `Build.gamelift.cloudcontrol.aws.hfl.dev` | `status.buildId` | `hack/upjet/provider-upjet-aws.json:38435` | `config/cluster/gamelift/config.go:26` |
-| `AWS::GameLift::Fleet` | `InstanceRoleARN` | `instanceRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:38442` | `apis/cluster/gamelift/v1beta2/zz_fleet_types.go:260` |
-| `AWS::GameLift::GameServerGroup` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:38576` | `config/cluster/gamelift/config.go:34` |
-| `AWS::GameLift::GameSessionQueue` | `NotificationTarget` | `notificationTargetRef` | `Topic.sns.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:38624` | `config/cluster/gamelift/config.go:45` |
-| `AWS::Glue::Crawler` | `DatabaseName` | `databaseRef` | `Database.glue.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:39261` | `apis/cluster/glue/v1beta2/zz_crawler_types.go:295` |
-| `AWS::Glue::Crawler` | `Role` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:39282` | `config/cluster/glue/config.go:62` |
-| `AWS::Glue::Table` | `DatabaseName` | `databaseRef` | `Database.glue.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:40071` | `apis/cluster/glue/v1beta2/zz_catalogtable_types.go:127` |
-| `AWS::Glue::TableOptimizer` | `DatabaseName` | `databaseRef` | `Database.glue.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:40314` | `apis/cluster/glue/v1beta1/zz_catalogtableoptimizer_types.go:65` |
-| `AWS::Glue::UserDefinedFunction` | `DatabaseName` | `databaseRef` | `Database.glue.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:40602` | `apis/cluster/glue/v1beta1/zz_userdefinedfunction_types.go:107` |
-| `AWS::Grafana::Workspace` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:40757` | `config/cluster/grafana/config.go:16` |
-| `AWS::ImageBuilder::Component` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:42558` | `apis/cluster/imagebuilder/v1beta1/zz_component_types.go:144` |
-| `AWS::ImageBuilder::ContainerRecipe` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:42635` | `apis/cluster/imagebuilder/v1beta2/zz_containerrecipe_types.go:270` |
-| `AWS::ImageBuilder::Image` | `DistributionConfigurationArn` | `distributionConfigurationRef` | `DistributionConfiguration.imagebuilder.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:42889` | `apis/cluster/imagebuilder/v1beta2/zz_image_types.go:234` |
-| `AWS::ImageBuilder::Image` | `ImageRecipeArn` | `imageRecipeRef` | `ImageRecipe.imagebuilder.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:42897` | `apis/cluster/imagebuilder/v1beta2/zz_image_types.go:256` |
-| `AWS::ImageBuilder::Image` | `InfrastructureConfigurationArn` | `infrastructureConfigurationRef` | `InfrastructureConfiguration.imagebuilder.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:42905` | `apis/cluster/imagebuilder/v1beta2/zz_image_types.go:278` |
-| `AWS::ImageBuilder::ImagePipeline` | `ImageRecipeArn` | `imageRecipeRef` | `ImageRecipe.imagebuilder.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:43009` | `apis/cluster/imagebuilder/v1beta2/zz_imagepipeline_types.go:276` |
-| `AWS::ImageBuilder::ImagePipeline` | `InfrastructureConfigurationArn` | `infrastructureConfigurationRef` | `InfrastructureConfiguration.imagebuilder.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:43017` | `apis/cluster/imagebuilder/v1beta2/zz_imagepipeline_types.go:298` |
-| `AWS::ImageBuilder::InfrastructureConfiguration` | `InstanceProfileName` | `instanceProfileRef` | `InstanceProfile.iam.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:43272` | `apis/cluster/imagebuilder/v1beta2/zz_infrastructureconfiguration_types.go:195` |
-| `AWS::ImageBuilder::InfrastructureConfiguration` | `SnsTopicArn` | `snsTopicRef` | `Topic.sns.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:43300` | `apis/cluster/imagebuilder/v1beta2/zz_infrastructureconfiguration_types.go:265` |
-| `AWS::ImageBuilder::InfrastructureConfiguration` | `SubnetId` | `subnetRef` | `Subnet.ec2.services.k8s.aws` | `status.subnetID` | `hack/upjet/provider-upjet-aws.json:43308` | `apis/cluster/imagebuilder/v1beta2/zz_infrastructureconfiguration_types.go:278` |
-| `AWS::IoT::Authorizer` | `AuthorizerFunctionArn` | `authorizerFunctionRef` | `Function.lambda.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:43620` | `apis/cluster/iot/v1beta1/zz_authorizer_types.go:91` |
-| `AWS::IoT::Logging` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:43824` | `apis/cluster/iot/v1beta1/zz_loggingoptions_types.go:75` |
-| `AWS::IoT::ProvisioningTemplate` | `ProvisioningRoleArn` | `provisioningRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:43937` | `apis/cluster/iot/v1beta2/zz_provisioningtemplate_types.go:139` |
-| `AWS::IoT::RoleAlias` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:44044` | `apis/cluster/iot/v1beta1/zz_rolealias_types.go:90` |
-| `AWS::IoT::ThingPrincipalAttachment` | `Principal` | `principalRef` | `Certificate.iot.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:44233` | `apis/cluster/iot/v1beta1/zz_thingprincipalattachment_types.go:70` |
-| `AWS::Kendra::DataSource` | `IndexId` | `indexRef` | `Index.kendra.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:45116` | `apis/cluster/kendra/v1beta2/zz_datasource_types.go:427` |
-| `AWS::Kendra::DataSource` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:45124` | `apis/cluster/kendra/v1beta2/zz_datasource_types.go:454` |
-| `AWS::Kendra::Index` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:45274` | `apis/cluster/kendra/v1beta2/zz_index_types.go:250` |
-| `AWS::Kendra::QuerySuggestionsBlockList` | `IndexId` | `indexRef` | `Index.kendra.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:45367` | `apis/cluster/kendra/v1beta2/zz_querysuggestionsblocklist_types.go:109` |
-| `AWS::Kendra::QuerySuggestionsBlockList` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:45375` | `apis/cluster/kendra/v1beta2/zz_querysuggestionsblocklist_types.go:132` |
-| `AWS::Kendra::Thesaurus` | `IndexId` | `indexRef` | `Index.kendra.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:45665` | `apis/cluster/kendra/v1beta2/zz_querysuggestionsblocklist_types.go:109` |
-| `AWS::Kendra::Thesaurus` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:45673` | `apis/cluster/kendra/v1beta2/zz_querysuggestionsblocklist_types.go:132` |
-| `AWS::KinesisAnalyticsV2::Application` | `ServiceExecutionRole` | `serviceExecutionRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:46036` | `config/cluster/kinesisanalyticsv2/config.go:20` |
-| `AWS::LakeFormation::Resource` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:46979` | `apis/cluster/lakeformation/v1beta1/zz_resource_types.go:96` |
-| `AWS::Lex::ResourcePolicy` | `ResourceArn` | `resourceRef` | `Table.dynamodb.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:48474` | `config/cluster/dynamodb/config.go:49` |
-| `AWS::Location::GeofenceCollection` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:49399` | `apis/cluster/location/v1beta1/zz_geofencecollection_types.go:78` |
-| `AWS::Location::Tracker` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:49584` | `apis/cluster/location/v1beta1/zz_tracker_types.go:85` |
-| `AWS::Location::TrackerConsumer` | `TrackerName` | `trackerRef` | `Tracker.location.cloudcontrol.aws.hfl.dev` | `spec.trackerName` | `hack/upjet/provider-upjet-aws.json:49649` | `apis/cluster/location/v1beta1/zz_trackerassociation_types.go:83` |
-| `AWS::MediaLive::Input` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:51231` | `apis/cluster/medialive/v1beta2/zz_input_types.go:208` |
-| `AWS::Neptune::EventSubscription` | `SnsTopicArn` | `snsTopicRef` | `Topic.sns.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:54593` | `apis/cluster/neptune/v1beta1/zz_eventsubscription_types.go:121` |
-| `AWS::NetworkMonitor::Probe` | `SourceArn` | `sourceRef` | `Subnet.ec2.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:56685` | `config/cluster/networkmonitor/config.go:19` |
-| `AWS::Oam::Link` | `SinkIdentifier` | `sinkIdentifierRef` | `Sink.oam.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:56774` | `apis/cluster/oam/v1beta1/zz_link_types.go:141` |
-| `AWS::OpenSearchServerless::VpcEndpoint` | `VpcId` | `vpcRef` | `VPC.ec2.services.k8s.aws` | `status.vpcID` | `hack/upjet/provider-upjet-aws.json:57742` | `apis/cluster/opensearchserverless/v1beta1/zz_vpcendpoint_types.go:146` |
-| `AWS::OSIS::Pipeline` | `PipelineRoleArn` | `pipelineRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:58179` | `apis/cluster/osis/v1beta1/zz_pipeline_types.go:221` |
-| `AWS::QLDB::Stream` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:59141` | `apis/cluster/qldb/v1beta2/zz_stream_types.go:186` |
-| `AWS::RedshiftServerless::Namespace` | `DefaultIamRoleArn` | `defaultIamRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:60592` | `apis/cluster/redshiftserverless/v1beta1/zz_redshiftserverlessnamespace_types.go:174` |
-| `AWS::RedshiftServerless::Namespace` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:60607` | `apis/cluster/redshiftserverless/v1beta1/zz_redshiftserverlessnamespace_types.go:203` |
-| `AWS::SageMaker::DeviceFleet` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:66961` | `apis/cluster/sagemaker/v1beta2/zz_devicefleet_types.go:103` |
-| `AWS::SageMaker::MlflowTrackingServer` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:67785` | `apis/cluster/sagemaker/v1beta1/zz_mlflowtrackingserver_types.go:116` |
-| `AWS::ServiceCatalog::LaunchNotificationConstraint` | `PortfolioId` | `portfolioRef` | `Portfolio.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:69552` | `apis/cluster/servicecatalog/v1beta1/zz_constraint_types.go:108` |
-| `AWS::ServiceCatalog::LaunchNotificationConstraint` | `ProductId` | `productRef` | `CloudFormationProduct.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:69560` | `apis/cluster/servicecatalog/v1beta1/zz_constraint_types.go:122` |
-| `AWS::ServiceCatalog::LaunchTemplateConstraint` | `PortfolioId` | `portfolioRef` | `Portfolio.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:69644` | `apis/cluster/servicecatalog/v1beta1/zz_constraint_types.go:108` |
-| `AWS::ServiceCatalog::LaunchTemplateConstraint` | `ProductId` | `productRef` | `CloudFormationProduct.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:69652` | `apis/cluster/servicecatalog/v1beta1/zz_constraint_types.go:122` |
-| `AWS::ServiceCatalog::PortfolioPrincipalAssociation` | `PortfolioId` | `portfolioRef` | `Portfolio.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:69788` | `config/cluster/servicecatalog/config.go:48` |
-| `AWS::ServiceCatalog::PortfolioPrincipalAssociation` | `PrincipalARN` | `principalRef` | `User.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:69795` | `config/cluster/servicecatalog/config.go:51` |
-| `AWS::ServiceCatalog::PortfolioProductAssociation` | `PortfolioId` | `portfolioRef` | `Portfolio.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:69886` | `config/cluster/servicecatalog/config.go:42` |
-| `AWS::ServiceCatalog::PortfolioProductAssociation` | `ProductId` | `productRef` | `CloudFormationProduct.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:69893` | `config/cluster/servicecatalog/config.go:39` |
-| `AWS::ServiceCatalog::PortfolioShare` | `PortfolioId` | `portfolioRef` | `Portfolio.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:69981` | `apis/cluster/servicecatalog/v1beta1/zz_portfolioshare_types.go:93` |
-| `AWS::ServiceCatalog::ResourceUpdateConstraint` | `PortfolioId` | `portfolioRef` | `Portfolio.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:70054` | `apis/cluster/servicecatalog/v1beta1/zz_constraint_types.go:108` |
-| `AWS::ServiceCatalog::ResourceUpdateConstraint` | `ProductId` | `productRef` | `CloudFormationProduct.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:70062` | `apis/cluster/servicecatalog/v1beta1/zz_constraint_types.go:122` |
-| `AWS::ServiceCatalog::TagOptionAssociation` | `ResourceId` | `resourceRef` | `CloudFormationProduct.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:70278` | `config/cluster/servicecatalog/config.go:30` |
-| `AWS::ServiceCatalog::TagOptionAssociation` | `TagOptionId` | `tagOptionRef` | `TagOption.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:70285` | `config/cluster/servicecatalog/config.go:33` |
-| `AWS::ServiceDiscovery::PrivateDnsNamespace` | `Vpc` | `vpcRef` | `VPC.ec2.services.k8s.aws` | `status.vpcID` | `hack/upjet/provider-upjet-aws.json:70425` | `config/cluster/servicediscovery/config.go:12` |
-| `AWS::SES::ConfigurationSetEventDestination` | `ConfigurationSetName` | `configurationSetRef` | `ConfigurationSet.ses.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:70863` | `apis/cluster/sesv2/v1beta2/zz_configurationseteventdestination_types.go:80` |
-| `AWS::Shield::Protection` | `ResourceArn` | `resourceRef` | `Distribution.cloudfront.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:71468` | `config/cluster/shield/config.go:16` |
-| `AWS::Transfer::Connector` | `AccessRole` | `accessRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:74184` | `apis/cluster/transfer/v1beta2/zz_connector_types.go:192` |
-| `AWS::Transfer::Server` | `Certificate` | `certificateRef` | `Certificate.acm.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:74316` | `apis/cluster/transfer/v1beta2/zz_server_types.go:482` |
-| `AWS::Transfer::Server` | `LoggingRole` | `loggingRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:74364` | `apis/cluster/transfer/v1beta2/zz_server_types.go:556` |
-| `AWS::Transfer::User` | `Role` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:74458` | `config/cluster/transfer/config.go:19` |
-| `AWS::VpcLattice::AccessLogSubscription` | `DestinationArn` | `destinationRef` | `Bucket.s3.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:74682` | `apis/cluster/vpclattice/v1beta1/zz_accesslogsubscription_types.go:90` |
-| `AWS::VpcLattice::AuthPolicy` | `ResourceIdentifier` | `resourceIdentifierRef` | `Service.vpclattice.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:74764` | `apis/cluster/vpclattice/v1beta1/zz_authpolicy_types.go:72` |
-| `AWS::VpcLattice::ServiceNetworkVpcAssociation` | `VpcIdentifier` | `vpcIdentifierRef` | `VPC.ec2.services.k8s.aws` | `status.vpcID` | `hack/upjet/provider-upjet-aws.json:75891` | `apis/cluster/vpclattice/v1beta1/zz_servicenetworkvpcassociation_types.go:196` |
-| `AWS::NetworkManager::TransitGatewayRegistration` | `TransitGatewayArn` | `transitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:56451` | `apis/cluster/networkmanager/v1beta1/zz_transitgatewayregistration_types.go:50` |
-| `AWS::NetworkManager::VpcAttachment` | `VpcArn` | `vpcRef` | `VPC.ec2.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:56544` | `apis/cluster/networkmanager/v1beta2/zz_vpcattachment_types.go:221` |
+| `AWS::NetworkFirewall::LoggingConfiguration` | `FirewallArn` | `firewallRef` | `Firewall.networkfirewall.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:60281` | `apis/cluster/networkfirewall/v1beta2/zz_loggingconfiguration_types.go:128` |
+| `AWS::WAFv2::LoggingConfiguration` | `ResourceArn` | `resourceRef` | `WebACL.wafv2.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:81925` | `apis/cluster/wafv2/v1beta1/zz_webaclloggingconfiguration_types.go:334` |
+| `AWS::RAM::PrincipalAssociation` | `ResourceShareArn` | `resourceShareRef` | `ResourceShare.ram.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:63488` | `apis/cluster/ram/v1beta1/zz_principalassociation_types.go:86` |
+| `AWS::RAM::ResourceAssociation` | `ResourceShareArn` | `resourceShareRef` | `ResourceShare.ram.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:63565` | `apis/cluster/ram/v1beta1/zz_resourceassociation_types.go:66` |
+| `AWS::Route53::TrafficPolicyInstance` | `HostedZoneId` | `hostedZoneRef` | `HostedZone.route53.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:68900` | `config/cluster/route53/config.go:17` |
+| `AWS::Route53Profiles::ProfileAssociation` | `ProfileId` | `profileRef` | `Profile.route53profiles.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:67108` | `apis/cluster/route53profiles/v1beta1/zz_association_types.go:99` |
+| `AWS::Route53Profiles::ProfileAssociation` | `ResourceId` | `resourceRef` | `VPC.ec2.services.k8s.aws` | `status.vpcID` | `hack/upjet/provider-upjet-aws.json:67116` | `apis/cluster/route53profiles/v1beta1/zz_association_types.go:118` |
+| `AWS::Route53Profiles::ProfileResourceAssociation` | `ProfileId` | `profileRef` | `Profile.route53profiles.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:67203` | `apis/cluster/route53profiles/v1beta1/zz_resourceassociation_types.go:85` |
+| `AWS::EC2::GatewayRouteTableAssociation` | `RouteTableId` | `routeTableRef` | `RouteTable.ec2.services.k8s.aws` | `status.routeTableID` | `hack/upjet/provider-upjet-aws.json:27846` | `config/cluster/ec2/config.go:323` |
+| `AWS::EC2::GatewayRouteTableAssociation` | `GatewayId` | `gatewayRef` | `InternetGateway.ec2.services.k8s.aws` | `status.internetGatewayID` | `hack/upjet/provider-upjet-aws.json:27925` | `apis/cluster/ec2/v1beta1/zz_routetableassociation_types.go:81` |
+| `AWS::EC2::IPAMPool` | `IpamScopeId` | `ipamScopeRef` | `IPAMScope.ec2.cloudcontrol.aws.hfl.dev` | `status.ipamScopeId` | `hack/upjet/provider-upjet-aws.json:28127` | `config/cluster/ec2/config.go:421` |
+| `AWS::EC2::IPAMPool` | `SourceIpamPoolId` | `sourceIpamPoolRef` | `IPAMPool.ec2.cloudcontrol.aws.hfl.dev` | `status.ipamPoolId` | `hack/upjet/provider-upjet-aws.json:28134` | `apis/cluster/ec2/v1beta1/zz_vpcipampool_types.go:306` |
+| `AWS::EC2::IPAMPoolCidr` | `IpamPoolId` | `ipamPoolRef` | `IPAMPool.ec2.cloudcontrol.aws.hfl.dev` | `status.ipamPoolId` | `hack/upjet/provider-upjet-aws.json:28225` | `apis/cluster/ec2/v1beta2/zz_vpcipampoolcidr_types.go:109` |
+| `AWS::EC2::IPAMScope` | `IpamId` | `ipamRef` | `IPAM.ec2.cloudcontrol.aws.hfl.dev` | `status.ipamId` | `hack/upjet/provider-upjet-aws.json:28322` | `config/cluster/ec2/config.go:427` |
+| `AWS::EC2::NetworkInsightsAnalysis` | `NetworkInsightsPathId` | `networkInsightsPathRef` | `NetworkInsightsPath.ec2.cloudcontrol.aws.hfl.dev` | `status.networkInsightsPathId` | `hack/upjet/provider-upjet-aws.json:29721` | `apis/cluster/ec2/v1beta1/zz_networkinsightsanalysis_types.go:836` |
+| `AWS::EC2::NetworkInterface` | `SubnetId` | `subnetRef` | `Subnet.ec2.services.k8s.aws` | `status.subnetID` | `hack/upjet/provider-upjet-aws.json:29889` | `config/cluster/ec2/config.go:183` |
+| `AWS::EC2::NetworkInterfaceAttachment` | `InstanceId` | `instanceRef` | `Instance.ec2.services.k8s.aws` | `status.instanceID` | `hack/upjet/provider-upjet-aws.json:29991` | `apis/cluster/ec2/v1beta1/zz_networkinterfaceattachment_types.go:88` |
+| `AWS::EC2::NetworkInterfaceAttachment` | `NetworkInterfaceId` | `networkInterfaceRef` | `NetworkInterface.ec2.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:29999` | `apis/cluster/ec2/v1beta1/zz_networkinterfaceattachment_types.go:106` |
+| `AWS::EC2::SubnetCidrReservation` | `SubnetId` | `subnetRef` | `Subnet.ec2.services.k8s.aws` | `status.subnetID` | `hack/upjet/provider-upjet-aws.json:31713` | `apis/cluster/ec2/v1beta1/zz_subnetcidrreservation_types.go:87` |
+| `AWS::EC2::TrafficMirrorFilterRule` | `TrafficMirrorFilterId` | `trafficMirrorFilterRef` | `TrafficMirrorFilter.ec2.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:32016` | `apis/cluster/ec2/v1beta2/zz_trafficmirrorfilterrule_types.go:207` |
+| `AWS::EC2::TransitGatewayConnectPeer` | `TransitGatewayAttachmentId` | `transitGatewayAttachmentRef` | `TransitGatewayConnect.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayAttachmentId` | `hack/upjet/provider-upjet-aws.json:32320` | `apis/cluster/ec2/v1beta1/zz_transitgatewayconnectpeer_types.go:126` |
+| `AWS::EC2::TransitGatewayMulticastDomain` | `TransitGatewayId` | `transitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.transitGatewayID` | `hack/upjet/provider-upjet-aws.json:32402` | `config/cluster/ec2/config.go:384` |
+| `AWS::EC2::TransitGatewayMulticastDomainAssociation` | `SubnetId` | `subnetRef` | `Subnet.ec2.services.k8s.aws` | `status.subnetID` | `hack/upjet/provider-upjet-aws.json:32483` | `apis/cluster/ec2/v1beta1/zz_transitgatewaymulticastdomainassociation_types.go:86` |
+| `AWS::EC2::TransitGatewayMulticastDomainAssociation` | `TransitGatewayAttachmentId` | `transitGatewayAttachmentRef` | `TransitGatewayVPCAttachment.ec2.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:32490` | `apis/cluster/ec2/v1beta1/zz_transitgatewaymulticastdomainassociation_types.go:100` |
+| `AWS::EC2::TransitGatewayMulticastDomainAssociation` | `TransitGatewayMulticastDomainId` | `transitGatewayMulticastDomainRef` | `TransitGatewayMulticastDomain.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayMulticastDomainId` | `hack/upjet/provider-upjet-aws.json:32498` | `apis/cluster/ec2/v1beta1/zz_transitgatewaymulticastdomainassociation_types.go:114` |
+| `AWS::EC2::TransitGatewayMulticastGroupMember` | `NetworkInterfaceId` | `networkInterfaceRef` | `NetworkInterface.ec2.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:32577` | `apis/cluster/ec2/v1beta1/zz_transitgatewaymulticastgroupmember_types.go:77` |
+| `AWS::EC2::TransitGatewayMulticastGroupMember` | `TransitGatewayMulticastDomainId` | `transitGatewayMulticastDomainRef` | `TransitGatewayMulticastDomain.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayMulticastDomainId` | `hack/upjet/provider-upjet-aws.json:32585` | `apis/cluster/ec2/v1beta1/zz_transitgatewaymulticastgroupmember_types.go:96` |
+| `AWS::EC2::TransitGatewayMulticastGroupSource` | `NetworkInterfaceId` | `networkInterfaceRef` | `NetworkInterface.ec2.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:32657` | `apis/cluster/ec2/v1beta1/zz_transitgatewaymulticastgroupsource_types.go:77` |
+| `AWS::EC2::TransitGatewayMulticastGroupSource` | `TransitGatewayMulticastDomainId` | `transitGatewayMulticastDomainRef` | `TransitGatewayMulticastDomain.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayMulticastDomainId` | `hack/upjet/provider-upjet-aws.json:32665` | `apis/cluster/ec2/v1beta1/zz_transitgatewaymulticastgroupsource_types.go:96` |
+| `AWS::EC2::TransitGatewayPolicyTable` | `TransitGatewayId` | `transitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.transitGatewayID` | `hack/upjet/provider-upjet-aws.json:32898` | `apis/cluster/ec2/v1beta1/zz_transitgatewaypolicytable_types.go:79` |
+| `AWS::EC2::VerifiedAccessEndpoint` | `DomainCertificateArn` | `domainCertificateRef` | `Certificate.acm.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:34668` | `apis/cluster/verifiedaccess/v1beta1/zz_endpoint_types.go:278` |
+| `AWS::EC2::VerifiedAccessEndpoint` | `VerifiedAccessGroupId` | `verifiedAccessGroupRef` | `VerifiedAccessGroup.ec2.cloudcontrol.aws.hfl.dev` | `status.verifiedAccessGroupId` | `hack/upjet/provider-upjet-aws.json:34706` | `apis/cluster/verifiedaccess/v1beta1/zz_endpoint_types.go:346` |
+| `AWS::EC2::VerifiedAccessGroup` | `VerifiedAccessInstanceId` | `verifiedAccessInstanceRef` | `VerifiedAccessInstance.ec2.cloudcontrol.aws.hfl.dev` | `status.verifiedAccessInstanceId` | `hack/upjet/provider-upjet-aws.json:34840` | `apis/cluster/verifiedaccess/v1beta1/zz_group_types.go:119` |
+| `AWS::EC2::VPCEndpointConnectionNotification` | `ConnectionNotificationArn` | `connectionNotificationRef` | `Topic.sns.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:34023` | `apis/cluster/ec2/v1beta1/zz_vpcendpointconnectionnotification_types.go:92` |
+| `AWS::Logs::Destination` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:55252` | `apis/cluster/cloudwatchlogs/v1beta1/zz_destination_types.go:86` |
+| `AWS::Logs::SubscriptionFilter` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:55710` | `apis/cluster/cloudwatchlogs/v1beta1/zz_subscriptionfilter_types.go:148` |
+| `AWS::ApiGatewayV2::IntegrationResponse` | `ApiId` | `apiRef` | `API.apigatewayv2.services.k8s.aws` | `status.apiID` | `hack/upjet/provider-upjet-aws.json:1781` | `config/cluster/apigatewayv2/config.go:60` |
+| `AWS::ApiGatewayV2::IntegrationResponse` | `IntegrationId` | `integrationRef` | `Integration.apigatewayv2.services.k8s.aws` | `status.integrationID` | `hack/upjet/provider-upjet-aws.json:1788` | `config/cluster/apigatewayv2/config.go:63` |
+| `AWS::ApiGatewayV2::Model` | `ApiId` | `apiRef` | `API.apigatewayv2.services.k8s.aws` | `status.apiID` | `hack/upjet/provider-upjet-aws.json:1842` | `config/cluster/apigatewayv2/config.go:68` |
+| `AWS::ApiGatewayV2::RouteResponse` | `ApiId` | `apiRef` | `API.apigatewayv2.services.k8s.aws` | `status.apiID` | `hack/upjet/provider-upjet-aws.json:1968` | `config/cluster/apigatewayv2/config.go:85` |
+| `AWS::ApiGatewayV2::RouteResponse` | `RouteId` | `routeRef` | `Route.apigatewayv2.services.k8s.aws` | `status.routeID` | `hack/upjet/provider-upjet-aws.json:1975` | `config/cluster/apigatewayv2/config.go:88` |
+| `AWS::AutoScaling::LifecycleHook` | `AutoScalingGroupName` | `autoScalingGroupRef` | `AutoScalingGroup.autoscaling.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:9443` | `apis/cluster/autoscaling/v1beta1/zz_lifecyclehook_types.go:82` |
+| `AWS::AutoScaling::LifecycleHook` | `RoleARN` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:9450` | `apis/cluster/autoscaling/v1beta1/zz_lifecyclehook_types.go:121` |
+| `AWS::CloudFront::MonitoringSubscription` | `DistributionId` | `distributionRef` | `Distribution.cloudfront.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:16772` | `apis/cluster/cloudfront/v1beta2/zz_monitoringsubscription_types.go:72` |
+| `AWS::CodeDeploy::DeploymentGroup` | `ServiceRoleArn` | `serviceRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:18745` | `apis/cluster/deploy/v1beta2/zz_deploymentgroup_types.go:341` |
+| `AWS::EventSchemas::Discoverer` | `SourceArn` | `sourceRef` | `EventBus.eventbridge.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:40475` | `apis/cluster/schemas/v1beta1/zz_discoverer_types.go:81` |
+| `AWS::Lambda::NetworkConnector` | `OperatorRole` | `operatorRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:53398` | `config/cluster/lambdacore/config.go:26` |
+| `AWS::Logs::LogStream` | `LogGroupName` | `logGroupRef` | `LogGroup.cloudwatchlogs.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:55416` | `apis/cluster/cloudwatchlogs/v1beta1/zz_stream_types.go:57` |
+| `AWS::MSK::BatchScramSecret` | `ClusterArn` | `clusterRef` | `Cluster.kafka.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:57413` | `apis/cluster/kafka/v1beta1/zz_scramsecretassociation_types.go:70` |
+| `AWS::MSK::ClusterPolicy` | `ClusterArn` | `clusterRef` | `Cluster.kafka.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:58176` | `apis/cluster/kafka/v1beta1/zz_clusterpolicy_types.go:47` |
+| `AWS::SSM::MaintenanceWindowTarget` | `WindowId` | `windowRef` | `MaintenanceWindow.ssm.cloudcontrol.aws.hfl.dev` | `status.windowId` | `hack/upjet/provider-upjet-aws.json:77563` | `apis/cluster/ssm/v1beta1/zz_maintenancewindowtarget_types.go:109` |
+| `AWS::SSM::MaintenanceWindowTask` | `ServiceRoleArn` | `serviceRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:77656` | `apis/cluster/ssm/v1beta2/zz_maintenancewindowtask_types.go:266` |
+| `AWS::SSM::MaintenanceWindowTask` | `TaskArn` | `taskRef` | `Function.lambda.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:77672` | `apis/cluster/ssm/v1beta2/zz_maintenancewindowtask_types.go:284` |
+| `AWS::SSM::MaintenanceWindowTask` | `WindowId` | `windowRef` | `MaintenanceWindow.ssm.cloudcontrol.aws.hfl.dev` | `status.windowId` | `hack/upjet/provider-upjet-aws.json:77712` | `apis/cluster/ssm/v1beta2/zz_maintenancewindowtask_types.go:306` |
+| `AWS::S3Tables::TablePolicy` | `TableARN` | `tableRef` | `Table.s3tables.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:69988` | `apis/cluster/s3tables/v1beta1/zz_tablereplication_types.go:136` |
+| `AWS::MSK::Replicator` | `ServiceExecutionRoleArn` | `serviceExecutionRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:58387` | `apis/cluster/kafka/v1beta1/zz_replicator_types.go:758` |
+| `AWS::Amplify::App` | `ComputeRoleArn` | `computeRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:892` | `apis/cluster/amplify/v1beta2/zz_app_types.go:222` |
+| `AWS::ApiGateway::Account` | `CloudWatchRoleArn` | `cloudWatchRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:2330` | `apis/cluster/apigateway/v1beta1/zz_account_types.go:60` |
+| `AWS::ApiGateway::DocumentationPart` | `RestApiId` | `restApiRef` | `RestAPI.apigateway.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:2724` | `apis/cluster/apigateway/v1beta2/zz_documentationpart_types.go:79` |
+| `AWS::ApiGateway::DocumentationVersion` | `RestApiId` | `restApiRef` | `RestAPI.apigateway.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:2783` | `apis/cluster/apigateway/v1beta1/zz_documentationversion_types.go:71` |
+| `AWS::ApiGateway::GatewayResponse` | `RestApiId` | `restApiRef` | `RestAPI.apigateway.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:2998` | `apis/cluster/apigateway/v1beta1/zz_gatewayresponse_types.go:96` |
+| `AWS::ApiGateway::RequestValidator` | `RestApiId` | `restApiRef` | `RestAPI.apigateway.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:3395` | `apis/cluster/apigateway/v1beta1/zz_requestvalidator_types.go:78` |
+| `AWS::ApiGateway::UsagePlanKey` | `KeyId` | `keyRef` | `APIKey.apigateway.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:3852` | `apis/cluster/apigateway/v1beta1/zz_usageplankey_types.go:79` |
+| `AWS::ApiGateway::UsagePlanKey` | `UsagePlanId` | `usagePlanRef` | `UsagePlan.apigateway.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:3860` | `apis/cluster/apigateway/v1beta1/zz_usageplankey_types.go:102` |
+| `AWS::AppConfig::ConfigurationProfile` | `ApplicationId` | `applicationRef` | `Application.appconfig.cloudcontrol.aws.hfl.dev` | `status.applicationId` | `hack/upjet/provider-upjet-aws.json:4079` | `apis/cluster/appconfig/v1beta1/zz_configurationprofile_types.go:121` |
+| `AWS::AppConfig::ConfigurationProfile` | `RetrievalRoleArn` | `retrievalRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:4087` | `apis/cluster/appconfig/v1beta1/zz_configurationprofile_types.go:156` |
+| `AWS::AppConfig::Deployment` | `ApplicationId` | `applicationRef` | `Application.appconfig.cloudcontrol.aws.hfl.dev` | `status.applicationId` | `hack/upjet/provider-upjet-aws.json:4174` | `apis/cluster/appconfig/v1beta1/zz_deployment_types.go:161` |
+| `AWS::AppConfig::Deployment` | `DeploymentStrategyId` | `deploymentStrategyRef` | `DeploymentStrategy.appconfig.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:4198` | `apis/cluster/appconfig/v1beta1/zz_deployment_types.go:203` |
+| `AWS::AppConfig::Deployment` | `KmsKeyIdentifier` | `kmsKeyIdentifierRef` | `Key.kms.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:4214` | `apis/cluster/appconfig/v1beta1/zz_deployment_types.go:235` |
+| `AWS::AppConfig::Environment` | `ApplicationId` | `applicationRef` | `Application.appconfig.cloudcontrol.aws.hfl.dev` | `status.applicationId` | `hack/upjet/provider-upjet-aws.json:4390` | `apis/cluster/appconfig/v1beta1/zz_environment_types.go:90` |
+| `AWS::AppConfig::HostedConfigurationVersion` | `ApplicationId` | `applicationRef` | `Application.appconfig.cloudcontrol.aws.hfl.dev` | `status.applicationId` | `hack/upjet/provider-upjet-aws.json:4711` | `apis/cluster/appconfig/v1beta1/zz_hostedconfigurationversion_types.go:94` |
+| `AWS::AppStream::Fleet` | `IamRoleArn` | `iamRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:6845` | `apis/cluster/appstream/v1beta2/zz_fleet_types.go:262` |
+| `AWS::AppStream::ImageBuilder` | `IamRoleArn` | `iamRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:7026` | `apis/cluster/appstream/v1beta2/zz_imagebuilder_types.go:211` |
+| `AWS::AppSync::DataSource` | `ServiceRoleArn` | `serviceRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:7764` | `apis/cluster/appsync/v1beta2/zz_datasource_types.go:219` |
+| `AWS::AppSync::GraphQLApi` | `MergedApiExecutionRoleArn` | `mergedApiExecutionRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:8049` | `apis/cluster/appsync/v1beta2/zz_graphqlapi_types.go:364` |
+| `AWS::Batch::ComputeEnvironment` | `ServiceRole` | `serviceRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:10481` | `apis/cluster/batch/v1beta1/zz_computeenvironment_types.go:117` |
+| `AWS::Batch::JobQueue` | `SchedulingPolicyArn` | `schedulingPolicyRef` | `SchedulingPolicy.batch.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:10685` | `apis/cluster/batch/v1beta1/zz_jobqueue_types.go:155` |
+| `AWS::Bedrock::Guardrail` | `KmsKeyArn` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:13836` | `config/cluster/bedrock/config.go:89` |
+| `AWS::Bedrock::Prompt` | `CustomerEncryptionKeyArn` | `customerEncryptionKeyRef` | `Key.kms.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:14325` | `config/cluster/bedrockagent/config.go:284` |
+| `AWS::BedrockAgentCore::OnlineEvaluationConfig` | `EvaluationExecutionRoleArn` | `evaluationExecutionRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:12621` | `apis/cluster/bedrockagentcore/v1beta1/zz_onlineevaluationconfig_types.go:281` |
+| `AWS::Budgets::BudgetsAction` | `ExecutionRoleArn` | `executionRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:14539` | `apis/cluster/budgets/v1beta2/zz_budgetaction_types.go:187` |
+| `AWS::Cloud9::EnvironmentEC2` | `SubnetId` | `subnetRef` | `Subnet.ec2.services.k8s.aws` | `status.subnetID` | `hack/upjet/provider-upjet-aws.json:15229` | `apis/cluster/cloud9/v1beta1/zz_environmentec2_types.go:142` |
+| `AWS::CloudFormation::StackSet` | `AdministrationRoleARN` | `administrationRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:15424` | `apis/cluster/cloudformation/v1beta2/zz_stackset_types.go:266` |
+| `AWS::CodeBuild::Project` | `ServiceRole` | `serviceRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:18212` | `apis/cluster/codebuild/v1beta1/zz_project_types.go:1077` |
+| `AWS::CodeCommit::Repository` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:18539` | `apis/cluster/codecommit/v1beta1/zz_repository_types.go:92` |
+| `AWS::CodePipeline::Pipeline` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:19166` | `apis/cluster/codepipeline/v1beta2/zz_codepipeline_types.go:403` |
+| `AWS::CodeStarNotifications::NotificationRule` | `Resource` | `resourceRef` | `Repository.codecommit.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:19425` | `apis/cluster/codestarnotifications/v1beta1/zz_notificationrule_types.go:119` |
+| `AWS::Cognito::IdentityPoolPrincipalTag` | `IdentityPoolId` | `identityPoolRef` | `IdentityPool.cognito.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:19593` | `apis/cluster/cognitoidentity/v1beta1/zz_cognitoidentitypoolproviderprincipaltag_types.go:79` |
+| `AWS::Cognito::IdentityPoolRoleAttachment` | `IdentityPoolId` | `identityPoolRef` | `IdentityPool.cognito.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:19687` | `apis/cluster/cognitoidentity/v1beta1/zz_poolrolesattachment_types.go:134` |
+| `AWS::Cognito::LogDeliveryConfiguration` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:19835` | `apis/cluster/cognitoidp/v1beta1/zz_logdeliveryconfiguration_types.go:201` |
+| `AWS::Cognito::UserPoolDomain` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:20330` | `config/cluster/cognitoidp/config.go:21` |
+| `AWS::Cognito::UserPoolGroup` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:20386` | `apis/cluster/cognitoidp/v1beta1/zz_usergroup_types.go:100` |
+| `AWS::Cognito::UserPoolGroup` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:20394` | `config/cluster/cognitoidp/config.go:26` |
+| `AWS::Cognito::UserPoolIdentityProvider` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:20478` | `config/cluster/cognitoidp/config.go:36` |
+| `AWS::Cognito::UserPoolRiskConfigurationAttachment` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:20642` | `apis/cluster/cognitoidp/v1beta2/zz_riskconfiguration_types.go:488` |
+| `AWS::Cognito::UserPoolUICustomizationAttachment` | `ClientId` | `clientRef` | `UserPoolClient.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:20744` | `config/cluster/cognitoidp/config.go:41` |
+| `AWS::Cognito::UserPoolUICustomizationAttachment` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:20751` | `config/cluster/cognitoidp/config.go:44` |
+| `AWS::Cognito::UserPoolUser` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:20835` | `apis/cluster/cognitoidp/v1beta1/zz_user_types.go:148` |
+| `AWS::Cognito::UserPoolUserToGroupAttachment` | `UserPoolId` | `userPoolRef` | `UserPool.cognitoidentityprovider.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:20912` | `apis/cluster/cognitoidp/v1beta1/zz_useringroup_types.go:100` |
+| `AWS::Connect::PhoneNumber` | `TargetArn` | `targetRef` | `Instance.connect.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:22365` | `apis/cluster/connect/v1beta1/zz_phonenumber_types.go:118` |
+| `AWS::CUR::ReportDefinition` | `S3Bucket` | `s3BucketRef` | `Bucket.s3.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:23368` | `config/cluster/cur/config.go:14` |
+| `AWS::DataSync::LocationS3` | `S3BucketArn` | `s3BucketRef` | `Bucket.s3.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:23750` | `apis/cluster/datasync/v1beta2/zz_locations3_types.go:104` |
+| `AWS::DataSync::Task` | `CloudWatchLogGroupArn` | `cloudWatchLogGroupRef` | `LogGroup.cloudwatchlogs.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:23861` | `config/cluster/datasync/config.go:22` |
+| `AWS::DAX::Cluster` | `IAMRoleARN` | `iamRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:23976` | `apis/cluster/dax/v1beta2/zz_cluster_types.go:211` |
+| `AWS::DLM::LifecyclePolicy` | `ExecutionRoleArn` | `executionRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:24976` | `apis/cluster/dlm/v1beta2/zz_lifecyclepolicy_types.go:582` |
+| `AWS::DocDB::EventSubscription` | `SnsTopicArn` | `snsTopicRef` | `Topic.sns.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:26083` | `apis/cluster/docdb/v1beta1/zz_eventsubscription_types.go:121` |
+| `AWS::FIS::ExperimentTemplate` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:41346` | `apis/cluster/fis/v1beta2/zz_experimenttemplate_types.go:356` |
+| `AWS::GameLift::Fleet` | `BuildId` | `buildRef` | `Build.gamelift.cloudcontrol.aws.hfl.dev` | `status.buildId` | `hack/upjet/provider-upjet-aws.json:42706` | `config/cluster/gamelift/config.go:26` |
+| `AWS::GameLift::Fleet` | `InstanceRoleARN` | `instanceRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:42713` | `apis/cluster/gamelift/v1beta2/zz_fleet_types.go:260` |
+| `AWS::GameLift::GameServerGroup` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:42847` | `config/cluster/gamelift/config.go:34` |
+| `AWS::GameLift::GameSessionQueue` | `NotificationTarget` | `notificationTargetRef` | `Topic.sns.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:42895` | `config/cluster/gamelift/config.go:45` |
+| `AWS::Glue::Crawler` | `DatabaseName` | `databaseRef` | `Database.glue.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:43535` | `apis/cluster/glue/v1beta2/zz_crawler_types.go:295` |
+| `AWS::Glue::Crawler` | `Role` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:43556` | `config/cluster/glue/config.go:62` |
+| `AWS::Glue::Table` | `DatabaseName` | `databaseRef` | `Database.glue.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:44364` | `apis/cluster/glue/v1beta2/zz_catalogtable_types.go:127` |
+| `AWS::Glue::TableOptimizer` | `DatabaseName` | `databaseRef` | `Database.glue.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:44607` | `apis/cluster/glue/v1beta1/zz_catalogtableoptimizer_types.go:65` |
+| `AWS::Glue::UserDefinedFunction` | `DatabaseName` | `databaseRef` | `Database.glue.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:44895` | `apis/cluster/glue/v1beta1/zz_userdefinedfunction_types.go:107` |
+| `AWS::Grafana::Workspace` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:45050` | `config/cluster/grafana/config.go:16` |
+| `AWS::ImageBuilder::Component` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:46855` | `apis/cluster/imagebuilder/v1beta1/zz_component_types.go:144` |
+| `AWS::ImageBuilder::ContainerRecipe` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:46932` | `apis/cluster/imagebuilder/v1beta2/zz_containerrecipe_types.go:270` |
+| `AWS::ImageBuilder::Image` | `DistributionConfigurationArn` | `distributionConfigurationRef` | `DistributionConfiguration.imagebuilder.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:47186` | `apis/cluster/imagebuilder/v1beta2/zz_image_types.go:234` |
+| `AWS::ImageBuilder::Image` | `ImageRecipeArn` | `imageRecipeRef` | `ImageRecipe.imagebuilder.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:47194` | `apis/cluster/imagebuilder/v1beta2/zz_image_types.go:256` |
+| `AWS::ImageBuilder::Image` | `InfrastructureConfigurationArn` | `infrastructureConfigurationRef` | `InfrastructureConfiguration.imagebuilder.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:47202` | `apis/cluster/imagebuilder/v1beta2/zz_image_types.go:278` |
+| `AWS::ImageBuilder::ImagePipeline` | `ImageRecipeArn` | `imageRecipeRef` | `ImageRecipe.imagebuilder.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:47306` | `apis/cluster/imagebuilder/v1beta2/zz_imagepipeline_types.go:276` |
+| `AWS::ImageBuilder::ImagePipeline` | `InfrastructureConfigurationArn` | `infrastructureConfigurationRef` | `InfrastructureConfiguration.imagebuilder.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:47314` | `apis/cluster/imagebuilder/v1beta2/zz_imagepipeline_types.go:298` |
+| `AWS::ImageBuilder::InfrastructureConfiguration` | `InstanceProfileName` | `instanceProfileRef` | `InstanceProfile.iam.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:47569` | `apis/cluster/imagebuilder/v1beta2/zz_infrastructureconfiguration_types.go:195` |
+| `AWS::ImageBuilder::InfrastructureConfiguration` | `SnsTopicArn` | `snsTopicRef` | `Topic.sns.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:47597` | `apis/cluster/imagebuilder/v1beta2/zz_infrastructureconfiguration_types.go:265` |
+| `AWS::ImageBuilder::InfrastructureConfiguration` | `SubnetId` | `subnetRef` | `Subnet.ec2.services.k8s.aws` | `status.subnetID` | `hack/upjet/provider-upjet-aws.json:47605` | `apis/cluster/imagebuilder/v1beta2/zz_infrastructureconfiguration_types.go:278` |
+| `AWS::IoT::Authorizer` | `AuthorizerFunctionArn` | `authorizerFunctionRef` | `Function.lambda.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:47920` | `apis/cluster/iot/v1beta1/zz_authorizer_types.go:91` |
+| `AWS::IoT::Logging` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:48124` | `apis/cluster/iot/v1beta1/zz_loggingoptions_types.go:75` |
+| `AWS::IoT::ProvisioningTemplate` | `ProvisioningRoleArn` | `provisioningRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:48237` | `apis/cluster/iot/v1beta2/zz_provisioningtemplate_types.go:139` |
+| `AWS::IoT::RoleAlias` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:48344` | `apis/cluster/iot/v1beta1/zz_rolealias_types.go:90` |
+| `AWS::IoT::ThingPrincipalAttachment` | `Principal` | `principalRef` | `Certificate.iot.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:48533` | `apis/cluster/iot/v1beta1/zz_thingprincipalattachment_types.go:70` |
+| `AWS::KafkaConnect::Connector` | `ServiceExecutionRoleArn` | `serviceExecutionRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:49242` | `apis/cluster/kafkaconnect/v1beta2/zz_connector_types.go:343` |
+| `AWS::Kendra::DataSource` | `IndexId` | `indexRef` | `Index.kendra.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:50072` | `apis/cluster/kendra/v1beta2/zz_datasource_types.go:427` |
+| `AWS::Kendra::DataSource` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:50080` | `apis/cluster/kendra/v1beta2/zz_datasource_types.go:454` |
+| `AWS::Kendra::Index` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:50230` | `apis/cluster/kendra/v1beta2/zz_index_types.go:250` |
+| `AWS::Kendra::QuerySuggestionsBlockList` | `IndexId` | `indexRef` | `Index.kendra.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:50323` | `apis/cluster/kendra/v1beta2/zz_querysuggestionsblocklist_types.go:109` |
+| `AWS::Kendra::QuerySuggestionsBlockList` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:50331` | `apis/cluster/kendra/v1beta2/zz_querysuggestionsblocklist_types.go:132` |
+| `AWS::Kendra::Thesaurus` | `IndexId` | `indexRef` | `Index.kendra.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:50470` | `apis/cluster/kendra/v1beta2/zz_thesaurus_types.go:110` |
+| `AWS::Kendra::Thesaurus` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:50478` | `apis/cluster/kendra/v1beta2/zz_thesaurus_types.go:133` |
+| `AWS::KinesisAnalyticsV2::Application` | `ServiceExecutionRole` | `serviceExecutionRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:50694` | `config/cluster/kinesisanalyticsv2/config.go:20` |
+| `AWS::KinesisVideo::Stream` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:51640` | `apis/cluster/kinesisvideo/v1beta1/zz_stream_types.go:102` |
+| `AWS::LakeFormation::Resource` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:52449` | `apis/cluster/lakeformation/v1beta1/zz_resource_types.go:96` |
+| `AWS::Location::GeofenceCollection` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:54605` | `apis/cluster/location/v1beta1/zz_geofencecollection_types.go:78` |
+| `AWS::Location::Tracker` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:54790` | `apis/cluster/location/v1beta1/zz_tracker_types.go:85` |
+| `AWS::Location::TrackerConsumer` | `TrackerName` | `trackerRef` | `Tracker.location.cloudcontrol.aws.hfl.dev` | `spec.trackerName` | `hack/upjet/provider-upjet-aws.json:54855` | `apis/cluster/location/v1beta1/zz_trackerassociation_types.go:83` |
+| `AWS::MediaLive::Input` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:56496` | `apis/cluster/medialive/v1beta2/zz_input_types.go:208` |
+| `AWS::Neptune::EventSubscription` | `SnsTopicArn` | `snsTopicRef` | `Topic.sns.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:59452` | `apis/cluster/neptune/v1beta1/zz_eventsubscription_types.go:121` |
+| `AWS::NetworkMonitor::Probe` | `SourceArn` | `sourceRef` | `Subnet.ec2.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:61660` | `config/cluster/networkmonitor/config.go:19` |
+| `AWS::Oam::Link` | `SinkIdentifier` | `sinkIdentifierRef` | `Sink.oam.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:61749` | `apis/cluster/oam/v1beta1/zz_link_types.go:141` |
+| `AWS::OpenSearchServerless::VpcEndpoint` | `VpcId` | `vpcRef` | `VPC.ec2.services.k8s.aws` | `status.vpcID` | `hack/upjet/provider-upjet-aws.json:62363` | `apis/cluster/opensearchserverless/v1beta1/zz_vpcendpoint_types.go:146` |
+| `AWS::OSIS::Pipeline` | `PipelineRoleArn` | `pipelineRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:62650` | `apis/cluster/osis/v1beta1/zz_pipeline_types.go:221` |
+| `AWS::QLDB::Stream` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:63253` | `apis/cluster/qldb/v1beta2/zz_stream_types.go:186` |
+| `AWS::RedshiftServerless::Namespace` | `DefaultIamRoleArn` | `defaultIamRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:65700` | `apis/cluster/redshiftserverless/v1beta1/zz_redshiftserverlessnamespace_types.go:174` |
+| `AWS::RedshiftServerless::Namespace` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:65715` | `apis/cluster/redshiftserverless/v1beta1/zz_redshiftserverlessnamespace_types.go:203` |
+| `AWS::SageMaker::DeviceFleet` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:72005` | `apis/cluster/sagemaker/v1beta2/zz_devicefleet_types.go:103` |
+| `AWS::SageMaker::MlflowTrackingServer` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:72829` | `apis/cluster/sagemaker/v1beta1/zz_mlflowtrackingserver_types.go:116` |
+| `AWS::ServiceCatalog::LaunchNotificationConstraint` | `PortfolioId` | `portfolioRef` | `Portfolio.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:74596` | `apis/cluster/servicecatalog/v1beta1/zz_constraint_types.go:108` |
+| `AWS::ServiceCatalog::LaunchNotificationConstraint` | `ProductId` | `productRef` | `CloudFormationProduct.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:74604` | `apis/cluster/servicecatalog/v1beta1/zz_constraint_types.go:122` |
+| `AWS::ServiceCatalog::LaunchTemplateConstraint` | `PortfolioId` | `portfolioRef` | `Portfolio.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:74688` | `apis/cluster/servicecatalog/v1beta1/zz_constraint_types.go:108` |
+| `AWS::ServiceCatalog::LaunchTemplateConstraint` | `ProductId` | `productRef` | `CloudFormationProduct.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:74696` | `apis/cluster/servicecatalog/v1beta1/zz_constraint_types.go:122` |
+| `AWS::ServiceCatalog::PortfolioPrincipalAssociation` | `PortfolioId` | `portfolioRef` | `Portfolio.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:74832` | `config/cluster/servicecatalog/config.go:48` |
+| `AWS::ServiceCatalog::PortfolioPrincipalAssociation` | `PrincipalARN` | `principalRef` | `User.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:74839` | `config/cluster/servicecatalog/config.go:51` |
+| `AWS::ServiceCatalog::PortfolioProductAssociation` | `PortfolioId` | `portfolioRef` | `Portfolio.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:74930` | `config/cluster/servicecatalog/config.go:42` |
+| `AWS::ServiceCatalog::PortfolioProductAssociation` | `ProductId` | `productRef` | `CloudFormationProduct.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:74937` | `config/cluster/servicecatalog/config.go:39` |
+| `AWS::ServiceCatalog::PortfolioShare` | `PortfolioId` | `portfolioRef` | `Portfolio.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:75025` | `apis/cluster/servicecatalog/v1beta1/zz_portfolioshare_types.go:93` |
+| `AWS::ServiceCatalog::ResourceUpdateConstraint` | `PortfolioId` | `portfolioRef` | `Portfolio.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:75098` | `apis/cluster/servicecatalog/v1beta1/zz_constraint_types.go:108` |
+| `AWS::ServiceCatalog::ResourceUpdateConstraint` | `ProductId` | `productRef` | `CloudFormationProduct.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:75106` | `apis/cluster/servicecatalog/v1beta1/zz_constraint_types.go:122` |
+| `AWS::ServiceCatalog::TagOptionAssociation` | `ResourceId` | `resourceRef` | `CloudFormationProduct.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:75322` | `config/cluster/servicecatalog/config.go:30` |
+| `AWS::ServiceCatalog::TagOptionAssociation` | `TagOptionId` | `tagOptionRef` | `TagOption.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:75329` | `config/cluster/servicecatalog/config.go:33` |
+| `AWS::ServiceDiscovery::PrivateDnsNamespace` | `Vpc` | `vpcRef` | `VPC.ec2.services.k8s.aws` | `status.vpcID` | `hack/upjet/provider-upjet-aws.json:75469` | `config/cluster/servicediscovery/config.go:12` |
+| `AWS::SES::ConfigurationSetEventDestination` | `ConfigurationSetName` | `configurationSetRef` | `ConfigurationSet.ses.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:75907` | `apis/cluster/sesv2/v1beta2/zz_configurationseteventdestination_types.go:80` |
+| `AWS::Shield::Protection` | `ResourceArn` | `resourceRef` | `Distribution.cloudfront.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:76564` | `config/cluster/shield/config.go:16` |
+| `AWS::Timestream::Database` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:78667` | `apis/cluster/timestreamwrite/v1beta1/zz_database_types.go:67` |
+| `AWS::Timestream::Table` | `DatabaseName` | `databaseRef` | `Database.timestream.cloudcontrol.aws.hfl.dev` | `spec.databaseName` | `hack/upjet/provider-upjet-aws.json:78955` | `apis/cluster/timestreamwrite/v1beta2/zz_table_types.go:257` |
+| `AWS::Transfer::Connector` | `AccessRole` | `accessRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:79190` | `apis/cluster/transfer/v1beta2/zz_connector_types.go:192` |
+| `AWS::Transfer::Server` | `Certificate` | `certificateRef` | `Certificate.acm.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:79322` | `apis/cluster/transfer/v1beta2/zz_server_types.go:482` |
+| `AWS::Transfer::Server` | `LoggingRole` | `loggingRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:79370` | `apis/cluster/transfer/v1beta2/zz_server_types.go:556` |
+| `AWS::Transfer::User` | `Role` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:79464` | `config/cluster/transfer/config.go:19` |
+| `AWS::VpcLattice::AccessLogSubscription` | `DestinationArn` | `destinationRef` | `Bucket.s3.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:79688` | `apis/cluster/vpclattice/v1beta1/zz_accesslogsubscription_types.go:90` |
+| `AWS::VpcLattice::AuthPolicy` | `ResourceIdentifier` | `resourceIdentifierRef` | `Service.vpclattice.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:79770` | `apis/cluster/vpclattice/v1beta1/zz_authpolicy_types.go:72` |
+| `AWS::VpcLattice::ResourcePolicy` | `ResourceArn` | `resourceRef` | `ServiceNetwork.vpclattice.cloudcontrol.aws.hfl.dev` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:80157` | `apis/cluster/vpclattice/v1beta1/zz_resourcepolicy_types.go:64` |
+| `AWS::VpcLattice::ServiceNetworkVpcAssociation` | `VpcIdentifier` | `vpcIdentifierRef` | `VPC.ec2.services.k8s.aws` | `status.vpcID` | `hack/upjet/provider-upjet-aws.json:80681` | `apis/cluster/vpclattice/v1beta1/zz_servicenetworkvpcassociation_types.go:196` |
+| `AWS::NetworkManager::ConnectAttachment` | `CoreNetworkId` | `coreNetworkRef` | `CoreNetwork.networkmanager.cloudcontrol.aws.hfl.dev` | `status.coreNetworkId` | `hack/upjet/provider-upjet-aws.json:60482` | `config/cluster/networkmanager/config.go:35` |
+| `AWS::NetworkManager::ConnectAttachment` | `TransportAttachmentId` | `transportAttachmentRef` | `VpcAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | `status.attachmentId` | `hack/upjet/provider-upjet-aws.json:60497` | `apis/cluster/networkmanager/v1beta2/zz_connectattachment_types.go:168` |
+| `AWS::NetworkManager::CoreNetwork` | `GlobalNetworkId` | `globalNetworkRef` | `GlobalNetwork.networkmanager.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:60616` | `apis/cluster/networkmanager/v1beta1/zz_corenetwork_types.go:117` |
+| `AWS::NetworkManager::CustomerGatewayAssociation` | `GlobalNetworkId` | `globalNetworkRef` | `GlobalNetwork.networkmanager.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:60691` | `apis/cluster/networkmanager/v1beta1/zz_customergatewayassociation_types.go:86` |
+| `AWS::NetworkManager::Device` | `GlobalNetworkId` | `globalNetworkRef` | `GlobalNetwork.networkmanager.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:60868` | `apis/cluster/networkmanager/v1beta2/zz_device_types.go:156` |
+| `AWS::NetworkManager::Link` | `GlobalNetworkId` | `globalNetworkRef` | `GlobalNetwork.networkmanager.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:60996` | `apis/cluster/networkmanager/v1beta2/zz_link_types.go:137` |
+| `AWS::NetworkManager::LinkAssociation` | `GlobalNetworkId` | `globalNetworkRef` | `GlobalNetwork.networkmanager.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:61122` | `apis/cluster/networkmanager/v1beta1/zz_linkassociation_types.go:52` |
+| `AWS::NetworkManager::Site` | `GlobalNetworkId` | `globalNetworkRef` | `GlobalNetwork.networkmanager.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:61295` | `apis/cluster/networkmanager/v1beta2/zz_site_types.go:116` |
+| `AWS::NetworkManager::TransitGatewayRegistration` | `GlobalNetworkId` | `globalNetworkRef` | `GlobalNetwork.networkmanager.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:61406` | `apis/cluster/networkmanager/v1beta1/zz_transitgatewayregistration_types.go:36` |
+| `AWS::NetworkManager::TransitGatewayRegistration` | `TransitGatewayArn` | `transitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:61414` | `apis/cluster/networkmanager/v1beta1/zz_transitgatewayregistration_types.go:50` |
+| `AWS::NetworkManager::VpcAttachment` | `CoreNetworkId` | `coreNetworkRef` | `CoreNetwork.networkmanager.cloudcontrol.aws.hfl.dev` | `status.coreNetworkId` | `hack/upjet/provider-upjet-aws.json:61501` | `config/cluster/networkmanager/config.go:30` |
+| `AWS::NetworkManager::VpcAttachment` | `VpcArn` | `vpcRef` | `VPC.ec2.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:61516` | `apis/cluster/networkmanager/v1beta2/zz_vpcattachment_types.go:221` |
 
 ## Disagreements
 
@@ -221,26 +244,26 @@ The overlay is kept; each is a gap to settle by hand.
 
 | Type | Upjet field | Why | Slice |
 | --- | --- | --- | --- |
-| `AWS::VpcLattice::ResourcePolicy` | `resource_arn` | Upjet's resources disagree: Table.dynamodb.services.k8s.aws and ServiceNetwork.vpclattice.cloudcontrol.aws.hfl.dev (neither wired) | `hack/upjet/provider-upjet-aws.json:75165` |
-| `AWS::VpcLattice::ResourcePolicy` | `resource_arn` | Upjet's resources disagree: Table.dynamodb.services.k8s.aws and ServiceNetwork.vpclattice.cloudcontrol.aws.hfl.dev (neither wired) | `hack/upjet/provider-upjet-aws.json:75367` |
 
 ## Upjet references not applied, by reason
 
 | Reason | References |
 | --- | ---: |
-| nested field | 192 |
-| no top-level property of that name in the CloudFormation schema | 92 |
-| the target is not served here | 38 |
-| not a string property | 31 |
-| the reference copies a field other than the target's ARN or ID | 30 |
-| our Cloud Control target's identifier does not fit the property | 28 |
+| nested field | 205 |
+| no top-level property of that name in the CloudFormation schema | 94 |
+| not a string property | 38 |
+| the reference copies a field other than the target's ARN or ID | 33 |
+| our Cloud Control target's identifier does not fit the property | 29 |
+| our Cloud Control target has a compound identifier | 10 |
 | the property is read-only | 8 |
+| ACK's kind serves the target; its ID path is not in `referenceTargets` | 7 |
+| the target is not served here | 7 |
 | our Cloud Control target has no Arn property | 4 |
 | the property takes an ARN; Upjet's reference copies the target's ID | 4 |
-| our Cloud Control target has a compound identifier | 3 |
-| ACK's kind serves the target; its ID path is not in `referenceTargets` | 2 |
 | our ACK-generated CustomerGateway | 1 |
+| our ACK-generated KeyPair | 1 |
 | our ACK-generated Organization | 1 |
+| our ACK-generated Volume | 1 |
 
 ## Secrets: fields Upjet keeps secret
 
@@ -272,19 +295,19 @@ Upjet's external name against the type's primary identifier. `differs` is not a 
 | `AWS::EC2::PlacementGroup` | name | Upjet: a name the user writes; ours assigned by AWS (GroupName): adoption takes the AWS-assigned identifier |
 | `AWS::EC2::TransitGatewayMulticastDomainAssociation` | provider | Upjet: assigned by AWS; ours written by the user (TransitGatewayMulticastDomainId|TransitGatewayAttachmentId|SubnetId) |
 | `AWS::EC2::TransitGatewayMulticastGroupMember` | provider | Upjet: assigned by AWS; ours written by the user (TransitGatewayMulticastDomainId|GroupIpAddress|NetworkInterfaceId) |
-| `AWS::EC2::TransitGatewayMulticastGroupMember` | provider | Upjet: assigned by AWS; ours written by the user (TransitGatewayMulticastDomainId|GroupIpAddress|NetworkInterfaceId) |
-| `AWS::EC2::TransitGatewayMulticastGroupSource` | provider | Upjet: assigned by AWS; ours written by the user (TransitGatewayMulticastDomainId|GroupIpAddress|NetworkInterfaceId) |
 | `AWS::EC2::TransitGatewayMulticastGroupSource` | provider | Upjet: assigned by AWS; ours written by the user (TransitGatewayMulticastDomainId|GroupIpAddress|NetworkInterfaceId) |
 | `AWS::EC2::TransitGatewayPolicyTableAssociation` | provider | Upjet: assigned by AWS; ours written by the user (TransitGatewayPolicyTableId|TransitGatewayAttachmentId) |
 | `AWS::Logs::AccountPolicy` | parameter | Upjet: a name the user writes (policy_name); ours assigned by AWS (AccountId|PolicyType|PolicyName): adoption takes the AWS-assigned identifier |
 | `AWS::Logs::SubscriptionFilter` | provider | Upjet: assigned by AWS; ours written by the user (FilterName|LogGroupName) |
 | `AWS::CloudFront::MonitoringSubscription` | provider | Upjet: assigned by AWS; ours written by the user (DistributionId) |
+| `AWS::EventSchemas::Registry` | name | Upjet: a name the user writes; ours assigned by AWS (RegistryArn): adoption takes the AWS-assigned identifier |
 | `AWS::EventSchemas::RegistryPolicy` | parameter | Upjet: a name the user writes (registry_name); ours assigned by AWS (Id): adoption takes the AWS-assigned identifier |
 | `AWS::Logs::LogStream` | provider | Upjet: assigned by AWS; ours written by the user (LogGroupName|LogStreamName) |
 | `AWS::MSK::BatchScramSecret` | provider | Upjet: assigned by AWS; ours written by the user (ClusterArn) |
 | `AWS::RDS::ClusterSnapshot` | parameter | Upjet: a name the user writes (db_cluster_snapshot_identifier); ours assigned by AWS (DBClusterSnapshotArn): adoption takes the AWS-assigned identifier |
 | `AWS::RDS::ClusterSnapshot` | parameter | Upjet: a name the user writes (db_cluster_snapshot_identifier); ours assigned by AWS (DBClusterSnapshotArn): adoption takes the AWS-assigned identifier |
-| `AWS::S3Files::FileSystemPolicy` | provider | Upjet: assigned by AWS; ours written by the user (FileSystemId) |
+| `AWS::S3::MultiRegionAccessPoint` | provider | Upjet: assigned by AWS; ours written by the user (Name) |
+| `AWS::S3::MultiRegionAccessPointPolicy` | provider | Upjet: assigned by AWS; ours written by the user (MrapName) |
 | `AWS::ApiGateway::BasePathMapping` | provider | Upjet: assigned by AWS; ours written by the user (DomainName|BasePath) |
 | `AWS::ApiGateway::DomainName` | provider | Upjet: assigned by AWS; ours written by the user (DomainName) |
 | `AWS::ApplicationInsights::Application` | parameter | Upjet: a name the user writes (resource_group_name); ours assigned by AWS (ApplicationARN): adoption takes the AWS-assigned identifier |
@@ -294,9 +317,6 @@ Upjet's external name against the type's primary identifier. `differs` is not a 
 | `AWS::AppSync::DomainNameApiAssociation` | parameter | Upjet: a name the user writes (domain_name); ours assigned by AWS (ApiAssociationIdentifier): adoption takes the AWS-assigned identifier |
 | `AWS::Batch::ComputeEnvironment` | name | Upjet: a name the user writes; ours assigned by AWS (ComputeEnvironmentArn): adoption takes the AWS-assigned identifier |
 | `AWS::Batch::JobDefinition` | provider | Upjet: assigned by AWS; ours written by the user (JobDefinitionName) |
-| `AWS::BedrockAgentCore::ResourcePolicy` | provider | Upjet: assigned by AWS; ours written by the user (ResourceArn) |
-| `AWS::BedrockAgentCore::ResourcePolicy` | provider | Upjet: assigned by AWS; ours written by the user (ResourceArn) |
-| `AWS::BedrockAgentCore::ResourcePolicy` | provider | Upjet: assigned by AWS; ours written by the user (ResourceArn) |
 | `AWS::Chime::VoiceConnector` | name | Upjet: a name the user writes; ours assigned by AWS (VoiceConnectorArn): adoption takes the AWS-assigned identifier |
 | `AWS::Chime::VoiceConnector` | name | Upjet: a name the user writes; ours assigned by AWS (VoiceConnectorArn): adoption takes the AWS-assigned identifier |
 | `AWS::CloudFormation::StackSet` | name | Upjet: a name the user writes; ours assigned by AWS (StackSetId): adoption takes the AWS-assigned identifier |
@@ -320,12 +340,14 @@ Upjet's external name against the type's primary identifier. `differs` is not a 
 | `AWS::IoT::Logging` | provider | Upjet: assigned by AWS; ours written by the user (AccountId) |
 | `AWS::IoT::RoleAlias` | provider | Upjet: assigned by AWS; ours written by the user (RoleAlias) |
 | `AWS::IoT::ThingPrincipalAttachment` | provider | Upjet: assigned by AWS; ours written by the user (ThingName|Principal) |
+| `AWS::KinesisVideo::Stream` | provider | Upjet: assigned by AWS; ours written by the user (Name) |
 | `AWS::Lightsail::Database` | provider | Upjet: assigned by AWS; ours written by the user (RelationalDatabaseName) |
 | `AWS::Lightsail::Domain` | provider | Upjet: assigned by AWS; ours written by the user (DomainName) |
 | `AWS::Lightsail::KeyPair` | provider | Upjet: assigned by AWS; ours written by the user (KeyPairName) |
 | `AWS::Lightsail::StaticIp` | provider | Upjet: assigned by AWS; ours written by the user (StaticIpName) |
 | `AWS::Lightsail::StaticIp` | provider | Upjet: assigned by AWS; ours written by the user (StaticIpName) |
 | `AWS::Location::TrackerConsumer` | provider | Upjet: assigned by AWS; ours written by the user (TrackerName|ConsumerArn) |
+| `AWS::MediaLive::Multiplexprogram` | provider | Upjet: assigned by AWS; ours written by the user (ProgramName|MultiplexId) |
 | `AWS::MediaPackage::Channel` | provider | Upjet: assigned by AWS; ours written by the user (Id) |
 | `AWS::NetworkMonitor::Monitor` | parameter | Upjet: a name the user writes (monitor_name); ours assigned by AWS (MonitorArn): adoption takes the AWS-assigned identifier |
 | `AWS::OSIS::Pipeline` | parameter | Upjet: a name the user writes (pipeline_name); ours assigned by AWS (PipelineArn): adoption takes the AWS-assigned identifier |
@@ -345,14 +367,10 @@ Upjet's external name against the type's primary identifier. `differs` is not a 
 | `AWS::SES::Template` | name | Upjet: a name the user writes; ours assigned by AWS (Id): adoption takes the AWS-assigned identifier |
 | `AWS::Shield::ProtectionGroup` | parameter | Upjet: a name the user writes (protection_group_id); ours assigned by AWS (ProtectionGroupArn): adoption takes the AWS-assigned identifier |
 | `AWS::Signer::SigningProfile` | name | Upjet: a name the user writes; ours assigned by AWS (Arn): adoption takes the AWS-assigned identifier |
-| `AWS::SupportApp::AccountAlias` | parameter | Upjet: a name the user writes (account_alias); ours assigned by AWS (AccountAliasResourceId): adoption takes the AWS-assigned identifier |
 | `AWS::Transcribe::MedicalVocabulary` | parameter | Upjet: a name the user writes (vocabulary_name); ours assigned by AWS (Arn): adoption takes the AWS-assigned identifier |
 | `AWS::Transcribe::Vocabulary` | parameter | Upjet: a name the user writes (vocabulary_name); ours assigned by AWS (Arn): adoption takes the AWS-assigned identifier |
 | `AWS::Transcribe::VocabularyFilter` | parameter | Upjet: a name the user writes (vocabulary_filter_name); ours assigned by AWS (Arn): adoption takes the AWS-assigned identifier |
 | `AWS::VpcLattice::AuthPolicy` | provider | Upjet: assigned by AWS; ours written by the user (ResourceIdentifier) |
-| `AWS::VpcLattice::ResourcePolicy` | provider | Upjet: assigned by AWS; ours written by the user (ResourceArn) |
-| `AWS::VpcLattice::ResourcePolicy` | provider | Upjet: assigned by AWS; ours written by the user (ResourceArn) |
-| `AWS::VpcLattice::ResourcePolicy` | provider | Upjet: assigned by AWS; ours written by the user (ResourceArn) |
 | `AWS::VpcLattice::ResourcePolicy` | provider | Upjet: assigned by AWS; ours written by the user (ResourceArn) |
 | `AWS::XRay::SamplingRule` | parameter | Upjet: a name the user writes (rule_name); ours assigned by AWS (RuleARN): adoption takes the AWS-assigned identifier |
 
@@ -365,7 +383,15 @@ Upjet's external name against the type's primary identifier. `differs` is not a 
 | `AWS::EC2::NetworkInterface` | `private_ips` | n/a |
 | `AWS::EC2::NetworkInterface` | `ipv6_addresses` | agrees |
 | `AWS::EC2::NetworkInterface` | `ipv6_address_count` | agrees |
-| `AWS::OpenSearchServerless::VpcEndpoint` | `subnet_configuration` | n/a |
+| `AWS::EC2::SecurityGroupEgress` | `cidr_blocks` | n/a |
+| `AWS::EC2::SecurityGroupEgress` | `ipv6_cidr_blocks` | n/a |
+| `AWS::EC2::SecurityGroupEgress` | `self` | n/a |
+| `AWS::EC2::SecurityGroupEgress` | `source_security_group_id` | n/a |
+| `AWS::EC2::SecurityGroupIngress` | `cidr_blocks` | n/a |
+| `AWS::EC2::SecurityGroupIngress` | `ipv6_cidr_blocks` | n/a |
+| `AWS::EC2::SecurityGroupIngress` | `self` | n/a |
+| `AWS::EC2::SecurityGroupIngress` | `source_security_group_id` | agrees |
+| `AWS::ElasticLoadBalancing::LoadBalancer` | `access_logs` | n/a |
 | `AWS::RedshiftServerless::Namespace` | `kms_key_id` | agrees |
 | `AWS::RedshiftServerless::Workgroup` | `config_parameter` | n/a |
 | `AWS::SageMaker::Workforce` | `source_ip_config` | agrees |
@@ -381,7 +407,6 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | Type | Example | Outcome | Detail |
 | --- | --- | --- | --- |
 | `AWS::IAM::SAMLProvider` | `examples/iam/cluster/v1beta1/samlprovider.yaml` | not-expressible | saml_metadata_document: "### This content is issued by your IdP.\n### It includes the issuer's name, expiration information and keys.\n### This file content needs to be a valid UTF-8 XML.\n" is outside the schema's lengths |
-| `AWS::EC2::TransitGatewayRouteTable` | `examples/ec2/cluster/v1beta1/transitgatewaypolicytable.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: transitGatewayId |
 | `AWS::EC2::TransitGatewayRouteTable` | `examples/ec2/cluster/v1beta1/transitgatewayroutetable.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: transitGatewayId |
 | `AWS::GuardDuty::Detector` | `examples/guardduty/cluster/v1beta1/detector.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::GuardDuty::Detector` | `examples/guardduty/cluster/v1beta2/detector.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
@@ -392,9 +417,7 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::EC2::TransitGatewayRoute` | `examples/ec2/cluster/v1beta1/transitgatewayroute.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: transitGatewayAttachmentId, transitGatewayRouteTableId |
 | `AWS::EC2::TransitGatewayRouteTableAssociation` | `examples/ec2/cluster/v1beta1/transitgatewayprefixlistreference.yaml` | not-expressible | prefix_list_id (by reference): no top-level property of that name |
 | `AWS::EC2::TransitGatewayRouteTableAssociation` | `examples/ec2/cluster/v1beta1/transitgatewayroutetableassociation.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: transitGatewayAttachmentId, transitGatewayRouteTableId |
-| `AWS::EC2::TransitGatewayRouteTableAssociation` | `examples/ec2/cluster/v1beta1/transitgatewayroutetablepropagation.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: transitGatewayAttachmentId, transitGatewayRouteTableId |
 | `AWS::EC2::TransitGatewayRouteTablePropagation` | `examples/ec2/cluster/v1beta1/transitgatewayprefixlistreference.yaml` | not-expressible | prefix_list_id (by reference): no top-level property of that name |
-| `AWS::EC2::TransitGatewayRouteTablePropagation` | `examples/ec2/cluster/v1beta1/transitgatewayroutetableassociation.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: transitGatewayAttachmentId, transitGatewayRouteTableId |
 | `AWS::EC2::TransitGatewayRouteTablePropagation` | `examples/ec2/cluster/v1beta1/transitgatewayroutetablepropagation.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: transitGatewayAttachmentId, transitGatewayRouteTableId |
 | `AWS::EC2::TransitGatewayPeeringAttachment` | `examples/ec2/cluster/v1beta1/transitgatewaypeeringattachment.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::EC2::TransitGatewayPeeringAttachment` | `examples/ec2/cluster/v1beta1/transitgatewaypeeringattachmentaccepter.yaml` | not-expressible | transit_gateway_attachment_id (by reference): TransitGatewayAttachmentId is read-only |
@@ -428,6 +451,7 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::Macie::CustomDataIdentifier` | `examples/macie2/cluster/v1beta1/customdataidentifier.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::Macie::FindingsFilter` | `examples/macie2/cluster/v1beta1/findingsfilter.yaml` | not-expressible | finding_criteria.criterion: a free-form object (Terraform writes it differently) |
 | `AWS::Macie::FindingsFilter` | `examples/macie2/cluster/v1beta2/findingsfilter.yaml` | not-expressible | finding_criteria.criterion: a free-form object (Terraform writes it differently) |
+| `AWS::Macie::Member` | `examples/macie2/cluster/v1beta1/member.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::NetworkFirewall::ContainerAssociation` | `examples/networkfirewall/cluster/v1beta1/containerassociation.yaml` | not-expressible | container_monitoring_configuration: no top-level property of that name |
 | `AWS::SecurityHub::Insight` | `examples/securityhub/cluster/v1beta1/insight.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::SecurityHub::Insight` | `examples/securityhub/cluster/v1beta2/insight.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
@@ -449,16 +473,27 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::Route53Profiles::ProfileAssociation` | `examples/route53profiles/cluster/v1beta1/association.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: profileId, resourceId |
 | `AWS::Route53Profiles::ProfileResourceAssociation` | `examples/route53profiles/cluster/v1beta1/resourceassociation-zone.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: profileId |
 | `AWS::Route53Profiles::ProfileResourceAssociation` | `examples/route53profiles/cluster/v1beta1/resourceassociation.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: profileId |
+| `AWS::EC2::EIPAssociation` | `examples/ec2/cluster/v1beta1/eipassociation.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: allocationId, instanceId |
 | `AWS::EC2::GatewayRouteTableAssociation` | `examples/ec2/cluster/v1beta1/mainroutetableassociation.yaml` | not-expressible | vpc_id (by reference): no top-level property of that name |
 | `AWS::EC2::GatewayRouteTableAssociation` | `examples/ec2/cluster/v1beta1/routetableassociation.yaml` | not-expressible | subnet_id (by reference): no top-level property of that name |
+| `AWS::EC2::IPAM` | `examples/ec2/cluster/v1beta1/vpcipam.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
+| `AWS::EC2::IPAMPool` | `examples/ec2/cluster/v1beta1/vpcipampool.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: ipamScopeId |
+| `AWS::EC2::IPAMPoolCidr` | `examples/ec2/cluster/v1beta1/vpcipampoolcidr.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: ipamPoolId |
+| `AWS::EC2::IPAMPoolCidr` | `examples/ec2/cluster/v1beta2/vpcipampoolcidr.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: ipamPoolId |
+| `AWS::EC2::IPAMScope` | `examples/ec2/cluster/v1beta1/vpcipamscope.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: ipamId |
 | `AWS::EC2::NetworkInsightsAnalysis` | `examples/ec2/cluster/v1beta1/networkinsightsanalysis.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: networkInsightsPathId |
 | `AWS::EC2::NetworkInsightsPath` | `examples/ec2/cluster/v1beta1/networkinsightspath.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: destination, source |
 | `AWS::EC2::NetworkInterface` | `examples/ec2/cluster/v1beta1/networkinterface.yaml` | not-expressible | private_ips: no top-level property of that name |
 | `AWS::EC2::NetworkInterfaceAttachment` | `examples/ec2/cluster/v1beta1/networkinterfaceattachment.yaml` | not-expressible | device_index: a string, not float64 |
 | `AWS::EC2::NetworkPerformanceMetricSubscription` | `examples/vpc/cluster/v1beta1/networkperformancemetricsubscription.yaml` | not-expressible | required Metric is not in the example |
 | `AWS::EC2::PlacementGroup` | `examples/ec2/cluster/v1beta1/placementgroup.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
+| `AWS::EC2::SecurityGroupEgress` | `examples/ec2/cluster/v1beta1/securitygrouprule-self-true.yaml` | not-expressible | protocol: no top-level property of that name |
+| `AWS::EC2::SecurityGroupEgress` | `examples/ec2/cluster/v1beta1/securitygrouprule.yaml` | not-expressible | cidr_blocks: no top-level property of that name |
 | `AWS::EC2::SecurityGroupEgress` | `examples/ec2/cluster/v1beta1/securitygroupegressrule.yaml` | not-expressible | cidr_ipv4: no top-level property of that name |
+| `AWS::EC2::SecurityGroupIngress` | `examples/ec2/cluster/v1beta1/securitygrouprule-self-true.yaml` | not-expressible | protocol: no top-level property of that name |
+| `AWS::EC2::SecurityGroupIngress` | `examples/ec2/cluster/v1beta1/securitygrouprule.yaml` | not-expressible | cidr_blocks: no top-level property of that name |
 | `AWS::EC2::SecurityGroupIngress` | `examples/ec2/cluster/v1beta1/securitygroupingressrule.yaml` | not-expressible | cidr_ipv4: no top-level property of that name |
+| `AWS::EC2::Snapshot` | `examples/ec2/cluster/v1beta1/ebssnapshot.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: volumeId |
 | `AWS::EC2::SubnetCidrReservation` | `examples/ec2/cluster/v1beta1/subnetcidrreservation.yaml` | not-expressible | cidr_block: no top-level property of that name |
 | `AWS::EC2::TrafficMirrorFilter` | `examples/ec2/cluster/v1beta1/trafficmirrorfilter.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::EC2::TrafficMirrorFilterRule` | `examples/ec2/cluster/v1beta1/trafficmirrorfilterrule.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: trafficMirrorFilterId |
@@ -468,11 +503,13 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::EC2::TransitGatewayMulticastDomain` | `examples/ec2/cluster/v1beta1/transitgatewaymulticastdomain.yaml` | not-expressible | static_sources_support: no top-level property of that name |
 | `AWS::EC2::TransitGatewayMulticastDomainAssociation` | `examples/ec2/cluster/v1beta1/transitgatewaymulticastdomainassociation.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: subnetId, transitGatewayAttachmentId, transitGatewayMulticastDomainId |
 | `AWS::EC2::TransitGatewayMulticastGroupMember` | `examples/ec2/cluster/v1beta1/transitgatewaymulticastgroupmember.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: networkInterfaceId, transitGatewayMulticastDomainId |
-| `AWS::EC2::TransitGatewayMulticastGroupMember` | `examples/ec2/cluster/v1beta1/transitgatewaymulticastgroupsource.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: networkInterfaceId, transitGatewayMulticastDomainId |
-| `AWS::EC2::TransitGatewayMulticastGroupSource` | `examples/ec2/cluster/v1beta1/transitgatewaymulticastgroupmember.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: networkInterfaceId, transitGatewayMulticastDomainId |
 | `AWS::EC2::TransitGatewayMulticastGroupSource` | `examples/ec2/cluster/v1beta1/transitgatewaymulticastgroupsource.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: networkInterfaceId, transitGatewayMulticastDomainId |
 | `AWS::EC2::TransitGatewayPolicyTable` | `examples/ec2/cluster/v1beta1/transitgatewaypolicytable.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: transitGatewayId |
-| `AWS::EC2::TransitGatewayPolicyTable` | `examples/ec2/cluster/v1beta1/transitgatewayroutetable.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: transitGatewayId |
+| `AWS::EC2::VerifiedAccessEndpoint` | `examples/verifiedaccess/cluster/v1beta1/endpoint.yaml` | not-expressible | load_balancer_options.load_balancer_arn (by reference): no top-level property of that name |
+| `AWS::EC2::VerifiedAccessGroup` | `examples/verifiedaccess/cluster/v1beta1/group.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: verifiedAccessInstanceId |
+| `AWS::EC2::VerifiedAccessInstance` | `examples/verifiedaccess/cluster/v1beta1/instance.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
+| `AWS::EC2::VerifiedAccessTrustProvider` | `examples/verifiedaccess/cluster/v1beta1/trustprovider.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
+| `AWS::EC2::VPCEndpointConnectionNotification` | `examples/ec2/cluster/v1beta1/vpcendpointconnectionnotification.yaml` | not-expressible | vpc_endpoint_service_id (by reference): no top-level property of that name |
 | `AWS::CloudWatch::CompositeAlarm` | `examples/cloudwatch/cluster/v1beta1/compositealarm.yaml` | not-expressible | alarm_actions (by reference): AlarmActions is not a string |
 | `AWS::CloudWatch::CompositeAlarm` | `examples/cloudwatch/cluster/v1beta2/compositealarm.yaml` | not-expressible | alarm_actions (by reference): AlarmActions is not a string |
 | `AWS::Logs::AccountPolicy` | `examples/cloudwatchlogs/cluster/v1beta1/accountpolicy-subscriptionfilterpolicy.yaml` | not-expressible | required PolicyName is not in the example |
@@ -497,6 +534,8 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::CodeDeploy::DeploymentGroup` | `examples/deploy/cluster/v1beta1/deploymentgroup.yaml` | not-expressible | alarm_configuration.alarms[0]: an object, not string |
 | `AWS::CodeDeploy::DeploymentGroup` | `examples/deploy/cluster/v1beta2/deploymentgroup.yaml` | not-expressible | alarm_configuration.alarms[0]: an object, not string |
 | `AWS::ElasticLoadBalancingV2::TrustStore` | `examples/elbv2/cluster/v1beta1/lbtruststore.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
+| `AWS::EventSchemas::Discoverer` | `examples/schemas/cluster/v1beta1/discoverer.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: sourceArn |
+| `AWS::EventSchemas::Registry` | `examples/schemas/cluster/v1beta1/registry.yaml` | not-expressible | no field of the resource's own |
 | `AWS::EventSchemas::Schema` | `examples/schemas/cluster/v1beta1/schema.yaml` | not-expressible | name: no top-level property of that name |
 | `AWS::Lambda::LayerVersionPermission` | `examples/lambda/cluster/v1beta1/layerversionpermission.yaml` | not-expressible | layer_name: no top-level property of that name |
 | `AWS::Lambda::NetworkConnector` | `examples/lambdacore/cluster/v1beta1/networkconnector.yaml` | not-expressible | configuration.vpc_egress_configuration: required SubnetIds is not in the example |
@@ -507,7 +546,11 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::RDS::ClusterSnapshot` | `examples/rds/cluster/v1beta1/clustersnapshot.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: dbClusterIdentifier |
 | `AWS::RDS::ClusterSnapshot` | `examples/docdb/cluster/v1beta1/clustersnapshot.yaml` | not-expressible | required DBClusterSnapshotIdentifier is not in the example |
 | `AWS::RDS::ClusterSnapshot` | `examples/neptune/cluster/v1beta1/cluster-snapshot.yaml` | not-expressible | required DBClusterSnapshotIdentifier is not in the example |
-| `AWS::S3Files::FileSystemPolicy` | `examples/efs/cluster/v1beta1/filesystempolicy.yaml` | not-expressible | bypass_policy_lockout_safety_check: no top-level property of that name |
+| `AWS::RDS::DBProxyEndpoint` | `examples/rds/cluster/v1beta1/proxyendpoint.yaml` | not-expressible | required DBProxyEndpointName is not in the example |
+| `AWS::S3::MultiRegionAccessPoint` | `examples/s3control/cluster/v1beta1/multiregionaccesspoint.yaml` | not-expressible | details: no top-level property of that name |
+| `AWS::S3::MultiRegionAccessPoint` | `examples/s3control/cluster/v1beta2/multiregionaccesspoint.yaml` | not-expressible | details: no top-level property of that name |
+| `AWS::S3::MultiRegionAccessPointPolicy` | `examples/s3control/cluster/v1beta1/multiregionaccesspointpolicy.yaml` | not-expressible | details: no top-level property of that name |
+| `AWS::S3::MultiRegionAccessPointPolicy` | `examples/s3control/cluster/v1beta2/multiregionaccesspointpolicy.yaml` | not-expressible | details: no top-level property of that name |
 | `AWS::S3Files::FileSystemPolicy` | `examples/s3files/cluster/v1beta1/filesystempolicy.yaml` | not-expressible | policy: an object, not string |
 | `AWS::SSM::MaintenanceWindow` | `examples/ssm/cluster/v1beta1/maintenancewindow.yaml` | not-expressible | required AllowUnassociatedTargets is not in the example |
 | `AWS::SSM::MaintenanceWindowTarget` | `examples/ssm/cluster/v1beta1/maintenancewindowtarget.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: windowId |
@@ -522,11 +565,9 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::S3Tables::TablePolicy` | `examples/s3tables/cluster/v1beta1/tablepolicy.yaml` | not-expressible | resource_policy: an object, not string |
 | `AWS::S3Tables::TablePolicy` | `examples/s3tables/cluster/v1beta1/tablereplication.yaml` | not-expressible | rule: no top-level property of that name |
 | `AWS::S3Vectors::VectorBucketPolicy` | `examples/s3vectors/cluster/v1beta1/vectorbucketpolicy.yaml` | not-expressible | policy: an object, not string |
-| `AWS::SSM::ResourcePolicy` | `examples/dynamodb/cluster/v1beta1/resourcepolicy.yaml` | not-expressible | policy: an object, not string |
-| `AWS::SSM::ResourcePolicy` | `examples/glue/cluster/v1beta1/resourcepolicy.yaml` | not-expressible | policy: an object, not string |
-| `AWS::SSM::ResourcePolicy` | `examples/redshiftserverless/cluster/v1beta1/resourcepolicy.yaml` | not-expressible | policy: an object, not string |
 | `AWS::MSK::Replicator` | `examples/kafka/cluster/v1beta1/replicator.yaml` | not-expressible | kafka_cluster: no top-level property of that name |
 | `AWS::AgentRegistry::Registry` | `examples/agentregistry/cluster/v1beta1/registry.yaml` | not-expressible | discovery_configuration.authorizer_type: no such property |
+| `AWS::AmazonMQ::Configuration` | `examples/mq/cluster/v1beta1/configuration.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::Amplify::App` | `examples/amplify/cluster/v1beta1/app.yaml` | not-expressible | custom_rule: no top-level property of that name |
 | `AWS::Amplify::App` | `examples/amplify/cluster/v1beta2/app.yaml` | not-expressible | custom_rule: no top-level property of that name |
 | `AWS::Amplify::Branch` | `examples/amplify/cluster/v1beta1/branch.yaml` | not-expressible | environment_variables: a list, not map[string]interface {} |
@@ -569,10 +610,10 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::AppStream::StackFleetAssociation` | `examples/appstream/cluster/v1beta1/fleetstackassociation.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: fleetName, stackName |
 | `AWS::AppStream::StackUserAssociation` | `examples/appstream/cluster/v1beta1/userstackassociation.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: authenticationType, stackName, userName |
 | `AWS::AppStream::User` | `examples/appstream/cluster/v1beta1/user.yaml` | not-expressible | required UserName is not in the example |
-| `AWS::AppSync::Api` | `examples/appsync/cluster/v1beta1/graphqlapi.yaml` | not-expressible | authentication_type: no top-level property of that name |
-| `AWS::AppSync::Api` | `examples/appsync/cluster/v1beta2/graphqlapi.yaml` | not-expressible | authentication_type: no top-level property of that name |
 | `AWS::AppSync::ApiCache` | `examples/appsync/cluster/v1beta1/apicache.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: apiId |
 | `AWS::AppSync::ApiKey` | `examples/appsync/cluster/v1beta1/apikey.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: apiId |
+| `AWS::AppSync::DataSource` | `examples/appsync/cluster/v1beta1/datasource.yaml` | not-expressible | dynamodb_config: required TableName is not in the example |
+| `AWS::AppSync::DataSource` | `examples/appsync/cluster/v1beta2/datasource.yaml` | not-expressible | dynamodb_config: required TableName is not in the example |
 | `AWS::AppSync::FunctionConfiguration` | `examples/appsync/cluster/v1beta1/function.yaml` | not-expressible | data_source (by reference): no top-level property of that name |
 | `AWS::AppSync::FunctionConfiguration` | `examples/appsync/cluster/v1beta2/function.yaml` | not-expressible | data_source (by reference): no top-level property of that name |
 | `AWS::AppSync::GraphQLApi` | `examples/appsync/cluster/v1beta1/graphqlapi.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
@@ -596,14 +637,12 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::Bedrock::DataSource` | `examples/bedrockagent/cluster/v1beta1/datasource.yaml` | not-expressible | data_source_configuration.s3_configuration: required BucketArn is not in the example |
 | `AWS::Bedrock::Guardrail` | `examples/bedrock/cluster/v1beta1/guardrail.yaml` | not-expressible | content_policy_config.tier_config: no such property |
 | `AWS::Bedrock::GuardrailVersion` | `examples/bedrock/cluster/v1beta1/guardrailversion.yaml` | not-expressible | guardrail_arn (by reference): GuardrailArn is read-only |
+| `AWS::Bedrock::Prompt` | `examples/bedrockagent/cluster/v1beta1/prompt.yaml` | not-expressible | variant: no top-level property of that name |
 | `AWS::BedrockAgentCore::Evaluator` | `examples/bedrockagentcore/cluster/v1beta1/evaluator.yaml` | not-expressible | evaluator_config.llm_as_a_judge: required Instructions is not in the example |
 | `AWS::BedrockAgentCore::OAuth2CredentialProvider` | `examples/bedrockagentcore/cluster/v1beta1/oauth2credentialprovider-cms.yaml` | not-expressible | oauth2_provider_config: no top-level property of that name |
 | `AWS::BedrockAgentCore::OAuth2CredentialProvider` | `examples/bedrockagentcore/cluster/v1beta1/oauth2credentialprovider.yaml` | not-expressible | oauth2_provider_config: no top-level property of that name |
 | `AWS::BedrockAgentCore::OnlineEvaluationConfig` | `examples/bedrockagentcore/cluster/v1beta1/onlineevaluationconfig.yaml` | not-expressible | enable_on_create: no top-level property of that name |
 | `AWS::BedrockAgentCore::ResourcePolicy` | `examples/bedrockagentcore/cluster/v1beta1/resourcepolicy.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
-| `AWS::BedrockAgentCore::ResourcePolicy` | `examples/dynamodb/cluster/v1beta1/resourcepolicy.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: resourceArn |
-| `AWS::BedrockAgentCore::ResourcePolicy` | `examples/glue/cluster/v1beta1/resourcepolicy.yaml` | not-expressible | required ResourceArn is not in the example |
-| `AWS::BedrockAgentCore::ResourcePolicy` | `examples/redshiftserverless/cluster/v1beta1/resourcepolicy.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: resourceArn |
 | `AWS::Budgets::BudgetsAction` | `examples/budgets/cluster/v1beta1/budgetaction.yaml` | not-expressible | action_threshold.action_threshold_type: no such property |
 | `AWS::Budgets::BudgetsAction` | `examples/budgets/cluster/v1beta2/budgetaction.yaml` | not-expressible | action_threshold.action_threshold_type: no such property |
 | `AWS::CE::AnomalyMonitor` | `examples/ce/cluster/v1beta1/anomalymonitor.yaml` | not-expressible | name: no top-level property of that name |
@@ -674,7 +713,6 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::DLM::LifecyclePolicy` | `examples/dlm/cluster/v1beta2/lifecyclepolicy.yaml` | not-expressible | policy_details.schedule: no such property |
 | `AWS::DocDB::DBClusterParameterGroup` | `examples/docdb/cluster/v1beta1/clusterparametergroup-loopfix.yaml` | not-expressible | parameter: no top-level property of that name |
 | `AWS::DocDB::DBClusterParameterGroup` | `examples/docdb/cluster/v1beta1/clusterparametergroup.yaml` | not-expressible | parameter: no top-level property of that name |
-| `AWS::DocDB::EventSubscription` | `examples/rds/cluster/v1beta1/eventsubscription.yaml` | not-expressible | sns_topic (by reference): no top-level property of that name |
 | `AWS::DocDB::EventSubscription` | `examples/docdb/cluster/v1beta1/eventsubscription.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: snsTopicArn |
 | `AWS::DocDB::GlobalCluster` | `examples/docdb/cluster/v1beta1/cluster.yaml` | not-expressible | autoGeneratePassword: no top-level property of that name |
 | `AWS::DocDB::GlobalCluster` | `examples/docdb/cluster/v1beta1/globalcluster.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
@@ -682,6 +720,8 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::ElasticBeanstalk::Application` | `examples/elasticbeanstalk/cluster/v1beta2/application.yaml` | not-expressible | appversion_lifecycle: no top-level property of that name |
 | `AWS::ElasticBeanstalk::ApplicationVersion` | `examples/elasticbeanstalk/cluster/v1beta1/applicationversion.yaml` | not-expressible | application: no top-level property of that name |
 | `AWS::ElasticBeanstalk::ConfigurationTemplate` | `examples/elasticbeanstalk/cluster/v1beta1/configurationtemplate.yaml` | not-expressible | application (by reference): no top-level property of that name |
+| `AWS::ElasticLoadBalancing::LoadBalancer` | `examples/elb/cluster/v1beta1/elb.yaml` | not-expressible | connection_draining: no top-level property of that name |
+| `AWS::ElasticLoadBalancing::LoadBalancer` | `examples/elb/cluster/v1beta2/elb.yaml` | not-expressible | connection_draining: no top-level property of that name |
 | `AWS::Evidently::Feature` | `examples/evidently/cluster/v1beta1/feature.yaml` | not-expressible | variations[0].name: no such property |
 | `AWS::Evidently::Feature` | `examples/evidently/cluster/v1beta2/feature.yaml` | not-expressible | variations[0].name: no such property |
 | `AWS::Evidently::Project` | `examples/evidently/cluster/v1beta1/project.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
@@ -760,26 +800,24 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::IVS::Channel` | `examples/ivs/cluster/v1beta1/channel.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::IVS::RecordingConfiguration` | `examples/ivs/cluster/v1beta1/recordingconfiguration.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::IVS::RecordingConfiguration` | `examples/ivs/cluster/v1beta2/recordingconfiguration.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
+| `AWS::KafkaConnect::Connector` | `examples/kafkaconnect/cluster/v1beta1/connector-nokafka.yaml` | not-expressible | connector_configuration: a free-form object (Terraform writes it differently) |
+| `AWS::KafkaConnect::Connector` | `examples/kafkaconnect/cluster/v1beta1/connector.yaml` | not-expressible | connector_configuration: a free-form object (Terraform writes it differently) |
+| `AWS::KafkaConnect::Connector` | `examples/kafkaconnect/cluster/v1beta2/connector-nokafka.yaml` | not-expressible | connector_configuration: a free-form object (Terraform writes it differently) |
+| `AWS::KafkaConnect::Connector` | `examples/kafkaconnect/cluster/v1beta2/connector.yaml` | not-expressible | connector_configuration: a free-form object (Terraform writes it differently) |
 | `AWS::Kendra::DataSource` | `examples/kendra/cluster/v1beta1/datasource.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: indexId |
 | `AWS::Kendra::DataSource` | `examples/kendra/cluster/v1beta2/datasource.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: indexId |
 | `AWS::Kendra::Index` | `examples/kendra/cluster/v1beta1/index.yaml` | not-expressible | required Edition is not in the example |
 | `AWS::Kendra::Index` | `examples/kendra/cluster/v1beta2/index.yaml` | not-expressible | required Edition is not in the example |
 | `AWS::Kendra::QuerySuggestionsBlockList` | `examples/kendra/cluster/v1beta1/querysuggestionsblocklist.yaml` | not-expressible | source_s3_path: required Bucket is not in the example |
 | `AWS::Kendra::QuerySuggestionsBlockList` | `examples/kendra/cluster/v1beta2/querysuggestionsblocklist.yaml` | not-expressible | source_s3_path: required Bucket is not in the example |
-| `AWS::Kendra::QuerySuggestionsBlockList` | `examples/kendra/cluster/v1beta1/thesaurus.yaml` | not-expressible | source_s3_path: required Bucket is not in the example |
-| `AWS::Kendra::QuerySuggestionsBlockList` | `examples/kendra/cluster/v1beta2/thesaurus.yaml` | not-expressible | source_s3_path: required Bucket is not in the example |
-| `AWS::Kendra::Thesaurus` | `examples/kendra/cluster/v1beta1/querysuggestionsblocklist.yaml` | not-expressible | source_s3_path: required Bucket is not in the example |
-| `AWS::Kendra::Thesaurus` | `examples/kendra/cluster/v1beta2/querysuggestionsblocklist.yaml` | not-expressible | source_s3_path: required Bucket is not in the example |
 | `AWS::Kendra::Thesaurus` | `examples/kendra/cluster/v1beta1/thesaurus.yaml` | not-expressible | source_s3_path: required Bucket is not in the example |
 | `AWS::Kendra::Thesaurus` | `examples/kendra/cluster/v1beta2/thesaurus.yaml` | not-expressible | source_s3_path: required Bucket is not in the example |
 | `AWS::KinesisAnalyticsV2::Application` | `examples/kinesisanalyticsv2/cluster/v1beta1/application.yaml` | not-expressible | application_configuration.application_code_configuration: required CodeContent is not in the example |
 | `AWS::KinesisAnalyticsV2::Application` | `examples/kinesisanalyticsv2/cluster/v1beta2/application.yaml` | not-expressible | application_configuration.application_code_configuration: required CodeContent is not in the example |
+| `AWS::KinesisVideo::Stream` | `examples/kinesisvideo/cluster/v1beta1/stream.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::LakeFormation::Resource` | `examples/lakeformation/cluster/v1beta1/resource.yaml` | not-expressible | arn: no top-level property of that name |
 | `AWS::Lex::BotAlias` | `examples/lexmodels/cluster/v1beta1/botalias.yaml` | not-expressible | bot_name: no top-level property of that name |
 | `AWS::Lex::BotAlias` | `examples/lexmodels/cluster/v1beta2/botalias.yaml` | not-expressible | bot_name: no top-level property of that name |
-| `AWS::Lex::ResourcePolicy` | `examples/dynamodb/cluster/v1beta1/resourcepolicy.yaml` | not-expressible | policy: an object, not string |
-| `AWS::Lex::ResourcePolicy` | `examples/glue/cluster/v1beta1/resourcepolicy.yaml` | not-expressible | policy: an object, not string |
-| `AWS::Lex::ResourcePolicy` | `examples/redshiftserverless/cluster/v1beta1/resourcepolicy.yaml` | not-expressible | policy: an object, not string |
 | `AWS::LicenseManager::LicenseConfiguration` | `examples/licensemanager/cluster/v1beta1/licenseconfiguration.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::Lightsail::Bucket` | `examples/lightsail/cluster/v1beta1/bucket.yaml` | not-expressible | required BucketName is not in the example |
 | `AWS::Lightsail::Certificate` | `examples/lightsail/cluster/v1beta1/certificate.yaml` | not-expressible | required CertificateName is not in the example |
@@ -790,7 +828,6 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::Lightsail::Domain` | `examples/lightsail/cluster/v1beta1/domain.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::Lightsail::Instance` | `examples/lightsail/cluster/v1beta1/instance.yaml` | not-expressible | required InstanceName is not in the example |
 | `AWS::Lightsail::Instance` | `examples/lightsail/cluster/v1beta2/instance.yaml` | not-expressible | required InstanceName is not in the example |
-| `AWS::Lightsail::KeyPair` | `examples/ec2/cluster/v1beta1/keypair.yaml` | not-expressible | public_key: no top-level property of that name |
 | `AWS::Lightsail::KeyPair` | `examples/lightsail/cluster/v1beta1/keypair.yaml` | not-expressible | name: no top-level property of that name |
 | `AWS::Lightsail::StaticIp` | `examples/lightsail/cluster/v1beta1/staticip.yaml` | not-expressible | name: no top-level property of that name |
 | `AWS::Lightsail::StaticIp` | `examples/lightsail/cluster/v1beta1/staticipattachment.yaml` | not-expressible | instance_name (by reference): no top-level property of that name |
@@ -816,7 +853,6 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::Neptune::DBParameterGroup` | `examples/neptune/cluster/v1beta1/cluster-parameter-group.yaml` | not-expressible | parameter: no top-level property of that name |
 | `AWS::Neptune::DBParameterGroup` | `examples/neptune/cluster/v1beta1/parameter-group-loopfix.yaml` | not-expressible | parameter: no top-level property of that name |
 | `AWS::Neptune::DBParameterGroup` | `examples/neptune/cluster/v1beta1/parameter-group.yaml` | not-expressible | parameter: no top-level property of that name |
-| `AWS::Neptune::EventSubscription` | `examples/rds/cluster/v1beta1/eventsubscription.yaml` | not-expressible | sns_topic (by reference): no top-level property of that name |
 | `AWS::Neptune::GlobalCluster` | `examples/neptune/cluster/v1beta1/cluster.yaml` | not-expressible | apply_immediately: no top-level property of that name |
 | `AWS::Neptune::GlobalCluster` | `examples/neptune/cluster/v1beta2/cluster.yaml` | not-expressible | apply_immediately: no top-level property of that name |
 | `AWS::Neptune::GlobalCluster` | `examples/neptune/cluster/v1beta1/globalcluster.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
@@ -826,17 +862,15 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::Oam::Sink` | `examples/oam/cluster/v1beta1/sink.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::Oam::Sink` | `examples/oam/cluster/v1beta1/sinkpolicy.yaml` | not-expressible | policy: an object, not string |
 | `AWS::OpenSearchServerless::VpcEndpoint` | `examples/opensearchserverless/cluster/v1beta1/vpcendpoint.yaml` | not-expressible | subnet_ids (by reference): SubnetIds is not a string |
-| `AWS::OpenSearchServerless::VpcEndpoint` | `examples/ec2/cluster/v1beta1/vpcendpoint.yaml` | not-expressible | service_name: no top-level property of that name |
-| `AWS::OpenSearchServerless::VpcEndpoint` | `examples/ec2/cluster/v1beta2/vpcendpoint.yaml` | not-expressible | service_name: no top-level property of that name |
 | `AWS::OSIS::Pipeline` | `examples/osis/cluster/v1beta1/pipeline.yaml` | not-expressible | required PipelineName is not in the example |
 | `AWS::QLDB::Stream` | `examples/qldb/cluster/v1beta1/stream.yaml` | not-expressible | kinesis_configuration.stream_arn (by reference): no top-level property of that name |
 | `AWS::QLDB::Stream` | `examples/qldb/cluster/v1beta2/stream.yaml` | not-expressible | kinesis_configuration.stream_arn (by reference): no top-level property of that name |
-| `AWS::QuickSight::Assignment` | `examples/ssoadmin/cluster/v1beta1/accountassignment.yaml` | not-expressible | instance_arn: no top-level property of that name |
 | `AWS::QuickSight::Group` | `examples/quicksight/cluster/v1beta1/group.yaml` | not-expressible | aws_account_id: no top-level property of that name |
 | `AWS::RedshiftServerless::Namespace` | `examples/redshiftserverless/cluster/v1beta1/redshiftserverlessnamespace.yaml` | not-expressible | required NamespaceName is not in the example |
 | `AWS::RedshiftServerless::Workgroup` | `examples/redshiftserverless/cluster/v1beta1/workgroup.yaml` | not-expressible | required WorkgroupName is not in the example |
 | `AWS::ResourceGroups::Group` | `examples/resourcegroups/cluster/v1beta1/group.yaml` | not-expressible | resource_query.query: an object, not string |
 | `AWS::ResourceGroups::Group` | `examples/resourcegroups/cluster/v1beta2/group.yaml` | not-expressible | resource_query.query: an object, not string |
+| `AWS::Route53RecoveryControl::Cluster` | `examples/route53recoverycontrolconfig/cluster/v1beta1/cluster.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::Route53RecoveryControl::ControlPanel` | `examples/route53recoverycontrolconfig/cluster/v1beta1/controlpanel.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: clusterArn |
 | `AWS::Route53RecoveryControl::RoutingControl` | `examples/route53recoverycontrolconfig/cluster/v1beta1/routingcontrol.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: clusterArn |
 | `AWS::Route53RecoveryControl::SafetyRule` | `examples/route53recoverycontrolconfig/cluster/v1beta1/safetyrule.yaml` | not-expressible | wait_period_ms: no top-level property of that name |
@@ -891,11 +925,16 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::SES::ReceiptRuleSet` | `examples/ses/cluster/v1beta1/activereceiptruleset.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::SES::ReceiptRuleSet` | `examples/ses/cluster/v1beta1/receiptruleset.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::SES::Template` | `examples/ses/cluster/v1beta1/template.yaml` | not-expressible | html: no top-level property of that name |
+| `AWS::SES::Tenant` | `examples/sesv2/cluster/v1beta1/tenant.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::Shield::Protection` | `examples/shield/cluster/v1beta1/protection.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: resourceArn |
 | `AWS::Signer::ProfilePermission` | `examples/signer/cluster/v1beta1/signingprofilepermission.yaml` | not-expressible | required StatementId is not in the example |
 | `AWS::Signer::SigningProfile` | `examples/signer/cluster/v1beta1/signingprofile.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::Signer::SigningProfile` | `examples/signer/cluster/v1beta2/signingprofile.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
-| `AWS::SupportApp::AccountAlias` | `examples/iam/cluster/v1beta1/accountalias.yaml` | not-expressible | required AccountAlias is not in the example |
+| `AWS::Timestream::Database` | `examples/timestreamwrite/cluster/v1beta1/database.yaml` | not-expressible | no field of the resource's own |
+| `AWS::Timestream::InfluxDBCluster` | `examples/cluster/timestreaminfluxdb/dbcluster.yaml` | not-expressible | vpc_security_group_ids (by reference): VpcSecurityGroupIds is not a string |
+| `AWS::Timestream::InfluxDBInstance` | `examples/cluster/timestreaminfluxdb/dbinstance.yaml` | not-expressible | vpc_security_group_ids (by reference): VpcSecurityGroupIds is not a string |
+| `AWS::Timestream::Table` | `examples/timestreamwrite/cluster/v1beta1/table.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: databaseName |
+| `AWS::Timestream::Table` | `examples/timestreamwrite/cluster/v1beta2/table.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: databaseName |
 | `AWS::Transcribe::Vocabulary` | `examples/transcribe/cluster/v1beta1/vocabulary.yaml` | not-expressible | required VocabularyName is not in the example |
 | `AWS::Transcribe::VocabularyFilter` | `examples/transcribe/cluster/v1beta1/vocabularyfilter.yaml` | not-expressible | required VocabularyFilterName is not in the example |
 | `AWS::Transfer::Connector` | `examples/transfer/cluster/v1beta1/connector.yaml` | not-expressible | sftp_config.user_secret_id (by reference): no top-level property of that name |
@@ -911,9 +950,6 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::VpcLattice::Listener` | `examples/vpclattice/cluster/v1beta1/listener.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: serviceIdentifier |
 | `AWS::VpcLattice::ResourceConfiguration` | `examples/vpclattice/cluster/v1beta1/resourceconfiguration.yaml` | not-expressible | protocol: no top-level property of that name |
 | `AWS::VpcLattice::ResourceGateway` | `examples/vpclattice/cluster/v1beta1/resourcegateway.yaml` | not-expressible | subnet_ids (by reference): SubnetIds is not a string |
-| `AWS::VpcLattice::ResourcePolicy` | `examples/dynamodb/cluster/v1beta1/resourcepolicy.yaml` | not-expressible | policy: an object, not string |
-| `AWS::VpcLattice::ResourcePolicy` | `examples/glue/cluster/v1beta1/resourcepolicy.yaml` | not-expressible | policy: an object, not string |
-| `AWS::VpcLattice::ResourcePolicy` | `examples/redshiftserverless/cluster/v1beta1/resourcepolicy.yaml` | not-expressible | policy: an object, not string |
 | `AWS::VpcLattice::ResourcePolicy` | `examples/vpclattice/cluster/v1beta1/resourcepolicy.yaml` | not-expressible | policy: an object, not string |
 | `AWS::VpcLattice::Rule` | `examples/vpclattice/cluster/v1beta1/listenerrule.yaml` | not-expressible | action.forward.target_groups[0]: required TargetGroupIdentifier is not in the example |
 | `AWS::VpcLattice::Service` | `examples/vpclattice/cluster/v1beta1/service.yaml` | fixture | runs on the schema fake in TestUpjetExamples |

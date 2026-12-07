@@ -56,6 +56,26 @@ spec:
                 - message: 'coreNetworkId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
+              coreNetworkRef:
+                description: 'A reference to a CoreNetwork (networkmanager.cloudcontrol.aws.hfl.dev)
+                  whose status.coreNetworkId fills coreNetworkId: its Kubernetes name,
+                  and namespace when another (cross-namespace references need the
+                  manager''s --enable-cross-namespace). The value is read once that
+                  object is synced. Give this or coreNetworkId, not both.'
+                properties:
+                  from:
+                    description: The referenced object.
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
+                x-kubernetes-validations:
+                - message: 'coreNetworkRef is create-only, as coreNetworkId is: it
+                    cannot change after the resource is made'
+                  rule: self == oldSelf
               edgeLocation:
                 description: Edge location of the attachment.
                 type: string
@@ -161,11 +181,29 @@ spec:
                 - message: 'transportAttachmentId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
+              transportAttachmentRef:
+                description: 'A reference to a VpcAttachment (networkmanager.cloudcontrol.aws.hfl.dev)
+                  whose status.attachmentId fills transportAttachmentId: its Kubernetes
+                  name, and namespace when another (cross-namespace references need
+                  the manager''s --enable-cross-namespace). The value is read once
+                  that object is synced. Give this or transportAttachmentId, not both.'
+                properties:
+                  from:
+                    description: The referenced object.
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
+                x-kubernetes-validations:
+                - message: 'transportAttachmentRef is create-only, as transportAttachmentId
+                    is: it cannot change after the resource is made'
+                  rule: self == oldSelf
             required:
-            - coreNetworkId
             - edgeLocation
             - options
-            - transportAttachmentId
             type: object
             x-kubernetes-validations:
             - message: 'coreNetworkId is create-only (CloudFormation createOnlyProperties):
@@ -180,6 +218,21 @@ spec:
             - message: 'transportAttachmentId is create-only (CloudFormation createOnlyProperties):
                 it cannot be added or removed after the resource is made'
               rule: has(self.transportAttachmentId) == has(oldSelf.transportAttachmentId)
+            - message: one of coreNetworkId or coreNetworkRef is required
+              rule: has(self.coreNetworkId) || has(self.coreNetworkRef)
+            - message: coreNetworkId and coreNetworkRef cannot both be given
+              rule: '!(has(self.coreNetworkId) && has(self.coreNetworkRef))'
+            - message: 'coreNetworkRef is create-only, as coreNetworkId is: it cannot
+                be added or removed after the resource is made'
+              rule: has(self.coreNetworkRef) == has(oldSelf.coreNetworkRef)
+            - message: one of transportAttachmentId or transportAttachmentRef is required
+              rule: has(self.transportAttachmentId) || has(self.transportAttachmentRef)
+            - message: transportAttachmentId and transportAttachmentRef cannot both
+                be given
+              rule: '!(has(self.transportAttachmentId) && has(self.transportAttachmentRef))'
+            - message: 'transportAttachmentRef is create-only, as transportAttachmentId
+                is: it cannot be added or removed after the resource is made'
+              rule: has(self.transportAttachmentRef) == has(oldSelf.transportAttachmentRef)
           status:
             properties:
               ackResourceMetadata:

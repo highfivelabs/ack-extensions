@@ -64,6 +64,22 @@ spec:
                 maxLength: 2048
                 minLength: 1
                 type: string
+              kmsKeyRef:
+                description: 'A reference to a Key (kms.services.k8s.aws) whose status.keyID
+                  fills kmsKeyId: its Kubernetes name, and namespace when another
+                  (cross-namespace references need the manager''s --enable-cross-namespace).
+                  The value is read once that object is synced. Give this or kmsKeyId,
+                  not both.'
+                properties:
+                  from:
+                    description: The referenced object.
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
               mediaType:
                 description: The media type of the stream. Consumers of the stream
                   can use this information when processing the stream.
@@ -126,6 +142,8 @@ spec:
             - message: 'name is create-only (CloudFormation createOnlyProperties):
                 it cannot be added or removed after the resource is made'
               rule: has(self.name) == has(oldSelf.name)
+            - message: kmsKeyId and kmsKeyRef cannot both be given
+              rule: '!(has(self.kmsKeyId) && has(self.kmsKeyRef))'
           status:
             properties:
               ackResourceMetadata:

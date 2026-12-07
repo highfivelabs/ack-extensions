@@ -143,13 +143,13 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::EC2::IPAMAllocation` | `IPAMAllocation.ec2.cloudcontrol.aws.hfl.dev` | 4 | 1 | 8 | 0 | 0 | 0 |
 | `AWS::EC2::IpamExternalResourceVerificationToken` | `IpamExternalResourceVerificationToken.ec2.cloudcontrol.aws.hfl.dev` | 2 | 9 | 2 | 0 | 0 | 0 |
 | `AWS::EC2::IpamInternetRegistryAssociation` | `IpamInternetRegistryAssociation.ec2.cloudcontrol.aws.hfl.dev` | 5 | 6 | 8 | 0 | 0 | 0 |
-| `AWS::EC2::IPAMPool` | `IPAMPool.ec2.cloudcontrol.aws.hfl.dev` | 16 | 8 | 16 | 0 | 0 | 0 |
-| `AWS::EC2::IPAMPoolCidr` | `IPAMPoolCidr.ec2.cloudcontrol.aws.hfl.dev` | 3 | 2 | 6 | 0 | 0 | 0 |
+| `AWS::EC2::IPAMPool` | `IPAMPool.ec2.cloudcontrol.aws.hfl.dev` | 16 | 8 | 23 | 0 | 0 | 0 |
+| `AWS::EC2::IPAMPoolCidr` | `IPAMPoolCidr.ec2.cloudcontrol.aws.hfl.dev` | 3 | 2 | 10 | 0 | 0 | 0 |
 | `AWS::EC2::IPAMPrefixListResolver` | `IPAMPrefixListResolver.ec2.cloudcontrol.aws.hfl.dev` | 5 | 3 | 4 | 0 | 0 | 0 |
 | `AWS::EC2::IPAMPrefixListResolverTarget` | `IPAMPrefixListResolverTarget.ec2.cloudcontrol.aws.hfl.dev` | 6 | 2 | 6 | 0 | 0 | 0 |
 | `AWS::EC2::IPAMResourceDiscovery` | `IPAMResourceDiscovery.ec2.cloudcontrol.aws.hfl.dev` | 4 | 6 | 0 | 0 | 0 | 0 |
 | `AWS::EC2::IPAMResourceDiscoveryAssociation` | `IPAMResourceDiscoveryAssociation.ec2.cloudcontrol.aws.hfl.dev` | 3 | 8 | 4 | 0 | 0 | 0 |
-| `AWS::EC2::IPAMScope` | `IPAMScope.ec2.cloudcontrol.aws.hfl.dev` | 4 | 6 | 2 | 0 | 0 | 0 |
+| `AWS::EC2::IPAMScope` | `IPAMScope.ec2.cloudcontrol.aws.hfl.dev` | 4 | 6 | 6 | 0 | 0 | 0 |
 | `AWS::EC2::IpPoolRouteTableAssociation` | `IpPoolRouteTableAssociation.ec2.cloudcontrol.aws.hfl.dev` | 2 | 1 | 4 | 0 | 0 | 0 |
 | `AWS::EC2::NetworkInsightsAccessScope` | `NetworkInsightsAccessScope.ec2.cloudcontrol.aws.hfl.dev` | 3 | 4 | 4 | 0 | 0 | 0 |
 | `AWS::EC2::NetworkInsightsAccessScopeAnalysis` | `NetworkInsightsAccessScopeAnalysis.ec2.cloudcontrol.aws.hfl.dev` | 2 | 8 | 2 | 0 | 0 | 0 |
@@ -187,14 +187,14 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::EC2::TransitGatewayPolicyTable` | `TransitGatewayPolicyTable.ec2.cloudcontrol.aws.hfl.dev` | 2 | 3 | 6 | 0 | 0 | 0 |
 | `AWS::EC2::TransitGatewayPolicyTableAssociation` | `TransitGatewayPolicyTableAssociation.ec2.cloudcontrol.aws.hfl.dev` | 2 | 1 | 4 | 0 | 0 | 0 |
 | `AWS::EC2::TransitGatewayPolicyTableEntry` | `TransitGatewayPolicyTableEntry.ec2.cloudcontrol.aws.hfl.dev` | 4 | 1 | 4 | 0 | 0 | 0 |
-| `AWS::EC2::VerifiedAccessEndpoint` | `VerifiedAccessEndpoint.ec2.cloudcontrol.aws.hfl.dev` | 16 | 7 | 30 | 0 | 0 | 0 |
-| `AWS::EC2::VerifiedAccessGroup` | `VerifiedAccessGroup.ec2.cloudcontrol.aws.hfl.dev` | 6 | 5 | 0 | 0 | 0 | 0 |
+| `AWS::EC2::VerifiedAccessEndpoint` | `VerifiedAccessEndpoint.ec2.cloudcontrol.aws.hfl.dev` | 16 | 7 | 35 | 0 | 0 | 0 |
+| `AWS::EC2::VerifiedAccessGroup` | `VerifiedAccessGroup.ec2.cloudcontrol.aws.hfl.dev` | 6 | 5 | 2 | 0 | 0 | 0 |
 | `AWS::EC2::VerifiedAccessInstance` | `VerifiedAccessInstance.ec2.cloudcontrol.aws.hfl.dev` | 7 | 4 | 0 | 0 | 0 | 0 |
 | `AWS::EC2::VerifiedAccessTrustProvider` | `VerifiedAccessTrustProvider.ec2.cloudcontrol.aws.hfl.dev` | 10 | 3 | 10 | 1 | 0 | 0 |
 | `AWS::EC2::VPCBlockPublicAccessExclusion` | `VPCBlockPublicAccessExclusion.ec2.cloudcontrol.aws.hfl.dev` | 4 | 1 | 10 | 0 | 0 | 0 |
 | `AWS::EC2::VPCBlockPublicAccessOptions` | `VPCBlockPublicAccessOptions.ec2.cloudcontrol.aws.hfl.dev` | 1 | 2 | 0 | 0 | 0 | 0 |
 | `AWS::EC2::VPCEncryptionControl` | `VPCEncryptionControl.ec2.cloudcontrol.aws.hfl.dev` | 11 | 4 | 2 | 0 | 0 | 0 |
-| `AWS::EC2::VPCEndpointConnectionNotification` | `VPCEndpointConnectionNotification.ec2.cloudcontrol.aws.hfl.dev` | 4 | 1 | 4 | 0 | 0 | 0 |
+| `AWS::EC2::VPCEndpointConnectionNotification` | `VPCEndpointConnectionNotification.ec2.cloudcontrol.aws.hfl.dev` | 4 | 1 | 6 | 0 | 0 | 0 |
 | `AWS::EC2::VPNConcentrator` | `VPNConcentrator.ec2.cloudcontrol.aws.hfl.dev` | 3 | 2 | 4 | 0 | 0 | 0 |
 | `AWS::CloudWatch::CompositeAlarm` | `CompositeAlarm.cloudwatch.cloudcontrol.aws.hfl.dev` | 12 | 1 | 2 | 0 | 0 | 0 |
 | `AWS::CloudWatch::InsightRule` | `InsightRule.cloudwatch.cloudcontrol.aws.hfl.dev` | 5 | 1 | 2 | 0 | 0 | 0 |
@@ -264,7 +264,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::ECS::TaskSet` | `TaskSet.ecs.cloudcontrol.aws.hfl.dev` | 12 | 1 | 20 | 0 | 0 | 0 |
 | `AWS::ElasticLoadBalancingV2::TrustStore` | `TrustStore.elasticloadbalancingv2.cloudcontrol.aws.hfl.dev` | 5 | 3 | 2 | 0 | 0 | 0 |
 | `AWS::ElasticLoadBalancingV2::TrustStoreRevocation` | `TrustStoreRevocation.elasticloadbalancingv2.cloudcontrol.aws.hfl.dev` | 2 | 2 | 4 | 0 | 0 | 0 |
-| `AWS::EventSchemas::Discoverer` | `Discoverer.eventschemas.cloudcontrol.aws.hfl.dev` | 4 | 3 | 2 | 0 | 0 | 0 |
+| `AWS::EventSchemas::Discoverer` | `Discoverer.eventschemas.cloudcontrol.aws.hfl.dev` | 4 | 3 | 6 | 0 | 0 | 0 |
 | `AWS::EventSchemas::Registry` | `Registry.eventschemas.cloudcontrol.aws.hfl.dev` | 3 | 1 | 2 | 0 | 0 | 0 |
 | `AWS::EventSchemas::RegistryPolicy` | `RegistryPolicy.eventschemas.cloudcontrol.aws.hfl.dev` | 3 | 1 | 0 | 0 | 0 | 0 |
 | `AWS::EventSchemas::Schema` | `Schema.eventschemas.cloudcontrol.aws.hfl.dev` | 6 | 4 | 4 | 0 | 0 | 0 |
@@ -292,7 +292,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::S3::MultiRegionAccessPointPolicy` | `MultiRegionAccessPointPolicy.s3.cloudcontrol.aws.hfl.dev` | 2 | 1 | 2 | 0 | 0 | 1 |
 | `AWS::S3::StorageLens` | `StorageLens.s3.cloudcontrol.aws.hfl.dev` | 2 | 0 | 2 | 0 | 0 | 3 |
 | `AWS::S3::StorageLensGroup` | `StorageLensGroup.s3.cloudcontrol.aws.hfl.dev` | 3 | 1 | 2 | 0 | 0 | 1 |
-| `AWS::S3Files::FileSystemPolicy` | `FileSystemPolicy.s3files.cloudcontrol.aws.hfl.dev` | 2 | 0 | 6 | 0 | 0 | 1 |
+| `AWS::S3Files::FileSystemPolicy` | `FileSystemPolicy.s3files.cloudcontrol.aws.hfl.dev` | 2 | 0 | 2 | 0 | 0 | 1 |
 | `AWS::SSM::CloudConnector` | `CloudConnector.ssm.cloudcontrol.aws.hfl.dev` | 6 | 4 | 6 | 0 | 0 | 12 |
 | `AWS::SSM::MaintenanceWindow` | `MaintenanceWindow.ssm.cloudcontrol.aws.hfl.dev` | 11 | 1 | 0 | 0 | 0 | 0 |
 | `AWS::SSM::MaintenanceWindowTarget` | `MaintenanceWindowTarget.ssm.cloudcontrol.aws.hfl.dev` | 6 | 1 | 6 | 0 | 0 | 0 |
@@ -307,7 +307,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::S3Express::DirectoryBucket` | `DirectoryBucket.s3express.cloudcontrol.aws.hfl.dev` | 8 | 2 | 6 | 0 | 0 | 5 |
 | `AWS::S3Tables::TablePolicy` | `TablePolicy.s3tables.cloudcontrol.aws.hfl.dev` | 2 | 3 | 6 | 0 | 1 | 0 |
 | `AWS::S3Vectors::VectorBucketPolicy` | `VectorBucketPolicy.s3vectors.cloudcontrol.aws.hfl.dev` | 3 | 0 | 4 | 0 | 1 | 0 |
-| `AWS::SSM::ResourcePolicy` | `ResourcePolicy.ssm.cloudcontrol.aws.hfl.dev` | 2 | 2 | 6 | 0 | 1 | 0 |
+| `AWS::SSM::ResourcePolicy` | `ResourcePolicy.ssm.cloudcontrol.aws.hfl.dev` | 2 | 2 | 2 | 0 | 1 | 0 |
 | `AWS::CloudTrail::ResourcePolicy` | `ResourcePolicy.cloudtrail.cloudcontrol.aws.hfl.dev` | 2 | 0 | 2 | 0 | 1 | 0 |
 | `AWS::Organizations::ResourcePolicy` | `ResourcePolicy.organizations.cloudcontrol.aws.hfl.dev` | 2 | 2 | 0 | 0 | 1 | 3 |
 | `AWS::MSK::Replicator` | `Replicator.msk.cloudcontrol.aws.hfl.dev` | 7 | 2 | 12 | 0 | 0 | 6 |
@@ -382,7 +382,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::AppSync::ApiCache` | `ApiCache.appsync.cloudcontrol.aws.hfl.dev` | 7 | 1 | 6 | 0 | 0 | 0 |
 | `AWS::AppSync::ApiKey` | `ApiKey.appsync.cloudcontrol.aws.hfl.dev` | 3 | 3 | 2 | 0 | 0 | 0 |
 | `AWS::AppSync::ChannelNamespace` | `ChannelNamespace.appsync.cloudcontrol.aws.hfl.dev` | 8 | 1 | 4 | 0 | 0 | 5 |
-| `AWS::AppSync::DataSource` | `DataSource.appsync.cloudcontrol.aws.hfl.dev` | 13 | 1 | 4 | 0 | 0 | 0 |
+| `AWS::AppSync::DataSource` | `DataSource.appsync.cloudcontrol.aws.hfl.dev` | 13 | 1 | 5 | 0 | 0 | 0 |
 | `AWS::AppSync::DomainName` | `DomainName.appsync.cloudcontrol.aws.hfl.dev` | 4 | 3 | 4 | 0 | 0 | 4 |
 | `AWS::AppSync::DomainNameApiAssociation` | `DomainNameApiAssociation.appsync.cloudcontrol.aws.hfl.dev` | 2 | 1 | 2 | 0 | 0 | 1 |
 | `AWS::AppSync::FunctionConfiguration` | `FunctionConfiguration.appsync.cloudcontrol.aws.hfl.dev` | 14 | 2 | 2 | 0 | 0 | 0 |
@@ -434,7 +434,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::Bedrock::GuardrailVersion` | `GuardrailVersion.bedrock.cloudcontrol.aws.hfl.dev` | 2 | 3 | 4 | 0 | 0 | 4 |
 | `AWS::Bedrock::IntelligentPromptRouter` | `IntelligentPromptRouter.bedrock.cloudcontrol.aws.hfl.dev` | 6 | 5 | 10 | 0 | 0 | 7 |
 | `AWS::Bedrock::KnowledgeBasePolicy` | `KnowledgeBasePolicy.bedrock.cloudcontrol.aws.hfl.dev` | 2 | 1 | 2 | 0 | 0 | 1 |
-| `AWS::Bedrock::Prompt` | `Prompt.bedrock.cloudcontrol.aws.hfl.dev` | 6 | 5 | 0 | 0 | 0 | 17 |
+| `AWS::Bedrock::Prompt` | `Prompt.bedrock.cloudcontrol.aws.hfl.dev` | 6 | 5 | 1 | 0 | 0 | 17 |
 | `AWS::Bedrock::PromptVersion` | `PromptVersion.bedrock.cloudcontrol.aws.hfl.dev` | 3 | 9 | 6 | 0 | 0 | 17 |
 | `AWS::Bedrock::ResourcePolicy` | `ResourcePolicy.bedrock.cloudcontrol.aws.hfl.dev` | 2 | 0 | 2 | 0 | 0 | 0 |
 | `AWS::Bedrock::RetrievalInstruction` | `RetrievalInstruction.bedrock.cloudcontrol.aws.hfl.dev` | 5 | 6 | 4 | 0 | 0 | 4 |
@@ -449,7 +449,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::BedrockAgentCore::PaymentConnector` | `PaymentConnector.bedrockagentcore.cloudcontrol.aws.hfl.dev` | 6 | 6 | 8 | 0 | 0 | 6 |
 | `AWS::BedrockAgentCore::PaymentCredentialProvider` | `PaymentCredentialProvider.bedrockagentcore.cloudcontrol.aws.hfl.dev` | 4 | 4 | 4 | 0 | 0 | 8 |
 | `AWS::BedrockAgentCore::PaymentManager` | `PaymentManager.bedrockagentcore.cloudcontrol.aws.hfl.dev` | 6 | 6 | 6 | 0 | 0 | 10 |
-| `AWS::BedrockAgentCore::ResourcePolicy` | `ResourcePolicy.bedrockagentcore.cloudcontrol.aws.hfl.dev` | 2 | 0 | 6 | 0 | 0 | 1 |
+| `AWS::BedrockAgentCore::ResourcePolicy` | `ResourcePolicy.bedrockagentcore.cloudcontrol.aws.hfl.dev` | 2 | 0 | 2 | 0 | 0 | 1 |
 | `AWS::BedrockMantle::Project` | `Project.bedrockmantle.cloudcontrol.aws.hfl.dev` | 2 | 3 | 0 | 0 | 0 | 2 |
 | `AWS::Billing::BillingView` | `BillingView.billing.cloudcontrol.aws.hfl.dev` | 5 | 5 | 4 | 0 | 0 | 7 |
 | `AWS::BillingConductor::BillingGroup` | `BillingGroup.billingconductor.cloudcontrol.aws.hfl.dev` | 6 | 6 | 2 | 0 | 0 | 6 |
@@ -520,7 +520,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::CodeGuruProfiler::ProfilingGroup` | `ProfilingGroup.codeguruprofiler.cloudcontrol.aws.hfl.dev` | 5 | 1 | 4 | 0 | 0 | 5 |
 | `AWS::CodeGuruReviewer::RepositoryAssociation` | `RepositoryAssociation.codegurureviewer.cloudcontrol.aws.hfl.dev` | 6 | 1 | 12 | 0 | 0 | 5 |
 | `AWS::CodePipeline::CustomActionType` | `CustomActionType.codepipeline.cloudcontrol.aws.hfl.dev` | 8 | 1 | 14 | 0 | 0 | 0 |
-| `AWS::CodePipeline::Pipeline` | `Pipeline.codepipeline.cloudcontrol.aws.hfl.dev` | 12 | 2 | 2 | 0 | 0 | 6 |
+| `AWS::CodePipeline::Pipeline` | `Pipeline.codepipeline.cloudcontrol.aws.hfl.dev` | 12 | 2 | 4 | 0 | 0 | 6 |
 | `AWS::CodePipeline::Webhook` | `Webhook.codepipeline.cloudcontrol.aws.hfl.dev` | 9 | 2 | 2 | 0 | 0 | 3 |
 | `AWS::CodeStarConnections::Connection` | `Connection.codestarconnections.cloudcontrol.aws.hfl.dev` | 4 | 3 | 6 | 0 | 0 | 3 |
 | `AWS::CodeStarConnections::RepositoryLink` | `RepositoryLink.codestarconnections.cloudcontrol.aws.hfl.dev` | 5 | 3 | 4 | 0 | 0 | 6 |
@@ -862,7 +862,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::IVS::StreamKey` | `StreamKey.ivs.cloudcontrol.aws.hfl.dev` | 2 | 2 | 2 | 0 | 0 | 2 |
 | `AWS::IVSChat::LoggingConfiguration` | `LoggingConfiguration.ivschat.cloudcontrol.aws.hfl.dev` | 3 | 3 | 0 | 0 | 0 | 6 |
 | `AWS::IVSChat::Room` | `Room.ivschat.cloudcontrol.aws.hfl.dev` | 6 | 2 | 0 | 0 | 0 | 5 |
-| `AWS::KafkaConnect::Connector` | `Connector.kafkaconnect.cloudcontrol.aws.hfl.dev` | 14 | 1 | 18 | 0 | 0 | 4 |
+| `AWS::KafkaConnect::Connector` | `Connector.kafkaconnect.cloudcontrol.aws.hfl.dev` | 14 | 1 | 22 | 0 | 0 | 4 |
 | `AWS::Kendra::DataSource` | `DataSource.kendra.cloudcontrol.aws.hfl.dev` | 10 | 2 | 9 | 0 | 0 | 38 |
 | `AWS::Kendra::Faq` | `Faq.kendra.cloudcontrol.aws.hfl.dev` | 8 | 2 | 12 | 0 | 0 | 3 |
 | `AWS::Kendra::FeaturedResultsSet` | `FeaturedResultsSet.kendra.cloudcontrol.aws.hfl.dev` | 7 | 2 | 2 | 0 | 0 | 5 |
@@ -874,7 +874,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::Kinesis::ResourcePolicy` | `ResourcePolicy.kinesis.cloudcontrol.aws.hfl.dev` | 2 | 0 | 2 | 0 | 0 | 1 |
 | `AWS::KinesisAnalyticsV2::Application` | `Application.kinesisanalyticsv2.cloudcontrol.aws.hfl.dev` | 9 | 0 | 6 | 0 | 0 | 14 |
 | `AWS::KinesisVideo::SignalingChannel` | `SignalingChannel.kinesisvideo.cloudcontrol.aws.hfl.dev` | 4 | 1 | 2 | 0 | 0 | 1 |
-| `AWS::KinesisVideo::Stream` | `Stream.kinesisvideo.cloudcontrol.aws.hfl.dev` | 7 | 1 | 2 | 0 | 0 | 4 |
+| `AWS::KinesisVideo::Stream` | `Stream.kinesisvideo.cloudcontrol.aws.hfl.dev` | 7 | 1 | 3 | 0 | 0 | 4 |
 | `AWS::LakeFormation::DataCellsFilter` | `DataCellsFilter.lakeformation.cloudcontrol.aws.hfl.dev` | 7 | 0 | 14 | 0 | 0 | 0 |
 | `AWS::LakeFormation::PrincipalPermissions` | `PrincipalPermissions.lakeformation.cloudcontrol.aws.hfl.dev` | 5 | 2 | 10 | 0 | 0 | 0 |
 | `AWS::LakeFormation::Resource` | `Resource.lakeformation.cloudcontrol.aws.hfl.dev` | 5 | 1 | 3 | 0 | 0 | 2 |
@@ -883,7 +883,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::LaunchWizard::Deployment` | `Deployment.launchwizard.cloudcontrol.aws.hfl.dev` | 5 | 6 | 6 | 0 | 0 | 6 |
 | `AWS::Lex::BotAlias` | `BotAlias.lex.cloudcontrol.aws.hfl.dev` | 8 | 3 | 2 | 0 | 0 | 6 |
 | `AWS::Lex::BotVersion` | `BotVersion.lex.cloudcontrol.aws.hfl.dev` | 3 | 1 | 2 | 0 | 0 | 3 |
-| `AWS::Lex::ResourcePolicy` | `ResourcePolicy.lex.cloudcontrol.aws.hfl.dev` | 2 | 2 | 6 | 0 | 0 | 1 |
+| `AWS::Lex::ResourcePolicy` | `ResourcePolicy.lex.cloudcontrol.aws.hfl.dev` | 2 | 2 | 2 | 0 | 0 | 1 |
 | `AWS::LicenseManager::Grant` | `Grant.licensemanager.cloudcontrol.aws.hfl.dev` | 7 | 2 | 0 | 0 | 0 | 0 |
 | `AWS::LicenseManager::License` | `License.licensemanager.cloudcontrol.aws.hfl.dev` | 12 | 2 | 0 | 0 | 0 | 0 |
 | `AWS::LicenseManager::LicenseAssetGroup` | `LicenseAssetGroup.licensemanager.cloudcontrol.aws.hfl.dev` | 6 | 1 | 2 | 0 | 0 | 2 |
@@ -1267,12 +1267,12 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::Synthetics::Group` | `Group.synthetics.cloudcontrol.aws.hfl.dev` | 3 | 1 | 2 | 0 | 0 | 4 |
 | `AWS::SystemsManagerSAP::Application` | `Application.systemsmanagersap.cloudcontrol.aws.hfl.dev` | 9 | 1 | 12 | 0 | 0 | 10 |
 | `AWS::Textract::Adapter` | `Adapter.textract.cloudcontrol.aws.hfl.dev` | 5 | 3 | 2 | 0 | 0 | 2 |
-| `AWS::Timestream::Database` | `Database.timestream.cloudcontrol.aws.hfl.dev` | 3 | 1 | 2 | 0 | 0 | 1 |
+| `AWS::Timestream::Database` | `Database.timestream.cloudcontrol.aws.hfl.dev` | 3 | 1 | 3 | 0 | 0 | 1 |
 | `AWS::Timestream::InfluxDBBackup` | `InfluxDBBackup.timestream.cloudcontrol.aws.hfl.dev` | 4 | 23 | 6 | 0 | 0 | 12 |
 | `AWS::Timestream::InfluxDBCluster` | `InfluxDBCluster.timestream.cloudcontrol.aws.hfl.dev` | 20 | 11 | 26 | 0 | 0 | 12 |
 | `AWS::Timestream::InfluxDBInstance` | `InfluxDBInstance.timestream.cloudcontrol.aws.hfl.dev` | 19 | 9 | 20 | 0 | 0 | 12 |
 | `AWS::Timestream::ScheduledQuery` | `ScheduledQuery.timestream.cloudcontrol.aws.hfl.dev` | 10 | 9 | 16 | 0 | 0 | 3 |
-| `AWS::Timestream::Table` | `Table.timestream.cloudcontrol.aws.hfl.dev` | 6 | 2 | 4 | 0 | 0 | 2 |
+| `AWS::Timestream::Table` | `Table.timestream.cloudcontrol.aws.hfl.dev` | 6 | 2 | 8 | 0 | 0 | 2 |
 | `AWS::Transcribe::CallAnalyticsCategory` | `CallAnalyticsCategory.transcribe.cloudcontrol.aws.hfl.dev` | 4 | 3 | 4 | 0 | 0 | 2 |
 | `AWS::Transcribe::MedicalVocabulary` | `MedicalVocabulary.transcribe.cloudcontrol.aws.hfl.dev` | 4 | 1 | 4 | 0 | 0 | 3 |
 | `AWS::Transcribe::Vocabulary` | `Vocabulary.transcribe.cloudcontrol.aws.hfl.dev` | 6 | 3 | 4 | 0 | 0 | 5 |
@@ -1301,7 +1301,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::VpcLattice::Listener` | `Listener.vpclattice.cloudcontrol.aws.hfl.dev` | 6 | 4 | 8 | 0 | 0 | 7 |
 | `AWS::VpcLattice::ResourceConfiguration` | `ResourceConfiguration.vpclattice.cloudcontrol.aws.hfl.dev` | 13 | 2 | 14 | 0 | 0 | 7 |
 | `AWS::VpcLattice::ResourceGateway` | `ResourceGateway.vpclattice.cloudcontrol.aws.hfl.dev` | 8 | 2 | 10 | 0 | 0 | 3 |
-| `AWS::VpcLattice::ResourcePolicy` | `ResourcePolicy.vpclattice.cloudcontrol.aws.hfl.dev` | 2 | 0 | 2 | 0 | 0 | 1 |
+| `AWS::VpcLattice::ResourcePolicy` | `ResourcePolicy.vpclattice.cloudcontrol.aws.hfl.dev` | 2 | 0 | 6 | 0 | 0 | 1 |
 | `AWS::VpcLattice::Rule` | `Rule.vpclattice.cloudcontrol.aws.hfl.dev` | 7 | 2 | 6 | 0 | 0 | 8 |
 | `AWS::VpcLattice::Service` | `Service.vpclattice.cloudcontrol.aws.hfl.dev` | 7 | 5 | 4 | 0 | 0 | 4 |
 | `AWS::VpcLattice::ServiceNetwork` | `ServiceNetwork.vpclattice.cloudcontrol.aws.hfl.dev` | 4 | 4 | 4 | 0 | 0 | 3 |
@@ -1356,22 +1356,22 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::XRay::ResourcePolicy` | `ResourcePolicy.xray.cloudcontrol.aws.hfl.dev` | 3 | 0 | 2 | 0 | 0 | 1 |
 | `AWS::XRay::SamplingRule` | `SamplingRule.xray.cloudcontrol.aws.hfl.dev` | 5 | 1 | 2 | 0 | 0 | 0 |
 | `AWS::XRay::TransactionSearchConfig` | `TransactionSearchConfig.xray.cloudcontrol.aws.hfl.dev` | 2 | 1 | 2 | 0 | 0 | 2 |
-| `AWS::NetworkManager::ConnectAttachment` | `ConnectAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 9 | 14 | 8 | 0 | 0 | 2 |
+| `AWS::NetworkManager::ConnectAttachment` | `ConnectAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 9 | 14 | 16 | 0 | 0 | 2 |
 | `AWS::NetworkManager::ConnectPeer` | `ConnectPeer.networkmanager.cloudcontrol.aws.hfl.dev` | 7 | 7 | 12 | 0 | 0 | 0 |
-| `AWS::NetworkManager::CoreNetwork` | `CoreNetwork.networkmanager.cloudcontrol.aws.hfl.dev` | 4 | 8 | 2 | 0 | 0 | 0 |
+| `AWS::NetworkManager::CoreNetwork` | `CoreNetwork.networkmanager.cloudcontrol.aws.hfl.dev` | 4 | 8 | 6 | 0 | 0 | 0 |
 | `AWS::NetworkManager::CoreNetworkPrefixListAssociation` | `CoreNetworkPrefixListAssociation.networkmanager.cloudcontrol.aws.hfl.dev` | 3 | 0 | 6 | 0 | 0 | 0 |
-| `AWS::NetworkManager::CustomerGatewayAssociation` | `CustomerGatewayAssociation.networkmanager.cloudcontrol.aws.hfl.dev` | 4 | 0 | 8 | 0 | 0 | 0 |
-| `AWS::NetworkManager::Device` | `Device.networkmanager.cloudcontrol.aws.hfl.dev` | 10 | 4 | 2 | 0 | 0 | 0 |
+| `AWS::NetworkManager::CustomerGatewayAssociation` | `CustomerGatewayAssociation.networkmanager.cloudcontrol.aws.hfl.dev` | 4 | 0 | 12 | 0 | 0 | 0 |
+| `AWS::NetworkManager::Device` | `Device.networkmanager.cloudcontrol.aws.hfl.dev` | 10 | 4 | 6 | 0 | 0 | 0 |
 | `AWS::NetworkManager::DirectConnectGatewayAttachment` | `DirectConnectGatewayAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 8 | 14 | 4 | 0 | 0 | 2 |
 | `AWS::NetworkManager::GlobalNetwork` | `GlobalNetwork.networkmanager.cloudcontrol.aws.hfl.dev` | 4 | 2 | 0 | 0 | 0 | 0 |
-| `AWS::NetworkManager::Link` | `Link.networkmanager.cloudcontrol.aws.hfl.dev` | 7 | 4 | 4 | 0 | 0 | 0 |
-| `AWS::NetworkManager::LinkAssociation` | `LinkAssociation.networkmanager.cloudcontrol.aws.hfl.dev` | 3 | 0 | 6 | 0 | 0 | 0 |
-| `AWS::NetworkManager::Site` | `Site.networkmanager.cloudcontrol.aws.hfl.dev` | 4 | 4 | 2 | 0 | 0 | 0 |
+| `AWS::NetworkManager::Link` | `Link.networkmanager.cloudcontrol.aws.hfl.dev` | 7 | 4 | 8 | 0 | 0 | 0 |
+| `AWS::NetworkManager::LinkAssociation` | `LinkAssociation.networkmanager.cloudcontrol.aws.hfl.dev` | 3 | 0 | 10 | 0 | 0 | 0 |
+| `AWS::NetworkManager::Site` | `Site.networkmanager.cloudcontrol.aws.hfl.dev` | 4 | 4 | 6 | 0 | 0 | 0 |
 | `AWS::NetworkManager::SiteToSiteVpnAttachment` | `SiteToSiteVpnAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 8 | 14 | 4 | 0 | 0 | 2 |
 | `AWS::NetworkManager::TransitGatewayPeering` | `TransitGatewayPeering.networkmanager.cloudcontrol.aws.hfl.dev` | 3 | 10 | 4 | 0 | 0 | 0 |
-| `AWS::NetworkManager::TransitGatewayRegistration` | `TransitGatewayRegistration.networkmanager.cloudcontrol.aws.hfl.dev` | 2 | 0 | 8 | 0 | 0 | 0 |
+| `AWS::NetworkManager::TransitGatewayRegistration` | `TransitGatewayRegistration.networkmanager.cloudcontrol.aws.hfl.dev` | 2 | 0 | 12 | 0 | 0 | 0 |
 | `AWS::NetworkManager::TransitGatewayRouteTableAttachment` | `TransitGatewayRouteTableAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 5 | 15 | 4 | 0 | 0 | 0 |
-| `AWS::NetworkManager::VpcAttachment` | `VpcAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 8 | 16 | 8 | 0 | 0 | 2 |
+| `AWS::NetworkManager::VpcAttachment` | `VpcAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 8 | 16 | 12 | 0 | 0 | 2 |
 
 ## `AWS::IAM::SAMLProvider`
 
@@ -3043,6 +3043,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::EC2::IPAMPool`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `ipamScopeRef`, `sourceIpamPoolRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -3055,6 +3056,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::EC2::IPAMPoolCidr`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `ipamPoolRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -3115,6 +3117,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::EC2::IPAMScope`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `ipamRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -3585,6 +3588,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::EC2::VerifiedAccessEndpoint`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `domainCertificateRef`, `verifiedAccessGroupRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -3597,6 +3601,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::EC2::VerifiedAccessGroup`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `verifiedAccessInstanceRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -3670,6 +3675,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::EC2::VPCEndpointConnectionNotification`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `connectionNotificationRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -4518,6 +4524,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::EventSchemas::Discoverer`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `sourceRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -4858,7 +4865,6 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::S3Files::FileSystemPolicy`
 
 - Secret references (opted in, `secrets` in types.yaml): none
-- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `fileSystemRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -5042,7 +5048,6 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::SSM::ResourcePolicy`
 
 - Secret references (opted in, `secrets` in types.yaml): none
-- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `resourceRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -5957,6 +5962,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::AppSync::DataSource`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `serviceRoleRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -6585,6 +6591,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::Bedrock::Prompt`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `customerEncryptionKeyRef`
 - Write-only kept as plain fields: `/properties/Variants/*/TemplateConfiguration/Text/TextS3Location`
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -6766,7 +6773,6 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::BedrockAgentCore::ResourcePolicy`
 
 - Secret references (opted in, `secrets` in types.yaml): none
-- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `resourceRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -7624,6 +7630,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::CodePipeline::Pipeline`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `roleRef`
 - Write-only kept as plain fields: `/properties/RestartExecutionOnUpdate`
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -11765,6 +11772,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::KafkaConnect::Connector`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `serviceExecutionRoleRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -11914,6 +11922,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::KinesisVideo::Stream`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `kmsKeyRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -12023,7 +12032,6 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::Lex::ResourcePolicy`
 
 - Secret references (opted in, `secrets` in types.yaml): none
-- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `resourceRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -16655,6 +16663,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::Timestream::Database`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `kmsKeyRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -16715,6 +16724,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::Timestream::Table`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `databaseRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -17068,6 +17078,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::VpcLattice::ResourcePolicy`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `resourceRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -17729,6 +17740,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::NetworkManager::ConnectAttachment`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `coreNetworkRef`, `transportAttachmentRef`
 - Write-only kept as plain fields: `/properties/RoutingPolicyLabel`, `/properties/NatGatewayRules`
 - Of those, write-only strings that could be opted in if they are secrets: `/properties/RoutingPolicyLabel`
 - Create-only paths without a CEL rule: none
@@ -17753,6 +17765,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::NetworkManager::CoreNetwork`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `globalNetworkRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -17777,6 +17790,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::NetworkManager::CustomerGatewayAssociation`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `globalNetworkRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -17789,6 +17803,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::NetworkManager::Device`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `globalNetworkRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -17825,6 +17840,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::NetworkManager::Link`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `globalNetworkRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -17837,6 +17853,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::NetworkManager::LinkAssociation`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `globalNetworkRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -17849,6 +17866,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::NetworkManager::Site`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `globalNetworkRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -17885,7 +17903,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::NetworkManager::TransitGatewayRegistration`
 
 - Secret references (opted in, `secrets` in types.yaml): none
-- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `transitGatewayRef`
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `globalNetworkRef`, `transitGatewayRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -17910,7 +17928,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::NetworkManager::VpcAttachment`
 
 - Secret references (opted in, `secrets` in types.yaml): none
-- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `vpcRef`
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `coreNetworkRef`, `vpcRef`
 - Write-only kept as plain fields: `/properties/RoutingPolicyLabel`, `/properties/NatGatewayRules`
 - Of those, write-only strings that could be opted in if they are secrets: `/properties/RoutingPolicyLabel`
 - Create-only paths without a CEL rule: none

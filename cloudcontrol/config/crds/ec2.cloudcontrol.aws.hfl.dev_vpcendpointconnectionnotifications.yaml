@@ -56,6 +56,23 @@ spec:
               connectionNotificationArn:
                 description: The ARN of the SNS topic for the notifications.
                 type: string
+              connectionNotificationRef:
+                description: 'A reference to a Topic (sns.services.k8s.aws) whose
+                  status.ackResourceMetadata.arn fills connectionNotificationArn:
+                  its Kubernetes name, and namespace when another (cross-namespace
+                  references need the manager''s --enable-cross-namespace). The value
+                  is read once that object is synced. Give this or connectionNotificationArn,
+                  not both.'
+                properties:
+                  from:
+                    description: The referenced object.
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
               serviceId:
                 description: The ID of the endpoint service.
                 type: string
@@ -72,7 +89,6 @@ spec:
                   rule: self == oldSelf
             required:
             - connectionEvents
-            - connectionNotificationArn
             type: object
             x-kubernetes-validations:
             - message: 'serviceId is create-only (CloudFormation createOnlyProperties):
@@ -81,6 +97,12 @@ spec:
             - message: 'vpcEndpointId is create-only (CloudFormation createOnlyProperties):
                 it cannot be added or removed after the resource is made'
               rule: has(self.vpcEndpointId) == has(oldSelf.vpcEndpointId)
+            - message: one of connectionNotificationArn or connectionNotificationRef
+                is required
+              rule: has(self.connectionNotificationArn) || has(self.connectionNotificationRef)
+            - message: connectionNotificationArn and connectionNotificationRef cannot
+                both be given
+              rule: '!(has(self.connectionNotificationArn) && has(self.connectionNotificationRef))'
           status:
             properties:
               ackResourceMetadata:

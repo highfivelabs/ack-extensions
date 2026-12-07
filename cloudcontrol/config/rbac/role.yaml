@@ -7770,20 +7770,19 @@ rules:
   verbs:
   - get
 - apiGroups:
-  - dynamodb.services.k8s.aws
-  resources:
-  - tables
-  verbs:
-  - get
-- apiGroups:
   - ec2.cloudcontrol.aws.hfl.dev
   resources:
+  - ipampools
+  - ipams
+  - ipamscopes
   - networkinsightspaths
   - networkinterfaces
   - trafficmirrorfilters
   - transitgatewayconnects
   - transitgatewaymulticastdomains
   - transitgatewayroutetables
+  - verifiedaccessgroups
+  - verifiedaccessinstances
   verbs:
   - get
 - apiGroups:
@@ -7802,9 +7801,9 @@ rules:
   verbs:
   - get
 - apiGroups:
-  - efs.services.k8s.aws
+  - eventbridge.services.k8s.aws
   resources:
-  - filesystems
+  - eventbuses
   verbs:
   - get
 - apiGroups:
@@ -7884,6 +7883,14 @@ rules:
   verbs:
   - get
 - apiGroups:
+  - networkmanager.cloudcontrol.aws.hfl.dev
+  resources:
+  - corenetworks
+  - globalnetworks
+  - vpcattachments
+  verbs:
+  - get
+- apiGroups:
   - oam.cloudcontrol.aws.hfl.dev
   resources:
   - sinks
@@ -7946,8 +7953,15 @@ rules:
   verbs:
   - get
 - apiGroups:
+  - timestream.cloudcontrol.aws.hfl.dev
+  resources:
+  - databases
+  verbs:
+  - get
+- apiGroups:
   - vpclattice.cloudcontrol.aws.hfl.dev
   resources:
+  - servicenetworks
   - services
   verbs:
   - get
