@@ -1,0 +1,22 @@
+diff --git a/templates/cmd/controller/main.go.tpl b/templates/cmd/controller/main.go.tpl
+index c9d2f3c..54a5a0b 100644
+--- a/templates/cmd/controller/main.go.tpl
++++ b/templates/cmd/controller/main.go.tpl
+@@ -16,6 +16,7 @@ import (
+ 	ackrtwebhook "github.com/aws-controllers-k8s/runtime/pkg/webhook"
+ 	flag "github.com/spf13/pflag"
+ 	hflextend "github.com/highfivelabs/ack-extensions/pkg/extend"
++	hflpolicy "github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
+ 	hflslot "github.com/highfivelabs/ack-extensions/pkg/slot"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+ 	"k8s.io/apimachinery/pkg/runtime"
+@@ -198,7 +199,8 @@ func main() {
+ 	).WithLogger(
+ 		ctrlrt.Log,
+ 	).WithResourceManagerFactories(
+-		hflslot.Wrap(svcresource.GetManagerFactories(), slot, mgr, hflslot.GeneratedTags),
++		// ack-extensions patch 0005: krm.hfl.dev/reconcile-policy (pkg/reconcilepolicy).
++		hflpolicy.Wrap(hflslot.Wrap(svcresource.GetManagerFactories(), slot, mgr, hflslot.GeneratedTags)),
+ 	).WithPrometheusRegistry(
+ 		ctrlrtmetrics.Registry,
+ 	)
