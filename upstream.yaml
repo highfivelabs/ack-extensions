@@ -177,6 +177,7 @@ patches:
   - {file: patches/code-generator/0002-sdk-v2-createvolume-output-shape.patch, pin: code-generator, upstream_candidate: "offered: aws-controllers-k8s/code-generator#763"}
   - {file: patches/code-generator/0003-slot-guard.patch, pin: code-generator, upstream_candidate: "no: ours alone (the version-slot guard, docs/slot-moves.md)"}
   - {file: patches/code-generator/0004-extend-ack-kinds.patch, pin: code-generator, upstream_candidate: "no: ours alone (extensions of ACK's kinds, docs/extensions.md)"}
+  - {file: patches/code-generator/0005-reconcile-policy.patch, pin: code-generator, upstream_candidate: "no: ours alone (krm.hfl.dev/reconcile-policy, docs/reconcile-policy.md)"}
 
 # "What is copied": here (our paths) and from (the source's paths at a
 # pin's release, or at a pull request's head; a directory ends in /).

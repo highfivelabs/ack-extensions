@@ -28,6 +28,7 @@ import (
 	ackrtutil "github.com/aws-controllers-k8s/runtime/pkg/util"
 	ackrtwebhook "github.com/aws-controllers-k8s/runtime/pkg/webhook"
 	hflextend "github.com/highfivelabs/ack-extensions/pkg/extend"
+	hflpolicy "github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 	hflslot "github.com/highfivelabs/ack-extensions/pkg/slot"
 	flag "github.com/spf13/pflag"
 	"k8s.io/apimachinery/pkg/runtime"
@@ -192,7 +193,8 @@ func main() {
 	).WithLogger(
 		ctrlrt.Log,
 	).WithResourceManagerFactories(
-		hflslot.Wrap(svcresource.GetManagerFactories(), slot, mgr, hflslot.GeneratedTags),
+		// ack-extensions patch 0005: krm.hfl.dev/reconcile-policy (pkg/reconcilepolicy).
+		hflpolicy.Wrap(hflslot.Wrap(svcresource.GetManagerFactories(), slot, mgr, hflslot.GeneratedTags)),
 	).WithPrometheusRegistry(
 		ctrlrtmetrics.Registry,
 	)

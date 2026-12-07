@@ -4046,6 +4046,18 @@ and Azure repositories get the same dashboard with the same CSV schema.
 
 ## 8. What is left
 
+Moving a resource between clusters (HFL-1035; `docs/reconcile-policy.md`):
+the fence (`krm.hfl.dev/reconcile-policy: pause`) and the observe-only
+drift report (`observe`) are built for every kind served here. Left:
+annotation changes reconcile only at the next resync unless the managers
+run with ACK's `IgnoreFieldDrift` gate; adoption of the six hand-written
+kinds whose read needs a status field a new object lacks; first-reconcile
+writes (s3 `Object`, Cloud Control write-only digests, default tags naming
+a controller version); ARNs on `RolePolicyAttachment` and
+`TrafficSourceAttachment`; the `krm.hfl.dev/deletion-policy` alias; and
+ACK's own controllers, run as ACK's images, which do not read the
+annotation.
+
 Before it can run on a real cluster:
 
 1. Images, registry, signing and a release version scheme. Today ko

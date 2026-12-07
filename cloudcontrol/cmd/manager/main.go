@@ -42,6 +42,7 @@ import (
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/registry"
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/resource"
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 	"github.com/highfivelabs/ack-extensions/pkg/slot"
 )
 
@@ -144,7 +145,7 @@ func main() {
 	setupLog.Info("serving Cloud Control kinds", "kinds", len(gvks), "watchNamespace", cfg.WatchNamespace, "version", gitVersion)
 	sc := ackrt.NewServiceController(alias, apiGroup, acktypes.VersionInfo{
 		GitCommit: gitCommit, GitVersion: gitVersion, BuildDate: buildDate,
-	}).WithLogger(ctrlrt.Log).WithResourceManagerFactories(slot.Wrap(factories, slotName, mgr, resource.SlotTags)).WithPrometheusRegistry(ctrlrtmetrics.Registry)
+	}).WithLogger(ctrlrt.Log).WithResourceManagerFactories(reconcilepolicy.Wrap(slot.Wrap(factories, slotName, mgr, resource.SlotTags))).WithPrometheusRegistry(ctrlrtmetrics.Registry)
 	if err := sc.BindControllerManager(mgr, cfg); err != nil {
 		fail(err, "unable to bind the service controller")
 	}
