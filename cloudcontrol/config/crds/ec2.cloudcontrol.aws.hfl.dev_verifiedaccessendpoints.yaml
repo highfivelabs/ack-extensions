@@ -131,6 +131,27 @@ spec:
                 - message: 'domainCertificateArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
+              domainCertificateRef:
+                description: 'A reference to a Certificate (acm.services.k8s.aws)
+                  whose status.ackResourceMetadata.arn fills domainCertificateArn:
+                  its Kubernetes name, and namespace when another (cross-namespace
+                  references need the manager''s --enable-cross-namespace). The value
+                  is read once that object is synced. Give this or domainCertificateArn,
+                  not both.'
+                properties:
+                  from:
+                    description: The referenced object.
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
+                x-kubernetes-validations:
+                - message: 'domainCertificateRef is create-only, as domainCertificateArn
+                    is: it cannot change after the resource is made'
+                  rule: self == oldSelf
               endpointDomainPrefix:
                 description: A custom identifier that gets prepended to a DNS name
                   that is generated for the endpoint.
@@ -366,10 +387,26 @@ spec:
               verifiedAccessGroupId:
                 description: The ID of the AWS Verified Access group.
                 type: string
+              verifiedAccessGroupRef:
+                description: 'A reference to a VerifiedAccessGroup (ec2.cloudcontrol.aws.hfl.dev)
+                  whose status.verifiedAccessGroupId fills verifiedAccessGroupId:
+                  its Kubernetes name, and namespace when another (cross-namespace
+                  references need the manager''s --enable-cross-namespace). The value
+                  is read once that object is synced. Give this or verifiedAccessGroupId,
+                  not both.'
+                properties:
+                  from:
+                    description: The referenced object.
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
             required:
             - attachmentType
             - endpointType
-            - verifiedAccessGroupId
             type: object
             x-kubernetes-validations:
             - message: 'applicationDomain is create-only (CloudFormation createOnlyProperties):
@@ -390,6 +427,17 @@ spec:
             - message: 'securityGroupIds is create-only (CloudFormation createOnlyProperties):
                 it cannot be added or removed after the resource is made'
               rule: has(self.securityGroupIds) == has(oldSelf.securityGroupIds)
+            - message: domainCertificateArn and domainCertificateRef cannot both be
+                given
+              rule: '!(has(self.domainCertificateArn) && has(self.domainCertificateRef))'
+            - message: 'domainCertificateRef is create-only, as domainCertificateArn
+                is: it cannot be added or removed after the resource is made'
+              rule: has(self.domainCertificateRef) == has(oldSelf.domainCertificateRef)
+            - message: one of verifiedAccessGroupId or verifiedAccessGroupRef is required
+              rule: has(self.verifiedAccessGroupId) || has(self.verifiedAccessGroupRef)
+            - message: verifiedAccessGroupId and verifiedAccessGroupRef cannot both
+                be given
+              rule: '!(has(self.verifiedAccessGroupId) && has(self.verifiedAccessGroupRef))'
           status:
             properties:
               ackResourceMetadata:

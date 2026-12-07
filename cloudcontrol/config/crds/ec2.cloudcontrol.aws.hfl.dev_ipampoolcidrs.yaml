@@ -61,6 +61,26 @@ spec:
                 - message: 'ipamPoolId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
+              ipamPoolRef:
+                description: 'A reference to a IPAMPool (ec2.cloudcontrol.aws.hfl.dev)
+                  whose status.ipamPoolId fills ipamPoolId: its Kubernetes name, and
+                  namespace when another (cross-namespace references need the manager''s
+                  --enable-cross-namespace). The value is read once that object is
+                  synced. Give this or ipamPoolId, not both.'
+                properties:
+                  from:
+                    description: The referenced object.
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
+                x-kubernetes-validations:
+                - message: 'ipamPoolRef is create-only, as ipamPoolId is: it cannot
+                    change after the resource is made'
+                  rule: self == oldSelf
               netmaskLength:
                 description: The desired netmask length of the provision. If set,
                   IPAM will choose a block of free space with this size and return
@@ -70,8 +90,6 @@ spec:
                 - message: 'netmaskLength is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
-            required:
-            - ipamPoolId
             type: object
             x-kubernetes-validations:
             - message: 'cidr is create-only (CloudFormation createOnlyProperties):
@@ -83,6 +101,13 @@ spec:
             - message: 'netmaskLength is create-only (CloudFormation createOnlyProperties):
                 it cannot be added or removed after the resource is made'
               rule: has(self.netmaskLength) == has(oldSelf.netmaskLength)
+            - message: one of ipamPoolId or ipamPoolRef is required
+              rule: has(self.ipamPoolId) || has(self.ipamPoolRef)
+            - message: ipamPoolId and ipamPoolRef cannot both be given
+              rule: '!(has(self.ipamPoolId) && has(self.ipamPoolRef))'
+            - message: 'ipamPoolRef is create-only, as ipamPoolId is: it cannot be
+                added or removed after the resource is made'
+              rule: has(self.ipamPoolRef) == has(oldSelf.ipamPoolRef)
           status:
             properties:
               ackResourceMetadata:
