@@ -62,3 +62,45 @@ func TestNeverCreates(t *testing.T) {
 		})
 	}
 }
+
+// FindsSingleton adds, to NeverCreates, an object with its identifier the
+// runtime will not refuse: one ACK manages, or one adopting under
+// adopt-or-create. Without ACK's finalizer an identifier is not enough:
+// an observe read fills it.
+func TestFindsSingleton(t *testing.T) {
+	var rd acktypes.AWSResourceDescriptor
+	for _, f := range ec2resource.GetManagerFactories() {
+		if f.ResourceDescriptor().GroupVersionKind().Kind == "Volume" {
+			rd = f.ResourceDescriptor()
+		}
+	}
+	on := ackfeaturegate.GetDefaultFeatureGates()
+	aoc := map[string]string{ackv1alpha1.AnnotationAdoptionPolicy: "adopt-or-create"}
+	for _, c := range []struct {
+		name           string
+		annotations    map[string]string
+		managed, known bool
+		gates          ackfeaturegate.FeatureGates
+		want           bool
+	}{
+		{"new object, manage", nil, false, false, on, false},
+		{"known, managed", nil, true, true, on, true},
+		{"not known, managed", nil, true, false, on, false},
+		{"known, not managed (observe lifted)", nil, false, true, on, false},
+		{"known, not managed, adopt-or-create", aoc, false, true, on, true},
+		{"known, not managed, adopt-or-create, ResourceAdoption off", aoc, false, true, ackfeaturegate.FeatureGates{}, false},
+		{"not known, adopt-or-create", aoc, false, false, on, false},
+		{"not known, observe", policy(reconcilepolicy.Observe), false, false, on, true},
+		{"known, not managed, observe", policy(reconcilepolicy.Observe), false, true, on, true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			res := rd.ResourceFromRuntimeObject(&ec2v1.Volume{ObjectMeta: metav1.ObjectMeta{Name: "data", Namespace: "team", Annotations: c.annotations}})
+			if c.managed {
+				rd.MarkManaged(res)
+			}
+			if got := reconcilepolicy.FindsSingleton(c.gates, rd, res, c.known); got != c.want {
+				t.Errorf("FindsSingleton = %v, want %v", got, c.want)
+			}
+		})
+	}
+}

@@ -21,12 +21,15 @@ import (
 )
 
 // The region's default VPC is found, never made, and never deleted
-// (Terraform's aws_default_vpc). Until an object has found it (no
-// status.vpcID), its read finds nothing, so the runtime's create path takes
-// the VPC over: the account-wide singleton pattern (docs/handoff.md). An
-// object the runtime never creates (observed, adopting under
-// adoption-policy adopt, adopted, or read-only;
-// reconcilepolicy.NeverCreates) reads the region's default VPC instead.
+// (Terraform's aws_default_vpc). Until an object ACK manages has found it
+// (status.vpcID), its read finds nothing, so the runtime's create path
+// takes the VPC over: the account-wide singleton pattern
+// (docs/handoff.md). An object with the ID that ACK does not manage (one
+// an observe read filled) is taken over the same way. An object the
+// runtime never creates (observed, adopting under adoption-policy adopt,
+// adopted, or read-only) reads the region's default VPC instead, and an
+// object with the ID adopting under adopt-or-create reads it by ID
+// (reconcilepolicy.FindsSingleton).
 
 func (rm *resourceManager) requiredFieldsMissingFromReadOneInput(r *resource) bool {
 	return aws.ToString(r.ko.Status.VPCID) == ""
@@ -119,7 +122,7 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
-	if rm.requiredFieldsMissingFromReadOneInput(r) && !reconcilepolicy.NeverCreates(rm.cfg.FeatureGates, &resourceDescriptor{}, r) {
+	if !reconcilepolicy.FindsSingleton(rm.cfg.FeatureGates, &resourceDescriptor{}, r, !rm.requiredFieldsMissingFromReadOneInput(r)) {
 		return nil, ackerr.NotFound
 	}
 	v, err := rm.describeVPC(ctx, aws.ToString(r.ko.Status.VPCID))

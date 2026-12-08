@@ -25,14 +25,16 @@ import (
 )
 
 // A VPC's default security group is found, never made, and never deleted
-// (Terraform's aws_default_security_group). Until an object has found it
-// (no status.id), its read finds nothing, so the runtime's create path
-// takes the group over: the account-wide singleton pattern
+// (Terraform's aws_default_security_group). Until an object ACK manages
+// has found it (status.id), its read finds nothing, so the runtime's
+// create path takes the group over: the account-wide singleton pattern
 // (docs/handoff.md), which keeps the runtime from refusing the object as
-// "already exists". An object the runtime never creates (observed,
-// adopting under adoption-policy adopt, adopted, or read-only;
-// reconcilepolicy.NeverCreates) reads the default group of the VPC its
-// spec names instead.
+// "already exists". An object with the ID that ACK does not manage (one an
+// observe read filled) is taken over the same way. An object the runtime
+// never creates (observed, adopting under adoption-policy adopt, adopted,
+// or read-only) reads the default group of the VPC its spec names instead,
+// and an object with the ID adopting under adopt-or-create reads it by ID
+// (reconcilepolicy.FindsSingleton).
 
 func isAPIError(err error, codes ...string) bool {
 	var apiErr smithy.APIError
@@ -114,7 +116,7 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
-	if rm.requiredFieldsMissingFromReadOneInput(r) && !reconcilepolicy.NeverCreates(rm.cfg.FeatureGates, &resourceDescriptor{}, r) {
+	if !reconcilepolicy.FindsSingleton(rm.cfg.FeatureGates, &resourceDescriptor{}, r, !rm.requiredFieldsMissingFromReadOneInput(r)) {
 		return nil, ackerr.NotFound
 	}
 	if aws.ToString(r.ko.Status.ID) == "" && aws.ToString(r.ko.Spec.VPCID) == "" {

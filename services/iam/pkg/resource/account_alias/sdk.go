@@ -65,18 +65,20 @@ func (rm *resourceManager) currentAlias(ctx context.Context) (string, error) {
 
 // sdkFind reads the account's alias. Any other alias, or none, is not
 // this object's: the create that follows sets it back (a new alias
-// replaces the old). Before this object has set it once (no ARN yet), it
-// has nothing to find either: the create takes the alias over when the
-// account already has it, rather than the runtime refusing an object for
-// a setting that already exists. An object the runtime never creates
-// (observed, adopting under adoption-policy adopt, adopted, or read-only;
-// reconcilepolicy.NeverCreates) reads the alias without an ARN.
+// replaces the old). Before an object ACK manages has set it once (no
+// ARN yet, or an ARN an observe read filled), it has nothing to find
+// either: the create takes the alias over when the account already has
+// it, rather than the runtime refusing an object for a setting that
+// already exists. An object the runtime never creates (observed, adopting
+// under adoption-policy adopt, adopted, or read-only) reads the alias
+// without an ARN, and one with an ARN adopting under adopt-or-create
+// reads it (reconcilepolicy.FindsSingleton).
 func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
 	if rm.requiredFieldsMissingFromReadOneInput(r) ||
-		(!made(r.ko) && !reconcilepolicy.NeverCreates(rm.cfg.FeatureGates, &resourceDescriptor{}, r)) {
+		!reconcilepolicy.FindsSingleton(rm.cfg.FeatureGates, &resourceDescriptor{}, r, made(r.ko)) {
 		return nil, ackerr.NotFound
 	}
 	alias, err := rm.currentAlias(ctx)

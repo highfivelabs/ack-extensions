@@ -40,3 +40,32 @@ func NeverCreates(gates ackfeaturegate.FeatureGates, rd acktypes.AWSResourceDesc
 	}
 	return false
 }
+
+// FindsSingleton reports whether a singleton kind's read of res looks
+// for its singleton; where it does not, the read finds nothing and the
+// create path takes the singleton over. known is whether res carries the
+// identifier the read uses (a status ID, or an ARN).
+//
+// The read looks where the runtime never creates (NeverCreates), and
+// where res is known and the runtime will not refuse it as not managed:
+// ACK manages it (its finalizer), or it is adopting under ACK's
+// adoption-policy adopt-or-create. A known object ACK does not manage is
+// otherwise taken over again: an identifier written by an observe read
+// does not make an object managed, so once observe is lifted the object
+// is taken over as any new object is.
+func FindsSingleton(gates ackfeaturegate.FeatureGates, rd acktypes.AWSResourceDescriptor, res acktypes.AWSResource, known bool) bool {
+	if NeverCreates(gates, rd, res) {
+		return true
+	}
+	if !known || res == nil || res.MetaObject() == nil {
+		return false
+	}
+	if rd.IsManaged(res) {
+		return true
+	}
+	if gates.IsEnabled(ackfeaturegate.ResourceAdoption) && ackrt.NeedAdoption(res) {
+		p, err := ackrt.GetAdoptionPolicy(res)
+		return err == nil && p == ackrt.AdoptionPolicy_AdoptOrCreate
+	}
+	return false
+}

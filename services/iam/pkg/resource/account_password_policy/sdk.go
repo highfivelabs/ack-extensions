@@ -89,17 +89,19 @@ func made(ko *svcapitypes.AccountPasswordPolicy) bool {
 }
 
 // sdkFind reads the account's password policy. An account with none has
-// no policy to find. Before this object has put the policy once (no ARN
-// yet), it has nothing to find either: the create takes over an existing
-// policy, rather than the runtime refusing an object for a setting that
-// already exists. An object the runtime never creates (observed, adopting
-// under adoption-policy adopt, adopted, or read-only;
-// reconcilepolicy.NeverCreates) reads the policy without an ARN.
+// no policy to find. Before an object ACK manages has put the policy
+// once (no ARN yet, or an ARN an observe read filled), it has nothing to
+// find either: the create takes over an existing policy, rather than the
+// runtime refusing an object for a setting that already exists. An
+// object the runtime never creates (observed, adopting under
+// adoption-policy adopt, adopted, or read-only) reads the policy without
+// an ARN, and one with an ARN adopting under adopt-or-create reads it
+// (reconcilepolicy.FindsSingleton).
 func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
-	if !made(r.ko) && !reconcilepolicy.NeverCreates(rm.cfg.FeatureGates, &resourceDescriptor{}, r) {
+	if !reconcilepolicy.FindsSingleton(rm.cfg.FeatureGates, &resourceDescriptor{}, r, made(r.ko)) {
 		return nil, ackerr.NotFound
 	}
 	p, err := rm.current(ctx)

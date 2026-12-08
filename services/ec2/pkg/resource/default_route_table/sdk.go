@@ -22,13 +22,15 @@ import (
 )
 
 // A VPC's main route table is found, never made, and never deleted
-// (Terraform's aws_default_route_table). Until an object has found it (no
-// status.id), its read finds nothing, so the runtime's create path takes
-// the table over: the account-wide singleton pattern (docs/handoff.md). An
-// object the runtime never creates (observed, adopting under
-// adoption-policy adopt, adopted, or read-only;
-// reconcilepolicy.NeverCreates) reads the main route table of the VPC its
-// spec names instead.
+// (Terraform's aws_default_route_table). Until an object ACK manages has
+// found it (status.id), its read finds nothing, so the runtime's create
+// path takes the table over: the account-wide singleton pattern
+// (docs/handoff.md). An object with the ID that ACK does not manage (one
+// an observe read filled) is taken over the same way. An object the
+// runtime never creates (observed, adopting under adoption-policy adopt,
+// adopted, or read-only) reads the main route table of the VPC its spec
+// names instead, and an object with the ID adopting under adopt-or-create
+// reads it by ID (reconcilepolicy.FindsSingleton).
 
 func (rm *resourceManager) requiredFieldsMissingFromReadOneInput(r *resource) bool {
 	return aws.ToString(r.ko.Status.ID) == ""
@@ -114,7 +116,7 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
-	if rm.requiredFieldsMissingFromReadOneInput(r) && !reconcilepolicy.NeverCreates(rm.cfg.FeatureGates, &resourceDescriptor{}, r) {
+	if !reconcilepolicy.FindsSingleton(rm.cfg.FeatureGates, &resourceDescriptor{}, r, !rm.requiredFieldsMissingFromReadOneInput(r)) {
 		return nil, ackerr.NotFound
 	}
 	if aws.ToString(r.ko.Status.ID) == "" && aws.ToString(r.ko.Spec.VPCID) == "" {
