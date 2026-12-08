@@ -234,6 +234,19 @@ func freePort(t testing.TB) int {
 	return l.Addr().(*net.TCPAddr).Port
 }
 
+// Moto starts a moto of the test's own, for a test that needs the fake AWS
+// but not envtest or a controller, and returns its URL. It is not
+// MOTO_URL's: account-wide state (an IAM alias, a password policy, a
+// region's default VPC) is the test's alone. A live run or the AWS
+// Emulator skips the test.
+func Moto(t *testing.T) string {
+	t.Helper()
+	if IsLive() || awsemulator.Selected(t) {
+		t.Skip("moto only: ACK_TEST_BACKEND is " + os.Getenv("ACK_TEST_BACKEND"))
+	}
+	return startMoto(t, RepoRoot(t))
+}
+
 func startMoto(t *testing.T, root string) string {
 	t.Helper()
 	server := filepath.Join(root, ".cache", "moto-venv", "bin", "moto_server")
