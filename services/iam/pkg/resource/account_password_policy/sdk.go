@@ -6,6 +6,7 @@ package account_password_policy
 import (
 	"context"
 	"errors"
+	"reflect"
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
@@ -143,12 +144,23 @@ func (rm *resourceManager) put(ctx context.Context, ko *svcapitypes.AccountPassw
 	return err
 }
 
+// sdkCreate puts the whole policy, taking over any the account has. A
+// policy the put would leave as it is (the request built from the read is
+// the spec's) is taken over with no write. A number or hardExpiry the spec
+// leaves out is sent as nothing (IAM's default), and a read that shows a
+// value for it differs, so that policy is put.
 func (rm *resourceManager) sdkCreate(ctx context.Context, desired *resource) (created *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkCreate")
 	defer func() { exit(err) }()
-	if err := rm.put(ctx, desired.ko, "CREATE"); err != nil {
+	p, err := rm.current(ctx)
+	if err != nil {
 		return nil, err
+	}
+	if p == nil || !reflect.DeepEqual(inputFromSpec(desired.ko.Spec), inputFromSpec(specFromPolicy(p))) {
+		if err := rm.put(ctx, desired.ko, "CREATE"); err != nil {
+			return nil, err
+		}
 	}
 	ko := desired.ko.DeepCopy()
 	rm.setStatusDefaults(ko)
