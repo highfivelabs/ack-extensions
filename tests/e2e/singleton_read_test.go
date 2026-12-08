@@ -360,7 +360,7 @@ func TestSingletonsReadOnANewObject(t *testing.T) {
 			if c.id(read) == "" {
 				t.Fatalf("the read filled no identifier: %+v", read.RuntimeObject())
 			}
-			matching := read.RuntimeObject().(client.Object)
+			matching := read.RuntimeObject()
 			if w := rec.writes(); len(w) != 0 {
 				t.Fatalf("writes made by an observe read: %v", w)
 			}
