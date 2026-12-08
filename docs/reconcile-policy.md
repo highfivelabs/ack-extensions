@@ -34,6 +34,14 @@ left out goes back to IAM's default) are written where the spec leaves
 them out. Declare them before removing the annotation, or adopt with
 `services.k8s.aws/adoption-policy: adopt` instead (`docs/slot-moves.md`).
 
+Rolling a manager back to a version before HFL-1103 undoes that rule:
+the older version takes a status identifier as taken over even without
+the finalizer, and refuses such an object as not managed once observe is
+removed. After a rollback, delete and recreate each singleton object
+that has a status identifier and no ACK finalizer before removing the
+annotation. Deleting it sends nothing to AWS, since it holds no
+finalizer.
+
 ## How
 
 `pkg/reconcilepolicy` wraps every resource manager factory, outside the
