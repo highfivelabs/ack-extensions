@@ -113,7 +113,13 @@ func DeletionPolicy(res acktypes.AWSResource) string {
 	if res == nil || res.MetaObject() == nil {
 		return Delete
 	}
-	v, ok := res.MetaObject().GetAnnotations()[DeletionPolicyAnnotation]
+	return DeletionPolicyOf(res.MetaObject())
+}
+
+// DeletionPolicyOf is obj's krm.hfl.dev/deletion-policy: Delete, Abandon,
+// or the unknown value as written. Extensions read it here too.
+func DeletionPolicyOf(obj metav1.Object) string {
+	v, ok := obj.GetAnnotations()[DeletionPolicyAnnotation]
 	if !ok || v == Delete {
 		return Delete
 	}

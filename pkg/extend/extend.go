@@ -32,6 +32,8 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
+
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 )
 
 // Env is what an extension's controller gets: the manager, ACK's service
@@ -142,22 +144,29 @@ func (e Env) OtherAccount(md ACKMetadata) string {
 
 // DeletionPolicy is the deletion policy our manager applies to an object:
 // retain when its krm.hfl.dev/deletion-policy is abandon (our managers
-// make no call then, whatever ACK's settings say), else as ACK's
-// reconciler finds it: the object's services.k8s.aws/deletion-policy
+// make no call then, whatever ACK's settings say), else ACK's, found as
+// ACK's reconciler finds it: the object's services.k8s.aws/deletion-policy
 // annotation, then its namespace's
 // <service>.services.k8s.aws/deletion-policy, then the controller's
 // --deletion-policy flag (which our manager is given as ACK's controller
 // is). A krm.hfl.dev/deletion-policy that is neither delete nor abandon is
-// an UnknownDeletionPolicyError: our managers hold such a delete with no
-// call, and an extension acts on it no more than they do.
+// an UnknownDeletionPolicyError where ACK's policy is delete, since our
+// managers hold such a delete with no call; under ACK's retain they
+// release the object whatever the value, and so it is retain here too.
 func (e Env) DeletionPolicy(ctx context.Context, obj metav1.Object, service string) (ackv1alpha1.DeletionPolicy, error) {
-	switch v, ok := obj.GetAnnotations()[SharedDeletionPolicy]; {
-	case !ok || v == "delete":
-	case v == "abandon":
+	shared := reconcilepolicy.DeletionPolicyOf(obj)
+	if shared == reconcilepolicy.Abandon {
 		return ackv1alpha1.DeletionPolicyRetain, nil
-	default:
-		return "", &UnknownDeletionPolicyError{Value: v}
 	}
+	p, err := e.ackDeletionPolicy(ctx, obj, service)
+	if err != nil || p == ackv1alpha1.DeletionPolicyRetain || shared == reconcilepolicy.Delete {
+		return p, err
+	}
+	return "", &UnknownDeletionPolicyError{Value: shared}
+}
+
+// ackDeletionPolicy is ACK's own deletion policy of obj.
+func (e Env) ackDeletionPolicy(ctx context.Context, obj metav1.Object, service string) (ackv1alpha1.DeletionPolicy, error) {
 	if p, ok := obj.GetAnnotations()[ackv1alpha1.AnnotationDeletionPolicy]; ok {
 		return ackv1alpha1.DeletionPolicy(p), nil
 	}
@@ -174,17 +183,12 @@ func (e Env) DeletionPolicy(ctx context.Context, obj metav1.Object, service stri
 	return e.Config.DeletionPolicy, nil
 }
 
-// SharedDeletionPolicy is the deletion policy shared with the other
-// providers' extensions (pkg/reconcilepolicy, docs/reconcile-policy.md):
-// delete (the default) or abandon.
-const SharedDeletionPolicy = "krm.hfl.dev/deletion-policy"
-
 // UnknownDeletionPolicyError is a krm.hfl.dev/deletion-policy value that
-// is neither delete nor abandon.
+// is neither delete nor abandon, on an object ACK would delete.
 type UnknownDeletionPolicyError struct{ Value string }
 
 func (e *UnknownDeletionPolicyError) Error() string {
-	return fmt.Sprintf("unknown %s %q (want delete or abandon): nothing is done until it is fixed", SharedDeletionPolicy, e.Value)
+	return fmt.Sprintf("unknown %s %q (want %s or %s): nothing is done until it is fixed", reconcilepolicy.DeletionPolicyAnnotation, e.Value, reconcilepolicy.Delete, reconcilepolicy.Abandon)
 }
 
 // ReadOnly reports ACK's services.k8s.aws/read-only annotation: ACK
