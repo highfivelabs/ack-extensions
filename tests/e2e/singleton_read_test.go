@@ -14,6 +14,7 @@ import (
 	"net/http/httputil"
 	"net/url"
 	"reflect"
+	"sort"
 	"strings"
 	"sync"
 	"testing"
@@ -260,14 +261,17 @@ func ec2Tag(o client.Object) {
 	}
 }
 
-func TestSingletonsReadOnANewObject(t *testing.T) {
+// singletonWorld starts a moto of the test's own with a VPC (moto makes
+// its default security group, network ACL and main route table), the
+// account alias acme-moved and a password policy, and returns the six
+// kinds' cases against it.
+func singletonWorld(t *testing.T) (string, *iam.Client, metav1.ObjectMeta, []singletonCase) {
+	t.Helper()
 	ctx := context.Background()
 	motoURL := harness.Moto(t)
 	motoCfg := fakeaws.MustParse(motoURL, fakeaws.Loopback).Config(harness.Region)
 	ec2c, iamc := ec2.NewFromConfig(motoCfg), iam.NewFromConfig(motoCfg)
 
-	// A VPC of the test's own: moto makes its default security group,
-	// network ACL and main route table.
 	vpc, err := ec2c.CreateVpc(ctx, &ec2.CreateVpcInput{CidrBlock: aws.String("10.103.0.0/16")})
 	if err != nil {
 		t.Fatal(err)
@@ -345,6 +349,12 @@ func TestSingletonsReadOnANewObject(t *testing.T) {
 		},
 	}
 
+	return motoURL, iamc, meta, cases
+}
+
+func TestSingletonsReadOnANewObject(t *testing.T) {
+	ctx := context.Background()
+	motoURL, iamc, meta, cases := singletonWorld(t)
 	observe := map[string]string{reconcilepolicy.Annotation: reconcilepolicy.Observe}
 	for _, c := range cases {
 		t.Run(c.kind, func(t *testing.T) {
@@ -487,4 +497,75 @@ func TestSingletonsReadOnANewObject(t *testing.T) {
 		})
 	})
 
+}
+
+// observe is lifted: an object observed first (its status filled by the
+// read, no finalizer), then the annotation removed, as
+// docs/reconcile-policy.md says to. The runtime takes the singleton over
+// through the create path, as it does a new object, not refuses it as
+// not managed. Take-over makes the singleton the spec's: the object here
+// declares only what names the singleton, and observe passed it (a field
+// the spec leaves out is no drift), but the create path still writes
+// what the spec leaves out where the kind manages it exclusively:
+// DefaultSecurityGroup revokes the rules it does not list (moto's default
+// group has only the allow-all egress rule; on AWS the self-referencing
+// ingress rule is revoked too), DefaultNetworkACL deletes the entries it does not
+// list (the allow-all rule 100 both ways), and AccountPasswordPolicy puts
+// the whole policy, every field it leaves out back to IAM's default.
+func TestSingletonsObserveLifted(t *testing.T) {
+	ctx := context.Background()
+	motoURL, _, _, cases := singletonWorld(t)
+	want := map[string][]string{
+		"DefaultVPC":            nil,
+		"DefaultSecurityGroup":  {"RevokeSecurityGroupEgress"},
+		"DefaultNetworkACL":     {"DeleteNetworkAclEntry", "DeleteNetworkAclEntry"},
+		"DefaultRouteTable":     nil,
+		"AccountAlias":          nil,
+		"AccountPasswordPolicy": {"UpdateAccountPasswordPolicy"},
+	}
+	for _, c := range cases {
+		t.Run(c.kind, func(t *testing.T) {
+			rec, awsURL := recordingProxy(t, motoURL)
+			e := newSingletonEnv(t, c.service, c.kind, awsURL, rec)
+			declared := e.fresh(t, c.probe, "moved", map[string]string{reconcilepolicy.Annotation: reconcilepolicy.Observe})
+			observed, err := e.rec.Sync(ctx, e.rm, declared)
+			var rq *ackrequeue.RequeueNeededAfter
+			if !errors.As(err, &rq) {
+				t.Fatalf("observe: %v, want the observed requeue", err)
+			}
+			wantSingletonCond(t, observed, ackv1alpha1.ConditionTypeReady, corev1.ConditionTrue, reconcilepolicy.ReasonObserved, "matches")
+			if c.id(observed) == "" || e.rd.IsManaged(observed) {
+				t.Fatalf("after observe: id %q, managed %v; want the read's identifier and no finalizer", c.id(observed), e.rd.IsManaged(observed))
+			}
+			if w := rec.writes(); len(w) != 0 {
+				t.Fatalf("writes made under observe: %v", w)
+			}
+
+			rec.reset()
+			// The stored object: the declared spec, the status the
+			// observe read filled (the reconciler patches the status,
+			// never the spec, after observe), and the annotation
+			// removed.
+			obj := declared.RuntimeObject().DeepCopyObject().(client.Object)
+			reflect.ValueOf(obj).Elem().FieldByName("Status").Set(
+				reflect.ValueOf(observed.RuntimeObject()).Elem().FieldByName("Status"))
+			obj.SetAnnotations(nil)
+			if err := e.kc.Update(ctx, obj); err != nil {
+				t.Fatal(err)
+			}
+			got, err := e.rec.Sync(ctx, e.rm, e.rd.ResourceFromRuntimeObject(obj))
+			if err != nil {
+				t.Fatalf("manage after observe: %v", err)
+			}
+			noTerminal(t, got)
+			if !e.rd.IsManaged(got) || c.id(got) == "" {
+				t.Errorf("not taken over: id %q, finalizers %v", c.id(got), got.MetaObject().GetFinalizers())
+			}
+			w := rec.writes()
+			sort.Strings(w)
+			if !reflect.DeepEqual(w, want[c.kind]) {
+				t.Errorf("take-over wrote %v, want %v", w, want[c.kind])
+			}
+		})
+	}
 }
