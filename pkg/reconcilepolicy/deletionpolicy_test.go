@@ -5,6 +5,7 @@ package reconcilepolicy_test
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
@@ -94,27 +95,29 @@ func TestDeletionPolicy(t *testing.T) {
 		}
 	})
 
-	t.Run("an unknown value: no call, the delete waits with the reason", func(t *testing.T) {
-		e := setup(t)
-		res := e.managed(10, annotations(reconcilepolicy.DeletionPolicyAnnotation, "retain"))
-		now := metav1.Now()
-		res.MetaObject().SetDeletionTimestamp(&now)
-		// The read succeeds with no call: ACK's deleteResource drops the
-		// object a failed read returns, and keeps the one Delete returns.
-		observed, err := e.rm.ReadOne(ctx, res)
-		if err != nil {
-			t.Fatalf("ReadOne: %v", err)
-		}
-		if _, err := e.rm.Update(ctx, res, observed, &ackcompare.Delta{}); err != nil {
-			t.Fatalf("Update: %v", err)
-		}
-		got, err := e.rm.Delete(ctx, observed)
-		requeued(t, err)
-		wantCond(t, got, ackv1alpha1.ConditionTypeResourceSynced, corev1.ConditionFalse, reconcilepolicy.ReasonUnknownDelete, `"retain"`)
-		if calls := e.aws.calls(); len(calls) != 0 {
-			t.Errorf("AWS calls made: %v", calls)
-		}
-	})
+	for _, v := range []string{"retain", ""} {
+		t.Run(fmt.Sprintf("an unknown value %q: no call, the delete waits with the reason", v), func(t *testing.T) {
+			e := setup(t)
+			res := e.managed(10, annotations(reconcilepolicy.DeletionPolicyAnnotation, v))
+			now := metav1.Now()
+			res.MetaObject().SetDeletionTimestamp(&now)
+			// The read succeeds with no call: ACK's deleteResource drops the
+			// object a failed read returns, and keeps the one Delete returns.
+			observed, err := e.rm.ReadOne(ctx, res)
+			if err != nil {
+				t.Fatalf("ReadOne: %v", err)
+			}
+			if _, err := e.rm.Update(ctx, res, observed, &ackcompare.Delta{}); err != nil {
+				t.Fatalf("Update: %v", err)
+			}
+			got, err := e.rm.Delete(ctx, observed)
+			requeued(t, err)
+			wantCond(t, got, ackv1alpha1.ConditionTypeResourceSynced, corev1.ConditionFalse, reconcilepolicy.ReasonUnknownDelete, fmt.Sprintf("%q", v))
+			if calls := e.aws.calls(); len(calls) != 0 {
+				t.Errorf("AWS calls made: %v", calls)
+			}
+		})
+	}
 
 	t.Run("Cloud Control: abandon sends nothing", func(t *testing.T) {
 		cc, rm, rd, _ := ccSetup(t)

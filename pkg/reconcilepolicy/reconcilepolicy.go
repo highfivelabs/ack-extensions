@@ -126,13 +126,13 @@ func DeletionPolicyOf(obj metav1.Object) string {
 	return v
 }
 
-// deleting is the shared deletion policy of an object being deleted, or
-// "" for one that is not being deleted.
-func deleting(res acktypes.AWSResource) string {
+// deleting reports whether res is being deleted, with its shared
+// deletion policy (an empty value written is unknown, not delete).
+func deleting(res acktypes.AWSResource) (string, bool) {
 	if res == nil || !res.IsBeingDeleted() {
-		return ""
+		return "", false
 	}
-	return DeletionPolicy(res)
+	return DeletionPolicy(res), true
 }
 
 // heldDelete is what the delete path of an object with an unknown
@@ -245,9 +245,7 @@ func refused(res acktypes.AWSResource, policy, what string) (acktypes.AWSResourc
 // reports the drift and stops the reconcile there, so nothing after the
 // read (create, update, late initialization) runs.
 func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktypes.AWSResource, error) {
-	switch d := deleting(res); d {
-	case "", Delete:
-	default:
+	if d, ok := deleting(res); ok && d != Delete {
 		// The delete path reads before Delete. abandon reads nothing, and
 		// the unchanged object leaves the pre-delete sync no diff. An
 		// unknown value reads nothing either and is held by Delete: the
@@ -351,9 +349,7 @@ func (m *manager) Create(ctx context.Context, res acktypes.AWSResource) (acktype
 }
 
 func (m *manager) Update(ctx context.Context, desired, latest acktypes.AWSResource, delta *ackcompare.Delta) (acktypes.AWSResource, error) {
-	switch d := deleting(desired); d {
-	case "", Delete:
-	default:
+	if d, ok := deleting(desired); ok && d != Delete {
 		// The pre-delete sync writes nothing to a resource left behind,
 		// nor while the delete is held.
 		return latest, nil

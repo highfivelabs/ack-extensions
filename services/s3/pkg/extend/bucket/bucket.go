@@ -366,6 +366,11 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 	policy, err := r.Env.DeletionPolicy(ctx, u, "s3")
 	var unknown *hflextend.UnknownDeletionPolicyError
 	if errors.As(err, &unknown) {
+		if !controllerutil.ContainsFinalizer(u, k.ACKFinalizer) || !metadataOf(u).Made() {
+			// ACK has let the bucket go (or never made it): holding
+			// protects nothing.
+			return release(corev1.EventTypeWarning, ReasonNotEmptied, unknown.Error())
+		}
 		// Held, as the manager holds the delete: no call, the finalizer
 		// stays, looked at again in case the value is fixed.
 		r.Recorder.Event(u, corev1.EventTypeWarning, ReasonNotEmptied, unknown.Error())
