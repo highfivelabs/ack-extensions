@@ -16,6 +16,7 @@ import (
 	smithy "github.com/aws/smithy-go"
 	corev1 "k8s.io/api/core/v1"
 
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/iam/apis/v1alpha1"
 )
 
@@ -90,29 +91,27 @@ func made(ko *svcapitypes.AccountPasswordPolicy) bool {
 // no policy to find. Before this object has put the policy once (no ARN
 // yet), it has nothing to find either: the create takes over an existing
 // policy, rather than the runtime refusing an object for a setting that
-// already exists.
+// already exists. An object the runtime never creates (observed, adopting
+// under adoption-policy adopt, adopted, or read-only;
+// reconcilepolicy.NeverCreates) reads the policy without an ARN.
 func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
-	if !made(r.ko) {
+	if !made(r.ko) && !reconcilepolicy.NeverCreates(rm.cfg.FeatureGates, &resourceDescriptor{}, r) {
 		return nil, ackerr.NotFound
 	}
-	resp, err := rm.sdkapi.GetAccountPasswordPolicy(ctx, &svcsdk.GetAccountPasswordPolicyInput{})
-	rm.metrics.RecordAPICall("READ_ONE", "GetAccountPasswordPolicy", err)
+	p, err := rm.current(ctx)
 	if err != nil {
-		if isAPIError(err, noSuchEntity) {
-			return nil, ackerr.NotFound
-		}
 		return nil, err
 	}
-	if resp.PasswordPolicy == nil {
+	if p == nil {
 		return nil, ackerr.NotFound
 	}
 	ko := r.ko.DeepCopy()
 	rm.setStatusDefaults(ko)
-	ko.Spec = specFromPolicy(resp.PasswordPolicy)
-	ko.Status.ExpirePasswords = aws.Bool(resp.PasswordPolicy.ExpirePasswords)
+	ko.Spec = specFromPolicy(p)
+	ko.Status.ExpirePasswords = aws.Bool(p.ExpirePasswords)
 	rm.setARN(ko)
 	return &resource{ko}, nil
 }
@@ -123,6 +122,19 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 func (rm *resourceManager) setARN(ko *svcapitypes.AccountPasswordPolicy) {
 	arn := ackv1alpha1.AWSResourceName(rm.ARNFromName("account-password-policy"))
 	ko.Status.ACKResourceMetadata.ARN = &arn
+}
+
+// current is the account's password policy, nil when it has none.
+func (rm *resourceManager) current(ctx context.Context) (*svcsdktypes.PasswordPolicy, error) {
+	resp, err := rm.sdkapi.GetAccountPasswordPolicy(ctx, &svcsdk.GetAccountPasswordPolicyInput{})
+	rm.metrics.RecordAPICall("READ_ONE", "GetAccountPasswordPolicy", err)
+	if err != nil {
+		if isAPIError(err, noSuchEntity) {
+			return nil, nil
+		}
+		return nil, err
+	}
+	return resp.PasswordPolicy, nil
 }
 
 func (rm *resourceManager) put(ctx context.Context, ko *svcapitypes.AccountPasswordPolicy, op string) error {

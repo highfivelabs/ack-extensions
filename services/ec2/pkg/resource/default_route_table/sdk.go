@@ -16,6 +16,7 @@ import (
 	svcsdk "github.com/aws/aws-sdk-go-v2/service/ec2"
 	svcsdktypes "github.com/aws/aws-sdk-go-v2/service/ec2/types"
 
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/ec2/apis/v1alpha1"
 	"github.com/highfivelabs/ack-extensions/services/ec2/pkg/tags"
 )
@@ -23,7 +24,11 @@ import (
 // A VPC's main route table is found, never made, and never deleted
 // (Terraform's aws_default_route_table). Until an object has found it (no
 // status.id), its read finds nothing, so the runtime's create path takes
-// the table over: the account-wide singleton pattern (docs/handoff.md).
+// the table over: the account-wide singleton pattern (docs/handoff.md). An
+// object the runtime never creates (observed, adopting under
+// adoption-policy adopt, adopted, or read-only;
+// reconcilepolicy.NeverCreates) reads the main route table of the VPC its
+// spec names instead.
 
 func (rm *resourceManager) requiredFieldsMissingFromReadOneInput(r *resource) bool {
 	return aws.ToString(r.ko.Status.ID) == ""
@@ -101,16 +106,21 @@ func (rm *resourceManager) observed(r *resource, t *svcsdktypes.RouteTable) *res
 	return &resource{ko}
 }
 
-// sdkFind reads the table taken over. A table gone (its VPC deleted) is not
+// sdkFind reads the table taken over, or, for an object the runtime never
+// creates that has not found it yet, the main route table of the VPC the
+// spec names. A table gone (its VPC deleted), or a VPC not there, is not
 // found.
 func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
-	if rm.requiredFieldsMissingFromReadOneInput(r) {
+	if rm.requiredFieldsMissingFromReadOneInput(r) && !reconcilepolicy.NeverCreates(rm.cfg.FeatureGates, &resourceDescriptor{}, r) {
 		return nil, ackerr.NotFound
 	}
-	t, err := rm.describeTable(ctx, aws.ToString(r.ko.Status.ID), "")
+	if aws.ToString(r.ko.Status.ID) == "" && aws.ToString(r.ko.Spec.VPCID) == "" {
+		return nil, ackerr.NotFound
+	}
+	t, err := rm.describeTable(ctx, aws.ToString(r.ko.Status.ID), aws.ToString(r.ko.Spec.VPCID))
 	if err != nil {
 		if isAPIError(err, "InvalidRouteTableID.NotFound") {
 			return nil, ackerr.NotFound

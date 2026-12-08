@@ -15,6 +15,7 @@ import (
 	svcsdk "github.com/aws/aws-sdk-go-v2/service/ec2"
 	svcsdktypes "github.com/aws/aws-sdk-go-v2/service/ec2/types"
 
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/ec2/apis/v1alpha1"
 	"github.com/highfivelabs/ack-extensions/services/ec2/pkg/tags"
 )
@@ -22,7 +23,10 @@ import (
 // The region's default VPC is found, never made, and never deleted
 // (Terraform's aws_default_vpc). Until an object has found it (no
 // status.vpcID), its read finds nothing, so the runtime's create path takes
-// the VPC over: the account-wide singleton pattern (docs/handoff.md).
+// the VPC over: the account-wide singleton pattern (docs/handoff.md). An
+// object the runtime never creates (observed, adopting under
+// adoption-policy adopt, adopted, or read-only;
+// reconcilepolicy.NeverCreates) reads the region's default VPC instead.
 
 func (rm *resourceManager) requiredFieldsMissingFromReadOneInput(r *resource) bool {
 	return aws.ToString(r.ko.Status.VPCID) == ""
@@ -107,14 +111,15 @@ func (rm *resourceManager) observed(ctx context.Context, r *resource, v *svcsdkt
 	return &resource{ko}, nil
 }
 
-// sdkFind reads the VPC taken over. A VPC gone (deleted outside
-// Kubernetes) is not found, and the create path looks for the region's
-// default again.
+// sdkFind reads the VPC taken over, or, for an object the runtime never
+// creates that has not found it yet, the region's default VPC. A VPC gone
+// (deleted outside Kubernetes), or a region with no default VPC, is not
+// found, and the create path looks for the region's default again.
 func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
-	if rm.requiredFieldsMissingFromReadOneInput(r) {
+	if rm.requiredFieldsMissingFromReadOneInput(r) && !reconcilepolicy.NeverCreates(rm.cfg.FeatureGates, &resourceDescriptor{}, r) {
 		return nil, ackerr.NotFound
 	}
 	v, err := rm.describeVPC(ctx, aws.ToString(r.ko.Status.VPCID))

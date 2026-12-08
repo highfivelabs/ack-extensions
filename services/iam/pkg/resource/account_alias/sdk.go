@@ -16,6 +16,7 @@ import (
 	smithy "github.com/aws/smithy-go"
 	corev1 "k8s.io/api/core/v1"
 
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/iam/apis/v1alpha1"
 )
 
@@ -65,15 +66,17 @@ func (rm *resourceManager) currentAlias(ctx context.Context) (string, error) {
 // sdkFind reads the account's alias. Any other alias, or none, is not
 // this object's: the create that follows sets it back (a new alias
 // replaces the old). Before this object has set it once (no ARN yet), it
-// has nothing to find either: the create sets the alias even when the
-// account already has it (taking it over when IAM answers
-// EntityAlreadyExists), rather than the runtime refusing an object for a
-// setting that already exists.
+// has nothing to find either: the create takes the alias over when the
+// account already has it, rather than the runtime refusing an object for
+// a setting that already exists. An object the runtime never creates
+// (observed, adopting under adoption-policy adopt, adopted, or read-only;
+// reconcilepolicy.NeverCreates) reads the alias without an ARN.
 func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
-	if rm.requiredFieldsMissingFromReadOneInput(r) || !made(r.ko) {
+	if rm.requiredFieldsMissingFromReadOneInput(r) ||
+		(!made(r.ko) && !reconcilepolicy.NeverCreates(rm.cfg.FeatureGates, &resourceDescriptor{}, r)) {
 		return nil, ackerr.NotFound
 	}
 	alias, err := rm.currentAlias(ctx)
