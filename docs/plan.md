@@ -4050,10 +4050,12 @@ Moving a resource between clusters (HFL-1035; `docs/reconcile-policy.md`):
 the fence (`krm.hfl.dev/reconcile-policy: pause`), the observe-only
 drift report (`observe`) and the shared release
 (`krm.hfl.dev/deletion-policy: abandon`, HFL-1101) are built for every
-kind served here. Left:
+kind served here, and the six hand-written singleton kinds (the four ec2
+`Default*` kinds, `AccountAlias`, `AccountPasswordPolicy`) read their
+singleton on a new object under `adopt` and `observe` (HFL-1103,
+`docs/slot-moves.md`). Left:
 annotation changes reconcile only at the next resync unless the managers
-run with ACK's `IgnoreFieldDrift` gate; adoption of the six hand-written
-kinds whose read needs a status field a new object lacks; first-reconcile
+run with ACK's `IgnoreFieldDrift` gate; first-reconcile
 writes (s3 `Object`, Cloud Control write-only digests, default tags naming
 a controller version); ARNs on `RolePolicyAttachment` and
 `TrafficSourceAttachment`; and ACK's own controllers, run as ACK's

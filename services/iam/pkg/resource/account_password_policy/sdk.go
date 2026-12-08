@@ -6,6 +6,7 @@ package account_password_policy
 import (
 	"context"
 	"errors"
+	"reflect"
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
@@ -16,6 +17,7 @@ import (
 	smithy "github.com/aws/smithy-go"
 	corev1 "k8s.io/api/core/v1"
 
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/iam/apis/v1alpha1"
 )
 
@@ -87,32 +89,32 @@ func made(ko *svcapitypes.AccountPasswordPolicy) bool {
 }
 
 // sdkFind reads the account's password policy. An account with none has
-// no policy to find. Before this object has put the policy once (no ARN
-// yet), it has nothing to find either: the create takes over an existing
-// policy, rather than the runtime refusing an object for a setting that
-// already exists.
+// no policy to find. Before an object ACK manages has put the policy
+// once (no ARN yet, or an ARN an observe read filled), it has nothing to
+// find either: the create takes over an existing policy, rather than the
+// runtime refusing an object for a setting that already exists. An
+// object the runtime never creates (observed, adopting under
+// adoption-policy adopt, adopted, or read-only) reads the policy without
+// an ARN, and one with an ARN adopting under adopt-or-create reads it
+// (reconcilepolicy.FindsSingleton).
 func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
-	if !made(r.ko) {
+	if !reconcilepolicy.FindsSingleton(rm.cfg.FeatureGates, &resourceDescriptor{}, r, made(r.ko)) {
 		return nil, ackerr.NotFound
 	}
-	resp, err := rm.sdkapi.GetAccountPasswordPolicy(ctx, &svcsdk.GetAccountPasswordPolicyInput{})
-	rm.metrics.RecordAPICall("READ_ONE", "GetAccountPasswordPolicy", err)
+	p, err := rm.current(ctx)
 	if err != nil {
-		if isAPIError(err, noSuchEntity) {
-			return nil, ackerr.NotFound
-		}
 		return nil, err
 	}
-	if resp.PasswordPolicy == nil {
+	if p == nil {
 		return nil, ackerr.NotFound
 	}
 	ko := r.ko.DeepCopy()
 	rm.setStatusDefaults(ko)
-	ko.Spec = specFromPolicy(resp.PasswordPolicy)
-	ko.Status.ExpirePasswords = aws.Bool(resp.PasswordPolicy.ExpirePasswords)
+	ko.Spec = specFromPolicy(p)
+	ko.Status.ExpirePasswords = aws.Bool(p.ExpirePasswords)
 	rm.setARN(ko)
 	return &resource{ko}, nil
 }
@@ -125,18 +127,42 @@ func (rm *resourceManager) setARN(ko *svcapitypes.AccountPasswordPolicy) {
 	ko.Status.ACKResourceMetadata.ARN = &arn
 }
 
+// current is the account's password policy, nil when it has none.
+func (rm *resourceManager) current(ctx context.Context) (*svcsdktypes.PasswordPolicy, error) {
+	resp, err := rm.sdkapi.GetAccountPasswordPolicy(ctx, &svcsdk.GetAccountPasswordPolicyInput{})
+	rm.metrics.RecordAPICall("READ_ONE", "GetAccountPasswordPolicy", err)
+	if err != nil {
+		if isAPIError(err, noSuchEntity) {
+			return nil, nil
+		}
+		return nil, err
+	}
+	return resp.PasswordPolicy, nil
+}
+
 func (rm *resourceManager) put(ctx context.Context, ko *svcapitypes.AccountPasswordPolicy, op string) error {
 	_, err := rm.sdkapi.UpdateAccountPasswordPolicy(ctx, inputFromSpec(ko.Spec))
 	rm.metrics.RecordAPICall(op, "UpdateAccountPasswordPolicy", err)
 	return err
 }
 
+// sdkCreate puts the whole policy, taking over any the account has. A
+// policy the put would leave as it is (the request built from the read is
+// the spec's) is taken over with no write. A number or hardExpiry the spec
+// leaves out is sent as nothing (IAM's default), and a read that shows a
+// value for it differs, so that policy is put.
 func (rm *resourceManager) sdkCreate(ctx context.Context, desired *resource) (created *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkCreate")
 	defer func() { exit(err) }()
-	if err := rm.put(ctx, desired.ko, "CREATE"); err != nil {
+	p, err := rm.current(ctx)
+	if err != nil {
 		return nil, err
+	}
+	if p == nil || !reflect.DeepEqual(inputFromSpec(desired.ko.Spec), inputFromSpec(specFromPolicy(p))) {
+		if err := rm.put(ctx, desired.ko, "CREATE"); err != nil {
+			return nil, err
+		}
 	}
 	ko := desired.ko.DeepCopy()
 	rm.setStatusDefaults(ko)

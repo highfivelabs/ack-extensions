@@ -19,16 +19,22 @@ import (
 	smithy "github.com/aws/smithy-go"
 	corev1 "k8s.io/api/core/v1"
 
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/ec2/apis/v1alpha1"
 	"github.com/highfivelabs/ack-extensions/services/ec2/pkg/tags"
 )
 
 // A VPC's default security group is found, never made, and never deleted
-// (Terraform's aws_default_security_group). Until an object has found it
-// (no status.id), its read finds nothing, so the runtime's create path
-// takes the group over: the account-wide singleton pattern
+// (Terraform's aws_default_security_group). Until an object ACK manages
+// has found it (status.id), its read finds nothing, so the runtime's
+// create path takes the group over: the account-wide singleton pattern
 // (docs/handoff.md), which keeps the runtime from refusing the object as
-// "already exists".
+// "already exists". An object with the ID that ACK does not manage (one an
+// observe read filled) is taken over the same way. An object the runtime
+// never creates (observed, adopting under adoption-policy adopt, adopted,
+// or read-only) reads the default group of the VPC its spec names instead,
+// and an object with the ID adopting under adopt-or-create reads it by ID
+// (reconcilepolicy.FindsSingleton).
 
 func isAPIError(err error, codes ...string) bool {
 	var apiErr smithy.APIError
@@ -102,16 +108,21 @@ func (rm *resourceManager) observed(r *resource, g *svcsdktypes.SecurityGroup) *
 	return &resource{ko}
 }
 
-// sdkFind reads the group taken over. A group gone (its VPC deleted) is
-// not found.
+// sdkFind reads the group taken over, or, for an object the runtime never
+// creates that has not found it yet, the default group of the VPC the
+// spec names. A group gone (its VPC deleted), or a VPC not there, is not
+// found.
 func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
-	if rm.requiredFieldsMissingFromReadOneInput(r) {
+	if !reconcilepolicy.FindsSingleton(rm.cfg.FeatureGates, &resourceDescriptor{}, r, !rm.requiredFieldsMissingFromReadOneInput(r)) {
 		return nil, ackerr.NotFound
 	}
-	g, err := rm.describeGroup(ctx, aws.ToString(r.ko.Status.ID), "")
+	if aws.ToString(r.ko.Status.ID) == "" && aws.ToString(r.ko.Spec.VPCID) == "" {
+		return nil, ackerr.NotFound
+	}
+	g, err := rm.describeGroup(ctx, aws.ToString(r.ko.Status.ID), aws.ToString(r.ko.Spec.VPCID))
 	if err != nil {
 		if isAPIError(err, "InvalidGroup.NotFound") {
 			return nil, ackerr.NotFound

@@ -55,6 +55,26 @@ slot still running one), ignore it and apply ACK's policy, whose default
 is `delete`. Where either can reconcile the object, set ACK's
 `services.k8s.aws/deletion-policy: retain` beside it.
 
+The six singleton kinds (`DefaultVPC`, `DefaultSecurityGroup`,
+`DefaultNetworkACL`, `DefaultRouteTable`, `AccountAlias`,
+`AccountPasswordPolicy`) are taken over, not adopted, when the annotation
+is removed: the status the observe read filled does not count without
+ACK's finalizer (`reconcilepolicy.FindsSingleton`), so the create path
+runs as for a new object. Observe compares only the fields the spec
+sets, but take-over makes the singleton the spec's: the security group's
+rules, the network ACL's entries and the whole password policy (a field
+left out goes back to IAM's default) are written where the spec leaves
+them out. Declare them before removing the annotation, or adopt with
+`services.k8s.aws/adoption-policy: adopt` instead (`docs/slot-moves.md`).
+
+Rolling a manager back to a version before HFL-1103 undoes that rule:
+the older version takes a status identifier as taken over even without
+the finalizer, and refuses such an object as not managed once observe is
+removed. After a rollback, delete and recreate each singleton object
+that has a status identifier and no ACK finalizer before removing the
+annotation. Deleting it sends nothing to AWS, since it holds no
+finalizer.
+
 ## How
 
 `pkg/reconcilepolicy` wraps every resource manager factory, outside the

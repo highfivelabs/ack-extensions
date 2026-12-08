@@ -46,12 +46,18 @@ not turn them off.
 | ACK-generated managers (`services/*`, 34 kinds, Organizations included) | had: runtime `reconcile` → `setResourceUnmanaged`, no `rm.Delete` | had: runtime `handlePopulation` → each kind's generated `PopulateResourceFromAnnotation` (`services/<svc>/pkg/resource/<kind>/resource.go`); the identifier fields per kind are in that function | had: runtime `Sync` skips `EnsureTags`, create and update |
 | Cloud Control manager (`cloudcontrol/`, 292 kinds) | had: the same runtime path; types marked `neverDelete` are always retained (`manager.Delete`) | had: `PopulateResourceFromAnnotation` in `cloudcontrol/pkg/resource/resource.go` takes the primary identifier's fields or `identifier` | had: the same runtime path |
 | Organizations kinds (organization-scoped install, `docs/plan.md` 7.5) | had (ACK-generated) | had; `Organization` adopts the account's organization by design | had |
+| Singleton kinds, hand-written: `DefaultVPC`, `DefaultSecurityGroup`, `DefaultNetworkACL`, `DefaultRouteTable` (ec2), `AccountAlias`, `AccountPasswordPolicy` (iam) | had: the same runtime path | since HFL-1103 (2026-12-07). A new object (no status identifier) finds the singleton the way the create path does (the region's default VPC; the default group, ACL or main table of `spec.vpcID`; the account's alias or password policy) wherever the runtime never creates: `adopt`, an adopted object, `read-only`, and `krm.hfl.dev/reconcile-policy: observe` (`reconcilepolicy.NeverCreates`). An object with its status identifier is read by it only where ACK manages it or it is adopting under `adopt-or-create` (`reconcilepolicy.FindsSingleton`): the identifier an observe read fills does not make an object managed, so removing `observe` takes the singleton over through the create path (`docs/reconcile-policy.md`). Adoption fields: `{"vpcID": "vpc-..."}` for the three VPC-scoped kinds, `{"accountAlias": "..."}`, and `{}` for `DefaultVPC` and `AccountPasswordPolicy`. `adopt-or-create` and plain manage take the singleton over through the create path, as before: an object without the finalizer whose read finds its resource is refused as not managed. The create path writes nothing where AWS already matches the spec (for `AccountPasswordPolicy`, where the spec sets every field the read shows) | had |
 
 Proven offline before this change: retain (`TestCustomerGateway`,
 `TestVolume`, `TestTransitGatewayRouteTable`, others), adopt
 (`TestTransitGatewayRouteTable`, `TestOrganization`). Added by this change:
 pause, adopt-or-create and release together as a move (`TestSlotMove`,
-below). Gaps: none in the annotations. The runtime does not reconcile on
+below). Added by HFL-1103: the six singleton kinds on a new object under
+`adopt`, `observe` (Observed at zero diff, Drifted otherwise) and manage
+(no write where AWS matches; taken over where it differs), and observe
+then lifted (taken over, with the writes take-over makes named), through
+ACK's reconciler against moto (`TestSingletonsReadOnANewObject`,
+`TestSingletonsObserveLifted`, `tests/e2e/singleton_read_test.go`). Gaps: none in the annotations. The runtime does not reconcile on
 an annotation change (it filters events on generation), so a pause or
 release takes effect at the next resync (`--reconcile-default-resync-seconds`);
 Bundt waits for it (below).

@@ -16,6 +16,7 @@ import (
 	smithy "github.com/aws/smithy-go"
 	corev1 "k8s.io/api/core/v1"
 
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/iam/apis/v1alpha1"
 )
 
@@ -64,16 +65,20 @@ func (rm *resourceManager) currentAlias(ctx context.Context) (string, error) {
 
 // sdkFind reads the account's alias. Any other alias, or none, is not
 // this object's: the create that follows sets it back (a new alias
-// replaces the old). Before this object has set it once (no ARN yet), it
-// has nothing to find either: the create sets the alias even when the
-// account already has it (taking it over when IAM answers
-// EntityAlreadyExists), rather than the runtime refusing an object for a
-// setting that already exists.
+// replaces the old). Before an object ACK manages has set it once (no
+// ARN yet, or an ARN an observe read filled), it has nothing to find
+// either: the create takes the alias over when the account already has
+// it, rather than the runtime refusing an object for a setting that
+// already exists. An object the runtime never creates (observed, adopting
+// under adoption-policy adopt, adopted, or read-only) reads the alias
+// without an ARN, and one with an ARN adopting under adopt-or-create
+// reads it (reconcilepolicy.FindsSingleton).
 func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
-	if rm.requiredFieldsMissingFromReadOneInput(r) || !made(r.ko) {
+	if rm.requiredFieldsMissingFromReadOneInput(r) ||
+		!reconcilepolicy.FindsSingleton(rm.cfg.FeatureGates, &resourceDescriptor{}, r, made(r.ko)) {
 		return nil, ackerr.NotFound
 	}
 	alias, err := rm.currentAlias(ctx)
@@ -97,6 +102,9 @@ func (rm *resourceManager) setARN(ko *svcapitypes.AccountAlias) {
 	ko.Status.ACKResourceMetadata.ARN = &arn
 }
 
+// sdkCreate sets the alias. An alias the account already has (set by
+// hand, or left by an object deleted with deletion-policy retain) is
+// taken over as it is, with no write.
 func (rm *resourceManager) sdkCreate(ctx context.Context, desired *resource) (created *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkCreate")
@@ -104,12 +112,22 @@ func (rm *resourceManager) sdkCreate(ctx context.Context, desired *resource) (cr
 	if rm.requiredFieldsMissingFromReadOneInput(desired) {
 		return nil, ackerr.NewTerminalError(fmt.Errorf("spec.accountAlias is required"))
 	}
+	alias, err := rm.currentAlias(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if alias == aws.ToString(desired.ko.Spec.AccountAlias) {
+		ko := desired.ko.DeepCopy()
+		rm.setStatusDefaults(ko)
+		rm.setARN(ko)
+		return &resource{ko}, nil
+	}
 	_, err = rm.sdkapi.CreateAccountAlias(ctx, &svcsdk.CreateAccountAliasInput{AccountAlias: desired.ko.Spec.AccountAlias})
 	rm.metrics.RecordAPICall("CREATE", "CreateAccountAlias", err)
 	if err != nil && isAPIError(err, entityAlreadyExists) {
-		// Already the account's alias (set by hand, or left by an object
-		// deleted with deletion-policy retain): this object takes it over.
-		// Any other alias is another account's, and the error stands.
+		// Already the account's alias (set between the read above and
+		// the create): this object takes it over. Any other alias is
+		// another account's, and the error stands.
 		alias, readErr := rm.currentAlias(ctx)
 		if readErr == nil && alias == aws.ToString(desired.ko.Spec.AccountAlias) {
 			err = nil

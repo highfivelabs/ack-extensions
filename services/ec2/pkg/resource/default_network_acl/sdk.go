@@ -17,14 +17,21 @@ import (
 	svcsdk "github.com/aws/aws-sdk-go-v2/service/ec2"
 	svcsdktypes "github.com/aws/aws-sdk-go-v2/service/ec2/types"
 
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/ec2/apis/v1alpha1"
 	"github.com/highfivelabs/ack-extensions/services/ec2/pkg/tags"
 )
 
 // A VPC's default network ACL is found, never made, and never deleted
-// (Terraform's aws_default_network_acl). Until an object has found it (no
-// status.id), its read finds nothing, so the runtime's create path takes
-// the ACL over: the account-wide singleton pattern (docs/handoff.md).
+// (Terraform's aws_default_network_acl). Until an object ACK manages has
+// found it (status.id), its read finds nothing, so the runtime's create
+// path takes the ACL over: the account-wide singleton pattern
+// (docs/handoff.md). An object with the ID that ACK does not manage (one
+// an observe read filled) is taken over the same way. An object the
+// runtime never creates (observed, adopting under adoption-policy adopt,
+// adopted, or read-only) reads the default ACL of the VPC its spec names
+// instead, and an object with the ID adopting under adopt-or-create reads
+// it by ID (reconcilepolicy.FindsSingleton).
 
 func (rm *resourceManager) requiredFieldsMissingFromReadOneInput(r *resource) bool {
 	return aws.ToString(r.ko.Status.ID) == ""
@@ -103,16 +110,20 @@ func (rm *resourceManager) observed(r *resource, a *svcsdktypes.NetworkAcl) *res
 	return &resource{ko}
 }
 
-// sdkFind reads the ACL taken over. An ACL gone (its VPC deleted) is not
-// found.
+// sdkFind reads the ACL taken over, or, for an object the runtime never
+// creates that has not found it yet, the default ACL of the VPC the spec
+// names. An ACL gone (its VPC deleted), or a VPC not there, is not found.
 func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
-	if rm.requiredFieldsMissingFromReadOneInput(r) {
+	if !reconcilepolicy.FindsSingleton(rm.cfg.FeatureGates, &resourceDescriptor{}, r, !rm.requiredFieldsMissingFromReadOneInput(r)) {
 		return nil, ackerr.NotFound
 	}
-	a, err := rm.describeACL(ctx, aws.ToString(r.ko.Status.ID), "")
+	if aws.ToString(r.ko.Status.ID) == "" && aws.ToString(r.ko.Spec.VPCID) == "" {
+		return nil, ackerr.NotFound
+	}
+	a, err := rm.describeACL(ctx, aws.ToString(r.ko.Status.ID), aws.ToString(r.ko.Spec.VPCID))
 	if err != nil {
 		if isAPIError(err, "InvalidNetworkAclID.NotFound") {
 			return nil, ackerr.NotFound

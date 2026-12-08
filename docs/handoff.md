@@ -290,7 +290,13 @@ git makes has no sign-off: amend it.
 - **Account-wide singletons** (an alias, a policy, replication rules): until
   an object has made the setting once (no ARN in its status), its read finds
   nothing, so the create sets it. Otherwise a retained object's leftovers make
-  the runtime refuse a new object as "Resource already exists".
+  the runtime refuse a new object as "Resource already exists". Where the
+  runtime never creates (ACK's `adopt` or `read-only`, an adopted object,
+  `krm.hfl.dev/reconcile-policy: observe`), the read finds the setting
+  anyway (`reconcilepolicy.NeverCreates`; the six kinds of HFL-1103). An
+  identifier counts only on an object ACK manages (or one adopting under
+  `adopt-or-create`): an observe read fills it on an unmanaged object
+  (`reconcilepolicy.FindsSingleton`).
 - **Secrets the cloud never returns** (passwords, API keys): keep the spec's
   value in the read, or every resync updates the resource. A changed Kubernetes
   Secret is then not pushed until the spec changes; say so.
