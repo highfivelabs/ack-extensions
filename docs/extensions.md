@@ -104,7 +104,10 @@ panics on a bucket without default encryption).
    it when the annotation goes).
 2. The `Bucket` is deleted. ACK's controller calls `DeleteBucket`, which
    fails with `BucketNotEmpty` while objects remain, and retries.
-3. Our controller checks that ACK will delete the bucket: the deletion
+3. Our controller checks that ACK will delete the bucket: the shared
+   `krm.hfl.dev/deletion-policy` is not `abandon` (an unknown value, where ACK's own policy is `delete`,
+   empties nothing and holds the finalizer, with a Warning Event, until
+   it is fixed; under ACK's `retain` it is released, as the manager does), and the deletion
    policy (the object's `services.k8s.aws/deletion-policy`, then the
    namespace's `s3.services.k8s.aws/deletion-policy`, then the
    controller's `--deletion-policy`, as ACK's reconciler reads it) is not

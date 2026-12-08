@@ -87,6 +87,9 @@ const (
 	ReasonInvalidAnnot  = "InvalidAnnotation"
 	deleteBatch         = 1000
 	retryWhileACKDelete = 5 * time.Second
+	// retryHeld is how often a delete held by an unknown
+	// krm.hfl.dev/deletion-policy is looked at again.
+	retryHeld = 30 * time.Second
 )
 
 // GVK is ACK's Bucket; HFLGVK our fixed copy of it.
@@ -361,11 +364,23 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 		return release(corev1.EventTypeNormal, ReasonNotEmptied, "the Bucket is read-only (services.k8s.aws/read-only): the bucket is not emptied")
 	}
 	policy, err := r.Env.DeletionPolicy(ctx, u, "s3")
+	var unknown *hflextend.UnknownDeletionPolicyError
+	if errors.As(err, &unknown) {
+		if !controllerutil.ContainsFinalizer(u, k.ACKFinalizer) || !metadataOf(u).Made() {
+			// ACK has let the bucket go (or never made it): holding
+			// protects nothing.
+			return release(corev1.EventTypeWarning, ReasonNotEmptied, unknown.Error())
+		}
+		// Held, as the manager holds the delete: no call, the finalizer
+		// stays, looked at again in case the value is fixed.
+		r.Recorder.Event(u, corev1.EventTypeWarning, ReasonNotEmptied, unknown.Error())
+		return ctrl.Result{RequeueAfter: retryHeld}, nil
+	}
 	if err != nil {
 		return ctrl.Result{}, err
 	}
 	if policy == ackv1alpha1.DeletionPolicyRetain {
-		return release(corev1.EventTypeNormal, ReasonNotEmptied, "the deletion policy is retain: ACK keeps the bucket, so it is not emptied")
+		return release(corev1.EventTypeNormal, ReasonNotEmptied, "the deletion policy is retain (services.k8s.aws/deletion-policy retain, or krm.hfl.dev/deletion-policy abandon): the bucket is kept, so it is not emptied")
 	}
 	md := metadataOf(u)
 	if !md.Made() {

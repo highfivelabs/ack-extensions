@@ -25,6 +25,13 @@ the ACK-generated managers; `cloudcontrol/cmd/manager/main.go`).
 | adopt | `services.k8s.aws/adoption-policy: adopt-or-create` (or `adopt`) and `services.k8s.aws/adoption-fields: {"<id field>": "<id>"}` | finds the existing resource by its identifier and manages it; with `adopt-or-create` the spec is the object's, with `adopt` it is filled from AWS |
 | pause | `services.k8s.aws/read-only: "true"` | reads only: no create, update or delete; status keeps updating |
 
+Release has a second name shared with the other providers' extensions,
+`krm.hfl.dev/deletion-policy: abandon`, which does the same with no AWS
+call and wins over ACK's settings (`docs/reconcile-policy.md`, "The
+deletion policy"). It is read by this repository's managers from
+HFL-1101 on, not by ACK's own controllers or an older manager: where
+either can reconcile the object, set ACK's `retain` too.
+
 All three come from ACK's runtime (`github.com/aws-controllers-k8s/runtime`
 `v0.67.0`, `pkg/runtime/reconciler.go`: `reconcile`, `Sync`,
 `handlePopulation`, `getDeletionPolicy`), which every manager here is
