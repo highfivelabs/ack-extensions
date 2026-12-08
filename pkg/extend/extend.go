@@ -140,13 +140,24 @@ func (e Env) OtherAccount(md ACKMetadata) string {
 	return fmt.Sprintf("the resource is in account %s, reached through a cross-account role; this extension acts only in the manager's own account, %s", md.OwnerAccountID, e.Config.AccountID)
 }
 
-// DeletionPolicy is the deletion policy ACK's controller applies to an
-// object, found as ACK's reconciler finds it: the object's
-// services.k8s.aws/deletion-policy annotation, then its namespace's
+// DeletionPolicy is the deletion policy our manager applies to an object:
+// retain when its krm.hfl.dev/deletion-policy is abandon (our managers
+// make no call then, whatever ACK's settings say), else as ACK's
+// reconciler finds it: the object's services.k8s.aws/deletion-policy
+// annotation, then its namespace's
 // <service>.services.k8s.aws/deletion-policy, then the controller's
 // --deletion-policy flag (which our manager is given as ACK's controller
-// is).
+// is). A krm.hfl.dev/deletion-policy that is neither delete nor abandon is
+// an UnknownDeletionPolicyError: our managers hold such a delete with no
+// call, and an extension acts on it no more than they do.
 func (e Env) DeletionPolicy(ctx context.Context, obj metav1.Object, service string) (ackv1alpha1.DeletionPolicy, error) {
+	switch v, ok := obj.GetAnnotations()[SharedDeletionPolicy]; {
+	case !ok || v == "delete":
+	case v == "abandon":
+		return ackv1alpha1.DeletionPolicyRetain, nil
+	default:
+		return "", &UnknownDeletionPolicyError{Value: v}
+	}
 	if p, ok := obj.GetAnnotations()[ackv1alpha1.AnnotationDeletionPolicy]; ok {
 		return ackv1alpha1.DeletionPolicy(p), nil
 	}
@@ -161,6 +172,19 @@ func (e Env) DeletionPolicy(ctx context.Context, obj metav1.Object, service stri
 		return ackv1alpha1.DeletionPolicyDelete, nil
 	}
 	return e.Config.DeletionPolicy, nil
+}
+
+// SharedDeletionPolicy is the deletion policy shared with the other
+// providers' extensions (pkg/reconcilepolicy, docs/reconcile-policy.md):
+// delete (the default) or abandon.
+const SharedDeletionPolicy = "krm.hfl.dev/deletion-policy"
+
+// UnknownDeletionPolicyError is a krm.hfl.dev/deletion-policy value that
+// is neither delete nor abandon.
+type UnknownDeletionPolicyError struct{ Value string }
+
+func (e *UnknownDeletionPolicyError) Error() string {
+	return fmt.Sprintf("unknown %s %q (want delete or abandon): nothing is done until it is fixed", SharedDeletionPolicy, e.Value)
 }
 
 // ReadOnly reports ACK's services.k8s.aws/read-only annotation: ACK

@@ -55,19 +55,22 @@ func TestBucketExtension(t *testing.T) {
 	plainBucket, markerBucket := bucketName("plain-bucket"), bucketName("marker-bucket")
 	forceBucket, keptBucket := bucketName("force-bucket"), bucketName("kept-bucket")
 	changedBucket, lockedBucket := bucketName("changed-bucket"), bucketName("locked-bucket")
-	// kept-bucket is left in the cloud by design (its versions kept): it is
-	// emptied and deleted after the test.
+	abandonedBucket := bucketName("abandoned-bucket")
+	// kept-bucket and abandoned-bucket are left in the cloud by design
+	// (their versions kept): they are emptied and deleted after the test.
 	t.Cleanup(func() {
-		if out, err := api.ListObjectVersions(ctx, &s3.ListObjectVersionsInput{Bucket: aws.String(keptBucket)}); err == nil {
-			for _, v := range out.Versions {
-				_, _ = api.DeleteObject(ctx, &s3.DeleteObjectInput{Bucket: aws.String(keptBucket), Key: v.Key, VersionId: v.VersionId})
+		for _, b := range []string{keptBucket, abandonedBucket} {
+			if out, err := api.ListObjectVersions(ctx, &s3.ListObjectVersionsInput{Bucket: aws.String(b)}); err == nil {
+				for _, v := range out.Versions {
+					_, _ = api.DeleteObject(ctx, &s3.DeleteObjectInput{Bucket: aws.String(b), Key: v.Key, VersionId: v.VersionId})
+				}
+				for _, m := range out.DeleteMarkers {
+					_, _ = api.DeleteObject(ctx, &s3.DeleteObjectInput{Bucket: aws.String(b), Key: m.Key, VersionId: m.VersionId})
+				}
 			}
-			for _, m := range out.DeleteMarkers {
-				_, _ = api.DeleteObject(ctx, &s3.DeleteObjectInput{Bucket: aws.String(keptBucket), Key: m.Key, VersionId: m.VersionId})
+			if _, err := api.DeleteBucket(ctx, &s3.DeleteBucketInput{Bucket: aws.String(b)}); err != nil {
+				t.Logf("cleanup: bucket %s: %v", b, err)
 			}
-		}
-		if _, err := api.DeleteBucket(ctx, &s3.DeleteBucketInput{Bucket: aws.String(keptBucket)}); err != nil {
-			t.Logf("cleanup: bucket %s: %v", keptBucket, err)
 		}
 	})
 	// plain-bucket and changed-bucket are made and never deleted by the
@@ -292,6 +295,27 @@ func TestBucketExtension(t *testing.T) {
 		}
 		removeACKFinalizer(t, env, keptBucket)
 		gone(t, keptBucket)
+	})
+
+	t.Run("the shared abandon deletion policy keeps the objects", func(t *testing.T) {
+		// ACK's own policy is delete (the default); abandon wins, as it
+		// does for the manager (pkg/reconcilepolicy).
+		u := newBucket(t, abandonedBucket, map[string]string{
+			bucket.AnnotationForceDestroy: "true",
+			"krm.hfl.dev/deletion-policy": "abandon",
+		}, true)
+		waitFinalizer(t, abandonedBucket, true)
+		fill(t, abandonedBucket)
+		if err := env.Client.Delete(ctx, u); err != nil {
+			t.Fatal(err)
+		}
+		waitFinalizer(t, abandonedBucket, false)
+		waitEvent(t, env, "default", abandonedBucket, bucket.ReasonNotEmptied)
+		if n := versions(t, abandonedBucket); n != 5 {
+			t.Fatalf("%d versions and delete markers after, want 5", n)
+		}
+		removeACKFinalizer(t, env, abandonedBucket)
+		gone(t, abandonedBucket)
 	})
 
 	t.Run("removing the annotation releases the finalizer", func(t *testing.T) {

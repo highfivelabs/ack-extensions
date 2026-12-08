@@ -38,13 +38,22 @@ metadata:
 | --- | --- |
 | `delete`, or none | ACK's deletion policy decides, as upstream has it: the object's `services.k8s.aws/deletion-policy`, then the namespace's, then the controller's `--deletion-policy` |
 | `abandon` | no AWS call, read or write; the finalizer is removed and the AWS resource stays |
-| anything else | no call; the finalizer stays, `ACK.ResourceSynced` False with reason `UnknownDeletionPolicy` naming the value, until it is fixed |
+| anything else | no call; the finalizer stays, `ACK.ResourceSynced` False with reason `UnknownDeletionPolicy` naming the value, until it is fixed. Only where ACK's own deletion policy is `delete`: under ACK's `retain` the object is released with no call whatever the value |
 
 `abandon` is ACK's `retain` under the shared name. It wins over every ACK
 setting, an object's `services.k8s.aws/deletion-policy: delete` included:
 of two policies that disagree, the one that leaves the resource is kept.
 It applies whatever the reconcile policy, so it releases a paused or
 observed object with no call. ACK's own `retain` keeps working as before.
+The S3 `force-destroy` extension follows it too: `abandon` leaves the
+bucket's objects, and an unknown value empties nothing
+(`docs/extensions.md`).
+
+Only managers built with HFL-1101 or later read it. ACK's own
+controllers, and any older manager (a rollback, or a `previous` version
+slot still running one), ignore it and apply ACK's policy, whose default
+is `delete`. Where either can reconcile the object, set ACK's
+`services.k8s.aws/deletion-policy: retain` beside it.
 
 ## How
 

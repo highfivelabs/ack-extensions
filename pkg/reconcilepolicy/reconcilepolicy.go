@@ -40,7 +40,12 @@
 //     object is released by it with no call.
 //
 // Any other value holds the delete (no call; the finalizer stays) with
-// reason UnknownDeletionPolicy, until the value is fixed.
+// reason UnknownDeletionPolicy, until the value is fixed. The wrapper sees
+// the value only on ACK's delete path, that is when ACK's own deletion
+// policy is delete: under ACK's retain the object is released with no
+// call whatever the value.
+//
+// The managers of this repository read it; ACK's own controllers do not.
 //
 // The managers apply it by wrapping their resource manager factories
 // (Wrap), outside the version-slot guard, so a paused object does not
@@ -236,12 +241,13 @@ func refused(res acktypes.AWSResource, policy, what string) (acktypes.AWSResourc
 func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktypes.AWSResource, error) {
 	switch d := deleting(res); d {
 	case "", Delete:
-	case Abandon:
-		// The delete path reads before Delete; abandon reads nothing, and
-		// the unchanged object leaves the pre-delete sync no diff.
-		return res.DeepCopy(), nil
 	default:
-		return heldDelete(res, d)
+		// The delete path reads before Delete. abandon reads nothing, and
+		// the unchanged object leaves the pre-delete sync no diff. An
+		// unknown value reads nothing either and is held by Delete: the
+		// runtime keeps the object Delete returns (with its condition),
+		// where an error from this read would drop it.
+		return res.DeepCopy(), nil
 	}
 	switch p := Policy(res); p {
 	case Manage:
@@ -341,11 +347,10 @@ func (m *manager) Create(ctx context.Context, res acktypes.AWSResource) (acktype
 func (m *manager) Update(ctx context.Context, desired, latest acktypes.AWSResource, delta *ackcompare.Delta) (acktypes.AWSResource, error) {
 	switch d := deleting(desired); d {
 	case "", Delete:
-	case Abandon:
-		// The pre-delete sync writes nothing to a resource left behind.
-		return latest, nil
 	default:
-		return heldDelete(latest, d)
+		// The pre-delete sync writes nothing to a resource left behind,
+		// nor while the delete is held.
+		return latest, nil
 	}
 	if p := Policy(desired); p != Manage {
 		return refused(latest, p, "update")

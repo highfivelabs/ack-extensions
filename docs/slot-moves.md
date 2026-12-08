@@ -28,7 +28,9 @@ the ACK-generated managers; `cloudcontrol/cmd/manager/main.go`).
 Release has a second name shared with the other providers' extensions,
 `krm.hfl.dev/deletion-policy: abandon`, which does the same with no AWS
 call and wins over ACK's settings (`docs/reconcile-policy.md`, "The
-deletion policy").
+deletion policy"). It is read by this repository's managers from
+HFL-1101 on, not by ACK's own controllers or an older manager: where
+either can reconcile the object, set ACK's `retain` too.
 
 All three come from ACK's runtime (`github.com/aws-controllers-k8s/runtime`
 `v0.67.0`, `pkg/runtime/reconciler.go`: `reconcile`, `Sync`,
