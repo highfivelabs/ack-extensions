@@ -22,6 +22,18 @@ source (`pause`), release it (`services.k8s.aws/deletion-policy: retain`,
 then delete the object: ACK sends nothing), adopt on the destination
 under `observe` until `Ready` is True, then remove the annotation.
 
+The six singleton kinds (`DefaultVPC`, `DefaultSecurityGroup`,
+`DefaultNetworkACL`, `DefaultRouteTable`, `AccountAlias`,
+`AccountPasswordPolicy`) are taken over, not adopted, when the annotation
+is removed: the status the observe read filled does not count without
+ACK's finalizer (`reconcilepolicy.FindsSingleton`), so the create path
+runs as for a new object. Observe compares only the fields the spec
+sets, but take-over makes the singleton the spec's: the security group's
+rules, the network ACL's entries and the whole password policy (a field
+left out goes back to IAM's default) are written where the spec leaves
+them out. Declare them before removing the annotation, or adopt with
+`services.k8s.aws/adoption-policy: adopt` instead (`docs/slot-moves.md`).
+
 ## How
 
 `pkg/reconcilepolicy` wraps every resource manager factory, outside the
