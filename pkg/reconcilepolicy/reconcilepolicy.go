@@ -10,7 +10,8 @@
 //   - pause: no AWS call at all, read or write. The object gets a Paused
 //     condition (True) and Ready False with reason Paused. Deleting it
 //     waits with the finalizer unless its deletion policy is retain
-//     (services.k8s.aws/deletion-policy), which sends nothing.
+//     (services.k8s.aws/deletion-policy) or abandon
+//     (krm.hfl.dev/deletion-policy), which send nothing.
 //   - observe: reads only. The read is compared with the declared spec by
 //     the kind's own delta (the one ACK updates from); the fields that
 //     differ are listed in ACK.ResourceSynced and Ready (False, reason
@@ -23,6 +24,28 @@
 //
 // ACK's own services.k8s.aws/read-only annotation keeps working as
 // upstream has it.
+//
+// The deletion policy shared with the other providers' extensions,
+// krm.hfl.dev/deletion-policy, is read beside ACK's own:
+//
+//   - delete (or no annotation): ACK's deletion policy decides, as
+//     upstream has it (services.k8s.aws/deletion-policy on the object,
+//     then the namespace's, then the controller's --deletion-policy).
+//   - abandon: deleting the object makes no AWS call, read or write, and
+//     removes the finalizer; the AWS resource stays. It is ACK's retain
+//     under the shared name, and it wins over every ACK setting, the
+//     object's services.k8s.aws/deletion-policy: delete included: of two
+//     policies that disagree, the one that leaves the resource is kept.
+//     It applies whatever the reconcile policy, so a paused or observed
+//     object is released by it with no call.
+//
+// Any other value holds the delete (no call; the finalizer stays) with
+// reason UnknownDeletionPolicy, until the value is fixed. The wrapper sees
+// the value only on ACK's delete path, that is when ACK's own deletion
+// policy is delete: under ACK's retain the object is released with no
+// call whatever the value.
+//
+// The managers of this repository read it; ACK's own controllers do not.
 //
 // The managers apply it by wrapping their resource manager factories
 // (Wrap), outside the version-slot guard, so a paused object does not
@@ -71,8 +94,56 @@ const (
 	ReasonObserved      = "Observed"
 	ReasonNotFound      = "NotFound"
 	ReasonWriteRefused  = "WriteRefused"
+	ReasonUnknownDelete = "UnknownDeletionPolicy"
 	reconcilePolicyName = "reconcile-policy"
 )
+
+// DeletionPolicyAnnotation is the deletion policy shared with the other
+// providers' extensions: delete (the default) or abandon.
+const DeletionPolicyAnnotation = "krm.hfl.dev/deletion-policy"
+
+const (
+	Delete  = "delete"
+	Abandon = "abandon"
+)
+
+// DeletionPolicy is an object's krm.hfl.dev/deletion-policy: Delete,
+// Abandon, or the unknown value as written.
+func DeletionPolicy(res acktypes.AWSResource) string {
+	if res == nil || res.MetaObject() == nil {
+		return Delete
+	}
+	return DeletionPolicyOf(res.MetaObject())
+}
+
+// DeletionPolicyOf is obj's krm.hfl.dev/deletion-policy: Delete, Abandon,
+// or the unknown value as written. Extensions read it here too.
+func DeletionPolicyOf(obj metav1.Object) string {
+	v, ok := obj.GetAnnotations()[DeletionPolicyAnnotation]
+	if !ok || v == Delete {
+		return Delete
+	}
+	return v
+}
+
+// deleting reports whether res is being deleted, with its shared
+// deletion policy (an empty value written is unknown, not delete).
+func deleting(res acktypes.AWSResource) (string, bool) {
+	if res == nil || !res.IsBeingDeleted() {
+		return "", false
+	}
+	return DeletionPolicy(res), true
+}
+
+// heldDelete is what the delete path of an object with an unknown
+// krm.hfl.dev/deletion-policy gets: no call, and a requeue.
+func heldDelete(res acktypes.AWSResource, policy string) (acktypes.AWSResource, error) {
+	out := res.DeepCopy()
+	reason := ReasonUnknownDelete
+	msg := fmt.Sprintf("unknown %s %q (want %s or %s): the delete waits, no AWS call is made", DeletionPolicyAnnotation, policy, Delete, Abandon)
+	ackcondition.SetSynced(out, corev1.ConditionFalse, &msg, &reason)
+	return out, ackrequeue.NeededAfter(fmt.Errorf("%w: %s", errHeld, reason), HeldRetry)
+}
 
 // HeldRetry is how often a paused or held object is looked at again: no
 // call is made, and ACK does not reconcile on an annotation change, so the
@@ -174,6 +245,14 @@ func refused(res acktypes.AWSResource, policy, what string) (acktypes.AWSResourc
 // reports the drift and stops the reconcile there, so nothing after the
 // read (create, update, late initialization) runs.
 func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktypes.AWSResource, error) {
+	if d, ok := deleting(res); ok && d != Delete {
+		// The delete path reads before Delete. abandon reads nothing, and
+		// the unchanged object leaves the pre-delete sync no diff. An
+		// unknown value reads nothing either and is held by Delete: the
+		// runtime keeps the object Delete returns (with its condition),
+		// where an error from this read would drop it.
+		return res.DeepCopy(), nil
+	}
 	switch p := Policy(res); p {
 	case Manage:
 		return m.AWSResourceManager.ReadOne(ctx, res)
@@ -270,6 +349,11 @@ func (m *manager) Create(ctx context.Context, res acktypes.AWSResource) (acktype
 }
 
 func (m *manager) Update(ctx context.Context, desired, latest acktypes.AWSResource, delta *ackcompare.Delta) (acktypes.AWSResource, error) {
+	if d, ok := deleting(desired); ok && d != Delete {
+		// The pre-delete sync writes nothing to a resource left behind,
+		// nor while the delete is held.
+		return latest, nil
+	}
 	if p := Policy(desired); p != Manage {
 		return refused(latest, p, "update")
 	}
@@ -277,6 +361,14 @@ func (m *manager) Update(ctx context.Context, desired, latest acktypes.AWSResour
 }
 
 func (m *manager) Delete(ctx context.Context, observed acktypes.AWSResource) (acktypes.AWSResource, error) {
+	switch d := DeletionPolicy(observed); d {
+	case Delete:
+	case Abandon:
+		// Nothing is sent; the runtime then removes the finalizer.
+		return observed, nil
+	default:
+		return heldDelete(observed, d)
+	}
 	if p := Policy(observed); p != Manage {
 		return refused(observed, p, "delete")
 	}
