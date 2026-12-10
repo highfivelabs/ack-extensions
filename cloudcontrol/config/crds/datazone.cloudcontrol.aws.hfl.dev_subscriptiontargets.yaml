@@ -49,59 +49,43 @@ spec:
           spec:
             properties:
               applicableAssetTypes:
-                description: The asset types that can be included in the subscription
-                  target.
                 items:
                   maxLength: 256
                   minLength: 1
                   type: string
                 type: array
               authorizedPrincipals:
-                description: The authorized principals of the subscription target.
                 items:
                   type: string
                 maxItems: 10
                 minItems: 1
                 type: array
               domainIdentifier:
-                description: The ID of the Amazon DataZone domain in which subscription
-                  target would be created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'domainIdentifier is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               environmentIdentifier:
-                description: The ID of the environment in which subscription target
-                  would be created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'environmentIdentifier is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               manageAccessRole:
-                description: The manage access role that is used to create the subscription
-                  target.
                 type: string
               name:
-                description: The name of the subscription target.
                 maxLength: 256
                 minLength: 1
                 type: string
               provider:
-                description: The provider of the subscription target.
                 type: string
               subscriptionTargetConfig:
-                description: The configuration of the subscription target.
                 items:
-                  description: The details of the subscription target configuration.
                   properties:
                     content:
-                      description: The content of the subscription target configuration.
                       type: string
                     formName:
-                      description: The form name included in the subscription target
-                        configuration.
                       maxLength: 128
                       minLength: 1
                       type: string
@@ -111,7 +95,6 @@ spec:
                   type: object
                 type: array
               type:
-                description: The type of the subscription target.
                 type: string
                 x-kubernetes-validations:
                 - message: 'type is create-only (CloudFormation createOnlyProperties):
@@ -204,33 +187,20 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp of when the subscription target was created.
                 type: string
               createdBy:
-                description: The Amazon DataZone user who created the subscription
-                  target.
                 type: string
               domainId:
-                description: The ID of the Amazon DataZone domain in which subscription
-                  target is created.
                 type: string
               environmentId:
-                description: The ID of the environment in which subscription target
-                  is created.
                 type: string
               id:
-                description: The ID of the subscription target.
                 type: string
               projectId:
-                description: The identifier of the project specified in the subscription
-                  target.
                 type: string
               updatedAt:
-                description: The timestamp of when the subscription target was updated.
                 type: string
               updatedBy:
-                description: The Amazon DataZone user who updated the subscription
-                  target.
                 type: string
             type: object
         required:

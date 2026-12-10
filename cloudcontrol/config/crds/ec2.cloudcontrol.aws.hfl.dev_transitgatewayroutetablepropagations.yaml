@@ -47,7 +47,6 @@ spec:
           spec:
             properties:
               transitGatewayAttachmentId:
-                description: The ID of transit gateway attachment.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayAttachmentId is create-only (CloudFormation
@@ -76,7 +75,6 @@ spec:
                     is: it cannot change after the resource is made'
                   rule: self == oldSelf
               transitGatewayRouteTableId:
-                description: The ID of transit gateway route table.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayRouteTableId is create-only (CloudFormation

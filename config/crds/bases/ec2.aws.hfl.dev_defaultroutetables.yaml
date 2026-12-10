@@ -35,7 +35,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: DefaultRouteTable is the Schema for the DefaultRouteTables API.
         properties:
           apiVersion:
             description: |-
@@ -193,7 +192,6 @@ spec:
               tags:
                 description: The table's tags.
                 items:
-                  description: Describes a tag.
                   properties:
                     key:
                       type: string
@@ -202,7 +200,6 @@ spec:
                   type: object
                 type: array
               vpcID:
-                description: The ID of the VPC whose main route table this is. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set

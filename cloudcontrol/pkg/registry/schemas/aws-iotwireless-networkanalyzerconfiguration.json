@@ -1,123 +1,150 @@
 {
-  "typeName" : "AWS::IoTWireless::NetworkAnalyzerConfiguration",
-  "description" : "Create and manage NetworkAnalyzerConfiguration resource.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "WirelessDeviceFrameInfo" : {
-      "type" : "string",
-      "enum" : [ "ENABLED", "DISABLED" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "LogLevel": {
+      "enum": [
+        "INFO",
+        "ERROR",
+        "DISABLED"
+      ],
+      "type": "string"
     },
-    "LogLevel" : {
-      "type" : "string",
-      "enum" : [ "INFO", "ERROR", "DISABLED" ]
-    },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "WirelessDeviceFrameInfo": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "Name of the network analyzer configuration",
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9-_]+$",
-      "maxLength" : 1024
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iotwireless:CreateNetworkAnalyzerConfiguration",
+        "iotwireless:TagResource"
+      ]
     },
-    "Description" : {
-      "description" : "The description of the new resource",
-      "type" : "string",
-      "maxLength" : 2048
+    "delete": {
+      "permissions": [
+        "iotwireless:DeleteNetworkAnalyzerConfiguration"
+      ]
     },
-    "TraceContent" : {
-      "description" : "Trace content for your wireless gateway and wireless device resources",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "WirelessDeviceFrameInfo" : {
-          "$ref" : "#/definitions/WirelessDeviceFrameInfo"
+    "list": {
+      "permissions": [
+        "iotwireless:ListNetworkAnalyzerConfigurations",
+        "iotwireless:ListTagsForResource"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "iotwireless:GetNetworkAnalyzerConfiguration",
+        "iotwireless:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "iotwireless:UpdateNetworkAnalyzerConfiguration",
+        "iotwireless:GetNetworkAnalyzerConfiguration",
+        "iotwireless:TagResource",
+        "iotwireless:UntagResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Name"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 2048,
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 1024,
+      "pattern": "^[a-zA-Z0-9-_]+$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "TraceContent": {
+      "additionalProperties": false,
+      "properties": {
+        "LogLevel": {
+          "$ref": "#/definitions/LogLevel"
         },
-        "LogLevel" : {
-          "$ref" : "#/definitions/LogLevel"
+        "WirelessDeviceFrameInfo": {
+          "$ref": "#/definitions/WirelessDeviceFrameInfo"
         }
-      }
-    },
-    "WirelessDevices" : {
-      "description" : "List of wireless gateway resources that have been added to the network analyzer configuration",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
       },
-      "maxItems" : 250
+      "type": "object"
     },
-    "WirelessGateways" : {
-      "description" : "List of wireless gateway resources that have been added to the network analyzer configuration",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
+    "WirelessDevices": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
       },
-      "maxItems" : 250
+      "maxItems": 250,
+      "type": "array"
     },
-    "Arn" : {
-      "description" : "Arn for network analyzer configuration, Returned upon successful create.",
-      "type" : "string"
-    },
-    "Tags" : {
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "maxItems" : 200,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "WirelessGateways": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 250,
+      "type": "array"
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iotwireless:TagResource", "iotwireless:UntagResource", "iotwireless:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "required": [
+    "Name"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "iotwireless:TagResource",
+      "iotwireless:UntagResource",
+      "iotwireless:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "required" : [ "Name" ],
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "primaryIdentifier" : [ "/properties/Name" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iotwireless:CreateNetworkAnalyzerConfiguration", "iotwireless:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "iotwireless:GetNetworkAnalyzerConfiguration", "iotwireless:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "iotwireless:UpdateNetworkAnalyzerConfiguration", "iotwireless:GetNetworkAnalyzerConfiguration", "iotwireless:TagResource", "iotwireless:UntagResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "iotwireless:DeleteNetworkAnalyzerConfiguration" ]
-    },
-    "list" : {
-      "permissions" : [ "iotwireless:ListNetworkAnalyzerConfigurations", "iotwireless:ListTagsForResource" ]
-    }
-  }
+  "typeName": "AWS::IoTWireless::NetworkAnalyzerConfiguration"
 }

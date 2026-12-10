@@ -49,26 +49,20 @@ spec:
           spec:
             properties:
               buildConfig:
-                description: The build configuration for the revision.
                 properties:
                   codeConfig:
-                    description: The code configuration for the revision.
                     properties:
                       s3Object:
-                        description: The S3 location of the function code.
                         properties:
                           bucket:
-                            description: The S3 bucket name.
                             maxLength: 63
                             minLength: 3
                             type: string
                           key:
-                            description: The S3 object key.
                             maxLength: 1024
                             minLength: 1
                             type: string
                           versionId:
-                            description: The S3 object version ID.
                             type: string
                         required:
                         - bucket
@@ -78,10 +72,8 @@ spec:
                     - s3Object
                     type: object
                   runtimeConfig:
-                    description: The runtime configuration for the revision.
                     properties:
                       runtime:
-                        description: The runtime identifier.
                         maxLength: 30
                         minLength: 1
                         type: string
@@ -97,7 +89,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: A description of the revision.
                 maxLength: 256
                 minLength: 0
                 type: string
@@ -106,9 +97,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               functionName:
-                description: The name of the web function this revision belongs to.
-                  The length constraint applies only to the full ARN. If you specify
-                  only the function name, it is limited to 64 characters in length.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -117,7 +105,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kmsKeyArn:
-                description: The ARN of the KMS key used to encrypt the revision.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -126,11 +113,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               serviceConfig:
-                description: The service configuration for the revision.
                 properties:
                   egressNetworkConnectorArn:
-                    description: The versioned ARN of the network connector used for
-                      outbound network access from the revision.
                     maxLength: 2048
                     minLength: 1
                     type: string
@@ -139,26 +123,20 @@ spec:
                       maxLength: 4096
                       minLength: 1
                       type: string
-                    description: Environment variables for the function.
                     type: object
                   executionRoleArn:
-                    description: The ARN of the execution role.
                     maxLength: 2048
                     minLength: 20
                     type: string
                   maxConcurrencyPerEnvironment:
-                    description: The maximum concurrency per environment.
                     maximum: 128
                     minimum: 1
                     type: integer
                   telemetryConfig:
-                    description: The telemetry configuration.
                     properties:
                       loggingConfig:
-                        description: The logging configuration.
                         properties:
                           applicationLogLevel:
-                            description: The application log level.
                             enum:
                             - TRACE
                             - DEBUG
@@ -168,12 +146,10 @@ spec:
                             - FATAL
                             type: string
                           logGroup:
-                            description: The CloudWatch log group name.
                             maxLength: 500
                             minLength: 1
                             type: string
                           systemLogLevel:
-                            description: The system log level.
                             enum:
                             - DEBUG
                             - INFO
@@ -182,7 +158,6 @@ spec:
                         type: object
                     type: object
                   timeoutSeconds:
-                    description: The function timeout in seconds.
                     maximum: 900
                     minimum: 3
                     type: integer
@@ -282,22 +257,16 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the revision was created.
                 type: string
               functionArn:
-                description: The Amazon Resource Name (ARN) of the function.
                 type: string
               revisionArn:
-                description: The Amazon Resource Name (ARN) of the revision.
                 type: string
               revisionId:
-                description: The unique identifier of the revision.
                 type: string
               state:
-                description: The current state of the revision.
                 type: string
               stateReason:
-                description: The reason for the revision's current state.
                 type: string
             type: object
         required:

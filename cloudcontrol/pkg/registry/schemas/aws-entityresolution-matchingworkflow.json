@@ -1,399 +1,477 @@
 {
-  "typeName" : "AWS::EntityResolution::MatchingWorkflow",
-  "description" : "MatchingWorkflow defined in AWS Entity Resolution service",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-entity-resolution.git",
-  "definitions" : {
-    "EntityName" : {
-      "type" : "string",
-      "pattern" : "^[a-zA-Z_0-9-]*$",
-      "minLength" : 0,
-      "maxLength" : 255
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/WorkflowName",
+    "/properties/ResolutionTechniques/EnableRealTimeMatching"
+  ],
+  "definitions": {
+    "AttributeName": {
+      "maxLength": 255,
+      "minLength": 0,
+      "pattern": "^[a-zA-Z_0-9- \\t]*$",
+      "type": "string"
     },
-    "Description" : {
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 255
+    "CreatedAt": {
+      "type": "string"
     },
-    "AttributeName" : {
-      "type" : "string",
-      "pattern" : "^[a-zA-Z_0-9- \\t]*$",
-      "minLength" : 0,
-      "maxLength" : 255
+    "CustomerProfilesDomainArn": {
+      "pattern": "^arn:(aws|aws-us-gov|aws-cn):profile:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(domains/[a-zA-Z_0-9-]{1,255})$",
+      "type": "string"
     },
-    "SchemaMappingArn" : {
-      "description" : "The SchemaMapping arn associated with the Schema",
-      "type" : "string",
-      "pattern" : "^arn:(aws|aws-us-gov|aws-cn):entityresolution:.*:[0-9]+:(schemamapping/.*)$"
-    },
-    "KMSArn" : {
-      "type" : "string",
-      "pattern" : "^arn:(aws|aws-us-gov|aws-cn):kms:.*:[0-9]+:.*$"
-    },
-    "CustomerProfilesDomainArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the Customer Profiles domain",
-      "type" : "string",
-      "pattern" : "^arn:(aws|aws-us-gov|aws-cn):profile:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(domains/[a-zA-Z_0-9-]{1,255})$"
-    },
-    "CustomerProfilesObjectTypeArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the Customer Profiles object type",
-      "type" : "string",
-      "pattern" : "^arn:(aws|aws-us-gov|aws-cn):profile:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(domains/[a-zA-Z_0-9-]{1,255}/object-types/[a-zA-Z_0-9-]{1,255})$"
-    },
-    "MatchingWorkflowArn" : {
-      "description" : "The default MatchingWorkflow arn",
-      "type" : "string",
-      "pattern" : "^arn:(aws|aws-us-gov|aws-cn):entityresolution:.*:[0-9]+:(matchingworkflow/.*)$"
-    },
-    "CreatedAt" : {
-      "description" : "The time of this MatchingWorkflow got created",
-      "type" : "string"
-    },
-    "UpdatedAt" : {
-      "description" : "The time of this MatchingWorkflow got last updated at",
-      "type" : "string"
-    },
-    "InputSource" : {
-      "type" : "object",
-      "properties" : {
-        "InputSourceARN" : {
-          "description" : "An Glue table ARN for the input source table",
-          "type" : "string",
-          "pattern" : "arn:(aws|aws-us-gov|aws-cn):.*:.*:[0-9]+:.*$"
+    "CustomerProfilesIntegrationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "DomainArn": {
+          "$ref": "#/definitions/CustomerProfilesDomainArn"
         },
-        "SchemaArn" : {
-          "type" : "string",
-          "$ref" : "#/definitions/SchemaMappingArn"
-        },
-        "ApplyNormalization" : {
-          "type" : "boolean"
+        "ObjectTypeArn": {
+          "$ref": "#/definitions/CustomerProfilesObjectTypeArn"
         }
       },
-      "required" : [ "InputSourceARN", "SchemaArn" ],
-      "additionalProperties" : false
+      "required": [
+        "DomainArn",
+        "ObjectTypeArn"
+      ],
+      "type": "object"
     },
-    "OutputSource" : {
-      "type" : "object",
-      "properties" : {
-        "OutputS3Path" : {
-          "description" : "The S3 path to which Entity Resolution will write the output table",
-          "type" : "string",
-          "pattern" : "^s3://([^/]+)/?(.*?([^/]+)/?)$"
-        },
-        "Output" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "minItems" : 0,
-          "maxItems" : 750,
-          "items" : {
-            "$ref" : "#/definitions/OutputAttribute"
-          }
-        },
-        "KMSArn" : {
-          "$ref" : "#/definitions/KMSArn"
-        },
-        "ApplyNormalization" : {
-          "type" : "boolean"
-        },
-        "CustomerProfilesIntegrationConfig" : {
-          "$ref" : "#/definitions/CustomerProfilesIntegrationConfig"
+    "CustomerProfilesObjectTypeArn": {
+      "pattern": "^arn:(aws|aws-us-gov|aws-cn):profile:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(domains/[a-zA-Z_0-9-]{1,255}/object-types/[a-zA-Z_0-9-]{1,255})$",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 255,
+      "minLength": 0,
+      "type": "string"
+    },
+    "EntityName": {
+      "maxLength": 255,
+      "minLength": 0,
+      "pattern": "^[a-zA-Z_0-9-]*$",
+      "type": "string"
+    },
+    "IncrementalRunConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "IncrementalRunType": {
+          "enum": [
+            "IMMEDIATE"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "Output" ],
-      "additionalProperties" : false
+      "required": [
+        "IncrementalRunType"
+      ],
+      "type": "object"
     },
-    "OutputAttribute" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "$ref" : "#/definitions/AttributeName"
+    "InputSource": {
+      "additionalProperties": false,
+      "properties": {
+        "ApplyNormalization": {
+          "type": "boolean"
         },
-        "Hashed" : {
-          "type" : "boolean"
+        "InputSourceARN": {
+          "pattern": "arn:(aws|aws-us-gov|aws-cn):.*:.*:[0-9]+:.*$",
+          "type": "string"
+        },
+        "SchemaArn": {
+          "$ref": "#/definitions/SchemaMappingArn",
+          "type": "string"
         }
       },
-      "required" : [ "Name" ],
-      "additionalProperties" : false
+      "required": [
+        "InputSourceARN",
+        "SchemaArn"
+      ],
+      "type": "object"
     },
-    "ResolutionType" : {
-      "type" : "string",
-      "enum" : [ "RULE_MATCHING", "ML_MATCHING", "PROVIDER" ]
-    },
-    "ResolutionTechniques" : {
-      "type" : "object",
-      "properties" : {
-        "ResolutionType" : {
-          "$ref" : "#/definitions/ResolutionType"
-        },
-        "RuleBasedProperties" : {
-          "$ref" : "#/definitions/RuleBasedProperties"
-        },
-        "RuleConditionProperties" : {
-          "$ref" : "#/definitions/RuleConditionProperties"
-        },
-        "ProviderProperties" : {
-          "$ref" : "#/definitions/ProviderProperties"
-        },
-        "EnableRealTimeMatching" : {
-          "type" : "boolean",
-          "description" : "Enables the workflow to use real-time matching. Can only be set on creation for RULE_MATCHING workflows that define RuleConditionProperties."
+    "IntermediateSourceConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "IntermediateS3Path": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "IntermediateS3Path"
+      ],
+      "type": "object"
     },
-    "IncrementalRunConfig" : {
-      "type" : "object",
-      "properties" : {
-        "IncrementalRunType" : {
-          "type" : "string",
-          "enum" : [ "IMMEDIATE" ]
+    "KMSArn": {
+      "pattern": "^arn:(aws|aws-us-gov|aws-cn):kms:.*:[0-9]+:.*$",
+      "type": "string"
+    },
+    "MatchingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "EnableTransitiveMatching": {
+          "type": "boolean"
         }
       },
-      "required" : [ "IncrementalRunType" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "RuleBasedProperties" : {
-      "type" : "object",
-      "properties" : {
-        "Rules" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "minItems" : 1,
-          "maxItems" : 25,
-          "items" : {
-            "$ref" : "#/definitions/Rule"
-          }
+    "MatchingWorkflowArn": {
+      "pattern": "^arn:(aws|aws-us-gov|aws-cn):entityresolution:.*:[0-9]+:(matchingworkflow/.*)$",
+      "type": "string"
+    },
+    "OutputAttribute": {
+      "additionalProperties": false,
+      "properties": {
+        "Hashed": {
+          "type": "boolean"
         },
-        "AttributeMatchingModel" : {
-          "type" : "string",
-          "enum" : [ "ONE_TO_ONE", "MANY_TO_MANY" ]
-        },
-        "MatchPurpose" : {
-          "type" : "string",
-          "enum" : [ "IDENTIFIER_GENERATION", "INDEXING" ]
+        "Name": {
+          "$ref": "#/definitions/AttributeName"
         }
       },
-      "required" : [ "AttributeMatchingModel", "Rules" ],
-      "additionalProperties" : false
+      "required": [
+        "Name"
+      ],
+      "type": "object"
     },
-    "RuleConditionProperties" : {
-      "type" : "object",
-      "properties" : {
-        "Rules" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "minItems" : 1,
-          "maxItems" : 25,
-          "items" : {
-            "$ref" : "#/definitions/RuleCondition"
-          }
+    "OutputSource": {
+      "additionalProperties": false,
+      "properties": {
+        "ApplyNormalization": {
+          "type": "boolean"
         },
-        "MatchingConfig" : {
-          "$ref" : "#/definitions/MatchingConfig"
+        "CustomerProfilesIntegrationConfig": {
+          "$ref": "#/definitions/CustomerProfilesIntegrationConfig"
+        },
+        "KMSArn": {
+          "$ref": "#/definitions/KMSArn"
+        },
+        "Output": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/OutputAttribute"
+          },
+          "maxItems": 750,
+          "minItems": 0,
+          "type": "array"
+        },
+        "OutputS3Path": {
+          "pattern": "^s3://([^/]+)/?(.*?([^/]+)/?)$",
+          "type": "string"
         }
       },
-      "required" : [ "Rules" ],
-      "additionalProperties" : false
+      "required": [
+        "Output"
+      ],
+      "type": "object"
     },
-    "RuleCondition" : {
-      "type" : "object",
-      "properties" : {
-        "RuleName" : {
-          "$ref" : "#/definitions/AttributeName"
+    "ProviderProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "IntermediateSourceConfiguration": {
+          "$ref": "#/definitions/IntermediateSourceConfiguration"
         },
-        "Condition" : {
-          "type" : "string"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "MatchingConfig" : {
-      "type" : "object",
-      "description" : "Configuration for matching behavior within rule condition properties",
-      "properties" : {
-        "EnableTransitiveMatching" : {
-          "type" : "boolean",
-          "description" : "Enables transitive matching to process records across all rule levels and connect unmatched records to existing match groups"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "Rule" : {
-      "type" : "object",
-      "properties" : {
-        "RuleName" : {
-          "type" : "string",
-          "pattern" : "^[a-zA-Z_0-9- \\t]*$",
-          "minLength" : 0,
-          "maxLength" : 255
-        },
-        "MatchingKeys" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "minItems" : 1,
-          "maxItems" : 15,
-          "items" : {
-            "$ref" : "#/definitions/AttributeName"
-          }
-        }
-      },
-      "required" : [ "RuleName", "MatchingKeys" ],
-      "additionalProperties" : false
-    },
-    "ProviderProperties" : {
-      "type" : "object",
-      "properties" : {
-        "ProviderServiceArn" : {
-          "type" : "string",
-          "description" : "Arn of the Provider service being used."
-        },
-        "ProviderConfiguration" : {
-          "type" : "object",
-          "additionalProperties" : false,
-          "patternProperties" : {
-            "^.+$" : {
-              "type" : "string"
+        "ProviderConfiguration": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^.+$": {
+              "type": "string"
             }
           },
-          "description" : "Additional Provider configuration that would be required for the provider service. The Configuration must be in JSON string format"
+          "type": "object"
         },
-        "IntermediateSourceConfiguration" : {
-          "$ref" : "#/definitions/IntermediateSourceConfiguration"
+        "ProviderServiceArn": {
+          "type": "string"
         }
       },
-      "required" : [ "ProviderServiceArn" ],
-      "additionalProperties" : false
+      "required": [
+        "ProviderServiceArn"
+      ],
+      "type": "object"
     },
-    "IntermediateSourceConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "IntermediateS3Path" : {
-          "type" : "string",
-          "description" : "The s3 path that would be used to stage the intermediate data being generated during workflow execution."
-        }
-      },
-      "required" : [ "IntermediateS3Path" ],
-      "additionalProperties" : false
-    },
-    "CustomerProfilesIntegrationConfig" : {
-      "type" : "object",
-      "description" : "The Customer Profiles integration configuration for the output source",
-      "properties" : {
-        "DomainArn" : {
-          "$ref" : "#/definitions/CustomerProfilesDomainArn"
+    "ResolutionTechniques": {
+      "additionalProperties": false,
+      "properties": {
+        "EnableRealTimeMatching": {
+          "type": "boolean"
         },
-        "ObjectTypeArn" : {
-          "$ref" : "#/definitions/CustomerProfilesObjectTypeArn"
-        }
-      },
-      "required" : [ "DomainArn", "ObjectTypeArn" ],
-      "additionalProperties" : false
-    },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128
+        "ProviderProperties": {
+          "$ref": "#/definitions/ProviderProperties"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "ResolutionType": {
+          "$ref": "#/definitions/ResolutionType"
+        },
+        "RuleBasedProperties": {
+          "$ref": "#/definitions/RuleBasedProperties"
+        },
+        "RuleConditionProperties": {
+          "$ref": "#/definitions/RuleConditionProperties"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "ResolutionType": {
+      "enum": [
+        "RULE_MATCHING",
+        "ML_MATCHING",
+        "PROVIDER"
+      ],
+      "type": "string"
+    },
+    "Rule": {
+      "additionalProperties": false,
+      "properties": {
+        "MatchingKeys": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AttributeName"
+          },
+          "maxItems": 15,
+          "minItems": 1,
+          "type": "array"
+        },
+        "RuleName": {
+          "maxLength": 255,
+          "minLength": 0,
+          "pattern": "^[a-zA-Z_0-9- \\t]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "RuleName",
+        "MatchingKeys"
+      ],
+      "type": "object"
+    },
+    "RuleBasedProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "AttributeMatchingModel": {
+          "enum": [
+            "ONE_TO_ONE",
+            "MANY_TO_MANY"
+          ],
+          "type": "string"
+        },
+        "MatchPurpose": {
+          "enum": [
+            "IDENTIFIER_GENERATION",
+            "INDEXING"
+          ],
+          "type": "string"
+        },
+        "Rules": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/Rule"
+          },
+          "maxItems": 25,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "AttributeMatchingModel",
+        "Rules"
+      ],
+      "type": "object"
+    },
+    "RuleCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "Condition": {
+          "type": "string"
+        },
+        "RuleName": {
+          "$ref": "#/definitions/AttributeName"
+        }
+      },
+      "type": "object"
+    },
+    "RuleConditionProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "MatchingConfig": {
+          "$ref": "#/definitions/MatchingConfig"
+        },
+        "Rules": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/RuleCondition"
+          },
+          "maxItems": 25,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "Rules"
+      ],
+      "type": "object"
+    },
+    "SchemaMappingArn": {
+      "pattern": "^arn:(aws|aws-us-gov|aws-cn):entityresolution:.*:[0-9]+:(schemamapping/.*)$",
+      "type": "string"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "UpdatedAt": {
+      "type": "string"
     }
   },
-  "properties" : {
-    "WorkflowName" : {
-      "description" : "The name of the MatchingWorkflow",
-      "$ref" : "#/definitions/EntityName"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "entityresolution:CreateMatchingWorkflow",
+        "entityresolution:GetMatchingWorkflow",
+        "entityresolution:TagResource",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "iam:PassRole",
+        "events:PutRule",
+        "events:DeleteRule",
+        "events:PutTargets",
+        "events:ListTargetsByRule",
+        "profile:PutIntegration"
+      ]
     },
-    "Description" : {
-      "description" : "The description of the MatchingWorkflow",
-      "$ref" : "#/definitions/Description"
+    "delete": {
+      "permissions": [
+        "entityresolution:DeleteMatchingWorkflow",
+        "entityresolution:GetMatchingWorkflow",
+        "entityresolution:UntagResource",
+        "events:PutRule",
+        "events:DeleteRule",
+        "events:PutTargets",
+        "events:RemoveTargets",
+        "events:ListTargetsByRule",
+        "profile:DeleteIntegration"
+      ]
     },
-    "InputSourceConfig" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "minItems" : 1,
-      "maxItems" : 20,
-      "items" : {
-        "$ref" : "#/definitions/InputSource"
-      }
+    "list": {
+      "permissions": [
+        "entityresolution:ListMatchingWorkflows"
+      ]
     },
-    "OutputSourceConfig" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "minItems" : 1,
-      "maxItems" : 1,
-      "items" : {
-        "$ref" : "#/definitions/OutputSource"
-      }
+    "read": {
+      "permissions": [
+        "entityresolution:GetMatchingWorkflow",
+        "entityresolution:ListTagsForResource"
+      ]
     },
-    "ResolutionTechniques" : {
-      "$ref" : "#/definitions/ResolutionTechniques"
-    },
-    "RoleArn" : {
-      "type" : "string",
-      "pattern" : "^arn:(aws|aws-us-gov|aws-cn):iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$"
-    },
-    "Tags" : {
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "minItems" : 0,
-      "maxItems" : 200,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "WorkflowArn" : {
-      "$ref" : "#/definitions/MatchingWorkflowArn"
-    },
-    "CreatedAt" : {
-      "$ref" : "#/definitions/CreatedAt"
-    },
-    "UpdatedAt" : {
-      "$ref" : "#/definitions/UpdatedAt"
-    },
-    "IncrementalRunConfig" : {
-      "$ref" : "#/definitions/IncrementalRunConfig"
+    "update": {
+      "permissions": [
+        "entityresolution:GetMatchingWorkflow",
+        "entityresolution:UpdateMatchingWorkflow",
+        "entityresolution:ListTagsForResource",
+        "entityresolution:TagResource",
+        "entityresolution:UntagResource",
+        "iam:PassRole",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "events:PutRule",
+        "events:DeleteRule",
+        "events:PutTargets",
+        "events:RemoveTargets",
+        "events:ListTargetsByRule"
+      ]
     }
   },
-  "createOnlyProperties" : [ "/properties/WorkflowName", "/properties/ResolutionTechniques/EnableRealTimeMatching" ],
-  "readOnlyProperties" : [ "/properties/WorkflowArn", "/properties/UpdatedAt", "/properties/CreatedAt" ],
-  "primaryIdentifier" : [ "/properties/WorkflowName" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "entityresolution:TagResource", "entityresolution:UntagResource", "entityresolution:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "entityresolution:CreateMatchingWorkflow", "entityresolution:GetMatchingWorkflow", "entityresolution:TagResource", "kms:CreateGrant", "kms:DescribeKey", "iam:PassRole", "events:PutRule", "events:DeleteRule", "events:PutTargets", "events:ListTargetsByRule", "profile:PutIntegration" ]
+  "primaryIdentifier": [
+    "/properties/WorkflowName"
+  ],
+  "properties": {
+    "CreatedAt": {
+      "$ref": "#/definitions/CreatedAt"
     },
-    "read" : {
-      "permissions" : [ "entityresolution:GetMatchingWorkflow", "entityresolution:ListTagsForResource" ]
+    "Description": {
+      "$ref": "#/definitions/Description"
     },
-    "delete" : {
-      "permissions" : [ "entityresolution:DeleteMatchingWorkflow", "entityresolution:GetMatchingWorkflow", "entityresolution:UntagResource", "events:PutRule", "events:DeleteRule", "events:PutTargets", "events:RemoveTargets", "events:ListTargetsByRule", "profile:DeleteIntegration" ]
+    "IncrementalRunConfig": {
+      "$ref": "#/definitions/IncrementalRunConfig"
     },
-    "list" : {
-      "permissions" : [ "entityresolution:ListMatchingWorkflows" ]
+    "InputSourceConfig": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/InputSource"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "type": "array"
     },
-    "update" : {
-      "permissions" : [ "entityresolution:GetMatchingWorkflow", "entityresolution:UpdateMatchingWorkflow", "entityresolution:ListTagsForResource", "entityresolution:TagResource", "entityresolution:UntagResource", "iam:PassRole", "kms:CreateGrant", "kms:DescribeKey", "events:PutRule", "events:DeleteRule", "events:PutTargets", "events:RemoveTargets", "events:ListTargetsByRule" ]
+    "OutputSourceConfig": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/OutputSource"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "type": "array"
+    },
+    "ResolutionTechniques": {
+      "$ref": "#/definitions/ResolutionTechniques"
+    },
+    "RoleArn": {
+      "pattern": "^arn:(aws|aws-us-gov|aws-cn):iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "UpdatedAt": {
+      "$ref": "#/definitions/UpdatedAt"
+    },
+    "WorkflowArn": {
+      "$ref": "#/definitions/MatchingWorkflowArn"
+    },
+    "WorkflowName": {
+      "$ref": "#/definitions/EntityName"
     }
   },
-  "required" : [ "WorkflowName", "InputSourceConfig", "OutputSourceConfig", "ResolutionTechniques", "RoleArn" ],
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/WorkflowArn",
+    "/properties/UpdatedAt",
+    "/properties/CreatedAt"
+  ],
+  "required": [
+    "WorkflowName",
+    "InputSourceConfig",
+    "OutputSourceConfig",
+    "ResolutionTechniques",
+    "RoleArn"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-entity-resolution.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "entityresolution:TagResource",
+      "entityresolution:UntagResource",
+      "entityresolution:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::EntityResolution::MatchingWorkflow"
 }

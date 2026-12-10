@@ -1,469 +1,589 @@
 {
-  "tagging" : {
-    "permissions" : [ "Batch:TagResource", "Batch:UnTagResource" ],
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "tagProperty" : "/properties/Tags",
-    "cloudFormationSystemTags" : false
-  },
-  "typeName" : "AWS::Batch::ComputeEnvironment",
-  "readOnlyProperties" : [ "/properties/ComputeEnvironmentArn", "/properties/ComputeResources/Ec2Configuration/*/BatchImageStatus", "/properties/EksConfiguration/AccessEntry/Status" ],
-  "description" : "Resource Type definition for AWS::Batch::ComputeEnvironment",
-  "createOnlyProperties" : [ "/properties/ComputeResources/SpotIamFleetRole", "/properties/ComputeEnvironmentName", "/properties/Tags", "/properties/Type", "/properties/EksConfiguration/EksClusterArn", "/properties/EksConfiguration/KubernetesNamespace", "/properties/ComputeResources/ManagedInstancesProvider/InstanceLaunchTemplate/CapacityOptionType", "/properties/ComputeResources/ManagedInstancesProvider/InstanceLaunchTemplate/FipsEnabled" ],
-  "primaryIdentifier" : [ "/properties/ComputeEnvironmentArn" ],
-  "required" : [ "Type" ],
-  "conditionalCreateOnlyProperties" : [ "/properties/ComputeResources/AllocationStrategy", "/properties/ComputeResources/BidPercentage", "/properties/ComputeResources/Ec2Configuration", "/properties/ComputeResources/Ec2KeyPair", "/properties/ComputeResources/ImageId", "/properties/ComputeResources/InstanceRole", "/properties/ComputeResources/InstanceTypes", "/properties/ComputeResources/LaunchTemplate", "/properties/ComputeResources/PlacementGroup", "/properties/ComputeResources/ScalingPolicy", "/properties/ComputeResources/SecurityGroupIds", "/properties/ComputeResources/Subnets", "/properties/ComputeResources/Tags", "/properties/ComputeResources/Type" ],
-  "handlers" : {
-    "read" : {
-      "permissions" : [ "Batch:DescribeComputeEnvironments" ]
-    },
-    "create" : {
-      "permissions" : [ "Batch:CreateComputeEnvironment", "Batch:TagResource", "Batch:DescribeComputeEnvironments", "iam:CreateServiceLinkedRole", "Iam:PassRole", "Eks:AssociateAccessPolicy", "Eks:CreateAccessEntry", "Eks:DeleteAccessEntry", "Eks:DescribeAccessEntry", "Eks:DescribeCluster", "Eks:ListAssociatedAccessPolicies", "ec2:DescribeLaunchTemplateVersions", "Batch:SetCapacityTags" ]
-    },
-    "update" : {
-      "permissions" : [ "Batch:UpdateComputeEnvironment", "Batch:DescribeComputeEnvironments", "Batch:TagResource", "Batch:UnTagResource", "Iam:PassRole", "Eks:AssociateAccessPolicy", "Eks:CreateAccessEntry", "Eks:DeleteAccessEntry", "Eks:DescribeAccessEntry", "Eks:DescribeCluster", "Eks:ListAssociatedAccessPolicies", "ec2:DescribeLaunchTemplateVersions", "Batch:SetCapacityTags" ]
-    },
-    "list" : {
-      "permissions" : [ "Batch:DescribeComputeEnvironments" ]
-    },
-    "delete" : {
-      "permissions" : [ "Batch:DeleteComputeEnvironment", "Batch:DescribeComputeEnvironments", "Batch:UpdateComputeEnvironment", "Iam:PassRole", "Eks:AssociateAccessPolicy", "Eks:CreateAccessEntry", "Eks:DeleteAccessEntry", "Eks:DescribeAccessEntry", "Eks:DescribeCluster", "Eks:ListAssociatedAccessPolicies", "ec2:DescribeLaunchTemplateVersions" ]
-    }
-  },
-  "writeOnlyProperties" : [ "/properties/ComputeResources/UpdateToLatestImageVersion", "/properties/ReplaceComputeEnvironment", "/properties/UpdatePolicy" ],
-  "additionalIdentifiers" : [ [ "/properties/ComputeEnvironmentName" ] ],
-  "additionalProperties" : false,
-  "definitions" : {
-    "LaunchTemplateSpecification" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "UserdataType" : {
-          "type" : "string",
-          "enum" : [ "EKS_BOOTSTRAP_SH", "EKS_NODEADM" ]
+  "additionalIdentifiers": [
+    [
+      "/properties/ComputeEnvironmentName"
+    ]
+  ],
+  "additionalProperties": false,
+  "conditionalCreateOnlyProperties": [
+    "/properties/ComputeResources/AllocationStrategy",
+    "/properties/ComputeResources/BidPercentage",
+    "/properties/ComputeResources/Ec2Configuration",
+    "/properties/ComputeResources/Ec2KeyPair",
+    "/properties/ComputeResources/ImageId",
+    "/properties/ComputeResources/InstanceRole",
+    "/properties/ComputeResources/InstanceTypes",
+    "/properties/ComputeResources/LaunchTemplate",
+    "/properties/ComputeResources/PlacementGroup",
+    "/properties/ComputeResources/ScalingPolicy",
+    "/properties/ComputeResources/SecurityGroupIds",
+    "/properties/ComputeResources/Subnets",
+    "/properties/ComputeResources/Tags",
+    "/properties/ComputeResources/Type"
+  ],
+  "createOnlyProperties": [
+    "/properties/ComputeResources/SpotIamFleetRole",
+    "/properties/ComputeEnvironmentName",
+    "/properties/Tags",
+    "/properties/Type",
+    "/properties/EksConfiguration/EksClusterArn",
+    "/properties/EksConfiguration/KubernetesNamespace",
+    "/properties/ComputeResources/ManagedInstancesProvider/InstanceLaunchTemplate/CapacityOptionType",
+    "/properties/ComputeResources/ManagedInstancesProvider/InstanceLaunchTemplate/FipsEnabled"
+  ],
+  "definitions": {
+    "CapacityReservations": {
+      "additionalProperties": false,
+      "properties": {
+        "ReservationGroupArn": {
+          "type": "string"
         },
-        "LaunchTemplateName" : {
-          "type" : "string"
-        },
-        "Version" : {
-          "type" : "string"
-        },
-        "Overrides" : {
-          "uniqueItems" : false,
-          "insertionOrder" : false,
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/LaunchTemplateSpecificationOverride"
-          }
-        },
-        "LaunchTemplateId" : {
-          "type" : "string"
-        }
-      }
-    },
-    "UpdatePolicy" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "JobExecutionTimeoutMinutes" : {
-          "default" : 30,
-          "type" : "integer"
-        },
-        "TerminateJobsOnUpdate" : {
-          "default" : false,
-          "type" : "boolean"
-        }
-      }
-    },
-    "EksAccessEntry" : {
-      "description" : "The EKS access entry configuration for the compute environment. Controls whether AWS Batch manages the EKS access entry for the compute environment's service role, or inherits it from the cluster.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "Status" : {
-          "description" : "The read-only status of the EKS access entry, returned by DescribeComputeEnvironments.",
-          "type" : "string",
-          "enum" : [ "ACTIVE", "INACTIVE" ]
-        },
-        "DesiredState" : {
-          "description" : "The desired state of the EKS access entry managed by AWS Batch. When omitted, AWS Batch applies INHERIT_FROM_CLUSTER.",
-          "type" : "string",
-          "enum" : [ "ENABLED", "DISABLED", "INHERIT_FROM_CLUSTER" ]
-        }
-      }
-    },
-    "ManagedInstancesNetworkConfiguration" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "SecurityGroups" : {
-          "uniqueItems" : false,
-          "insertionOrder" : false,
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "Subnets" : {
-          "uniqueItems" : false,
-          "insertionOrder" : false,
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+        "ReservationPreference": {
+          "type": "string"
         }
       },
-      "required" : [ "Subnets", "SecurityGroups" ]
+      "type": "object"
     },
-    "InfrastructureOptimization" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "ScaleInAfter" : {
-          "type" : "integer"
-        }
-      }
-    },
-    "CapacityReservations" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "ReservationGroupArn" : {
-          "type" : "string"
+    "ComputeResources": {
+      "additionalProperties": false,
+      "properties": {
+        "AllocationStrategy": {
+          "type": "string"
         },
-        "ReservationPreference" : {
-          "type" : "string"
-        }
-      }
-    },
-    "Ec2ConfigurationObject" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "ImageIdOverride" : {
-          "type" : "string"
+        "BidPercentage": {
+          "type": "integer"
         },
-        "ImageKubernetesVersion" : {
-          "type" : "string"
-        },
-        "BatchImageStatus" : {
-          "type" : "string"
-        },
-        "ImageType" : {
-          "type" : "string"
-        }
-      },
-      "required" : [ "ImageType" ]
-    },
-    "EksConfiguration" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "EksClusterArn" : {
-          "default" : false,
-          "type" : "string"
-        },
-        "AccessEntry" : {
-          "$ref" : "#/definitions/EksAccessEntry"
-        },
-        "KubernetesNamespace" : {
-          "default" : false,
-          "type" : "string"
-        }
-      },
-      "required" : [ "EksClusterArn", "KubernetesNamespace" ]
-    },
-    "ManagedInstancesLocalStorageConfiguration" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "UseLocalStorage" : {
-          "type" : "boolean"
-        }
-      }
-    },
-    "LaunchTemplateSpecificationOverride" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "TargetInstanceTypes" : {
-          "uniqueItems" : false,
-          "insertionOrder" : false,
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "UserdataType" : {
-          "type" : "string",
-          "enum" : [ "EKS_BOOTSTRAP_SH", "EKS_NODEADM" ]
-        },
-        "LaunchTemplateName" : {
-          "type" : "string"
-        },
-        "Version" : {
-          "type" : "string"
-        },
-        "LaunchTemplateId" : {
-          "type" : "string"
-        }
-      }
-    },
-    "ComputeResources" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "ScalingPolicy" : {
-          "$ref" : "#/definitions/ComputeScalingPolicy"
-        },
-        "SpotIamFleetRole" : {
-          "type" : "string"
-        },
-        "MaxvCpus" : {
-          "type" : "integer"
-        },
-        "CapacityTags" : {
-          "patternProperties" : {
-            ".*" : {
-              "type" : "string"
+        "CapacityTags": {
+          "additionalProperties": false,
+          "patternProperties": {
+            ".*": {
+              "type": "string"
             }
           },
-          "description" : "Capacity-level tags for compute environments.",
-          "additionalProperties" : false,
-          "type" : "object"
+          "type": "object"
         },
-        "Ec2Configuration" : {
-          "uniqueItems" : false,
-          "insertionOrder" : false,
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/Ec2ConfigurationObject"
-          }
+        "DesiredvCpus": {
+          "type": "integer"
         },
-        "BidPercentage" : {
-          "type" : "integer"
+        "Ec2Configuration": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/Ec2ConfigurationObject"
+          },
+          "type": "array",
+          "uniqueItems": false
         },
-        "SecurityGroupIds" : {
-          "uniqueItems" : false,
-          "insertionOrder" : false,
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+        "Ec2KeyPair": {
+          "type": "string"
         },
-        "AllocationStrategy" : {
-          "type" : "string"
+        "ImageId": {
+          "type": "string"
         },
-        "Subnets" : {
-          "uniqueItems" : false,
-          "insertionOrder" : false,
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+        "InstanceRole": {
+          "type": "string"
         },
-        "Type" : {
-          "type" : "string"
+        "InstanceTypes": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
         },
-        "MinvCpus" : {
-          "type" : "integer"
+        "LaunchTemplate": {
+          "$ref": "#/definitions/LaunchTemplateSpecification"
         },
-        "UpdateToLatestImageVersion" : {
-          "default" : false,
-          "type" : "boolean"
+        "ManagedInstancesProvider": {
+          "$ref": "#/definitions/ManagedInstancesProvider"
         },
-        "LaunchTemplate" : {
-          "$ref" : "#/definitions/LaunchTemplateSpecification"
+        "MaxvCpus": {
+          "type": "integer"
         },
-        "ImageId" : {
-          "type" : "string"
+        "MinvCpus": {
+          "type": "integer"
         },
-        "InstanceRole" : {
-          "type" : "string"
+        "PlacementGroup": {
+          "type": "string"
         },
-        "InstanceTypes" : {
-          "uniqueItems" : false,
-          "insertionOrder" : false,
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+        "ScalingPolicy": {
+          "$ref": "#/definitions/ComputeScalingPolicy"
         },
-        "Ec2KeyPair" : {
-          "type" : "string"
+        "SecurityGroupIds": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
         },
-        "PlacementGroup" : {
-          "type" : "string"
+        "SpotIamFleetRole": {
+          "type": "string"
         },
-        "Tags" : {
-          "patternProperties" : {
-            ".*" : {
-              "type" : "string"
+        "Subnets": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "Tags": {
+          "additionalProperties": false,
+          "patternProperties": {
+            ".*": {
+              "type": "string"
             }
           },
-          "description" : "A key-value pair to associate with a resource.",
-          "additionalProperties" : false,
-          "type" : "object"
+          "type": "object"
         },
-        "DesiredvCpus" : {
-          "type" : "integer"
+        "Type": {
+          "type": "string"
         },
-        "ManagedInstancesProvider" : {
-          "$ref" : "#/definitions/ManagedInstancesProvider"
+        "UpdateToLatestImageVersion": {
+          "default": false,
+          "type": "boolean"
         }
       },
-      "required" : [ "Type", "MaxvCpus" ]
+      "required": [
+        "Type",
+        "MaxvCpus"
+      ],
+      "type": "object"
     },
-    "ManagedInstancesStorageConfiguration" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "StorageSizeGiB" : {
-          "type" : "integer"
-        }
-      }
-    },
-    "InstanceRequirements" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "AllowedInstanceTypes" : {
-          "uniqueItems" : false,
-          "insertionOrder" : false,
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
-        }
-      }
-    },
-    "ComputeScalingPolicy" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "MinScaleDownDelayMinutes" : {
-          "type" : "integer"
-        }
-      }
-    },
-    "EcsSettings" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "ContainerInsights" : {
-          "description" : "The CloudWatch Container Insights setting applied to the Amazon ECS cluster that backs this compute environment. After you set this property, you can't revert it to the default (unset) state in which the setting is managed outside of AWS Batch. If you remove this property after previously setting it, AWS Batch treats the omission as DISABLED, because the underlying API has no way to unset the value. Because of this, if a stack rollback would return this property to its previous unset state, AWS Batch sets it to DISABLED instead.",
-          "type" : "string",
-          "enum" : [ "ENABLED", "ENHANCED", "DISABLED" ]
-        }
-      }
-    },
-    "InstanceLaunchTemplate" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "Ec2InstanceProfileArn" : {
-          "type" : "string"
-        },
-        "CapacityOptionType" : {
-          "type" : "string",
-          "enum" : [ "ON_DEMAND", "SPOT", "RESERVED" ]
-        },
-        "FipsEnabled" : {
-          "type" : "boolean"
-        },
-        "InstanceMetadataTagsPropagation" : {
-          "type" : "boolean"
-        },
-        "StorageConfiguration" : {
-          "$ref" : "#/definitions/ManagedInstancesStorageConfiguration"
-        },
-        "NetworkConfiguration" : {
-          "$ref" : "#/definitions/ManagedInstancesNetworkConfiguration"
-        },
-        "InstanceRequirements" : {
-          "$ref" : "#/definitions/InstanceRequirements"
-        },
-        "CapacityReservations" : {
-          "$ref" : "#/definitions/CapacityReservations"
-        },
-        "Monitoring" : {
-          "type" : "string"
-        },
-        "LocalStorageConfiguration" : {
-          "$ref" : "#/definitions/ManagedInstancesLocalStorageConfiguration"
+    "ComputeScalingPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "MinScaleDownDelayMinutes": {
+          "type": "integer"
         }
       },
-      "required" : [ "Ec2InstanceProfileArn", "NetworkConfiguration" ]
+      "type": "object"
     },
-    "ManagedInstancesProvider" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "InfrastructureRoleArn" : {
-          "type" : "string"
+    "Ec2ConfigurationObject": {
+      "additionalProperties": false,
+      "properties": {
+        "BatchImageStatus": {
+          "type": "string"
         },
-        "PropagateTags" : {
-          "type" : "string",
-          "enum" : [ "CAPACITY_PROVIDER", "NONE" ]
+        "ImageIdOverride": {
+          "type": "string"
         },
-        "InfrastructureOptimization" : {
-          "$ref" : "#/definitions/InfrastructureOptimization"
+        "ImageKubernetesVersion": {
+          "type": "string"
         },
-        "InstanceLaunchTemplate" : {
-          "$ref" : "#/definitions/InstanceLaunchTemplate"
+        "ImageType": {
+          "type": "string"
         }
       },
-      "required" : [ "InfrastructureRoleArn", "InstanceLaunchTemplate" ]
+      "required": [
+        "ImageType"
+      ],
+      "type": "object"
+    },
+    "EcsSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "ContainerInsights": {
+          "enum": [
+            "ENABLED",
+            "ENHANCED",
+            "DISABLED"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "EksAccessEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "DesiredState": {
+          "enum": [
+            "ENABLED",
+            "DISABLED",
+            "INHERIT_FROM_CLUSTER"
+          ],
+          "type": "string"
+        },
+        "Status": {
+          "enum": [
+            "ACTIVE",
+            "INACTIVE"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "EksConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AccessEntry": {
+          "$ref": "#/definitions/EksAccessEntry"
+        },
+        "EksClusterArn": {
+          "default": false,
+          "type": "string"
+        },
+        "KubernetesNamespace": {
+          "default": false,
+          "type": "string"
+        }
+      },
+      "required": [
+        "EksClusterArn",
+        "KubernetesNamespace"
+      ],
+      "type": "object"
+    },
+    "InfrastructureOptimization": {
+      "additionalProperties": false,
+      "properties": {
+        "ScaleInAfter": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "InstanceLaunchTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "CapacityOptionType": {
+          "enum": [
+            "ON_DEMAND",
+            "SPOT",
+            "RESERVED"
+          ],
+          "type": "string"
+        },
+        "CapacityReservations": {
+          "$ref": "#/definitions/CapacityReservations"
+        },
+        "Ec2InstanceProfileArn": {
+          "type": "string"
+        },
+        "FipsEnabled": {
+          "type": "boolean"
+        },
+        "InstanceMetadataTagsPropagation": {
+          "type": "boolean"
+        },
+        "InstanceRequirements": {
+          "$ref": "#/definitions/InstanceRequirements"
+        },
+        "LocalStorageConfiguration": {
+          "$ref": "#/definitions/ManagedInstancesLocalStorageConfiguration"
+        },
+        "Monitoring": {
+          "type": "string"
+        },
+        "NetworkConfiguration": {
+          "$ref": "#/definitions/ManagedInstancesNetworkConfiguration"
+        },
+        "StorageConfiguration": {
+          "$ref": "#/definitions/ManagedInstancesStorageConfiguration"
+        }
+      },
+      "required": [
+        "Ec2InstanceProfileArn",
+        "NetworkConfiguration"
+      ],
+      "type": "object"
+    },
+    "InstanceRequirements": {
+      "additionalProperties": false,
+      "properties": {
+        "AllowedInstanceTypes": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "type": "object"
+    },
+    "LaunchTemplateSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "LaunchTemplateId": {
+          "type": "string"
+        },
+        "LaunchTemplateName": {
+          "type": "string"
+        },
+        "Overrides": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/LaunchTemplateSpecificationOverride"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "UserdataType": {
+          "enum": [
+            "EKS_BOOTSTRAP_SH",
+            "EKS_NODEADM"
+          ],
+          "type": "string"
+        },
+        "Version": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "LaunchTemplateSpecificationOverride": {
+      "additionalProperties": false,
+      "properties": {
+        "LaunchTemplateId": {
+          "type": "string"
+        },
+        "LaunchTemplateName": {
+          "type": "string"
+        },
+        "TargetInstanceTypes": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "UserdataType": {
+          "enum": [
+            "EKS_BOOTSTRAP_SH",
+            "EKS_NODEADM"
+          ],
+          "type": "string"
+        },
+        "Version": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ManagedInstancesLocalStorageConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "UseLocalStorage": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "ManagedInstancesNetworkConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "SecurityGroups": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "Subnets": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "Subnets",
+        "SecurityGroups"
+      ],
+      "type": "object"
+    },
+    "ManagedInstancesProvider": {
+      "additionalProperties": false,
+      "properties": {
+        "InfrastructureOptimization": {
+          "$ref": "#/definitions/InfrastructureOptimization"
+        },
+        "InfrastructureRoleArn": {
+          "type": "string"
+        },
+        "InstanceLaunchTemplate": {
+          "$ref": "#/definitions/InstanceLaunchTemplate"
+        },
+        "PropagateTags": {
+          "enum": [
+            "CAPACITY_PROVIDER",
+            "NONE"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "InfrastructureRoleArn",
+        "InstanceLaunchTemplate"
+      ],
+      "type": "object"
+    },
+    "ManagedInstancesStorageConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "StorageSizeGiB": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "UpdatePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "JobExecutionTimeoutMinutes": {
+          "default": 30,
+          "type": "integer"
+        },
+        "TerminateJobsOnUpdate": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
     }
   },
-  "properties" : {
-    "Context" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "Batch:CreateComputeEnvironment",
+        "Batch:TagResource",
+        "Batch:DescribeComputeEnvironments",
+        "iam:CreateServiceLinkedRole",
+        "Iam:PassRole",
+        "Eks:AssociateAccessPolicy",
+        "Eks:CreateAccessEntry",
+        "Eks:DeleteAccessEntry",
+        "Eks:DescribeAccessEntry",
+        "Eks:DescribeCluster",
+        "Eks:ListAssociatedAccessPolicies",
+        "ec2:DescribeLaunchTemplateVersions",
+        "Batch:SetCapacityTags"
+      ]
     },
-    "UpdatePolicy" : {
-      "$ref" : "#/definitions/UpdatePolicy"
+    "delete": {
+      "permissions": [
+        "Batch:DeleteComputeEnvironment",
+        "Batch:DescribeComputeEnvironments",
+        "Batch:UpdateComputeEnvironment",
+        "Iam:PassRole",
+        "Eks:AssociateAccessPolicy",
+        "Eks:CreateAccessEntry",
+        "Eks:DeleteAccessEntry",
+        "Eks:DescribeAccessEntry",
+        "Eks:DescribeCluster",
+        "Eks:ListAssociatedAccessPolicies",
+        "ec2:DescribeLaunchTemplateVersions"
+      ]
     },
-    "ComputeEnvironmentArn" : {
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "Batch:DescribeComputeEnvironments"
+      ]
     },
-    "UnmanagedvCpus" : {
-      "type" : "integer"
+    "read": {
+      "permissions": [
+        "Batch:DescribeComputeEnvironments"
+      ]
     },
-    "Type" : {
-      "type" : "string"
+    "update": {
+      "permissions": [
+        "Batch:UpdateComputeEnvironment",
+        "Batch:DescribeComputeEnvironments",
+        "Batch:TagResource",
+        "Batch:UnTagResource",
+        "Iam:PassRole",
+        "Eks:AssociateAccessPolicy",
+        "Eks:CreateAccessEntry",
+        "Eks:DeleteAccessEntry",
+        "Eks:DescribeAccessEntry",
+        "Eks:DescribeCluster",
+        "Eks:ListAssociatedAccessPolicies",
+        "ec2:DescribeLaunchTemplateVersions",
+        "Batch:SetCapacityTags"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ComputeEnvironmentArn"
+  ],
+  "properties": {
+    "ComputeEnvironmentArn": {
+      "type": "string"
     },
-    "ReplaceComputeEnvironment" : {
-      "default" : true,
-      "type" : "boolean"
+    "ComputeEnvironmentName": {
+      "type": "string"
     },
-    "ServiceRole" : {
-      "type" : "string"
+    "ComputeResources": {
+      "$ref": "#/definitions/ComputeResources"
     },
-    "EksConfiguration" : {
-      "$ref" : "#/definitions/EksConfiguration"
+    "Context": {
+      "type": "string"
     },
-    "ComputeEnvironmentName" : {
-      "type" : "string"
+    "EcsSettings": {
+      "$ref": "#/definitions/EcsSettings"
     },
-    "ComputeResources" : {
-      "$ref" : "#/definitions/ComputeResources"
+    "EksConfiguration": {
+      "$ref": "#/definitions/EksConfiguration"
     },
-    "State" : {
-      "type" : "string"
+    "ReplaceComputeEnvironment": {
+      "default": true,
+      "type": "boolean"
     },
-    "EcsSettings" : {
-      "$ref" : "#/definitions/EcsSettings"
+    "ServiceRole": {
+      "type": "string"
     },
-    "Tags" : {
-      "patternProperties" : {
-        ".*" : {
-          "type" : "string"
+    "State": {
+      "type": "string"
+    },
+    "Tags": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".*": {
+          "type": "string"
         }
       },
-      "description" : "A key-value pair to associate with a resource.",
-      "additionalProperties" : false,
-      "type" : "object"
+      "type": "object"
+    },
+    "Type": {
+      "type": "string"
+    },
+    "UnmanagedvCpus": {
+      "type": "integer"
+    },
+    "UpdatePolicy": {
+      "$ref": "#/definitions/UpdatePolicy"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/ComputeEnvironmentArn",
+    "/properties/ComputeResources/Ec2Configuration/*/BatchImageStatus",
+    "/properties/EksConfiguration/AccessEntry/Status"
+  ],
+  "required": [
+    "Type"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "Batch:TagResource",
+      "Batch:UnTagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
+  },
+  "typeName": "AWS::Batch::ComputeEnvironment",
+  "writeOnlyProperties": [
+    "/properties/ComputeResources/UpdateToLatestImageVersion",
+    "/properties/ReplaceComputeEnvironment",
+    "/properties/UpdatePolicy"
+  ]
 }

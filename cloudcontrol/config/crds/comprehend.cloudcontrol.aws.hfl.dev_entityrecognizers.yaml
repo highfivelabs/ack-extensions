@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               dataAccessRoleArn:
-                description: The Amazon Resource Name (ARN) of the IAM role that grants
-                  Amazon Comprehend read access to your input data.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -59,65 +57,42 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               inputDataConfig:
-                description: Specifies the format and location of the input data for
-                  an entity recognizer.
                 properties:
                   annotations:
-                    description: Describes the annotations associated with an entity
-                      recognizer.
                     properties:
                       s3Uri:
-                        description: Specifies the Amazon S3 location where the annotations
-                          are located.
                         maxLength: 1024
                         type: string
                       testS3Uri:
-                        description: Specifies the Amazon S3 location where the test
-                          annotations are located.
                         maxLength: 1024
                         type: string
                     required:
                     - s3Uri
                     type: object
                   augmentedManifests:
-                    description: A list of augmented manifest files that provide training
-                      data for a custom model.
                     items:
-                      description: An augmented manifest file that provides training
-                        data for your custom model.
                       properties:
                         annotationDataS3Uri:
-                          description: The S3 prefix to the annotation files that
-                            are referred in the augmented manifest file.
                           maxLength: 1024
                           type: string
                         attributeNames:
-                          description: The JSON attribute that contains the annotations
-                            for your training documents.
                           items:
                             maxLength: 63
                             minLength: 1
                             type: string
                           type: array
                         documentType:
-                          description: The type of augmented manifest.
                           enum:
                           - PLAIN_TEXT_DOCUMENT
                           - SEMI_STRUCTURED_DOCUMENT
                           type: string
                         s3Uri:
-                          description: The Amazon S3 location of the augmented manifest
-                            file.
                           maxLength: 1024
                           type: string
                         sourceDocumentsS3Uri:
-                          description: The S3 prefix to the source files (PDFs) that
-                            are referred to in the augmented manifest file.
                           maxLength: 1024
                           type: string
                         split:
-                          description: The purpose of the data you've provided in
-                            the augmented manifest.
                           enum:
                           - TRAIN
                           - TEST
@@ -128,55 +103,38 @@ spec:
                       type: object
                     type: array
                   dataFormat:
-                    description: The format of your training data.
                     enum:
                     - COMPREHEND_CSV
                     - AUGMENTED_MANIFEST
                     type: string
                   documents:
-                    description: Describes the training documents submitted with an
-                      entity recognizer.
                     properties:
                       inputFormat:
-                        description: Specifies how the text in an input file should
-                          be processed.
                         enum:
                         - ONE_DOC_PER_FILE
                         - ONE_DOC_PER_LINE
                         type: string
                       s3Uri:
-                        description: Specifies the Amazon S3 location where the training
-                          documents are located.
                         maxLength: 1024
                         type: string
                       testS3Uri:
-                        description: Specifies the Amazon S3 location where the test
-                          documents are located.
                         maxLength: 1024
                         type: string
                     required:
                     - s3Uri
                     type: object
                   entityList:
-                    description: Describes the entity list submitted with an entity
-                      recognizer.
                     properties:
                       s3Uri:
-                        description: Specifies the Amazon S3 location where the entity
-                          list is located.
                         maxLength: 1024
                         type: string
                     required:
                     - s3Uri
                     type: object
                   entityTypes:
-                    description: The entity types in the labeled training data.
                     items:
-                      description: An entity type within a labeled training dataset
-                        that Amazon Comprehend uses to train a custom entity recognizer.
                       properties:
                         type:
-                          description: An entity type within a labeled training dataset.
                           maxLength: 64
                           type: string
                       required:
@@ -191,8 +149,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               languageCode:
-                description: The language of the input documents. All documents must
-                  be in the same language.
                 enum:
                 - en
                 - es
@@ -212,8 +168,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               modelKmsKeyId:
-                description: ID for the AWS KMS key that Amazon Comprehend uses to
-                  encrypt trained custom models.
                 maxLength: 2048
                 type: string
                 x-kubernetes-validations:
@@ -221,8 +175,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               modelPolicy:
-                description: The JSON resource-based policy to attach to your custom
-                  entity recognizer model.
                 maxLength: 20000
                 minLength: 1
                 type: string
@@ -231,7 +183,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               recognizerName:
-                description: The name given to the entity recognizer.
                 maxLength: 63
                 type: string
                 x-kubernetes-validations:
@@ -239,17 +190,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Tags to associate with the entity recognizer.
                 items:
-                  description: A key-value pair that adds metadata to a resource.
                   properties:
                     key:
-                      description: The key of the key-value pair that forms a tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the key-value pair that forms a tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -259,7 +206,6 @@ spec:
                   type: object
                 type: array
               versionName:
-                description: The version name given to the entity recognizer.
                 maxLength: 63
                 type: string
                 x-kubernetes-validations:
@@ -267,8 +213,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               volumeKmsKeyId:
-                description: ID for the AWS KMS key that Amazon Comprehend uses to
-                  encrypt data on the storage volume attached to the ML compute instance(s).
                 maxLength: 2048
                 type: string
                 x-kubernetes-validations:
@@ -276,13 +220,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               vpcConfig:
-                description: Configuration parameters for an optional private Virtual
-                  Private Cloud (VPC) containing the resources you are using for the
-                  job.
                 properties:
                   securityGroupIds:
-                    description: The ID number for a security group on an instance
-                      of your private VPC.
                     items:
                       maxLength: 32
                       minLength: 1
@@ -291,8 +230,6 @@ spec:
                     minItems: 1
                     type: array
                   subnets:
-                    description: The ID for each subnet being used in your private
-                      VPC.
                     items:
                       maxLength: 32
                       minLength: 1
@@ -359,8 +296,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) that identifies the entity
-                  recognizer.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

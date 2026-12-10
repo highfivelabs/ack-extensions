@@ -88,25 +88,13 @@ spec:
                 - RequestBasedUsage
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -198,14 +186,10 @@ spec:
                   type: object
                 type: array
               createTime:
-                description: The datetime value in ISO 8601 format. The timezone is
-                  always UTC. (YYYY-MM-DDThh:mm:ss.sssZ)
                 type: string
               mapArn:
                 type: string
               updateTime:
-                description: The datetime value in ISO 8601 format. The timezone is
-                  always UTC. (YYYY-MM-DDThh:mm:ss.sssZ)
                 type: string
             type: object
         required:

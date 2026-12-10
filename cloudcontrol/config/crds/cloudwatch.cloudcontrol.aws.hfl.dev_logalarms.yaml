@@ -48,22 +48,12 @@ spec:
           spec:
             properties:
               actionConfiguration:
-                description: Configuration that applies to the notifications this
-                  alarm sends when it performs its actions.
                 properties:
                   alarmTagsPropagation:
-                    description: Controls whether the alarm's tags are included in
-                      its action notifications and state-change events, and which
-                      tag keys are included. Specify IncludedTagKeys or ExcludedTagKeys,
-                      but not both. Omit both to include every tag.
                     properties:
                       enabled:
-                        description: Whether the alarm's tags are included in its
-                          action notifications and state-change events.
                         type: boolean
                       excludedTagKeys:
-                        description: The tag keys to leave out. Cannot be specified
-                          together with IncludedTagKeys.
                         items:
                           maxLength: 128
                           minLength: 1
@@ -72,8 +62,6 @@ spec:
                         minItems: 1
                         type: array
                       includedTagKeys:
-                        description: The only tag keys to include. Cannot be specified
-                          together with ExcludedTagKeys.
                         items:
                           maxLength: 128
                           minLength: 1
@@ -86,31 +74,20 @@ spec:
                     type: object
                 type: object
               actionLogLineCount:
-                description: The number of log lines to include in alarm notifications.
-                  Valid values are 0 to 50.
                 maximum: 50
                 minimum: 0
                 type: integer
               actionLogLineRoleArn:
-                description: The ARN of the IAM role that grants CloudWatch permissions
-                  to fetch log lines for alarm notifications. Required when ActionLogLineCount
-                  is greater than 0.
                 type: string
               actionsEnabled:
-                description: Indicates whether actions should be executed during any
-                  changes to the alarm state. The default is TRUE.
                 type: boolean
               alarmActions:
-                description: The list of actions to execute when this alarm transitions
-                  into an ALARM state from any other state.
                 items:
                   type: string
                 type: array
               alarmDescription:
-                description: The description of the log alarm.
                 type: string
               alarmName:
-                description: The name of the log alarm.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -119,65 +96,39 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               comparisonOperator:
-                description: The arithmetic operation to use when comparing the specified
-                  threshold and the query results. Valid values are GreaterThanOrEqualToThreshold,
-                  GreaterThanThreshold, LessThanThreshold, and LessThanOrEqualToThreshold.
                 type: string
               insufficientDataActions:
-                description: The actions to execute when this alarm transitions to
-                  the INSUFFICIENT_DATA state from any other state.
                 items:
                   type: string
                 type: array
               okActions:
-                description: The actions to execute when this alarm transitions to
-                  the OK state from any other state.
                 items:
                   type: string
                 type: array
               queryResultsToAlarm:
-                description: The number of query results that must be breaching to
-                  trigger the alarm.
                 type: integer
               queryResultsToEvaluate:
-                description: The number of query results over which data is compared
-                  to the specified threshold.
                 type: integer
               scheduledQueryConfiguration:
-                description: The scheduled query configuration for the log alarm.
                 properties:
                   aggregationExpression:
-                    description: The aggregation expression for the scheduled query,
-                      e.g. count(*) or avg(latency) by host.
                     maxLength: 2048
                     type: string
                   logGroupIdentifiers:
-                    description: The log groups to query.
                     items:
                       type: string
                     type: array
                   queryString:
-                    description: The query string to execute against the specified
-                      log groups.
                     type: string
                   scheduleConfiguration:
-                    description: The schedule configuration for the scheduled query.
                     properties:
                       endTimeOffset:
-                        description: The number of seconds into the past to end the
-                          query window. Must be a non-negative value and cannot exceed
-                          2592000 seconds (30 days).
                         maximum: 2592000
                         minimum: 0
                         type: integer
                       scheduleExpression:
-                        description: The expression that defines when the scheduled
-                          query runs, e.g. rate(1 minute).
                         type: string
                       startTimeOffset:
-                        description: The number of seconds into the past to start
-                          the query window. Must be a positive value and cannot exceed
-                          2592000 seconds (30 days).
                         maximum: 2592000
                         minimum: 1
                         type: integer
@@ -186,25 +137,15 @@ spec:
                     - startTimeOffset
                     type: object
                   scheduledQueryRoleARN:
-                    description: The ARN of the IAM role that grants permissions to
-                      execute the scheduled query.
                     type: string
                   tags:
-                    description: A list of key-value pairs to associate with the scheduled
-                      query that backs the log alarm.
                     items:
-                      description: Metadata that you can assign to a log alarm. Tags
-                        can help you organize and categorize your resources.
                       properties:
                         key:
-                          description: A unique identifier for the tag. The combination
-                            of tag keys and values can help you organize and categorize
-                            your resources.
                           maxLength: 128
                           minLength: 1
                           type: string
                         value:
-                          description: The value for the specified tag key.
                           maxLength: 256
                           minLength: 1
                           type: string
@@ -221,20 +162,13 @@ spec:
                 - scheduledQueryRoleARN
                 type: object
               tags:
-                description: A list of key-value pairs to associate with the log alarm.
                 items:
-                  description: Metadata that you can assign to a log alarm. Tags can
-                    help you organize and categorize your resources.
                   properties:
                     key:
-                      description: A unique identifier for the tag. The combination
-                        of tag keys and values can help you organize and categorize
-                        your resources.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the specified tag key.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -245,36 +179,14 @@ spec:
                 maxItems: 50
                 type: array
               threshold:
-                description: The value to compare against the results of the scheduled
-                  query evaluation.
                 type: number
               treatMissingData:
-                description: Sets how this alarm is to handle missing data points.
-                  Valid values are breaching, notBreaching, ignore, and missing.
                 type: string
               warmUpConfiguration:
-                description: The warm-up configuration for an alarm. A warm-up period
-                  delays alarm evaluation after you create or update the alarm. This
-                  reduces alarm noise from missing data while a new resource or service
-                  starts up. During the warm-up period, the alarm stays in INSUFFICIENT_DATA
-                  and doesn't perform alarm actions.
                 properties:
                   onlyStartEvaluatingAfterWarmUpPeriodEnds:
-                    description: Specifies whether the alarm waits for the full warm-up
-                      period before it starts evaluating. If true, the alarm waits
-                      the entire WarmUpPeriodDurationInMinutes before it starts evaluating,
-                      even if metric data arrives earlier. If false, the alarm ends
-                      the warm-up period early and starts evaluating as soon as it
-                      has enough metric data to fill its evaluation window. This is
-                      the default behavior.
                     type: boolean
                   warmUpPeriodDurationInMinutes:
-                    description: The length of the warm-up period, in minutes. For
-                      this duration after you create or update the alarm, the alarm
-                      stays in INSUFFICIENT_DATA and doesn't perform alarm actions.
-                      Valid values range from 1 to 2,880 minutes (2 days). You can
-                      change this value while the alarm is still in its warm-up period.
-                      Changes have no effect after the warm-up period ends.
                     maximum: 2880
                     minimum: 1
                     type: integer
@@ -307,7 +219,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the log alarm.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

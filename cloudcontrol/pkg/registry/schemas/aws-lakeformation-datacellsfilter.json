@@ -1,106 +1,119 @@
 {
-  "typeName" : "AWS::LakeFormation::DataCellsFilter",
-  "description" : "Resource Type definition for AWS::LakeFormation::DataCellsFilter",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "CatalogIdString" : {
-      "description" : "A string representing the Catalog Id.",
-      "type" : "string",
-      "minLength" : 12,
-      "maxLength" : 12
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/TableCatalogId",
+    "/properties/DatabaseName",
+    "/properties/TableName",
+    "/properties/Name",
+    "/properties/RowFilter",
+    "/properties/ColumnNames",
+    "/properties/ColumnWildcard"
+  ],
+  "definitions": {
+    "CatalogIdString": {
+      "maxLength": 12,
+      "minLength": 12,
+      "type": "string"
     },
-    "NameString" : {
-      "description" : "A string representing a resource's name.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+    "ColumnNames": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/NameString"
+      },
+      "type": "array"
     },
-    "RowFilter" : {
-      "description" : "An object representing the Data Cells Filter's Row Filter. Either a Filter Expression or a Wildcard is required.",
-      "type" : "object",
-      "properties" : {
-        "FilterExpression" : {
-          "description" : "A PartiQL predicate.",
-          "type" : "string"
+    "ColumnWildcard": {
+      "additionalProperties": false,
+      "properties": {
+        "ExcludedColumnNames": {
+          "$ref": "#/definitions/ColumnNames"
+        }
+      },
+      "type": "object"
+    },
+    "NameString": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "RowFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "AllRowsWildcard": {
+          "additionalProperties": false,
+          "type": "object"
         },
-        "AllRowsWildcard" : {
-          "description" : "An empty object representing a row wildcard.",
-          "type" : "object",
-          "additionalProperties" : false
+        "FilterExpression": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
-    },
-    "ColumnNames" : {
-      "description" : "A list of column names.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/NameString"
-      }
-    },
-    "ColumnWildcard" : {
-      "description" : "An object representing the Data Cells Filter's Columns. Either Column Names or a Wildcard is required.",
-      "type" : "object",
-      "properties" : {
-        "ExcludedColumnNames" : {
-          "description" : "A list of column names to be excluded from the Data Cells Filter.",
-          "$ref" : "#/definitions/ColumnNames"
-        }
-      },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "TableCatalogId" : {
-      "description" : "The Catalog Id of the Table on which to create a Data Cells Filter.",
-      "$ref" : "#/definitions/CatalogIdString"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "lakeformation:CreateDataCellsFilter",
+        "lakeformation:ListDataCellsFilter",
+        "glue:GetTable"
+      ]
     },
-    "DatabaseName" : {
-      "description" : "The name of the Database that the Table resides in.",
-      "$ref" : "#/definitions/NameString"
+    "delete": {
+      "permissions": [
+        "lakeformation:DeleteDataCellsFilter",
+        "lakeformation:ListDataCellsFilter"
+      ]
     },
-    "TableName" : {
-      "description" : "The name of the Table to create a Data Cells Filter for.",
-      "$ref" : "#/definitions/NameString"
+    "list": {
+      "permissions": [
+        "lakeformation:ListDataCellsFilter"
+      ]
     },
-    "Name" : {
-      "description" : "The desired name of the Data Cells Filter.",
-      "$ref" : "#/definitions/NameString"
-    },
-    "RowFilter" : {
-      "description" : "An object representing the Data Cells Filter's Row Filter. Either a Filter Expression or a Wildcard is required",
-      "$ref" : "#/definitions/RowFilter"
-    },
-    "ColumnNames" : {
-      "description" : "A list of columns to be included in this Data Cells Filter.",
-      "$ref" : "#/definitions/ColumnNames"
-    },
-    "ColumnWildcard" : {
-      "description" : "An object representing the Data Cells Filter's Columns. Either Column Names or a Wildcard is required",
-      "$ref" : "#/definitions/ColumnWildcard"
+    "read": {
+      "permissions": [
+        "lakeformation:ListDataCellsFilter"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "TableCatalogId", "DatabaseName", "TableName", "Name" ],
-  "createOnlyProperties" : [ "/properties/TableCatalogId", "/properties/DatabaseName", "/properties/TableName", "/properties/Name", "/properties/RowFilter", "/properties/ColumnNames", "/properties/ColumnWildcard" ],
-  "replacementStrategy" : "delete_then_create",
-  "tagging" : {
-    "taggable" : false
-  },
-  "primaryIdentifier" : [ "/properties/TableCatalogId", "/properties/DatabaseName", "/properties/TableName", "/properties/Name" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "lakeformation:CreateDataCellsFilter", "lakeformation:ListDataCellsFilter", "glue:GetTable" ]
+  "primaryIdentifier": [
+    "/properties/TableCatalogId",
+    "/properties/DatabaseName",
+    "/properties/TableName",
+    "/properties/Name"
+  ],
+  "properties": {
+    "ColumnNames": {
+      "$ref": "#/definitions/ColumnNames"
     },
-    "delete" : {
-      "permissions" : [ "lakeformation:DeleteDataCellsFilter", "lakeformation:ListDataCellsFilter" ]
+    "ColumnWildcard": {
+      "$ref": "#/definitions/ColumnWildcard"
     },
-    "read" : {
-      "permissions" : [ "lakeformation:ListDataCellsFilter" ]
+    "DatabaseName": {
+      "$ref": "#/definitions/NameString"
     },
-    "list" : {
-      "permissions" : [ "lakeformation:ListDataCellsFilter" ]
+    "Name": {
+      "$ref": "#/definitions/NameString"
+    },
+    "RowFilter": {
+      "$ref": "#/definitions/RowFilter"
+    },
+    "TableCatalogId": {
+      "$ref": "#/definitions/CatalogIdString"
+    },
+    "TableName": {
+      "$ref": "#/definitions/NameString"
     }
-  }
+  },
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "TableCatalogId",
+    "DatabaseName",
+    "TableName",
+    "Name"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::LakeFormation::DataCellsFilter"
 }

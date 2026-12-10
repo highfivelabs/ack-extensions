@@ -55,25 +55,19 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               blockedInputMessaging:
-                description: Messaging for when violations are detected in text
                 maxLength: 500
                 minLength: 1
                 type: string
               blockedOutputsMessaging:
-                description: Messaging for when violations are detected in text
                 maxLength: 500
                 minLength: 1
                 type: string
               contentPolicyConfig:
-                description: Content policy config for a guardrail.
                 properties:
                   filtersConfig:
-                    description: List of content filter configs in content policy.
                     items:
-                      description: Content filter config in content policy.
                       properties:
                         inputStrength:
-                          description: Strength for filters
                           enum:
                           - NONE
                           - LOW
@@ -81,7 +75,6 @@ spec:
                           - HIGH
                           type: string
                         outputStrength:
-                          description: Strength for filters
                           enum:
                           - NONE
                           - LOW
@@ -89,7 +82,6 @@ spec:
                           - HIGH
                           type: string
                         type:
-                          description: Type of text to text filter in content policy
                           enum:
                           - SEXUAL
                           - VIOLENCE
@@ -110,19 +102,14 @@ spec:
                 - filtersConfig
                 type: object
               contextualGroundingPolicyConfig:
-                description: Contextual grounding policy config for a guardrail.
                 properties:
                   filtersConfig:
-                    description: List of contextual grounding filter configs.
                     items:
-                      description: A config for grounding filter.
                       properties:
                         threshold:
-                          description: The threshold for this filter.
                           minimum: 0
                           type: number
                         type:
-                          description: Type of contextual grounding filter
                           enum:
                           - GROUNDING
                           - RELEVANCE
@@ -137,7 +124,6 @@ spec:
                 - filtersConfig
                 type: object
               description:
-                description: Description of the guardrail or its version
                 maxLength: 200
                 minLength: 1
                 type: string
@@ -150,21 +136,16 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sensitiveInformationPolicyConfig:
-                description: Sensitive information policy config for a guardrail.
                 properties:
                   piiEntitiesConfig:
-                    description: List of entities.
                     items:
-                      description: Pii entity configuration.
                       properties:
                         action:
-                          description: Options for sensitive information action.
                           enum:
                           - BLOCK
                           - ANONYMIZE
                           type: string
                         type:
-                          description: The currently supported PII entities
                           enum:
                           - ADDRESS
                           - AGE
@@ -205,28 +186,22 @@ spec:
                     minItems: 1
                     type: array
                   regexesConfig:
-                    description: List of regex.
                     items:
-                      description: A regex configuration.
                       properties:
                         action:
-                          description: Options for sensitive information action.
                           enum:
                           - BLOCK
                           - ANONYMIZE
                           type: string
                         description:
-                          description: The regex description.
                           maxLength: 1000
                           minLength: 1
                           type: string
                         name:
-                          description: The regex name.
                           maxLength: 100
                           minLength: 1
                           type: string
                         pattern:
-                          description: The regex pattern.
                           minLength: 1
                           type: string
                       required:
@@ -248,34 +223,26 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               topicPolicyConfig:
-                description: Topic policy config for a guardrail.
                 properties:
                   topicsConfig:
-                    description: List of topic configs in topic policy.
                     items:
-                      description: Topic config in topic policy.
                       properties:
                         definition:
-                          description: Definition of topic in topic policy
                           maxLength: 200
                           minLength: 1
                           type: string
                         examples:
-                          description: List of text examples
                           items:
-                            description: Text example in topic policy
                             maxLength: 100
                             minLength: 1
                             type: string
                           minItems: 0
                           type: array
                         name:
-                          description: Name of topic in topic policy
                           maxLength: 100
                           minLength: 1
                           type: string
                         type:
-                          description: Type of topic in a policy
                           enum:
                           - DENY
                           type: string
@@ -290,15 +257,11 @@ spec:
                 - topicsConfig
                 type: object
               wordPolicyConfig:
-                description: Word policy config for a guardrail.
                 properties:
                   managedWordListsConfig:
-                    description: A config for the list of managed words.
                     items:
-                      description: A managed words config.
                       properties:
                         type:
-                          description: Options for managed words.
                           enum:
                           - PROFANITY
                           type: string
@@ -307,12 +270,9 @@ spec:
                       type: object
                     type: array
                   wordsConfig:
-                    description: List of custom word configs.
                     items:
-                      description: A custom word config.
                       properties:
                         text:
-                          description: The custom word text.
                           minLength: 1
                           type: string
                       required:

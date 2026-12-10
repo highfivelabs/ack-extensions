@@ -49,17 +49,12 @@ spec:
           spec:
             properties:
               identityName:
-                description: The name of the user or group. For more information,
-                  see UserName and DisplayName in the AWS SSO Identity Store API Reference.
-                  Either IdentityName or IdentityId must be specified.
                 type: string
                 x-kubernetes-validations:
                 - message: 'identityName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               identityType:
-                description: Specifies whether the identity to map to the Studio is
-                  a user or a group.
                 enum:
                 - USER
                 - GROUP
@@ -71,8 +66,6 @@ spec:
               sessionPolicyArn:
                 type: string
               studioId:
-                description: The ID of the Amazon EMR Studio to which the user or
-                  group will be mapped.
                 maxLength: 256
                 minLength: 4
                 type: string

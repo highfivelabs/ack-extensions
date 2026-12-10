@@ -1,257 +1,300 @@
 {
-  "typeName" : "AWS::CustomerProfiles::Recommender",
-  "description" : "Resource Type definition for AWS::CustomerProfiles::Recommender",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-customer-profiles.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/DomainName",
+    "/properties/RecommenderName",
+    "/properties/RecommenderRecipeName"
+  ],
+  "definitions": {
+    "Description": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "DomainName": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
+    },
+    "EventParameters": {
+      "additionalProperties": false,
+      "properties": {
+        "EventType": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "EventValueThreshold": {
+          "type": "number"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "EventType"
+      ],
+      "type": "object"
     },
-    "DomainName" : {
-      "description" : "The name of the domain for which the recommender will be created",
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9_-]+$",
-      "minLength" : 1,
-      "maxLength" : 64
-    },
-    "RecommenderRecipeName" : {
-      "description" : "The name of the recommender recipe.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "RecommenderConfig" : {
-      "type" : "object",
-      "description" : "Configuration for the recommender",
-      "properties" : {
-        "EventsConfig" : {
-          "$ref" : "#/definitions/EventsConfig"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "EventsConfig" : {
-      "type" : "object",
-      "description" : "Configuration for events used in the recommender",
-      "properties" : {
-        "EventParametersList" : {
-          "type" : "array",
-          "description" : "List of event parameters with their value thresholds",
-          "items" : {
-            "$ref" : "#/definitions/EventParameters"
+    "EventsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "EventParametersList": {
+          "items": {
+            "$ref": "#/definitions/EventParameters"
           },
-          "minItems" : 1,
-          "maxItems" : 10
+          "maxItems": 10,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "EventParametersList" ],
-      "additionalProperties" : false
+      "required": [
+        "EventParametersList"
+      ],
+      "type": "object"
     },
-    "EventParameters" : {
-      "type" : "object",
-      "description" : "Event parameters with type and value threshold",
-      "properties" : {
-        "EventType" : {
-          "type" : "string",
-          "description" : "The type of event",
-          "minLength" : 1,
-          "maxLength" : 255
-        },
-        "EventValueThreshold" : {
-          "type" : "number",
-          "description" : "The threshold of the event type. Only events with a value greater or equal to this threshold will be considered for solution creation."
+    "RecommenderConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "EventsConfig": {
+          "$ref": "#/definitions/EventsConfig"
         }
       },
-      "required" : [ "EventType" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "RecommenderName" : {
-      "description" : "The name of the recommender",
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9_-]+$",
-      "minLength" : 1,
-      "maxLength" : 64
+    "RecommenderName": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
     },
-    "RecommenderStatus" : {
-      "description" : "The status of the recommender",
-      "type" : "string",
-      "enum" : [ "PENDING", "IN_PROGRESS", "STOPPING", "STARTING", "ACTIVE", "INACTIVE", "FAILED", "DELETING" ]
+    "RecommenderRecipeName": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
     },
-    "RecommenderUpdate" : {
-      "type" : "object",
-      "description" : "Information about the latest recommender update",
-      "properties" : {
-        "RecommenderConfig" : {
-          "$ref" : "#/definitions/RecommenderConfig"
+    "RecommenderStatus": {
+      "enum": [
+        "PENDING",
+        "IN_PROGRESS",
+        "STOPPING",
+        "STARTING",
+        "ACTIVE",
+        "INACTIVE",
+        "FAILED",
+        "DELETING"
+      ],
+      "type": "string"
+    },
+    "RecommenderUpdate": {
+      "additionalProperties": false,
+      "properties": {
+        "CreationDateTime": {
+          "type": "string"
         },
-        "Status" : {
-          "$ref" : "#/definitions/RecommenderStatus"
+        "FailureReason": {
+          "type": "string"
         },
-        "CreationDateTime" : {
-          "type" : "string",
-          "description" : "The timestamp of when the update was created"
+        "LastUpdatedDateTime": {
+          "type": "string"
         },
-        "LastUpdatedDateTime" : {
-          "type" : "string",
-          "description" : "The timestamp of when the update was last modified"
+        "RecommenderConfig": {
+          "$ref": "#/definitions/RecommenderConfig"
         },
-        "FailureReason" : {
-          "type" : "string",
-          "description" : "The reason for update failure"
+        "Status": {
+          "$ref": "#/definitions/RecommenderStatus"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TrainingMetrics" : {
-      "type" : "object",
-      "properties" : {
-        "Time" : {
-          "type" : "string",
-          "description" : "Timestamp of the training metrics"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
         },
-        "Metrics" : {
-          "type" : "object",
-          "description" : "Training metrics by type",
-          "properties" : {
-            "hit" : {
-              "type" : "number"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "TrainingMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "Metrics": {
+          "additionalProperties": false,
+          "properties": {
+            "coverage": {
+              "type": "number"
             },
-            "coverage" : {
-              "type" : "number"
+            "freshness": {
+              "type": "number"
             },
-            "recall" : {
-              "type" : "number"
+            "hit": {
+              "type": "number"
             },
-            "popularity" : {
-              "type" : "number"
+            "popularity": {
+              "type": "number"
             },
-            "freshness" : {
-              "type" : "number"
+            "recall": {
+              "type": "number"
             },
-            "similarity" : {
-              "type" : "number"
+            "similarity": {
+              "type": "number"
             }
           },
-          "additionalProperties" : false
+          "type": "object"
+        },
+        "Time": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
-    },
-    "Description" : {
-      "description" : "The description of the recommender.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1000
+      "type": "object"
     }
   },
-  "properties" : {
-    "DomainName" : {
-      "$ref" : "#/definitions/DomainName"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "profile:CreateRecommender",
+        "profile:GetRecommender",
+        "profile:TagResource",
+        "kms:GenerateDataKey",
+        "kms:Decrypt"
+      ]
     },
-    "RecommenderName" : {
-      "$ref" : "#/definitions/RecommenderName"
+    "delete": {
+      "permissions": [
+        "profile:DeleteRecommender",
+        "profile:GetRecommender"
+      ]
     },
-    "RecommenderRecipeName" : {
-      "$ref" : "#/definitions/RecommenderRecipeName"
-    },
-    "RecommenderConfig" : {
-      "$ref" : "#/definitions/RecommenderConfig"
-    },
-    "Description" : {
-      "$ref" : "#/definitions/Description"
-    },
-    "RecommenderArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the recommender.",
-      "type" : "string",
-      "pattern" : "^arn:([a-z\\d-]+):profile:.*:.*:.+$",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "Status" : {
-      "$ref" : "#/definitions/RecommenderStatus"
-    },
-    "CreatedAt" : {
-      "description" : "The timestamp of when the recommender was created.",
-      "type" : "string"
-    },
-    "LastUpdatedAt" : {
-      "description" : "The timestamp of when the recommender was last updated.",
-      "type" : "string"
-    },
-    "FailureReason" : {
-      "description" : "The reason for recommender failure.",
-      "type" : "string"
-    },
-    "LatestRecommenderUpdate" : {
-      "$ref" : "#/definitions/RecommenderUpdate"
-    },
-    "TrainingMetrics" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/TrainingMetrics"
-      },
-      "maxItems" : 5
-    },
-    "Tags" : {
-      "description" : "The tags used to organize, track, or control access for this resource.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "minItems" : 0,
-      "maxItems" : 50
-    }
-  },
-  "additionalProperties" : false,
-  "required" : [ "DomainName", "RecommenderName", "RecommenderRecipeName" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "profile:TagResource", "profile:UntagResource", "profile:ListTagsForResource" ]
-  },
-  "createOnlyProperties" : [ "/properties/DomainName", "/properties/RecommenderName", "/properties/RecommenderRecipeName" ],
-  "readOnlyProperties" : [ "/properties/RecommenderArn", "/properties/Status", "/properties/CreatedAt", "/properties/LastUpdatedAt", "/properties/FailureReason", "/properties/LatestRecommenderUpdate", "/properties/TrainingMetrics" ],
-  "primaryIdentifier" : [ "/properties/DomainName", "/properties/RecommenderName" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "profile:CreateRecommender", "profile:GetRecommender", "profile:TagResource", "kms:GenerateDataKey", "kms:Decrypt" ]
-    },
-    "read" : {
-      "permissions" : [ "profile:GetRecommender", "profile:ListTagsForResource", "kms:GenerateDataKey", "kms:Decrypt" ]
-    },
-    "update" : {
-      "permissions" : [ "profile:GetRecommender", "profile:UpdateRecommender", "profile:UntagResource", "profile:TagResource", "kms:GenerateDataKey", "kms:Decrypt" ]
-    },
-    "delete" : {
-      "permissions" : [ "profile:DeleteRecommender", "profile:GetRecommender" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "DomainName" : {
-            "$ref" : "resource-schema.json#/properties/DomainName"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "DomainName": {
+            "$ref": "resource-schema.json#/properties/DomainName"
           }
         },
-        "required" : [ "DomainName" ]
+        "required": [
+          "DomainName"
+        ]
       },
-      "permissions" : [ "profile:ListRecommenders", "kms:GenerateDataKey", "kms:Decrypt" ]
+      "permissions": [
+        "profile:ListRecommenders",
+        "kms:GenerateDataKey",
+        "kms:Decrypt"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "profile:GetRecommender",
+        "profile:ListTagsForResource",
+        "kms:GenerateDataKey",
+        "kms:Decrypt"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "profile:GetRecommender",
+        "profile:UpdateRecommender",
+        "profile:UntagResource",
+        "profile:TagResource",
+        "kms:GenerateDataKey",
+        "kms:Decrypt"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/DomainName",
+    "/properties/RecommenderName"
+  ],
+  "properties": {
+    "CreatedAt": {
+      "type": "string"
+    },
+    "Description": {
+      "$ref": "#/definitions/Description"
+    },
+    "DomainName": {
+      "$ref": "#/definitions/DomainName"
+    },
+    "FailureReason": {
+      "type": "string"
+    },
+    "LastUpdatedAt": {
+      "type": "string"
+    },
+    "LatestRecommenderUpdate": {
+      "$ref": "#/definitions/RecommenderUpdate"
+    },
+    "RecommenderArn": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^arn:([a-z\\d-]+):profile:.*:.*:.+$",
+      "type": "string"
+    },
+    "RecommenderConfig": {
+      "$ref": "#/definitions/RecommenderConfig"
+    },
+    "RecommenderName": {
+      "$ref": "#/definitions/RecommenderName"
+    },
+    "RecommenderRecipeName": {
+      "$ref": "#/definitions/RecommenderRecipeName"
+    },
+    "Status": {
+      "$ref": "#/definitions/RecommenderStatus"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "minItems": 0,
+      "type": "array"
+    },
+    "TrainingMetrics": {
+      "items": {
+        "$ref": "#/definitions/TrainingMetrics"
+      },
+      "maxItems": 5,
+      "type": "array"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/RecommenderArn",
+    "/properties/Status",
+    "/properties/CreatedAt",
+    "/properties/LastUpdatedAt",
+    "/properties/FailureReason",
+    "/properties/LatestRecommenderUpdate",
+    "/properties/TrainingMetrics"
+  ],
+  "required": [
+    "DomainName",
+    "RecommenderName",
+    "RecommenderRecipeName"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-customer-profiles.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "profile:TagResource",
+      "profile:UntagResource",
+      "profile:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::CustomerProfiles::Recommender"
 }

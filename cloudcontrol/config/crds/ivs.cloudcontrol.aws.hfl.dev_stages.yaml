@@ -48,30 +48,18 @@ spec:
           spec:
             properties:
               autoParticipantRecordingConfiguration:
-                description: Configuration object for individual participant recording,
-                  to attach to the new stage.
                 properties:
                   hlsConfiguration:
-                    description: HLS configuration object for individual participant
-                      recording.
                     properties:
                       participantRecordingHlsConfiguration:
-                        description: An object representing a configuration of participant
-                          HLS recordings for individual participant recording.
                         properties:
                           targetSegmentDurationSeconds:
-                            description: 'Defines the target duration for recorded
-                              segments generated when recording a stage participant.
-                              Segments may have durations longer than the specified
-                              value when needed to ensure each segment begins with
-                              a keyframe. Default: 6.'
                             maximum: 10
                             minimum: 2
                             type: integer
                         type: object
                     type: object
                   mediaTypes:
-                    description: 'Types of media to be recorded. Default: AUDIO_VIDEO.'
                     items:
                       enum:
                       - AUDIO_VIDEO
@@ -81,43 +69,23 @@ spec:
                     minItems: 0
                     type: array
                   recordingReconnectWindowSeconds:
-                    description: If a stage publisher disconnects and then reconnects
-                      within the specified interval, the multiple recordings will
-                      be considered a single recording and merged together. The default
-                      value is 0, which disables merging.
                     maximum: 300
                     minimum: 0
                     type: integer
                   storageConfigurationArn:
-                    description: ARN of the StorageConfiguration resource to use for
-                      individual participant recording.
                     maxLength: 128
                     minLength: 0
                     type: string
                   thumbnailConfiguration:
-                    description: A complex type that allows you to enable/disable
-                      the recording of thumbnails for individual participant recording
-                      and modify the interval at which thumbnails are generated for
-                      the live session.
                     properties:
                       participantThumbnailConfiguration:
-                        description: An object representing a configuration of thumbnails
-                          for recorded video from an individual participant.
                         properties:
                           recordingMode:
-                            description: 'Thumbnail recording mode. Default: DISABLED.'
                             enum:
                             - INTERVAL
                             - DISABLED
                             type: string
                           storage:
-                            description: 'Indicates the format in which thumbnails
-                              are recorded. SEQUENTIAL records all generated thumbnails
-                              in a serial manner, to the media/thumbnails/high directory.
-                              LATEST saves the latest thumbnail in media/latest_thumbnail/high/thumb.jpg
-                              and overwrites it at the interval specified by targetIntervalSeconds.
-                              You can enable both SEQUENTIAL and LATEST. Default:
-                              SEQUENTIAL.'
                             items:
                               enum:
                               - SEQUENTIAL
@@ -127,9 +95,6 @@ spec:
                             minItems: 0
                             type: array
                           targetIntervalSeconds:
-                            description: 'The targeted thumbnail-generation interval
-                              in seconds. This is configurable only if recordingMode
-                              is INTERVAL. Default: 60.'
                             maximum: 86400
                             minimum: 1
                             type: integer
@@ -139,29 +104,17 @@ spec:
                 - storageConfigurationArn
                 type: object
               name:
-                description: Stage name
                 maxLength: 128
                 minLength: 0
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -189,11 +142,8 @@ spec:
                 - region
                 type: object
               activeSessionId:
-                description: ID of the active session within the stage.
                 type: string
               arn:
-                description: Stage ARN is automatically generated on creation and
-                  assigned as the unique identifier.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

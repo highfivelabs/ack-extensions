@@ -38,7 +38,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: ResourceTag is the Schema for the ResourceTags API.
         properties:
           apiVersion:
             description: |-
@@ -70,7 +69,6 @@ spec:
               kind's spec.tags instead.
             properties:
               key:
-                description: 'The tag''s key. Immutable: another key is another tag.'
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -78,10 +76,6 @@ spec:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               resourceID:
-                description: |-
-                  The ID of the EC2 resource: a VPC, subnet, security group, route
-                  table, transit gateway attachment, instance, volume, or any other
-                  resource CreateTags takes. Immutable.
                 minLength: 1
                 type: string
                 x-kubernetes-validations:

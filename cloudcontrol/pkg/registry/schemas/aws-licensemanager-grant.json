@@ -1,105 +1,132 @@
 {
-  "typeName" : "AWS::LicenseManager::Grant",
-  "description" : "An example resource schema demonstrating some basic constructs and validation rules.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Arn" : {
-      "type" : "string",
-      "maxLength" : 2048
+  "additionalProperties": false,
+  "definitions": {
+    "Arn": {
+      "maxLength": 2048,
+      "type": "string"
     },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag."
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag."
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "GrantArn" : {
-      "description" : "Arn of the grant.",
-      "$ref" : "#/definitions/Arn"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "license-manager:CreateGrant",
+        "license-manager:CreateGrantVersion",
+        "license-manager:GetGrant",
+        "license-manager:TagResource",
+        "license-manager:ListTagsForResource"
+      ]
     },
-    "GrantName" : {
-      "description" : "Name for the created Grant.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "license-manager:DeleteGrant",
+        "license-manager:GetGrant",
+        "license-manager:ListTagsForResource"
+      ]
     },
-    "LicenseArn" : {
-      "description" : "License Arn for the grant.",
-      "$ref" : "#/definitions/Arn"
+    "list": {
+      "permissions": [
+        "license-manager:ListDistributedGrants"
+      ]
     },
-    "HomeRegion" : {
-      "description" : "Home region for the created grant.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "license-manager:GetGrant",
+        "license-manager:ListTagsForResource"
+      ]
     },
-    "Version" : {
-      "description" : "The version of the grant.",
-      "type" : "string"
-    },
-    "AllowedOperations" : {
-      "type" : "array",
-      "uniqueItems" : true,
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "Principals" : {
-      "type" : "array",
-      "uniqueItems" : true,
-      "items" : {
-        "$ref" : "#/definitions/Arn"
-      }
-    },
-    "Status" : {
-      "type" : "string"
-    },
-    "Tags" : {
-      "description" : "A list of tags to attach.",
-      "type" : "array",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "license-manager:CreateGrantVersion",
+        "license-manager:GetGrant",
+        "license-manager:TagResource",
+        "license-manager:UntagResource",
+        "license-manager:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ ],
-  "readOnlyProperties" : [ "/properties/GrantArn", "/properties/Version" ],
-  "writeOnlyProperties" : [ "/properties/Principals", "/properties/AllowedOperations", "/properties/Status" ],
-  "primaryIdentifier" : [ "/properties/GrantArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "license-manager:CreateGrant", "license-manager:CreateGrantVersion", "license-manager:GetGrant", "license-manager:TagResource", "license-manager:ListTagsForResource" ]
+  "primaryIdentifier": [
+    "/properties/GrantArn"
+  ],
+  "properties": {
+    "AllowedOperations": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
     },
-    "read" : {
-      "permissions" : [ "license-manager:GetGrant", "license-manager:ListTagsForResource" ]
+    "GrantArn": {
+      "$ref": "#/definitions/Arn"
     },
-    "update" : {
-      "permissions" : [ "license-manager:CreateGrantVersion", "license-manager:GetGrant", "license-manager:TagResource", "license-manager:UntagResource", "license-manager:ListTagsForResource" ]
+    "GrantName": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "license-manager:DeleteGrant", "license-manager:GetGrant", "license-manager:ListTagsForResource" ]
+    "HomeRegion": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "license-manager:ListDistributedGrants" ]
+    "LicenseArn": {
+      "$ref": "#/definitions/Arn"
+    },
+    "Principals": {
+      "items": {
+        "$ref": "#/definitions/Arn"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Status": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Version": {
+      "type": "string"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "license-manager:TagResource", "license-manager:UntagResource", "license-manager:ListTagsForResource" ]
-  }
+  "readOnlyProperties": [
+    "/properties/GrantArn",
+    "/properties/Version"
+  ],
+  "required": [],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "license-manager:TagResource",
+      "license-manager:UntagResource",
+      "license-manager:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::LicenseManager::Grant",
+  "writeOnlyProperties": [
+    "/properties/Principals",
+    "/properties/AllowedOperations",
+    "/properties/Status"
+  ]
 }

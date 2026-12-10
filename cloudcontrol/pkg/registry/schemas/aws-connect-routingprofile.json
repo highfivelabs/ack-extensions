@@ -1,238 +1,282 @@
 {
-  "typeName" : "AWS::Connect::RoutingProfile",
-  "description" : "Resource Type definition for AWS::Connect::RoutingProfile",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-connect",
-  "definitions" : {
-    "Channel" : {
-      "description" : "The channels that agents can handle in the Contact Control Panel (CCP).",
-      "type" : "string",
-      "enum" : [ "VOICE", "CHAT", "TASK", "EMAIL" ]
+  "additionalProperties": false,
+  "definitions": {
+    "BehaviorType": {
+      "enum": [
+        "ROUTE_CURRENT_CHANNEL_ONLY",
+        "ROUTE_ANY_CHANNEL"
+      ],
+      "type": "string"
     },
-    "Concurrency" : {
-      "description" : "The number of contacts an agent can have on a channel simultaneously.",
-      "type" : "integer",
-      "minimum" : 1,
-      "maximum" : 10
+    "Channel": {
+      "enum": [
+        "VOICE",
+        "CHAT",
+        "TASK",
+        "EMAIL"
+      ],
+      "type": "string"
     },
-    "BehaviorType" : {
-      "description" : "Specifies the other channels that can be routed to an agent handling their current channel.",
-      "type" : "string",
-      "enum" : [ "ROUTE_CURRENT_CHANNEL_ONLY", "ROUTE_ANY_CHANNEL" ]
+    "Concurrency": {
+      "maximum": 10,
+      "minimum": 1,
+      "type": "integer"
     },
-    "CrossChannelBehavior" : {
-      "description" : "Defines the cross-channel routing behavior that allows an agent working on a contact in one channel to be offered a contact from a different channel.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "BehaviorType" : {
-          "$ref" : "#/definitions/BehaviorType"
+    "CrossChannelBehavior": {
+      "additionalProperties": false,
+      "properties": {
+        "BehaviorType": {
+          "$ref": "#/definitions/BehaviorType"
         }
       },
-      "required" : [ "BehaviorType" ]
+      "required": [
+        "BehaviorType"
+      ],
+      "type": "object"
     },
-    "MediaConcurrency" : {
-      "description" : "Contains information about which channels are supported, and how many contacts an agent can have on a channel simultaneously.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Channel" : {
-          "$ref" : "#/definitions/Channel"
+    "Delay": {
+      "maximum": 9999,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "MediaConcurrency": {
+      "additionalProperties": false,
+      "properties": {
+        "Channel": {
+          "$ref": "#/definitions/Channel"
         },
-        "Concurrency" : {
-          "$ref" : "#/definitions/Concurrency"
+        "Concurrency": {
+          "$ref": "#/definitions/Concurrency"
         },
-        "CrossChannelBehavior" : {
-          "$ref" : "#/definitions/CrossChannelBehavior"
+        "CrossChannelBehavior": {
+          "$ref": "#/definitions/CrossChannelBehavior"
         }
       },
-      "required" : [ "Channel", "Concurrency" ]
+      "required": [
+        "Channel",
+        "Concurrency"
+      ],
+      "type": "object"
     },
-    "Delay" : {
-      "description" : "The delay, in seconds, a contact should wait in the queue before they are routed to an available agent.",
-      "type" : "integer",
-      "minimum" : 0,
-      "maximum" : 9999
+    "Priority": {
+      "maximum": 99,
+      "minimum": 1,
+      "type": "integer"
     },
-    "Priority" : {
-      "description" : "The order in which contacts are to be handled for the queue.",
-      "type" : "integer",
-      "minimum" : 1,
-      "maximum" : 99
+    "QueueArn": {
+      "pattern": "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/queue/[-a-zA-Z0-9]*$",
+      "type": "string"
     },
-    "QueueArn" : {
-      "description" : "The Amazon Resource Name (ARN) for the queue.",
-      "type" : "string",
-      "pattern" : "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/queue/[-a-zA-Z0-9]*$"
-    },
-    "RoutingProfileQueueReference" : {
-      "description" : "Contains the channel and queue identifier for a routing profile.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Channel" : {
-          "$ref" : "#/definitions/Channel"
-        },
-        "QueueArn" : {
-          "$ref" : "#/definitions/QueueArn"
+    "RoutingProfileManualAssignmentQueueConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "QueueReference": {
+          "$ref": "#/definitions/RoutingProfileQueueReference"
         }
       },
-      "required" : [ "Channel", "QueueArn" ]
+      "required": [
+        "QueueReference"
+      ],
+      "type": "object"
     },
-    "RoutingProfileQueueConfig" : {
-      "description" : "Contains information about the queue and channel for which priority and delay can be set.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Delay" : {
-          "$ref" : "#/definitions/Delay"
+    "RoutingProfileQueueConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "Delay": {
+          "$ref": "#/definitions/Delay"
         },
-        "Priority" : {
-          "$ref" : "#/definitions/Priority"
+        "Priority": {
+          "$ref": "#/definitions/Priority"
         },
-        "QueueReference" : {
-          "$ref" : "#/definitions/RoutingProfileQueueReference"
+        "QueueReference": {
+          "$ref": "#/definitions/RoutingProfileQueueReference"
         }
       },
-      "required" : [ "Delay", "Priority", "QueueReference" ]
+      "required": [
+        "Delay",
+        "Priority",
+        "QueueReference"
+      ],
+      "type": "object"
     },
-    "RoutingProfileManualAssignmentQueueConfig" : {
-      "description" : "Contains information about the manual assignment queue and channel",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "QueueReference" : {
-          "$ref" : "#/definitions/RoutingProfileQueueReference"
-        }
-      },
-      "required" : [ "QueueReference" ]
-    },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$"
+    "RoutingProfileQueueReference": {
+      "additionalProperties": false,
+      "properties": {
+        "Channel": {
+          "$ref": "#/definitions/Channel"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "maxLength" : 256
+        "QueueArn": {
+          "$ref": "#/definitions/QueueArn"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Channel",
+        "QueueArn"
+      ],
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "InstanceArn" : {
-      "description" : "The identifier of the Amazon Connect instance.",
-      "type" : "string",
-      "pattern" : "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "connect:CreateRoutingProfile",
+        "connect:TagResource"
+      ]
     },
-    "Name" : {
-      "description" : "The name of the routing profile.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 127
+    "delete": {
+      "permissions": [
+        "connect:DeleteRoutingProfile",
+        "connect:UntagResource"
+      ]
     },
-    "Description" : {
-      "description" : "The description of the routing profile.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 250
-    },
-    "MediaConcurrencies" : {
-      "description" : "The channels agents can handle in the Contact Control Panel (CCP) for this routing profile.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/MediaConcurrency"
-      }
-    },
-    "DefaultOutboundQueueArn" : {
-      "description" : "The identifier of the default outbound queue for this routing profile.",
-      "type" : "string",
-      "pattern" : "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/queue/[-a-zA-Z0-9]*$"
-    },
-    "RoutingProfileArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the routing profile.",
-      "type" : "string",
-      "pattern" : "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/routing-profile/[-a-zA-Z0-9]*$"
-    },
-    "QueueConfigs" : {
-      "description" : "The queues to associate with this routing profile.",
-      "type" : "array",
-      "minItems" : 1,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/RoutingProfileQueueConfig"
-      }
-    },
-    "ManualAssignmentQueueConfigs" : {
-      "description" : "The manual assignment queues to associate with this routing profile.",
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 10,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/RoutingProfileManualAssignmentQueueConfig"
-      }
-    },
-    "Tags" : {
-      "type" : "array",
-      "maxItems" : 50,
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "AgentAvailabilityTimer" : {
-      "type" : "string",
-      "description" : "Whether agents with this routing profile will have their routing order calculated based on longest idle time or time since their last inbound contact.",
-      "enum" : [ "TIME_SINCE_LAST_ACTIVITY", "TIME_SINCE_LAST_INBOUND" ]
-    }
-  },
-  "required" : [ "InstanceArn", "Name", "Description", "MediaConcurrencies", "DefaultOutboundQueueArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "connect:CreateRoutingProfile", "connect:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "connect:DescribeRoutingProfile", "connect:ListRoutingProfileQueues", "connect:ListRoutingProfileManualAssignmentQueues" ]
-    },
-    "delete" : {
-      "permissions" : [ "connect:DeleteRoutingProfile", "connect:UntagResource" ]
-    },
-    "update" : {
-      "permissions" : [ "connect:AssociateRoutingProfileQueues", "connect:DisassociateRoutingProfileQueues", "connect:UpdateRoutingProfileConcurrency", "connect:UpdateRoutingProfileName", "connect:UpdateRoutingProfileDefaultOutboundQueue", "connect:UpdateRoutingProfileQueues", "connect:TagResource", "connect:UntagResource", "connect:ListRoutingProfileQueues", "connect:ListRoutingProfileManualAssignmentQueues", "connect:UpdateRoutingProfileAgentAvailabilityTimer" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "InstanceArn" : {
-            "$ref" : "resource-schema.json#/properties/InstanceArn"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "InstanceArn": {
+            "$ref": "resource-schema.json#/properties/InstanceArn"
           }
         },
-        "required" : [ "InstanceArn" ]
+        "required": [
+          "InstanceArn"
+        ]
       },
-      "permissions" : [ "connect:ListRoutingProfiles", "connect:ListRoutingProfileQueues", "connect:ListRoutingProfileManualAssignmentQueues" ]
+      "permissions": [
+        "connect:ListRoutingProfiles",
+        "connect:ListRoutingProfileQueues",
+        "connect:ListRoutingProfileManualAssignmentQueues"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "connect:DescribeRoutingProfile",
+        "connect:ListRoutingProfileQueues",
+        "connect:ListRoutingProfileManualAssignmentQueues"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "connect:AssociateRoutingProfileQueues",
+        "connect:DisassociateRoutingProfileQueues",
+        "connect:UpdateRoutingProfileConcurrency",
+        "connect:UpdateRoutingProfileName",
+        "connect:UpdateRoutingProfileDefaultOutboundQueue",
+        "connect:UpdateRoutingProfileQueues",
+        "connect:TagResource",
+        "connect:UntagResource",
+        "connect:ListRoutingProfileQueues",
+        "connect:ListRoutingProfileManualAssignmentQueues",
+        "connect:UpdateRoutingProfileAgentAvailabilityTimer"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "primaryIdentifier" : [ "/properties/RoutingProfileArn" ],
-  "readOnlyProperties" : [ "/properties/RoutingProfileArn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "connect:TagResource", "connect:UntagResource" ]
-  }
+  "primaryIdentifier": [
+    "/properties/RoutingProfileArn"
+  ],
+  "properties": {
+    "AgentAvailabilityTimer": {
+      "enum": [
+        "TIME_SINCE_LAST_ACTIVITY",
+        "TIME_SINCE_LAST_INBOUND"
+      ],
+      "type": "string"
+    },
+    "DefaultOutboundQueueArn": {
+      "pattern": "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/queue/[-a-zA-Z0-9]*$",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 250,
+      "minLength": 1,
+      "type": "string"
+    },
+    "InstanceArn": {
+      "pattern": "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*$",
+      "type": "string"
+    },
+    "ManualAssignmentQueueConfigs": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/RoutingProfileManualAssignmentQueueConfig"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
+    },
+    "MediaConcurrencies": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/MediaConcurrency"
+      },
+      "type": "array"
+    },
+    "Name": {
+      "maxLength": 127,
+      "minLength": 1,
+      "type": "string"
+    },
+    "QueueConfigs": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/RoutingProfileQueueConfig"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "RoutingProfileArn": {
+      "pattern": "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/routing-profile/[-a-zA-Z0-9]*$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/RoutingProfileArn"
+  ],
+  "required": [
+    "InstanceArn",
+    "Name",
+    "Description",
+    "MediaConcurrencies",
+    "DefaultOutboundQueueArn"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-connect",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "connect:TagResource",
+      "connect:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Connect::RoutingProfile"
 }

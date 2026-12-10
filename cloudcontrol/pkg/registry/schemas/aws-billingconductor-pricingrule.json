@@ -1,189 +1,230 @@
 {
-  "typeName" : "AWS::BillingConductor::PricingRule",
-  "description" : "A markup/discount that is defined for a specific set of services that can later be associated with a pricing plan.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-billing-conductor.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Scope",
+    "/properties/Service",
+    "/properties/BillingEntity",
+    "/properties/UsageType",
+    "/properties/Operation"
+  ],
+  "definitions": {
+    "CustomTier": {
+      "additionalProperties": false,
+      "properties": {
+        "BeginRangeInclusive": {
+          "minimum": 0,
+          "type": "number"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 256
+        "EndRangeExclusive": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "RateValue": {
+          "minimum": 0,
+          "type": "number"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Key", "Value" ]
+      "required": [
+        "BeginRangeInclusive",
+        "RateValue"
+      ],
+      "type": "object"
     },
-    "FreeTier" : {
-      "description" : "The possible customizable free tier configurations.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Activated" : {
-          "type" : "boolean"
+    "FreeTier": {
+      "additionalProperties": false,
+      "properties": {
+        "Activated": {
+          "type": "boolean"
         }
       },
-      "required" : [ "Activated" ]
+      "required": [
+        "Activated"
+      ],
+      "type": "object"
     },
-    "CustomTier" : {
-      "description" : "A custom volume tier that defines the rate applied to usage within the given range.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "BeginRangeInclusive" : {
-          "description" : "The inclusive beginning of the tier's usage range.",
-          "type" : "number",
-          "minimum" : 0
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "EndRangeExclusive" : {
-          "description" : "The exclusive end of the tier's usage range. Omit for the last tier (infinity).",
-          "type" : "number",
-          "minimum" : 0
-        },
-        "RateValue" : {
-          "description" : "The custom rate applied to usage within the tier's range.",
-          "type" : "number",
-          "minimum" : 0
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "BeginRangeInclusive", "RateValue" ]
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "description" : "Pricing rule ARN",
-      "type" : "string",
-      "pattern" : "arn:aws(-cn)?:billingconductor::[0-9]{12}:pricingrule/[a-zA-Z0-9]{10}"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "billingconductor:CreatePricingRule",
+        "billingconductor:ListPricingRules",
+        "billingconductor:TagResource",
+        "billingconductor:ListTagsForResource"
+      ]
     },
-    "Name" : {
-      "description" : "Pricing rule name",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128,
-      "pattern" : "[a-zA-Z0-9_\\+=\\.\\-@]+"
+    "delete": {
+      "permissions": [
+        "billingconductor:DeletePricingRule",
+        "billingconductor:ListPricingRules",
+        "billingconductor:UntagResource"
+      ]
     },
-    "Description" : {
-      "description" : "Pricing rule description",
-      "type" : "string",
-      "maxLength" : 1024
+    "list": {
+      "permissions": [
+        "billingconductor:ListPricingRules",
+        "billingconductor:ListTagsForResource"
+      ]
     },
-    "Scope" : {
-      "description" : "A term used to categorize the granularity of a Pricing Rule.",
-      "type" : "string",
-      "enum" : [ "GLOBAL", "SERVICE", "BILLING_ENTITY", "SKU" ]
+    "read": {
+      "permissions": [
+        "billingconductor:ListPricingRules",
+        "billingconductor:ListTagsForResource"
+      ]
     },
-    "Type" : {
-      "description" : "One of MARKUP, DISCOUNT or TIERING that describes the behaviour of the pricing rule.",
-      "type" : "string",
-      "enum" : [ "MARKUP", "DISCOUNT", "TIERING" ]
+    "update": {
+      "permissions": [
+        "billingconductor:UpdatePricingRule",
+        "billingconductor:ListPricingRules",
+        "billingconductor:TagResource",
+        "billingconductor:UntagResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "arn:aws(-cn)?:billingconductor::[0-9]{12}:pricingrule/[a-zA-Z0-9]{10}",
+      "type": "string"
     },
-    "ModifierPercentage" : {
-      "description" : "Pricing rule modifier percentage",
-      "type" : "number",
-      "minimum" : 0
+    "AssociatedPricingPlanCount": {
+      "minimum": 0,
+      "type": "integer"
     },
-    "Service" : {
-      "description" : "The service which a pricing rule is applied on",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128,
-      "pattern" : "[a-zA-Z0-9\\.\\-]+"
+    "BillingEntity": {
+      "enum": [
+        "AWS",
+        "AWS Marketplace",
+        "AISPL"
+      ],
+      "type": "string"
     },
-    "BillingEntity" : {
-      "description" : "The seller of services provided by AWS, their affiliates, or third-party providers selling services via AWS Marketplaces. Supported billing entities are AWS, AWS Marketplace, and AISPL.",
-      "type" : "string",
-      "enum" : [ "AWS", "AWS Marketplace", "AISPL" ]
+    "CreationTime": {
+      "type": "integer"
     },
-    "Tiering" : {
-      "description" : "The set of tiering configurations for the pricing rule.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "FreeTier" : {
-          "$ref" : "#/definitions/FreeTier"
+    "Description": {
+      "maxLength": 1024,
+      "type": "string"
+    },
+    "LastModifiedTime": {
+      "type": "integer"
+    },
+    "ModifierPercentage": {
+      "minimum": 0,
+      "type": "number"
+    },
+    "Name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "[a-zA-Z0-9_\\+=\\.\\-@]+",
+      "type": "string"
+    },
+    "Operation": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S+$",
+      "type": "string"
+    },
+    "Scope": {
+      "enum": [
+        "GLOBAL",
+        "SERVICE",
+        "BILLING_ENTITY",
+        "SKU"
+      ],
+      "type": "string"
+    },
+    "Service": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "[a-zA-Z0-9\\.\\-]+",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Tiering": {
+      "additionalProperties": false,
+      "properties": {
+        "CustomTiers": {
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/CustomTier"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "type": "array"
         },
-        "CustomTiers" : {
-          "description" : "The set of custom volume tiers for a SKU-scoped TIERING pricing rule. Tiers must start at 0, be contiguous, and the last tier must have no end range.",
-          "type" : "array",
-          "insertionOrder" : true,
-          "minItems" : 1,
-          "maxItems" : 10,
-          "items" : {
-            "$ref" : "#/definitions/CustomTier"
-          }
+        "FreeTier": {
+          "$ref": "#/definitions/FreeTier"
         }
-      }
+      },
+      "type": "object"
     },
-    "UsageType" : {
-      "description" : "The UsageType which a SKU pricing rule is modifying",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256,
-      "pattern" : "^\\S+$"
+    "Type": {
+      "enum": [
+        "MARKUP",
+        "DISCOUNT",
+        "TIERING"
+      ],
+      "type": "string"
     },
-    "Operation" : {
-      "description" : "The Operation which a SKU pricing rule is modifying",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256,
-      "pattern" : "^\\S+$"
-    },
-    "AssociatedPricingPlanCount" : {
-      "description" : "The number of pricing plans associated with pricing rule",
-      "type" : "integer",
-      "minimum" : 0
-    },
-    "CreationTime" : {
-      "description" : "Creation timestamp in UNIX epoch time format",
-      "type" : "integer"
-    },
-    "LastModifiedTime" : {
-      "description" : "Latest modified timestamp in UNIX epoch time format",
-      "type" : "integer"
-    },
-    "Tags" : {
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "UsageType": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S+$",
+      "type": "string"
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "billingconductor:ListTagsForResource", "billingconductor:TagResource", "billingconductor:UntagResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/AssociatedPricingPlanCount",
+    "/properties/CreationTime",
+    "/properties/LastModifiedTime"
+  ],
+  "required": [
+    "Name",
+    "Scope",
+    "Type"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-billing-conductor.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "billingconductor:ListTagsForResource",
+      "billingconductor:TagResource",
+      "billingconductor:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "required" : [ "Name", "Scope", "Type" ],
-  "createOnlyProperties" : [ "/properties/Scope", "/properties/Service", "/properties/BillingEntity", "/properties/UsageType", "/properties/Operation" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/AssociatedPricingPlanCount", "/properties/CreationTime", "/properties/LastModifiedTime" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "billingconductor:CreatePricingRule", "billingconductor:ListPricingRules", "billingconductor:TagResource", "billingconductor:ListTagsForResource" ]
-    },
-    "read" : {
-      "permissions" : [ "billingconductor:ListPricingRules", "billingconductor:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "billingconductor:UpdatePricingRule", "billingconductor:ListPricingRules", "billingconductor:TagResource", "billingconductor:UntagResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "billingconductor:DeletePricingRule", "billingconductor:ListPricingRules", "billingconductor:UntagResource" ]
-    },
-    "list" : {
-      "permissions" : [ "billingconductor:ListPricingRules", "billingconductor:ListTagsForResource" ]
-    }
-  }
+  "typeName": "AWS::BillingConductor::PricingRule"
 }

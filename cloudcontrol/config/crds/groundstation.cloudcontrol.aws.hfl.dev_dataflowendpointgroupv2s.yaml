@@ -49,11 +49,6 @@ spec:
           spec:
             properties:
               contactPostPassDurationSeconds:
-                description: Amount of time, in seconds, after a contact ends that
-                  the Ground Station Dataflow Endpoint Group will be in a POSTPASS
-                  state. A Ground Station Dataflow Endpoint Group State Change event
-                  will be emitted when the Dataflow Endpoint Group enters and exits
-                  the POSTPASS state.
                 maximum: 480
                 minimum: 30
                 type: integer
@@ -63,11 +58,6 @@ spec:
                     made'
                   rule: self == oldSelf
               contactPrePassDurationSeconds:
-                description: Amount of time, in seconds, before a contact starts that
-                  the Ground Station Dataflow Endpoint Group will be in a PREPASS
-                  state. A Ground Station Dataflow Endpoint Group State Change event
-                  will be emitted when the Dataflow Endpoint Group enters and exits
-                  the PREPASS state.
                 maximum: 480
                 minimum: 30
                 type: integer
@@ -80,42 +70,26 @@ spec:
                 items:
                   properties:
                     downlinkAwsGroundStationAgentEndpoint:
-                      description: Information about DownlinkAwsGroundStationAgentEndpoint
-                        used for create
                       properties:
                         dataflowDetails:
-                          description: Dataflow details for downlink
                           properties:
                             agentConnectionDetails:
-                              description: Connection details for downlink, from ground
-                                station to agent, and customer to agent
                               properties:
                                 agentIpAndPortAddress:
-                                  description: Socket address of an uplink or downlink
-                                    agent endpoint with a port range and an optional
-                                    mtu.
                                   properties:
                                     mtu:
-                                      description: Maximum transmission unit (MTU)
-                                        size in bytes of a dataflow endpoint.
                                       maximum: 1500
                                       minimum: 1400
                                       type: integer
                                     socketAddress:
-                                      description: A socket address with a port range.
                                       properties:
                                         name:
-                                          description: IPv4 socket address.
                                           type: string
                                         portRange:
-                                          description: An integer range that has a
-                                            minimum and maximum value.
                                           properties:
                                             maximum:
-                                              description: A maximum value.
                                               type: integer
                                             minimum:
-                                              description: A minimum value.
                                               type: integer
                                           required:
                                           - maximum
@@ -129,22 +103,16 @@ spec:
                                   - socketAddress
                                   type: object
                                 egressAddressAndPort:
-                                  description: Socket address of an uplink or downlink
-                                    agent endpoint with an optional mtu.
                                   properties:
                                     mtu:
-                                      description: Maximum transmission unit (MTU)
-                                        size in bytes of a dataflow endpoint.
                                       maximum: 1500
                                       minimum: 1400
                                       type: integer
                                     socketAddress:
                                       properties:
                                         name:
-                                          description: IPv4 socket address.
                                           type: string
                                         port:
-                                          description: Port of a socket address.
                                           type: integer
                                       required:
                                       - name
@@ -165,42 +133,26 @@ spec:
                       - name
                       type: object
                     uplinkAwsGroundStationAgentEndpoint:
-                      description: Information about UplinkAwsGroundStationAgentEndpoint
-                        used for create
                       properties:
                         dataflowDetails:
-                          description: Dataflow details for uplink
                           properties:
                             agentConnectionDetails:
-                              description: Connection details for uplink, from ground
-                                station to agent, and customer to agent
                               properties:
                                 agentIpAndPortAddress:
-                                  description: Socket address of an uplink or downlink
-                                    agent endpoint with a port range and an optional
-                                    mtu.
                                   properties:
                                     mtu:
-                                      description: Maximum transmission unit (MTU)
-                                        size in bytes of a dataflow endpoint.
                                       maximum: 1500
                                       minimum: 1400
                                       type: integer
                                     socketAddress:
-                                      description: A socket address with a port range.
                                       properties:
                                         name:
-                                          description: IPv4 socket address.
                                           type: string
                                         portRange:
-                                          description: An integer range that has a
-                                            minimum and maximum value.
                                           properties:
                                             maximum:
-                                              description: A maximum value.
                                               type: integer
                                             minimum:
-                                              description: A minimum value.
                                               type: integer
                                           required:
                                           - maximum
@@ -214,22 +166,16 @@ spec:
                                   - socketAddress
                                   type: object
                                 ingressAddressAndPort:
-                                  description: Socket address of an uplink or downlink
-                                    agent endpoint with an optional mtu.
                                   properties:
                                     mtu:
-                                      description: Maximum transmission unit (MTU)
-                                        size in bytes of a dataflow endpoint.
                                       maximum: 1500
                                       minimum: 1400
                                       type: integer
                                     socketAddress:
                                       properties:
                                         name:
-                                          description: IPv4 socket address.
                                           type: string
                                         port:
-                                          description: Port of a socket address.
                                           type: integer
                                       required:
                                       - name
@@ -354,64 +300,41 @@ spec:
                 items:
                   properties:
                     downlinkAwsGroundStationAgentEndpoint:
-                      description: Information about DownlinkAwsGroundStationAgentEndpoint
                       properties:
                         agentStatus:
-                          description: The status of AgentEndpoint.
                           type: string
                         auditResults:
-                          description: The results of the audit.
                           type: string
                         dataflowDetails:
-                          description: Dataflow details for downlink
                           properties:
                             agentConnectionDetails:
-                              description: Connection details for downlink, from ground
-                                station to agent, and customer to agent
                               properties:
                                 agentIpAndPortAddress:
-                                  description: Socket address of an uplink or downlink
-                                    agent endpoint with a port range and an optional
-                                    mtu.
                                   properties:
                                     mtu:
-                                      description: Maximum transmission unit (MTU)
-                                        size in bytes of a dataflow endpoint.
                                       type: integer
                                     socketAddress:
-                                      description: A socket address with a port range.
                                       properties:
                                         name:
-                                          description: IPv4 socket address.
                                           type: string
                                         portRange:
-                                          description: An integer range that has a
-                                            minimum and maximum value.
                                           properties:
                                             maximum:
-                                              description: A maximum value.
                                               type: integer
                                             minimum:
-                                              description: A minimum value.
                                               type: integer
                                           type: object
                                       type: object
                                   type: object
                                 egressAddressAndPort:
-                                  description: Socket address of an uplink or downlink
-                                    agent endpoint with an optional mtu.
                                   properties:
                                     mtu:
-                                      description: Maximum transmission unit (MTU)
-                                        size in bytes of a dataflow endpoint.
                                       type: integer
                                     socketAddress:
                                       properties:
                                         name:
-                                          description: IPv4 socket address.
                                           type: string
                                         port:
-                                          description: Port of a socket address.
                                           type: integer
                                       type: object
                                   type: object
@@ -421,64 +344,41 @@ spec:
                           type: string
                       type: object
                     uplinkAwsGroundStationAgentEndpoint:
-                      description: Information about UplinkAwsGroundStationAgentEndpoint
                       properties:
                         agentStatus:
-                          description: The status of AgentEndpoint.
                           type: string
                         auditResults:
-                          description: The results of the audit.
                           type: string
                         dataflowDetails:
-                          description: Dataflow details for uplink
                           properties:
                             agentConnectionDetails:
-                              description: Connection details for uplink, from ground
-                                station to agent, and customer to agent
                               properties:
                                 agentIpAndPortAddress:
-                                  description: Socket address of an uplink or downlink
-                                    agent endpoint with a port range and an optional
-                                    mtu.
                                   properties:
                                     mtu:
-                                      description: Maximum transmission unit (MTU)
-                                        size in bytes of a dataflow endpoint.
                                       type: integer
                                     socketAddress:
-                                      description: A socket address with a port range.
                                       properties:
                                         name:
-                                          description: IPv4 socket address.
                                           type: string
                                         portRange:
-                                          description: An integer range that has a
-                                            minimum and maximum value.
                                           properties:
                                             maximum:
-                                              description: A maximum value.
                                               type: integer
                                             minimum:
-                                              description: A minimum value.
                                               type: integer
                                           type: object
                                       type: object
                                   type: object
                                 ingressAddressAndPort:
-                                  description: Socket address of an uplink or downlink
-                                    agent endpoint with an optional mtu.
                                   properties:
                                     mtu:
-                                      description: Maximum transmission unit (MTU)
-                                        size in bytes of a dataflow endpoint.
                                       type: integer
                                     socketAddress:
                                       properties:
                                         name:
-                                          description: IPv4 socket address.
                                           type: string
                                         port:
-                                          description: Port of a socket address.
                                           type: integer
                                       type: object
                                   type: object

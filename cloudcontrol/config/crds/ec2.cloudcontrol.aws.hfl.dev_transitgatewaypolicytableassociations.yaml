@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               transitGatewayAttachmentId:
-                description: The ID of transit gateway attachment.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayAttachmentId is create-only (CloudFormation
@@ -57,7 +56,6 @@ spec:
                     made'
                   rule: self == oldSelf
               transitGatewayPolicyTableId:
-                description: The ID of transit gateway policy table.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayPolicyTableId is create-only (CloudFormation
@@ -145,7 +143,6 @@ spec:
                   type: object
                 type: array
               state:
-                description: The state of the transit gateway policy table association.
                 type: string
             type: object
         required:

@@ -49,18 +49,14 @@ spec:
           spec:
             properties:
               encryptionConfiguration:
-                description: KMS Encryption Configuration
                 properties:
                   kmsEncryptionContext:
                     additionalProperties:
-                      description: Encryption context value.
                       maxLength: 2000
                       minLength: 1
                       type: string
-                    description: KMS Encryption Context
                     type: object
                   kmsKeyId:
-                    description: KMS Key Identifier
                     maxLength: 2048
                     minLength: 1
                     type: string
@@ -73,12 +69,10 @@ spec:
                     made'
                   rule: self == oldSelf
               libraryDescription:
-                description: Description of the DataAutomationLibrary
                 maxLength: 300
                 minLength: 0
                 type: string
               libraryName:
-                description: Name of the DataAutomationLibrary
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -87,17 +81,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: List of tags
                 items:
-                  description: Key value pair of a tag
                   properties:
                     key:
-                      description: Tag key
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Tag value
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -186,28 +176,19 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: Time Stamp
                 type: string
               entityTypes:
-                description: List of info for each entity type in the DataAutomationLibrary
                 items:
-                  description: Information about an entity type in the DataAutomationLibrary
                   properties:
                     entityMetadata:
-                      description: JSON string representing relevant metadata for
-                        the entity type
                       type: string
                     entityType:
-                      description: Entity types supported in DataAutomationLibraries
                       type: string
                   type: object
                 type: array
               libraryArn:
-                description: ARN generated at the server side when a DataAutomationLibrary
-                  is created
                 type: string
               status:
-                description: Status of DataAutomationLibrary
                 type: string
             type: object
         required:

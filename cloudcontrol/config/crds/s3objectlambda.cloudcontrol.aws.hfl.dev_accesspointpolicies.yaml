@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               objectLambdaAccessPoint:
-                description: The name of the Amazon S3 ObjectLambdaAccessPoint to
-                  which the policy applies.
                 maxLength: 45
                 minLength: 3
                 type: string
@@ -60,10 +58,6 @@ spec:
                     made'
                   rule: self == oldSelf
               policyDocument:
-                description: A policy document containing permissions to add to the
-                  specified ObjectLambdaAccessPoint. For more information, see Access
-                  Policy Language Overview (https://docs.aws.amazon.com/AmazonS3/latest/dev/access-policy-language-overview.html)
-                  in the Amazon Simple Storage Service Developer Guide.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
             required:

@@ -49,13 +49,10 @@ spec:
           spec:
             properties:
               description:
-                description: A resource's optional description.
                 maxLength: 1024
                 minLength: 0
                 type: string
               name:
-                description: A resource's name. Names must be unique within the scope
-                  of a resource type in a specific region.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -66,7 +63,6 @@ spec:
               tags:
                 additionalProperties:
                   type: string
-                description: Represents the tags associated with a resource.
                 type: object
                 x-kubernetes-validations:
                 - message: 'tags is create-only (CloudFormation createOnlyProperties):
@@ -99,8 +95,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: A cloudwatch alarm template group's ARN (Amazon Resource
-                  Name)
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -156,8 +150,6 @@ spec:
               createdAt:
                 type: string
               id:
-                description: A cloudwatch alarm template group's id. AWS provided
-                  template groups have ids that start with `aws-`
                 type: string
               identifier:
                 type: string

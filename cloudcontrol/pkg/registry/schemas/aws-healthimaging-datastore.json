@@ -1,113 +1,151 @@
 {
-  "typeName" : "AWS::HealthImaging::Datastore",
-  "description" : "Definition of AWS::HealthImaging::Datastore Resource Type",
-  "definitions" : {
-    "DatastoreArn" : {
-      "type" : "string",
-      "maxLength" : 127,
-      "minLength" : 1,
-      "pattern" : "^arn:aws((-us-gov)|(-iso)|(-iso-b)|(-cn))?:medical-imaging:[a-z0-9-]+:[0-9]{12}:datastore/[0-9a-z]{32}(/imageset/[0-9a-z]{32})?$",
-      "description" : "The Datastore's ARN."
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/DatastoreName",
+    "/properties/Tags",
+    "/properties/KmsKeyArn"
+  ],
+  "definitions": {
+    "CreatedAt": {
+      "type": "string"
     },
-    "DatastoreName" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 1,
-      "pattern" : "^[A-Za-z0-9._/#-]+$",
-      "description" : "User friendly name for Datastore."
+    "DatastoreArn": {
+      "maxLength": 127,
+      "minLength": 1,
+      "pattern": "^arn:aws((-us-gov)|(-iso)|(-iso-b)|(-cn))?:medical-imaging:[a-z0-9-]+:[0-9]{12}:datastore/[0-9a-z]{32}(/imageset/[0-9a-z]{32})?$",
+      "type": "string"
     },
-    "DatastoreId" : {
-      "type" : "string",
-      "maxLength" : 32,
-      "minLength" : 0,
-      "pattern" : "^[0-9a-z]{32}$"
+    "DatastoreId": {
+      "maxLength": 32,
+      "minLength": 0,
+      "pattern": "^[0-9a-z]{32}$",
+      "type": "string"
     },
-    "DatastoreStatus" : {
-      "type" : "string",
-      "maxLength" : 127,
-      "minLength" : 1,
-      "description" : "A string to denote the Datastore's state.",
-      "enum" : [ "CREATING", "CREATE_FAILED", "ACTIVE", "DELETING", "DELETED" ]
+    "DatastoreName": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._/#-]+$",
+      "type": "string"
     },
-    "KmsKeyArn" : {
-      "type" : "string",
-      "maxLength" : 512,
-      "minLength" : 1,
-      "description" : "ARN referencing a KMS key or KMS key alias."
+    "DatastoreStatus": {
+      "enum": [
+        "CREATING",
+        "CREATE_FAILED",
+        "ACTIVE",
+        "DELETING",
+        "DELETED"
+      ],
+      "maxLength": 127,
+      "minLength": 1,
+      "type": "string"
     },
-    "CreatedAt" : {
-      "type" : "string",
-      "description" : "The timestamp when the data store was created."
+    "KmsKeyArn": {
+      "maxLength": 512,
+      "minLength": 1,
+      "type": "string"
     },
-    "UpdatedAt" : {
-      "type" : "string",
-      "description" : "The timestamp when the data store was created."
-    },
-    "Tags" : {
-      "type" : "object",
-      "description" : "A Map of key value pairs for Tags.",
-      "patternProperties" : {
-        "^.+$" : {
-          "type" : "string",
-          "description" : "The string value for the tag.",
-          "maxLength" : 256,
-          "minLength" : 0
+    "Tags": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^.+$": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "UpdatedAt": {
+      "type": "string"
     }
   },
-  "properties" : {
-    "DatastoreArn" : {
-      "$ref" : "#/definitions/DatastoreArn"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "medical-imaging:CreateDatastore",
+        "medical-imaging:GetDatastore",
+        "kms:DescribeKey",
+        "kms:CreateGrant",
+        "kms:RetireGrant",
+        "kms:GenerateDataKey",
+        "kms:Decrypt",
+        "lambda:InvokeFunction",
+        "medical-imaging:TagResource",
+        "medical-imaging:UntagResource",
+        "medical-imaging:ListTagsForResource"
+      ]
     },
-    "DatastoreName" : {
-      "$ref" : "#/definitions/DatastoreName"
+    "delete": {
+      "permissions": [
+        "medical-imaging:DeleteDatastore",
+        "medical-imaging:GetDatastore",
+        "medical-imaging:UntagResource",
+        "kms:DescribeKey",
+        "kms:RetireGrant",
+        "kms:GenerateDataKey",
+        "kms:Decrypt"
+      ]
     },
-    "DatastoreId" : {
-      "$ref" : "#/definitions/DatastoreId"
+    "list": {
+      "permissions": [
+        "medical-imaging:ListDatastores"
+      ]
     },
-    "DatastoreStatus" : {
-      "$ref" : "#/definitions/DatastoreStatus"
-    },
-    "KmsKeyArn" : {
-      "$ref" : "#/definitions/KmsKeyArn"
-    },
-    "CreatedAt" : {
-      "$ref" : "#/definitions/CreatedAt"
-    },
-    "UpdatedAt" : {
-      "$ref" : "#/definitions/UpdatedAt"
-    },
-    "Tags" : {
-      "$ref" : "#/definitions/Tags"
+    "read": {
+      "permissions": [
+        "medical-imaging:GetDatastore",
+        "medical-imaging:ListTagsForResource"
+      ]
     }
   },
-  "required" : [ ],
-  "readOnlyProperties" : [ "/properties/DatastoreArn", "/properties/CreatedAt", "/properties/UpdatedAt", "/properties/DatastoreId", "/properties/DatastoreStatus" ],
-  "createOnlyProperties" : [ "/properties/DatastoreName", "/properties/Tags", "/properties/KmsKeyArn" ],
-  "primaryIdentifier" : [ "/properties/DatastoreId" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "medical-imaging:TagResource", "medical-imaging:UntagResource", "medical-imaging:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "medical-imaging:CreateDatastore", "medical-imaging:GetDatastore", "kms:DescribeKey", "kms:CreateGrant", "kms:RetireGrant", "kms:GenerateDataKey", "kms:Decrypt", "lambda:InvokeFunction", "medical-imaging:TagResource", "medical-imaging:UntagResource", "medical-imaging:ListTagsForResource" ]
+  "primaryIdentifier": [
+    "/properties/DatastoreId"
+  ],
+  "properties": {
+    "CreatedAt": {
+      "$ref": "#/definitions/CreatedAt"
     },
-    "read" : {
-      "permissions" : [ "medical-imaging:GetDatastore", "medical-imaging:ListTagsForResource" ]
+    "DatastoreArn": {
+      "$ref": "#/definitions/DatastoreArn"
     },
-    "delete" : {
-      "permissions" : [ "medical-imaging:DeleteDatastore", "medical-imaging:GetDatastore", "medical-imaging:UntagResource", "kms:DescribeKey", "kms:RetireGrant", "kms:GenerateDataKey", "kms:Decrypt" ]
+    "DatastoreId": {
+      "$ref": "#/definitions/DatastoreId"
     },
-    "list" : {
-      "permissions" : [ "medical-imaging:ListDatastores" ]
+    "DatastoreName": {
+      "$ref": "#/definitions/DatastoreName"
+    },
+    "DatastoreStatus": {
+      "$ref": "#/definitions/DatastoreStatus"
+    },
+    "KmsKeyArn": {
+      "$ref": "#/definitions/KmsKeyArn"
+    },
+    "Tags": {
+      "$ref": "#/definitions/Tags"
+    },
+    "UpdatedAt": {
+      "$ref": "#/definitions/UpdatedAt"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/DatastoreArn",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt",
+    "/properties/DatastoreId",
+    "/properties/DatastoreStatus"
+  ],
+  "required": [],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "medical-imaging:TagResource",
+      "medical-imaging:UntagResource",
+      "medical-imaging:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
+  },
+  "typeName": "AWS::HealthImaging::Datastore"
 }

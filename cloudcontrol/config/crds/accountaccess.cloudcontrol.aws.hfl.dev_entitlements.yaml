@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               applicationArn:
-                description: The ARN of the application
                 type: string
                 x-kubernetes-validations:
                 - message: 'applicationArn is create-only (CloudFormation createOnlyProperties):
@@ -64,12 +63,10 @@ spec:
                           identityCenter:
                             properties:
                               groupId:
-                                description: The ID of the group
                                 maxLength: 47
                                 minLength: 1
                                 type: string
                               userId:
-                                description: The ID of the user
                                 maxLength: 47
                                 minLength: 1
                                 type: string
@@ -78,7 +75,6 @@ spec:
                         - identityCenter
                         type: object
                       roleArn:
-                        description: The ARN of the IAM role
                         type: string
                     required:
                     - principal
@@ -170,10 +166,8 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the entitlement was created
                 type: string
               entitlementId:
-                description: The ID of the entitlement
                 type: string
             type: object
         required:

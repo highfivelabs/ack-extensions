@@ -48,76 +48,48 @@ spec:
           spec:
             properties:
               allowFullTableExternalDataAccess:
-                description: Allows third-party engines to access data in Amazon S3
-                  locations that are registered with Lake Formation.
                 enum:
                 - "True"
                 - "False"
                 type: string
               catalogProperties:
-                description: A structure that specifies data lake access properties
-                  and other custom properties.
                 properties:
                   dataLakeAccessProperties:
-                    description: Data lake access properties for the catalog.
                     properties:
                       allowFullTableExternalDataAccess:
-                        description: Allows third-party engines to access data in
-                          Amazon S3 locations that are registered with Lake Formation.
                         enum:
                         - "True"
                         - "False"
                         type: string
                       catalogType:
-                        description: Specifies a federated catalog type for the native
-                          catalog resource.
                         type: string
                       dataLakeAccess:
-                        description: Turns on or off data lake access for Apache Spark
-                          applications that access Amazon Redshift databases in the
-                          Data Catalog from any non-Redshift engine.
                         type: boolean
                       dataTransferRole:
-                        description: A role that will be assumed by Glue for transferring
-                          data into/out of the staging bucket during a query.
                         type: string
                       kmsKey:
-                        description: An encryption key that will be used for the staging
-                          bucket that will be created along with the catalog.
                         type: string
                     type: object
                 type: object
               createDatabaseDefaultPermissions:
-                description: An array of PrincipalPermissions objects for default
-                  database permissions.
                 items:
-                  description: Permissions granted to a principal.
                   type: object
                 type: array
               createTableDefaultPermissions:
-                description: An array of PrincipalPermissions objects for default
-                  table permissions.
                 items:
-                  description: Permissions granted to a principal.
                   type: object
                 type: array
               description:
-                description: A description of the catalog.
                 maxLength: 2048
                 type: string
               federatedCatalog:
-                description: A FederatedCatalog structure that references an entity
-                  outside the Glue Data Catalog.
                 properties:
                   connectionName:
-                    description: The name of the connection to an external data source.
                     type: string
                   identifier:
-                    description: A unique identifier for the federated catalog.
                     type: string
                 type: object
               name:
-                description: The name of the catalog to create.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -126,8 +98,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               overwriteChildResourcePermissionsWithDefault:
-                description: Specifies whether to overwrite child resource permissions
-                  with the default permissions.
                 enum:
                 - Accept
                 - Deny
@@ -135,20 +105,15 @@ spec:
               parameters:
                 additionalProperties:
                   type: string
-                description: A map of key-value pairs that define parameters and properties
-                  of the catalog.
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -158,11 +123,8 @@ spec:
                   type: object
                 type: array
               targetRedshiftCatalog:
-                description: A structure that describes a target catalog for resource
-                  linking.
                 properties:
                   catalogArn:
-                    description: The Amazon Resource Name (ARN) of the catalog resource.
                     type: string
                 required:
                 - catalogArn
@@ -191,7 +153,6 @@ spec:
                 - region
                 type: object
               catalogId:
-                description: The ID of the catalog.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -245,13 +206,10 @@ spec:
                   type: object
                 type: array
               createTime:
-                description: The time at which the catalog was created.
                 type: string
               resourceArn:
-                description: The Amazon Resource Name (ARN) of the catalog.
                 type: string
               updateTime:
-                description: The time at which the catalog was last updated.
                 type: string
             type: object
         required:

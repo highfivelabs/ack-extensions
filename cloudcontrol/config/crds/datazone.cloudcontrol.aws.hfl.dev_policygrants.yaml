@@ -316,15 +316,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: Specifies the timestamp at which policy grant member
-                  was created.
                 type: string
               createdBy:
-                description: Specifies the user who created the policy grant member.
                 type: string
               grantId:
-                description: The unique identifier of the policy grant returned by
-                  the AddPolicyGrant API
                 type: string
             type: object
         required:

@@ -1,106 +1,131 @@
 {
-  "typeName" : "AWS::GlobalAccelerator::CrossAccountAttachment",
-  "description" : "Resource Type definition for AWS::GlobalAccelerator::CrossAccountAttachment",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-globalaccelerator",
-  "definitions" : {
-    "Tag" : {
-      "description" : "Tag is a key-value pair associated with Cross Account Attachment.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "description" : "Key of the tag. Value can be 1 to 127 characters.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 127
+  "additionalProperties": false,
+  "definitions": {
+    "Resource": {
+      "additionalProperties": false,
+      "properties": {
+        "Cidr": {
+          "type": "string"
         },
-        "Value" : {
-          "description" : "Value for the tag. Value can be 1 to 255 characters.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 255
+        "EndpointId": {
+          "type": "string"
+        },
+        "Region": {
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Resource" : {
-      "description" : "ARN of resource to share.",
-      "type" : "object",
-      "properties" : {
-        "EndpointId" : {
-          "type" : "string"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 127,
+          "minLength": 1,
+          "type": "string"
         },
-        "Cidr" : {
-          "type" : "string"
-        },
-        "Region" : {
-          "type" : "string"
+        "Value": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "The Friendly identifier of the attachment.",
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9_-]{0,64}$",
-      "minLength" : 1,
-      "maxLength" : 64
+  "handlers": {
+    "create": {
+      "permissions": [
+        "globalaccelerator:DescribeCrossAccountAttachment",
+        "globalaccelerator:CreateCrossAccountAttachment",
+        "globalaccelerator:TagResource",
+        "globalaccelerator:ListTagsForResource"
+      ]
     },
-    "AttachmentArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the attachment.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "globalaccelerator:DescribeCrossAccountAttachment",
+        "globalaccelerator:DeleteCrossAccountAttachment"
+      ]
     },
-    "Principals" : {
-      "description" : "Principals to share the resources with.",
-      "type" : "array",
-      "items" : {
-        "type" : "string"
-      }
+    "list": {
+      "permissions": [
+        "globalaccelerator:ListCrossAccountAttachments"
+      ]
     },
-    "Resources" : {
-      "description" : "Resources shared using the attachment.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Resource"
-      }
+    "read": {
+      "permissions": [
+        "globalaccelerator:DescribeCrossAccountAttachment",
+        "globalaccelerator:ListTagsForResource"
+      ]
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "globalaccelerator:UpdateCrossAccountAttachment",
+        "globalaccelerator:DescribeCrossAccountAttachment",
+        "globalaccelerator:TagResource",
+        "globalaccelerator:UntagResource",
+        "globalaccelerator:ListTagsForResource"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "globalaccelerator:TagResource", "globalaccelerator:UntagResource", "globalaccelerator:ListTagsForResource" ]
-  },
-  "required" : [ "Name" ],
-  "writeOnlyProperties" : [ "/properties/Resources/*/Region" ],
-  "readOnlyProperties" : [ "/properties/AttachmentArn" ],
-  "primaryIdentifier" : [ "/properties/AttachmentArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "globalaccelerator:DescribeCrossAccountAttachment", "globalaccelerator:CreateCrossAccountAttachment", "globalaccelerator:TagResource", "globalaccelerator:ListTagsForResource" ]
+  "primaryIdentifier": [
+    "/properties/AttachmentArn"
+  ],
+  "properties": {
+    "AttachmentArn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "globalaccelerator:DescribeCrossAccountAttachment", "globalaccelerator:ListTagsForResource" ]
+    "Name": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]{0,64}$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "globalaccelerator:UpdateCrossAccountAttachment", "globalaccelerator:DescribeCrossAccountAttachment", "globalaccelerator:TagResource", "globalaccelerator:UntagResource", "globalaccelerator:ListTagsForResource" ]
+    "Principals": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
-    "delete" : {
-      "permissions" : [ "globalaccelerator:DescribeCrossAccountAttachment", "globalaccelerator:DeleteCrossAccountAttachment" ]
+    "Resources": {
+      "items": {
+        "$ref": "#/definitions/Resource"
+      },
+      "type": "array"
     },
-    "list" : {
-      "permissions" : [ "globalaccelerator:ListCrossAccountAttachments" ]
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/AttachmentArn"
+  ],
+  "required": [
+    "Name"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-globalaccelerator",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "globalaccelerator:TagResource",
+      "globalaccelerator:UntagResource",
+      "globalaccelerator:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::GlobalAccelerator::CrossAccountAttachment",
+  "writeOnlyProperties": [
+    "/properties/Resources/*/Region"
+  ]
 }

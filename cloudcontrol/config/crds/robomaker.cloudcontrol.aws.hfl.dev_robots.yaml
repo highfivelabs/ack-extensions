@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               architecture:
-                description: The target architecture of the robot.
                 enum:
                 - X86_64
                 - ARM64
@@ -59,7 +58,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               fleet:
-                description: The Amazon Resource Name (ARN) of the fleet.
                 maxLength: 1224
                 minLength: 1
                 type: string
@@ -68,7 +66,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               greengrassGroupId:
-                description: The Greengrass group id.
                 maxLength: 1224
                 minLength: 1
                 type: string
@@ -77,7 +74,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name for the robot.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -87,14 +83,9 @@ spec:
                   rule: self == oldSelf
               tags:
                 additionalProperties:
-                  description: 'The value for the tag. You can specify a value that
-                    is 1 to 255 Unicode characters in length and cannot be prefixed
-                    with aws:. You can use any of the following characters: the set
-                    of Unicode letters, digits, whitespace, _, ., /, =, +, and -.'
                   maxLength: 256
                   minLength: 1
                   type: string
-                description: A key-value pair to associate with a resource.
                 type: object
             required:
             - architecture

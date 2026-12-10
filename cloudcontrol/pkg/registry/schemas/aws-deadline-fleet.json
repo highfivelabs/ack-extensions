@@ -1,676 +1,822 @@
 {
-  "typeName" : "AWS::Deadline::Fleet",
-  "description" : "Resource Type definition for AWS::Deadline::Fleet",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-deadline",
-  "definitions" : {
-    "AcceleratorCountRange" : {
-      "type" : "object",
-      "properties" : {
-        "Min" : {
-          "type" : "integer",
-          "maximum" : 2147483647,
-          "minimum" : 0
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/FarmId"
+  ],
+  "definitions": {
+    "AcceleratorCapabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "Count": {
+          "$ref": "#/definitions/AcceleratorCountRange"
         },
-        "Max" : {
-          "type" : "integer",
-          "maximum" : 2147483647,
-          "minimum" : 0
-        }
-      },
-      "required" : [ "Min" ],
-      "additionalProperties" : false
-    },
-    "AcceleratorTotalMemoryMiBRange" : {
-      "type" : "object",
-      "properties" : {
-        "Min" : {
-          "type" : "integer",
-          "maximum" : 2147483647,
-          "minimum" : 0
-        },
-        "Max" : {
-          "type" : "integer",
-          "maximum" : 2147483647,
-          "minimum" : 0
-        }
-      },
-      "required" : [ "Min" ],
-      "additionalProperties" : false
-    },
-    "AcceleratorType" : {
-      "type" : "string",
-      "enum" : [ "gpu" ]
-    },
-    "AutoScalingMode" : {
-      "type" : "string",
-      "enum" : [ "NO_SCALING", "EVENT_BASED_AUTO_SCALING" ]
-    },
-    "CpuArchitectureType" : {
-      "type" : "string",
-      "enum" : [ "x86_64", "arm64" ]
-    },
-    "CustomerManagedAutoScalingConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "StandbyWorkerCount" : {
-          "type" : "integer",
-          "maximum" : 2147483647,
-          "minimum" : 0
-        },
-        "WorkerIdleDurationSeconds" : {
-          "type" : "integer",
-          "maximum" : 2147483647,
-          "minimum" : 0
-        },
-        "ScaleOutWorkersPerMinute" : {
-          "type" : "integer",
-          "maximum" : 2147483647,
-          "minimum" : 1
-        }
-      },
-      "additionalProperties" : false
-    },
-    "CustomerManagedFleetConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Mode" : {
-          "$ref" : "#/definitions/AutoScalingMode"
-        },
-        "AutoScalingConfiguration" : {
-          "$ref" : "#/definitions/CustomerManagedAutoScalingConfiguration"
-        },
-        "WorkerCapabilities" : {
-          "$ref" : "#/definitions/CustomerManagedWorkerCapabilities"
-        },
-        "StorageProfileId" : {
-          "type" : "string",
-          "pattern" : "^sp-[0-9a-f]{32}$"
-        },
-        "TagPropagationMode" : {
-          "$ref" : "#/definitions/TagPropagationMode"
-        }
-      },
-      "required" : [ "Mode", "WorkerCapabilities" ],
-      "additionalProperties" : false
-    },
-    "CustomerManagedFleetOperatingSystemFamily" : {
-      "type" : "string",
-      "enum" : [ "WINDOWS", "LINUX", "MACOS" ]
-    },
-    "CustomerManagedWorkerCapabilities" : {
-      "type" : "object",
-      "properties" : {
-        "VCpuCount" : {
-          "$ref" : "#/definitions/VCpuCountRange"
-        },
-        "MemoryMiB" : {
-          "$ref" : "#/definitions/MemoryMiBRange"
-        },
-        "AcceleratorTypes" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/AcceleratorType"
-          }
-        },
-        "AcceleratorCount" : {
-          "$ref" : "#/definitions/AcceleratorCountRange"
-        },
-        "AcceleratorTotalMemoryMiB" : {
-          "$ref" : "#/definitions/AcceleratorTotalMemoryMiBRange"
-        },
-        "OsFamily" : {
-          "$ref" : "#/definitions/CustomerManagedFleetOperatingSystemFamily"
-        },
-        "CpuArchitectureType" : {
-          "$ref" : "#/definitions/CpuArchitectureType"
-        },
-        "CustomAmounts" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/FleetAmountCapability"
+        "Selections": {
+          "items": {
+            "$ref": "#/definitions/AcceleratorSelection"
           },
-          "maxItems" : 15,
-          "minItems" : 1
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "Selections"
+      ],
+      "type": "object"
+    },
+    "AcceleratorCountRange": {
+      "additionalProperties": false,
+      "properties": {
+        "Max": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
         },
-        "CustomAttributes" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/FleetAttributeCapability"
+        "Min": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "Min"
+      ],
+      "type": "object"
+    },
+    "AcceleratorSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "enum": [
+            "t4",
+            "a10g",
+            "l4",
+            "l40s",
+            "rtx-pro-server-6000"
+          ],
+          "type": "string"
+        },
+        "Runtime": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Name"
+      ],
+      "type": "object"
+    },
+    "AcceleratorTotalMemoryMiBRange": {
+      "additionalProperties": false,
+      "properties": {
+        "Max": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "Min": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "Min"
+      ],
+      "type": "object"
+    },
+    "AcceleratorType": {
+      "enum": [
+        "gpu"
+      ],
+      "type": "string"
+    },
+    "AutoScalingMode": {
+      "enum": [
+        "NO_SCALING",
+        "EVENT_BASED_AUTO_SCALING"
+      ],
+      "type": "string"
+    },
+    "CpuArchitectureType": {
+      "enum": [
+        "x86_64",
+        "arm64"
+      ],
+      "type": "string"
+    },
+    "CustomerManagedAutoScalingConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ScaleOutWorkersPerMinute": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "StandbyWorkerCount": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "WorkerIdleDurationSeconds": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "CustomerManagedFleetConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AutoScalingConfiguration": {
+          "$ref": "#/definitions/CustomerManagedAutoScalingConfiguration"
+        },
+        "Mode": {
+          "$ref": "#/definitions/AutoScalingMode"
+        },
+        "StorageProfileId": {
+          "pattern": "^sp-[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "TagPropagationMode": {
+          "$ref": "#/definitions/TagPropagationMode"
+        },
+        "WorkerCapabilities": {
+          "$ref": "#/definitions/CustomerManagedWorkerCapabilities"
+        }
+      },
+      "required": [
+        "Mode",
+        "WorkerCapabilities"
+      ],
+      "type": "object"
+    },
+    "CustomerManagedFleetOperatingSystemFamily": {
+      "enum": [
+        "WINDOWS",
+        "LINUX",
+        "MACOS"
+      ],
+      "type": "string"
+    },
+    "CustomerManagedWorkerCapabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "AcceleratorCount": {
+          "$ref": "#/definitions/AcceleratorCountRange"
+        },
+        "AcceleratorTotalMemoryMiB": {
+          "$ref": "#/definitions/AcceleratorTotalMemoryMiBRange"
+        },
+        "AcceleratorTypes": {
+          "items": {
+            "$ref": "#/definitions/AcceleratorType"
           },
-          "maxItems" : 15,
-          "minItems" : 1
-        }
-      },
-      "required" : [ "CpuArchitectureType", "MemoryMiB", "OsFamily", "VCpuCount" ],
-      "additionalProperties" : false
-    },
-    "Ec2EbsVolume" : {
-      "type" : "object",
-      "properties" : {
-        "SizeGiB" : {
-          "type" : "integer",
-          "default" : 250
+          "type": "array"
         },
-        "Iops" : {
-          "type" : "integer",
-          "default" : 3000,
-          "maximum" : 16000,
-          "minimum" : 3000
+        "CpuArchitectureType": {
+          "$ref": "#/definitions/CpuArchitectureType"
         },
-        "ThroughputMiB" : {
-          "type" : "integer",
-          "default" : 125,
-          "maximum" : 1000,
-          "minimum" : 125
-        }
-      },
-      "additionalProperties" : false
-    },
-    "AcceleratorSelection" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "enum" : [ "t4", "a10g", "l4", "l40s", "rtx-pro-server-6000" ]
-        },
-        "Runtime" : {
-          "type" : "string",
-          "maxLength" : 100,
-          "minLength" : 1
-        }
-      },
-      "required" : [ "Name" ],
-      "additionalProperties" : false
-    },
-    "AcceleratorCapabilities" : {
-      "type" : "object",
-      "properties" : {
-        "Selections" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/AcceleratorSelection"
+        "CustomAmounts": {
+          "items": {
+            "$ref": "#/definitions/FleetAmountCapability"
           },
-          "minItems" : 1
+          "maxItems": 15,
+          "minItems": 1,
+          "type": "array"
         },
-        "Count" : {
-          "$ref" : "#/definitions/AcceleratorCountRange"
-        }
-      },
-      "required" : [ "Selections" ],
-      "additionalProperties" : false
-    },
-    "Ec2MarketType" : {
-      "type" : "string",
-      "enum" : [ "on-demand", "spot", "wait-and-save" ]
-    },
-    "FleetAmountCapability" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "maxLength" : 100,
-          "minLength" : 1,
-          "pattern" : "^([a-zA-Z][a-zA-Z0-9]{0,63}:)?amount(\\.[a-zA-Z][a-zA-Z0-9]{0,63})+$"
-        },
-        "Min" : {
-          "type" : "number"
-        },
-        "Max" : {
-          "type" : "number"
-        }
-      },
-      "required" : [ "Min", "Name" ],
-      "additionalProperties" : false
-    },
-    "FleetAttributeCapability" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "maxLength" : 100,
-          "minLength" : 1,
-          "pattern" : "^([a-zA-Z][a-zA-Z0-9]{0,63}:)?attr(\\.[a-zA-Z][a-zA-Z0-9]{0,63})+$"
-        },
-        "Values" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 100,
-            "minLength" : 1,
-            "pattern" : "^[a-zA-Z_]([a-zA-Z0-9_\\-]{0,99})$"
+        "CustomAttributes": {
+          "items": {
+            "$ref": "#/definitions/FleetAttributeCapability"
           },
-          "maxItems" : 10,
-          "minItems" : 1
+          "maxItems": 15,
+          "minItems": 1,
+          "type": "array"
+        },
+        "MemoryMiB": {
+          "$ref": "#/definitions/MemoryMiBRange"
+        },
+        "OsFamily": {
+          "$ref": "#/definitions/CustomerManagedFleetOperatingSystemFamily"
+        },
+        "VCpuCount": {
+          "$ref": "#/definitions/VCpuCountRange"
         }
       },
-      "required" : [ "Name", "Values" ],
-      "additionalProperties" : false
+      "required": [
+        "CpuArchitectureType",
+        "MemoryMiB",
+        "OsFamily",
+        "VCpuCount"
+      ],
+      "type": "object"
     },
-    "FleetCapabilities" : {
-      "type" : "object",
-      "properties" : {
-        "Amounts" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/FleetAmountCapability"
+    "Ec2EbsVolume": {
+      "additionalProperties": false,
+      "properties": {
+        "Iops": {
+          "default": 3000,
+          "maximum": 16000,
+          "minimum": 3000,
+          "type": "integer"
+        },
+        "SizeGiB": {
+          "default": 250,
+          "type": "integer"
+        },
+        "ThroughputMiB": {
+          "default": 125,
+          "maximum": 1000,
+          "minimum": 125,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Ec2MarketType": {
+      "enum": [
+        "on-demand",
+        "spot",
+        "wait-and-save"
+      ],
+      "type": "string"
+    },
+    "FleetAmountCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "Max": {
+          "type": "number"
+        },
+        "Min": {
+          "type": "number"
+        },
+        "Name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^([a-zA-Z][a-zA-Z0-9]{0,63}:)?amount(\\.[a-zA-Z][a-zA-Z0-9]{0,63})+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Min",
+        "Name"
+      ],
+      "type": "object"
+    },
+    "FleetAttributeCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^([a-zA-Z][a-zA-Z0-9]{0,63}:)?attr(\\.[a-zA-Z][a-zA-Z0-9]{0,63})+$",
+          "type": "string"
+        },
+        "Values": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z_]([a-zA-Z0-9_\\-]{0,99})$",
+            "type": "string"
           },
-          "maxItems" : 15,
-          "minItems" : 1
-        },
-        "Attributes" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/FleetAttributeCapability"
+          "maxItems": 10,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "Name",
+        "Values"
+      ],
+      "type": "object"
+    },
+    "FleetCapabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "Amounts": {
+          "items": {
+            "$ref": "#/definitions/FleetAmountCapability"
           },
-          "maxItems" : 15,
-          "minItems" : 1
-        }
-      },
-      "additionalProperties" : false
-    },
-    "FleetConfiguration" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "CustomerManaged",
-        "properties" : {
-          "CustomerManaged" : {
-            "$ref" : "#/definitions/CustomerManagedFleetConfiguration"
-          }
+          "maxItems": 15,
+          "minItems": 1,
+          "type": "array"
         },
-        "required" : [ "CustomerManaged" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "ServiceManagedEc2",
-        "properties" : {
-          "ServiceManagedEc2" : {
-            "$ref" : "#/definitions/ServiceManagedEc2FleetConfiguration"
-          }
-        },
-        "required" : [ "ServiceManagedEc2" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "FleetSoftwareAddOn" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "$ref" : "#/definitions/FleetSoftwareAddOnName"
-        }
-      },
-      "required" : [ "Name" ],
-      "additionalProperties" : false
-    },
-    "FleetSoftwareAddOnName" : {
-      "type" : "string",
-      "enum" : [ "docker" ]
-    },
-    "FleetStatus" : {
-      "type" : "string",
-      "enum" : [ "ACTIVE", "CREATE_IN_PROGRESS", "UPDATE_IN_PROGRESS", "CREATE_FAILED", "UPDATE_FAILED", "SUSPENDED" ]
-    },
-    "HostConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "ScriptBody" : {
-          "type" : "string",
-          "maxLength" : 15000,
-          "minLength" : 0
-        },
-        "ScriptTimeoutSeconds" : {
-          "type" : "integer",
-          "default" : 300,
-          "maximum" : 3600,
-          "minimum" : 300
-        }
-      },
-      "required" : [ "ScriptBody" ],
-      "additionalProperties" : false
-    },
-    "MemoryMiBRange" : {
-      "type" : "object",
-      "properties" : {
-        "Min" : {
-          "type" : "integer",
-          "maximum" : 2147483647,
-          "minimum" : 512
-        },
-        "Max" : {
-          "type" : "integer",
-          "maximum" : 2147483647,
-          "minimum" : 512
-        }
-      },
-      "required" : [ "Min" ],
-      "additionalProperties" : false
-    },
-    "ServiceManagedEc2AutoScalingConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "StandbyWorkerCount" : {
-          "type" : "integer",
-          "maximum" : 2147483647,
-          "minimum" : 0
-        },
-        "WorkerIdleDurationSeconds" : {
-          "type" : "integer",
-          "maximum" : 86400,
-          "minimum" : 0
-        },
-        "ScaleOutWorkersPerMinute" : {
-          "type" : "integer",
-          "maximum" : 2147483647,
-          "minimum" : 1
-        }
-      },
-      "additionalProperties" : false
-    },
-    "PersistentVolumeConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "SizeGiB" : {
-          "type" : "integer",
-          "default" : 250,
-          "maximum" : 65536,
-          "minimum" : 1
-        },
-        "Iops" : {
-          "type" : "integer",
-          "default" : 3000,
-          "maximum" : 80000,
-          "minimum" : 100
-        },
-        "ThroughputMiB" : {
-          "type" : "integer",
-          "default" : 125,
-          "maximum" : 2000,
-          "minimum" : 125
-        },
-        "MountPath" : {
-          "type" : "string",
-          "maxLength" : 255,
-          "minLength" : 1
-        },
-        "LastUsedTtlHours" : {
-          "type" : "integer",
-          "default" : 168,
-          "maximum" : 8760,
-          "minimum" : 1
-        }
-      },
-      "required" : [ "MountPath" ],
-      "additionalProperties" : false
-    },
-    "ServiceManagedEc2FleetConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "InstanceCapabilities" : {
-          "$ref" : "#/definitions/ServiceManagedEc2InstanceCapabilities"
-        },
-        "InstanceMarketOptions" : {
-          "$ref" : "#/definitions/ServiceManagedEc2InstanceMarketOptions"
-        },
-        "VpcConfiguration" : {
-          "$ref" : "#/definitions/VpcConfiguration"
-        },
-        "StorageProfileId" : {
-          "type" : "string",
-          "pattern" : "^sp-[0-9a-f]{32}$"
-        },
-        "PersistentVolumeConfiguration" : {
-          "$ref" : "#/definitions/PersistentVolumeConfiguration"
-        },
-        "AutoScalingConfiguration" : {
-          "$ref" : "#/definitions/ServiceManagedEc2AutoScalingConfiguration"
-        }
-      },
-      "required" : [ "InstanceCapabilities", "InstanceMarketOptions" ],
-      "additionalProperties" : false
-    },
-    "ServiceManagedEc2InstanceMarketOptions" : {
-      "type" : "object",
-      "properties" : {
-        "Type" : {
-          "$ref" : "#/definitions/Ec2MarketType"
-        }
-      },
-      "required" : [ "Type" ],
-      "additionalProperties" : false
-    },
-    "ServiceManagedEc2InstanceCapabilities" : {
-      "type" : "object",
-      "properties" : {
-        "VCpuCount" : {
-          "$ref" : "#/definitions/VCpuCountRange"
-        },
-        "MemoryMiB" : {
-          "$ref" : "#/definitions/MemoryMiBRange"
-        },
-        "OsFamily" : {
-          "$ref" : "#/definitions/ServiceManagedFleetOperatingSystemFamily"
-        },
-        "CpuArchitectureType" : {
-          "$ref" : "#/definitions/CpuArchitectureType"
-        },
-        "RootEbsVolume" : {
-          "$ref" : "#/definitions/Ec2EbsVolume"
-        },
-        "AcceleratorCapabilities" : {
-          "$ref" : "#/definitions/AcceleratorCapabilities"
-        },
-        "AllowedInstanceTypes" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 100,
-            "minLength" : 1
+        "Attributes": {
+          "items": {
+            "$ref": "#/definitions/FleetAttributeCapability"
           },
-          "maxItems" : 100,
-          "minItems" : 1
-        },
-        "ExcludedInstanceTypes" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 100,
-            "minLength" : 1
-          },
-          "maxItems" : 100,
-          "minItems" : 1
-        },
-        "CustomAmounts" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/FleetAmountCapability"
-          },
-          "maxItems" : 15,
-          "minItems" : 1
-        },
-        "CustomAttributes" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/FleetAttributeCapability"
-          },
-          "maxItems" : 15,
-          "minItems" : 1
-        },
-        "SoftwareAddOns" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/FleetSoftwareAddOn"
-          },
-          "maxItems" : 10,
-          "minItems" : 0,
-          "uniqueItems" : true
+          "maxItems": 15,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "CpuArchitectureType", "MemoryMiB", "OsFamily", "VCpuCount" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ServiceManagedFleetOperatingSystemFamily" : {
-      "type" : "string",
-      "enum" : [ "LINUX", "WINDOWS" ]
-    },
-    "TagPropagationMode" : {
-      "type" : "string",
-      "enum" : [ "NO_PROPAGATION", "PROPAGATE_TAGS_TO_WORKERS_AT_LAUNCH" ]
-    },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
-          "minLength" : 1,
-          "maxLength" : 127
+    "FleetConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CustomerManaged": {
+              "$ref": "#/definitions/CustomerManagedFleetConfiguration"
+            }
+          },
+          "required": [
+            "CustomerManaged"
+          ],
+          "type": "object"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
-          "minLength" : 1,
-          "maxLength" : 255
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ServiceManagedEc2": {
+              "$ref": "#/definitions/ServiceManagedEc2FleetConfiguration"
+            }
+          },
+          "required": [
+            "ServiceManagedEc2"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "FleetSoftwareAddOn": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "$ref": "#/definitions/FleetSoftwareAddOnName"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Name"
+      ],
+      "type": "object"
     },
-    "VCpuCountRange" : {
-      "type" : "object",
-      "properties" : {
-        "Min" : {
-          "type" : "integer",
-          "maximum" : 10000,
-          "minimum" : 1
+    "FleetSoftwareAddOnName": {
+      "enum": [
+        "docker"
+      ],
+      "type": "string"
+    },
+    "FleetStatus": {
+      "enum": [
+        "ACTIVE",
+        "CREATE_IN_PROGRESS",
+        "UPDATE_IN_PROGRESS",
+        "CREATE_FAILED",
+        "UPDATE_FAILED",
+        "SUSPENDED"
+      ],
+      "type": "string"
+    },
+    "HostConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ScriptBody": {
+          "maxLength": 15000,
+          "minLength": 0,
+          "type": "string"
         },
-        "Max" : {
-          "type" : "integer",
-          "maximum" : 10000,
-          "minimum" : 1
+        "ScriptTimeoutSeconds": {
+          "default": 300,
+          "maximum": 3600,
+          "minimum": 300,
+          "type": "integer"
         }
       },
-      "required" : [ "Min" ],
-      "additionalProperties" : false
+      "required": [
+        "ScriptBody"
+      ],
+      "type": "object"
     },
-    "VpcConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "ResourceConfigurationArns" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 2048,
-            "minLength" : 1
-          }
+    "MemoryMiBRange": {
+      "additionalProperties": false,
+      "properties": {
+        "Max": {
+          "maximum": 2147483647,
+          "minimum": 512,
+          "type": "integer"
+        },
+        "Min": {
+          "maximum": 2147483647,
+          "minimum": 512,
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Min"
+      ],
+      "type": "object"
+    },
+    "PersistentVolumeConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Iops": {
+          "default": 3000,
+          "maximum": 80000,
+          "minimum": 100,
+          "type": "integer"
+        },
+        "LastUsedTtlHours": {
+          "default": 168,
+          "maximum": 8760,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "MountPath": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
+        },
+        "SizeGiB": {
+          "default": 250,
+          "maximum": 65536,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "ThroughputMiB": {
+          "default": 125,
+          "maximum": 2000,
+          "minimum": 125,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "MountPath"
+      ],
+      "type": "object"
+    },
+    "ServiceManagedEc2AutoScalingConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ScaleOutWorkersPerMinute": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "StandbyWorkerCount": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "WorkerIdleDurationSeconds": {
+          "maximum": 86400,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ServiceManagedEc2FleetConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AutoScalingConfiguration": {
+          "$ref": "#/definitions/ServiceManagedEc2AutoScalingConfiguration"
+        },
+        "InstanceCapabilities": {
+          "$ref": "#/definitions/ServiceManagedEc2InstanceCapabilities"
+        },
+        "InstanceMarketOptions": {
+          "$ref": "#/definitions/ServiceManagedEc2InstanceMarketOptions"
+        },
+        "PersistentVolumeConfiguration": {
+          "$ref": "#/definitions/PersistentVolumeConfiguration"
+        },
+        "StorageProfileId": {
+          "pattern": "^sp-[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "VpcConfiguration": {
+          "$ref": "#/definitions/VpcConfiguration"
+        }
+      },
+      "required": [
+        "InstanceCapabilities",
+        "InstanceMarketOptions"
+      ],
+      "type": "object"
+    },
+    "ServiceManagedEc2InstanceCapabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "AcceleratorCapabilities": {
+          "$ref": "#/definitions/AcceleratorCapabilities"
+        },
+        "AllowedInstanceTypes": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "type": "array"
+        },
+        "CpuArchitectureType": {
+          "$ref": "#/definitions/CpuArchitectureType"
+        },
+        "CustomAmounts": {
+          "items": {
+            "$ref": "#/definitions/FleetAmountCapability"
+          },
+          "maxItems": 15,
+          "minItems": 1,
+          "type": "array"
+        },
+        "CustomAttributes": {
+          "items": {
+            "$ref": "#/definitions/FleetAttributeCapability"
+          },
+          "maxItems": 15,
+          "minItems": 1,
+          "type": "array"
+        },
+        "ExcludedInstanceTypes": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "type": "array"
+        },
+        "MemoryMiB": {
+          "$ref": "#/definitions/MemoryMiBRange"
+        },
+        "OsFamily": {
+          "$ref": "#/definitions/ServiceManagedFleetOperatingSystemFamily"
+        },
+        "RootEbsVolume": {
+          "$ref": "#/definitions/Ec2EbsVolume"
+        },
+        "SoftwareAddOns": {
+          "items": {
+            "$ref": "#/definitions/FleetSoftwareAddOn"
+          },
+          "maxItems": 10,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "VCpuCount": {
+          "$ref": "#/definitions/VCpuCountRange"
+        }
+      },
+      "required": [
+        "CpuArchitectureType",
+        "MemoryMiB",
+        "OsFamily",
+        "VCpuCount"
+      ],
+      "type": "object"
+    },
+    "ServiceManagedEc2InstanceMarketOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "Type": {
+          "$ref": "#/definitions/Ec2MarketType"
+        }
+      },
+      "required": [
+        "Type"
+      ],
+      "type": "object"
+    },
+    "ServiceManagedFleetOperatingSystemFamily": {
+      "enum": [
+        "LINUX",
+        "WINDOWS"
+      ],
+      "type": "string"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 127,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "TagPropagationMode": {
+      "enum": [
+        "NO_PROPAGATION",
+        "PROPAGATE_TAGS_TO_WORKERS_AT_LAUNCH"
+      ],
+      "type": "string"
+    },
+    "VCpuCountRange": {
+      "additionalProperties": false,
+      "properties": {
+        "Max": {
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "Min": {
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "Min"
+      ],
+      "type": "object"
+    },
+    "VpcConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ResourceConfigurationArns": {
+          "items": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
     }
   },
-  "properties" : {
-    "Capabilities" : {
-      "$ref" : "#/definitions/FleetCapabilities"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "deadline:CreateFleet",
+        "deadline:GetFleet",
+        "iam:PassRole",
+        "identitystore:ListGroupMembershipsForMember",
+        "logs:CreateLogGroup",
+        "deadline:TagResource",
+        "deadline:ListTagsForResource",
+        "vpc-lattice:GetResourceGateway",
+        "vpc-lattice:GetResourceConfiguration",
+        "ec2:CreateVpcEndpoint",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeVpcs"
+      ]
     },
-    "Configuration" : {
-      "$ref" : "#/definitions/FleetConfiguration"
+    "delete": {
+      "permissions": [
+        "deadline:DeleteFleet",
+        "deadline:GetFleet",
+        "identitystore:ListGroupMembershipsForMember"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "default" : "",
-      "maxLength" : 100,
-      "minLength" : 0
-    },
-    "DisplayName" : {
-      "type" : "string",
-      "maxLength" : 100,
-      "minLength" : 1
-    },
-    "FarmId" : {
-      "type" : "string",
-      "pattern" : "^farm-[0-9a-f]{32}$"
-    },
-    "FleetId" : {
-      "type" : "string",
-      "pattern" : "^fleet-[0-9a-f]{32}$"
-    },
-    "HostConfiguration" : {
-      "$ref" : "#/definitions/HostConfiguration"
-    },
-    "MaxWorkerCount" : {
-      "type" : "integer",
-      "maximum" : 2147483647,
-      "minimum" : 0
-    },
-    "MinWorkerCount" : {
-      "type" : "integer",
-      "default" : 0,
-      "maximum" : 2147483647,
-      "minimum" : 0
-    },
-    "RoleArn" : {
-      "type" : "string",
-      "pattern" : "^arn:(aws[a-zA-Z-]*):iam::\\d{12}:role(/[!-.0-~]+)*/[\\w+=,.@-]+$"
-    },
-    "Status" : {
-      "$ref" : "#/definitions/FleetStatus"
-    },
-    "StatusMessage" : {
-      "type" : "string"
-    },
-    "WorkerCount" : {
-      "type" : "integer"
-    },
-    "Arn" : {
-      "type" : "string",
-      "pattern" : "^arn:(aws[a-zA-Z-]*):deadline:[a-z0-9-]+:[0-9]+:farm/farm-[0-9a-z]{32}/fleet/fleet-[0-9a-z]{32}"
-    },
-    "Tags" : {
-      "type" : "array",
-      "maxItems" : 50,
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "insertionOrder" : false,
-      "uniqueItems" : true
-    }
-  },
-  "required" : [ "Configuration", "DisplayName", "FarmId", "MaxWorkerCount", "RoleArn" ],
-  "readOnlyProperties" : [ "/properties/Capabilities", "/properties/FleetId", "/properties/Status", "/properties/StatusMessage", "/properties/WorkerCount", "/properties/Arn" ],
-  "createOnlyProperties" : [ "/properties/FarmId" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "deadline:TagResource", "deadline:UntagResource", "deadline:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "deadline:CreateFleet", "deadline:GetFleet", "iam:PassRole", "identitystore:ListGroupMembershipsForMember", "logs:CreateLogGroup", "deadline:TagResource", "deadline:ListTagsForResource", "vpc-lattice:GetResourceGateway", "vpc-lattice:GetResourceConfiguration", "ec2:CreateVpcEndpoint", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:DescribeVpcs" ]
-    },
-    "read" : {
-      "permissions" : [ "deadline:GetFleet", "identitystore:ListGroupMembershipsForMember", "deadline:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "deadline:UpdateFleet", "deadline:GetFleet", "iam:PassRole", "identitystore:ListGroupMembershipsForMember", "deadline:TagResource", "deadline:UntagResource", "deadline:ListTagsForResource", "vpc-lattice:GetResourceGateway", "vpc-lattice:GetResourceConfiguration", "ec2:CreateVpcEndpoint", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:DescribeVpcs" ]
-    },
-    "delete" : {
-      "permissions" : [ "deadline:DeleteFleet", "deadline:GetFleet", "identitystore:ListGroupMembershipsForMember" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "FarmId" : {
-            "$ref" : "resource-schema.json#/properties/FarmId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "FarmId": {
+            "$ref": "resource-schema.json#/properties/FarmId"
           }
         },
-        "required" : [ "FarmId" ]
+        "required": [
+          "FarmId"
+        ]
       },
-      "permissions" : [ "deadline:ListFleets", "identitystore:DescribeGroup", "identitystore:DescribeUser", "identitystore:ListGroupMembershipsForMember" ]
+      "permissions": [
+        "deadline:ListFleets",
+        "identitystore:DescribeGroup",
+        "identitystore:DescribeUser",
+        "identitystore:ListGroupMembershipsForMember"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "deadline:GetFleet",
+        "identitystore:ListGroupMembershipsForMember",
+        "deadline:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "deadline:UpdateFleet",
+        "deadline:GetFleet",
+        "iam:PassRole",
+        "identitystore:ListGroupMembershipsForMember",
+        "deadline:TagResource",
+        "deadline:UntagResource",
+        "deadline:ListTagsForResource",
+        "vpc-lattice:GetResourceGateway",
+        "vpc-lattice:GetResourceConfiguration",
+        "ec2:CreateVpcEndpoint",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeVpcs"
+      ]
     }
   },
-  "additionalProperties" : false
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "^arn:(aws[a-zA-Z-]*):deadline:[a-z0-9-]+:[0-9]+:farm/farm-[0-9a-z]{32}/fleet/fleet-[0-9a-z]{32}",
+      "type": "string"
+    },
+    "Capabilities": {
+      "$ref": "#/definitions/FleetCapabilities"
+    },
+    "Configuration": {
+      "$ref": "#/definitions/FleetConfiguration"
+    },
+    "Description": {
+      "default": "",
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string"
+    },
+    "DisplayName": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "FarmId": {
+      "pattern": "^farm-[0-9a-f]{32}$",
+      "type": "string"
+    },
+    "FleetId": {
+      "pattern": "^fleet-[0-9a-f]{32}$",
+      "type": "string"
+    },
+    "HostConfiguration": {
+      "$ref": "#/definitions/HostConfiguration"
+    },
+    "MaxWorkerCount": {
+      "maximum": 2147483647,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "MinWorkerCount": {
+      "default": 0,
+      "maximum": 2147483647,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "RoleArn": {
+      "pattern": "^arn:(aws[a-zA-Z-]*):iam::\\d{12}:role(/[!-.0-~]+)*/[\\w+=,.@-]+$",
+      "type": "string"
+    },
+    "Status": {
+      "$ref": "#/definitions/FleetStatus"
+    },
+    "StatusMessage": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "WorkerCount": {
+      "type": "integer"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Capabilities",
+    "/properties/FleetId",
+    "/properties/Status",
+    "/properties/StatusMessage",
+    "/properties/WorkerCount",
+    "/properties/Arn"
+  ],
+  "required": [
+    "Configuration",
+    "DisplayName",
+    "FarmId",
+    "MaxWorkerCount",
+    "RoleArn"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-deadline",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "deadline:TagResource",
+      "deadline:UntagResource",
+      "deadline:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Deadline::Fleet"
 }

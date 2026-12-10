@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               maximumDuration:
-                description: The maximum running time of the simulation.
                 maxLength: 6
                 minLength: 2
                 type: string
@@ -58,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the simulation.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -67,7 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: Role ARN.
                 type: string
                 x-kubernetes-validations:
                 - message: 'roleArn is create-only (CloudFormation createOnlyProperties):
@@ -76,13 +73,10 @@ spec:
               schemaS3Location:
                 properties:
                   bucketName:
-                    description: The Schema S3 bucket name.
                     maxLength: 63
                     minLength: 3
                     type: string
                   objectKey:
-                    description: This is the schema S3 object key, which includes
-                      the full path of "folders" from the bucket root to the schema.
                     maxLength: 255
                     minLength: 3
                     type: string
@@ -97,13 +91,10 @@ spec:
               snapshotS3Location:
                 properties:
                   bucketName:
-                    description: The Schema S3 bucket name.
                     maxLength: 63
                     minLength: 3
                     type: string
                   objectKey:
-                    description: This is the schema S3 object key, which includes
-                      the full path of "folders" from the bucket root to the schema.
                     maxLength: 255
                     minLength: 3
                     type: string
@@ -203,7 +194,6 @@ spec:
                   type: object
                 type: array
               describePayload:
-                description: Json object with all simulation details
                 type: string
             type: object
         required:

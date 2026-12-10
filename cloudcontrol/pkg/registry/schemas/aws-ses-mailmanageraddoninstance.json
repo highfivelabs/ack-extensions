@@ -1,82 +1,115 @@
 {
-  "typeName" : "AWS::SES::MailManagerAddonInstance",
-  "description" : "Definition of AWS::SES::MailManagerAddonInstance Resource Type",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ses-mailmanager",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AddonSubscriptionId"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "AddonInstanceArn" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ses:TagResource",
+        "ses:ListTagsForResource",
+        "ses:GetAddonInstance",
+        "ses:CreateAddonInstance"
+      ]
     },
-    "AddonInstanceId" : {
-      "type" : "string",
-      "maxLength" : 67,
-      "minLength" : 4,
-      "pattern" : "^ai-[a-zA-Z0-9]{1,64}$"
+    "delete": {
+      "permissions": [
+        "ses:GetAddonInstance",
+        "ses:DeleteAddonInstance"
+      ]
     },
-    "AddonName" : {
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "ses:ListAddonInstances"
+      ]
     },
-    "AddonSubscriptionId" : {
-      "type" : "string",
-      "maxLength" : 67,
-      "minLength" : 4,
-      "pattern" : "^as-[a-zA-Z0-9]{1,64}$"
+    "read": {
+      "permissions": [
+        "ses:ListTagsForResource",
+        "ses:GetAddonInstance"
+      ]
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "update": {
+      "permissions": [
+        "ses:TagResource",
+        "ses:UntagResource",
+        "ses:ListTagsForResource",
+        "ses:GetAddonInstance"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/AddonInstanceId"
+  ],
+  "properties": {
+    "AddonInstanceArn": {
+      "type": "string"
+    },
+    "AddonInstanceId": {
+      "maxLength": 67,
+      "minLength": 4,
+      "pattern": "^ai-[a-zA-Z0-9]{1,64}$",
+      "type": "string"
+    },
+    "AddonName": {
+      "type": "string"
+    },
+    "AddonSubscriptionId": {
+      "maxLength": 67,
+      "minLength": 4,
+      "pattern": "^as-[a-zA-Z0-9]{1,64}$",
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "maxItems" : 200,
-      "minItems" : 0
+      "maxItems": 200,
+      "minItems": 0,
+      "type": "array"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ses:TagResource", "ses:UntagResource" ]
+  "readOnlyProperties": [
+    "/properties/AddonInstanceArn",
+    "/properties/AddonInstanceId",
+    "/properties/AddonName"
+  ],
+  "required": [
+    "AddonSubscriptionId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ses-mailmanager",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ses:TagResource",
+      "ses:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "required" : [ "AddonSubscriptionId" ],
-  "readOnlyProperties" : [ "/properties/AddonInstanceArn", "/properties/AddonInstanceId", "/properties/AddonName" ],
-  "createOnlyProperties" : [ "/properties/AddonSubscriptionId" ],
-  "primaryIdentifier" : [ "/properties/AddonInstanceId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ses:TagResource", "ses:ListTagsForResource", "ses:GetAddonInstance", "ses:CreateAddonInstance" ]
-    },
-    "read" : {
-      "permissions" : [ "ses:ListTagsForResource", "ses:GetAddonInstance" ]
-    },
-    "update" : {
-      "permissions" : [ "ses:TagResource", "ses:UntagResource", "ses:ListTagsForResource", "ses:GetAddonInstance" ]
-    },
-    "delete" : {
-      "permissions" : [ "ses:GetAddonInstance", "ses:DeleteAddonInstance" ]
-    },
-    "list" : {
-      "permissions" : [ "ses:ListAddonInstances" ]
-    }
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::SES::MailManagerAddonInstance"
 }

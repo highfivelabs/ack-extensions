@@ -1,318 +1,397 @@
 {
-  "typeName" : "AWS::GreengrassV2::Deployment",
-  "description" : "Resource for Greengrass V2 deployment.",
-  "definitions" : {
-    "ComponentDeploymentSpecification" : {
-      "type" : "object",
-      "properties" : {
-        "ComponentVersion" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 64
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/TargetArn",
+    "/properties/ParentTargetArn",
+    "/properties/DeploymentName",
+    "/properties/Components",
+    "/properties/IotJobConfiguration",
+    "/properties/DeploymentPolicies"
+  ],
+  "definitions": {
+    "ComponentConfigurationUpdate": {
+      "additionalProperties": false,
+      "properties": {
+        "Merge": {
+          "maxLength": 10485760,
+          "minLength": 1,
+          "type": "string"
         },
-        "ConfigurationUpdate" : {
-          "$ref" : "#/definitions/ComponentConfigurationUpdate"
-        },
-        "RunWith" : {
-          "$ref" : "#/definitions/ComponentRunWith"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "SystemResourceLimits" : {
-      "type" : "object",
-      "properties" : {
-        "Memory" : {
-          "type" : "integer",
-          "format" : "int64",
-          "minimum" : 0,
-          "maximum" : 9223372036854771712
-        },
-        "Cpus" : {
-          "type" : "number",
-          "minimum" : 0
-        }
-      },
-      "additionalProperties" : false
-    },
-    "ComponentRunWith" : {
-      "type" : "object",
-      "properties" : {
-        "PosixUser" : {
-          "type" : "string",
-          "minLength" : 1
-        },
-        "SystemResourceLimits" : {
-          "$ref" : "#/definitions/SystemResourceLimits"
-        },
-        "WindowsUser" : {
-          "type" : "string",
-          "minLength" : 1
-        }
-      },
-      "additionalProperties" : false
-    },
-    "ComponentConfigurationUpdate" : {
-      "type" : "object",
-      "properties" : {
-        "Merge" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 10485760
-        },
-        "Reset" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "minLength" : 0,
-            "maxLength" : 256
+        "Reset": {
+          "insertionOrder": false,
+          "items": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
           },
-          "insertionOrder" : false
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DeploymentIoTJobConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "JobExecutionsRolloutConfig" : {
-          "$ref" : "#/definitions/IoTJobExecutionsRolloutConfig"
+    "ComponentDeploymentSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "ComponentVersion": {
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
         },
-        "AbortConfig" : {
-          "$ref" : "#/definitions/IoTJobAbortConfig"
+        "ConfigurationUpdate": {
+          "$ref": "#/definitions/ComponentConfigurationUpdate"
         },
-        "TimeoutConfig" : {
-          "$ref" : "#/definitions/IoTJobTimeoutConfig"
+        "RunWith": {
+          "$ref": "#/definitions/ComponentRunWith"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "IoTJobExecutionsRolloutConfig" : {
-      "type" : "object",
-      "properties" : {
-        "ExponentialRate" : {
-          "$ref" : "#/definitions/IoTJobExponentialRolloutRate"
+    "ComponentRunWith": {
+      "additionalProperties": false,
+      "properties": {
+        "PosixUser": {
+          "minLength": 1,
+          "type": "string"
         },
-        "MaximumPerMinute" : {
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 1000
+        "SystemResourceLimits": {
+          "$ref": "#/definitions/SystemResourceLimits"
+        },
+        "WindowsUser": {
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "IoTJobAbortConfig" : {
-      "type" : "object",
-      "properties" : {
-        "CriteriaList" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/IoTJobAbortCriteria"
+    "DeploymentComponentUpdatePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "Action": {
+          "enum": [
+            "NOTIFY_COMPONENTS",
+            "SKIP_NOTIFY_COMPONENTS"
+          ],
+          "type": "string"
+        },
+        "TimeoutInSeconds": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "DeploymentConfigurationValidationPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "TimeoutInSeconds": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "DeploymentIoTJobConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AbortConfig": {
+          "$ref": "#/definitions/IoTJobAbortConfig"
+        },
+        "JobExecutionsRolloutConfig": {
+          "$ref": "#/definitions/IoTJobExecutionsRolloutConfig"
+        },
+        "TimeoutConfig": {
+          "$ref": "#/definitions/IoTJobTimeoutConfig"
+        }
+      },
+      "type": "object"
+    },
+    "DeploymentPolicies": {
+      "additionalProperties": false,
+      "properties": {
+        "ComponentUpdatePolicy": {
+          "$ref": "#/definitions/DeploymentComponentUpdatePolicy"
+        },
+        "ConfigurationValidationPolicy": {
+          "$ref": "#/definitions/DeploymentConfigurationValidationPolicy"
+        },
+        "FailureHandlingPolicy": {
+          "enum": [
+            "ROLLBACK",
+            "DO_NOTHING"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "IoTJobAbortConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "CriteriaList": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/IoTJobAbortCriteria"
           },
-          "minItems" : 1,
-          "insertionOrder" : false
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "CriteriaList" ],
-      "additionalProperties" : false
+      "required": [
+        "CriteriaList"
+      ],
+      "type": "object"
     },
-    "IoTJobAbortCriteria" : {
-      "type" : "object",
-      "properties" : {
-        "FailureType" : {
-          "type" : "string",
-          "enum" : [ "FAILED", "REJECTED", "TIMED_OUT", "ALL" ]
+    "IoTJobAbortCriteria": {
+      "additionalProperties": false,
+      "properties": {
+        "Action": {
+          "enum": [
+            "CANCEL"
+          ],
+          "type": "string"
         },
-        "Action" : {
-          "type" : "string",
-          "enum" : [ "CANCEL" ]
+        "FailureType": {
+          "enum": [
+            "FAILED",
+            "REJECTED",
+            "TIMED_OUT",
+            "ALL"
+          ],
+          "type": "string"
         },
-        "ThresholdPercentage" : {
-          "type" : "number",
-          "minimum" : 0,
-          "maximum" : 100
+        "MinNumberOfExecutedThings": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
         },
-        "MinNumberOfExecutedThings" : {
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 2147483647
+        "ThresholdPercentage": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
         }
       },
-      "required" : [ "FailureType", "Action", "ThresholdPercentage", "MinNumberOfExecutedThings" ],
-      "additionalProperties" : false
+      "required": [
+        "FailureType",
+        "Action",
+        "ThresholdPercentage",
+        "MinNumberOfExecutedThings"
+      ],
+      "type": "object"
     },
-    "IoTJobTimeoutConfig" : {
-      "type" : "object",
-      "properties" : {
-        "InProgressTimeoutInMinutes" : {
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 2147483647
+    "IoTJobExecutionsRolloutConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "ExponentialRate": {
+          "$ref": "#/definitions/IoTJobExponentialRolloutRate"
+        },
+        "MaximumPerMinute": {
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "IoTJobExponentialRolloutRate" : {
-      "type" : "object",
-      "properties" : {
-        "BaseRatePerMinute" : {
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 1000
+    "IoTJobExponentialRolloutRate": {
+      "additionalProperties": false,
+      "properties": {
+        "BaseRatePerMinute": {
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
         },
-        "IncrementFactor" : {
-          "type" : "number",
-          "minimum" : 1,
-          "maximum" : 5
+        "IncrementFactor": {
+          "maximum": 5,
+          "minimum": 1,
+          "type": "number"
         },
-        "RateIncreaseCriteria" : {
-          "$ref" : "#/definitions/IoTJobRateIncreaseCriteria"
+        "RateIncreaseCriteria": {
+          "$ref": "#/definitions/IoTJobRateIncreaseCriteria"
         }
       },
-      "required" : [ "BaseRatePerMinute", "IncrementFactor", "RateIncreaseCriteria" ],
-      "additionalProperties" : false
+      "required": [
+        "BaseRatePerMinute",
+        "IncrementFactor",
+        "RateIncreaseCriteria"
+      ],
+      "type": "object"
     },
-    "IoTJobRateIncreaseCriteria" : {
-      "type" : "object",
-      "oneOf" : [ {
-        "type" : "object",
-        "additionalProperties" : false,
-        "properties" : {
-          "NumberOfNotifiedThings" : {
-            "$ref" : "#/definitions/NumberOfThings"
-          }
-        }
-      }, {
-        "type" : "object",
-        "additionalProperties" : false,
-        "properties" : {
-          "NumberOfSucceededThings" : {
-            "$ref" : "#/definitions/NumberOfThings"
-          }
-        }
-      } ]
-    },
-    "NumberOfThings" : {
-      "type" : "integer",
-      "minimum" : 1,
-      "maximum" : 2147483647
-    },
-    "DeploymentPolicies" : {
-      "type" : "object",
-      "properties" : {
-        "FailureHandlingPolicy" : {
-          "type" : "string",
-          "enum" : [ "ROLLBACK", "DO_NOTHING" ]
+    "IoTJobRateIncreaseCriteria": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "NumberOfNotifiedThings": {
+              "$ref": "#/definitions/NumberOfThings"
+            }
+          },
+          "type": "object"
         },
-        "ComponentUpdatePolicy" : {
-          "$ref" : "#/definitions/DeploymentComponentUpdatePolicy"
-        },
-        "ConfigurationValidationPolicy" : {
-          "$ref" : "#/definitions/DeploymentConfigurationValidationPolicy"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "NumberOfSucceededThings": {
+              "$ref": "#/definitions/NumberOfThings"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "IoTJobTimeoutConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "InProgressTimeoutInMinutes": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DeploymentComponentUpdatePolicy" : {
-      "type" : "object",
-      "properties" : {
-        "TimeoutInSeconds" : {
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 2147483647
+    "NumberOfThings": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "SystemResourceLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "Cpus": {
+          "minimum": 0,
+          "type": "number"
         },
-        "Action" : {
-          "type" : "string",
-          "enum" : [ "NOTIFY_COMPONENTS", "SKIP_NOTIFY_COMPONENTS" ]
+        "Memory": {
+          "format": "int64",
+          "maximum": 9223372036854771712,
+          "minimum": 0,
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
-    },
-    "DeploymentConfigurationValidationPolicy" : {
-      "type" : "object",
-      "properties" : {
-        "TimeoutInSeconds" : {
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 2147483647
-        }
-      },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "TargetArn" : {
-      "type" : "string",
-      "pattern" : "arn:[^:]*:iot:[^:]*:[0-9]+:(thing|thinggroup)/.+"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "greengrass:CreateDeployment",
+        "greengrass:GetDeployment",
+        "greengrass:TagResource",
+        "iot:CancelJob",
+        "iot:CreateJob",
+        "iot:DeleteThingShadow",
+        "iot:DescribeJob",
+        "iot:DescribeThing",
+        "iot:DescribeThingGroup",
+        "iot:GetThingShadow",
+        "iot:UpdateJob",
+        "iot:UpdateThingShadow"
+      ]
     },
-    "ParentTargetArn" : {
-      "type" : "string",
-      "pattern" : "arn:[^:]*:iot:[^:]*:[0-9]+:thinggroup/.+"
+    "delete": {
+      "permissions": [
+        "greengrass:DeleteDeployment",
+        "greengrass:CancelDeployment",
+        "iot:CancelJob",
+        "iot:DeleteJob",
+        "iot:DescribeJob"
+      ]
     },
-    "DeploymentId" : {
-      "type" : "string",
-      "pattern" : ".+"
+    "list": {
+      "permissions": [
+        "greengrass:ListDeployments",
+        "iot:DescribeJob",
+        "iot:DescribeThing",
+        "iot:DescribeThingGroup",
+        "iot:GetThingShadow"
+      ]
     },
-    "DeploymentName" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256
+    "read": {
+      "permissions": [
+        "greengrass:GetDeployment",
+        "iot:DescribeJob",
+        "iot:DescribeThing",
+        "iot:DescribeThingGroup",
+        "iot:GetThingShadow"
+      ]
     },
-    "Components" : {
-      "type" : "object",
-      "patternProperties" : {
-        ".+" : {
-          "$ref" : "#/definitions/ComponentDeploymentSpecification"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "IotJobConfiguration" : {
-      "$ref" : "#/definitions/DeploymentIoTJobConfiguration"
-    },
-    "DeploymentPolicies" : {
-      "$ref" : "#/definitions/DeploymentPolicies"
-    },
-    "Tags" : {
-      "type" : "object",
-      "patternProperties" : {
-        ".*" : {
-          "type" : "string",
-          "maxLength" : 256
-        }
-      },
-      "maxProperties" : 200,
-      "additionalProperties" : false
+    "update": {
+      "permissions": [
+        "greengrass:GetDeployment",
+        "greengrass:TagResource",
+        "greengrass:UntagResource",
+        "iot:DescribeJob"
+      ]
     }
   },
-  "required" : [ "TargetArn" ],
-  "primaryIdentifier" : [ "/properties/DeploymentId" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/DeploymentId" ],
-  "createOnlyProperties" : [ "/properties/TargetArn", "/properties/ParentTargetArn", "/properties/DeploymentName", "/properties/Components", "/properties/IotJobConfiguration", "/properties/DeploymentPolicies" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "greengrass:CreateDeployment", "greengrass:GetDeployment", "greengrass:TagResource", "iot:CancelJob", "iot:CreateJob", "iot:DeleteThingShadow", "iot:DescribeJob", "iot:DescribeThing", "iot:DescribeThingGroup", "iot:GetThingShadow", "iot:UpdateJob", "iot:UpdateThingShadow" ]
+  "primaryIdentifier": [
+    "/properties/DeploymentId"
+  ],
+  "properties": {
+    "Components": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "$ref": "#/definitions/ComponentDeploymentSpecification"
+        }
+      },
+      "type": "object"
     },
-    "read" : {
-      "permissions" : [ "greengrass:GetDeployment", "iot:DescribeJob", "iot:DescribeThing", "iot:DescribeThingGroup", "iot:GetThingShadow" ]
+    "DeploymentId": {
+      "pattern": ".+",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "greengrass:GetDeployment", "greengrass:TagResource", "greengrass:UntagResource", "iot:DescribeJob" ]
+    "DeploymentName": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "greengrass:DeleteDeployment", "greengrass:CancelDeployment", "iot:CancelJob", "iot:DeleteJob", "iot:DescribeJob" ]
+    "DeploymentPolicies": {
+      "$ref": "#/definitions/DeploymentPolicies"
     },
-    "list" : {
-      "permissions" : [ "greengrass:ListDeployments", "iot:DescribeJob", "iot:DescribeThing", "iot:DescribeThingGroup", "iot:GetThingShadow" ]
+    "IotJobConfiguration": {
+      "$ref": "#/definitions/DeploymentIoTJobConfiguration"
+    },
+    "ParentTargetArn": {
+      "pattern": "arn:[^:]*:iot:[^:]*:[0-9]+:thinggroup/.+",
+      "type": "string"
+    },
+    "Tags": {
+      "additionalProperties": false,
+      "maxProperties": 200,
+      "patternProperties": {
+        ".*": {
+          "maxLength": 256,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TargetArn": {
+      "pattern": "arn:[^:]*:iot:[^:]*:[0-9]+:(thing|thinggroup)/.+",
+      "type": "string"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "greengrass:TagResource", "greengrass:UntagResource", "greengrass:ListTagsForResource" ]
-  }
+  "readOnlyProperties": [
+    "/properties/DeploymentId"
+  ],
+  "required": [
+    "TargetArn"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "greengrass:TagResource",
+      "greengrass:UntagResource",
+      "greengrass:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::GreengrassV2::Deployment"
 }

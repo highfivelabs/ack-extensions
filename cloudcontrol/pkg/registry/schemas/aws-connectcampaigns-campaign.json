@@ -1,216 +1,247 @@
 {
-  "typeName" : "AWS::ConnectCampaigns::Campaign",
-  "description" : "Definition of AWS::ConnectCampaigns::Campaign Resource Type",
-  "definitions" : {
-    "DialerConfig" : {
-      "type" : "object",
-      "description" : "The possible types of dialer config parameters",
-      "properties" : {
-        "ProgressiveDialerConfig" : {
-          "$ref" : "#/definitions/ProgressiveDialerConfig"
-        },
-        "PredictiveDialerConfig" : {
-          "$ref" : "#/definitions/PredictiveDialerConfig"
-        },
-        "AgentlessDialerConfig" : {
-          "$ref" : "#/definitions/AgentlessDialerConfig"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ConnectInstanceArn"
+  ],
+  "definitions": {
+    "AgentlessDialerConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "DialingCapacity": {
+          "maximum": 1,
+          "minimum": 0.01,
+          "type": "number"
         }
       },
-      "additionalProperties" : false,
-      "oneOf" : [ {
-        "required" : [ "ProgressiveDialerConfig" ]
-      }, {
-        "required" : [ "PredictiveDialerConfig" ]
-      }, {
-        "required" : [ "AgentlessDialerConfig" ]
-      } ]
+      "required": [],
+      "type": "object"
     },
-    "OutboundCallConfig" : {
-      "type" : "object",
-      "description" : "The configuration used for outbound calls.",
-      "properties" : {
-        "ConnectContactFlowArn" : {
-          "type" : "string",
-          "maxLength" : 500,
-          "description" : "The identifier of the contact flow for the outbound call.",
-          "pattern" : "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/contact-flow/[-a-zA-Z0-9]*$"
+    "AnswerMachineDetectionConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "AwaitAnswerMachinePrompt": {
+          "type": "boolean"
         },
-        "ConnectSourcePhoneNumber" : {
-          "type" : "string",
-          "maxLength" : 100,
-          "description" : "The phone number associated with the Amazon Connect instance, in E.164 format. If you do not specify a source phone number, you must specify a queue."
-        },
-        "ConnectQueueArn" : {
-          "type" : "string",
-          "maxLength" : 500,
-          "description" : "The queue for the call. If you specify a queue, the phone displayed for caller ID is the phone number specified in the queue. If you do not specify a queue, the queue defined in the contact flow is used. If you do not specify a queue, you must specify a source phone number.",
-          "pattern" : "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/queue/[-a-zA-Z0-9]*$"
-        },
-        "AnswerMachineDetectionConfig" : {
-          "$ref" : "#/definitions/AnswerMachineDetectionConfig"
+        "EnableAnswerMachineDetection": {
+          "type": "boolean"
         }
       },
-      "required" : [ "ConnectContactFlowArn" ],
-      "additionalProperties" : false
+      "required": [
+        "EnableAnswerMachineDetection"
+      ],
+      "type": "object"
     },
-    "PredictiveDialerConfig" : {
-      "type" : "object",
-      "description" : "Predictive Dialer config",
-      "properties" : {
-        "BandwidthAllocation" : {
-          "type" : "number",
-          "maximum" : 1,
-          "minimum" : 0,
-          "description" : "The bandwidth allocation of a queue resource."
+    "DialerConfig": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "ProgressiveDialerConfig"
+          ]
         },
-        "DialingCapacity" : {
-          "type" : "number",
-          "maximum" : 1,
-          "minimum" : 0.01,
-          "description" : "Allocates dialing capacity for this campaign between multiple active campaigns."
-        }
-      },
-      "required" : [ "BandwidthAllocation" ],
-      "additionalProperties" : false
-    },
-    "ProgressiveDialerConfig" : {
-      "type" : "object",
-      "description" : "Progressive Dialer config",
-      "properties" : {
-        "BandwidthAllocation" : {
-          "type" : "number",
-          "maximum" : 1,
-          "minimum" : 0,
-          "description" : "The bandwidth allocation of a queue resource."
+        {
+          "required": [
+            "PredictiveDialerConfig"
+          ]
         },
-        "DialingCapacity" : {
-          "type" : "number",
-          "maximum" : 1,
-          "minimum" : 0.01,
-          "description" : "Allocates dialing capacity for this campaign between multiple active campaigns."
+        {
+          "required": [
+            "AgentlessDialerConfig"
+          ]
         }
-      },
-      "required" : [ "BandwidthAllocation" ],
-      "additionalProperties" : false
-    },
-    "AgentlessDialerConfig" : {
-      "type" : "object",
-      "description" : "Agentless Dialer config",
-      "properties" : {
-        "DialingCapacity" : {
-          "type" : "number",
-          "maximum" : 1,
-          "minimum" : 0.01,
-          "description" : "Allocates dialing capacity for this campaign between multiple active campaigns."
-        }
-      },
-      "required" : [ ],
-      "additionalProperties" : false
-    },
-    "AnswerMachineDetectionConfig" : {
-      "type" : "object",
-      "description" : "The configuration used for answering machine detection during outbound calls",
-      "properties" : {
-        "EnableAnswerMachineDetection" : {
-          "type" : "boolean",
-          "description" : "Flag to decided whether outbound calls should have answering machine detection enabled or not"
+      ],
+      "properties": {
+        "AgentlessDialerConfig": {
+          "$ref": "#/definitions/AgentlessDialerConfig"
         },
-        "AwaitAnswerMachinePrompt" : {
-          "type" : "boolean",
-          "description" : "Enables detection of prompts (e.g., beep after after a voicemail greeting)"
-        }
-      },
-      "required" : [ "EnableAnswerMachineDetection" ],
-      "additionalProperties" : false
-    },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$"
+        "PredictiveDialerConfig": {
+          "$ref": "#/definitions/PredictiveDialerConfig"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that's 1 to 256 characters in length.",
-          "minLength" : 1,
-          "maxLength" : 256
+        "ProgressiveDialerConfig": {
+          "$ref": "#/definitions/ProgressiveDialerConfig"
         }
       },
-      "required" : [ "Key", "Value" ]
+      "type": "object"
+    },
+    "OutboundCallConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "AnswerMachineDetectionConfig": {
+          "$ref": "#/definitions/AnswerMachineDetectionConfig"
+        },
+        "ConnectContactFlowArn": {
+          "maxLength": 500,
+          "pattern": "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/contact-flow/[-a-zA-Z0-9]*$",
+          "type": "string"
+        },
+        "ConnectQueueArn": {
+          "maxLength": 500,
+          "pattern": "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/queue/[-a-zA-Z0-9]*$",
+          "type": "string"
+        },
+        "ConnectSourcePhoneNumber": {
+          "maxLength": 100,
+          "type": "string"
+        }
+      },
+      "required": [
+        "ConnectContactFlowArn"
+      ],
+      "type": "object"
+    },
+    "PredictiveDialerConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "BandwidthAllocation": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "DialingCapacity": {
+          "maximum": 1,
+          "minimum": 0.01,
+          "type": "number"
+        }
+      },
+      "required": [
+        "BandwidthAllocation"
+      ],
+      "type": "object"
+    },
+    "ProgressiveDialerConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "BandwidthAllocation": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "DialingCapacity": {
+          "maximum": 1,
+          "minimum": 0.01,
+          "type": "number"
+        }
+      },
+      "required": [
+        "BandwidthAllocation"
+      ],
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "ConnectInstanceArn" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 0,
-      "description" : "Amazon Connect Instance Arn",
-      "pattern" : "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "connect-campaigns:CreateCampaign",
+        "connect-campaigns:DescribeCampaign",
+        "connect-campaigns:TagResource",
+        "connect:DescribeContactFlow",
+        "connect:DescribeInstance",
+        "connect:DescribeQueue"
+      ]
     },
-    "DialerConfig" : {
-      "$ref" : "#/definitions/DialerConfig"
+    "delete": {
+      "permissions": [
+        "connect-campaigns:DeleteCampaign"
+      ]
     },
-    "Arn" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 0,
-      "description" : "Amazon Connect Campaign Arn",
-      "pattern" : "^arn:aws[-a-z0-9]*:connect-campaigns:[-a-z0-9]*:[0-9]{12}:campaign/[-a-zA-Z0-9]*$"
+    "list": {
+      "permissions": [
+        "connect-campaigns:ListCampaigns"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 127,
-      "minLength" : 1,
-      "description" : "Amazon Connect Campaign Name"
+    "read": {
+      "permissions": [
+        "connect-campaigns:DescribeCampaign"
+      ]
     },
-    "OutboundCallConfig" : {
-      "$ref" : "#/definitions/OutboundCallConfig"
-    },
-    "Tags" : {
-      "type" : "array",
-      "maxItems" : 50,
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "description" : "One or more tags.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "connect-campaigns:UpdateCampaignDialerConfig",
+        "connect-campaigns:UpdateCampaignName",
+        "connect-campaigns:UpdateCampaignOutboundCallConfig",
+        "connect-campaigns:TagResource",
+        "connect-campaigns:UntagResource",
+        "connect-campaigns:DescribeCampaign"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "connect-campaigns:UntagResource", "connect-campaigns:TagResource" ]
-  },
-  "required" : [ "ConnectInstanceArn", "DialerConfig", "Name", "OutboundCallConfig" ],
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "createOnlyProperties" : [ "/properties/ConnectInstanceArn" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "connect-campaigns:CreateCampaign", "connect-campaigns:DescribeCampaign", "connect-campaigns:TagResource", "connect:DescribeContactFlow", "connect:DescribeInstance", "connect:DescribeQueue" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 256,
+      "minLength": 0,
+      "pattern": "^arn:aws[-a-z0-9]*:connect-campaigns:[-a-z0-9]*:[0-9]{12}:campaign/[-a-zA-Z0-9]*$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "connect-campaigns:DescribeCampaign" ]
+    "ConnectInstanceArn": {
+      "maxLength": 256,
+      "minLength": 0,
+      "pattern": "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "connect-campaigns:DeleteCampaign" ]
+    "DialerConfig": {
+      "$ref": "#/definitions/DialerConfig"
     },
-    "list" : {
-      "permissions" : [ "connect-campaigns:ListCampaigns" ]
+    "Name": {
+      "maxLength": 127,
+      "minLength": 1,
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "connect-campaigns:UpdateCampaignDialerConfig", "connect-campaigns:UpdateCampaignName", "connect-campaigns:UpdateCampaignOutboundCallConfig", "connect-campaigns:TagResource", "connect-campaigns:UntagResource", "connect-campaigns:DescribeCampaign" ]
+    "OutboundCallConfig": {
+      "$ref": "#/definitions/OutboundCallConfig"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "required": [
+    "ConnectInstanceArn",
+    "DialerConfig",
+    "Name",
+    "OutboundCallConfig"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "connect-campaigns:UntagResource",
+      "connect-campaigns:TagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::ConnectCampaigns::Campaign"
 }

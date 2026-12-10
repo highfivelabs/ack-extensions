@@ -1,316 +1,351 @@
 {
-  "typeName" : "AWS::QuickSight::Agent",
-  "description" : "Resource Type definition for AWS::QuickSight::Agent",
-  "primaryIdentifier" : [ "/properties/AwsAccountId", "/properties/AgentId" ],
-  "additionalIdentifiers" : [ [ "/properties/Arn" ] ],
-  "createOnlyProperties" : [ "/properties/AwsAccountId", "/properties/AgentId", "/properties/AgentLifecycle" ],
-  "writeOnlyProperties" : [ "/properties/CustomPromptInput" ],
-  "required" : [ "AwsAccountId", "AgentId", "Name" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/AgentStatus", "/properties/CreatedAt", "/properties/UpdatedAt", "/properties/Creator", "/properties/CustomPromptInterface", "/properties/ErrorMessage" ],
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "tagProperty" : "/properties/Tags",
-    "cloudFormationSystemTags" : false,
-    "permissions" : [ "quicksight:TagResource", "quicksight:UntagResource", "quicksight:ListTagsForResource" ]
+  "additionalIdentifiers": [
+    [
+      "/properties/Arn"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AwsAccountId",
+    "/properties/AgentId",
+    "/properties/AgentLifecycle"
+  ],
+  "definitions": {
+    "AgentTag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "CustomPromptInput": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "ExistingPrompt"
+          ]
+        },
+        {
+          "required": [
+            "NewPrompt"
+          ]
+        }
+      ],
+      "properties": {
+        "ExistingPrompt": {
+          "$ref": "#/definitions/CustomPromptProfile"
+        },
+        "NewPrompt": {
+          "$ref": "#/definitions/CustomPromptInputParameters"
+        }
+      },
+      "type": "object"
+    },
+    "CustomPromptInputParameters": {
+      "additionalProperties": false,
+      "properties": {
+        "CustomInstructions": {
+          "maxLength": 350000,
+          "minLength": 5,
+          "type": "string"
+        },
+        "Identity": {
+          "maxLength": 350000,
+          "minLength": 5,
+          "type": "string"
+        },
+        "OutputStyle": {
+          "maxLength": 350000,
+          "minLength": 5,
+          "type": "string"
+        },
+        "ResponseLength": {
+          "maxLength": 350000,
+          "minLength": 5,
+          "type": "string"
+        },
+        "Tone": {
+          "maxLength": 350000,
+          "minLength": 5,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CustomPromptInterface": {
+      "additionalProperties": false,
+      "properties": {
+        "CustomInstructions": {
+          "maxLength": 350000,
+          "minLength": 5,
+          "type": "string"
+        },
+        "Identity": {
+          "maxLength": 350000,
+          "minLength": 5,
+          "type": "string"
+        },
+        "ModelProfileId": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]{35}$",
+          "type": "string"
+        },
+        "OutputStyle": {
+          "maxLength": 350000,
+          "minLength": 5,
+          "type": "string"
+        },
+        "PromptSummary": {
+          "type": "string"
+        },
+        "QbsAwsAccountId": {
+          "maxLength": 15,
+          "minLength": 15,
+          "pattern": "^QBS[0-9]{12}$",
+          "type": "string"
+        },
+        "ResponseLength": {
+          "maxLength": 350000,
+          "minLength": 5,
+          "type": "string"
+        },
+        "SubscriptionId": {
+          "maxLength": 32,
+          "minLength": 32,
+          "pattern": "^[a-z0-9]+$",
+          "type": "string"
+        },
+        "Tone": {
+          "maxLength": 350000,
+          "minLength": 5,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CustomPromptProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "ModelProfileId": {
+          "maxLength": 36,
+          "type": "string"
+        },
+        "QbsAwsAccountId": {
+          "maxLength": 15,
+          "pattern": "^QBS[0-9]{12}$",
+          "type": "string"
+        },
+        "SubscriptionId": {
+          "maxLength": 32,
+          "type": "string"
+        }
+      },
+      "required": [
+        "ModelProfileId",
+        "SubscriptionId",
+        "QbsAwsAccountId"
+      ],
+      "type": "object"
+    }
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "quicksight:CreateAgent", "quicksight:DescribeAgent", "quicksight:TagResource", "quicksight:ListTagsForResource" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "quicksight:CreateAgent",
+        "quicksight:DescribeAgent",
+        "quicksight:TagResource",
+        "quicksight:ListTagsForResource"
+      ]
     },
-    "read" : {
-      "permissions" : [ "quicksight:DescribeAgent", "quicksight:DescribeAgentPermissions", "quicksight:ListTagsForResource" ]
+    "delete": {
+      "permissions": [
+        "quicksight:DeleteAgent",
+        "quicksight:DescribeAgent",
+        "quicksight:ListTagsForResource",
+        "quicksight:UntagResource"
+      ]
     },
-    "update" : {
-      "permissions" : [ "quicksight:UpdateAgent", "quicksight:DescribeAgent", "quicksight:DescribeAgentPermissions", "quicksight:UpdateAgentPermissions", "quicksight:TagResource", "quicksight:UntagResource", "quicksight:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "quicksight:DeleteAgent", "quicksight:DescribeAgent", "quicksight:ListTagsForResource", "quicksight:UntagResource" ]
-    },
-    "list" : {
-      "permissions" : [ "quicksight:ListAgents" ],
-      "handlerSchema" : {
-        "properties" : {
-          "AwsAccountId" : {
-            "$ref" : "resource-schema.json#/properties/AwsAccountId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "AwsAccountId": {
+            "$ref": "resource-schema.json#/properties/AwsAccountId"
           }
         },
-        "required" : [ "AwsAccountId" ]
-      }
+        "required": [
+          "AwsAccountId"
+        ]
+      },
+      "permissions": [
+        "quicksight:ListAgents"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "quicksight:DescribeAgent",
+        "quicksight:DescribeAgentPermissions",
+        "quicksight:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "quicksight:UpdateAgent",
+        "quicksight:DescribeAgent",
+        "quicksight:DescribeAgentPermissions",
+        "quicksight:UpdateAgentPermissions",
+        "quicksight:TagResource",
+        "quicksight:UntagResource",
+        "quicksight:ListTagsForResource"
+      ]
     }
   },
-  "properties" : {
-    "AwsAccountId" : {
-      "type" : "string",
-      "description" : "The ID of the Amazon Web Services account where the agent is being created.",
-      "pattern" : "^[0-9]{12}$",
-      "minLength" : 12,
-      "maxLength" : 12
-    },
-    "AgentId" : {
-      "type" : "string",
-      "description" : "The unique identifier for the agent.",
-      "pattern" : "^[0-9a-zA-Z-_.+]+$",
-      "minLength" : 1,
-      "maxLength" : 256
-    },
-    "Name" : {
-      "type" : "string",
-      "description" : "The display name of the agent.",
-      "minLength" : 1,
-      "maxLength" : 50
-    },
-    "Description" : {
-      "type" : "string",
-      "description" : "A description of the agent.",
-      "minLength" : 0,
-      "maxLength" : 1000
-    },
-    "IconId" : {
-      "type" : "string",
-      "description" : "The icon identifier for the agent.",
-      "minLength" : 1,
-      "maxLength" : 200
-    },
-    "StarterPrompts" : {
-      "type" : "array",
-      "description" : "A list of up to 3 starter prompts displayed to users.",
-      "items" : {
-        "type" : "string"
+  "primaryIdentifier": [
+    "/properties/AwsAccountId",
+    "/properties/AgentId"
+  ],
+  "properties": {
+    "ActionConnectors": {
+      "items": {
+        "type": "string"
       },
-      "maxItems" : 3
+      "maxItems": 10,
+      "type": "array"
     },
-    "WelcomeMessage" : {
-      "type" : "string",
-      "description" : "The welcome message displayed when a user opens the agent.",
-      "maxLength" : 300
+    "AgentId": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[0-9a-zA-Z-_.+]+$",
+      "type": "string"
     },
-    "AgentLifecycle" : {
-      "type" : "string",
-      "description" : "The lifecycle stage of the agent. PREVIEW or PUBLISHED.",
-      "enum" : [ "PREVIEW", "PUBLISHED" ]
+    "AgentLifecycle": {
+      "enum": [
+        "PREVIEW",
+        "PUBLISHED"
+      ],
+      "type": "string"
     },
-    "CustomPromptInput" : {
-      "$ref" : "#/definitions/CustomPromptInput"
+    "AgentStatus": {
+      "enum": [
+        "ACTIVE",
+        "CREATING",
+        "UPDATING",
+        "FAILED"
+      ],
+      "type": "string"
     },
-    "Spaces" : {
-      "type" : "array",
-      "description" : "A list of Space ARNs (max 10) attached to the agent.",
-      "items" : {
-        "type" : "string"
+    "Arn": {
+      "type": "string"
+    },
+    "AwsAccountId": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "^[0-9]{12}$",
+      "type": "string"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Creator": {
+      "type": "string"
+    },
+    "CustomPromptInput": {
+      "$ref": "#/definitions/CustomPromptInput"
+    },
+    "CustomPromptInterface": {
+      "$ref": "#/definitions/CustomPromptInterface"
+    },
+    "Description": {
+      "maxLength": 1000,
+      "minLength": 0,
+      "type": "string"
+    },
+    "ErrorMessage": {
+      "type": "string"
+    },
+    "IconId": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 50,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Spaces": {
+      "items": {
+        "type": "string"
       },
-      "maxItems" : 10
+      "maxItems": 10,
+      "type": "array"
     },
-    "ActionConnectors" : {
-      "type" : "array",
-      "description" : "A list of ActionConnector ARNs (max 10) attached to the agent.",
-      "items" : {
-        "type" : "string"
+    "StarterPrompts": {
+      "items": {
+        "type": "string"
       },
-      "maxItems" : 10
+      "maxItems": 3,
+      "type": "array"
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "A list of key-value pairs to associate with the agent resource.",
-      "items" : {
-        "$ref" : "#/definitions/AgentTag"
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/AgentTag"
       },
-      "maxItems" : 200
+      "maxItems": 200,
+      "type": "array"
     },
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the agent."
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
     },
-    "AgentStatus" : {
-      "type" : "string",
-      "description" : "The current status of the agent. One of ACTIVE, CREATING, UPDATING, or FAILED.",
-      "enum" : [ "ACTIVE", "CREATING", "UPDATING", "FAILED" ]
-    },
-    "CreatedAt" : {
-      "type" : "string",
-      "description" : "The date and time the agent was created.",
-      "format" : "date-time"
-    },
-    "UpdatedAt" : {
-      "type" : "string",
-      "description" : "The date and time the agent was last updated.",
-      "format" : "date-time"
-    },
-    "Creator" : {
-      "type" : "string",
-      "description" : "The ARN of the user who created the agent."
-    },
-    "CustomPromptInterface" : {
-      "$ref" : "#/definitions/CustomPromptInterface"
-    },
-    "ErrorMessage" : {
-      "type" : "string",
-      "description" : "The error message if the agent is in FAILED status."
+    "WelcomeMessage": {
+      "maxLength": 300,
+      "type": "string"
     }
   },
-  "definitions" : {
-    "CustomPromptInput" : {
-      "type" : "object",
-      "description" : "Custom prompt configuration. Specify either ExistingPrompt or NewPrompt.",
-      "additionalProperties" : false,
-      "properties" : {
-        "ExistingPrompt" : {
-          "$ref" : "#/definitions/CustomPromptProfile"
-        },
-        "NewPrompt" : {
-          "$ref" : "#/definitions/CustomPromptInputParameters"
-        }
-      },
-      "oneOf" : [ {
-        "required" : [ "ExistingPrompt" ]
-      }, {
-        "required" : [ "NewPrompt" ]
-      } ]
-    },
-    "CustomPromptProfile" : {
-      "type" : "object",
-      "description" : "Reference to an existing custom prompt profile.",
-      "additionalProperties" : false,
-      "properties" : {
-        "ModelProfileId" : {
-          "type" : "string",
-          "description" : "The identifier of the model profile.",
-          "maxLength" : 36
-        },
-        "SubscriptionId" : {
-          "type" : "string",
-          "description" : "The subscription identifier.",
-          "maxLength" : 32
-        },
-        "QbsAwsAccountId" : {
-          "type" : "string",
-          "description" : "The QBS AWS account identifier.",
-          "pattern" : "^QBS[0-9]{12}$",
-          "maxLength" : 15
-        }
-      },
-      "required" : [ "ModelProfileId", "SubscriptionId", "QbsAwsAccountId" ]
-    },
-    "CustomPromptInputParameters" : {
-      "type" : "object",
-      "description" : "Parameters for creating a new custom prompt configuration.",
-      "additionalProperties" : false,
-      "properties" : {
-        "ResponseLength" : {
-          "type" : "string",
-          "description" : "The desired response length for the agent.",
-          "minLength" : 5,
-          "maxLength" : 350000
-        },
-        "OutputStyle" : {
-          "type" : "string",
-          "description" : "The output style for the agent responses.",
-          "minLength" : 5,
-          "maxLength" : 350000
-        },
-        "Identity" : {
-          "type" : "string",
-          "description" : "The identity or persona of the agent.",
-          "minLength" : 5,
-          "maxLength" : 350000
-        },
-        "Tone" : {
-          "type" : "string",
-          "description" : "The tone used in agent responses.",
-          "minLength" : 5,
-          "maxLength" : 350000
-        },
-        "CustomInstructions" : {
-          "type" : "string",
-          "description" : "Custom instructions for the agent behavior.",
-          "minLength" : 5,
-          "maxLength" : 350000
-        }
-      }
-    },
-    "AgentTag" : {
-      "type" : "object",
-      "description" : "A key-value pair to associate with the agent resource.",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag.",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag.",
-          "minLength" : 0,
-          "maxLength" : 256
-        }
-      },
-      "required" : [ "Key", "Value" ]
-    },
-    "CustomPromptInterface" : {
-      "type" : "object",
-      "description" : "Read-only view of the resolved custom prompt interface for the agent.",
-      "additionalProperties" : false,
-      "properties" : {
-        "ModelProfileId" : {
-          "type" : "string",
-          "description" : "The identifier of the model profile.",
-          "minLength" : 36,
-          "maxLength" : 36,
-          "pattern" : "^[a-zA-Z0-9][a-zA-Z0-9-]{35}$"
-        },
-        "SubscriptionId" : {
-          "type" : "string",
-          "description" : "The subscription identifier.",
-          "minLength" : 32,
-          "maxLength" : 32,
-          "pattern" : "^[a-z0-9]+$"
-        },
-        "QbsAwsAccountId" : {
-          "type" : "string",
-          "description" : "The QBS AWS account identifier.",
-          "minLength" : 15,
-          "maxLength" : 15,
-          "pattern" : "^QBS[0-9]{12}$"
-        },
-        "ResponseLength" : {
-          "type" : "string",
-          "description" : "The desired response length for the agent.",
-          "minLength" : 5,
-          "maxLength" : 350000
-        },
-        "OutputStyle" : {
-          "type" : "string",
-          "description" : "The output style for the agent responses.",
-          "minLength" : 5,
-          "maxLength" : 350000
-        },
-        "Identity" : {
-          "type" : "string",
-          "description" : "The identity or persona of the agent.",
-          "minLength" : 5,
-          "maxLength" : 350000
-        },
-        "Tone" : {
-          "type" : "string",
-          "description" : "The tone used in agent responses.",
-          "minLength" : 5,
-          "maxLength" : 350000
-        },
-        "CustomInstructions" : {
-          "type" : "string",
-          "description" : "Custom instructions for the agent behavior.",
-          "minLength" : 5,
-          "maxLength" : 350000
-        },
-        "PromptSummary" : {
-          "type" : "string",
-          "description" : "A summary of the resolved prompt."
-        }
-      }
-    }
-  }
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/AgentStatus",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt",
+    "/properties/Creator",
+    "/properties/CustomPromptInterface",
+    "/properties/ErrorMessage"
+  ],
+  "required": [
+    "AwsAccountId",
+    "AgentId",
+    "Name"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "quicksight:TagResource",
+      "quicksight:UntagResource",
+      "quicksight:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::QuickSight::Agent",
+  "writeOnlyProperties": [
+    "/properties/CustomPromptInput"
+  ]
 }

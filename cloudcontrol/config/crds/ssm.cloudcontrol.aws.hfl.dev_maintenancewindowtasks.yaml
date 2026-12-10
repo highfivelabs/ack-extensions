@@ -49,12 +49,8 @@ spec:
           spec:
             properties:
               cutoffBehavior:
-                description: The specification for whether tasks should continue to
-                  run after the cutoff time specified in the maintenance windows is
-                  reached.
                 type: string
               description:
-                description: A description of the task.
                 type: string
               loggingInfo:
                 properties:
@@ -69,25 +65,14 @@ spec:
                 - s3Bucket
                 type: object
               maxConcurrency:
-                description: The maximum number of targets this task can be run for,
-                  in parallel.
                 type: string
               maxErrors:
-                description: The maximum number of errors allowed before this task
-                  stops being scheduled.
                 type: string
               name:
-                description: The task name.
                 type: string
               priority:
-                description: The priority of the task in the maintenance window. The
-                  lower the number, the higher the priority. Tasks that have the same
-                  priority are scheduled in parallel.
                 type: integer
               serviceRoleArn:
-                description: The Amazon Resource Name (ARN) of the IAM service role
-                  for AWS Systems Manager to assume when running a maintenance window
-                  task.
                 type: string
               serviceRoleRef:
                 description: 'A reference to a Role (iam.services.k8s.aws) whose status.ackResourceMetadata.arn
@@ -106,7 +91,6 @@ spec:
                     type: object
                 type: object
               targets:
-                description: The targets (either instances or window target ids).
                 items:
                   properties:
                     key:
@@ -121,7 +105,6 @@ spec:
                   type: object
                 type: array
               taskArn:
-                description: The resource that the task uses during execution.
                 type: string
               taskInvocationParameters:
                 properties:
@@ -147,12 +130,8 @@ spec:
                       cloudWatchOutputConfig:
                         properties:
                           cloudWatchLogGroupName:
-                            description: The name of the CloudWatch log group where
-                              you want to send command output.
                             type: string
                           cloudWatchOutputEnabled:
-                            description: Enables Systems Manager to send command output
-                              to CloudWatch Logs.
                             type: boolean
                         type: object
                       comment:
@@ -197,7 +176,6 @@ spec:
                     type: object
                 type: object
               taskParameters:
-                description: The parameters to pass to the task when it runs.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               taskRef:
@@ -217,14 +195,12 @@ spec:
                     type: object
                 type: object
               taskType:
-                description: The type of task.
                 type: string
                 x-kubernetes-validations:
                 - message: 'taskType is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               windowId:
-                description: The ID of the maintenance window where the task is registered.
                 type: string
                 x-kubernetes-validations:
                 - message: 'windowId is create-only (CloudFormation createOnlyProperties):
@@ -342,7 +318,6 @@ spec:
                   type: object
                 type: array
               windowTaskId:
-                description: Unique identifier of the maintenance window task.
                 type: string
             type: object
         required:

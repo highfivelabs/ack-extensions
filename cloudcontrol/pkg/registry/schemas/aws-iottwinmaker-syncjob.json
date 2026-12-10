@@ -1,104 +1,137 @@
 {
-  "typeName" : "AWS::IoTTwinMaker::SyncJob",
-  "description" : "Resource schema for AWS::IoTTwinMaker::SyncJob",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-iottwinmaker",
-  "definitions" : {
-    "DateTimeFormat" : {
-      "type" : "string",
-      "format" : "date-time"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/WorkspaceId",
+    "/properties/SyncSource",
+    "/properties/SyncRole",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "DateTimeFormat": {
+      "format": "date-time",
+      "type": "string"
     }
   },
-  "properties" : {
-    "WorkspaceId" : {
-      "description" : "The ID of the workspace.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128,
-      "pattern" : "[a-zA-Z_0-9][a-zA-Z_\\-0-9]*[a-zA-Z0-9]+"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iam:PassRole",
+        "iottwinmaker:CreateSyncJob",
+        "iottwinmaker:GetSyncJob",
+        "iottwinmaker:GetWorkspace",
+        "iottwinmaker:ListTagsForResource",
+        "iottwinmaker:TagResource"
+      ]
     },
-    "SyncSource" : {
-      "description" : "The source of the SyncJob.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128
+    "delete": {
+      "permissions": [
+        "iottwinmaker:DeleteSyncJob",
+        "iottwinmaker:GetSyncJob",
+        "iottwinmaker:GetWorkspace"
+      ]
     },
-    "SyncRole" : {
-      "description" : "The IAM Role that execute SyncJob.",
-      "type" : "string",
-      "minLength" : 20,
-      "maxLength" : 2048,
-      "pattern" : "arn:((aws)|(aws-cn)|(aws-us-gov)):iam::[0-9]{12}:role/.*"
-    },
-    "CreationDateTime" : {
-      "description" : "The date and time when the sync job was created.",
-      "$ref" : "#/definitions/DateTimeFormat"
-    },
-    "UpdateDateTime" : {
-      "description" : "The date and time when the sync job was updated.",
-      "$ref" : "#/definitions/DateTimeFormat"
-    },
-    "Arn" : {
-      "description" : "The ARN of the SyncJob.",
-      "type" : "string",
-      "minLength" : 20,
-      "maxLength" : 2048,
-      "pattern" : "arn:((aws)|(aws-cn)|(aws-us-gov)):iottwinmaker:[a-z0-9-]+:[0-9]{12}:[\\/a-zA-Z0-9_\\-\\.:]+"
-    },
-    "State" : {
-      "description" : "The state of SyncJob.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128,
-      "pattern" : "[a-zA-Z_\\-0-9]+"
-    },
-    "Tags" : {
-      "type" : "object",
-      "description" : "A key-value pair to associate with a resource.",
-      "patternProperties" : {
-        "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 256
-        }
-      },
-      "additionalProperties" : false
-    }
-  },
-  "additionalProperties" : false,
-  "required" : [ "WorkspaceId", "SyncSource", "SyncRole" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CreationDateTime", "/properties/UpdateDateTime", "/properties/State" ],
-  "createOnlyProperties" : [ "/properties/WorkspaceId", "/properties/SyncSource", "/properties/SyncRole", "/properties/Tags" ],
-  "primaryIdentifier" : [ "/properties/WorkspaceId", "/properties/SyncSource" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iottwinmaker:TagResource", "iottwinmaker:UntagResource", "iottwinmaker:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iam:PassRole", "iottwinmaker:CreateSyncJob", "iottwinmaker:GetSyncJob", "iottwinmaker:GetWorkspace", "iottwinmaker:ListTagsForResource", "iottwinmaker:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "iottwinmaker:GetSyncJob", "iottwinmaker:GetWorkspace", "iottwinmaker:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "iottwinmaker:DeleteSyncJob", "iottwinmaker:GetSyncJob", "iottwinmaker:GetWorkspace" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "WorkspaceId" : {
-            "type" : "string",
-            "$ref" : "resource-schema.json#/properties/WorkspaceId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "WorkspaceId": {
+            "$ref": "resource-schema.json#/properties/WorkspaceId",
+            "type": "string"
           }
         },
-        "required" : [ "WorkspaceId" ]
+        "required": [
+          "WorkspaceId"
+        ]
       },
-      "permissions" : [ "iottwinmaker:GetWorkspace", "iottwinmaker:ListSyncJobs", "iottwinmaker:ListTagsForResource" ]
+      "permissions": [
+        "iottwinmaker:GetWorkspace",
+        "iottwinmaker:ListSyncJobs",
+        "iottwinmaker:ListTagsForResource"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "iottwinmaker:GetSyncJob",
+        "iottwinmaker:GetWorkspace",
+        "iottwinmaker:ListTagsForResource"
+      ]
     }
   },
-  "replacementStrategy" : "delete_then_create"
+  "primaryIdentifier": [
+    "/properties/WorkspaceId",
+    "/properties/SyncSource"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "arn:((aws)|(aws-cn)|(aws-us-gov)):iottwinmaker:[a-z0-9-]+:[0-9]{12}:[\\/a-zA-Z0-9_\\-\\.:]+",
+      "type": "string"
+    },
+    "CreationDateTime": {
+      "$ref": "#/definitions/DateTimeFormat"
+    },
+    "State": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "[a-zA-Z_\\-0-9]+",
+      "type": "string"
+    },
+    "SyncRole": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "arn:((aws)|(aws-cn)|(aws-us-gov)):iam::[0-9]{12}:role/.*",
+      "type": "string"
+    },
+    "SyncSource": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Tags": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UpdateDateTime": {
+      "$ref": "#/definitions/DateTimeFormat"
+    },
+    "WorkspaceId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "[a-zA-Z_0-9][a-zA-Z_\\-0-9]*[a-zA-Z0-9]+",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CreationDateTime",
+    "/properties/UpdateDateTime",
+    "/properties/State"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "WorkspaceId",
+    "SyncSource",
+    "SyncRole"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-iottwinmaker",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "iottwinmaker:TagResource",
+      "iottwinmaker:UntagResource",
+      "iottwinmaker:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
+  },
+  "typeName": "AWS::IoTTwinMaker::SyncJob"
 }

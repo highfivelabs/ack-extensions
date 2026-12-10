@@ -1,176 +1,240 @@
 {
-  "typeName" : "AWS::AppStream::ImageBuilder",
-  "description" : "Resource Type definition for AWS::AppStream::ImageBuilder",
-  "additionalProperties" : false,
-  "properties" : {
-    "Name" : {
-      "type" : "string"
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "ImageName"
+      ]
     },
-    "InstanceType" : {
-      "type" : "string"
+    {
+      "required": [
+        "ImageArn"
+      ]
+    }
+  ],
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "AccessEndpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "EndpointType": {
+          "type": "string"
+        },
+        "VpceId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "EndpointType",
+        "VpceId"
+      ],
+      "type": "object"
     },
-    "Description" : {
-      "type" : "string"
+    "DomainJoinInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "DirectoryName": {
+          "type": "string"
+        },
+        "OrganizationalUnitDistinguishedName": {
+          "type": "string"
+        }
+      },
+      "type": "object"
     },
-    "DisplayName" : {
-      "type" : "string"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     },
-    "ImageArn" : {
-      "type" : "string"
+    "VolumeConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "VolumeSizeInGb": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
     },
-    "ImageName" : {
-      "type" : "string"
-    },
-    "IamRoleArn" : {
-      "type" : "string"
-    },
-    "EnableDefaultInternetAccess" : {
-      "type" : "boolean"
-    },
-    "AppstreamAgentVersion" : {
-      "type" : "string"
-    },
-    "VpcConfig" : {
-      "$ref" : "#/definitions/VpcConfig"
-    },
-    "DomainJoinInfo" : {
-      "$ref" : "#/definitions/DomainJoinInfo"
-    },
-    "AccessEndpoints" : {
-      "type" : "array",
-      "uniqueItems" : false,
-      "items" : {
-        "$ref" : "#/definitions/AccessEndpoint"
-      }
-    },
-    "Tags" : {
-      "type" : "array",
-      "uniqueItems" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "StreamingUrl" : {
-      "type" : "string"
-    },
-    "SoftwaresToInstall" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "SoftwaresToUninstall" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "RootVolumeConfig" : {
-      "$ref" : "#/definitions/VolumeConfig"
-    },
-    "DisableIMDSV1" : {
-      "type" : "boolean"
+    "VpcConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "SecurityGroupIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "SubnetIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "type": "object"
     }
   },
-  "definitions" : {
-    "VpcConfig" : {
-      "type" : "object",
-      "properties" : {
-        "SubnetIds" : {
-          "type" : "array",
-          "uniqueItems" : false,
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "SecurityGroupIds" : {
-          "type" : "array",
-          "uniqueItems" : false,
-          "items" : {
-            "type" : "string"
-          }
-        }
-      },
-      "additionalProperties" : false
+  "handlers": {
+    "create": {
+      "permissions": [
+        "appstream:CreateImageBuilder",
+        "appstream:CreateImageBuilderStreamingURL",
+        "appstream:CreateStreamingURL",
+        "appstream:DeleteImageBuilder",
+        "appstream:DescribeImageBuilders",
+        "appstream:StartImageBuilder",
+        "appstream:StopImageBuilder",
+        "appstream:TagResource",
+        "iam:CreateServiceLinkedRole",
+        "iam:DeleteServiceLinkedRole",
+        "iam:GetServiceLinkedRoleDeletionStatus",
+        "iam:PassRole"
+      ]
     },
-    "DomainJoinInfo" : {
-      "type" : "object",
-      "properties" : {
-        "DirectoryName" : {
-          "type" : "string"
-        },
-        "OrganizationalUnitDistinguishedName" : {
-          "type" : "string"
-        }
-      },
-      "additionalProperties" : false
+    "delete": {
+      "permissions": [
+        "appstream:DeleteImageBuilder",
+        "appstream:DescribeImageBuilders",
+        "appstream:ListTagsForResource",
+        "appstream:StartImageBuilder",
+        "appstream:StopImageBuilder",
+        "iam:CreateServiceLinkedRole",
+        "iam:DeleteServiceLinkedRole",
+        "iam:GetServiceLinkedRoleDeletionStatus"
+      ]
     },
-    "AccessEndpoint" : {
-      "type" : "object",
-      "properties" : {
-        "EndpointType" : {
-          "type" : "string"
-        },
-        "VpceId" : {
-          "type" : "string"
-        }
-      },
-      "additionalProperties" : false,
-      "required" : [ "EndpointType", "VpceId" ]
+    "list": {
+      "permissions": [
+        "appstream:DescribeImageBuilders",
+        "appstream:ListTagsForResource",
+        "iam:CreateServiceLinkedRole",
+        "iam:DeleteServiceLinkedRole",
+        "iam:GetServiceLinkedRoleDeletionStatus"
+      ]
     },
-    "VolumeConfig" : {
-      "type" : "object",
-      "properties" : {
-        "VolumeSizeInGb" : {
-          "type" : "integer"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Value" : {
-          "type" : "string"
-        },
-        "Key" : {
-          "type" : "string"
-        }
-      },
-      "required" : [ "Value", "Key" ]
+    "read": {
+      "permissions": [
+        "appstream:CreateImageBuilderStreamingURL",
+        "appstream:DescribeImageBuilders",
+        "appstream:ListTagsForResource",
+        "iam:CreateServiceLinkedRole",
+        "iam:DeleteServiceLinkedRole",
+        "iam:GetServiceLinkedRoleDeletionStatus"
+      ]
     }
   },
-  "required" : [ "Name", "InstanceType" ],
-  "primaryIdentifier" : [ "/properties/Name" ],
-  "readOnlyProperties" : [ "/properties/StreamingUrl" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "writeOnlyProperties" : [ "/properties/SoftwaresToInstall", "/properties/SoftwaresToUninstall", "/properties/ImageName" ],
-  "anyOf" : [ {
-    "required" : [ "ImageName" ]
-  }, {
-    "required" : [ "ImageArn" ]
-  } ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "appstream:ListTagsForResource", "appstream:TagResource", "appstream:UntagResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "appstream:CreateImageBuilder", "appstream:CreateImageBuilderStreamingURL", "appstream:CreateStreamingURL", "appstream:DeleteImageBuilder", "appstream:DescribeImageBuilders", "appstream:StartImageBuilder", "appstream:StopImageBuilder", "appstream:TagResource", "iam:CreateServiceLinkedRole", "iam:DeleteServiceLinkedRole", "iam:GetServiceLinkedRoleDeletionStatus", "iam:PassRole" ]
+  "primaryIdentifier": [
+    "/properties/Name"
+  ],
+  "properties": {
+    "AccessEndpoints": {
+      "items": {
+        "$ref": "#/definitions/AccessEndpoint"
+      },
+      "type": "array",
+      "uniqueItems": false
     },
-    "read" : {
-      "permissions" : [ "appstream:CreateImageBuilderStreamingURL", "appstream:DescribeImageBuilders", "appstream:ListTagsForResource", "iam:CreateServiceLinkedRole", "iam:DeleteServiceLinkedRole", "iam:GetServiceLinkedRoleDeletionStatus" ]
+    "AppstreamAgentVersion": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "appstream:DeleteImageBuilder", "appstream:DescribeImageBuilders", "appstream:ListTagsForResource", "appstream:StartImageBuilder", "appstream:StopImageBuilder", "iam:CreateServiceLinkedRole", "iam:DeleteServiceLinkedRole", "iam:GetServiceLinkedRoleDeletionStatus" ]
+    "Description": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "appstream:DescribeImageBuilders", "appstream:ListTagsForResource", "iam:CreateServiceLinkedRole", "iam:DeleteServiceLinkedRole", "iam:GetServiceLinkedRoleDeletionStatus" ]
+    "DisableIMDSV1": {
+      "type": "boolean"
+    },
+    "DisplayName": {
+      "type": "string"
+    },
+    "DomainJoinInfo": {
+      "$ref": "#/definitions/DomainJoinInfo"
+    },
+    "EnableDefaultInternetAccess": {
+      "type": "boolean"
+    },
+    "IamRoleArn": {
+      "type": "string"
+    },
+    "ImageArn": {
+      "type": "string"
+    },
+    "ImageName": {
+      "type": "string"
+    },
+    "InstanceType": {
+      "type": "string"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "RootVolumeConfig": {
+      "$ref": "#/definitions/VolumeConfig"
+    },
+    "SoftwaresToInstall": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "SoftwaresToUninstall": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "StreamingUrl": {
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "VpcConfig": {
+      "$ref": "#/definitions/VpcConfig"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/StreamingUrl"
+  ],
+  "required": [
+    "Name",
+    "InstanceType"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "appstream:ListTagsForResource",
+      "appstream:TagResource",
+      "appstream:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
+  },
+  "typeName": "AWS::AppStream::ImageBuilder",
+  "writeOnlyProperties": [
+    "/properties/SoftwaresToInstall",
+    "/properties/SoftwaresToUninstall",
+    "/properties/ImageName"
+  ]
 }

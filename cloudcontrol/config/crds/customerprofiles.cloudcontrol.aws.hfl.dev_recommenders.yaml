@@ -49,13 +49,10 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the recommender.
                 maxLength: 1000
                 minLength: 1
                 type: string
               domainName:
-                description: The name of the domain for which the recommender will
-                  be created
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -64,25 +61,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               recommenderConfig:
-                description: Configuration for the recommender
                 properties:
                   eventsConfig:
-                    description: Configuration for events used in the recommender
                     properties:
                       eventParametersList:
-                        description: List of event parameters with their value thresholds
                         items:
-                          description: Event parameters with type and value threshold
                           properties:
                             eventType:
-                              description: The type of event
                               maxLength: 255
                               minLength: 1
                               type: string
                             eventValueThreshold:
-                              description: The threshold of the event type. Only events
-                                with a value greater or equal to this threshold will
-                                be considered for solution creation.
                               type: number
                           required:
                           - eventType
@@ -95,7 +84,6 @@ spec:
                     type: object
                 type: object
               recommenderName:
-                description: The name of the recommender
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -104,7 +92,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               recommenderRecipeName:
-                description: The name of the recommender recipe.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -113,8 +100,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags used to organize, track, or control access for
-                  this resource.
                 items:
                   properties:
                     key:
@@ -215,65 +200,45 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp of when the recommender was created.
                 type: string
               failureReason:
-                description: The reason for recommender failure.
                 type: string
               lastUpdatedAt:
-                description: The timestamp of when the recommender was last updated.
                 type: string
               latestRecommenderUpdate:
-                description: Information about the latest recommender update
                 properties:
                   creationDateTime:
-                    description: The timestamp of when the update was created
                     type: string
                   failureReason:
-                    description: The reason for update failure
                     type: string
                   lastUpdatedDateTime:
-                    description: The timestamp of when the update was last modified
                     type: string
                   recommenderConfig:
-                    description: Configuration for the recommender
                     properties:
                       eventsConfig:
-                        description: Configuration for events used in the recommender
                         properties:
                           eventParametersList:
-                            description: List of event parameters with their value
-                              thresholds
                             items:
-                              description: Event parameters with type and value threshold
                               properties:
                                 eventType:
-                                  description: The type of event
                                   type: string
                                 eventValueThreshold:
-                                  description: The threshold of the event type. Only
-                                    events with a value greater or equal to this threshold
-                                    will be considered for solution creation.
                                   type: number
                               type: object
                             type: array
                         type: object
                     type: object
                   status:
-                    description: The status of the recommender
                     type: string
                 type: object
               recommenderArn:
-                description: The Amazon Resource Name (ARN) of the recommender.
                 type: string
               status:
-                description: The status of the recommender
                 type: string
               trainingMetrics:
                 items:
                   properties:
                     metrics:
-                      description: Training metrics by type
                       properties:
                         coverage:
                           type: number
@@ -289,7 +254,6 @@ spec:
                           type: number
                       type: object
                     time:
-                      description: Timestamp of the training metrics
                       type: string
                   type: object
                 type: array

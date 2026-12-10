@@ -63,12 +63,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the delegation set.
                 type: string
               callerReference:
-                description: A unique string that identifies the request and allows
-                  retrying failed CreateReusableDelegationSet requests without risk
-                  of executing the operation twice.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -122,12 +118,8 @@ spec:
                   type: object
                 type: array
               id:
-                description: The ID that Amazon Route 53 assigns to a reusable delegation
-                  set.
                 type: string
               nameServers:
-                description: A list of the authoritative name servers for the delegation
-                  set.
                 items:
                   type: string
                 type: array

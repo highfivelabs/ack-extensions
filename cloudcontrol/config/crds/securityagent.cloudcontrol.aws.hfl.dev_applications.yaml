@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               defaultKmsKeyId:
-                description: Identifier of a KMS key. Can be a key ID, key ARN, alias
-                  name, or alias ARN.
                 maxLength: 2048
                 minLength: 0
                 type: string
@@ -75,17 +73,13 @@ spec:
               roleArn:
                 type: string
               tags:
-                description: Tags for the application
                 items:
-                  description: A key-value pair to associate with a resource
                   properties:
                     key:
-                      description: The key name of the tag
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag
                       maxLength: 256
                       minLength: 0
                       type: string

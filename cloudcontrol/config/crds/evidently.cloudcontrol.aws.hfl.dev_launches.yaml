@@ -54,15 +54,10 @@ spec:
               executionStatus:
                 properties:
                   desiredState:
-                    description: Provide CANCELLED or COMPLETED as the launch desired
-                      state. Defaults to Completed if not provided.
                     type: string
                   reason:
-                    description: Provide a reason for stopping the launch. Defaults
-                      to empty if not provided.
                     type: string
                   status:
-                    description: Provide START or STOP action to apply on a launch
                     type: string
                 required:
                 - status
@@ -94,13 +89,8 @@ spec:
                 items:
                   properties:
                     entityIdKey:
-                      description: The JSON path to reference the entity id in the
-                        event.
                       type: string
                     eventPattern:
-                      description: Event patterns have the same structure as the events
-                        they match. Rules use event patterns to select events. An
-                        event pattern either matches an event or it doesn't.
                       type: string
                     metricName:
                       maxLength: 255
@@ -111,8 +101,6 @@ spec:
                       minLength: 1
                       type: string
                     valueKey:
-                      description: The JSON path to reference the numerical metric
-                        value in the event.
                       type: string
                   required:
                   - entityIdKey
@@ -198,25 +186,13 @@ spec:
                 minItems: 1
                 type: array
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string

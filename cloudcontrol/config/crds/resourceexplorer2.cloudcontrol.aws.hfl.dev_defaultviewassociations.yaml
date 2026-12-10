@@ -70,8 +70,6 @@ spec:
                 - region
                 type: object
               associatedAwsPrincipal:
-                description: The AWS principal that the default view is associated
-                  with, used as the unique identifier for this resource.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

@@ -1,718 +1,803 @@
 {
-  "typeName" : "AWS::DevOpsAgent::Association",
-  "description" : "Resource Type definition for AWS::DevOpsAgent::Association defining how the AgentSpace interacts with external services like GitHub, Slack, AWS accounts, and others.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "AssociationId" : {
-      "description" : "The unique identifier of the association",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "ServiceId" : {
-      "description" : "The identifier for the associated service. For SourceAws and Aws configurations, this must be 'aws'. For all other service types, this is a UUID generated from the RegisterService command",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "AgentSpaceId" : {
-      "description" : "The unique identifier of the AgentSpace",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "ServiceConfiguration" : {
-      "description" : "The configuration that directs how AgentSpace interacts with the given service",
-      "type" : "object",
-      "oneOf" : [ {
-        "properties" : {
-          "SourceAws" : {
-            "$ref" : "#/definitions/SourceAwsConfiguration"
-          }
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AgentSpaceId"
+  ],
+  "definitions": {
+    "AWSConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AccountId": {
+          "pattern": "\\d{12}",
+          "type": "string"
         },
-        "required" : [ "SourceAws" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "Aws" : {
-            "$ref" : "#/definitions/AWSConfiguration"
-          }
+        "AccountType": {
+          "enum": [
+            "monitor"
+          ],
+          "type": "string"
         },
-        "required" : [ "Aws" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "GitHub" : {
-            "$ref" : "#/definitions/GitHubConfiguration"
-          }
+        "AgentElevatedRoleArn": {
+          "type": "string"
         },
-        "required" : [ "GitHub" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "Slack" : {
-            "$ref" : "#/definitions/SlackConfiguration"
-          }
+        "AssumableRoleArn": {
+          "type": "string"
         },
-        "required" : [ "Slack" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "Dynatrace" : {
-            "$ref" : "#/definitions/DynatraceConfiguration"
-          }
+        "Resources": {
+          "$ref": "#/definitions/AWSResourceList"
         },
-        "required" : [ "Dynatrace" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "ServiceNow" : {
-            "$ref" : "#/definitions/ServiceNowConfiguration"
-          }
-        },
-        "required" : [ "ServiceNow" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "MCPServer" : {
-            "$ref" : "#/definitions/MCPServerConfiguration"
-          }
-        },
-        "required" : [ "MCPServer" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "GitLab" : {
-            "$ref" : "#/definitions/GitLabConfiguration"
-          }
-        },
-        "required" : [ "GitLab" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "MCPServerDatadog" : {
-            "$ref" : "#/definitions/MCPServerDatadogConfiguration"
-          }
-        },
-        "required" : [ "MCPServerDatadog" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "MCPServerSplunk" : {
-            "$ref" : "#/definitions/MCPServerSplunkConfiguration"
-          }
-        },
-        "required" : [ "MCPServerSplunk" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "MCPServerNewRelic" : {
-            "$ref" : "#/definitions/MCPServerNewRelicConfiguration"
-          }
-        },
-        "required" : [ "MCPServerNewRelic" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "MCPServerGrafana" : {
-            "$ref" : "#/definitions/MCPServerGrafanaConfiguration"
-          }
-        },
-        "required" : [ "MCPServerGrafana" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "PagerDuty" : {
-            "$ref" : "#/definitions/PagerDutyConfiguration"
-          }
-        },
-        "required" : [ "PagerDuty" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "EventChannel" : {
-            "$ref" : "#/definitions/EventChannelConfiguration"
-          }
-        },
-        "required" : [ "EventChannel" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "Azure" : {
-            "$ref" : "#/definitions/AzureConfiguration"
-          }
-        },
-        "required" : [ "Azure" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "MCPServerSigV4" : {
-            "$ref" : "#/definitions/MCPServerSigV4Configuration"
-          }
-        },
-        "required" : [ "MCPServerSigV4" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "SourceAwsConfiguration" : {
-      "description" : "AWS association for 'source' account",
-      "type" : "object",
-      "properties" : {
-        "AccountId" : {
-          "description" : "AWS Account Id corresponding to provided resources",
-          "type" : "string",
-          "pattern" : "\\d{12}"
-        },
-        "AccountType" : {
-          "description" : "Account Type 'source' for DevOpsAgent monitoring",
-          "type" : "string",
-          "enum" : [ "source" ]
-        },
-        "AssumableRoleArn" : {
-          "description" : "Role ARN to be assumed by DevOpsAgent to operate on behalf of customer",
-          "type" : "string"
-        },
-        "AgentElevatedRoleArn" : {
-          "description" : "The IAM role that AWS DevOps Agent assumes to perform elevated directed actions in this AWS account. Elevated actions also require ElevatedActionsEnabled to be set in the Preferences of the AgentSpace. When not provided, only non-elevated directed actions are available. Removing this property from the template clears the role on update. Setting this role is subject to the same iam:PassRole requirement as AssumableRoleArn.",
-          "type" : "string"
-        },
-        "Resources" : {
-          "$ref" : "#/definitions/AWSResourceList"
-        },
-        "Tags" : {
-          "$ref" : "#/definitions/AWSTagList"
+        "Tags": {
+          "$ref": "#/definitions/AWSTagList"
         }
       },
-      "required" : [ "AccountId", "AccountType", "AssumableRoleArn" ],
-      "additionalProperties" : false
+      "required": [
+        "AccountId",
+        "AccountType",
+        "AssumableRoleArn"
+      ],
+      "type": "object"
     },
-    "AWSConfiguration" : {
-      "description" : "AWS association for 'monitor' account",
-      "type" : "object",
-      "properties" : {
-        "AccountId" : {
-          "description" : "AWS Account Id corresponding to provided resources",
-          "type" : "string",
-          "pattern" : "\\d{12}"
+    "AWSResource": {
+      "additionalProperties": false,
+      "properties": {
+        "ResourceArn": {
+          "type": "string"
         },
-        "AccountType" : {
-          "description" : "Account Type 'monitor' for DevOpsAgent monitoring",
-          "type" : "string",
-          "enum" : [ "monitor" ]
+        "ResourceMetadata": {
+          "type": "object"
         },
-        "AssumableRoleArn" : {
-          "description" : "Role ARN to be assumed by DevOpsAgent to operate on behalf of customer",
-          "type" : "string"
-        },
-        "AgentElevatedRoleArn" : {
-          "description" : "The IAM role that AWS DevOps Agent assumes to perform elevated directed actions in this AWS account. Elevated actions also require ElevatedActionsEnabled to be set in the Preferences of the AgentSpace. When not provided, only non-elevated directed actions are available. Removing this property from the template clears the role on update. Setting this role is subject to the same iam:PassRole requirement as AssumableRoleArn.",
-          "type" : "string"
-        },
-        "Resources" : {
-          "$ref" : "#/definitions/AWSResourceList"
-        },
-        "Tags" : {
-          "$ref" : "#/definitions/AWSTagList"
+        "ResourceType": {
+          "enum": [
+            "AWS::CloudFormation::Stack",
+            "AWS::ECR::Repository",
+            "AWS::S3::Bucket",
+            "AWS::S3::Object"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "AccountId", "AccountType", "AssumableRoleArn" ],
-      "additionalProperties" : false
+      "required": [
+        "ResourceArn"
+      ],
+      "type": "object"
     },
-    "GitHubConfiguration" : {
-      "description" : "GitHub repository integration configuration",
-      "type" : "object",
-      "properties" : {
-        "RepoName" : {
-          "description" : "Associated Github repo name",
-          "type" : "string"
-        },
-        "RepoId" : {
-          "description" : "Associated Github repo ID",
-          "type" : "string"
-        },
-        "Owner" : {
-          "description" : "Repository owner",
-          "type" : "string"
-        },
-        "OwnerType" : {
-          "description" : "Type of repository owner",
-          "type" : "string",
-          "enum" : [ "organization", "user" ]
+    "AWSResourceList": {
+      "items": {
+        "$ref": "#/definitions/AWSResource"
+      },
+      "type": "array"
+    },
+    "AWSTagList": {
+      "items": {
+        "$ref": "#/definitions/KeyValuePair"
+      },
+      "type": "array"
+    },
+    "AgentSpaceId": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "AssociationId": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "AzureConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "SubscriptionId": {
+          "type": "string"
         }
       },
-      "required" : [ "RepoName", "RepoId", "Owner", "OwnerType" ],
-      "additionalProperties" : false
+      "required": [
+        "SubscriptionId"
+      ],
+      "type": "object"
     },
-    "SlackConfiguration" : {
-      "description" : "Slack workspace integration configuration",
-      "type" : "object",
-      "properties" : {
-        "WorkspaceId" : {
-          "description" : "Associated Slack workspace ID",
-          "type" : "string",
-          "pattern" : "^[TE][A-Z0-9]+$"
+    "DynatraceConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EnableWebhookUpdates": {
+          "type": "boolean"
         },
-        "WorkspaceName" : {
-          "description" : "Associated Slack workspace name",
-          "type" : "string"
+        "EnvId": {
+          "type": "string"
         },
-        "TransmissionTarget" : {
-          "$ref" : "#/definitions/SlackTransmissionTarget"
-        },
-        "Bidirectional" : {
-          "$ref" : "#/definitions/SlackBidirectionalConfiguration"
+        "Resources": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "WorkspaceId", "WorkspaceName", "TransmissionTarget" ],
-      "additionalProperties" : false
+      "required": [
+        "EnvId"
+      ],
+      "type": "object"
     },
-    "SlackBidirectionalConfiguration" : {
-      "description" : "Optional bidirectional communication configuration. Supply this configuration and set Enabled to true so you can interact with the agent directly from Slack",
-      "type" : "object",
-      "properties" : {
-        "RoleArn" : {
-          "description" : "IAM role ARN that AWS DevOps Agent assumes to exchange messages with your Slack workspace on behalf of this association",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 255,
-          "pattern" : "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$"
-        },
-        "Enabled" : {
-          "description" : "Whether bidirectional communication is enabled for this association. When set to true, you can mention the agent in a configured Slack channel and it responds in that channel. When omitted or set to false, the agent ignores mentions and only sends notifications",
-          "type" : "boolean"
+    "EventChannelConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EnableWebhookUpdates": {
+          "type": "boolean"
         }
       },
-      "required" : [ "RoleArn" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SlackTransmissionTarget" : {
-      "description" : "Transmission targets for agent notifications",
-      "type" : "object",
-      "properties" : {
-        "IncidentResponseTarget" : {
-          "description" : "Destination for IncidentResponse agent.",
-          "$ref" : "#/definitions/SlackChannel"
+    "GitHubConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Owner": {
+          "type": "string"
+        },
+        "OwnerType": {
+          "enum": [
+            "organization",
+            "user"
+          ],
+          "type": "string"
+        },
+        "RepoId": {
+          "type": "string"
+        },
+        "RepoName": {
+          "type": "string"
         }
       },
-      "required" : [ "IncidentResponseTarget" ],
-      "additionalProperties" : false
+      "required": [
+        "RepoName",
+        "RepoId",
+        "Owner",
+        "OwnerType"
+      ],
+      "type": "object"
     },
-    "SlackChannel" : {
-      "description" : "Slack channel configuration",
-      "type" : "object",
-      "properties" : {
-        "ChannelName" : {
-          "description" : "Slack channel name",
-          "type" : "string"
+    "GitLabConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EnableWebhookUpdates": {
+          "type": "boolean"
         },
-        "ChannelId" : {
-          "description" : "Slack channel ID",
-          "type" : "string",
-          "pattern" : "^[CGD][A-Z0-9]+$",
-          "minLength" : 8,
-          "maxLength" : 16
+        "InstanceIdentifier": {
+          "type": "string"
+        },
+        "ProjectId": {
+          "type": "string"
+        },
+        "ProjectPath": {
+          "type": "string"
         }
       },
-      "required" : [ "ChannelId" ],
-      "additionalProperties" : false
+      "required": [
+        "ProjectId",
+        "ProjectPath"
+      ],
+      "type": "object"
     },
-    "DynatraceConfiguration" : {
-      "description" : "Dynatrace monitoring configuration",
-      "type" : "object",
-      "properties" : {
-        "EnvId" : {
-          "description" : "Dynatrace environment id",
-          "type" : "string"
+    "KeyValuePair": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         },
-        "Resources" : {
-          "description" : "List of Dynatrace resources to monitor",
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "EnableWebhookUpdates" : {
-          "description" : "When set to true, enables the Agent Space to create and update webhooks for receiving notifications and events from the service",
-          "type" : "boolean"
+        "Value": {
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         }
       },
-      "required" : [ "EnvId" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "ServiceNowConfiguration" : {
-      "description" : "ServiceNow integration configuration",
-      "type" : "object",
-      "properties" : {
-        "InstanceId" : {
-          "description" : "ServiceNow instance ID",
-          "type" : "string"
+    "MCPServerConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Description": {
+          "type": "string"
         },
-        "EnableWebhookUpdates" : {
-          "description" : "When set to true, enables the Agent Space to create and update webhooks for receiving notifications and events from the service",
-          "type" : "boolean"
+        "EnableWebhookUpdates": {
+          "type": "boolean"
+        },
+        "Endpoint": {
+          "pattern": "^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$",
+          "type": "string"
+        },
+        "Name": {
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "type": "string"
+        },
+        "Tools": {
+          "items": {
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Tools"
+      ],
+      "type": "object"
     },
-    "MCPServerConfiguration" : {
-      "description" : "MCP server configuration",
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "description" : "The name of the MCP server",
-          "type" : "string",
-          "pattern" : "^[a-zA-Z0-9_-]+$"
+    "MCPServerDatadogConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Description": {
+          "type": "string"
         },
-        "Endpoint" : {
-          "description" : "MCP server endpoint URL",
-          "type" : "string",
-          "pattern" : "^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$"
+        "EnableWebhookUpdates": {
+          "type": "boolean"
         },
-        "Tools" : {
-          "description" : "List of MCP tools that can be used with the association",
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "pattern" : "^[a-zA-Z0-9_-]+$"
-          }
+        "EnabledElevatedTools": {
+          "insertionOrder": false,
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "type": "array"
         },
-        "Description" : {
-          "description" : "The description of the MCP server",
-          "type" : "string"
+        "Endpoint": {
+          "pattern": "^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$",
+          "type": "string"
         },
-        "EnableWebhookUpdates" : {
-          "description" : "When set to true, enables the Agent Space to create and update webhooks for receiving notifications and events from the service",
-          "type" : "boolean"
+        "Name": {
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "type": "string"
         }
       },
-      "required" : [ "Tools" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "MCPServerDatadogConfiguration" : {
-      "description" : "Datadog MCP server configuration",
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "description" : "The name of the MCP server",
-          "type" : "string",
-          "pattern" : "^[a-zA-Z0-9_-]+$"
+    "MCPServerGrafanaConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EnableWebhookUpdates": {
+          "type": "boolean"
         },
-        "Endpoint" : {
-          "description" : "MCP server endpoint URL",
-          "type" : "string",
-          "pattern" : "^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$"
+        "EnabledElevatedTools": {
+          "insertionOrder": false,
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "type": "array"
         },
-        "Description" : {
-          "description" : "The description of the MCP server",
-          "type" : "string"
+        "Endpoint": {
+          "pattern": "^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$",
+          "type": "string"
         },
-        "EnabledElevatedTools" : {
-          "description" : "The mutative MCP tools enabled for this integration, by tool name. Only tools the service classifies as MUTATIVE may be listed; other names are rejected. Tool names can be found in the console or from the association's current configuration. The list fully replaces the stored value on update: removing a name disables that tool, and removing the property disables all elevated tools.",
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string",
-            "pattern" : "^[a-zA-Z0-9_-]+$",
-            "minLength" : 1,
-            "maxLength" : 128
-          }
-        },
-        "EnableWebhookUpdates" : {
-          "description" : "When set to true, enables the Agent Space to create and update webhooks for receiving notifications and events from the service",
-          "type" : "boolean"
+        "Tools": {
+          "items": {
+            "enum": [
+              "alerting",
+              "annotations",
+              "asserts",
+              "cloudwatch",
+              "dashboard",
+              "datasource",
+              "elasticsearch",
+              "examples",
+              "incident",
+              "loki",
+              "navigation",
+              "oncall",
+              "prometheus",
+              "pyroscope",
+              "rendering",
+              "runpanelquery",
+              "search",
+              "searchlogs",
+              "sift"
+            ],
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Endpoint"
+      ],
+      "type": "object"
     },
-    "MCPServerSplunkConfiguration" : {
-      "description" : "Splunk MCP server configuration",
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "description" : "The name of the MCP server",
-          "type" : "string",
-          "pattern" : "^[a-zA-Z0-9_-]+$"
+    "MCPServerNewRelicConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AccountId": {
+          "minLength": 6,
+          "pattern": "^[0-9]+$",
+          "type": "string"
         },
-        "Endpoint" : {
-          "description" : "MCP server endpoint URL",
-          "type" : "string",
-          "pattern" : "^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$"
-        },
-        "Description" : {
-          "description" : "The description of the MCP server",
-          "type" : "string"
-        },
-        "EnableWebhookUpdates" : {
-          "description" : "When set to true, enables the Agent Space to create and update webhooks for receiving notifications and events from the service",
-          "type" : "boolean"
+        "Endpoint": {
+          "pattern": "^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "AccountId",
+        "Endpoint"
+      ],
+      "type": "object"
     },
-    "MCPServerGrafanaConfiguration" : {
-      "description" : "Grafana MCP server configuration",
-      "type" : "object",
-      "properties" : {
-        "Endpoint" : {
-          "description" : "MCP server endpoint URL",
-          "type" : "string",
-          "pattern" : "^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$"
-        },
-        "Tools" : {
-          "description" : "List of tool categories to enable for the Grafana MCP server",
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "enum" : [ "alerting", "annotations", "asserts", "cloudwatch", "dashboard", "datasource", "elasticsearch", "examples", "incident", "loki", "navigation", "oncall", "prometheus", "pyroscope", "rendering", "runpanelquery", "search", "searchlogs", "sift" ]
-          }
-        },
-        "EnabledElevatedTools" : {
-          "description" : "The mutative MCP tools enabled for this integration, by tool name. Only tools the service classifies as MUTATIVE may be listed; other names are rejected. Tool names can be found in the console or from the association's current configuration. The list fully replaces the stored value on update: removing a name disables that tool, and removing the property disables all elevated tools. Independent of Tools, which selects the toolsets available to the agent.",
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string",
-            "pattern" : "^[a-zA-Z0-9_-]+$",
-            "minLength" : 1,
-            "maxLength" : 128
-          }
-        },
-        "EnableWebhookUpdates" : {
-          "description" : "When set to true, enables the Agent Space to create and update webhooks for receiving notifications and events from the service",
-          "type" : "boolean"
+    "MCPServerSigV4Configuration": {
+      "additionalProperties": false,
+      "properties": {
+        "Tools": {
+          "items": {
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "Endpoint" ],
-      "additionalProperties" : false
+      "required": [
+        "Tools"
+      ],
+      "type": "object"
     },
-    "AWSResource" : {
-      "description" : "AWS resource definition",
-      "type" : "object",
-      "properties" : {
-        "ResourceType" : {
-          "description" : "Resource type",
-          "type" : "string",
-          "enum" : [ "AWS::CloudFormation::Stack", "AWS::ECR::Repository", "AWS::S3::Bucket", "AWS::S3::Object" ]
+    "MCPServerSplunkConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Description": {
+          "type": "string"
         },
-        "ResourceArn" : {
-          "description" : "The Amazon Resource Name (ARN) of the resource",
-          "type" : "string"
+        "EnableWebhookUpdates": {
+          "type": "boolean"
         },
-        "ResourceMetadata" : {
-          "description" : "Additional metadata for the resource",
-          "type" : "object"
+        "Endpoint": {
+          "pattern": "^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$",
+          "type": "string"
+        },
+        "Name": {
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "type": "string"
         }
       },
-      "required" : [ "ResourceArn" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "AWSResourceList" : {
-      "description" : "List of AWS resources",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/AWSResource"
-      }
-    },
-    "AWSTagList" : {
-      "description" : "List of AWS tags as key-value pairs",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/KeyValuePair"
-      }
-    },
-    "KeyValuePair" : {
-      "description" : "A key-value pair for tags",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 512,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+    "PagerDutyConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "CustomerEmail": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 512,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+        "EnableWebhookUpdates": {
+          "type": "boolean"
+        },
+        "Services": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Services",
+        "CustomerEmail"
+      ],
+      "type": "object"
     },
-    "GitLabConfiguration" : {
-      "description" : "GitLab project integration configuration",
-      "type" : "object",
-      "properties" : {
-        "ProjectId" : {
-          "description" : "GitLab numeric project ID",
-          "type" : "string"
+    "ServiceConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "SourceAws": {
+              "$ref": "#/definitions/SourceAwsConfiguration"
+            }
+          },
+          "required": [
+            "SourceAws"
+          ]
         },
-        "ProjectPath" : {
-          "description" : "Full GitLab project path (e.g., namespace/project-name)",
-          "type" : "string"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Aws": {
+              "$ref": "#/definitions/AWSConfiguration"
+            }
+          },
+          "required": [
+            "Aws"
+          ]
         },
-        "InstanceIdentifier" : {
-          "description" : "GitLab instance identifier",
-          "type" : "string"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "GitHub": {
+              "$ref": "#/definitions/GitHubConfiguration"
+            }
+          },
+          "required": [
+            "GitHub"
+          ]
         },
-        "EnableWebhookUpdates" : {
-          "description" : "When set to true, enables the Agent Space to create and update webhooks for receiving notifications and events from the service",
-          "type" : "boolean"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Slack": {
+              "$ref": "#/definitions/SlackConfiguration"
+            }
+          },
+          "required": [
+            "Slack"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Dynatrace": {
+              "$ref": "#/definitions/DynatraceConfiguration"
+            }
+          },
+          "required": [
+            "Dynatrace"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ServiceNow": {
+              "$ref": "#/definitions/ServiceNowConfiguration"
+            }
+          },
+          "required": [
+            "ServiceNow"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "MCPServer": {
+              "$ref": "#/definitions/MCPServerConfiguration"
+            }
+          },
+          "required": [
+            "MCPServer"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "GitLab": {
+              "$ref": "#/definitions/GitLabConfiguration"
+            }
+          },
+          "required": [
+            "GitLab"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "MCPServerDatadog": {
+              "$ref": "#/definitions/MCPServerDatadogConfiguration"
+            }
+          },
+          "required": [
+            "MCPServerDatadog"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "MCPServerSplunk": {
+              "$ref": "#/definitions/MCPServerSplunkConfiguration"
+            }
+          },
+          "required": [
+            "MCPServerSplunk"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "MCPServerNewRelic": {
+              "$ref": "#/definitions/MCPServerNewRelicConfiguration"
+            }
+          },
+          "required": [
+            "MCPServerNewRelic"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "MCPServerGrafana": {
+              "$ref": "#/definitions/MCPServerGrafanaConfiguration"
+            }
+          },
+          "required": [
+            "MCPServerGrafana"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "PagerDuty": {
+              "$ref": "#/definitions/PagerDutyConfiguration"
+            }
+          },
+          "required": [
+            "PagerDuty"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "EventChannel": {
+              "$ref": "#/definitions/EventChannelConfiguration"
+            }
+          },
+          "required": [
+            "EventChannel"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Azure": {
+              "$ref": "#/definitions/AzureConfiguration"
+            }
+          },
+          "required": [
+            "Azure"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "MCPServerSigV4": {
+              "$ref": "#/definitions/MCPServerSigV4Configuration"
+            }
+          },
+          "required": [
+            "MCPServerSigV4"
+          ]
+        }
+      ],
+      "type": "object"
+    },
+    "ServiceId": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ServiceNowConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EnableWebhookUpdates": {
+          "type": "boolean"
+        },
+        "InstanceId": {
+          "type": "string"
         }
       },
-      "required" : [ "ProjectId", "ProjectPath" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "MCPServerNewRelicConfiguration" : {
-      "description" : "NewRelic MCP server configuration",
-      "type" : "object",
-      "properties" : {
-        "AccountId" : {
-          "description" : "New Relic Account ID",
-          "type" : "string",
-          "pattern" : "^[0-9]+$",
-          "minLength" : 6
+    "SlackBidirectionalConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Enabled": {
+          "type": "boolean"
         },
-        "Endpoint" : {
-          "description" : "MCP server endpoint URL (e.g., https://mcp.newrelic.com/mcp/)",
-          "type" : "string",
-          "pattern" : "^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$"
+        "RoleArn": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$",
+          "type": "string"
         }
       },
-      "required" : [ "AccountId", "Endpoint" ],
-      "additionalProperties" : false
+      "required": [
+        "RoleArn"
+      ],
+      "type": "object"
     },
-    "PagerDutyConfiguration" : {
-      "description" : "PagerDuty integration configuration",
-      "type" : "object",
-      "properties" : {
-        "Services" : {
-          "description" : "List of PagerDuty service IDs available for the association",
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+    "SlackChannel": {
+      "additionalProperties": false,
+      "properties": {
+        "ChannelId": {
+          "maxLength": 16,
+          "minLength": 8,
+          "pattern": "^[CGD][A-Z0-9]+$",
+          "type": "string"
         },
-        "CustomerEmail" : {
-          "description" : "Email to be used in PagerDuty API header",
-          "type" : "string"
+        "ChannelName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ChannelId"
+      ],
+      "type": "object"
+    },
+    "SlackConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Bidirectional": {
+          "$ref": "#/definitions/SlackBidirectionalConfiguration"
         },
-        "EnableWebhookUpdates" : {
-          "description" : "When set to true, enables the Agent Space to create and update webhooks for receiving notifications and events from the service",
-          "type" : "boolean"
+        "TransmissionTarget": {
+          "$ref": "#/definitions/SlackTransmissionTarget"
+        },
+        "WorkspaceId": {
+          "pattern": "^[TE][A-Z0-9]+$",
+          "type": "string"
+        },
+        "WorkspaceName": {
+          "type": "string"
         }
       },
-      "required" : [ "Services", "CustomerEmail" ],
-      "additionalProperties" : false
+      "required": [
+        "WorkspaceId",
+        "WorkspaceName",
+        "TransmissionTarget"
+      ],
+      "type": "object"
     },
-    "EventChannelConfiguration" : {
-      "description" : "EventChannelconfiguration",
-      "type" : "object",
-      "properties" : {
-        "EnableWebhookUpdates" : {
-          "description" : "When set to true, enables the Agent Space to create and update webhooks for receiving notifications and events from the service",
-          "type" : "boolean"
+    "SlackTransmissionTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "IncidentResponseTarget": {
+          "$ref": "#/definitions/SlackChannel"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "IncidentResponseTarget"
+      ],
+      "type": "object"
     },
-    "AzureConfiguration" : {
-      "description" : "Azure subscription integration configuration",
-      "type" : "object",
-      "properties" : {
-        "SubscriptionId" : {
-          "description" : "Azure subscription ID corresponding to provided resources",
-          "type" : "string"
+    "SourceAwsConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AccountId": {
+          "pattern": "\\d{12}",
+          "type": "string"
+        },
+        "AccountType": {
+          "enum": [
+            "source"
+          ],
+          "type": "string"
+        },
+        "AgentElevatedRoleArn": {
+          "type": "string"
+        },
+        "AssumableRoleArn": {
+          "type": "string"
+        },
+        "Resources": {
+          "$ref": "#/definitions/AWSResourceList"
+        },
+        "Tags": {
+          "$ref": "#/definitions/AWSTagList"
         }
       },
-      "required" : [ "SubscriptionId" ],
-      "additionalProperties" : false
-    },
-    "MCPServerSigV4Configuration" : {
-      "description" : "SigV4-authenticated MCP server configuration",
-      "type" : "object",
-      "properties" : {
-        "Tools" : {
-          "description" : "List of MCP tools available for the association",
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "pattern" : "^[a-zA-Z0-9_-]+$"
-          }
-        }
-      },
-      "required" : [ "Tools" ],
-      "additionalProperties" : false
+      "required": [
+        "AccountId",
+        "AccountType",
+        "AssumableRoleArn"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "AgentSpaceId" : {
-      "description" : "The unique identifier of the AgentSpace",
-      "$ref" : "#/definitions/AgentSpaceId"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "aidevops:AssociateService",
+        "aidevops:GetAgentSpace",
+        "aidevops:ListAssociations",
+        "aidevops:GetAssociation",
+        "iam:PassRole"
+      ]
     },
-    "AssociationId" : {
-      "description" : "The unique identifier of the association",
-      "$ref" : "#/definitions/AssociationId"
+    "delete": {
+      "permissions": [
+        "aidevops:DisassociateService",
+        "aidevops:GetAgentSpace",
+        "aidevops:GetAssociation"
+      ]
     },
-    "ServiceId" : {
-      "description" : "The identifier for the associated service",
-      "$ref" : "#/definitions/ServiceId"
-    },
-    "Configuration" : {
-      "description" : "The configuration that directs how AgentSpace interacts with the given service",
-      "$ref" : "#/definitions/ServiceConfiguration"
-    },
-    "CreatedAt" : {
-      "description" : "The timestamp when the association was created",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "UpdatedAt" : {
-      "description" : "The timestamp when the association was last updated",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "LinkedAssociationIds" : {
-      "description" : "Set of linked association IDs for parent-child relationships",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/AssociationId"
-      }
-    }
-  },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : false
-  },
-  "required" : [ "AgentSpaceId", "ServiceId", "Configuration" ],
-  "createOnlyProperties" : [ "/properties/AgentSpaceId" ],
-  "readOnlyProperties" : [ "/properties/AssociationId", "/properties/CreatedAt", "/properties/UpdatedAt" ],
-  "writeOnlyProperties" : [ "/properties/Configuration/Dynatrace/EnableWebhookUpdates", "/properties/Configuration/ServiceNow/EnableWebhookUpdates", "/properties/Configuration/MCPServer/EnableWebhookUpdates", "/properties/Configuration/MCPServerDatadog/EnableWebhookUpdates", "/properties/Configuration/MCPServerSplunk/EnableWebhookUpdates", "/properties/Configuration/MCPServerGrafana/EnableWebhookUpdates", "/properties/Configuration/GitLab/EnableWebhookUpdates", "/properties/Configuration/PagerDuty/EnableWebhookUpdates", "/properties/Configuration/EventChannel/EnableWebhookUpdates", "/properties/LinkedAssociationIds" ],
-  "primaryIdentifier" : [ "/properties/AgentSpaceId", "/properties/AssociationId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "aidevops:AssociateService", "aidevops:GetAgentSpace", "aidevops:ListAssociations", "aidevops:GetAssociation", "iam:PassRole" ]
-    },
-    "read" : {
-      "permissions" : [ "aidevops:GetAssociation", "aidevops:ListAssociations", "aidevops:GetAgentSpace" ]
-    },
-    "update" : {
-      "permissions" : [ "aidevops:UpdateAssociation", "aidevops:ListAssociations", "aidevops:GetAgentSpace", "aidevops:GetAssociation", "iam:PassRole" ]
-    },
-    "delete" : {
-      "permissions" : [ "aidevops:DisassociateService", "aidevops:GetAgentSpace", "aidevops:GetAssociation" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "AgentSpaceId" : {
-            "$ref" : "resource-schema.json#/properties/AgentSpaceId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "AgentSpaceId": {
+            "$ref": "resource-schema.json#/properties/AgentSpaceId"
           }
         },
-        "required" : [ "AgentSpaceId" ]
+        "required": [
+          "AgentSpaceId"
+        ]
       },
-      "permissions" : [ "aidevops:ListAssociations", "aidevops:GetAgentSpace" ]
+      "permissions": [
+        "aidevops:ListAssociations",
+        "aidevops:GetAgentSpace"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "aidevops:GetAssociation",
+        "aidevops:ListAssociations",
+        "aidevops:GetAgentSpace"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "aidevops:UpdateAssociation",
+        "aidevops:ListAssociations",
+        "aidevops:GetAgentSpace",
+        "aidevops:GetAssociation",
+        "iam:PassRole"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/AgentSpaceId",
+    "/properties/AssociationId"
+  ],
+  "properties": {
+    "AgentSpaceId": {
+      "$ref": "#/definitions/AgentSpaceId"
+    },
+    "AssociationId": {
+      "$ref": "#/definitions/AssociationId"
+    },
+    "Configuration": {
+      "$ref": "#/definitions/ServiceConfiguration"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "LinkedAssociationIds": {
+      "items": {
+        "$ref": "#/definitions/AssociationId"
+      },
+      "type": "array"
+    },
+    "ServiceId": {
+      "$ref": "#/definitions/ServiceId"
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/AssociationId",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "AgentSpaceId",
+    "ServiceId",
+    "Configuration"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::DevOpsAgent::Association",
+  "writeOnlyProperties": [
+    "/properties/Configuration/Dynatrace/EnableWebhookUpdates",
+    "/properties/Configuration/ServiceNow/EnableWebhookUpdates",
+    "/properties/Configuration/MCPServer/EnableWebhookUpdates",
+    "/properties/Configuration/MCPServerDatadog/EnableWebhookUpdates",
+    "/properties/Configuration/MCPServerSplunk/EnableWebhookUpdates",
+    "/properties/Configuration/MCPServerGrafana/EnableWebhookUpdates",
+    "/properties/Configuration/GitLab/EnableWebhookUpdates",
+    "/properties/Configuration/PagerDuty/EnableWebhookUpdates",
+    "/properties/Configuration/EventChannel/EnableWebhookUpdates",
+    "/properties/LinkedAssociationIds"
+  ]
 }

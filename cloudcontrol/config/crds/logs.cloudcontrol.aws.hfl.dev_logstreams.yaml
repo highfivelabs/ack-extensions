@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               logGroupName:
-                description: The name of the log group where the log stream is created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'logGroupName is create-only (CloudFormation createOnlyProperties):
@@ -75,8 +74,6 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               logStreamName:
-                description: The name of the log stream. The name must be unique wihtin
-                  the log group.
                 type: string
                 x-kubernetes-validations:
                 - message: 'logStreamName is create-only (CloudFormation createOnlyProperties):

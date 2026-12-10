@@ -48,21 +48,16 @@ spec:
           spec:
             properties:
               description:
-                description: The description of this Amazon DataZone metadata form
-                  type.
                 maxLength: 2048
                 minLength: 0
                 type: string
               domainIdentifier:
-                description: The ID of the Amazon DataZone domain in which this metadata
-                  form type is created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'domainIdentifier is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               model:
-                description: Indicates the smithy model of the API.
                 properties:
                   smithy:
                     maxLength: 100000
@@ -70,7 +65,6 @@ spec:
                     type: string
                 type: object
               name:
-                description: The name of this Amazon DataZone metadata form type.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -79,11 +73,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               owningProjectIdentifier:
-                description: The ID of the Amazon DataZone project that owns this
-                  metadata form type.
                 type: string
               status:
-                description: The status of this Amazon DataZone metadata form type.
                 enum:
                 - ENABLED
                 - DISABLED
@@ -169,26 +160,16 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp of when this Amazon DataZone metadata form
-                  type was created.
                 type: string
               createdBy:
-                description: The user who created this Amazon DataZone metadata form
-                  type.
                 type: string
               domainId:
-                description: The ID of the Amazon DataZone domain in which this metadata
-                  form type is created.
                 type: string
               formTypeIdentifier:
-                description: The ID of this Amazon DataZone metadata form type.
                 type: string
               owningProjectId:
-                description: The ID of the project that owns this Amazon DataZone
-                  metadata form type.
                 type: string
               revision:
-                description: The revision of this Amazon DataZone metadata form type.
                 type: string
             type: object
         required:

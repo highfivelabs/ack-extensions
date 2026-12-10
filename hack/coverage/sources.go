@@ -10,6 +10,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/cfn"
 	"io"
 	"net/http"
 	"os"
@@ -198,6 +199,9 @@ func updatePins(c config) error {
 	}
 	if resp.StatusCode != 200 {
 		return fmt.Errorf("GET %s: %s", cfnURL, resp.Status)
+	}
+	if zb, err = cfn.FactsZip(zb); err != nil { // no AWS description text is committed
+		return err
 	}
 	s.CloudFormation = cfnSource{
 		URL: cfnURL, File: "docs/coverage/inputs/CloudformationSchema.zip", Region: "us-east-1", Fetched: today,

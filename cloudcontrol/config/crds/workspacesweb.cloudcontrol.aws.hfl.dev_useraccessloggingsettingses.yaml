@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               kinesisStreamArn:
-                description: Kinesis stream ARN to which log events are published.
                 maxLength: 2048
                 minLength: 20
                 type: string

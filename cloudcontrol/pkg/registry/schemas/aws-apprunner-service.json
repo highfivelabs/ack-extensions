@@ -1,461 +1,499 @@
 {
-  "typeName" : "AWS::AppRunner::Service",
-  "description" : "The AWS::AppRunner::Service resource specifies an AppRunner Service.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-apprunner.git",
-  "definitions" : {
-    "SourceConfiguration" : {
-      "description" : "Source Code configuration",
-      "type" : "object",
-      "properties" : {
-        "CodeRepository" : {
-          "$ref" : "#/definitions/CodeRepository"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ServiceName",
+    "/properties/EncryptionConfiguration",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "AuthenticationConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AccessRoleArn": {
+          "$ref": "#/definitions/RoleArn"
         },
-        "ImageRepository" : {
-          "$ref" : "#/definitions/ImageRepository"
-        },
-        "AutoDeploymentsEnabled" : {
-          "description" : "Auto Deployment enabled",
-          "type" : "boolean"
-        },
-        "AuthenticationConfiguration" : {
-          "$ref" : "#/definitions/AuthenticationConfiguration"
+        "ConnectionArn": {
+          "maxLength": 1011,
+          "minLength": 1,
+          "pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CodeRepository" : {
-      "description" : "Source Code Repository",
-      "type" : "object",
-      "properties" : {
-        "RepositoryUrl" : {
-          "type" : "string",
-          "description" : "Repository Url"
+    "CodeConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "CodeConfigurationValues": {
+          "$ref": "#/definitions/CodeConfigurationValues"
         },
-        "SourceCodeVersion" : {
-          "$ref" : "#/definitions/SourceCodeVersion"
-        },
-        "CodeConfiguration" : {
-          "$ref" : "#/definitions/CodeConfiguration"
-        },
-        "SourceDirectory" : {
-          "type" : "string",
-          "description" : "Source Directory",
-          "minLength" : 1,
-          "maxLength" : 4096,
-          "pattern" : "[^\\x00]+"
+        "ConfigurationSource": {
+          "enum": [
+            "REPOSITORY",
+            "API"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "RepositoryUrl", "SourceCodeVersion" ],
-      "additionalProperties" : false
+      "required": [
+        "ConfigurationSource"
+      ],
+      "type": "object"
     },
-    "SourceCodeVersion" : {
-      "description" : "Source Code Version",
-      "type" : "object",
-      "properties" : {
-        "Type" : {
-          "type" : "string",
-          "description" : "Source Code Version Type",
-          "enum" : [ "BRANCH" ]
+    "CodeConfigurationValues": {
+      "additionalProperties": false,
+      "properties": {
+        "BuildCommand": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "Source Code Version Value"
-        }
-      },
-      "required" : [ "Type", "Value" ],
-      "additionalProperties" : false
-    },
-    "CodeConfiguration" : {
-      "description" : "Code Configuration",
-      "type" : "object",
-      "properties" : {
-        "ConfigurationSource" : {
-          "type" : "string",
-          "description" : "Configuration Source",
-          "enum" : [ "REPOSITORY", "API" ]
+        "Port": {
+          "type": "string"
         },
-        "CodeConfigurationValues" : {
-          "$ref" : "#/definitions/CodeConfigurationValues"
-        }
-      },
-      "required" : [ "ConfigurationSource" ],
-      "additionalProperties" : false
-    },
-    "CodeConfigurationValues" : {
-      "description" : "Code Configuration Values",
-      "type" : "object",
-      "properties" : {
-        "Runtime" : {
-          "type" : "string",
-          "description" : "Runtime",
-          "enum" : [ "PYTHON_3", "NODEJS_12", "NODEJS_14", "CORRETTO_8", "CORRETTO_11", "NODEJS_16", "GO_1", "DOTNET_6", "PHP_81", "RUBY_31", "PYTHON_311", "NODEJS_18", "NODEJS_22" ]
+        "Runtime": {
+          "enum": [
+            "PYTHON_3",
+            "NODEJS_12",
+            "NODEJS_14",
+            "CORRETTO_8",
+            "CORRETTO_11",
+            "NODEJS_16",
+            "GO_1",
+            "DOTNET_6",
+            "PHP_81",
+            "RUBY_31",
+            "PYTHON_311",
+            "NODEJS_18",
+            "NODEJS_22"
+          ],
+          "type": "string"
         },
-        "BuildCommand" : {
-          "type" : "string",
-          "description" : "Build Command"
-        },
-        "StartCommand" : {
-          "type" : "string",
-          "description" : "Start Command"
-        },
-        "Port" : {
-          "type" : "string",
-          "description" : "Port"
-        },
-        "RuntimeEnvironmentVariables" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/KeyValuePair"
-          }
-        },
-        "RuntimeEnvironmentSecrets" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/KeyValuePair"
+        "RuntimeEnvironmentSecrets": {
+          "items": {
+            "$ref": "#/definitions/KeyValuePair"
           },
-          "description" : "The secrets and parameters that get referenced by your service as environment variables"
-        }
-      },
-      "required" : [ "Runtime" ],
-      "additionalProperties" : false
-    },
-    "ImageRepository" : {
-      "description" : "Image Repository",
-      "type" : "object",
-      "properties" : {
-        "ImageIdentifier" : {
-          "type" : "string",
-          "description" : "Image Identifier",
-          "minLength" : 1,
-          "maxLength" : 1024,
-          "pattern" : "([0-9]{12}.dkr.ecr.[a-z\\-]+-[0-9]{1}.amazonaws.com\\/.*)|(^public\\.ecr\\.aws\\/.+\\/.+)"
+          "type": "array"
         },
-        "ImageConfiguration" : {
-          "$ref" : "#/definitions/ImageConfiguration"
-        },
-        "ImageRepositoryType" : {
-          "type" : "string",
-          "description" : "Image Repository Type",
-          "enum" : [ "ECR", "ECR_PUBLIC" ]
-        }
-      },
-      "required" : [ "ImageIdentifier", "ImageRepositoryType" ],
-      "additionalProperties" : false
-    },
-    "ImageConfiguration" : {
-      "description" : "Image Configuration",
-      "type" : "object",
-      "properties" : {
-        "StartCommand" : {
-          "type" : "string",
-          "description" : "Start Command"
-        },
-        "Port" : {
-          "type" : "string",
-          "description" : "Port"
-        },
-        "RuntimeEnvironmentVariables" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/KeyValuePair"
-          }
-        },
-        "RuntimeEnvironmentSecrets" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/KeyValuePair"
+        "RuntimeEnvironmentVariables": {
+          "items": {
+            "$ref": "#/definitions/KeyValuePair"
           },
-          "description" : "The secrets and parameters that get referenced by your service as environment variables"
+          "type": "array"
+        },
+        "StartCommand": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Runtime"
+      ],
+      "type": "object"
     },
-    "AuthenticationConfiguration" : {
-      "description" : "Authentication Configuration",
-      "type" : "object",
-      "properties" : {
-        "ConnectionArn" : {
-          "type" : "string",
-          "description" : "Connection Arn",
-          "minLength" : 1,
-          "maxLength" : 1011,
-          "pattern" : "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}"
+    "CodeRepository": {
+      "additionalProperties": false,
+      "properties": {
+        "CodeConfiguration": {
+          "$ref": "#/definitions/CodeConfiguration"
         },
-        "AccessRoleArn" : {
-          "description" : "Access Role Arn",
-          "$ref" : "#/definitions/RoleArn"
+        "RepositoryUrl": {
+          "type": "string"
+        },
+        "SourceCodeVersion": {
+          "$ref": "#/definitions/SourceCodeVersion"
+        },
+        "SourceDirectory": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\x00]+",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "RepositoryUrl",
+        "SourceCodeVersion"
+      ],
+      "type": "object"
     },
-    "InstanceConfiguration" : {
-      "description" : "Instance Configuration",
-      "type" : "object",
-      "properties" : {
-        "Cpu" : {
-          "type" : "string",
-          "description" : "CPU",
-          "minLength" : 3,
-          "maxLength" : 9,
-          "pattern" : "256|512|1024|2048|4096|(0.25|0.5|1|2|4) vCPU"
+    "EgressConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EgressType": {
+          "enum": [
+            "DEFAULT",
+            "VPC"
+          ],
+          "type": "string"
         },
-        "Memory" : {
-          "type" : "string",
-          "description" : "Memory",
-          "minLength" : 3,
-          "maxLength" : 6,
-          "pattern" : "512|1024|2048|3072|4096|6144|8192|10240|12288|(0.5|1|2|3|4|6|8|10|12) GB"
-        },
-        "InstanceRoleArn" : {
-          "description" : "Instance Role Arn",
-          "$ref" : "#/definitions/RoleArn"
+        "VpcConnectorArn": {
+          "maxLength": 1011,
+          "minLength": 44,
+          "pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "EgressType"
+      ],
+      "type": "object"
     },
-    "RoleArn" : {
-      "type" : "string",
-      "minLength" : 29,
-      "maxLength" : 1024,
-      "pattern" : "arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):iam::[0-9]{12}:role/[\\w+=,.@-]{1,64}"
-    },
-    "EncryptionConfiguration" : {
-      "description" : "Encryption configuration (KMS key)",
-      "type" : "object",
-      "properties" : {
-        "KmsKey" : {
-          "type" : "string",
-          "description" : "The KMS Key",
-          "minLength" : 0,
-          "maxLength" : 256,
-          "pattern" : "arn:aws(-[\\w]+)*:kms:[a-z\\-]+-[0-9]{1}:[0-9]{12}:key\\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+    "EncryptionConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "KmsKey": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "arn:aws(-[\\w]+)*:kms:[a-z\\-]+-[0-9]{1}:[0-9]{12}:key\\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "type": "string"
         }
       },
-      "required" : [ "KmsKey" ],
-      "additionalProperties" : false
+      "required": [
+        "KmsKey"
+      ],
+      "type": "object"
     },
-    "HealthCheckConfiguration" : {
-      "description" : "Health check configuration",
-      "type" : "object",
-      "properties" : {
-        "Protocol" : {
-          "type" : "string",
-          "description" : "Health Check Protocol",
-          "enum" : [ "TCP", "HTTP" ]
+    "HealthCheckConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "HealthyThreshold": {
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
         },
-        "Path" : {
-          "type" : "string",
-          "description" : "Health check Path"
+        "Interval": {
+          "type": "integer"
         },
-        "Interval" : {
-          "type" : "integer",
-          "description" : "Health check Interval"
+        "Path": {
+          "type": "string"
         },
-        "Timeout" : {
-          "type" : "integer",
-          "description" : "Health check Timeout",
-          "minimum" : 1,
-          "maximum" : 20
+        "Protocol": {
+          "enum": [
+            "TCP",
+            "HTTP"
+          ],
+          "type": "string"
         },
-        "HealthyThreshold" : {
-          "type" : "integer",
-          "description" : "Health check Healthy Threshold",
-          "minimum" : 1,
-          "maximum" : 20
+        "Timeout": {
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
         },
-        "UnhealthyThreshold" : {
-          "type" : "integer",
-          "description" : "Health check Unhealthy Threshold",
-          "minimum" : 1,
-          "maximum" : 20
+        "UnhealthyThreshold": {
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "EgressConfiguration" : {
-      "description" : "Network egress configuration",
-      "type" : "object",
-      "properties" : {
-        "EgressType" : {
-          "description" : "Network egress type.",
-          "type" : "string",
-          "enum" : [ "DEFAULT", "VPC" ]
+    "ImageConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Port": {
+          "type": "string"
         },
-        "VpcConnectorArn" : {
-          "description" : "The Amazon Resource Name (ARN) of the App Runner VpcConnector.",
-          "type" : "string",
-          "minLength" : 44,
-          "maxLength" : 1011,
-          "pattern" : "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}"
+        "RuntimeEnvironmentSecrets": {
+          "items": {
+            "$ref": "#/definitions/KeyValuePair"
+          },
+          "type": "array"
+        },
+        "RuntimeEnvironmentVariables": {
+          "items": {
+            "$ref": "#/definitions/KeyValuePair"
+          },
+          "type": "array"
+        },
+        "StartCommand": {
+          "type": "string"
         }
       },
-      "required" : [ "EgressType" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "IngressConfiguration" : {
-      "description" : "Network ingress configuration",
-      "type" : "object",
-      "properties" : {
-        "IsPubliclyAccessible" : {
-          "description" : "It's set to true if the Apprunner service is publicly accessible. It's set to false otherwise.",
-          "type" : "boolean"
+    "ImageRepository": {
+      "additionalProperties": false,
+      "properties": {
+        "ImageConfiguration": {
+          "$ref": "#/definitions/ImageConfiguration"
+        },
+        "ImageIdentifier": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "pattern": "([0-9]{12}.dkr.ecr.[a-z\\-]+-[0-9]{1}.amazonaws.com\\/.*)|(^public\\.ecr\\.aws\\/.+\\/.+)",
+          "type": "string"
+        },
+        "ImageRepositoryType": {
+          "enum": [
+            "ECR",
+            "ECR_PUBLIC"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "IsPubliclyAccessible" ],
-      "additionalProperties" : false
+      "required": [
+        "ImageIdentifier",
+        "ImageRepositoryType"
+      ],
+      "type": "object"
     },
-    "NetworkConfiguration" : {
-      "description" : "Network configuration",
-      "type" : "object",
-      "properties" : {
-        "EgressConfiguration" : {
-          "$ref" : "#/definitions/EgressConfiguration"
-        },
-        "IngressConfiguration" : {
-          "$ref" : "#/definitions/IngressConfiguration"
-        },
-        "IpAddressType" : {
-          "description" : "App Runner service endpoint IP address type",
-          "type" : "string",
-          "enum" : [ "IPV4", "DUAL_STACK" ]
+    "IngressConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "IsPubliclyAccessible": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "IsPubliclyAccessible"
+      ],
+      "type": "object"
     },
-    "ServiceObservabilityConfiguration" : {
-      "description" : "Service observability configuration",
-      "type" : "object",
-      "properties" : {
-        "ObservabilityEnabled" : {
-          "description" : "Observability enabled",
-          "type" : "boolean"
+    "InstanceConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Cpu": {
+          "maxLength": 9,
+          "minLength": 3,
+          "pattern": "256|512|1024|2048|4096|(0.25|0.5|1|2|4) vCPU",
+          "type": "string"
         },
-        "ObservabilityConfigurationArn" : {
-          "description" : "The Amazon Resource Name (ARN) of the App Runner ObservabilityConfiguration.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 1011,
-          "pattern" : "arn:aws(-[\\w]+)*:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[0-9]{12}:(\\w|/|-){1,1011}"
+        "InstanceRoleArn": {
+          "$ref": "#/definitions/RoleArn"
+        },
+        "Memory": {
+          "maxLength": 6,
+          "minLength": 3,
+          "pattern": "512|1024|2048|3072|4096|6144|8192|10240|12288|(0.5|1|2|3|4|6|8|10|12) GB",
+          "type": "string"
         }
       },
-      "required" : [ "ObservabilityEnabled" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+    "KeyValuePair": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "KeyValuePair" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string"
+    "NetworkConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EgressConfiguration": {
+          "$ref": "#/definitions/EgressConfiguration"
         },
-        "Value" : {
-          "type" : "string"
+        "IngressConfiguration": {
+          "$ref": "#/definitions/IngressConfiguration"
+        },
+        "IpAddressType": {
+          "enum": [
+            "IPV4",
+            "DUAL_STACK"
+          ],
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "RoleArn": {
+      "maxLength": 1024,
+      "minLength": 29,
+      "pattern": "arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):iam::[0-9]{12}:role/[\\w+=,.@-]{1,64}",
+      "type": "string"
+    },
+    "ServiceObservabilityConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ObservabilityConfigurationArn": {
+          "maxLength": 1011,
+          "minLength": 1,
+          "pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[0-9]{12}:(\\w|/|-){1,1011}",
+          "type": "string"
+        },
+        "ObservabilityEnabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ObservabilityEnabled"
+      ],
+      "type": "object"
+    },
+    "SourceCodeVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "Type": {
+          "enum": [
+            "BRANCH"
+          ],
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Type",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "SourceConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AuthenticationConfiguration": {
+          "$ref": "#/definitions/AuthenticationConfiguration"
+        },
+        "AutoDeploymentsEnabled": {
+          "type": "boolean"
+        },
+        "CodeRepository": {
+          "$ref": "#/definitions/CodeRepository"
+        },
+        "ImageRepository": {
+          "$ref": "#/definitions/ImageRepository"
+        }
+      },
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
     }
   },
-  "properties" : {
-    "ServiceName" : {
-      "description" : "The AppRunner Service Name.",
-      "type" : "string",
-      "minLength" : 4,
-      "maxLength" : 40,
-      "pattern" : "[A-Za-z0-9][A-Za-z0-9-_]{3,39}"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "apprunner:CreateService",
+        "apprunner:TagResource",
+        "iam:PassRole",
+        "iam:CreateServiceLinkedRole",
+        "logs:CreateLogGroup",
+        "logs:PutRetentionPolicy",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogStreams",
+        "events:PutRule",
+        "events:PutTargets"
+      ]
     },
-    "ServiceId" : {
-      "description" : "The AppRunner Service Id",
-      "type" : "string",
-      "minLength" : 32,
-      "maxLength" : 32
+    "delete": {
+      "permissions": [
+        "apprunner:DeleteService"
+      ]
     },
-    "ServiceArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the AppRunner Service.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1011,
-      "pattern" : "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}"
+    "list": {
+      "permissions": [
+        "apprunner:ListServices",
+        "iam:PassRole"
+      ]
     },
-    "ServiceUrl" : {
-      "description" : "The Service Url of the AppRunner Service.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "apprunner:DescribeService"
+      ]
     },
-    "Status" : {
-      "description" : "AppRunner Service status.",
-      "type" : "string"
-    },
-    "SourceConfiguration" : {
-      "$ref" : "#/definitions/SourceConfiguration"
-    },
-    "InstanceConfiguration" : {
-      "$ref" : "#/definitions/InstanceConfiguration"
-    },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "EncryptionConfiguration" : {
-      "$ref" : "#/definitions/EncryptionConfiguration"
-    },
-    "HealthCheckConfiguration" : {
-      "$ref" : "#/definitions/HealthCheckConfiguration"
-    },
-    "ObservabilityConfiguration" : {
-      "$ref" : "#/definitions/ServiceObservabilityConfiguration"
-    },
-    "AutoScalingConfigurationArn" : {
-      "description" : "Autoscaling configuration ARN",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1011,
-      "pattern" : "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}"
-    },
-    "NetworkConfiguration" : {
-      "$ref" : "#/definitions/NetworkConfiguration"
+    "update": {
+      "permissions": [
+        "apprunner:UpdateService",
+        "iam:PassRole"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "apprunner:TagResource", "apprunner:UntagResource", "apprunner:ListTagsForResource" ]
-  },
-  "required" : [ "SourceConfiguration" ],
-  "createOnlyProperties" : [ "/properties/ServiceName", "/properties/EncryptionConfiguration", "/properties/Tags" ],
-  "readOnlyProperties" : [ "/properties/ServiceArn", "/properties/ServiceId", "/properties/ServiceUrl", "/properties/Status" ],
-  "writeOnlyProperties" : [ "/properties/AutoScalingConfigurationArn", "/properties/Tags" ],
-  "primaryIdentifier" : [ "/properties/ServiceArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "apprunner:CreateService", "apprunner:TagResource", "iam:PassRole", "iam:CreateServiceLinkedRole", "logs:CreateLogGroup", "logs:PutRetentionPolicy", "logs:CreateLogStream", "logs:PutLogEvents", "logs:DescribeLogStreams", "events:PutRule", "events:PutTargets" ]
+  "primaryIdentifier": [
+    "/properties/ServiceArn"
+  ],
+  "properties": {
+    "AutoScalingConfigurationArn": {
+      "maxLength": 1011,
+      "minLength": 1,
+      "pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "apprunner:DescribeService" ]
+    "EncryptionConfiguration": {
+      "$ref": "#/definitions/EncryptionConfiguration"
     },
-    "update" : {
-      "permissions" : [ "apprunner:UpdateService", "iam:PassRole" ]
+    "HealthCheckConfiguration": {
+      "$ref": "#/definitions/HealthCheckConfiguration"
     },
-    "delete" : {
-      "permissions" : [ "apprunner:DeleteService" ]
+    "InstanceConfiguration": {
+      "$ref": "#/definitions/InstanceConfiguration"
     },
-    "list" : {
-      "permissions" : [ "apprunner:ListServices", "iam:PassRole" ]
+    "NetworkConfiguration": {
+      "$ref": "#/definitions/NetworkConfiguration"
+    },
+    "ObservabilityConfiguration": {
+      "$ref": "#/definitions/ServiceObservabilityConfiguration"
+    },
+    "ServiceArn": {
+      "maxLength": 1011,
+      "minLength": 1,
+      "pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}",
+      "type": "string"
+    },
+    "ServiceId": {
+      "maxLength": 32,
+      "minLength": 32,
+      "type": "string"
+    },
+    "ServiceName": {
+      "maxLength": 40,
+      "minLength": 4,
+      "pattern": "[A-Za-z0-9][A-Za-z0-9-_]{3,39}",
+      "type": "string"
+    },
+    "ServiceUrl": {
+      "type": "string"
+    },
+    "SourceConfiguration": {
+      "$ref": "#/definitions/SourceConfiguration"
+    },
+    "Status": {
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/ServiceArn",
+    "/properties/ServiceId",
+    "/properties/ServiceUrl",
+    "/properties/Status"
+  ],
+  "required": [
+    "SourceConfiguration"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-apprunner.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "apprunner:TagResource",
+      "apprunner:UntagResource",
+      "apprunner:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
+  },
+  "typeName": "AWS::AppRunner::Service",
+  "writeOnlyProperties": [
+    "/properties/AutoScalingConfigurationArn",
+    "/properties/Tags"
+  ]
 }

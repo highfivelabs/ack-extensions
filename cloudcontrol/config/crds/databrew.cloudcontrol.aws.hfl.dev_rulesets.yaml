@@ -48,11 +48,9 @@ spec:
           spec:
             properties:
               description:
-                description: Description of the Ruleset
                 maxLength: 1024
                 type: string
               name:
-                description: Name of the Ruleset
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -61,29 +59,20 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               rules:
-                description: List of the data quality rules in the ruleset
                 items:
-                  description: Data quality rule for a target resource (dataset)
                   properties:
                     checkExpression:
-                      description: Expression with rule conditions
                       maxLength: 1024
                       minLength: 4
                       type: string
                     columnSelectors:
                       items:
-                        description: Selector of a column from a dataset for profile
-                          job configuration. One selector includes either a column
-                          name or a regular expression
                         properties:
                           name:
-                            description: The name of a column from a dataset
                             maxLength: 255
                             minLength: 1
                             type: string
                           regex:
-                            description: A regular expression for selecting a column
-                              from a dataset
                             maxLength: 255
                             minLength: 1
                             type: string
@@ -91,25 +80,19 @@ spec:
                       minItems: 1
                       type: array
                     disabled:
-                      description: Boolean value to disable/enable a rule
                       type: boolean
                     name:
-                      description: Name of the rule
                       maxLength: 128
                       minLength: 1
                       type: string
                     substitutionMap:
                       items:
-                        description: A key-value pair to associate expression's substitution
-                          variable names with their values
                         properties:
                           value:
-                            description: Value or column name
                             maxLength: 1024
                             minLength: 0
                             type: string
                           valueReference:
-                            description: Variable name
                             maxLength: 128
                             minLength: 2
                             type: string
@@ -121,7 +104,6 @@ spec:
                     threshold:
                       properties:
                         type:
-                          description: Threshold type for a rule
                           enum:
                           - GREATER_THAN_OR_EQUAL
                           - LESS_THAN_OR_EQUAL
@@ -129,13 +111,11 @@ spec:
                           - LESS_THAN
                           type: string
                         unit:
-                          description: Threshold unit for a rule
                           enum:
                           - COUNT
                           - PERCENTAGE
                           type: string
                         value:
-                          description: Threshold value for a rule
                           type: number
                       required:
                       - value
@@ -148,7 +128,6 @@ spec:
                 type: array
               tags:
                 items:
-                  description: A key-value pair to associate with a resource
                   properties:
                     key:
                       maxLength: 128
@@ -164,8 +143,6 @@ spec:
                   type: object
                 type: array
               targetArn:
-                description: Arn of the target resource (dataset) to apply the ruleset
-                  to
                 maxLength: 2048
                 minLength: 20
                 type: string

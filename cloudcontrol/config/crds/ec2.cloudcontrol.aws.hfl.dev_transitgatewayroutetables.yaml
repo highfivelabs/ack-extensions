@@ -47,16 +47,11 @@ spec:
           spec:
             properties:
               tags:
-                description: Tags are composed of a Key/Value pair. You can use tags
-                  to categorize and track each parameter group. The tag value null
-                  is permitted.
                 items:
                   properties:
                     key:
-                      description: The key of the associated tag key-value pair
                       type: string
                     value:
-                      description: The value of the associated tag key-value pair
                       type: string
                   required:
                   - key
@@ -64,7 +59,6 @@ spec:
                   type: object
                 type: array
               transitGatewayId:
-                description: The ID of the transit gateway.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayId is create-only (CloudFormation createOnlyProperties):
@@ -170,7 +164,6 @@ spec:
                   type: object
                 type: array
               transitGatewayRouteTableId:
-                description: Transit Gateway Route Table primary identifier
                 type: string
             type: object
         required:

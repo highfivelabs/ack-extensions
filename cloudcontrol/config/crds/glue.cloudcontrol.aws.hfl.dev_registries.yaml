@@ -48,15 +48,10 @@ spec:
           spec:
             properties:
               description:
-                description: A description of the registry. If description is not
-                  provided, there will not be any default value for this.
                 maxLength: 1000
                 minLength: 0
                 type: string
               name:
-                description: Name of the registry to be created of max length of 255,
-                  and may only contain letters, numbers, hyphen, underscore, dollar
-                  sign, or hash mark.  No whitespace.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -65,16 +60,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: List of tags to tag the Registry
                 items:
                   properties:
                     key:
-                      description: A key to identify the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Corresponding tag value for the key.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -109,7 +101,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Amazon Resource Name for the created Registry.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

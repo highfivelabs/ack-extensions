@@ -1,151 +1,192 @@
 {
-  "typeName" : "AWS::VerifiedPermissions::Policy",
-  "description" : "Definition of AWS::VerifiedPermissions::Policy Resource Type",
-  "definitions" : {
-    "EntityIdentifier" : {
-      "type" : "object",
-      "properties" : {
-        "EntityType" : {
-          "type" : "string",
-          "maxLength" : 200,
-          "minLength" : 1,
-          "pattern" : "^.*$"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/PolicyStoreId"
+  ],
+  "definitions": {
+    "EntityIdentifier": {
+      "additionalProperties": false,
+      "properties": {
+        "EntityId": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^.*$",
+          "type": "string"
         },
-        "EntityId" : {
-          "type" : "string",
-          "maxLength" : 200,
-          "minLength" : 1,
-          "pattern" : "^.*$"
+        "EntityType": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^.*$",
+          "type": "string"
         }
       },
-      "required" : [ "EntityId", "EntityType" ],
-      "additionalProperties" : false
+      "required": [
+        "EntityId",
+        "EntityType"
+      ],
+      "type": "object"
     },
-    "PolicyDefinition" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Static",
-        "properties" : {
-          "Static" : {
-            "$ref" : "#/definitions/StaticPolicyDefinition"
-          }
+    "PolicyDefinition": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Static": {
+              "$ref": "#/definitions/StaticPolicyDefinition"
+            }
+          },
+          "required": [
+            "Static"
+          ],
+          "type": "object"
         },
-        "required" : [ "Static" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "TemplateLinked",
-        "properties" : {
-          "TemplateLinked" : {
-            "$ref" : "#/definitions/TemplateLinkedPolicyDefinition"
-          }
-        },
-        "required" : [ "TemplateLinked" ],
-        "additionalProperties" : false
-      } ]
+        {
+          "additionalProperties": false,
+          "properties": {
+            "TemplateLinked": {
+              "$ref": "#/definitions/TemplateLinkedPolicyDefinition"
+            }
+          },
+          "required": [
+            "TemplateLinked"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "PolicyType" : {
-      "type" : "string",
-      "enum" : [ "STATIC", "TEMPLATE_LINKED" ]
+    "PolicyType": {
+      "enum": [
+        "STATIC",
+        "TEMPLATE_LINKED"
+      ],
+      "type": "string"
     },
-    "StaticPolicyDefinition" : {
-      "type" : "object",
-      "properties" : {
-        "Description" : {
-          "type" : "string",
-          "maxLength" : 150,
-          "minLength" : 0
+    "StaticPolicyDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "Description": {
+          "maxLength": 150,
+          "minLength": 0,
+          "type": "string"
         },
-        "Statement" : {
-          "type" : "string",
-          "maxLength" : 10000,
-          "minLength" : 1
+        "Statement": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Statement" ],
-      "additionalProperties" : false
+      "required": [
+        "Statement"
+      ],
+      "type": "object"
     },
-    "TemplateLinkedPolicyDefinition" : {
-      "type" : "object",
-      "properties" : {
-        "PolicyTemplateId" : {
-          "type" : "string",
-          "maxLength" : 200,
-          "minLength" : 1,
-          "pattern" : "^[a-zA-Z0-9-]*$"
+    "TemplateLinkedPolicyDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "PolicyTemplateId": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9-]*$",
+          "type": "string"
         },
-        "Principal" : {
-          "$ref" : "#/definitions/EntityIdentifier"
+        "Principal": {
+          "$ref": "#/definitions/EntityIdentifier"
         },
-        "Resource" : {
-          "$ref" : "#/definitions/EntityIdentifier"
+        "Resource": {
+          "$ref": "#/definitions/EntityIdentifier"
         }
       },
-      "required" : [ "PolicyTemplateId" ],
-      "additionalProperties" : false
+      "required": [
+        "PolicyTemplateId"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Definition" : {
-      "$ref" : "#/definitions/PolicyDefinition"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "verifiedpermissions:CreatePolicy",
+        "verifiedpermissions:GetPolicy"
+      ]
     },
-    "PolicyId" : {
-      "type" : "string",
-      "maxLength" : 200,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9-]*$"
+    "delete": {
+      "permissions": [
+        "verifiedpermissions:DeletePolicy",
+        "verifiedpermissions:GetPolicy"
+      ]
     },
-    "PolicyStoreId" : {
-      "type" : "string",
-      "maxLength" : 200,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9-]*$"
-    },
-    "PolicyType" : {
-      "$ref" : "#/definitions/PolicyType"
-    },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 150,
-      "minLength" : 0,
-      "pattern" : "^[a-zA-Z0-9-/_]*$"
-    }
-  },
-  "required" : [ "Definition", "PolicyStoreId" ],
-  "readOnlyProperties" : [ "/properties/PolicyId", "/properties/PolicyType" ],
-  "createOnlyProperties" : [ "/properties/PolicyStoreId" ],
-  "primaryIdentifier" : [ "/properties/PolicyId", "/properties/PolicyStoreId" ],
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  },
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-avp",
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "verifiedpermissions:CreatePolicy", "verifiedpermissions:GetPolicy" ]
-    },
-    "read" : {
-      "permissions" : [ "verifiedpermissions:GetPolicy" ]
-    },
-    "update" : {
-      "permissions" : [ "verifiedpermissions:UpdatePolicy", "verifiedpermissions:GetPolicy" ]
-    },
-    "delete" : {
-      "permissions" : [ "verifiedpermissions:DeletePolicy", "verifiedpermissions:GetPolicy" ]
-    },
-    "list" : {
-      "permissions" : [ "verifiedpermissions:ListPolicies", "verifiedpermissions:GetPolicy" ],
-      "handlerSchema" : {
-        "properties" : {
-          "PolicyStoreId" : {
-            "$ref" : "resource-schema.json#/properties/PolicyStoreId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "PolicyStoreId": {
+            "$ref": "resource-schema.json#/properties/PolicyStoreId"
           }
         },
-        "required" : [ "PolicyStoreId" ]
-      }
+        "required": [
+          "PolicyStoreId"
+        ]
+      },
+      "permissions": [
+        "verifiedpermissions:ListPolicies",
+        "verifiedpermissions:GetPolicy"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "verifiedpermissions:GetPolicy"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "verifiedpermissions:UpdatePolicy",
+        "verifiedpermissions:GetPolicy"
+      ]
     }
   },
-  "additionalProperties" : false
+  "primaryIdentifier": [
+    "/properties/PolicyId",
+    "/properties/PolicyStoreId"
+  ],
+  "properties": {
+    "Definition": {
+      "$ref": "#/definitions/PolicyDefinition"
+    },
+    "Name": {
+      "maxLength": 150,
+      "minLength": 0,
+      "pattern": "^[a-zA-Z0-9-/_]*$",
+      "type": "string"
+    },
+    "PolicyId": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9-]*$",
+      "type": "string"
+    },
+    "PolicyStoreId": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9-]*$",
+      "type": "string"
+    },
+    "PolicyType": {
+      "$ref": "#/definitions/PolicyType"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/PolicyId",
+    "/properties/PolicyType"
+  ],
+  "required": [
+    "Definition",
+    "PolicyStoreId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-avp",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::VerifiedPermissions::Policy"
 }

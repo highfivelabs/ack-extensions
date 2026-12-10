@@ -49,12 +49,9 @@ spec:
           spec:
             properties:
               instanceAttributes:
-                description: A string map that contains information for the service
-                  that is specified in ServiceId.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               instanceId:
-                description: An identifier that you want to associate with the instance.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -63,8 +60,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               serviceId:
-                description: The ID or Amazon Resource Name (ARN) of the service that
-                  you want to use for settings for the instance.
                 maxLength: 255
                 minLength: 1
                 type: string

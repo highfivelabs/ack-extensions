@@ -1,111 +1,138 @@
 {
-  "typeName" : "AWS::MGN::Application",
-  "description" : "An MGN Application is a logical grouping of source servers being migrated together using AWS Application Migration Service.",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "description" : "A key-value pair to associate with a resource.",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag.",
-          "minLength" : 0,
-          "maxLength" : 256
+  "additionalIdentifiers": [
+    [
+      "/properties/ApplicationID"
+    ]
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "ApplicationID" : {
-      "type" : "string",
-      "description" : "The ID of the application.",
-      "minLength" : 21,
-      "maxLength" : 21,
-      "pattern" : "^app-[0-9a-zA-Z]{17}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "mgn:CreateApplication",
+        "mgn:TagResource",
+        "mgn:ListTagsForResource"
+      ]
     },
-    "Arn" : {
-      "type" : "string",
-      "description" : "The ARN of the application.",
-      "minLength" : 20,
-      "maxLength" : 2048
+    "delete": {
+      "permissions": [
+        "mgn:DeleteApplication",
+        "mgn:ListApplications",
+        "mgn:ListTagsForResource"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the application.",
-      "minLength" : 1,
-      "maxLength" : 256,
-      "pattern" : "^[^\\s\\x00]( *[^\\s\\x00])*$"
+    "list": {
+      "permissions": [
+        "mgn:ListApplications"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "description" : "The description of the application.",
-      "minLength" : 0,
-      "maxLength" : 600,
-      "pattern" : "^[^\\x00]*$"
+    "read": {
+      "permissions": [
+        "mgn:ListApplications",
+        "mgn:ListTagsForResource"
+      ]
     },
-    "IsArchived" : {
-      "type" : "boolean",
-      "description" : "Whether the application is archived."
+    "update": {
+      "permissions": [
+        "mgn:UpdateApplication",
+        "mgn:TagResource",
+        "mgn:UntagResource",
+        "mgn:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "ApplicationID": {
+      "maxLength": 21,
+      "minLength": 21,
+      "pattern": "^app-[0-9a-zA-Z]{17}$",
+      "type": "string"
     },
-    "CreationDateTime" : {
-      "type" : "string",
-      "description" : "The date and time the application was created.",
-      "minLength" : 19,
-      "maxLength" : 32
+    "Arn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "type": "string"
     },
-    "LastModifiedDateTime" : {
-      "type" : "string",
-      "description" : "The date and time the application was last modified.",
-      "minLength" : 19,
-      "maxLength" : 32
+    "CreationDateTime": {
+      "maxLength": 32,
+      "minLength": 19,
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "A set of tags to associate with the application.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "Description": {
+      "maxLength": 600,
+      "minLength": 0,
+      "pattern": "^[^\\x00]*$",
+      "type": "string"
+    },
+    "IsArchived": {
+      "type": "boolean"
+    },
+    "LastModifiedDateTime": {
+      "maxLength": 32,
+      "minLength": 19,
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[^\\s\\x00]( *[^\\s\\x00])*$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "maxItems" : 50,
-      "uniqueItems" : true,
-      "insertionOrder" : false
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
     }
   },
-  "required" : [ "Name" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/ApplicationID", "/properties/Arn", "/properties/IsArchived", "/properties/CreationDateTime", "/properties/LastModifiedDateTime" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/ApplicationID" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "mgn:TagResource", "mgn:UntagResource", "mgn:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/ApplicationID",
+    "/properties/Arn",
+    "/properties/IsArchived",
+    "/properties/CreationDateTime",
+    "/properties/LastModifiedDateTime"
+  ],
+  "required": [
+    "Name"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "mgn:TagResource",
+      "mgn:UntagResource",
+      "mgn:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "mgn:CreateApplication", "mgn:TagResource", "mgn:ListTagsForResource" ]
-    },
-    "read" : {
-      "permissions" : [ "mgn:ListApplications", "mgn:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "mgn:UpdateApplication", "mgn:TagResource", "mgn:UntagResource", "mgn:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "mgn:DeleteApplication", "mgn:ListApplications", "mgn:ListTagsForResource" ]
-    },
-    "list" : {
-      "permissions" : [ "mgn:ListApplications" ]
-    }
-  }
+  "typeName": "AWS::MGN::Application"
 }

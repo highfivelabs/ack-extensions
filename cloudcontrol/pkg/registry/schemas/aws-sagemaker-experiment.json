@@ -1,99 +1,130 @@
 {
-  "typeName" : "AWS::SageMaker::Experiment",
-  "description" : "Resource type definition for AWS::SageMaker::Experiment. An experiment is a collection of related trials used to organize and track machine learning workflows.",
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the experiment.",
-      "maxLength" : 256,
-      "pattern" : "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:experiment/"
+  "additionalIdentifiers": [
+    [
+      "/properties/ExperimentName"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ExperimentName"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "sagemaker:CreateExperiment",
+        "sagemaker:DescribeExperiment",
+        "sagemaker:AddTags",
+        "sagemaker:ListTags"
+      ]
     },
-    "ExperimentName" : {
-      "type" : "string",
-      "description" : "The name of the experiment. Must be unique in your AWS account and is not case-sensitive.",
-      "minLength" : 1,
-      "maxLength" : 120,
-      "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,119}$"
+    "delete": {
+      "permissions": [
+        "sagemaker:DeleteExperiment",
+        "sagemaker:DescribeExperiment",
+        "sagemaker:ListTags"
+      ]
     },
-    "DisplayName" : {
-      "type" : "string",
-      "description" : "The name of the experiment as displayed. The name does not need to be unique.",
-      "minLength" : 1,
-      "maxLength" : 120,
-      "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,119}$"
+    "list": {
+      "permissions": [
+        "sagemaker:ListExperiments"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "description" : "The description of the experiment.",
-      "minLength" : 0,
-      "maxLength" : 3072
+    "read": {
+      "permissions": [
+        "sagemaker:DescribeExperiment",
+        "sagemaker:ListTags"
+      ]
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "A list of tags to associate with the experiment.",
-      "items" : {
-        "type" : "object",
-        "properties" : {
-          "Key" : {
-            "type" : "string",
-            "description" : "The tag key.",
-            "minLength" : 1,
-            "maxLength" : 128,
-            "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+    "update": {
+      "permissions": [
+        "sagemaker:UpdateExperiment",
+        "sagemaker:DescribeExperiment",
+        "sagemaker:AddTags",
+        "sagemaker:DeleteTags",
+        "sagemaker:ListTags"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 256,
+      "pattern": "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:experiment/",
+      "type": "string"
+    },
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 3072,
+      "minLength": 0,
+      "type": "string"
+    },
+    "DisplayName": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,119}$",
+      "type": "string"
+    },
+    "ExperimentName": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,119}$",
+      "type": "string"
+    },
+    "LastModifiedTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "Key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+            "type": "string"
           },
-          "Value" : {
-            "type" : "string",
-            "description" : "The tag value.",
-            "minLength" : 0,
-            "maxLength" : 256,
-            "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+          "Value": {
+            "maxLength": 256,
+            "minLength": 0,
+            "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+            "type": "string"
           }
         },
-        "required" : [ "Key", "Value" ],
-        "additionalProperties" : false
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
       },
-      "maxItems" : 50
-    },
-    "CreationTime" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "When the experiment was created."
-    },
-    "LastModifiedTime" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "When the experiment was last modified."
+      "maxItems": 50,
+      "type": "array"
     }
   },
-  "required" : [ "ExperimentName" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CreationTime", "/properties/LastModifiedTime" ],
-  "createOnlyProperties" : [ "/properties/ExperimentName" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/ExperimentName" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "sagemaker:AddTags", "sagemaker:DeleteTags", "sagemaker:ListTags" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CreationTime",
+    "/properties/LastModifiedTime"
+  ],
+  "required": [
+    "ExperimentName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "sagemaker:AddTags",
+      "sagemaker:DeleteTags",
+      "sagemaker:ListTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "additionalProperties" : false,
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "sagemaker:CreateExperiment", "sagemaker:DescribeExperiment", "sagemaker:AddTags", "sagemaker:ListTags" ]
-    },
-    "read" : {
-      "permissions" : [ "sagemaker:DescribeExperiment", "sagemaker:ListTags" ]
-    },
-    "update" : {
-      "permissions" : [ "sagemaker:UpdateExperiment", "sagemaker:DescribeExperiment", "sagemaker:AddTags", "sagemaker:DeleteTags", "sagemaker:ListTags" ]
-    },
-    "delete" : {
-      "permissions" : [ "sagemaker:DeleteExperiment", "sagemaker:DescribeExperiment", "sagemaker:ListTags" ]
-    },
-    "list" : {
-      "permissions" : [ "sagemaker:ListExperiments" ]
-    }
-  }
+  "typeName": "AWS::SageMaker::Experiment"
 }

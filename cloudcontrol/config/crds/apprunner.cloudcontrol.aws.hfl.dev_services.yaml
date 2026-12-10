@@ -48,15 +48,12 @@ spec:
           spec:
             properties:
               autoScalingConfigurationArn:
-                description: Autoscaling configuration ARN
                 maxLength: 1011
                 minLength: 1
                 type: string
               encryptionConfiguration:
-                description: Encryption configuration (KMS key)
                 properties:
                   kmsKey:
-                    description: The KMS Key
                     maxLength: 256
                     minLength: 0
                     type: string
@@ -69,41 +66,32 @@ spec:
                     made'
                   rule: self == oldSelf
               healthCheckConfiguration:
-                description: Health check configuration
                 properties:
                   healthyThreshold:
-                    description: Health check Healthy Threshold
                     maximum: 20
                     minimum: 1
                     type: integer
                   interval:
-                    description: Health check Interval
                     type: integer
                   path:
-                    description: Health check Path
                     type: string
                   protocol:
-                    description: Health Check Protocol
                     enum:
                     - TCP
                     - HTTP
                     type: string
                   timeout:
-                    description: Health check Timeout
                     maximum: 20
                     minimum: 1
                     type: integer
                   unhealthyThreshold:
-                    description: Health check Unhealthy Threshold
                     maximum: 20
                     minimum: 1
                     type: integer
                 type: object
               instanceConfiguration:
-                description: Instance Configuration
                 properties:
                   cpu:
-                    description: CPU
                     maxLength: 9
                     minLength: 3
                     type: string
@@ -112,26 +100,20 @@ spec:
                     minLength: 29
                     type: string
                   memory:
-                    description: Memory
                     maxLength: 6
                     minLength: 3
                     type: string
                 type: object
               networkConfiguration:
-                description: Network configuration
                 properties:
                   egressConfiguration:
-                    description: Network egress configuration
                     properties:
                       egressType:
-                        description: Network egress type.
                         enum:
                         - DEFAULT
                         - VPC
                         type: string
                       vpcConnectorArn:
-                        description: The Amazon Resource Name (ARN) of the App Runner
-                          VpcConnector.
                         maxLength: 1011
                         minLength: 44
                         type: string
@@ -139,39 +121,30 @@ spec:
                     - egressType
                     type: object
                   ingressConfiguration:
-                    description: Network ingress configuration
                     properties:
                       isPubliclyAccessible:
-                        description: It's set to true if the Apprunner service is
-                          publicly accessible. It's set to false otherwise.
                         type: boolean
                     required:
                     - isPubliclyAccessible
                     type: object
                   ipAddressType:
-                    description: App Runner service endpoint IP address type
                     enum:
                     - IPV4
                     - DUAL_STACK
                     type: string
                 type: object
               observabilityConfiguration:
-                description: Service observability configuration
                 properties:
                   observabilityConfigurationArn:
-                    description: The Amazon Resource Name (ARN) of the App Runner
-                      ObservabilityConfiguration.
                     maxLength: 1011
                     minLength: 1
                     type: string
                   observabilityEnabled:
-                    description: Observability enabled
                     type: boolean
                 required:
                 - observabilityEnabled
                 type: object
               serviceName:
-                description: The AppRunner Service Name.
                 maxLength: 40
                 minLength: 4
                 type: string
@@ -180,41 +153,31 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceConfiguration:
-                description: Source Code configuration
                 properties:
                   authenticationConfiguration:
-                    description: Authentication Configuration
                     properties:
                       accessRoleArn:
                         maxLength: 1024
                         minLength: 29
                         type: string
                       connectionArn:
-                        description: Connection Arn
                         maxLength: 1011
                         minLength: 1
                         type: string
                     type: object
                   autoDeploymentsEnabled:
-                    description: Auto Deployment enabled
                     type: boolean
                   codeRepository:
-                    description: Source Code Repository
                     properties:
                       codeConfiguration:
-                        description: Code Configuration
                         properties:
                           codeConfigurationValues:
-                            description: Code Configuration Values
                             properties:
                               buildCommand:
-                                description: Build Command
                                 type: string
                               port:
-                                description: Port
                                 type: string
                               runtime:
-                                description: Runtime
                                 enum:
                                 - PYTHON_3
                                 - NODEJS_12
@@ -231,8 +194,6 @@ spec:
                                 - NODEJS_22
                                 type: string
                               runtimeEnvironmentSecrets:
-                                description: The secrets and parameters that get referenced
-                                  by your service as environment variables
                                 items:
                                   properties:
                                     name:
@@ -251,13 +212,11 @@ spec:
                                   type: object
                                 type: array
                               startCommand:
-                                description: Start Command
                                 type: string
                             required:
                             - runtime
                             type: object
                           configurationSource:
-                            description: Configuration Source
                             enum:
                             - REPOSITORY
                             - API
@@ -266,25 +225,20 @@ spec:
                         - configurationSource
                         type: object
                       repositoryUrl:
-                        description: Repository Url
                         type: string
                       sourceCodeVersion:
-                        description: Source Code Version
                         properties:
                           type:
-                            description: Source Code Version Type
                             enum:
                             - BRANCH
                             type: string
                           value:
-                            description: Source Code Version Value
                             type: string
                         required:
                         - type
                         - value
                         type: object
                       sourceDirectory:
-                        description: Source Directory
                         maxLength: 4096
                         minLength: 1
                         type: string
@@ -293,17 +247,12 @@ spec:
                     - sourceCodeVersion
                     type: object
                   imageRepository:
-                    description: Image Repository
                     properties:
                       imageConfiguration:
-                        description: Image Configuration
                         properties:
                           port:
-                            description: Port
                             type: string
                           runtimeEnvironmentSecrets:
-                            description: The secrets and parameters that get referenced
-                              by your service as environment variables
                             items:
                               properties:
                                 name:
@@ -322,16 +271,13 @@ spec:
                               type: object
                             type: array
                           startCommand:
-                            description: Start Command
                             type: string
                         type: object
                       imageIdentifier:
-                        description: Image Identifier
                         maxLength: 1024
                         minLength: 1
                         type: string
                       imageRepositoryType:
-                        description: Image Repository Type
                         enum:
                         - ECR
                         - ECR_PUBLIC
@@ -435,16 +381,12 @@ spec:
                   type: object
                 type: array
               serviceArn:
-                description: The Amazon Resource Name (ARN) of the AppRunner Service.
                 type: string
               serviceId:
-                description: The AppRunner Service Id
                 type: string
               serviceUrl:
-                description: The Service Url of the AppRunner Service.
                 type: string
               status:
-                description: AppRunner Service status.
                 type: string
             type: object
         required:

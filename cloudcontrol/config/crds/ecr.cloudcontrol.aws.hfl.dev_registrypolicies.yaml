@@ -47,7 +47,6 @@ spec:
           spec:
             properties:
               policyText:
-                description: The JSON policy text for your registry.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
             required:
@@ -121,7 +120,6 @@ spec:
                   type: object
                 type: array
               registryId:
-                description: The registry id.
                 type: string
             type: object
         required:

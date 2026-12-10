@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               knowledgeBaseId:
-                description: The identifier of the knowledge base.
                 type: string
                 x-kubernetes-validations:
                 - message: 'knowledgeBaseId is create-only (CloudFormation createOnlyProperties):
@@ -59,11 +58,8 @@ spec:
                   maxLength: 4096
                   minLength: 1
                   type: string
-                description: A key/value map to store attributes without affecting
-                  tagging or recommendations.
                 type: object
               name:
-                description: The name of the content.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -72,13 +68,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               overrideLinkOutUri:
-                description: The URI you want to use for the article.
                 maxLength: 4096
                 minLength: 1
                 type: string
               tags:
-                description: The tags used to organize, track, or control access for
-                  this resource.
                 items:
                   properties:
                     key:
@@ -95,13 +88,10 @@ spec:
                   type: object
                 type: array
               title:
-                description: The title of the content.
                 maxLength: 255
                 minLength: 1
                 type: string
               uploadId:
-                description: A pointer to the uploaded asset. This value is returned
-                  by StartContentUpload.
                 maxLength: 1200
                 minLength: 1
                 type: string
@@ -184,25 +174,18 @@ spec:
                   type: object
                 type: array
               contentArn:
-                description: The Amazon Resource Name (ARN) of the content.
                 type: string
               contentId:
-                description: The identifier of the content.
                 type: string
               contentType:
-                description: The media type of the content.
                 type: string
               knowledgeBaseArn:
-                description: The Amazon Resource Name (ARN) of the knowledge base.
                 type: string
               linkOutUri:
-                description: The URI of the content.
                 type: string
               revisionId:
-                description: The identifier of the content revision.
                 type: string
               status:
-                description: The status of the content.
                 type: string
             type: object
         required:

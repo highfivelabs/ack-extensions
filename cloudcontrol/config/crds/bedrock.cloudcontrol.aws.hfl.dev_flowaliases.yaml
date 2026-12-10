@@ -50,7 +50,6 @@ spec:
               concurrencyConfiguration:
                 properties:
                   maxConcurrency:
-                    description: Number of nodes executed concurrently at a time
                     maximum: 100
                     minimum: 1
                     type: number
@@ -63,12 +62,10 @@ spec:
                 - type
                 type: object
               description:
-                description: Description of the Resource.
                 maxLength: 200
                 minLength: 1
                 type: string
               flowArn:
-                description: Arn representation of the Flow
                 maxLength: 2048
                 type: string
                 x-kubernetes-validations:
@@ -76,16 +73,11 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: Name for a resource.
                 type: string
               routingConfiguration:
-                description: Routing configuration for a Flow alias.
                 items:
-                  description: Details about the routing configuration for a Flow
-                    alias.
                   properties:
                     flowVersion:
-                      description: Version.
                       maxLength: 5
                       minLength: 1
                       type: string
@@ -95,11 +87,9 @@ spec:
                 type: array
               tags:
                 additionalProperties:
-                  description: Value of a tag
                   maxLength: 256
                   minLength: 0
                   type: string
-                description: A map of tag keys and values
                 type: object
             required:
             - flowArn
@@ -127,7 +117,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Arn of the Flow Alias
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -181,16 +170,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: Time Stamp.
                 type: string
               flowId:
-                description: Identifier for a flow resource.
                 type: string
               id:
-                description: Id for a Flow Alias generated at the server side.
                 type: string
               updatedAt:
-                description: Time Stamp.
                 type: string
             type: object
         required:

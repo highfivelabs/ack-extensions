@@ -1,488 +1,600 @@
 {
-  "typeName" : "AWS::DataZone::PolicyGrant",
-  "description" : "Policy Grant in AWS DataZone is an explicit authorization assignment that allows a specific principal (user, group, or project) to perform particular actions (such as creating glossary terms, managing projects, or accessing resources) on governed resources within a certain scope (like a Domain Unit or Project). Policy Grants are essentially the mechanism by which DataZone enforces fine-grained, role-based access control beyond what is possible through AWS IAM alone.",
-  "definitions" : {
-    "AddToProjectMemberPoolPolicyGrantDetail" : {
-      "type" : "object",
-      "properties" : {
-        "IncludeChildDomainUnits" : {
-          "type" : "boolean"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Detail",
+    "/properties/DomainIdentifier",
+    "/properties/EntityIdentifier",
+    "/properties/EntityType",
+    "/properties/PolicyType",
+    "/properties/Principal"
+  ],
+  "definitions": {
+    "AddToProjectMemberPoolPolicyGrantDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "IncludeChildDomainUnits": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "AllDomainUnitsGrantFilter" : {
-      "type" : "object",
-      "additionalProperties" : false
+    "AllDomainUnitsGrantFilter": {
+      "additionalProperties": false,
+      "type": "object"
     },
-    "AllUsersGrantFilter" : {
-      "type" : "object",
-      "additionalProperties" : false
+    "AllUsersGrantFilter": {
+      "additionalProperties": false,
+      "type": "object"
     },
-    "CreateAssetTypePolicyGrantDetail" : {
-      "type" : "object",
-      "properties" : {
-        "IncludeChildDomainUnits" : {
-          "type" : "boolean"
+    "CreateAssetTypePolicyGrantDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "IncludeChildDomainUnits": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CreateDomainUnitPolicyGrantDetail" : {
-      "type" : "object",
-      "properties" : {
-        "IncludeChildDomainUnits" : {
-          "type" : "boolean"
+    "CreateDomainUnitPolicyGrantDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "IncludeChildDomainUnits": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CreateEnvironmentProfilePolicyGrantDetail" : {
-      "type" : "object",
-      "properties" : {
-        "DomainUnitId" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1,
-          "pattern" : "^[a-z0-9_\\-]+$"
+    "CreateEnvironmentProfilePolicyGrantDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "DomainUnitId": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[a-z0-9_\\-]+$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CreateFormTypePolicyGrantDetail" : {
-      "type" : "object",
-      "properties" : {
-        "IncludeChildDomainUnits" : {
-          "type" : "boolean"
+    "CreateFormTypePolicyGrantDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "IncludeChildDomainUnits": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CreateGlossaryPolicyGrantDetail" : {
-      "type" : "object",
-      "properties" : {
-        "IncludeChildDomainUnits" : {
-          "type" : "boolean"
+    "CreateGlossaryPolicyGrantDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "IncludeChildDomainUnits": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CreateProjectFromProjectProfilePolicyGrantDetail" : {
-      "type" : "object",
-      "properties" : {
-        "IncludeChildDomainUnits" : {
-          "type" : "boolean"
+    "CreateProjectFromProjectProfilePolicyGrantDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "IncludeChildDomainUnits": {
+          "type": "boolean"
         },
-        "ProjectProfiles" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string"
-          }
+        "ProjectProfiles": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CreateProjectPolicyGrantDetail" : {
-      "type" : "object",
-      "properties" : {
-        "IncludeChildDomainUnits" : {
-          "type" : "boolean"
+    "CreateProjectPolicyGrantDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "IncludeChildDomainUnits": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DomainUnitDesignation" : {
-      "type" : "string",
-      "enum" : [ "OWNER" ]
+    "DomainUnitDesignation": {
+      "enum": [
+        "OWNER"
+      ],
+      "type": "string"
     },
-    "DomainUnitFilterForProject" : {
-      "type" : "object",
-      "properties" : {
-        "DomainUnit" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1,
-          "pattern" : "^[a-z0-9_\\-]+$"
+    "DomainUnitFilterForProject": {
+      "additionalProperties": false,
+      "properties": {
+        "DomainUnit": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[a-z0-9_\\-]+$",
+          "type": "string"
         },
-        "IncludeChildDomainUnits" : {
-          "type" : "boolean",
-          "default" : false
+        "IncludeChildDomainUnits": {
+          "default": false,
+          "type": "boolean"
         }
       },
-      "required" : [ "DomainUnit" ],
-      "additionalProperties" : false
+      "required": [
+        "DomainUnit"
+      ],
+      "type": "object"
     },
-    "DomainUnitGrantFilter" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "AllDomainUnitsGrantFilter",
-        "properties" : {
-          "AllDomainUnitsGrantFilter" : {
-            "$ref" : "#/definitions/AllDomainUnitsGrantFilter"
-          }
-        },
-        "required" : [ "AllDomainUnitsGrantFilter" ],
-        "additionalProperties" : false
-      } ]
+    "DomainUnitGrantFilter": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "AllDomainUnitsGrantFilter": {
+              "$ref": "#/definitions/AllDomainUnitsGrantFilter"
+            }
+          },
+          "required": [
+            "AllDomainUnitsGrantFilter"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "DomainUnitPolicyGrantPrincipal" : {
-      "type" : "object",
-      "properties" : {
-        "DomainUnitDesignation" : {
-          "$ref" : "#/definitions/DomainUnitDesignation"
+    "DomainUnitPolicyGrantPrincipal": {
+      "additionalProperties": false,
+      "properties": {
+        "DomainUnitDesignation": {
+          "$ref": "#/definitions/DomainUnitDesignation"
         },
-        "DomainUnitIdentifier" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1,
-          "pattern" : "^[a-z0-9_\\-]+$"
+        "DomainUnitGrantFilter": {
+          "$ref": "#/definitions/DomainUnitGrantFilter"
         },
-        "DomainUnitGrantFilter" : {
-          "$ref" : "#/definitions/DomainUnitGrantFilter"
+        "DomainUnitIdentifier": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[a-z0-9_\\-]+$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "GroupPolicyGrantPrincipal" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "GroupIdentifier",
-        "properties" : {
-          "GroupIdentifier" : {
-            "type" : "string",
-            "pattern" : "(^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$|[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\t\\n\\r  ]+)"
-          }
-        },
-        "required" : [ "GroupIdentifier" ],
-        "additionalProperties" : false
-      } ]
+    "GroupPolicyGrantPrincipal": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "GroupIdentifier": {
+              "pattern": "(^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$|[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\t\\n\\r  ]+)",
+              "type": "string"
+            }
+          },
+          "required": [
+            "GroupIdentifier"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "ManagedPolicyType" : {
-      "type" : "string",
-      "enum" : [ "CREATE_DOMAIN_UNIT", "OVERRIDE_DOMAIN_UNIT_OWNERS", "ADD_TO_PROJECT_MEMBER_POOL", "OVERRIDE_PROJECT_OWNERS", "CREATE_GLOSSARY", "CREATE_FORM_TYPE", "CREATE_ASSET_TYPE", "CREATE_PROJECT", "CREATE_ENVIRONMENT_PROFILE", "DELEGATE_CREATE_ENVIRONMENT_PROFILE", "CREATE_ENVIRONMENT", "CREATE_ENVIRONMENT_FROM_BLUEPRINT", "CREATE_PROJECT_FROM_PROJECT_PROFILE" ]
+    "ManagedPolicyType": {
+      "enum": [
+        "CREATE_DOMAIN_UNIT",
+        "OVERRIDE_DOMAIN_UNIT_OWNERS",
+        "ADD_TO_PROJECT_MEMBER_POOL",
+        "OVERRIDE_PROJECT_OWNERS",
+        "CREATE_GLOSSARY",
+        "CREATE_FORM_TYPE",
+        "CREATE_ASSET_TYPE",
+        "CREATE_PROJECT",
+        "CREATE_ENVIRONMENT_PROFILE",
+        "DELEGATE_CREATE_ENVIRONMENT_PROFILE",
+        "CREATE_ENVIRONMENT",
+        "CREATE_ENVIRONMENT_FROM_BLUEPRINT",
+        "CREATE_PROJECT_FROM_PROJECT_PROFILE"
+      ],
+      "type": "string"
     },
-    "OverrideDomainUnitOwnersPolicyGrantDetail" : {
-      "type" : "object",
-      "properties" : {
-        "IncludeChildDomainUnits" : {
-          "type" : "boolean"
+    "OverrideDomainUnitOwnersPolicyGrantDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "IncludeChildDomainUnits": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "OverrideProjectOwnersPolicyGrantDetail" : {
-      "type" : "object",
-      "properties" : {
-        "IncludeChildDomainUnits" : {
-          "type" : "boolean"
+    "OverrideProjectOwnersPolicyGrantDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "IncludeChildDomainUnits": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "PolicyGrantDetail" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "CreateDomainUnit",
-        "properties" : {
-          "CreateDomainUnit" : {
-            "$ref" : "#/definitions/CreateDomainUnitPolicyGrantDetail"
-          }
+    "PolicyGrantDetail": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CreateDomainUnit": {
+              "$ref": "#/definitions/CreateDomainUnitPolicyGrantDetail"
+            }
+          },
+          "required": [
+            "CreateDomainUnit"
+          ],
+          "type": "object"
         },
-        "required" : [ "CreateDomainUnit" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "OverrideDomainUnitOwners",
-        "properties" : {
-          "OverrideDomainUnitOwners" : {
-            "$ref" : "#/definitions/OverrideDomainUnitOwnersPolicyGrantDetail"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "OverrideDomainUnitOwners": {
+              "$ref": "#/definitions/OverrideDomainUnitOwnersPolicyGrantDetail"
+            }
+          },
+          "required": [
+            "OverrideDomainUnitOwners"
+          ],
+          "type": "object"
         },
-        "required" : [ "OverrideDomainUnitOwners" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "AddToProjectMemberPool",
-        "properties" : {
-          "AddToProjectMemberPool" : {
-            "$ref" : "#/definitions/AddToProjectMemberPoolPolicyGrantDetail"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "AddToProjectMemberPool": {
+              "$ref": "#/definitions/AddToProjectMemberPoolPolicyGrantDetail"
+            }
+          },
+          "required": [
+            "AddToProjectMemberPool"
+          ],
+          "type": "object"
         },
-        "required" : [ "AddToProjectMemberPool" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "OverrideProjectOwners",
-        "properties" : {
-          "OverrideProjectOwners" : {
-            "$ref" : "#/definitions/OverrideProjectOwnersPolicyGrantDetail"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "OverrideProjectOwners": {
+              "$ref": "#/definitions/OverrideProjectOwnersPolicyGrantDetail"
+            }
+          },
+          "required": [
+            "OverrideProjectOwners"
+          ],
+          "type": "object"
         },
-        "required" : [ "OverrideProjectOwners" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "CreateGlossary",
-        "properties" : {
-          "CreateGlossary" : {
-            "$ref" : "#/definitions/CreateGlossaryPolicyGrantDetail"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CreateGlossary": {
+              "$ref": "#/definitions/CreateGlossaryPolicyGrantDetail"
+            }
+          },
+          "required": [
+            "CreateGlossary"
+          ],
+          "type": "object"
         },
-        "required" : [ "CreateGlossary" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "CreateFormType",
-        "properties" : {
-          "CreateFormType" : {
-            "$ref" : "#/definitions/CreateFormTypePolicyGrantDetail"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CreateFormType": {
+              "$ref": "#/definitions/CreateFormTypePolicyGrantDetail"
+            }
+          },
+          "required": [
+            "CreateFormType"
+          ],
+          "type": "object"
         },
-        "required" : [ "CreateFormType" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "CreateAssetType",
-        "properties" : {
-          "CreateAssetType" : {
-            "$ref" : "#/definitions/CreateAssetTypePolicyGrantDetail"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CreateAssetType": {
+              "$ref": "#/definitions/CreateAssetTypePolicyGrantDetail"
+            }
+          },
+          "required": [
+            "CreateAssetType"
+          ],
+          "type": "object"
         },
-        "required" : [ "CreateAssetType" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "CreateProject",
-        "properties" : {
-          "CreateProject" : {
-            "$ref" : "#/definitions/CreateProjectPolicyGrantDetail"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CreateProject": {
+              "$ref": "#/definitions/CreateProjectPolicyGrantDetail"
+            }
+          },
+          "required": [
+            "CreateProject"
+          ],
+          "type": "object"
         },
-        "required" : [ "CreateProject" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "CreateEnvironmentProfile",
-        "properties" : {
-          "CreateEnvironmentProfile" : {
-            "$ref" : "#/definitions/CreateEnvironmentProfilePolicyGrantDetail"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CreateEnvironmentProfile": {
+              "$ref": "#/definitions/CreateEnvironmentProfilePolicyGrantDetail"
+            }
+          },
+          "required": [
+            "CreateEnvironmentProfile"
+          ],
+          "type": "object"
         },
-        "required" : [ "CreateEnvironmentProfile" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "DelegateCreateEnvironmentProfile",
-        "properties" : {
-          "DelegateCreateEnvironmentProfile" : {
-            "$ref" : "#/definitions/Unit"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "DelegateCreateEnvironmentProfile": {
+              "$ref": "#/definitions/Unit"
+            }
+          },
+          "required": [
+            "DelegateCreateEnvironmentProfile"
+          ],
+          "type": "object"
         },
-        "required" : [ "DelegateCreateEnvironmentProfile" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "CreateEnvironment",
-        "properties" : {
-          "CreateEnvironment" : {
-            "$ref" : "#/definitions/Unit"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CreateEnvironment": {
+              "$ref": "#/definitions/Unit"
+            }
+          },
+          "required": [
+            "CreateEnvironment"
+          ],
+          "type": "object"
         },
-        "required" : [ "CreateEnvironment" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "CreateEnvironmentFromBlueprint",
-        "properties" : {
-          "CreateEnvironmentFromBlueprint" : {
-            "$ref" : "#/definitions/Unit"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CreateEnvironmentFromBlueprint": {
+              "$ref": "#/definitions/Unit"
+            }
+          },
+          "required": [
+            "CreateEnvironmentFromBlueprint"
+          ],
+          "type": "object"
         },
-        "required" : [ "CreateEnvironmentFromBlueprint" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "CreateProjectFromProjectProfile",
-        "properties" : {
-          "CreateProjectFromProjectProfile" : {
-            "$ref" : "#/definitions/CreateProjectFromProjectProfilePolicyGrantDetail"
-          }
-        },
-        "required" : [ "CreateProjectFromProjectProfile" ],
-        "additionalProperties" : false
-      } ]
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CreateProjectFromProjectProfile": {
+              "$ref": "#/definitions/CreateProjectFromProjectProfilePolicyGrantDetail"
+            }
+          },
+          "required": [
+            "CreateProjectFromProjectProfile"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "PolicyGrantPrincipal" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "User",
-        "properties" : {
-          "User" : {
-            "$ref" : "#/definitions/UserPolicyGrantPrincipal"
-          }
+    "PolicyGrantPrincipal": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "User": {
+              "$ref": "#/definitions/UserPolicyGrantPrincipal"
+            }
+          },
+          "required": [
+            "User"
+          ],
+          "type": "object"
         },
-        "required" : [ "User" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Group",
-        "properties" : {
-          "Group" : {
-            "$ref" : "#/definitions/GroupPolicyGrantPrincipal"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Group": {
+              "$ref": "#/definitions/GroupPolicyGrantPrincipal"
+            }
+          },
+          "required": [
+            "Group"
+          ],
+          "type": "object"
         },
-        "required" : [ "Group" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Project",
-        "properties" : {
-          "Project" : {
-            "$ref" : "#/definitions/ProjectPolicyGrantPrincipal"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Project": {
+              "$ref": "#/definitions/ProjectPolicyGrantPrincipal"
+            }
+          },
+          "required": [
+            "Project"
+          ],
+          "type": "object"
         },
-        "required" : [ "Project" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "DomainUnit",
-        "properties" : {
-          "DomainUnit" : {
-            "$ref" : "#/definitions/DomainUnitPolicyGrantPrincipal"
-          }
-        },
-        "required" : [ "DomainUnit" ],
-        "additionalProperties" : false
-      } ]
+        {
+          "additionalProperties": false,
+          "properties": {
+            "DomainUnit": {
+              "$ref": "#/definitions/DomainUnitPolicyGrantPrincipal"
+            }
+          },
+          "required": [
+            "DomainUnit"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "ProjectDesignation" : {
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9_-]{1,36}$"
+    "ProjectDesignation": {
+      "pattern": "^[a-zA-Z0-9_-]{1,36}$",
+      "type": "string"
     },
-    "ProjectGrantFilter" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "DomainUnitFilter",
-        "properties" : {
-          "DomainUnitFilter" : {
-            "$ref" : "#/definitions/DomainUnitFilterForProject"
-          }
-        },
-        "required" : [ "DomainUnitFilter" ],
-        "additionalProperties" : false
-      } ]
+    "ProjectGrantFilter": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "DomainUnitFilter": {
+              "$ref": "#/definitions/DomainUnitFilterForProject"
+            }
+          },
+          "required": [
+            "DomainUnitFilter"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "ProjectPolicyGrantPrincipal" : {
-      "type" : "object",
-      "properties" : {
-        "ProjectDesignation" : {
-          "$ref" : "#/definitions/ProjectDesignation"
+    "ProjectPolicyGrantPrincipal": {
+      "additionalProperties": false,
+      "properties": {
+        "ProjectDesignation": {
+          "$ref": "#/definitions/ProjectDesignation"
         },
-        "ProjectIdentifier" : {
-          "type" : "string",
-          "pattern" : "^[a-zA-Z0-9_-]{1,36}$"
+        "ProjectGrantFilter": {
+          "$ref": "#/definitions/ProjectGrantFilter"
         },
-        "ProjectGrantFilter" : {
-          "$ref" : "#/definitions/ProjectGrantFilter"
+        "ProjectIdentifier": {
+          "pattern": "^[a-zA-Z0-9_-]{1,36}$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TargetEntityType" : {
-      "type" : "string",
-      "enum" : [ "DOMAIN_UNIT", "ENVIRONMENT_BLUEPRINT_CONFIGURATION", "ENVIRONMENT_PROFILE", "ASSET_TYPE" ]
+    "TargetEntityType": {
+      "enum": [
+        "DOMAIN_UNIT",
+        "ENVIRONMENT_BLUEPRINT_CONFIGURATION",
+        "ENVIRONMENT_PROFILE",
+        "ASSET_TYPE"
+      ],
+      "type": "string"
     },
-    "Unit" : {
-      "type" : "object",
-      "additionalProperties" : false
+    "Unit": {
+      "additionalProperties": false,
+      "type": "object"
     },
-    "UserPolicyGrantPrincipal" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "UserIdentifier",
-        "properties" : {
-          "UserIdentifier" : {
-            "type" : "string",
-            "pattern" : "(^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$|^[a-zA-Z_0-9+=,.@-]+$|^arn:aws[^:]*:iam::\\d{12}:.+$)"
-          }
+    "UserPolicyGrantPrincipal": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "UserIdentifier": {
+              "pattern": "(^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$|^[a-zA-Z_0-9+=,.@-]+$|^arn:aws[^:]*:iam::\\d{12}:.+$)",
+              "type": "string"
+            }
+          },
+          "required": [
+            "UserIdentifier"
+          ],
+          "type": "object"
         },
-        "required" : [ "UserIdentifier" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "AllUsersGrantFilter",
-        "properties" : {
-          "AllUsersGrantFilter" : {
-            "$ref" : "#/definitions/AllUsersGrantFilter"
-          }
-        },
-        "required" : [ "AllUsersGrantFilter" ],
-        "additionalProperties" : false
-      } ]
+        {
+          "additionalProperties": false,
+          "properties": {
+            "AllUsersGrantFilter": {
+              "$ref": "#/definitions/AllUsersGrantFilter"
+            }
+          },
+          "required": [
+            "AllUsersGrantFilter"
+          ],
+          "type": "object"
+        }
+      ]
     }
   },
-  "properties" : {
-    "Detail" : {
-      "type" : "object",
-      "$ref" : "#/definitions/PolicyGrantDetail"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "datazone:AddPolicyGrant",
+        "datazone:GetUserProfile",
+        "datazone:ListPolicyGrants",
+        "iam:GetUser"
+      ]
     },
-    "DomainIdentifier" : {
-      "type" : "string",
-      "pattern" : "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
+    "delete": {
+      "permissions": [
+        "datazone:RemovePolicyGrant",
+        "datazone:ListPolicyGrants"
+      ]
     },
-    "EntityIdentifier" : {
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "datazone:ListPolicyGrants"
+      ]
     },
-    "EntityType" : {
-      "$ref" : "#/definitions/TargetEntityType"
-    },
-    "GrantId" : {
-      "type" : "string",
-      "description" : "The unique identifier of the policy grant returned by the AddPolicyGrant API",
-      "pattern" : "^[A-Za-z0-9+/]{10}$"
-    },
-    "CreatedAt" : {
-      "description" : "Specifies the timestamp at which policy grant member was created.",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "CreatedBy" : {
-      "description" : "Specifies the user who created the policy grant member.",
-      "type" : "string"
-    },
-    "PolicyType" : {
-      "$ref" : "#/definitions/ManagedPolicyType"
-    },
-    "Principal" : {
-      "type" : "object",
-      "$ref" : "#/definitions/PolicyGrantPrincipal"
+    "read": {
+      "permissions": [
+        "datazone:ListPolicyGrants"
+      ]
     }
   },
-  "required" : [ "DomainIdentifier", "EntityIdentifier", "EntityType", "PolicyType", "Principal", "Detail" ],
-  "readOnlyProperties" : [ "/properties/GrantId", "/properties/CreatedAt", "/properties/CreatedBy" ],
-  "writeOnlyProperties" : [ "/properties/Principal/Project/ProjectGrantFilter", "/properties/Principal/Project/ProjectGrantFilter/DomainUnitFilter", "/properties/Principal/Project/ProjectGrantFilter/DomainUnitFilter/DomainUnit", "/properties/Principal/Project/ProjectGrantFilter/DomainUnitFilter/IncludeChildDomainUnits", "/properties/Principal/DomainUnit/DomainUnitGrantFilter", "/properties/Principal/DomainUnit/DomainUnitGrantFilter/AllDomainUnitsGrantFilter" ],
-  "createOnlyProperties" : [ "/properties/Detail", "/properties/DomainIdentifier", "/properties/EntityIdentifier", "/properties/EntityType", "/properties/PolicyType", "/properties/Principal" ],
-  "primaryIdentifier" : [ "/properties/DomainIdentifier", "/properties/GrantId", "/properties/EntityIdentifier", "/properties/EntityType", "/properties/PolicyType" ],
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "datazone:AddPolicyGrant", "datazone:GetUserProfile", "datazone:ListPolicyGrants", "iam:GetUser" ]
+  "primaryIdentifier": [
+    "/properties/DomainIdentifier",
+    "/properties/GrantId",
+    "/properties/EntityIdentifier",
+    "/properties/EntityType",
+    "/properties/PolicyType"
+  ],
+  "properties": {
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "datazone:ListPolicyGrants" ]
+    "CreatedBy": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "datazone:RemovePolicyGrant", "datazone:ListPolicyGrants" ]
+    "Detail": {
+      "$ref": "#/definitions/PolicyGrantDetail",
+      "type": "object"
     },
-    "list" : {
-      "permissions" : [ "datazone:ListPolicyGrants" ]
+    "DomainIdentifier": {
+      "pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$",
+      "type": "string"
+    },
+    "EntityIdentifier": {
+      "type": "string"
+    },
+    "EntityType": {
+      "$ref": "#/definitions/TargetEntityType"
+    },
+    "GrantId": {
+      "pattern": "^[A-Za-z0-9+/]{10}$",
+      "type": "string"
+    },
+    "PolicyType": {
+      "$ref": "#/definitions/ManagedPolicyType"
+    },
+    "Principal": {
+      "$ref": "#/definitions/PolicyGrantPrincipal",
+      "type": "object"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/GrantId",
+    "/properties/CreatedAt",
+    "/properties/CreatedBy"
+  ],
+  "required": [
+    "DomainIdentifier",
+    "EntityIdentifier",
+    "EntityType",
+    "PolicyType",
+    "Principal",
+    "Detail"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::DataZone::PolicyGrant",
+  "writeOnlyProperties": [
+    "/properties/Principal/Project/ProjectGrantFilter",
+    "/properties/Principal/Project/ProjectGrantFilter/DomainUnitFilter",
+    "/properties/Principal/Project/ProjectGrantFilter/DomainUnitFilter/DomainUnit",
+    "/properties/Principal/Project/ProjectGrantFilter/DomainUnitFilter/IncludeChildDomainUnits",
+    "/properties/Principal/DomainUnit/DomainUnitGrantFilter",
+    "/properties/Principal/DomainUnit/DomainUnitGrantFilter/AllDomainUnitsGrantFilter"
+  ]
 }

@@ -1,182 +1,227 @@
 {
-  "typeName" : "AWS::Billing::BillingView",
-  "description" : "A billing view is a container of cost & usage metadata.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-billing-billing-view.git",
-  "definitions" : {
-    "DimensionKey" : {
-      "type" : "string",
-      "enum" : [ "LINKED_ACCOUNT" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Description",
+    "/properties/Name"
+  ],
+  "definitions": {
+    "Arn": {
+      "pattern": "arn:aws[a-z-]*:(billing)::[0-9]{12}:billingview/[a-zA-Z0-9/:_\\+=\\.\\-@]{0,75}[a-zA-Z0-9]",
+      "type": "string"
     },
-    "BillingViewType" : {
-      "type" : "string",
-      "enum" : [ "PRIMARY", "BILLING_GROUP", "CUSTOM" ]
+    "BillingViewType": {
+      "enum": [
+        "PRIMARY",
+        "BILLING_GROUP",
+        "CUSTOM"
+      ],
+      "type": "string"
     },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a Billing View.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128
+    "DimensionKey": {
+      "enum": [
+        "LINKED_ACCOUNT"
+      ],
+      "type": "string"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "Arn" : {
-      "type" : "string",
-      "pattern" : "arn:aws[a-z-]*:(billing)::[0-9]{12}:billingview/[a-zA-Z0-9/:_\\+=\\.\\-@]{0,75}[a-zA-Z0-9]"
-    },
-    "Timestamp" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The time in ISO 8601 format, UTC time (YYYY-MM-DDTHH:MM:SSZ)."
+    "Timestamp": {
+      "format": "date-time",
+      "type": "string"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "$ref" : "#/definitions/Arn"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "billing:CreateBillingView",
+        "billing:AssociateSourceViews",
+        "billing:TagResource",
+        "billing:ListTagsForResource",
+        "billing:GetBillingView",
+        "billing:ListSourceViewsForBillingView",
+        "billing:UseSourceView"
+      ]
     },
-    "BillingViewType" : {
-      "$ref" : "#/definitions/BillingViewType"
+    "delete": {
+      "permissions": [
+        "billing:GetBillingView",
+        "billing:DeleteBillingView"
+      ]
     },
-    "DataFilterExpression" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Dimensions" : {
-          "type" : "object",
-          "additionalProperties" : false,
-          "properties" : {
-            "Key" : {
-              "$ref" : "#/definitions/DimensionKey"
+    "list": {
+      "permissions": [
+        "billing:ListBillingViews"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "billing:GetBillingView",
+        "billing:ListTagsForResource",
+        "billing:ListSourceViewsForBillingView"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "billing:UpdateBillingView",
+        "billing:DisassociateSourceViews",
+        "billing:AssociateSourceViews",
+        "billing:GetBillingView",
+        "billing:ListTagsForResource",
+        "billing:TagResource",
+        "billing:UntagResource",
+        "billing:UseSourceView",
+        "billing:ListSourceViewsForBillingView"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "$ref": "#/definitions/Arn"
+    },
+    "BillingViewType": {
+      "$ref": "#/definitions/BillingViewType"
+    },
+    "CreatedAt": {
+      "type": "number"
+    },
+    "DataFilterExpression": {
+      "additionalProperties": false,
+      "properties": {
+        "Dimensions": {
+          "additionalProperties": false,
+          "properties": {
+            "Key": {
+              "$ref": "#/definitions/DimensionKey"
             },
-            "Values" : {
-              "type" : "array",
-              "items" : {
-                "type" : "string",
-                "maxLength" : 1024,
-                "pattern" : "[\\S\\s]*"
+            "Values": {
+              "items": {
+                "maxLength": 1024,
+                "pattern": "[\\S\\s]*",
+                "type": "string"
               },
-              "minItems" : 1,
-              "maxItems" : 200
+              "maxItems": 200,
+              "minItems": 1,
+              "type": "array"
             }
-          }
+          },
+          "type": "object"
         },
-        "Tags" : {
-          "type" : "object",
-          "additionalProperties" : false,
-          "properties" : {
-            "Key" : {
-              "type" : "string",
-              "pattern" : "[\\S\\s]*",
-              "maxLength" : 1024
+        "Tags": {
+          "additionalProperties": false,
+          "properties": {
+            "Key": {
+              "maxLength": 1024,
+              "pattern": "[\\S\\s]*",
+              "type": "string"
             },
-            "Values" : {
-              "type" : "array",
-              "items" : {
-                "type" : "string",
-                "pattern" : "[\\S\\s]*",
-                "maxLength" : 1024
+            "Values": {
+              "items": {
+                "maxLength": 1024,
+                "pattern": "[\\S\\s]*",
+                "type": "string"
               },
-              "minItems" : 1,
-              "maxItems" : 200
+              "maxItems": 200,
+              "minItems": 1,
+              "type": "array"
             }
-          }
+          },
+          "type": "object"
         },
-        "TimeRange" : {
-          "type" : "object",
-          "additionalProperties" : false,
-          "properties" : {
-            "BeginDateInclusive" : {
-              "$ref" : "#/definitions/Timestamp"
+        "TimeRange": {
+          "additionalProperties": false,
+          "properties": {
+            "BeginDateInclusive": {
+              "$ref": "#/definitions/Timestamp"
             },
-            "EndDateInclusive" : {
-              "$ref" : "#/definitions/Timestamp"
+            "EndDateInclusive": {
+              "$ref": "#/definitions/Timestamp"
             }
-          }
+          },
+          "type": "object"
         }
-      }
+      },
+      "type": "object"
     },
-    "CreatedAt" : {
-      "description" : "The time when the billing view was created.",
-      "type" : "number"
+    "Description": {
+      "maxLength": 1024,
+      "type": "string"
     },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 1024
+    "Name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "[a-zA-Z0-9_\\+=\\.\\-@]+",
+      "type": "string"
     },
-    "Name" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128,
-      "pattern" : "[a-zA-Z0-9_\\+=\\.\\-@]+"
+    "OwnerAccountId": {
+      "pattern": "[0-9]{12}",
+      "type": "string"
     },
-    "OwnerAccountId" : {
-      "type" : "string",
-      "pattern" : "[0-9]{12}"
+    "SourceViews": {
+      "insertionOrder": false,
+      "items": {
+        "pattern": "arn:aws[a-z-]*:(billing)::[0-9]{12}:billingview/[a-zA-Z0-9_+=.@-]{1,75}",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
     },
-    "Tags" : {
-      "description" : "An array of key-value pairs associated to the billing view being created.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "maxItems" : 200,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array",
+      "uniqueItems": true
     },
-    "SourceViews" : {
-      "description" : "An array of strings that define the billing view's source.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string",
-        "pattern" : "arn:aws[a-z-]*:(billing)::[0-9]{12}:billingview/[a-zA-Z0-9_+=.@-]{1,75}"
-      }
-    },
-    "UpdatedAt" : {
-      "description" : "The time when the billing view was last updated.",
-      "type" : "number"
+    "UpdatedAt": {
+      "type": "number"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name", "SourceViews" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CreatedAt", "/properties/UpdatedAt", "/properties/OwnerAccountId", "/properties/BillingViewType" ],
-  "createOnlyProperties" : [ "/properties/Description", "/properties/Name" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "billing:TagResource", "billing:UntagResource", "billing:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt",
+    "/properties/OwnerAccountId",
+    "/properties/BillingViewType"
+  ],
+  "required": [
+    "Name",
+    "SourceViews"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-billing-billing-view.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "billing:TagResource",
+      "billing:UntagResource",
+      "billing:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "billing:CreateBillingView", "billing:AssociateSourceViews", "billing:TagResource", "billing:ListTagsForResource", "billing:GetBillingView", "billing:ListSourceViewsForBillingView", "billing:UseSourceView" ]
-    },
-    "read" : {
-      "permissions" : [ "billing:GetBillingView", "billing:ListTagsForResource", "billing:ListSourceViewsForBillingView" ]
-    },
-    "update" : {
-      "permissions" : [ "billing:UpdateBillingView", "billing:DisassociateSourceViews", "billing:AssociateSourceViews", "billing:GetBillingView", "billing:ListTagsForResource", "billing:TagResource", "billing:UntagResource", "billing:UseSourceView", "billing:ListSourceViewsForBillingView" ]
-    },
-    "delete" : {
-      "permissions" : [ "billing:GetBillingView", "billing:DeleteBillingView" ]
-    },
-    "list" : {
-      "permissions" : [ "billing:ListBillingViews" ]
-    }
-  }
+  "typeName": "AWS::Billing::BillingView"
 }

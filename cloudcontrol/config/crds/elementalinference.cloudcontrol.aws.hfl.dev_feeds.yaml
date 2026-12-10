@@ -69,15 +69,8 @@ spec:
                               maxLength: 1024
                               type: string
                             dataSourceConfiguration:
-                              description: Identifies the fixture whose event data
-                                Elemental Inference maps onto the clipping metadata
-                                for an output.
                               properties:
                                 fixtureId:
-                                  description: The ID of the fixture whose event data
-                                    you want Elemental Inference to map onto this
-                                    clipping output. To obtain this ID, use the SearchFixtures
-                                    operation.
                                   maxLength: 128
                                   minLength: 1
                                   type: string

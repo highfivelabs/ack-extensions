@@ -1,135 +1,193 @@
 {
-  "typeName" : "AWS::CustomerProfiles::RecommenderSchema",
-  "description" : "A recommender schema defining the set of data columns available for training recommenders and filters under an Amazon Connect Customer Profiles domain.",
-  "definitions" : {
-    "RecommenderSchemaField" : {
-      "type" : "object",
-      "properties" : {
-        "TargetFieldName" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 1000
+  "additionalIdentifiers": [
+    [
+      "/properties/DomainName",
+      "/properties/RecommenderSchemaName"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/DomainName",
+    "/properties/RecommenderSchemaName",
+    "/properties/Fields"
+  ],
+  "definitions": {
+    "RecommenderSchemaField": {
+      "additionalProperties": false,
+      "properties": {
+        "ContentType": {
+          "enum": [
+            "STRING",
+            "NUMBER"
+          ],
+          "type": "string"
         },
-        "ContentType" : {
-          "type" : "string",
-          "enum" : [ "STRING", "NUMBER" ]
+        "FeatureType": {
+          "enum": [
+            "TEXTUAL",
+            "CATEGORICAL"
+          ],
+          "type": "string"
         },
-        "FeatureType" : {
-          "type" : "string",
-          "enum" : [ "TEXTUAL", "CATEGORICAL" ]
+        "TargetFieldName": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "TargetFieldName" ],
-      "additionalProperties" : false
+      "required": [
+        "TargetFieldName"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "pattern" : "^arn:([a-z\\d-]+):profile:.*:.*:.+$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "profile:CreateRecommenderSchema",
+        "profile:GetRecommenderSchema",
+        "profile:ListTagsForResource",
+        "profile:TagResource",
+        "kms:GenerateDataKey",
+        "kms:Decrypt"
+      ]
     },
-    "DomainName" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 64,
-      "pattern" : "^[a-zA-Z0-9_-]+$"
+    "delete": {
+      "permissions": [
+        "profile:DeleteRecommenderSchema",
+        "profile:GetRecommenderSchema"
+      ]
     },
-    "RecommenderSchemaName" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 64,
-      "pattern" : "^[a-zA-Z0-9_-]+$"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "DomainName": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "DomainName"
+        ]
+      },
+      "permissions": [
+        "profile:ListRecommenderSchemas"
+      ]
     },
-    "Fields" : {
-      "type" : "object",
-      "minProperties" : 1,
-      "maxProperties" : 2,
-      "patternProperties" : {
-        "^.+$" : {
-          "type" : "array",
-          "minItems" : 1,
-          "maxItems" : 9,
-          "items" : {
-            "$ref" : "#/definitions/RecommenderSchemaField"
+    "read": {
+      "permissions": [
+        "profile:GetRecommenderSchema",
+        "profile:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "profile:GetRecommenderSchema",
+        "profile:ListTagsForResource",
+        "profile:TagResource",
+        "profile:UntagResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "^arn:([a-z\\d-]+):profile:.*:.*:.+$",
+      "type": "string"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "DomainName": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
+    },
+    "Fields": {
+      "additionalProperties": false,
+      "maxProperties": 2,
+      "minProperties": 1,
+      "patternProperties": {
+        "^.+$": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/RecommenderSchemaField"
           },
-          "insertionOrder" : false
+          "maxItems": 9,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CreatedAt" : {
-      "type" : "string",
-      "format" : "date-time"
+    "RecommenderSchemaName": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
     },
-    "Status" : {
-      "type" : "string",
-      "enum" : [ "ACTIVE", "DELETING" ]
+    "Status": {
+      "enum": [
+        "ACTIVE",
+        "DELETING"
+      ],
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "array",
-      "maxItems" : 50,
-      "items" : {
-        "type" : "object",
-        "properties" : {
-          "Key" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 128,
-            "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$"
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "Key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+            "type": "string"
           },
-          "Value" : {
-            "type" : "string",
-            "minLength" : 0,
-            "maxLength" : 256
+          "Value": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
           }
         },
-        "required" : [ "Key", "Value" ],
-        "additionalProperties" : false
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
       },
-      "insertionOrder" : false
+      "maxItems": 50,
+      "type": "array"
     }
   },
-  "required" : [ "DomainName", "RecommenderSchemaName", "Fields" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CreatedAt", "/properties/Status" ],
-  "createOnlyProperties" : [ "/properties/DomainName", "/properties/RecommenderSchemaName", "/properties/Fields" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/DomainName", "/properties/RecommenderSchemaName" ] ],
-  "replacementStrategy" : "delete_then_create",
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "profile:TagResource", "profile:UntagResource", "profile:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CreatedAt",
+    "/properties/Status"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "DomainName",
+    "RecommenderSchemaName",
+    "Fields"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "profile:TagResource",
+      "profile:UntagResource",
+      "profile:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "profile:CreateRecommenderSchema", "profile:GetRecommenderSchema", "profile:ListTagsForResource", "profile:TagResource", "kms:GenerateDataKey", "kms:Decrypt" ]
-    },
-    "read" : {
-      "permissions" : [ "profile:GetRecommenderSchema", "profile:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "profile:GetRecommenderSchema", "profile:ListTagsForResource", "profile:TagResource", "profile:UntagResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "profile:DeleteRecommenderSchema", "profile:GetRecommenderSchema" ]
-    },
-    "list" : {
-      "permissions" : [ "profile:ListRecommenderSchemas" ],
-      "handlerSchema" : {
-        "properties" : {
-          "DomainName" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 64,
-            "pattern" : "^[a-zA-Z0-9_-]+$"
-          }
-        },
-        "required" : [ "DomainName" ]
-      }
-    }
-  }
+  "typeName": "AWS::CustomerProfiles::RecommenderSchema"
 }

@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               description:
-                description: A description for the store.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -58,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: A name for the store.
                 maxLength: 127
                 minLength: 1
                 type: string
@@ -67,10 +65,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sseConfig:
-                description: Server-side encryption (SSE) settings for a store.
                 properties:
                   keyArn:
-                    description: An encryption key ARN.
                     maxLength: 2048
                     minLength: 20
                     type: string
@@ -128,7 +124,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The store's ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -182,7 +177,6 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: When the store was created.
                 type: string
               referenceStoreId:
                 type: string

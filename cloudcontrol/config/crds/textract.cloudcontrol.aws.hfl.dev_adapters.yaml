@@ -48,28 +48,20 @@ spec:
           spec:
             properties:
               adapterName:
-                description: The name to be assigned to the adapter being created.
                 maxLength: 128
                 minLength: 1
                 type: string
               autoUpdate:
-                description: Controls whether or not the adapter should automatically
-                  update.
                 enum:
                 - ENABLED
                 - DISABLED
                 type: string
               description:
-                description: The description to be assigned to the adapter being created.
                 maxLength: 256
                 minLength: 1
                 type: string
               featureTypes:
-                description: 'The type of feature that the adapter is being trained
-                  on. Currently, supported feature types are: QUERIES'
                 items:
-                  description: The type of feature that the adapter is being trained
-                    on.
                   enum:
                   - QUERIES
                   type: string
@@ -80,17 +72,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A list of tags to be added to the adapter.
                 items:
-                  description: A key-value pair to associate with the adapter.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -126,10 +114,8 @@ spec:
                 - region
                 type: object
               adapterId:
-                description: A unique identifier for the adapter resource.
                 type: string
               arn:
-                description: The Amazon Resource Name (ARN) of the adapter.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -183,7 +169,6 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The date and time that the adapter was created.
                 type: string
             type: object
         required:

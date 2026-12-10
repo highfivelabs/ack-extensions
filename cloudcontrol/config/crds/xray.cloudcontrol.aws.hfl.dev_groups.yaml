@@ -48,36 +48,24 @@ spec:
           spec:
             properties:
               filterExpression:
-                description: The filter expression defining criteria by which to group
-                  traces.
                 type: string
               groupName:
-                description: The case-sensitive name of the new group. Names must
-                  be unique.
                 maxLength: 32
                 minLength: 1
                 type: string
               insightsConfiguration:
                 properties:
                   insightsEnabled:
-                    description: Set the InsightsEnabled value to true to enable insights
-                      or false to disable insights.
                     type: boolean
                   notificationsEnabled:
-                    description: Set the NotificationsEnabled value to true to enable
-                      insights notifications. Notifications can only be enabled on
-                      a group with InsightsEnabled set to true.
                     type: boolean
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
                   properties:
                     key:
-                      description: The key name of the tag.
                       type: string
                     value:
-                      description: The value for the tag.
                       type: string
                   required:
                   - key
@@ -155,7 +143,6 @@ spec:
                   type: object
                 type: array
               groupARN:
-                description: The ARN of the group that was generated on creation.
                 type: string
             type: object
         required:

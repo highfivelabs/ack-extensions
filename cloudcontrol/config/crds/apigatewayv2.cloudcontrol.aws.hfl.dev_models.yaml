@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               apiId:
-                description: The API identifier.
                 type: string
                 x-kubernetes-validations:
                 - message: 'apiId is create-only (CloudFormation createOnlyProperties):
@@ -75,17 +74,12 @@ spec:
                     the resource is made'
                   rule: self == oldSelf
               contentType:
-                description: The content-type for the model, for example, "application/json".
                 type: string
               description:
-                description: The description of the model.
                 type: string
               name:
-                description: The name of the model.
                 type: string
               schema:
-                description: The schema for the model. For application/json models,
-                  this should be JSON schema draft 4 model.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
             required:

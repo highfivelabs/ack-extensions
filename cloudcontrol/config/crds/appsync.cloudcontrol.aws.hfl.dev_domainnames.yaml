@@ -68,24 +68,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An arbitrary set of tags (key-value pairs) for this Domain
-                  Name.
                 items:
-                  description: An arbitrary set of tags (key-value pairs) for this
-                    Domain Name.
                   properties:
                     key:
-                      description: 'A string used to identify this tag. You can specify
-                        a value that is 1 to 128 Unicode characters in length and
-                        cannot be prefixed with aws:. You can use any of the following
-                        characters: the set of Unicode letters, digits, whitespace,
-                        _, ., /, =, +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: A string containing the value for this tag. You
-                        can specify a maximum of 256 characters for a tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -175,7 +164,6 @@ spec:
                   type: object
                 type: array
               domainNameArn:
-                description: The Amazon Resource Name (ARN) for the Domain Name.
                 type: string
               hostedZoneId:
                 type: string

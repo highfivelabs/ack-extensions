@@ -1,103 +1,132 @@
 {
-  "typeName" : "AWS::OpenSearch::DataSource",
-  "description" : "Creates a data source for an Amazon OpenSearch Service domain.",
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the data source.",
-      "pattern" : "^arn:aws[a-z\\-]*:es:[a-z0-9\\-]*:[0-9]{12}:domain/.+/datasource/.+$"
-    },
-    "DomainName" : {
-      "type" : "string",
-      "description" : "The name of the OpenSearch Service domain.",
-      "minLength" : 3,
-      "maxLength" : 28,
-      "pattern" : "^[a-z][a-z0-9\\-]+$"
-    },
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the data source.",
-      "minLength" : 3,
-      "maxLength" : 80,
-      "pattern" : "^[a-z][a-z0-9_]+$"
-    },
-    "DataSourceType" : {
-      "$ref" : "#/definitions/DataSourceType"
-    },
-    "Description" : {
-      "type" : "string",
-      "description" : "A description of the data source.",
-      "maxLength" : 1000
-    },
-    "Status" : {
-      "type" : "string",
-      "description" : "The status of the data source.",
-      "enum" : [ "ACTIVE", "DISABLED" ]
-    }
-  },
-  "definitions" : {
-    "DataSourceType" : {
-      "type" : "object",
-      "description" : "The type of data source.",
-      "properties" : {
-        "S3GlueDataCatalog" : {
-          "$ref" : "#/definitions/S3GlueDataCatalog"
+  "additionalIdentifiers": [
+    [
+      "/properties/DomainName",
+      "/properties/Name"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/DomainName",
+    "/properties/Name"
+  ],
+  "definitions": {
+    "DataSourceType": {
+      "additionalProperties": false,
+      "properties": {
+        "S3GlueDataCatalog": {
+          "$ref": "#/definitions/S3GlueDataCatalog"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "S3GlueDataCatalog" : {
-      "type" : "object",
-      "description" : "Configuration for an S3 Glue Data Catalog data source.",
-      "properties" : {
-        "RoleArn" : {
-          "type" : "string",
-          "description" : "The ARN of the IAM role that grants OpenSearch Service permission to access the Glue Data Catalog.",
-          "minLength" : 20,
-          "maxLength" : 2048,
-          "pattern" : "^arn:.*:iam::\\d{12}:role/.+$"
+    "S3GlueDataCatalog": {
+      "additionalProperties": false,
+      "properties": {
+        "RoleArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "^arn:.*:iam::\\d{12}:role/.+$",
+          "type": "string"
         }
       },
-      "required" : [ "RoleArn" ],
-      "additionalProperties" : false
+      "required": [
+        "RoleArn"
+      ],
+      "type": "object"
     }
   },
-  "required" : [ "DomainName", "Name", "DataSourceType" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Status" ],
-  "createOnlyProperties" : [ "/properties/DomainName", "/properties/Name" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/DomainName", "/properties/Name" ] ],
-  "tagging" : {
-    "taggable" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "es:AddDataSource", "es:GetDataSource", "iam:PassRole" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "es:AddDataSource",
+        "es:GetDataSource",
+        "iam:PassRole"
+      ]
     },
-    "read" : {
-      "permissions" : [ "es:GetDataSource" ]
+    "delete": {
+      "permissions": [
+        "es:DeleteDataSource",
+        "es:GetDataSource"
+      ]
     },
-    "update" : {
-      "permissions" : [ "es:UpdateDataSource", "es:GetDataSource", "iam:PassRole" ]
-    },
-    "delete" : {
-      "permissions" : [ "es:DeleteDataSource", "es:GetDataSource" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "DomainName" : {
-            "type" : "string",
-            "description" : "The name of the OpenSearch Service domain.",
-            "minLength" : 3,
-            "maxLength" : 28,
-            "pattern" : "^[a-z][a-z0-9\\-]+$"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "DomainName": {
+            "maxLength": 28,
+            "minLength": 3,
+            "pattern": "^[a-z][a-z0-9\\-]+$",
+            "type": "string"
           }
         },
-        "required" : [ "DomainName" ]
+        "required": [
+          "DomainName"
+        ]
       },
-      "permissions" : [ "es:ListDataSources" ]
+      "permissions": [
+        "es:ListDataSources"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "es:GetDataSource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "es:UpdateDataSource",
+        "es:GetDataSource",
+        "iam:PassRole"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "^arn:aws[a-z\\-]*:es:[a-z0-9\\-]*:[0-9]{12}:domain/.+/datasource/.+$",
+      "type": "string"
+    },
+    "DataSourceType": {
+      "$ref": "#/definitions/DataSourceType"
+    },
+    "Description": {
+      "maxLength": 1000,
+      "type": "string"
+    },
+    "DomainName": {
+      "maxLength": 28,
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9\\-]+$",
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 80,
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9_]+$",
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "ACTIVE",
+        "DISABLED"
+      ],
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Status"
+  ],
+  "required": [
+    "DomainName",
+    "Name",
+    "DataSourceType"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::OpenSearch::DataSource"
 }

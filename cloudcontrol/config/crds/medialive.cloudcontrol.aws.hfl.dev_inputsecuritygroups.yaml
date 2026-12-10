@@ -50,17 +50,12 @@ spec:
             properties:
               tags:
                 additionalProperties:
-                  description: Placeholder documentation for __string
                   type: string
-                description: A collection of key-value pairs.
                 type: object
               whitelistRules:
-                description: Whitelist rules and their sync status
                 items:
-                  description: Whitelist rule
                   properties:
                     cidr:
-                      description: The IPv4 CIDR that's whitelisted.
                       type: string
                   type: object
                 type: array
@@ -82,7 +77,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Unique ARN of Input Security Group
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -136,11 +130,8 @@ spec:
                   type: object
                 type: array
               id:
-                description: The Id of the Input Security Group
                 type: string
               inputs:
-                description: The list of inputs currently using this Input Security
-                  Group.
                 items:
                   type: string
                 type: array

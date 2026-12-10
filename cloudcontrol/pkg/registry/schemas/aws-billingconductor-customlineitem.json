@@ -1,257 +1,333 @@
 {
-  "typeName" : "AWS::BillingConductor::CustomLineItem",
-  "description" : "A custom line item is an one time charge that is applied to a specific billing group's bill.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-billing-conductor.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/BillingGroupArn",
+    "/properties/AccountId",
+    "/properties/ComputationRule",
+    "/properties/PresentationDetails",
+    "/properties/BillingPeriodRange/InclusiveStartBillingPeriod",
+    "/properties/BillingPeriodRange/ExclusiveEndBillingPeriod",
+    "/properties/CustomLineItemChargeDetails/Type"
+  ],
+  "definitions": {
+    "AttributeValue": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9]+$",
+      "type": "string"
+    },
+    "BillingPeriodRange": {
+      "additionalProperties": false,
+      "properties": {
+        "ExclusiveEndBillingPeriod": {
+          "$ref": "#/definitions/ExclusiveEndBillingPeriod"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 256
+        "InclusiveStartBillingPeriod": {
+          "$ref": "#/definitions/InclusiveStartBillingPeriod"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Key", "Value" ]
+      "type": "object"
     },
-    "Type" : {
-      "type" : "string",
-      "enum" : [ "FEE", "CREDIT" ]
-    },
-    "CustomLineItemPercentageChargeDetails" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "ChildAssociatedResources" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "uniqueItems" : true,
-          "items" : {
-            "type" : "string",
-            "pattern" : "(arn:aws(-cn)?:billingconductor::[0-9]{12}:(customlineitem|billinggroup)/)?[a-zA-Z0-9]{10,12}"
-          }
+    "CustomLineItemChargeDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "Flat": {
+          "$ref": "#/definitions/CustomLineItemFlatChargeDetails"
         },
-        "PercentageValue" : {
-          "type" : "number",
-          "minimum" : 0,
-          "maximum" : 10000
+        "LineItemFilters": {
+          "$ref": "#/definitions/LineItemFilters"
+        },
+        "Percentage": {
+          "$ref": "#/definitions/CustomLineItemPercentageChargeDetails"
+        },
+        "Type": {
+          "$ref": "#/definitions/Type"
         }
       },
-      "required" : [ "PercentageValue" ]
+      "required": [
+        "Type"
+      ],
+      "type": "object"
     },
-    "CustomLineItemFlatChargeDetails" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "ChargeValue" : {
-          "type" : "number",
-          "minimum" : 0,
-          "maximum" : 1000000
+    "CustomLineItemFlatChargeDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "ChargeValue": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "type": "number"
         }
       },
-      "required" : [ "ChargeValue" ]
+      "required": [
+        "ChargeValue"
+      ],
+      "type": "object"
     },
-    "LineItemFilters" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "uniqueItems" : true,
-      "items" : {
-        "$ref" : "#/definitions/LineItemFilter"
-      }
-    },
-    "LineItemFilter" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Attribute" : {
-          "type" : "string",
-          "enum" : [ "LINE_ITEM_TYPE", "SERVICE" ]
+    "CustomLineItemPercentageChargeDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "ChildAssociatedResources": {
+          "insertionOrder": false,
+          "items": {
+            "pattern": "(arn:aws(-cn)?:billingconductor::[0-9]{12}:(customlineitem|billinggroup)/)?[a-zA-Z0-9]{10,12}",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
         },
-        "MatchOption" : {
-          "type" : "string",
-          "enum" : [ "NOT_EQUAL", "EQUAL" ]
-        },
-        "Values" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/LineItemFilterValue"
-          }
-        },
-        "AttributeValues" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/AttributeValue"
-          }
+        "PercentageValue": {
+          "maximum": 10000,
+          "minimum": 0,
+          "type": "number"
         }
       },
-      "required" : [ "Attribute", "MatchOption" ]
+      "required": [
+        "PercentageValue"
+      ],
+      "type": "object"
     },
-    "LineItemFilterValue" : {
-      "type" : "string",
-      "enum" : [ "SAVINGS_PLAN_NEGATION" ]
+    "ExclusiveEndBillingPeriod": {
+      "pattern": "\\d{4}-(0?[1-9]|1[012])",
+      "type": "string"
     },
-    "AttributeValue" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256,
-      "pattern" : "^[a-zA-Z0-9]+$"
+    "InclusiveStartBillingPeriod": {
+      "pattern": "\\d{4}-(0?[1-9]|1[012])",
+      "type": "string"
     },
-    "CustomLineItemChargeDetails" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Flat" : {
-          "$ref" : "#/definitions/CustomLineItemFlatChargeDetails"
+    "LineItemFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "Attribute": {
+          "enum": [
+            "LINE_ITEM_TYPE",
+            "SERVICE"
+          ],
+          "type": "string"
         },
-        "Percentage" : {
-          "$ref" : "#/definitions/CustomLineItemPercentageChargeDetails"
+        "AttributeValues": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AttributeValue"
+          },
+          "type": "array",
+          "uniqueItems": true
         },
-        "Type" : {
-          "$ref" : "#/definitions/Type"
+        "MatchOption": {
+          "enum": [
+            "NOT_EQUAL",
+            "EQUAL"
+          ],
+          "type": "string"
         },
-        "LineItemFilters" : {
-          "$ref" : "#/definitions/LineItemFilters"
+        "Values": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/LineItemFilterValue"
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
-      "required" : [ "Type" ]
+      "required": [
+        "Attribute",
+        "MatchOption"
+      ],
+      "type": "object"
     },
-    "InclusiveStartBillingPeriod" : {
-      "type" : "string",
-      "pattern" : "\\d{4}-(0?[1-9]|1[012])"
+    "LineItemFilterValue": {
+      "enum": [
+        "SAVINGS_PLAN_NEGATION"
+      ],
+      "type": "string"
     },
-    "ExclusiveEndBillingPeriod" : {
-      "type" : "string",
-      "pattern" : "\\d{4}-(0?[1-9]|1[012])"
+    "LineItemFilters": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/LineItemFilter"
+      },
+      "type": "array",
+      "uniqueItems": true
     },
-    "BillingPeriodRange" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "InclusiveStartBillingPeriod" : {
-          "$ref" : "#/definitions/InclusiveStartBillingPeriod"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "ExclusiveEndBillingPeriod" : {
-          "$ref" : "#/definitions/ExclusiveEndBillingPeriod"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
-      }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "Type": {
+      "enum": [
+        "FEE",
+        "CREDIT"
+      ],
+      "type": "string"
     }
   },
-  "properties" : {
-    "Name" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128,
-      "pattern" : "[a-zA-Z0-9_\\+=\\.\\-@]+"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "billingconductor:CreateCustomLineItem",
+        "billingconductor:BatchAssociateResourcesToCustomLineItem",
+        "billingconductor:ListCustomLineItems",
+        "billingconductor:TagResource",
+        "billingconductor:ListTagsForResource"
+      ]
     },
-    "ComputationRule" : {
-      "description" : "The display settings of the Custom Line Item.",
-      "type" : "string",
-      "enum" : [ "CONSOLIDATED", "ITEMIZED" ]
+    "delete": {
+      "permissions": [
+        "billingconductor:DeleteCustomLineItem",
+        "billingconductor:ListCustomLineItems",
+        "billingconductor:BatchDisassociateResourcesFromCustomLineItem",
+        "billingconductor:ListResourcesAssociatedToCustomLineItem",
+        "billingconductor:UntagResource"
+      ]
     },
-    "PresentationDetails" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Service" : {
-          "type" : "string",
-          "pattern" : "^[a-zA-Z0-9]+$"
+    "list": {
+      "permissions": [
+        "billingconductor:ListCustomLineItems",
+        "billingconductor:ListResourcesAssociatedToCustomLineItem",
+        "billingconductor:ListTagsForResource"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "billingconductor:ListCustomLineItems",
+        "billingconductor:ListCustomLineItemVersions",
+        "billingconductor:ListResourcesAssociatedToCustomLineItem",
+        "billingconductor:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "billingconductor:UpdateCustomLineItem",
+        "billingconductor:ListCustomLineItems",
+        "billingconductor:ListResourcesAssociatedToCustomLineItem",
+        "billingconductor:BatchAssociateResourcesToCustomLineItem",
+        "billingconductor:BatchDisassociateResourcesFromCustomLineItem",
+        "billingconductor:TagResource",
+        "billingconductor:UntagResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "AccountId": {
+      "pattern": "[0-9]{12}",
+      "type": "string"
+    },
+    "Arn": {
+      "pattern": "(arn:aws(-cn)?:billingconductor::[0-9]{12}:customlineitem/)?[a-zA-Z0-9]{10}",
+      "type": "string"
+    },
+    "AssociationSize": {
+      "type": "integer"
+    },
+    "BillingGroupArn": {
+      "pattern": "arn:aws(-cn)?:billingconductor::[0-9]{12}:billinggroup/?[a-zA-Z0-9]{10,12}",
+      "type": "string"
+    },
+    "BillingPeriodRange": {
+      "$ref": "#/definitions/BillingPeriodRange"
+    },
+    "ComputationRule": {
+      "enum": [
+        "CONSOLIDATED",
+        "ITEMIZED"
+      ],
+      "type": "string"
+    },
+    "CreationTime": {
+      "type": "integer"
+    },
+    "CurrencyCode": {
+      "enum": [
+        "USD",
+        "CNY"
+      ],
+      "type": "string"
+    },
+    "CustomLineItemChargeDetails": {
+      "$ref": "#/definitions/CustomLineItemChargeDetails"
+    },
+    "Description": {
+      "maxLength": 255,
+      "type": "string"
+    },
+    "LastModifiedTime": {
+      "type": "integer"
+    },
+    "Name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "[a-zA-Z0-9_\\+=\\.\\-@]+",
+      "type": "string"
+    },
+    "PresentationDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "Service": {
+          "pattern": "^[a-zA-Z0-9]+$",
+          "type": "string"
         }
       },
-      "required" : [ "Service" ]
+      "required": [
+        "Service"
+      ],
+      "type": "object"
     },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 255
+    "ProductCode": {
+      "maxLength": 29,
+      "minLength": 1,
+      "type": "string"
     },
-    "CustomLineItemChargeDetails" : {
-      "$ref" : "#/definitions/CustomLineItemChargeDetails"
-    },
-    "BillingGroupArn" : {
-      "description" : "Billing Group ARN",
-      "type" : "string",
-      "pattern" : "arn:aws(-cn)?:billingconductor::[0-9]{12}:billinggroup/?[a-zA-Z0-9]{10,12}"
-    },
-    "BillingPeriodRange" : {
-      "$ref" : "#/definitions/BillingPeriodRange"
-    },
-    "Arn" : {
-      "description" : "ARN",
-      "type" : "string",
-      "pattern" : "(arn:aws(-cn)?:billingconductor::[0-9]{12}:customlineitem/)?[a-zA-Z0-9]{10}"
-    },
-    "CreationTime" : {
-      "description" : "Creation timestamp in UNIX epoch time format",
-      "type" : "integer"
-    },
-    "LastModifiedTime" : {
-      "description" : "Latest modified timestamp in UNIX epoch time format",
-      "type" : "integer"
-    },
-    "AssociationSize" : {
-      "description" : "Number of source values associated to this custom line item",
-      "type" : "integer"
-    },
-    "ProductCode" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 29
-    },
-    "CurrencyCode" : {
-      "type" : "string",
-      "enum" : [ "USD", "CNY" ]
-    },
-    "AccountId" : {
-      "type" : "string",
-      "description" : "The account which this custom line item will be charged to",
-      "pattern" : "[0-9]{12}"
-    },
-    "Tags" : {
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "billingconductor:ListTagsForResource", "billingconductor:TagResource", "billingconductor:UntagResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CreationTime",
+    "/properties/LastModifiedTime",
+    "/properties/AssociationSize",
+    "/properties/CurrencyCode",
+    "/properties/ProductCode"
+  ],
+  "required": [
+    "Name",
+    "BillingGroupArn"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-billing-conductor.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "billingconductor:ListTagsForResource",
+      "billingconductor:TagResource",
+      "billingconductor:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "required" : [ "Name", "BillingGroupArn" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CreationTime", "/properties/LastModifiedTime", "/properties/AssociationSize", "/properties/CurrencyCode", "/properties/ProductCode" ],
-  "createOnlyProperties" : [ "/properties/BillingGroupArn", "/properties/AccountId", "/properties/ComputationRule", "/properties/PresentationDetails", "/properties/BillingPeriodRange/InclusiveStartBillingPeriod", "/properties/BillingPeriodRange/ExclusiveEndBillingPeriod", "/properties/CustomLineItemChargeDetails/Type" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "billingconductor:CreateCustomLineItem", "billingconductor:BatchAssociateResourcesToCustomLineItem", "billingconductor:ListCustomLineItems", "billingconductor:TagResource", "billingconductor:ListTagsForResource" ]
-    },
-    "read" : {
-      "permissions" : [ "billingconductor:ListCustomLineItems", "billingconductor:ListCustomLineItemVersions", "billingconductor:ListResourcesAssociatedToCustomLineItem", "billingconductor:ListTagsForResource" ]
-    },
-    "list" : {
-      "permissions" : [ "billingconductor:ListCustomLineItems", "billingconductor:ListResourcesAssociatedToCustomLineItem", "billingconductor:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "billingconductor:UpdateCustomLineItem", "billingconductor:ListCustomLineItems", "billingconductor:ListResourcesAssociatedToCustomLineItem", "billingconductor:BatchAssociateResourcesToCustomLineItem", "billingconductor:BatchDisassociateResourcesFromCustomLineItem", "billingconductor:TagResource", "billingconductor:UntagResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "billingconductor:DeleteCustomLineItem", "billingconductor:ListCustomLineItems", "billingconductor:BatchDisassociateResourcesFromCustomLineItem", "billingconductor:ListResourcesAssociatedToCustomLineItem", "billingconductor:UntagResource" ]
-    }
-  }
+  "typeName": "AWS::BillingConductor::CustomLineItem"
 }

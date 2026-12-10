@@ -20,47 +20,27 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// KeyPairSpec defines the desired state of KeyPair.
 type KeyPairSpec struct {
 
-	// A unique name for the key pair.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	// +kubebuilder:validation:Required
 	KeyName *string `json:"keyName"`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	PublicKeyMaterial *string `json:"publicKeyMaterial,omitempty"`
-	// The tags. The value parameter is required, but if you don't want the tag
-	// to have a value, specify the parameter with no value, and we set the value
-	// to an empty string.
-	Tags []*Tag `json:"tags,omitempty"`
+	Tags              []*Tag  `json:"tags,omitempty"`
 }
 
-// KeyPairStatus defines the observed state of KeyPair
 type KeyPairStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
-	//    * For RSA key pairs, the key fingerprint is the MD5 public key fingerprint
-	//    as specified in section 4 of RFC 4716.
-	//
-	//    * For ED25519 key pairs, the key fingerprint is the base64-encoded SHA-256
-	//    digest, which is the default for OpenSSH, starting with OpenSSH 6.8 (http://www.openssh.com/txt/release-6.8).
 	// +kubebuilder:validation:Optional
 	KeyFingerprint *string `json:"keyFingerprint,omitempty"`
-	// The ID of the resulting key pair.
 	// +kubebuilder:validation:Optional
 	KeyPairID *string `json:"keyPairID,omitempty"`
 }
 
-// KeyPair is the Schema for the KeyPairs API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:printcolumn:name="ID",type=string,priority=0,JSONPath=`.status.keyPairID`
@@ -71,7 +51,6 @@ type KeyPair struct {
 	Status            KeyPairStatus `json:"status,omitempty"`
 }
 
-// KeyPairList contains a list of KeyPair
 // +kubebuilder:object:root=true
 type KeyPairList struct {
 	metav1.TypeMeta `json:",inline"`

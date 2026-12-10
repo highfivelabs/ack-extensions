@@ -49,13 +49,11 @@ spec:
           spec:
             properties:
               elements:
-                description: The elements in the configuration.
                 items:
                   properties:
                     amazonTranscribeCallAnalyticsProcessorConfiguration:
                       properties:
                         callAnalyticsStreamCategories:
-                          description: The categories to send to the insights target.
                           items:
                             maxLength: 200
                             minLength: 1
@@ -64,23 +62,18 @@ spec:
                           minItems: 1
                           type: array
                         contentIdentificationType:
-                          description: Labels all PII identified in the transcript.
                           enum:
                           - PII
                           type: string
                         contentRedactionType:
-                          description: Redacts all PII identified in the transcript.
                           enum:
                           - PII
                           type: string
                         enablePartialResultsStabilization:
-                          description: Enables partial result stabilization.
                           type: boolean
                         filterPartialResults:
-                          description: If true, partial results are filtered out.
                           type: boolean
                         languageCode:
-                          description: The language code in the configuration.
                           enum:
                           - en-US
                           - en-GB
@@ -93,43 +86,33 @@ spec:
                           - pt-BR
                           type: string
                         languageModelName:
-                          description: The name of the custom language model.
                           maxLength: 200
                           minLength: 1
                           type: string
                         partialResultsStability:
-                          description: The level of stability for partial results.
                           enum:
                           - high
                           - medium
                           - low
                           type: string
                         piiEntityTypes:
-                          description: The types of PII to redact.
                           maxLength: 300
                           minLength: 1
                           type: string
                         postCallAnalyticsSettings:
                           properties:
                             contentRedactionOutput:
-                              description: The content redaction output settings.
                               enum:
                               - redacted
                               - redacted_and_unredacted
                               type: string
                             dataAccessRoleArn:
-                              description: The ARN of the role used by Transcribe
-                                to upload post-call analysis.
                               maxLength: 4096
                               type: string
                             outputEncryptionKMSKeyId:
-                              description: The ID of the KMS key used to encrypt the
-                                output.
                               maxLength: 4096
                               type: string
                             outputLocation:
-                              description: The URL of the Amazon S3 bucket for post-call
-                                data.
                               maxLength: 4096
                               type: string
                           required:
@@ -137,19 +120,16 @@ spec:
                           - outputLocation
                           type: object
                         vocabularyFilterMethod:
-                          description: The vocabulary filtering method.
                           enum:
                           - remove
                           - mask
                           - tag
                           type: string
                         vocabularyFilterName:
-                          description: The name of the custom vocabulary filter.
                           maxLength: 200
                           minLength: 1
                           type: string
                         vocabularyName:
-                          description: The name of the custom vocabulary.
                           maxLength: 200
                           minLength: 1
                           type: string
@@ -159,30 +139,22 @@ spec:
                     amazonTranscribeProcessorConfiguration:
                       properties:
                         contentIdentificationType:
-                          description: Labels all PII identified in the transcript.
                           enum:
                           - PII
                           type: string
                         contentRedactionType:
-                          description: Redacts all PII identified in the transcript.
                           enum:
                           - PII
                           type: string
                         enablePartialResultsStabilization:
-                          description: Enables partial result stabilization.
                           type: boolean
                         filterPartialResults:
-                          description: If true, partial results are filtered out.
                           type: boolean
                         identifyLanguage:
-                          description: Turns language identification on or off.
                           type: boolean
                         identifyMultipleLanguages:
-                          description: Turns multiple language identification on or
-                            off.
                           type: boolean
                         languageCode:
-                          description: The language code.
                           enum:
                           - en-US
                           - en-GB
@@ -195,29 +167,24 @@ spec:
                           - pt-BR
                           type: string
                         languageModelName:
-                          description: The name of the custom language model.
                           maxLength: 200
                           minLength: 1
                           type: string
                         languageOptions:
-                          description: The language options for transcription.
                           maxLength: 200
                           minLength: 1
                           type: string
                         partialResultsStability:
-                          description: The level of stability for partial results.
                           enum:
                           - high
                           - medium
                           - low
                           type: string
                         piiEntityTypes:
-                          description: The types of PII to redact.
                           maxLength: 300
                           minLength: 1
                           type: string
                         preferredLanguage:
-                          description: The preferred language for transcription.
                           enum:
                           - en-US
                           - en-GB
@@ -230,32 +197,26 @@ spec:
                           - pt-BR
                           type: string
                         showSpeakerLabel:
-                          description: Enables speaker partitioning.
                           type: boolean
                         vocabularyFilterMethod:
-                          description: The vocabulary filtering method.
                           enum:
                           - remove
                           - mask
                           - tag
                           type: string
                         vocabularyFilterName:
-                          description: The name of the custom vocabulary filter.
                           maxLength: 200
                           minLength: 1
                           type: string
                         vocabularyFilterNames:
-                          description: The names of the custom vocabulary filters.
                           maxLength: 3000
                           minLength: 1
                           type: string
                         vocabularyName:
-                          description: The name of the custom vocabulary.
                           maxLength: 200
                           minLength: 1
                           type: string
                         vocabularyNames:
-                          description: The names of the custom vocabularies.
                           maxLength: 3000
                           minLength: 1
                           type: string
@@ -263,7 +224,6 @@ spec:
                     kinesisDataStreamSinkConfiguration:
                       properties:
                         insightsTarget:
-                          description: The ARN of the Kinesis Data Stream sink.
                           maxLength: 1024
                           minLength: 1
                           type: string
@@ -271,19 +231,16 @@ spec:
                     s3RecordingSinkConfiguration:
                       properties:
                         destination:
-                          description: The default URI of the Amazon S3 bucket.
                           maxLength: 1024
                           minLength: 1
                           type: string
                         recordingFileFormat:
-                          description: The recording file format.
                           enum:
                           - Wav
                           - Opus
                           type: string
                       type: object
                     type:
-                      description: The element type.
                       enum:
                       - AmazonTranscribeCallAnalyticsProcessor
                       - AmazonTranscribeProcessor
@@ -295,7 +252,6 @@ spec:
                   type: object
                 type: array
               mediaInsightsPipelineConfigurationName:
-                description: The name of the media insights pipeline configuration.
                 maxLength: 64
                 minLength: 2
                 type: string
@@ -307,16 +263,13 @@ spec:
               realTimeAlertConfiguration:
                 properties:
                   disabled:
-                    description: Turns off real-time alerts.
                     type: boolean
                   rules:
-                    description: The rules in the alert.
                     items:
                       properties:
                         issueDetectionConfiguration:
                           properties:
                             ruleName:
-                              description: The name of the issue detection rule.
                               maxLength: 64
                               minLength: 2
                               type: string
@@ -326,7 +279,6 @@ spec:
                         keywordMatchConfiguration:
                           properties:
                             keywords:
-                              description: The keywords or phrases to match.
                               items:
                                 maxLength: 100
                                 minLength: 1
@@ -335,10 +287,8 @@ spec:
                               minItems: 1
                               type: array
                             negate:
-                              description: Matches keywords on their presence or absence.
                               type: boolean
                             ruleName:
-                              description: The name of the keyword match rule.
                               maxLength: 64
                               minLength: 2
                               type: string
@@ -349,17 +299,14 @@ spec:
                         sentimentConfiguration:
                           properties:
                             ruleName:
-                              description: The name of the sentiment rule.
                               maxLength: 64
                               minLength: 2
                               type: string
                             sentimentType:
-                              description: The type of sentiment.
                               enum:
                               - NEGATIVE
                               type: string
                             timePeriod:
-                              description: The analysis interval in seconds.
                               maximum: 1800
                               minimum: 60
                               type: integer
@@ -369,7 +316,6 @@ spec:
                           - timePeriod
                           type: object
                         type:
-                          description: The type of alert rule.
                           enum:
                           - KeywordMatch
                           - Sentiment
@@ -383,13 +329,10 @@ spec:
                     type: array
                 type: object
               resourceAccessRoleArn:
-                description: The ARN of the role used by the service to access Amazon
-                  Web Services resources.
                 maxLength: 1024
                 minLength: 1
                 type: string
               tags:
-                description: The tags associated with the configuration.
                 items:
                   properties:
                     key:
@@ -485,16 +428,12 @@ spec:
                   type: object
                 type: array
               createdTimestamp:
-                description: The time at which the configuration was created.
                 type: string
               mediaInsightsPipelineConfigurationArn:
-                description: The ARN of the configuration.
                 type: string
               mediaInsightsPipelineConfigurationId:
-                description: The unique identifier of the configuration.
                 type: string
               updatedTimestamp:
-                description: The time at which the configuration was last updated.
                 type: string
             type: object
         required:

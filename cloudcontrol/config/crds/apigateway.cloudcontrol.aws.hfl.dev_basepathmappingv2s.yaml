@@ -49,25 +49,20 @@ spec:
           spec:
             properties:
               basePath:
-                description: The base path name that callers of the API must provide
-                  in the URL after the domain name.
                 type: string
                 x-kubernetes-validations:
                 - message: 'basePath is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               domainNameArn:
-                description: The Arn of an AWS::ApiGateway::DomainNameV2 resource.
                 type: string
                 x-kubernetes-validations:
                 - message: 'domainNameArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               restApiId:
-                description: The ID of the API.
                 type: string
               stage:
-                description: The name of the API's stage.
                 type: string
             required:
             - domainNameArn
@@ -97,7 +92,6 @@ spec:
                 - region
                 type: object
               basePathMappingArn:
-                description: Amazon Resource Name (ARN) of the resource.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

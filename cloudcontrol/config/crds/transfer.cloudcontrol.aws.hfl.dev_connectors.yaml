@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               accessRole:
-                description: Specifies the access role for the connector.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -69,13 +68,11 @@ spec:
                     type: object
                 type: object
               as2Config:
-                description: Configuration for an AS2 connector.
                 properties:
                   asyncMdnConfig:
                     properties:
                       serverIds:
                         items:
-                          description: A unique identifier for the server.
                           maxLength: 19
                           minLength: 19
                           type: string
@@ -83,28 +80,21 @@ spec:
                         minItems: 1
                         type: array
                       url:
-                        description: URL of the server to receive the MDN response
-                          on
                         type: string
                     required:
                     - serverIds
                     - url
                     type: object
                   basicAuthSecretId:
-                    description: ARN or name of the secret in AWS Secrets Manager
-                      which contains the credentials for Basic authentication. If
-                      empty, Basic authentication is disabled for the AS2 connector
                     maxLength: 2048
                     minLength: 0
                     type: string
                   compression:
-                    description: Compression setting for this AS2 connector configuration.
                     enum:
                     - ZLIB
                     - DISABLED
                     type: string
                   encryptionAlgorithm:
-                    description: Encryption algorithm for this AS2 connector configuration.
                     enum:
                     - AES128_CBC
                     - AES192_CBC
@@ -113,19 +103,16 @@ spec:
                     - DES_EDE3_CBC
                     type: string
                   localProfileId:
-                    description: A unique identifier for the local profile.
                     maxLength: 19
                     minLength: 19
                     type: string
                   mdnResponse:
-                    description: MDN Response setting for this AS2 connector configuration.
                     enum:
                     - SYNC
                     - ASYNC
                     - NONE
                     type: string
                   mdnSigningAlgorithm:
-                    description: MDN Signing algorithm for this AS2 connector configuration.
                     enum:
                     - SHA256
                     - SHA384
@@ -135,24 +122,19 @@ spec:
                     - DEFAULT
                     type: string
                   messageSubject:
-                    description: The message subject for this AS2 connector configuration.
                     maxLength: 1024
                     minLength: 1
                     type: string
                   partnerProfileId:
-                    description: A unique identifier for the partner profile.
                     maxLength: 19
                     minLength: 19
                     type: string
                   preserveContentType:
-                    description: Specifies whether to use the AWS S3 object content-type
-                      as the content-type for the AS2 message.
                     enum:
                     - ENABLED
                     - DISABLED
                     type: string
                   signingAlgorithm:
-                    description: Signing algorithm for this AS2 connector configuration.
                     enum:
                     - SHA256
                     - SHA384
@@ -166,13 +148,10 @@ spec:
                   vpcLattice:
                     properties:
                       portNumber:
-                        description: Port to connect to on the target VPC Lattice
-                          resource
                         maximum: 65535
                         minimum: 1
                         type: integer
                       resourceConfigurationArn:
-                        description: ARN of the VPC Lattice resource configuration
                         maxLength: 2048
                         minLength: 1
                         type: string
@@ -188,71 +167,49 @@ spec:
                 - VPC_LATTICE
                 type: string
               ipAddressType:
-                description: IP address type for Connector
                 enum:
                 - IPV4
                 - DUALSTACK
                 type: string
               loggingRole:
-                description: Specifies the logging role for the connector.
                 maxLength: 2048
                 minLength: 20
                 type: string
               securityPolicyName:
-                description: Security policy for SFTP Connector
                 maxLength: 50
                 type: string
               sftpConfig:
-                description: Configuration for an SFTP connector.
                 properties:
                   maxConcurrentConnections:
-                    description: Specifies the number of active connections that your
-                      connector can establish with the remote server at the same time.
                     maximum: 5
                     minimum: 1
                     type: integer
                   orderedUserSecretVersionStages:
-                    description: Specifies the order in which the connector attempts
-                      to use secret versions during authentication. This enables fallback
-                      to alternative credentials if the primary version fails.
                     items:
                       type: string
                     maxItems: 2
                     minItems: 1
                     type: array
                   trustedHostKeys:
-                    description: List of public host keys, for the external server
-                      to which you are connecting.
                     items:
-                      description: The public host key for the external server to
-                        which you are connecting.
                       maxLength: 2048
                       minLength: 1
                       type: string
                     maxItems: 10
                     type: array
                   userSecretId:
-                    description: ARN or name of the secret in AWS Secrets Manager
-                      which contains the SFTP user's private keys or passwords.
                     maxLength: 2048
                     minLength: 1
                     type: string
                 type: object
               tags:
-                description: Key-value pairs that can be used to group and search
-                  for connectors. Tags are metadata attached to connectors for any
-                  purpose.
                 items:
-                  description: Creates a key-value pair for a specific resource.
                   properties:
                     key:
-                      description: The name assigned to the tag that you create.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Contains one or more values that you assigned to
-                        the key name you create.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -263,7 +220,6 @@ spec:
                 maxItems: 50
                 type: array
               url:
-                description: URL for Connector
                 maxLength: 255
                 type: string
             type: object
@@ -289,8 +245,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Specifies the unique Amazon Resource Name (ARN) for the
-                  connector.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -344,14 +298,10 @@ spec:
                   type: object
                 type: array
               connectorId:
-                description: A unique identifier for the connector.
                 type: string
               errorMessage:
-                description: Detailed error message when Connector in ERRORED status
                 type: string
               serviceManagedEgressIpAddresses:
-                description: The list of egress IP addresses of this connector. These
-                  IP addresses are assigned automatically when you create the connector.
                 items:
                   type: string
                 type: array

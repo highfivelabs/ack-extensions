@@ -49,36 +49,23 @@ spec:
           spec:
             properties:
               autoPublish:
-                description: A flag that determines whether to automatically publish
-                  the function to the ``LIVE`` stage when it’s created. To automatically
-                  publish to the ``LIVE`` stage, set this property to ``true``.
                 type: boolean
               connectionFunctionCode:
-                description: The code for the connection function.
                 type: string
               connectionFunctionConfig:
-                description: Contains configuration information about a CloudFront
-                  function.
                 properties:
                   comment:
-                    description: A comment to describe the function. The comment cannot
-                      be longer than 128 characters.
                     type: string
                   keyValueStoreAssociations:
-                    description: The configuration for the key value store associations.
                     items:
-                      description: The key value store association.
                       properties:
                         keyValueStoreARN:
-                          description: The Amazon Resource Name (ARN) of the key value
-                            store association.
                           type: string
                       required:
                       - keyValueStoreARN
                       type: object
                     type: array
                   runtime:
-                    description: The function's runtime environment version.
                     enum:
                     - cloudfront-js-2.0
                     type: string
@@ -97,29 +84,19 @@ spec:
                     resource is made'
                   rule: has(self.runtime) == has(oldSelf.runtime)
               name:
-                description: The connection function name.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A complex type that contains zero or more ``Tag`` elements.
                 items:
-                  description: A complex type that contains ``Tag`` key and ``Tag``
-                    value.
                   properties:
                     key:
-                      description: |-
-                        A string that contains ``Tag`` key.
-                         The string length should be between 1 and 128 characters. Valid characters include ``a-z``, ``A-Z``, ``0-9``, space, and the special characters ``_ - . : / = + @``.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: |-
-                        A string that contains an optional ``Tag`` value.
-                         The string length should be between 0 and 256 characters. Valid characters include ``a-z``, ``A-Z``, ``0-9``, space, and the special characters ``_ - . : / = + @``.
                       maxLength: 256
                       minLength: 0
                       type: string

@@ -49,21 +49,17 @@ spec:
           spec:
             properties:
               description:
-                description: Destination description
                 maxLength: 2048
                 type: string
               expression:
-                description: Destination expression
                 type: string
               expressionType:
-                description: Must be RuleName
                 enum:
                 - RuleName
                 - MqttTopic
                 - SnsTopic
                 type: string
               name:
-                description: Unique name of destination
                 maxLength: 128
                 type: string
                 x-kubernetes-validations:
@@ -71,13 +67,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: AWS role ARN that grants access
                 maxLength: 2048
                 minLength: 20
                 type: string
               tags:
-                description: A list of key-value pairs that contain metadata for the
-                  destination.
                 items:
                   properties:
                     key:
@@ -117,7 +110,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Destination arn. Returned after successful create.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

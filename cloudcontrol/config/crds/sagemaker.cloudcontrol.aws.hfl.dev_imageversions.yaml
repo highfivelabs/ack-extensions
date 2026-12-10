@@ -49,21 +49,16 @@ spec:
           spec:
             properties:
               alias:
-                description: The alias of the image version.
                 maxLength: 128
                 minLength: 1
                 type: string
               aliases:
-                description: List of aliases for the image version.
                 items:
-                  description: The alias of the image version.
                   maxLength: 128
                   minLength: 1
                   type: string
                 type: array
               baseImage:
-                description: The registry path of the container image on which this
-                  image version is based.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -72,10 +67,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               horovod:
-                description: Indicates Horovod compatibility.
                 type: boolean
               imageName:
-                description: The name of the image this version belongs to.
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -84,36 +77,29 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               jobType:
-                description: Indicates SageMaker job type compatibility.
                 enum:
                 - TRAINING
                 - INFERENCE
                 - NOTEBOOK_KERNEL
                 type: string
               mlFramework:
-                description: The machine learning framework vended in the image version.
                 maxLength: 128
                 minLength: 1
                 type: string
               processor:
-                description: Indicates CPU or GPU compatibility.
                 enum:
                 - CPU
                 - GPU
                 type: string
               programmingLang:
-                description: The supported programming language and its version.
                 maxLength: 128
                 minLength: 1
                 type: string
               releaseNotes:
-                description: The maintainer description of the image version.
                 maxLength: 255
                 minLength: 1
                 type: string
               vendorGuidance:
-                description: The availability of the image version specified by the
-                  maintainer.
                 enum:
                 - NOT_PROVIDED
                 - STABLE
@@ -199,17 +185,12 @@ spec:
                   type: object
                 type: array
               containerImage:
-                description: The registry path of the container image that contains
-                  this image version.
                 type: string
               imageArn:
-                description: The Amazon Resource Name (ARN) of the parent image.
                 type: string
               imageVersionArn:
-                description: The Amazon Resource Name (ARN) of the image version.
                 type: string
               version:
-                description: The version number of the image version.
                 type: integer
             type: object
         required:

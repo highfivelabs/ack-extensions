@@ -48,40 +48,25 @@ spec:
           spec:
             properties:
               accountId:
-                description: The AWS account ID for the account to associate with
-                  the Amazon Macie administrator account.
                 type: string
                 x-kubernetes-validations:
                 - message: 'accountId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               email:
-                description: The email address for the account to associate with the
-                  Amazon Macie administrator account. Required by the Amazon Macie
-                  CreateMember API at creation time; it is write-only because the
-                  service does not return it (it is null when the account is associated
-                  through AWS Organizations).
                 type: string
                 x-kubernetes-validations:
                 - message: 'email is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags to associate with the member account in Amazon
-                  Macie.
                 items:
-                  description: A key-value pair to associate with the Amazon Macie
-                    member account.
                   properties:
                     key:
-                      description: The key of the tag. The maximum length of a tag
-                        key is 128 characters.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag. The maximum length of a tag
-                        value is 256 characters.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -117,12 +102,8 @@ spec:
                 - region
                 type: object
               administratorAccountId:
-                description: The AWS account ID for the Amazon Macie administrator
-                  account.
                 type: string
               arn:
-                description: The Amazon Resource Name (ARN) of the association between
-                  the member account and the Amazon Macie administrator account.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -176,13 +157,8 @@ spec:
                   type: object
                 type: array
               relationshipStatus:
-                description: The current status of the relationship between the account
-                  and the Amazon Macie administrator account.
                 type: string
               updatedAt:
-                description: The date and time, in UTC and extended ISO 8601 format,
-                  of the most recent change to the status of the relationship between
-                  the account and the Amazon Macie administrator account.
                 type: string
             type: object
         required:

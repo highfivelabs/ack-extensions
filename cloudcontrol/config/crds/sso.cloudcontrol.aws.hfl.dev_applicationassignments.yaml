@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               applicationArn:
-                description: The ARN of the application.
                 maxLength: 1224
                 minLength: 10
                 type: string
@@ -58,8 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               principalId:
-                description: An identifier for an object in IAM Identity Center, such
-                  as a user or group
                 maxLength: 47
                 minLength: 1
                 type: string
@@ -68,7 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               principalType:
-                description: The entity type for which the assignment will be created.
                 enum:
                 - USER
                 - GROUP

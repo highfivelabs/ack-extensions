@@ -1,119 +1,156 @@
 {
-  "typeName" : "AWS::Signer::SigningProfile",
-  "description" : "A signing profile is a signing template that can be used to carry out a pre-defined signing job.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "PlatformId" : {
-      "type" : "string",
-      "enum" : [ "AWSLambda-SHA384-ECDSA", "Notation-OCI-SHA384-ECDSA" ]
+  "additionalIdentifiers": [
+    [
+      "/properties/ProfileName"
+    ],
+    [
+      "/properties/ProfileVersionArn"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ProfileName",
+    "/properties/PlatformId",
+    "/properties/SignatureValidityPeriod"
+  ],
+  "definitions": {
+    "Arn": {
+      "pattern": "^arn:aws(-[a-z]{1,4}){0,2}:[a-z-]+:(([a-z]+-)+[0-9])?:([0-9]{12})?:[^.]+$",
+      "type": "string"
     },
-    "Arn" : {
-      "type" : "string",
-      "pattern" : "^arn:aws(-[a-z]{1,4}){0,2}:[a-z-]+:(([a-z]+-)+[0-9])?:([0-9]{12})?:[^.]+$"
+    "PlatformId": {
+      "enum": [
+        "AWSLambda-SHA384-ECDSA",
+        "Notation-OCI-SHA384-ECDSA"
+      ],
+      "type": "string"
     },
-    "ProfileName" : {
-      "type" : "string",
-      "minLength" : 2,
-      "maxLength" : 64,
-      "pattern" : "^[0-9a-zA-Z_]{2,64}$"
+    "ProfileName": {
+      "maxLength": 64,
+      "minLength": 2,
+      "pattern": "^[0-9a-zA-Z_]{2,64}$",
+      "type": "string"
     },
-    "ProfileVersion" : {
-      "type" : "string",
-      "pattern" : "^[0-9a-zA-Z]{10}$"
+    "ProfileVersion": {
+      "pattern": "^[0-9a-zA-Z]{10}$",
+      "type": "string"
     },
-    "SignatureValidityPeriod" : {
-      "type" : "object",
-      "properties" : {
-        "Value" : {
-          "type" : "integer"
+    "SignatureValidityPeriod": {
+      "additionalProperties": false,
+      "properties": {
+        "Type": {
+          "enum": [
+            "DAYS",
+            "MONTHS",
+            "YEARS"
+          ],
+          "type": "string"
         },
-        "Type" : {
-          "type" : "string",
-          "enum" : [ "DAYS", "MONTHS", "YEARS" ]
+        "Value": {
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 127,
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 127,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 255
+        "Value": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "ProfileName" : {
-      "description" : "A name for the signing profile. If you don't specify a name, AWS CloudFormation generates a unique physical ID and uses that ID for the signing profile name. ",
-      "$ref" : "#/definitions/ProfileName"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "signer:PutSigningProfile",
+        "signer:TagResource"
+      ]
     },
-    "ProfileVersion" : {
-      "description" : "A version for the signing profile. AWS Signer generates a unique version for each profile of the same profile name.",
-      "$ref" : "#/definitions/ProfileVersion"
+    "delete": {
+      "permissions": [
+        "signer:CancelSigningProfile",
+        "signer:GetSigningProfile"
+      ]
     },
-    "Arn" : {
-      "description" : "The Amazon Resource Name (ARN) of the specified signing profile.",
-      "$ref" : "#/definitions/Arn"
+    "list": {
+      "permissions": [
+        "signer:ListSigningProfiles"
+      ]
     },
-    "ProfileVersionArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the specified signing profile version.",
-      "$ref" : "#/definitions/Arn"
+    "read": {
+      "permissions": [
+        "signer:GetSigningProfile"
+      ]
     },
-    "SignatureValidityPeriod" : {
-      "description" : "Signature validity period of the profile.",
-      "$ref" : "#/definitions/SignatureValidityPeriod"
-    },
-    "PlatformId" : {
-      "description" : "The ID of the target signing platform.",
-      "$ref" : "#/definitions/PlatformId"
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "A list of tags associated with the signing profile.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "signer:TagResource",
+        "signer:UntagResource",
+        "signer:GetSigningProfile"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "PlatformId" ],
-  "createOnlyProperties" : [ "/properties/ProfileName", "/properties/PlatformId", "/properties/SignatureValidityPeriod" ],
-  "readOnlyProperties" : [ "/properties/ProfileName", "/properties/ProfileVersion", "/properties/Arn", "/properties/ProfileVersionArn" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/ProfileName" ], [ "/properties/ProfileVersionArn" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "signer:TagResource", "signer:UntagResource", "signer:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "signer:PutSigningProfile", "signer:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "$ref": "#/definitions/Arn"
     },
-    "read" : {
-      "permissions" : [ "signer:GetSigningProfile" ]
+    "PlatformId": {
+      "$ref": "#/definitions/PlatformId"
     },
-    "delete" : {
-      "permissions" : [ "signer:CancelSigningProfile", "signer:GetSigningProfile" ]
+    "ProfileName": {
+      "$ref": "#/definitions/ProfileName"
     },
-    "list" : {
-      "permissions" : [ "signer:ListSigningProfiles" ]
+    "ProfileVersion": {
+      "$ref": "#/definitions/ProfileVersion"
     },
-    "update" : {
-      "permissions" : [ "signer:TagResource", "signer:UntagResource", "signer:GetSigningProfile" ]
+    "ProfileVersionArn": {
+      "$ref": "#/definitions/Arn"
+    },
+    "SignatureValidityPeriod": {
+      "$ref": "#/definitions/SignatureValidityPeriod"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/ProfileName",
+    "/properties/ProfileVersion",
+    "/properties/Arn",
+    "/properties/ProfileVersionArn"
+  ],
+  "required": [
+    "PlatformId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "signer:TagResource",
+      "signer:UntagResource",
+      "signer:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Signer::SigningProfile"
 }

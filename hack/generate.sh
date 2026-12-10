@@ -113,6 +113,14 @@ for svc in "${SERVICES[@]}"; do
   done
 done
 
+# ack-generate copies AWS's API documentation into the types' comments, and
+# controller-gen would carry it into the CRDs. No file here holds AWS's words
+# (HFL-1167): every comment below the package clause of a generated types file
+# goes, bar the markers controller-gen reads.
+{ grep -rl --include='*.go' "${HEADER}" services/*/apis || true; } | while IFS= read -r f; do
+  perl -i -ne '$p ||= /^package /; print unless $p && m{^\s*//(?!\s*\+|go:)}' "${f}"
+done
+
 # 4. controller-gen over every service at once.
 apis=()
 resources=()
@@ -124,6 +132,14 @@ done
 rm -rf config/crds/bases
 mkdir -p config/crds/bases
 "${CONTROLLER_GEN}" crd:allowDangerousTypes=true "${apis[@]}" output:crd:artifacts:config=config/crds/bases
+# The CRDs also take comments from types imported from ACK's own modules;
+# where those are AWS's sentences, they go too (HFL-1167).
+perl -0777 -i -pe '
+  s{^( +)(description:(?: .*)?\n(?:\1 .*\n|[ \t]*\n(?=\1 ))*)}{
+    my ($i, $d) = ($1, $2);
+    (my $t = $d) =~ s/\s+/ /g;
+    $t =~ /Contains metadata about a KMS key|Describes a security group and|Describes an entry in a network ACL|Describes the permissions for a security group rule|A key-value pair\. A tag consists/ ? "" : $i . $d
+  }gme' config/crds/bases/*.yaml
 mkdir -p config/rbac
 for svc in "${SERVICES[@]}"; do
   rbac="${work}/rbac-${svc}"

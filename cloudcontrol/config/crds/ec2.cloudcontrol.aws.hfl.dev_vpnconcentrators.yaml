@@ -49,19 +49,11 @@ spec:
           spec:
             properties:
               tags:
-                description: Any tags assigned to the VPN concentrator.
                 items:
-                  description: Describes a tag.
                   properties:
                     key:
-                      description: |-
-                        The key of the tag.
-                         Constraints: Tag keys are case-sensitive and accept a maximum of 127 Unicode characters. May not begin with ``aws:``.
                       type: string
                     value:
-                      description: |-
-                        The value of the tag.
-                         Constraints: Tag values are case-sensitive and accept a maximum of 256 Unicode characters.
                       type: string
                   required:
                   - key
@@ -69,15 +61,12 @@ spec:
                   type: object
                 type: array
               transitGatewayId:
-                description: The ID of the transit gateway associated with the VPN
-                  concentrator.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               type:
-                description: The type of VPN concentrator.
                 type: string
                 x-kubernetes-validations:
                 - message: 'type is create-only (CloudFormation createOnlyProperties):

@@ -1,126 +1,160 @@
 {
-  "typeName" : "AWS::EC2::RouteServerPeer",
-  "description" : "VPC Route Server Peer",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/RouteServerEndpointId",
+    "/properties/PeerAddress",
+    "/properties/BgpOptions"
+  ],
+  "definitions": {
+    "BgpOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "PeerAsn": {
+          "format": "int64",
+          "maximum": 4294967294,
+          "minimum": 1,
+          "type": "integer"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "PeerLivenessDetection": {
+          "enum": [
+            "bfd",
+            "bgp-keepalive"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "BgpOptions" : {
-      "description" : "BGP Options",
-      "type" : "object",
-      "properties" : {
-        "PeerAsn" : {
-          "description" : "BGP ASN of the Route Server Peer",
-          "type" : "integer",
-          "format" : "int64",
-          "minimum" : 1,
-          "maximum" : 4294967294
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "PeerLivenessDetection" : {
-          "description" : "BGP Liveness Detection",
-          "type" : "string",
-          "enum" : [ "bfd", "bgp-keepalive" ]
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "RouteServerId" : {
-      "description" : "Route Server ID",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ec2:CreateRouteServerPeer",
+        "ec2:CreateTags",
+        "ec2:DescribeRouteServerPeers",
+        "ec2:AuthorizeSecurityGroupIngress"
+      ]
     },
-    "RouteServerEndpointId" : {
-      "description" : "Route Server Endpoint ID",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "ec2:DescribeTags",
+        "ec2:DescribeRouteServerPeers",
+        "ec2:DeleteRouteServerPeer",
+        "ec2:DeleteTags",
+        "ec2:RevokeSecurityGroupIngress"
+      ]
     },
-    "Arn" : {
-      "description" : "The Amazon Resource Name (ARN) of the Route Server Peer.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "ec2:DescribeTags",
+        "ec2:DescribeRouteServerPeers"
+      ]
     },
-    "Id" : {
-      "description" : "The ID of the Route Server Peer.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "ec2:DescribeRouteServerPeers",
+        "ec2:DescribeTags"
+      ]
     },
-    "SubnetId" : {
-      "description" : "Subnet ID",
-      "type" : "string"
-    },
-    "VpcId" : {
-      "description" : "VPC ID",
-      "type" : "string"
-    },
-    "EndpointEniId" : {
-      "description" : "Elastic Network Interface ID owned by the Route Server Endpoint",
-      "type" : "string"
-    },
-    "EndpointEniAddress" : {
-      "description" : "Elastic Network Interface IP address owned by the Route Server Endpoint",
-      "type" : "string"
-    },
-    "PeerAddress" : {
-      "description" : "IP address of the Route Server Peer",
-      "type" : "string"
-    },
-    "BgpOptions" : {
-      "$ref" : "#/definitions/BgpOptions"
-    },
-    "Tags" : {
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "type" : "array",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "ec2:CreateTags",
+        "ec2:DeleteTags",
+        "ec2:DescribeRouteServerPeers",
+        "ec2:DescribeTags",
+        "ec2:ModifyRouteServerPeer"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "RouteServerEndpointId", "PeerAddress", "BgpOptions" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Id", "/properties/RouteServerId", "/properties/EndpointEniId", "/properties/EndpointEniAddress", "/properties/SubnetId", "/properties/VpcId" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "createOnlyProperties" : [ "/properties/RouteServerEndpointId", "/properties/PeerAddress", "/properties/BgpOptions" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ec2:CreateTags", "ec2:DescribeTags", "ec2:DeleteTags" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ec2:CreateRouteServerPeer", "ec2:CreateTags", "ec2:DescribeRouteServerPeers", "ec2:AuthorizeSecurityGroupIngress" ]
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "ec2:DescribeRouteServerPeers", "ec2:DescribeTags" ]
+    "BgpOptions": {
+      "$ref": "#/definitions/BgpOptions"
     },
-    "update" : {
-      "permissions" : [ "ec2:CreateTags", "ec2:DeleteTags", "ec2:DescribeRouteServerPeers", "ec2:DescribeTags", "ec2:ModifyRouteServerPeer" ]
+    "EndpointEniAddress": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "ec2:DescribeTags", "ec2:DescribeRouteServerPeers", "ec2:DeleteRouteServerPeer", "ec2:DeleteTags", "ec2:RevokeSecurityGroupIngress" ]
+    "EndpointEniId": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "ec2:DescribeTags", "ec2:DescribeRouteServerPeers" ]
+    "Id": {
+      "type": "string"
+    },
+    "PeerAddress": {
+      "type": "string"
+    },
+    "RouteServerEndpointId": {
+      "type": "string"
+    },
+    "RouteServerId": {
+      "type": "string"
+    },
+    "SubnetId": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "VpcId": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Id",
+    "/properties/RouteServerId",
+    "/properties/EndpointEniId",
+    "/properties/EndpointEniAddress",
+    "/properties/SubnetId",
+    "/properties/VpcId"
+  ],
+  "required": [
+    "RouteServerEndpointId",
+    "PeerAddress",
+    "BgpOptions"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ec2:CreateTags",
+      "ec2:DescribeTags",
+      "ec2:DeleteTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::EC2::RouteServerPeer"
 }

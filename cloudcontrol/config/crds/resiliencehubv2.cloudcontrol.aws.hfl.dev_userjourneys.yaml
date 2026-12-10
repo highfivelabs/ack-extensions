@@ -49,22 +49,17 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the user journey.
                 maxLength: 500
                 type: string
               name:
-                description: The name of the user journey.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               policyArn:
-                description: The ARN of the resilience policy to associate with this
-                  user journey.
                 type: string
               systemIdentifier:
-                description: The system ARN or system ID that owns this user journey.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -151,13 +146,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the user journey was created.
                 type: string
               updatedAt:
-                description: The timestamp when the user journey was last updated.
                 type: string
               userJourneyId:
-                description: The server-generated user journey ID.
                 type: string
             type: object
         required:

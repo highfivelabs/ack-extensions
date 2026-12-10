@@ -48,28 +48,21 @@ spec:
           spec:
             properties:
               metadata:
-                description: The metadata of the AppInstance. Limited to a 1KB string
-                  in UTF-8.
                 maxLength: 1024
                 minLength: 0
                 type: string
               name:
-                description: The name of the AppInstance.
                 maxLength: 256
                 minLength: 1
                 type: string
               tags:
-                description: Tags assigned to the AppInstance.
                 items:
-                  description: A tag object containing a key-value pair.
                   properties:
                     key:
-                      description: The key in a tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value in a tag.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -98,7 +91,6 @@ spec:
                 - region
                 type: object
               appInstanceArn:
-                description: The Amazon Resource Number (ARN) of the AppInstance.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -152,12 +144,8 @@ spec:
                   type: object
                 type: array
               createdTimestamp:
-                description: The time at which an AppInstance was created, as an ISO
-                  8601 timestamp.
                 type: string
               lastUpdatedTimestamp:
-                description: The time an AppInstance was last updated, as an ISO 8601
-                  timestamp.
                 type: string
             type: object
         required:

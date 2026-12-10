@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               adminAccountId:
-                description: The AWS-account identifier of the account to designate
-                  as the Security Hub CSPM administrator account.
                 type: string
                 x-kubernetes-validations:
                 - message: 'adminAccountId is create-only (CloudFormation createOnlyProperties):

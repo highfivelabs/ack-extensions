@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               alias:
-                description: The AnomalyDetector alias.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -93,29 +92,15 @@ spec:
                 - randomCutForest
                 type: object
               evaluationIntervalInSeconds:
-                description: The AnomalyDetector period of detection and metric generation.
                 type: integer
               labels:
-                description: An array of key-value pairs to provide meta-data.
                 items:
-                  description: A key-value pair to provide meta-data and multi-dimensional
-                    data analysis for filtering and aggregation.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -132,26 +117,13 @@ spec:
                     type: boolean
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate a tag level security
-                    for the resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -161,8 +133,6 @@ spec:
                   type: object
                 type: array
               workspace:
-                description: Required to identify a specific APS Workspace associated
-                  with this Anomaly Detector.
                 type: string
                 x-kubernetes-validations:
                 - message: 'workspace is create-only (CloudFormation createOnlyProperties):
@@ -197,7 +167,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The AnomalyDetector ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

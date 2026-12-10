@@ -1,39 +1,54 @@
 {
-  "typeName" : "AWS::Bedrock::ResourcePolicy",
-  "description" : "Definition of AWS::Bedrock::ResourcePolicy Resource Type",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : { },
-  "properties" : {
-    "ResourceArn" : {
-      "type" : "string",
-      "description" : "The ARN of the Bedrock Guardrail or Guardrail Profile resource",
-      "minLength" : 1,
-      "maxLength" : 2048
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ResourceArn"
+  ],
+  "definitions": {},
+  "handlers": {
+    "create": {
+      "permissions": [
+        "bedrock:PutResourcePolicy",
+        "bedrock:GetResourcePolicy"
+      ]
     },
-    "PolicyDocument" : {
-      "type" : "object",
-      "description" : "The IAM policy document defining access permissions for the guardrail and guardrail profile resources"
+    "delete": {
+      "permissions": [
+        "bedrock:DeleteResourcePolicy",
+        "bedrock:GetResourcePolicy"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "bedrock:GetResourcePolicy"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "bedrock:PutResourcePolicy",
+        "bedrock:GetResourcePolicy"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "ResourceArn", "PolicyDocument" ],
-  "createOnlyProperties" : [ "/properties/ResourceArn" ],
-  "primaryIdentifier" : [ "/properties/ResourceArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "bedrock:PutResourcePolicy", "bedrock:GetResourcePolicy" ]
+  "primaryIdentifier": [
+    "/properties/ResourceArn"
+  ],
+  "properties": {
+    "PolicyDocument": {
+      "type": "object"
     },
-    "read" : {
-      "permissions" : [ "bedrock:GetResourcePolicy" ]
-    },
-    "update" : {
-      "permissions" : [ "bedrock:PutResourcePolicy", "bedrock:GetResourcePolicy" ]
-    },
-    "delete" : {
-      "permissions" : [ "bedrock:DeleteResourcePolicy", "bedrock:GetResourcePolicy" ]
+    "ResourceArn": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "type": "string"
     }
   },
-  "tagging" : {
-    "taggable" : false
-  }
+  "required": [
+    "ResourceArn",
+    "PolicyDocument"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::Bedrock::ResourcePolicy"
 }

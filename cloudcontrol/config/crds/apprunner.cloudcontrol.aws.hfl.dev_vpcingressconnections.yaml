@@ -49,21 +49,16 @@ spec:
           spec:
             properties:
               ingressVpcConfiguration:
-                description: The configuration of customer’s VPC and related VPC endpoint
                 properties:
                   vpcEndpointId:
-                    description: The ID of the VPC endpoint that your App Runner service
-                      connects to.
                     type: string
                   vpcId:
-                    description: The ID of the VPC that the VPC endpoint is used in.
                     type: string
                 required:
                 - vpcEndpointId
                 - vpcId
                 type: object
               serviceArn:
-                description: The Amazon Resource Name (ARN) of the service.
                 maxLength: 1011
                 minLength: 1
                 type: string
@@ -85,7 +80,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               vpcIngressConnectionName:
-                description: The customer-provided Vpc Ingress Connection name.
                 maxLength: 40
                 minLength: 4
                 type: string
@@ -176,13 +170,10 @@ spec:
                   type: object
                 type: array
               domainName:
-                description: The Domain name associated with the VPC Ingress Connection.
                 type: string
               status:
-                description: The current status of the VpcIngressConnection.
                 type: string
               vpcIngressConnectionArn:
-                description: The Amazon Resource Name (ARN) of the VpcIngressConnection.
                 type: string
             type: object
         required:

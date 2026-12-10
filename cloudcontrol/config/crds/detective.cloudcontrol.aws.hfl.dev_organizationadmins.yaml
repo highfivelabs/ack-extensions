@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               accountId:
-                description: The account ID of the account that should be registered
-                  as your Organization's delegated administrator for Detective
                 type: string
                 x-kubernetes-validations:
                 - message: 'accountId is create-only (CloudFormation createOnlyProperties):
@@ -131,7 +129,6 @@ spec:
                   type: object
                 type: array
               graphArn:
-                description: The Detective graph ARN
                 type: string
             type: object
         required:

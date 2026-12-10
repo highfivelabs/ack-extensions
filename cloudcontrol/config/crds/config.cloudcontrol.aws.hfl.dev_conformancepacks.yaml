@@ -48,20 +48,13 @@ spec:
           spec:
             properties:
               conformancePackInputParameters:
-                description: A list of ConformancePackInputParameter objects.
                 items:
-                  description: Input parameters in the form of key-value pairs for
-                    the conformance pack.
                   properties:
                     parameterName:
-                      description: Key part of key-value pair with value being parameter
-                        value
                       maxLength: 255
                       minLength: 0
                       type: string
                     parameterValue:
-                      description: Value part of key-value pair with key being parameter
-                        Name
                       maxLength: 4096
                       minLength: 0
                       type: string
@@ -73,8 +66,6 @@ spec:
                 minItems: 0
                 type: array
               conformancePackName:
-                description: Name of the conformance pack which will be assigned as
-                  the unique identifier.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -83,36 +74,21 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               deliveryS3Bucket:
-                description: AWS Config stores intermediate files while processing
-                  conformance pack template.
                 maxLength: 63
                 minLength: 0
                 type: string
               deliveryS3KeyPrefix:
-                description: The prefix for delivery S3 bucket.
                 maxLength: 1024
                 minLength: 0
                 type: string
               tags:
-                description: The tags for the conformance pack.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 127 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 1 to 255 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -123,23 +99,14 @@ spec:
                 maxItems: 50
                 type: array
               templateBody:
-                description: A string containing full conformance pack template body.
-                  You can only specify one of the template body or template S3Uri
-                  fields.
                 maxLength: 51200
                 minLength: 1
                 type: string
               templateS3Uri:
-                description: Location of file containing the template body which points
-                  to the conformance pack template that is located in an Amazon S3
-                  bucket. You can only specify one of the template body or template
-                  S3Uri fields.
                 maxLength: 1024
                 minLength: 1
                 type: string
               templateSSMDocumentDetails:
-                description: The TemplateSSMDocumentDetails object contains the name
-                  of the SSM document and the version of the SSM document.
                 properties:
                   documentName:
                     maxLength: 128
@@ -225,7 +192,6 @@ spec:
                   type: object
                 type: array
               conformancePackArn:
-                description: Amazon Resource Name (ARN) of the conformance pack.
                 type: string
             type: object
         required:

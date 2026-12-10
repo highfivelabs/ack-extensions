@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               fileSystemId:
-                description: The ID of the file system to back up.
                 maxLength: 21
                 minLength: 11
                 type: string
@@ -57,16 +56,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags to apply to the backup at backup creation.
                 items:
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -98,7 +94,6 @@ spec:
                 - region
                 type: object
               backupId:
-                description: The ID of the backup.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -152,16 +147,12 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The time when the backup was created.
                 type: string
               lifecycle:
-                description: The lifecycle status of the backup.
                 type: string
               resourceARN:
-                description: The Amazon Resource Name (ARN) of the backup.
                 type: string
               type:
-                description: The type of the backup.
                 type: string
             type: object
         required:

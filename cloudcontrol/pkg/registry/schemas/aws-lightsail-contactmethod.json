@@ -1,67 +1,94 @@
 {
-  "typeName" : "AWS::Lightsail::ContactMethod",
-  "description" : "Resource Type definition for AWS::Lightsail::ContactMethod",
-  "properties" : {
-    "Protocol" : {
-      "type" : "string",
-      "description" : "The protocol of the contact method, such as Email or SMS (text messaging).",
-      "enum" : [ "Email", "SMS" ]
+  "additionalIdentifiers": [
+    [
+      "/properties/Protocol"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Protocol",
+    "/properties/ContactEndpoint"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "lightsail:CreateContactMethod",
+        "lightsail:GetContactMethods"
+      ]
     },
-    "ContactEndpoint" : {
-      "type" : "string",
-      "description" : "The destination of the contact method, such as an email address or a mobile phone number.",
-      "minLength" : 1,
-      "maxLength" : 256
+    "delete": {
+      "permissions": [
+        "lightsail:DeleteContactMethod",
+        "lightsail:GetContactMethods"
+      ]
     },
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the contact method.",
-      "pattern" : "^arn:aws(-[a-z]+)*:lightsail:[a-z0-9-]+:[0-9]+:ContactMethod/(Email|SMS)$"
+    "list": {
+      "permissions": [
+        "lightsail:GetContactMethods"
+      ]
     },
-    "Status" : {
-      "type" : "string",
-      "description" : "The current status of the contact method.",
-      "enum" : [ "PendingVerification", "Valid", "Invalid" ]
-    },
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the contact method."
-    },
-    "CreatedAt" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The timestamp when the contact method was created."
-    },
-    "SupportCode" : {
-      "type" : "string",
-      "description" : "The support code for the contact method."
-    },
-    "ResourceType" : {
-      "type" : "string",
-      "description" : "The Lightsail resource type of the contact method."
+    "read": {
+      "permissions": [
+        "lightsail:GetContactMethods"
+      ]
     }
   },
-  "required" : [ "Protocol", "ContactEndpoint" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Status", "/properties/Name", "/properties/CreatedAt", "/properties/SupportCode", "/properties/ResourceType" ],
-  "createOnlyProperties" : [ "/properties/Protocol", "/properties/ContactEndpoint" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/Protocol" ] ],
-  "tagging" : {
-    "taggable" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "lightsail:CreateContactMethod", "lightsail:GetContactMethods" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "^arn:aws(-[a-z]+)*:lightsail:[a-z0-9-]+:[0-9]+:ContactMethod/(Email|SMS)$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "lightsail:GetContactMethods" ]
+    "ContactEndpoint": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "lightsail:DeleteContactMethod", "lightsail:GetContactMethods" ]
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "lightsail:GetContactMethods" ]
+    "Name": {
+      "type": "string"
+    },
+    "Protocol": {
+      "enum": [
+        "Email",
+        "SMS"
+      ],
+      "type": "string"
+    },
+    "ResourceType": {
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "PendingVerification",
+        "Valid",
+        "Invalid"
+      ],
+      "type": "string"
+    },
+    "SupportCode": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Status",
+    "/properties/Name",
+    "/properties/CreatedAt",
+    "/properties/SupportCode",
+    "/properties/ResourceType"
+  ],
+  "required": [
+    "Protocol",
+    "ContactEndpoint"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::Lightsail::ContactMethod"
 }

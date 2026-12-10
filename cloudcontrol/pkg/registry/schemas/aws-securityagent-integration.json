@@ -1,230 +1,277 @@
 {
-  "typeName" : "AWS::SecurityAgent::Integration",
-  "description" : "Resource Type definition for AWS::SecurityAgent::Integration. Creates a connection between Security Agent and a third-party provider for code review and remediation.",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalIdentifiers": [
+    [
+      "/properties/IntegrationId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Provider",
+    "/properties/DisplayName",
+    "/properties/KmsKeyId",
+    "/properties/PrivateConnectionName",
+    "/properties/ProviderInput"
+  ],
+  "definitions": {
+    "BitbucketInput": {
+      "additionalProperties": false,
+      "properties": {
+        "Code": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "InstallationId": {
+          "type": "string"
+        },
+        "State": {
+          "type": "string"
+        },
+        "Workspace": {
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "InstallationId",
+        "Workspace",
+        "Code",
+        "State"
+      ],
+      "type": "object"
     },
-    "GitHubInput" : {
-      "description" : "The input required to create a GitHub integration.",
-      "type" : "object",
-      "properties" : {
-        "Code" : {
-          "description" : "The OAuth authorization code received from GitHub.",
-          "type" : "string"
+    "ConfluenceInput": {
+      "additionalProperties": false,
+      "properties": {
+        "Code": {
+          "type": "string"
         },
-        "State" : {
-          "description" : "The CSRF state token for validating the OAuth flow.",
-          "type" : "string"
+        "InstallationId": {
+          "type": "string"
         },
-        "OrganizationName" : {
-          "description" : "The name of the GitHub organization to integrate with.",
-          "type" : "string"
+        "SiteUrl": {
+          "type": "string"
         },
-        "TargetUrl" : {
-          "description" : "The HTTPS URL of a self-hosted GitHub Enterprise Server instance. Omit this value for GitHub.com.",
-          "type" : "string"
-        },
-        "InstallationId" : {
-          "description" : "The installation identifier provided by GitHub Enterprise Server on the install callback. Required for GitHub Enterprise Server integrations and ignored for GitHub.com.",
-          "type" : "string"
+        "State": {
+          "type": "string"
         }
       },
-      "required" : [ "Code", "State" ],
-      "additionalProperties" : false
+      "required": [
+        "InstallationId",
+        "Code",
+        "State",
+        "SiteUrl"
+      ],
+      "type": "object"
     },
-    "GitLabInput" : {
-      "description" : "The input required to create a GitLab integration.",
-      "type" : "object",
-      "properties" : {
-        "AccessToken" : {
-          "description" : "The GitLab access token used to authenticate. This can be a personal access token or a group access token.",
-          "type" : "string"
+    "GitHubInput": {
+      "additionalProperties": false,
+      "properties": {
+        "Code": {
+          "type": "string"
         },
-        "TokenType" : {
-          "description" : "The type of GitLab access token.",
-          "type" : "string",
-          "enum" : [ "PERSONAL", "GROUP" ]
+        "InstallationId": {
+          "type": "string"
         },
-        "TargetUrl" : {
-          "description" : "The HTTPS URL of a self-managed GitLab instance. Omit this value for GitLab SaaS (gitlab.com).",
-          "type" : "string"
+        "OrganizationName": {
+          "type": "string"
         },
-        "GroupId" : {
-          "description" : "The identifier of the GitLab group. Required when TokenType is GROUP and ignored for personal tokens.",
-          "type" : "string"
+        "State": {
+          "type": "string"
+        },
+        "TargetUrl": {
+          "type": "string"
         }
       },
-      "required" : [ "AccessToken", "TokenType" ],
-      "additionalProperties" : false
+      "required": [
+        "Code",
+        "State"
+      ],
+      "type": "object"
     },
-    "BitbucketInput" : {
-      "description" : "The input required to create a Bitbucket integration.",
-      "type" : "object",
-      "properties" : {
-        "InstallationId" : {
-          "description" : "The Atlassian installation identifier, available from the Atlassian administration console.",
-          "type" : "string"
+    "GitLabInput": {
+      "additionalProperties": false,
+      "properties": {
+        "AccessToken": {
+          "type": "string"
         },
-        "Workspace" : {
-          "description" : "The Bitbucket workspace slug that identifies the workspace to integrate.",
-          "type" : "string"
+        "GroupId": {
+          "type": "string"
         },
-        "Code" : {
-          "description" : "The OAuth 2.0 authorization code returned from the consent redirect.",
-          "type" : "string"
+        "TargetUrl": {
+          "type": "string"
         },
-        "State" : {
-          "description" : "The CSRF state token echoed back from the OAuth redirect.",
-          "type" : "string"
+        "TokenType": {
+          "enum": [
+            "PERSONAL",
+            "GROUP"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "InstallationId", "Workspace", "Code", "State" ],
-      "additionalProperties" : false
+      "required": [
+        "AccessToken",
+        "TokenType"
+      ],
+      "type": "object"
     },
-    "ConfluenceInput" : {
-      "description" : "The input required to create a Confluence integration.",
-      "type" : "object",
-      "properties" : {
-        "InstallationId" : {
-          "description" : "The Atlassian installation identifier, available from the Atlassian administration console.",
-          "type" : "string"
+    "ProviderInput": {
+      "additionalProperties": false,
+      "properties": {
+        "Bitbucket": {
+          "$ref": "#/definitions/BitbucketInput"
         },
-        "Code" : {
-          "description" : "The OAuth 2.0 authorization code returned from the consent redirect.",
-          "type" : "string"
+        "Confluence": {
+          "$ref": "#/definitions/ConfluenceInput"
         },
-        "State" : {
-          "description" : "The CSRF state token echoed back from the OAuth redirect.",
-          "type" : "string"
+        "Github": {
+          "$ref": "#/definitions/GitHubInput"
         },
-        "SiteUrl" : {
-          "description" : "The Confluence Cloud site URL, for example https://mysite.atlassian.net.",
-          "type" : "string"
+        "Gitlab": {
+          "$ref": "#/definitions/GitLabInput"
         }
       },
-      "required" : [ "InstallationId", "Code", "State", "SiteUrl" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ProviderInput" : {
-      "description" : "The provider-specific input required to create the integration. Exactly one of the provider input objects must be specified.",
-      "type" : "object",
-      "properties" : {
-        "Github" : {
-          "$ref" : "#/definitions/GitHubInput"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Gitlab" : {
-          "$ref" : "#/definitions/GitLabInput"
-        },
-        "Bitbucket" : {
-          "$ref" : "#/definitions/BitbucketInput"
-        },
-        "Confluence" : {
-          "$ref" : "#/definitions/ConfluenceInput"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "description" : "The Amazon Resource Name (ARN) of the integration.",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "securityagent:CreateIntegration",
+        "securityagent:TagResource",
+        "kms:DescribeKey",
+        "kms:Encrypt",
+        "kms:Decrypt",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo",
+        "kms:GenerateDataKey",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:CreateGrant"
+      ]
     },
-    "IntegrationId" : {
-      "description" : "The unique identifier of the integration.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "securityagent:DeleteIntegration",
+        "securityagent:GetIntegration",
+        "securityagent:ListTagsForResource"
+      ]
     },
-    "Provider" : {
-      "description" : "The integration provider.",
-      "type" : "string",
-      "enum" : [ "GITHUB", "GITLAB", "BITBUCKET", "CONFLUENCE" ]
+    "list": {
+      "permissions": [
+        "securityagent:ListIntegrations"
+      ]
     },
-    "ProviderType" : {
-      "description" : "The type of the integration provider.",
-      "type" : "string",
-      "enum" : [ "SOURCE_CODE", "DOCUMENTATION" ]
+    "read": {
+      "permissions": [
+        "securityagent:GetIntegration",
+        "securityagent:ListTagsForResource"
+      ]
     },
-    "ProviderInput" : {
-      "$ref" : "#/definitions/ProviderInput"
-    },
-    "DisplayName" : {
-      "description" : "The display name for the integration.",
-      "type" : "string"
-    },
-    "KmsKeyId" : {
-      "description" : "The identifier of the AWS KMS key to use for encrypting data associated with the integration. Can be a key ID, key ARN, alias name, or alias ARN.",
-      "type" : "string"
-    },
-    "InstallationId" : {
-      "description" : "The installation identifier from the integration provider.",
-      "type" : "string"
-    },
-    "TargetUrl" : {
-      "description" : "The HTTPS URL of the customer self-hosted instance, such as a GitHub Enterprise Server or self-managed GitLab instance. This value is absent for SaaS integrations.",
-      "type" : "string"
-    },
-    "PrivateConnectionName" : {
-      "description" : "The name of an active private connection used to reach a self-hosted provider instance over private networking.",
-      "type" : "string"
-    },
-    "Tags" : {
-      "description" : "The tags to associate with the integration.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "securityagent:GetIntegration",
+        "securityagent:TagResource",
+        "securityagent:UntagResource",
+        "securityagent:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Provider", "DisplayName" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/IntegrationId", "/properties/InstallationId", "/properties/ProviderType", "/properties/TargetUrl" ],
-  "writeOnlyProperties" : [ "/properties/ProviderInput", "/properties/KmsKeyId" ],
-  "createOnlyProperties" : [ "/properties/Provider", "/properties/DisplayName", "/properties/KmsKeyId", "/properties/PrivateConnectionName", "/properties/ProviderInput" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/IntegrationId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "securityagent:TagResource", "securityagent:UntagResource", "securityagent:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "securityagent:CreateIntegration", "securityagent:TagResource", "kms:DescribeKey", "kms:Encrypt", "kms:Decrypt", "kms:ReEncryptFrom", "kms:ReEncryptTo", "kms:GenerateDataKey", "kms:GenerateDataKeyWithoutPlaintext", "kms:CreateGrant" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "securityagent:GetIntegration", "securityagent:ListTagsForResource" ]
+    "DisplayName": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "securityagent:GetIntegration", "securityagent:TagResource", "securityagent:UntagResource", "securityagent:ListTagsForResource" ]
+    "InstallationId": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "securityagent:DeleteIntegration", "securityagent:GetIntegration", "securityagent:ListTagsForResource" ]
+    "IntegrationId": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "securityagent:ListIntegrations" ]
+    "KmsKeyId": {
+      "type": "string"
+    },
+    "PrivateConnectionName": {
+      "type": "string"
+    },
+    "Provider": {
+      "enum": [
+        "GITHUB",
+        "GITLAB",
+        "BITBUCKET",
+        "CONFLUENCE"
+      ],
+      "type": "string"
+    },
+    "ProviderInput": {
+      "$ref": "#/definitions/ProviderInput"
+    },
+    "ProviderType": {
+      "enum": [
+        "SOURCE_CODE",
+        "DOCUMENTATION"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "TargetUrl": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/IntegrationId",
+    "/properties/InstallationId",
+    "/properties/ProviderType",
+    "/properties/TargetUrl"
+  ],
+  "required": [
+    "Provider",
+    "DisplayName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "securityagent:TagResource",
+      "securityagent:UntagResource",
+      "securityagent:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::SecurityAgent::Integration",
+  "writeOnlyProperties": [
+    "/properties/ProviderInput",
+    "/properties/KmsKeyId"
+  ]
 }

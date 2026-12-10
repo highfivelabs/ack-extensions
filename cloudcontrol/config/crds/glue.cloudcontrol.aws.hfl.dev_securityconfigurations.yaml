@@ -49,10 +49,8 @@ spec:
           spec:
             properties:
               encryptionConfiguration:
-                description: The encryption configuration for the security configuration.
                 properties:
                   cloudWatchEncryption:
-                    description: The encryption configuration for Amazon CloudWatch.
                     properties:
                       cloudWatchEncryptionMode:
                         type: string
@@ -60,7 +58,6 @@ spec:
                         type: string
                     type: object
                   jobBookmarksEncryption:
-                    description: The encryption configuration for job bookmarks.
                     properties:
                       jobBookmarksEncryptionMode:
                         type: string
@@ -68,11 +65,7 @@ spec:
                         type: string
                     type: object
                   s3Encryptions:
-                    description: The encryption configuration for Amazon Simple Storage
-                      Service (Amazon S3) data.
                     items:
-                      description: Specifies how Amazon Simple Storage Service (Amazon
-                        S3) data should be encrypted.
                       properties:
                         kmsKeyArn:
                           type: string
@@ -82,7 +75,6 @@ spec:
                     type: array
                 type: object
               name:
-                description: The name for the security configuration.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):

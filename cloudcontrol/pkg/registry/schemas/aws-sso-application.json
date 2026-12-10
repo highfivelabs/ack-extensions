@@ -1,164 +1,197 @@
 {
-  "typeName" : "AWS::SSO::Application",
-  "description" : "Resource Type definition for Identity Center (SSO) Application",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-sso/aws-sso-application",
-  "definitions" : {
-    "Tag" : {
-      "description" : "The metadata that you apply to the Identity Center (SSO) Application to help you categorize and organize them.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "pattern" : "^[\\w+=,.@-]+$",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/InstanceArn",
+    "/properties/ApplicationProviderArn"
+  ],
+  "definitions": {
+    "PortalOptionsConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "SignInOptions": {
+          "$ref": "#/definitions/SignInOptions"
         },
-        "Value" : {
-          "type" : "string",
-          "pattern" : "^[\\w+=,.@-]+$",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Visibility": {
+          "enum": [
+            "ENABLED",
+            "DISABLED"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [],
+      "type": "object"
     },
-    "SignInOptions" : {
-      "description" : "A structure that describes the sign-in options for an application portal",
-      "type" : "object",
-      "properties" : {
-        "Origin" : {
-          "description" : "This determines how IAM Identity Center navigates the user to the target application",
-          "type" : "string",
-          "enum" : [ "IDENTITY_CENTER", "APPLICATION" ]
+    "SignInOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "ApplicationUrl": {
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "^http(s)?:\\/\\/[-a-zA-Z0-9+&@#\\/%?=~_|!:,.;]*[-a-zA-Z0-9+&bb@#\\/%?=~_|]$",
+          "type": "string"
         },
-        "ApplicationUrl" : {
-          "description" : "The URL that accepts authentication requests for an application, this is a required parameter if the Origin parameter is APPLICATION",
-          "type" : "string",
-          "pattern" : "^http(s)?:\\/\\/[-a-zA-Z0-9+&@#\\/%?=~_|!:,.;]*[-a-zA-Z0-9+&bb@#\\/%?=~_|]$",
-          "minLength" : 1,
-          "maxLength" : 512
+        "Origin": {
+          "enum": [
+            "IDENTITY_CENTER",
+            "APPLICATION"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "Origin" ],
-      "additionalProperties" : false
+      "required": [
+        "Origin"
+      ],
+      "type": "object"
     },
-    "PortalOptionsConfiguration" : {
-      "description" : "A structure that describes the options for the access portal associated with an application",
-      "type" : "object",
-      "properties" : {
-        "Visibility" : {
-          "description" : "Indicates whether this application is visible in the access portal",
-          "type" : "string",
-          "enum" : [ "ENABLED", "DISABLED" ]
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[\\w+=,.@-]+$",
+          "type": "string"
         },
-        "SignInOptions" : {
-          "description" : "A structure that describes the sign-in options for the access portal",
-          "$ref" : "#/definitions/SignInOptions"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^[\\w+=,.@-]+$",
+          "type": "string"
         }
       },
-      "required" : [ ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "The name you want to assign to this Identity Center (SSO) Application",
-      "type" : "string",
-      "pattern" : "^[\\w+=,.@-]+$",
-      "minLength" : 0,
-      "maxLength" : 255
+  "handlers": {
+    "create": {
+      "permissions": [
+        "sso:CreateApplication",
+        "sso:DescribeApplication",
+        "sso:TagResource",
+        "sso:ListTagsForResource"
+      ]
     },
-    "Description" : {
-      "description" : "The description information for the Identity Center (SSO) Application",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128
+    "delete": {
+      "permissions": [
+        "sso:DeleteApplication"
+      ]
     },
-    "InstanceArn" : {
-      "description" : "The ARN of the instance of IAM Identity Center under which the operation will run",
-      "type" : "string",
-      "pattern" : "^arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}$",
-      "minLength" : 10,
-      "maxLength" : 1224
-    },
-    "ApplicationArn" : {
-      "description" : "The Application ARN that is returned upon creation of the Identity Center (SSO) Application",
-      "type" : "string",
-      "pattern" : "^arn:aws(-[a-z]{1,5}){0,3}:sso::\\d{12}:application/(sso)?ins-[a-zA-Z0-9-.]{16}/apl-[a-zA-Z0-9]{16}$",
-      "minLength" : 10,
-      "maxLength" : 1224
-    },
-    "ApplicationProviderArn" : {
-      "description" : "The ARN of the application provider under which the operation will run",
-      "type" : "string",
-      "pattern" : "^arn:aws(-[a-z]{1,5}){0,3}:sso::aws:applicationProvider/[a-zA-Z0-9-/]+$",
-      "minLength" : 10,
-      "maxLength" : 1224
-    },
-    "Status" : {
-      "description" : "Specifies whether the application is enabled or disabled",
-      "type" : "string",
-      "enum" : [ "ENABLED", "DISABLED" ]
-    },
-    "PortalOptions" : {
-      "description" : "A structure that describes the options for the portal associated with an application",
-      "$ref" : "#/definitions/PortalOptionsConfiguration"
-    },
-    "IdentityStoreArn" : {
-      "description" : "The ARN of the identity store associated with the Identity Center instance",
-      "type" : "string",
-      "pattern" : "^arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/d-[0-9a-f]{10}$",
-      "minLength" : 10,
-      "maxLength" : 1224
-    },
-    "Tags" : {
-      "type" : "array",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "description" : "Specifies tags to be attached to the application",
-        "$ref" : "#/definitions/Tag"
-      },
-      "maxItems" : 75
-    }
-  },
-  "additionalProperties" : false,
-  "required" : [ "Name", "InstanceArn", "ApplicationProviderArn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "sso:TagResource", "sso:UntagResource" ]
-  },
-  "createOnlyProperties" : [ "/properties/InstanceArn", "/properties/ApplicationProviderArn" ],
-  "readOnlyProperties" : [ "/properties/ApplicationArn", "/properties/IdentityStoreArn" ],
-  "primaryIdentifier" : [ "/properties/ApplicationArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "sso:CreateApplication", "sso:DescribeApplication", "sso:TagResource", "sso:ListTagsForResource" ]
-    },
-    "read" : {
-      "permissions" : [ "sso:DescribeApplication", "sso:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "sso:UpdateApplication", "sso:TagResource", "sso:UntagResource", "sso:ListTagsForResource", "sso:DescribeApplication" ]
-    },
-    "delete" : {
-      "permissions" : [ "sso:DeleteApplication" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "InstanceArn" : {
-            "$ref" : "resource-schema.json#/properties/InstanceArn"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "InstanceArn": {
+            "$ref": "resource-schema.json#/properties/InstanceArn"
           }
         },
-        "required" : [ "InstanceArn" ]
+        "required": [
+          "InstanceArn"
+        ]
       },
-      "permissions" : [ "sso:ListApplications", "sso:ListTagsForResource" ]
+      "permissions": [
+        "sso:ListApplications",
+        "sso:ListTagsForResource"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "sso:DescribeApplication",
+        "sso:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "sso:UpdateApplication",
+        "sso:TagResource",
+        "sso:UntagResource",
+        "sso:ListTagsForResource",
+        "sso:DescribeApplication"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/ApplicationArn"
+  ],
+  "properties": {
+    "ApplicationArn": {
+      "maxLength": 1224,
+      "minLength": 10,
+      "pattern": "^arn:aws(-[a-z]{1,5}){0,3}:sso::\\d{12}:application/(sso)?ins-[a-zA-Z0-9-.]{16}/apl-[a-zA-Z0-9]{16}$",
+      "type": "string"
+    },
+    "ApplicationProviderArn": {
+      "maxLength": 1224,
+      "minLength": 10,
+      "pattern": "^arn:aws(-[a-z]{1,5}){0,3}:sso::aws:applicationProvider/[a-zA-Z0-9-/]+$",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "IdentityStoreArn": {
+      "maxLength": 1224,
+      "minLength": 10,
+      "pattern": "^arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/d-[0-9a-f]{10}$",
+      "type": "string"
+    },
+    "InstanceArn": {
+      "maxLength": 1224,
+      "minLength": 10,
+      "pattern": "^arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}$",
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 255,
+      "minLength": 0,
+      "pattern": "^[\\w+=,.@-]+$",
+      "type": "string"
+    },
+    "PortalOptions": {
+      "$ref": "#/definitions/PortalOptionsConfiguration"
+    },
+    "Status": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 75,
+      "type": "array",
+      "uniqueItems": false
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/ApplicationArn",
+    "/properties/IdentityStoreArn"
+  ],
+  "required": [
+    "Name",
+    "InstanceArn",
+    "ApplicationProviderArn"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-sso/aws-sso-application",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "sso:TagResource",
+      "sso:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::SSO::Application"
 }

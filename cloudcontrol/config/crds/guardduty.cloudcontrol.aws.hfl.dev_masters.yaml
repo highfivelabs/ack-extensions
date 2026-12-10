@@ -48,22 +48,18 @@ spec:
           spec:
             properties:
               detectorId:
-                description: Unique ID of the detector of the GuardDuty member account.
                 type: string
                 x-kubernetes-validations:
                 - message: 'detectorId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               invitationId:
-                description: Value used to validate the administrator account to the
-                  member account.
                 type: string
                 x-kubernetes-validations:
                 - message: 'invitationId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               masterId:
-                description: ID of the account used as the administrator account.
                 type: string
                 x-kubernetes-validations:
                 - message: 'masterId is create-only (CloudFormation createOnlyProperties):

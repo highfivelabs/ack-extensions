@@ -49,43 +49,26 @@ spec:
           spec:
             properties:
               actions:
-                description: The list of actions.
                 items:
-                  description: The automation configuration to launch.
                   properties:
                     ssmAutomation:
-                      description: The configuration to use when starting the SSM
-                        automation document.
                       properties:
                         documentName:
-                          description: The document name to use when starting the
-                            SSM automation document.
                           maxLength: 128
                           type: string
                         documentVersion:
-                          description: The version of the document to use when starting
-                            the SSM automation document.
                           maxLength: 128
                           type: string
                         dynamicParameters:
-                          description: The parameters with dynamic values to set when
-                            starting the SSM automation document.
                           items:
-                            description: A parameter with a dynamic value to set when
-                              starting the SSM automation document.
                             properties:
                               key:
                                 maxLength: 50
                                 minLength: 1
                                 type: string
                               value:
-                                description: Value of the dynamic parameter to set
-                                  when starting the SSM automation document.
                                 properties:
                                   variable:
-                                    description: The variable types used as dynamic
-                                      parameter value when starting the SSM automation
-                                      document.
                                     enum:
                                     - INCIDENT_RECORD_ARN
                                     - INVOLVED_RESOURCES
@@ -98,11 +81,7 @@ spec:
                           maxItems: 200
                           type: array
                         parameters:
-                          description: The parameters to set when starting the SSM
-                            automation document.
                           items:
-                            description: A parameter to set when starting the SSM
-                              automation document.
                             properties:
                               key:
                                 maxLength: 50
@@ -110,8 +89,6 @@ spec:
                                 type: string
                               values:
                                 items:
-                                  description: A value of the parameter to set when
-                                    starting the SSM automation document.
                                   maxLength: 10000
                                   type: string
                                 maxItems: 10
@@ -124,13 +101,9 @@ spec:
                           minItems: 1
                           type: array
                         roleArn:
-                          description: The role ARN to use when starting the SSM automation
-                            document.
                           maxLength: 1000
                           type: string
                         targetAccount:
-                          description: The account type to use when starting the SSM
-                            automation document.
                           enum:
                           - IMPACTED_ACCOUNT
                           - RESPONSE_PLAN_OWNER_ACCOUNT
@@ -143,46 +116,35 @@ spec:
                 maxItems: 1
                 type: array
               chatChannel:
-                description: The chat channel configuration.
                 properties:
                   chatbotSns:
                     items:
-                      description: The ARN of the Chatbot SNS topic.
                       maxLength: 1000
                       type: string
                     type: array
                 type: object
               displayName:
-                description: The display name of the response plan.
                 maxLength: 200
                 minLength: 1
                 type: string
               engagements:
-                description: The list of engagements to use.
                 items:
-                  description: The ARN of the contact.
                   maxLength: 1000
                   type: string
                 maxItems: 5
                 type: array
               incidentTemplate:
-                description: The incident template configuration.
                 properties:
                   dedupeString:
-                    description: The deduplication string.
                     maxLength: 1000
                     minLength: 1
                     type: string
                   impact:
-                    description: The impact value.
                     maximum: 5
                     minimum: 1
                     type: integer
                   incidentTags:
-                    description: Tags that get applied to incidents created by the
-                      StartIncident API action.
                     items:
-                      description: A key-value pair to tag a resource.
                       properties:
                         key:
                           maxLength: 128
@@ -199,24 +161,19 @@ spec:
                     maxItems: 50
                     type: array
                   notificationTargets:
-                    description: The list of notification targets.
                     items:
-                      description: A notification target.
                       properties:
                         snsTopicArn:
-                          description: The ARN of the Chatbot SNS topic.
                           maxLength: 1000
                           type: string
                       type: object
                     maxItems: 10
                     type: array
                   summary:
-                    description: The summary string.
                     maxLength: 4000
                     minLength: 1
                     type: string
                   title:
-                    description: The title string.
                     maxLength: 200
                     type: string
                 required:
@@ -224,23 +181,17 @@ spec:
                 - title
                 type: object
               integrations:
-                description: The list of integrations.
                 items:
                   properties:
                     pagerDutyConfiguration:
-                      description: The pagerDuty configuration to use when starting
-                        the incident.
                       properties:
                         name:
-                          description: The name of the pagerDuty configuration.
                           maxLength: 200
                           minLength: 1
                           type: string
                         pagerDutyIncidentConfiguration:
-                          description: The pagerDuty incident configuration.
                           properties:
                             serviceId:
-                              description: The pagerDuty serviceId.
                               maxLength: 200
                               minLength: 1
                               type: string
@@ -248,8 +199,6 @@ spec:
                           - serviceId
                           type: object
                         secretId:
-                          description: The AWS secrets manager secretId storing the
-                            pagerDuty token.
                           maxLength: 512
                           minLength: 1
                           type: string
@@ -262,7 +211,6 @@ spec:
                 maxItems: 1
                 type: array
               name:
-                description: The name of the response plan.
                 maxLength: 200
                 minLength: 1
                 type: string
@@ -271,9 +219,7 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags to apply to the response plan.
                 items:
-                  description: A key-value pair to tag a resource.
                   properties:
                     key:
                       maxLength: 128
@@ -314,7 +260,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the response plan.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

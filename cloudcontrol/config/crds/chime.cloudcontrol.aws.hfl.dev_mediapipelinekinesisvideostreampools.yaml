@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               poolName:
-                description: The name of the Kinesis Video Stream Pool.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -58,14 +57,11 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               streamConfiguration:
-                description: The configuration settings for the Kinesis video stream.
                 properties:
                   dataRetentionInHours:
-                    description: The amount of time that data is retained, in hours.
                     minimum: 0
                     type: integer
                   region:
-                    description: The AWS Region of the video stream.
                     maxLength: 32
                     minLength: 1
                     type: string
@@ -83,7 +79,6 @@ spec:
                     resource is made'
                   rule: has(self.region) == has(oldSelf.region)
               tags:
-                description: The tags associated with the Kinesis Video Stream Pool.
                 items:
                   properties:
                     key:
@@ -126,7 +121,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the Kinesis Video Stream Pool.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -180,17 +174,12 @@ spec:
                   type: object
                 type: array
               createdTimestamp:
-                description: The time at which the Kinesis Video Stream Pool was created.
                 type: string
               poolId:
-                description: The unique identifier of the Kinesis Video Stream Pool.
                 type: string
               poolStatus:
-                description: The status of the Kinesis Video Stream Pool.
                 type: string
               updatedTimestamp:
-                description: The time at which the Kinesis Video Stream Pool was last
-                  updated.
                 type: string
             type: object
         required:

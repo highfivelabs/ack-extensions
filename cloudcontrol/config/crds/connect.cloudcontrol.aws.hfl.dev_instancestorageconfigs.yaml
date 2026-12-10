@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               instanceArn:
-                description: Connect Instance ID with which the storage config will
-                  be associated
                 type: string
                 x-kubernetes-validations:
                 - message: 'instanceArn is create-only (CloudFormation createOnlyProperties):
@@ -59,7 +57,6 @@ spec:
               kinesisFirehoseConfig:
                 properties:
                   firehoseArn:
-                    description: An ARN is a unique AWS resource identifier.
                     type: string
                 required:
                 - firehoseArn
@@ -67,7 +64,6 @@ spec:
               kinesisStreamConfig:
                 properties:
                   streamArn:
-                    description: An ARN is a unique AWS resource identifier.
                     type: string
                 required:
                 - streamArn
@@ -77,13 +73,10 @@ spec:
                   encryptionConfig:
                     properties:
                       encryptionType:
-                        description: Specifies default encryption using AWS KMS-Managed
-                          Keys
                         enum:
                         - KMS
                         type: string
                       keyId:
-                        description: Specifies the encryption key id
                         maxLength: 128
                         minLength: 1
                         type: string
@@ -92,12 +85,10 @@ spec:
                     - keyId
                     type: object
                   prefix:
-                    description: Prefixes are used to infer logical hierarchy
                     maxLength: 128
                     minLength: 1
                     type: string
                   retentionPeriodHours:
-                    description: Number of hours
                     type: number
                 required:
                 - encryptionConfig
@@ -105,8 +96,6 @@ spec:
                 - retentionPeriodHours
                 type: object
               resourceType:
-                description: Specifies the type of storage resource available for
-                  the instance
                 enum:
                 - CHAT_TRANSCRIPTS
                 - CALL_RECORDINGS
@@ -129,25 +118,20 @@ spec:
               s3Config:
                 properties:
                   bucketName:
-                    description: A name for the S3 Bucket
                     maxLength: 128
                     minLength: 1
                     type: string
                   bucketPrefix:
-                    description: Prefixes are used to infer logical hierarchy
                     maxLength: 128
                     minLength: 1
                     type: string
                   encryptionConfig:
                     properties:
                       encryptionType:
-                        description: Specifies default encryption using AWS KMS-Managed
-                          Keys
                         enum:
                         - KMS
                         type: string
                       keyId:
-                        description: Specifies the encryption key id
                         maxLength: 128
                         minLength: 1
                         type: string
@@ -160,8 +144,6 @@ spec:
                 - bucketPrefix
                 type: object
               storageType:
-                description: Specifies the storage type to be associated with the
-                  instance
                 enum:
                 - S3
                 - KINESIS_VIDEO_STREAM
@@ -197,8 +179,6 @@ spec:
                 - region
                 type: object
               associationId:
-                description: An associationID is automatically generated when a storage
-                  config is associated with an instance
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

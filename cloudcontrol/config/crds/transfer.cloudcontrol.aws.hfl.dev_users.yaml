@@ -133,8 +133,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sshPublicKeys:
-                description: This represents the SSH User Public Keys for CloudFormation
-                  resource
                 items:
                   maxLength: 2048
                   minLength: 0

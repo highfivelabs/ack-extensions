@@ -1,137 +1,142 @@
 {
-  "typeName" : "AWS::IoTSiteWise::AccessPolicy",
-  "description" : "Resource schema for AWS::IoTSiteWise::AccessPolicy",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-IoTSiteWise.git",
-  "definitions" : {
-    "User" : {
-      "description" : "Contains information for a user identity in an access policy.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "id" : {
-          "description" : "The AWS SSO ID of the user.",
-          "type" : "string"
-        }
-      }
-    },
-    "IamUser" : {
-      "description" : "Contains information for an IAM user identity in an access policy.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "arn" : {
-          "description" : "The ARN of the IAM user.",
-          "type" : "string"
-        }
-      }
-    },
-    "IamRole" : {
-      "description" : "Contains information for an IAM role identity in an access policy.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "arn" : {
-          "description" : "The ARN of the IAM role.",
-          "type" : "string"
-        }
-      }
-    },
-    "Portal" : {
-      "description" : "A portal resource.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "id" : {
-          "description" : "The ID of the portal.",
-          "type" : "string"
-        }
-      }
-    },
-    "Project" : {
-      "description" : "A project resource.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "id" : {
-          "description" : "The ID of the project.",
-          "type" : "string"
-        }
-      }
-    },
-    "AccessPolicyIdentity" : {
-      "description" : "The identity for this access policy. Choose either an SSO user or group or an IAM user or role.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "User" : {
-          "$ref" : "#/definitions/User"
+  "additionalProperties": false,
+  "definitions": {
+    "AccessPolicyIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "IamRole": {
+          "$ref": "#/definitions/IamRole"
         },
-        "IamUser" : {
-          "$ref" : "#/definitions/IamUser"
+        "IamUser": {
+          "$ref": "#/definitions/IamUser"
         },
-        "IamRole" : {
-          "$ref" : "#/definitions/IamRole"
+        "User": {
+          "$ref": "#/definitions/User"
         }
-      }
+      },
+      "type": "object"
     },
-    "AccessPolicyResource" : {
-      "description" : "The AWS IoT SiteWise Monitor resource for this access policy. Choose either portal or project but not both.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Portal" : {
-          "$ref" : "#/definitions/Portal"
+    "AccessPolicyResource": {
+      "additionalProperties": false,
+      "properties": {
+        "Portal": {
+          "$ref": "#/definitions/Portal"
         },
-        "Project" : {
-          "$ref" : "#/definitions/Project"
+        "Project": {
+          "$ref": "#/definitions/Project"
         }
-      }
+      },
+      "type": "object"
+    },
+    "IamRole": {
+      "additionalProperties": false,
+      "properties": {
+        "arn": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "IamUser": {
+      "additionalProperties": false,
+      "properties": {
+        "arn": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Portal": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Project": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "User": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
     }
   },
-  "properties" : {
-    "AccessPolicyId" : {
-      "description" : "The ID of the access policy.",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iotsitewise:CreateAccessPolicy"
+      ]
     },
-    "AccessPolicyArn" : {
-      "description" : "The ARN of the access policy.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "iotsitewise:DescribeAccessPolicy",
+        "iotsitewise:DeleteAccessPolicy"
+      ]
     },
-    "AccessPolicyIdentity" : {
-      "description" : "The identity for this access policy. Choose either a user or a group but not both.",
-      "$ref" : "#/definitions/AccessPolicyIdentity"
+    "list": {
+      "permissions": [
+        "iotsitewise:ListAccessPolicies",
+        "iotsitewise:ListProjects",
+        "iotsitewise:ListPortals"
+      ]
     },
-    "AccessPolicyPermission" : {
-      "description" : "The permission level for this access policy. Valid values are ADMINISTRATOR or VIEWER.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "iotsitewise:DescribeAccessPolicy"
+      ]
     },
-    "AccessPolicyResource" : {
-      "description" : "The AWS IoT SiteWise Monitor resource for this access policy. Choose either portal or project but not both.",
-      "$ref" : "#/definitions/AccessPolicyResource"
+    "update": {
+      "permissions": [
+        "iotsitewise:DescribeAccessPolicy",
+        "iotsitewise:UpdateAccessPolicy"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : false
-  },
-  "required" : [ "AccessPolicyIdentity", "AccessPolicyPermission", "AccessPolicyResource" ],
-  "readOnlyProperties" : [ "/properties/AccessPolicyArn", "/properties/AccessPolicyId" ],
-  "primaryIdentifier" : [ "/properties/AccessPolicyId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iotsitewise:CreateAccessPolicy" ]
+  "primaryIdentifier": [
+    "/properties/AccessPolicyId"
+  ],
+  "properties": {
+    "AccessPolicyArn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "iotsitewise:DescribeAccessPolicy" ]
+    "AccessPolicyId": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "iotsitewise:DescribeAccessPolicy", "iotsitewise:UpdateAccessPolicy" ]
+    "AccessPolicyIdentity": {
+      "$ref": "#/definitions/AccessPolicyIdentity"
     },
-    "delete" : {
-      "permissions" : [ "iotsitewise:DescribeAccessPolicy", "iotsitewise:DeleteAccessPolicy" ]
+    "AccessPolicyPermission": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "iotsitewise:ListAccessPolicies", "iotsitewise:ListProjects", "iotsitewise:ListPortals" ]
+    "AccessPolicyResource": {
+      "$ref": "#/definitions/AccessPolicyResource"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/AccessPolicyArn",
+    "/properties/AccessPolicyId"
+  ],
+  "required": [
+    "AccessPolicyIdentity",
+    "AccessPolicyPermission",
+    "AccessPolicyResource"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-IoTSiteWise.git",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::IoTSiteWise::AccessPolicy"
 }

@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               domain:
-                description: The domain of a Domain dataset group.
                 enum:
                 - ECOMMERCE
                 - VIDEO_ON_DEMAND
@@ -58,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: Name for the schema.
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -67,7 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               schema:
-                description: A schema in Avro JSON format.
                 maxLength: 10000
                 type: string
                 x-kubernetes-validations:
@@ -75,8 +72,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags used to organize, track, or control access for
-                  this resource.
                 items:
                   properties:
                     key:
@@ -183,7 +178,6 @@ spec:
                   type: object
                 type: array
               schemaArn:
-                description: Arn for the schema.
                 type: string
             type: object
         required:

@@ -49,12 +49,10 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the AgentSpace.
                 maxLength: 1000
                 minLength: 1
                 type: string
               kmsKeyArn:
-                description: The ARN of the KMS key to use for encryption.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -63,13 +61,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               locale:
-                description: The locale for the AgentSpace, which determines the language
-                  used in agent responses.
                 maxLength: 35
                 minLength: 2
                 type: string
               name:
-                description: The name of the AgentSpace.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -93,32 +88,20 @@ spec:
                     - operatorAppRoleArn
                     type: object
                   idp:
-                    description: External identity provider configuration for the
-                      Operator App.
                     properties:
                       clientId:
-                        description: The OIDC client identifier for the external identity
-                          provider application.
                         maxLength: 512
                         minLength: 1
                         type: string
                       clientSecret:
-                        description: The OIDC client secret for the external identity
-                          provider application. Use a Secrets Manager dynamic reference
-                          to avoid storing the secret in the template.
                         maxLength: 1024
                         minLength: 1
                         type: string
                       issuerUrl:
-                        description: The OIDC issuer URL for the external identity
-                          provider.
                         type: string
                       operatorAppRoleArn:
-                        description: The IAM role that Operator App users assume to
-                          access DevOps Agent APIs.
                         type: string
                       provider:
-                        description: The external identity provider type.
                         enum:
                         - okta
                         - entra
@@ -132,29 +115,18 @@ spec:
                     type: object
                 type: object
               preferences:
-                description: 'Preferences that configure behavior of this AgentSpace.
-                  This container fully owns the AgentSpace preferences: the properties
-                  supplied here replace the stored preferences in their entirety,
-                  and omitting the Preferences container reverts all preferences to
-                  their service defaults.'
                 properties:
                   elevatedActionsEnabled:
-                    description: Indicates whether elevated directed actions are permitted
-                      in this AgentSpace. Defaults to false when not set.
                     type: boolean
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -187,10 +159,8 @@ spec:
                 - region
                 type: object
               agentSpaceId:
-                description: The unique identifier of the AgentSpace
                 type: string
               arn:
-                description: The Amazon Resource Name (ARN) of the AgentSpace.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -244,10 +214,8 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the resource was created.
                 type: string
               updatedAt:
-                description: The timestamp when the resource was last updated.
                 type: string
             type: object
         required:

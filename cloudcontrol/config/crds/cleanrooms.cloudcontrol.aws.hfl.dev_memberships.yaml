@@ -177,8 +177,6 @@ spec:
                 - DISABLED
                 type: string
               tags:
-                description: An arbitrary set of tags (key-value pairs) for this cleanrooms
-                  membership.
                 items:
                   properties:
                     key:

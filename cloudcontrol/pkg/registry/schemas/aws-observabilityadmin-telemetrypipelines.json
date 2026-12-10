@@ -1,166 +1,221 @@
 {
-  "typeName" : "AWS::ObservabilityAdmin::TelemetryPipelines",
-  "description" : "Resource Type definition for AWS::ObservabilityAdmin::TelemetryPipelines",
-  "definitions" : {
-    "TelemetryPipeline" : {
-      "type" : "object",
-      "properties" : {
-        "CreatedTimeStamp" : {
-          "type" : "number"
+  "additionalIdentifiers": [
+    [
+      "/properties/Name"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "LastUpdateTimeStamp" : {
-          "type" : "number"
-        },
-        "Arn" : {
-          "type" : "string",
-          "maxLength" : 1011,
-          "minLength" : 1,
-          "pattern" : "^arn:aws([a-z0-9\\-]+)?:([a-zA-Z0-9\\-]+):([a-z0-9\\-]+)?:([0-9]{12})?:(.+)$"
-        },
-        "Name" : {
-          "type" : "string",
-          "maxLength" : 28,
-          "minLength" : 3,
-          "pattern" : "[a-z][a-z0-9\\-]+"
-        },
-        "Configuration" : {
-          "$ref" : "#/definitions/TelemetryPipelineConfiguration"
-        },
-        "Status" : {
-          "$ref" : "#/definitions/TelemetryPipelineStatus"
-        },
-        "StatusReason" : {
-          "$ref" : "#/definitions/TelemetryPipelineStatusReason"
-        },
-        "Tags" : {
-          "description" : "An array of key-value pairs to apply to this resource",
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/Tag"
-          }
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "TelemetryPipelineConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Body" : {
-          "type" : "string",
-          "maxLength" : 24000,
-          "minLength" : 1
-        }
-      },
-      "required" : [ "Body" ],
-      "additionalProperties" : false
-    },
-    "TelemetryPipelineStatus" : {
-      "type" : "string",
-      "enum" : [ "CREATING", "ACTIVE", "UPDATING", "DELETING", "CREATE_FAILED", "UPDATE_FAILED" ]
-    },
-    "TelemetryPipelineStatusReason" : {
-      "type" : "object",
-      "properties" : {
-        "Description" : {
-          "type" : "string"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "Unit" : {
-      "type" : "object",
-      "additionalProperties" : false
-    },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128
+    "TelemetryPipeline": {
+      "additionalProperties": false,
+      "properties": {
+        "Arn": {
+          "maxLength": 1011,
+          "minLength": 1,
+          "pattern": "^arn:aws([a-z0-9\\-]+)?:([a-zA-Z0-9\\-]+):([a-z0-9\\-]+)?:([0-9]{12})?:(.+)$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Configuration": {
+          "$ref": "#/definitions/TelemetryPipelineConfiguration"
+        },
+        "CreatedTimeStamp": {
+          "type": "number"
+        },
+        "LastUpdateTimeStamp": {
+          "type": "number"
+        },
+        "Name": {
+          "maxLength": 28,
+          "minLength": 3,
+          "pattern": "[a-z][a-z0-9\\-]+",
+          "type": "string"
+        },
+        "Status": {
+          "$ref": "#/definitions/TelemetryPipelineStatus"
+        },
+        "StatusReason": {
+          "$ref": "#/definitions/TelemetryPipelineStatusReason"
+        },
+        "Tags": {
+          "items": {
+            "$ref": "#/definitions/Tag"
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "TelemetryPipelineConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Body": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Body"
+      ],
+      "type": "object"
+    },
+    "TelemetryPipelineStatus": {
+      "enum": [
+        "CREATING",
+        "ACTIVE",
+        "UPDATING",
+        "DELETING",
+        "CREATE_FAILED",
+        "UPDATE_FAILED"
+      ],
+      "type": "string"
+    },
+    "TelemetryPipelineStatusReason": {
+      "additionalProperties": false,
+      "properties": {
+        "Description": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Unit": {
+      "additionalProperties": false,
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "maxLength" : 1011,
-      "minLength" : 1,
-      "pattern" : "^arn:aws([a-z0-9\\-]+)?:([a-zA-Z0-9\\-]+):([a-z0-9\\-]+)?:([0-9]{12})?:(.+)$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cloudwatch:PutPipelineRule",
+        "iam:PassRole",
+        "logs:PutPipelineRule",
+        "observabilityadmin:CreateTelemetryPipeline",
+        "observabilityadmin:GetTelemetryPipeline",
+        "observabilityadmin:ListTagsForResource",
+        "observabilityadmin:TagResource"
+      ]
     },
-    "Configuration" : {
-      "$ref" : "#/definitions/TelemetryPipelineConfiguration"
+    "delete": {
+      "permissions": [
+        "cloudwatch:DeletePipelineRule",
+        "logs:DeletePipelineRule",
+        "observabilityadmin:DeleteTelemetryPipeline",
+        "observabilityadmin:GetTelemetryPipeline"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 28,
-      "minLength" : 3,
-      "pattern" : "[a-z][a-z0-9\\-]+"
+    "list": {
+      "permissions": [
+        "observabilityadmin:ListTagsForResource",
+        "observabilityadmin:ListTelemetryPipelines"
+      ]
     },
-    "Pipeline" : {
-      "$ref" : "#/definitions/TelemetryPipeline"
+    "read": {
+      "permissions": [
+        "observabilityadmin:GetTelemetryPipeline",
+        "observabilityadmin:ListTagsForResource"
+      ]
     },
-    "PipelineIdentifier" : {
-      "type" : "string",
-      "maxLength" : 512,
-      "minLength" : 1
-    },
-    "Status" : {
-      "$ref" : "#/definitions/TelemetryPipelineStatus"
-    },
-    "StatusReason" : {
-      "$ref" : "#/definitions/TelemetryPipelineStatusReason"
-    },
-    "Tags" : {
-      "description" : "An array of key-value pairs to apply to this resource",
-      "type" : "array",
-      "uniqueItems" : true,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "cloudwatch:PutPipelineRule",
+        "iam:PassRole",
+        "logs:DeletePipelineRule",
+        "logs:PutPipelineRule",
+        "observabilityadmin:GetTelemetryPipeline",
+        "observabilityadmin:ListTagsForResource",
+        "observabilityadmin:TagResource",
+        "observabilityadmin:UntagResource",
+        "observabilityadmin:UpdateTelemetryPipeline"
+      ]
     }
   },
-  "required" : [ "Configuration" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Pipeline", "/properties/PipelineIdentifier", "/properties/Status", "/properties/StatusReason" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "primaryIdentifier" : [ "/properties/PipelineIdentifier" ],
-  "additionalIdentifiers" : [ [ "/properties/Name" ] ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "cloudwatch:PutPipelineRule", "iam:PassRole", "logs:PutPipelineRule", "observabilityadmin:CreateTelemetryPipeline", "observabilityadmin:GetTelemetryPipeline", "observabilityadmin:ListTagsForResource", "observabilityadmin:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/PipelineIdentifier"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 1011,
+      "minLength": 1,
+      "pattern": "^arn:aws([a-z0-9\\-]+)?:([a-zA-Z0-9\\-]+):([a-z0-9\\-]+)?:([0-9]{12})?:(.+)$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "cloudwatch:DeletePipelineRule", "logs:DeletePipelineRule", "observabilityadmin:DeleteTelemetryPipeline", "observabilityadmin:GetTelemetryPipeline" ]
+    "Configuration": {
+      "$ref": "#/definitions/TelemetryPipelineConfiguration"
     },
-    "list" : {
-      "permissions" : [ "observabilityadmin:ListTagsForResource", "observabilityadmin:ListTelemetryPipelines" ]
+    "Name": {
+      "maxLength": 28,
+      "minLength": 3,
+      "pattern": "[a-z][a-z0-9\\-]+",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "observabilityadmin:GetTelemetryPipeline", "observabilityadmin:ListTagsForResource" ]
+    "Pipeline": {
+      "$ref": "#/definitions/TelemetryPipeline"
     },
-    "update" : {
-      "permissions" : [ "cloudwatch:PutPipelineRule", "iam:PassRole", "logs:DeletePipelineRule", "logs:PutPipelineRule", "observabilityadmin:GetTelemetryPipeline", "observabilityadmin:ListTagsForResource", "observabilityadmin:TagResource", "observabilityadmin:UntagResource", "observabilityadmin:UpdateTelemetryPipeline" ]
+    "PipelineIdentifier": {
+      "maxLength": 512,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Status": {
+      "$ref": "#/definitions/TelemetryPipelineStatus"
+    },
+    "StatusReason": {
+      "$ref": "#/definitions/TelemetryPipelineStatusReason"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     }
   },
-  "tagging" : {
-    "cloudFormationSystemTags" : true,
-    "permissions" : [ "observabilityadmin:ListTagsForResource", "observabilityadmin:TagResource", "observabilityadmin:UntagResource" ],
-    "tagOnCreate" : true,
-    "tagProperty" : "/properties/Tags",
-    "tagUpdatable" : true,
-    "taggable" : true
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Pipeline",
+    "/properties/PipelineIdentifier",
+    "/properties/Status",
+    "/properties/StatusReason"
+  ],
+  "required": [
+    "Configuration"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "observabilityadmin:ListTagsForResource",
+      "observabilityadmin:TagResource",
+      "observabilityadmin:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "additionalProperties" : false
+  "typeName": "AWS::ObservabilityAdmin::TelemetryPipelines"
 }

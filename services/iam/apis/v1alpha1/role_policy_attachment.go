@@ -42,7 +42,6 @@ type RolePolicyAttachmentStatus struct {
 	Attached *bool `json:"attached,omitempty"`
 }
 
-// RolePolicyAttachment is the Schema for the RolePolicyAttachments API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 type RolePolicyAttachment struct {

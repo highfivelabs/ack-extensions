@@ -48,11 +48,8 @@ spec:
           spec:
             properties:
               content:
-                description: The content of the PLS lexicon in string format.
                 type: string
               name:
-                description: The name of the lexicon. Must be an alphanumeric string
-                  up to 20 characters long.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
@@ -83,11 +80,8 @@ spec:
                 - region
                 type: object
               alphabet:
-                description: The phonetic alphabet used in the lexicon. Valid values
-                  are ipa and x-sampa.
                 type: string
               arn:
-                description: The Amazon Resource Name (ARN) of the lexicon.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -141,16 +135,12 @@ spec:
                   type: object
                 type: array
               languageCode:
-                description: The language code that the lexicon applies to.
                 type: string
               lastModified:
-                description: The date the lexicon was last modified (ISO 8601 timestamp).
                 type: string
               lexemesCount:
-                description: The number of lexemes in the lexicon.
                 type: integer
               size:
-                description: The total size of the lexicon, in characters.
                 type: integer
             type: object
         required:

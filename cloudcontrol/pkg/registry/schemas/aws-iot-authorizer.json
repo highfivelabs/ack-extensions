@@ -1,95 +1,137 @@
 {
-  "typeName" : "AWS::IoT::Authorizer",
-  "description" : "Creates an authorizer.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/SigningDisabled",
+    "/properties/AuthorizerName"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Key", "Value" ]
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "AuthorizerFunctionArn" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iot:CreateAuthorizer",
+        "iot:DescribeAuthorizer",
+        "iot:TagResource",
+        "iot:ListTagsForResource",
+        "kms:Decrypt"
+      ]
     },
-    "Arn" : {
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "iot:UpdateAuthorizer",
+        "iot:DeleteAuthorizer",
+        "iot:DescribeAuthorizer",
+        "kms:Decrypt"
+      ]
     },
-    "AuthorizerName" : {
-      "type" : "string",
-      "pattern" : "[\\w=,@-]+",
-      "minLength" : 1,
-      "maxLength" : 128
+    "list": {
+      "permissions": [
+        "iot:ListAuthorizers"
+      ]
     },
-    "SigningDisabled" : {
-      "type" : "boolean"
+    "read": {
+      "permissions": [
+        "iot:DescribeAuthorizer",
+        "iot:ListTagsForResource",
+        "kms:Decrypt"
+      ]
     },
-    "Status" : {
-      "type" : "string",
-      "enum" : [ "ACTIVE", "INACTIVE" ]
+    "update": {
+      "permissions": [
+        "iot:UpdateAuthorizer",
+        "iot:DescribeAuthorizer",
+        "iot:TagResource",
+        "iot:UntagResource",
+        "iot:ListTagsForResource",
+        "kms:Decrypt"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/AuthorizerName"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "TokenKeyName" : {
-      "type" : "string"
+    "AuthorizerFunctionArn": {
+      "type": "string"
     },
-    "TokenSigningPublicKeys" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "patternProperties" : {
-        "[a-zA-Z0-9:_-]+" : {
-          "type" : "string",
-          "maxLength" : 5120
+    "AuthorizerName": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "[\\w=,@-]+",
+      "type": "string"
+    },
+    "EnableCachingForHttp": {
+      "type": "boolean"
+    },
+    "SigningDisabled": {
+      "type": "boolean"
+    },
+    "Status": {
+      "enum": [
+        "ACTIVE",
+        "INACTIVE"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "TokenKeyName": {
+      "type": "string"
+    },
+    "TokenSigningPublicKeys": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "[a-zA-Z0-9:_-]+": {
+          "maxLength": 5120,
+          "type": "string"
         }
-      }
-    },
-    "EnableCachingForHttp" : {
-      "type" : "boolean"
-    },
-    "Tags" : {
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+      },
+      "type": "object"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iot:ListTagsForResource", "iot:TagResource", "iot:UntagResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "required": [
+    "AuthorizerFunctionArn"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "iot:ListTagsForResource",
+      "iot:TagResource",
+      "iot:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "additionalProperties" : false,
-  "required" : [ "AuthorizerFunctionArn" ],
-  "createOnlyProperties" : [ "/properties/SigningDisabled", "/properties/AuthorizerName" ],
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "primaryIdentifier" : [ "/properties/AuthorizerName" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iot:CreateAuthorizer", "iot:DescribeAuthorizer", "iot:TagResource", "iot:ListTagsForResource", "kms:Decrypt" ]
-    },
-    "read" : {
-      "permissions" : [ "iot:DescribeAuthorizer", "iot:ListTagsForResource", "kms:Decrypt" ]
-    },
-    "update" : {
-      "permissions" : [ "iot:UpdateAuthorizer", "iot:DescribeAuthorizer", "iot:TagResource", "iot:UntagResource", "iot:ListTagsForResource", "kms:Decrypt" ]
-    },
-    "delete" : {
-      "permissions" : [ "iot:UpdateAuthorizer", "iot:DeleteAuthorizer", "iot:DescribeAuthorizer", "kms:Decrypt" ]
-    },
-    "list" : {
-      "permissions" : [ "iot:ListAuthorizers" ]
-    }
-  }
+  "typeName": "AWS::IoT::Authorizer"
 }

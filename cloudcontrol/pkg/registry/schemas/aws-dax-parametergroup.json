@@ -1,41 +1,58 @@
 {
-  "typeName" : "AWS::DAX::ParameterGroup",
-  "description" : "Resource Type definition for AWS::DAX::ParameterGroup",
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : false
-  },
-  "properties" : {
-    "ParameterNameValues" : {
-      "type" : "object",
-      "description" : "An array of name-value pairs for the parameters in the group. Each element in the array represents a single parameter."
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ParameterGroupName",
+    "/properties/Description"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "dax:CreateParameterGroup",
+        "dax:UpdateParameterGroup",
+        "dax:DescribeParameterGroups",
+        "dax:DescribeParameters"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "description" : "A description of the parameter group."
+    "delete": {
+      "permissions": [
+        "dax:DeleteParameterGroup"
+      ]
     },
-    "ParameterGroupName" : {
-      "type" : "string",
-      "description" : "The name of the parameter group."
+    "list": {
+      "permissions": [
+        "dax:DescribeParameterGroups"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "dax:DescribeParameterGroups",
+        "dax:DescribeParameters"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "dax:UpdateParameterGroup",
+        "dax:DescribeParameterGroups",
+        "dax:DescribeParameters"
+      ]
     }
   },
-  "createOnlyProperties" : [ "/properties/ParameterGroupName", "/properties/Description" ],
-  "primaryIdentifier" : [ "/properties/ParameterGroupName" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "dax:CreateParameterGroup", "dax:UpdateParameterGroup", "dax:DescribeParameterGroups", "dax:DescribeParameters" ]
+  "primaryIdentifier": [
+    "/properties/ParameterGroupName"
+  ],
+  "properties": {
+    "Description": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "dax:DescribeParameterGroups", "dax:DescribeParameters" ]
+    "ParameterGroupName": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "dax:UpdateParameterGroup", "dax:DescribeParameterGroups", "dax:DescribeParameters" ]
-    },
-    "delete" : {
-      "permissions" : [ "dax:DeleteParameterGroup" ]
-    },
-    "list" : {
-      "permissions" : [ "dax:DescribeParameterGroups" ]
+    "ParameterNameValues": {
+      "type": "object"
     }
-  }
+  },
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::DAX::ParameterGroup"
 }

@@ -49,8 +49,6 @@ spec:
               configSnapshotDeliveryProperties:
                 properties:
                   deliveryFrequency:
-                    description: The frequency with which AWS Config delivers configuration
-                      snapshots.
                     enum:
                     - One_Hour
                     - Three_Hours
@@ -60,20 +58,12 @@ spec:
                     type: string
                 type: object
               name:
-                description: The name of the delivery channel. By default, AWS Config
-                  assigns the name "default" when creating the delivery channel. To
-                  change the delivery channel name, you must use the DeleteDeliveryChannel
-                  action to delete your current delivery channel, and then you must
-                  use the PutDeliveryChannel command to create a delivery channel
-                  that has the desired name.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               s3BucketName:
-                description: The name of the Amazon S3 bucket to which AWS Config
-                  delivers configuration snapshots and configuration history files.
                 type: string
               s3BucketRef:
                 description: 'A reference to a Bucket (s3.services.k8s.aws) whose
@@ -92,17 +82,10 @@ spec:
                     type: object
                 type: object
               s3KeyPrefix:
-                description: The prefix for the specified Amazon S3 bucket.
                 type: string
               s3KmsKeyArn:
-                description: The Amazon Resource Name (ARN) of the AWS Key Management
-                  Service (AWS KMS ) AWS KMS key (KMS key) used to encrypt objects
-                  delivered by AWS Config. Must belong to the same Region as the destination
-                  S3 bucket.
                 type: string
               snsTopicARN:
-                description: The Amazon Resource Name (ARN) of the Amazon SNS topic
-                  to which AWS Config sends notifications about configuration changes.
                 type: string
             type: object
             x-kubernetes-validations:

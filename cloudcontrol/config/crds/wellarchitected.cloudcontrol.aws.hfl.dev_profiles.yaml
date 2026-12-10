@@ -49,12 +49,10 @@ spec:
           spec:
             properties:
               profileDescription:
-                description: The profile description.
                 maxLength: 100
                 minLength: 3
                 type: string
               profileName:
-                description: The name of the profile.
                 maxLength: 100
                 minLength: 3
                 type: string
@@ -63,17 +61,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               profileQuestions:
-                description: The profile questions.
                 items:
-                  description: An update to a profile question.
                   properties:
                     questionId:
-                      description: The ID of the question.
                       maxLength: 128
                       minLength: 1
                       type: string
                     selectedChoiceIds:
-                      description: The selected choices.
                       items:
                         maxLength: 64
                         minLength: 1
@@ -82,17 +76,13 @@ spec:
                   type: object
                 type: array
               tags:
-                description: The tags assigned to the profile.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -179,19 +169,14 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The date and time the profile was created.
                 type: string
               owner:
-                description: The owner of the profile.
                 type: string
               profileArn:
-                description: The profile ARN.
                 type: string
               profileVersion:
-                description: The profile version.
                 type: string
               updatedAt:
-                description: The date and time the profile was last updated.
                 type: string
             type: object
         required:

@@ -1,117 +1,155 @@
 {
-  "typeName" : "AWS::ResilienceHub::ResiliencyPolicy",
-  "description" : "Resource Type Definition for Resiliency Policy.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-resiliencehub",
-  "definitions" : {
-    "FailurePolicy" : {
-      "description" : "Failure Policy.",
-      "type" : "object",
-      "properties" : {
-        "RtoInSecs" : {
-          "description" : "RTO in seconds.",
-          "type" : "integer"
+  "additionalProperties": false,
+  "definitions": {
+    "FailurePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "RpoInSecs": {
+          "type": "integer"
         },
-        "RpoInSecs" : {
-          "description" : "RPO in seconds.",
-          "type" : "integer"
+        "RtoInSecs": {
+          "type": "integer"
         }
       },
-      "required" : [ "RtoInSecs", "RpoInSecs" ],
-      "additionalProperties" : false
+      "required": [
+        "RtoInSecs",
+        "RpoInSecs"
+      ],
+      "type": "object"
     },
-    "PolicyMap" : {
-      "type" : "object",
-      "properties" : {
-        "AZ" : {
-          "$ref" : "#/definitions/FailurePolicy"
+    "PolicyMap": {
+      "additionalProperties": false,
+      "properties": {
+        "AZ": {
+          "$ref": "#/definitions/FailurePolicy"
         },
-        "Hardware" : {
-          "$ref" : "#/definitions/FailurePolicy"
+        "Hardware": {
+          "$ref": "#/definitions/FailurePolicy"
         },
-        "Software" : {
-          "$ref" : "#/definitions/FailurePolicy"
+        "Region": {
+          "$ref": "#/definitions/FailurePolicy"
         },
-        "Region" : {
-          "$ref" : "#/definitions/FailurePolicy"
+        "Software": {
+          "$ref": "#/definitions/FailurePolicy"
         }
       },
-      "required" : [ "AZ", "Hardware", "Software" ],
-      "additionalProperties" : false
+      "required": [
+        "AZ",
+        "Hardware",
+        "Software"
+      ],
+      "type": "object"
     },
-    "TagValue" : {
-      "type" : "string",
-      "maxLength" : 256
-    },
-    "TagMap" : {
-      "type" : "object",
-      "patternProperties" : {
-        ".{1,128}" : {
-          "$ref" : "#/definitions/TagValue"
+    "TagMap": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".{1,128}": {
+          "$ref": "#/definitions/TagValue"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "TagValue": {
+      "maxLength": 256,
+      "type": "string"
     }
   },
-  "properties" : {
-    "PolicyName" : {
-      "description" : "Name of Resiliency Policy.",
-      "type" : "string",
-      "pattern" : "^[A-Za-z0-9][A-Za-z0-9_\\-]{1,59}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "resiliencehub:CreateResiliencyPolicy",
+        "resiliencehub:DescribeResiliencyPolicy",
+        "resiliencehub:TagResource"
+      ]
     },
-    "PolicyDescription" : {
-      "description" : "Description of Resiliency Policy.",
-      "type" : "string",
-      "maxLength" : 500
+    "delete": {
+      "permissions": [
+        "resiliencehub:DeleteResiliencyPolicy",
+        "resiliencehub:UntagResource"
+      ]
     },
-    "DataLocationConstraint" : {
-      "type" : "string",
-      "description" : "Data Location Constraint of the Policy.",
-      "enum" : [ "AnyLocation", "SameContinent", "SameCountry" ]
+    "list": {
+      "permissions": [
+        "resiliencehub:ListResiliencyPolicies"
+      ]
     },
-    "Tier" : {
-      "type" : "string",
-      "description" : "Resiliency Policy Tier.",
-      "enum" : [ "MissionCritical", "Critical", "Important", "CoreServices", "NonCritical" ]
+    "read": {
+      "permissions": [
+        "resiliencehub:DescribeResiliencyPolicy",
+        "resiliencehub:ListTagsForResource"
+      ]
     },
-    "Policy" : {
-      "$ref" : "#/definitions/PolicyMap"
-    },
-    "PolicyArn" : {
-      "type" : "string",
-      "description" : "Amazon Resource Name (ARN) of the Resiliency Policy.",
-      "pattern" : "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$"
-    },
-    "Tags" : {
-      "$ref" : "#/definitions/TagMap"
+    "update": {
+      "permissions": [
+        "resiliencehub:DescribeResiliencyPolicy",
+        "resiliencehub:UpdateResiliencyPolicy",
+        "resiliencehub:TagResource",
+        "resiliencehub:UntagResource",
+        "resiliencehub:ListTagsForResource"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "resiliencehub:TagResource", "resiliencehub:ListTagsForResource", "resiliencehub:UntagResource" ]
-  },
-  "additionalProperties" : false,
-  "required" : [ "PolicyName", "Tier", "Policy" ],
-  "readOnlyProperties" : [ "/properties/PolicyArn" ],
-  "primaryIdentifier" : [ "/properties/PolicyArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "resiliencehub:CreateResiliencyPolicy", "resiliencehub:DescribeResiliencyPolicy", "resiliencehub:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/PolicyArn"
+  ],
+  "properties": {
+    "DataLocationConstraint": {
+      "enum": [
+        "AnyLocation",
+        "SameContinent",
+        "SameCountry"
+      ],
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "resiliencehub:DescribeResiliencyPolicy", "resiliencehub:UpdateResiliencyPolicy", "resiliencehub:TagResource", "resiliencehub:UntagResource", "resiliencehub:ListTagsForResource" ]
+    "Policy": {
+      "$ref": "#/definitions/PolicyMap"
     },
-    "read" : {
-      "permissions" : [ "resiliencehub:DescribeResiliencyPolicy", "resiliencehub:ListTagsForResource" ]
+    "PolicyArn": {
+      "pattern": "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "resiliencehub:DeleteResiliencyPolicy", "resiliencehub:UntagResource" ]
+    "PolicyDescription": {
+      "maxLength": 500,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "resiliencehub:ListResiliencyPolicies" ]
+    "PolicyName": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_\\-]{1,59}$",
+      "type": "string"
+    },
+    "Tags": {
+      "$ref": "#/definitions/TagMap"
+    },
+    "Tier": {
+      "enum": [
+        "MissionCritical",
+        "Critical",
+        "Important",
+        "CoreServices",
+        "NonCritical"
+      ],
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/PolicyArn"
+  ],
+  "required": [
+    "PolicyName",
+    "Tier",
+    "Policy"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-resiliencehub",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "resiliencehub:TagResource",
+      "resiliencehub:ListTagsForResource",
+      "resiliencehub:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::ResilienceHub::ResiliencyPolicy"
 }

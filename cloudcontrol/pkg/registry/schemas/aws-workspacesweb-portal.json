@@ -1,214 +1,343 @@
 {
-  "typeName" : "AWS::WorkSpacesWeb::Portal",
-  "description" : "Definition of AWS::WorkSpacesWeb::Portal Resource Type",
-  "definitions" : {
-    "AuthenticationType" : {
-      "type" : "string",
-      "enum" : [ "Standard", "IAM_Identity_Center" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AdditionalEncryptionContext",
+    "/properties/CustomerManagedKey"
+  ],
+  "definitions": {
+    "AuthenticationType": {
+      "enum": [
+        "Standard",
+        "IAM_Identity_Center"
+      ],
+      "type": "string"
     },
-    "BrowserType" : {
-      "type" : "string",
-      "enum" : [ "Chrome" ]
+    "BrowserType": {
+      "enum": [
+        "Chrome"
+      ],
+      "type": "string"
     },
-    "EncryptionContextMap" : {
-      "type" : "object",
-      "patternProperties" : {
-        "^[\\s\\S]*$" : {
-          "type" : "string",
-          "maxLength" : 131072,
-          "minLength" : 0,
-          "pattern" : "^[\\s\\S]*$"
+    "EncryptionContextMap": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[\\s\\S]*$": {
+          "maxLength": 131072,
+          "minLength": 0,
+          "pattern": "^[\\s\\S]*$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "InstanceType" : {
-      "type" : "string",
-      "enum" : [ "standard.regular", "standard.large", "standard.xlarge" ]
+    "InstanceType": {
+      "enum": [
+        "standard.regular",
+        "standard.large",
+        "standard.xlarge"
+      ],
+      "type": "string"
     },
-    "PortalStatus" : {
-      "type" : "string",
-      "enum" : [ "Incomplete", "Pending", "Active" ]
+    "PortalStatus": {
+      "enum": [
+        "Incomplete",
+        "Pending",
+        "Active"
+      ],
+      "type": "string"
     },
-    "RendererType" : {
-      "type" : "string",
-      "enum" : [ "AppStream" ]
+    "RendererType": {
+      "enum": [
+        "AppStream"
+      ],
+      "type": "string"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "AdditionalEncryptionContext" : {
-      "$ref" : "#/definitions/EncryptionContextMap"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "workspaces-web:CreatePortal",
+        "workspaces-web:GetPortal*",
+        "workspaces-web:AssociateBrowserSettings",
+        "workspaces-web:AssociateIpAccessSettings",
+        "workspaces-web:AssociateNetworkSettings",
+        "workspaces-web:AssociateTrustStore",
+        "workspaces-web:AssociateUserAccessLoggingSettings",
+        "workspaces-web:AssociateUserSettings",
+        "workspaces-web:AssociateDataProtectionSettings",
+        "workspaces-web:AssociateSessionLogger",
+        "workspaces-web:List*",
+        "workspaces-web:TagResource",
+        "kms:DescribeKey",
+        "kms:GenerateDataKey",
+        "kms:Decrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptTo",
+        "kms:ReEncryptFrom",
+        "ec2:CreateNetworkInterface",
+        "ec2:CreateNetworkInterfacePermission",
+        "ec2:DeleteNetworkInterface",
+        "ec2:DeleteNetworkInterfacePermission",
+        "ec2:ModifyNetworkInterfaceAttribute",
+        "kinesis:PutRecord",
+        "kinesis:PutRecords",
+        "kinesis:Describe*",
+        "sso:CreateManagedApplicationInstance",
+        "sso:Describe*",
+        "s3:PutObject"
+      ]
     },
-    "AuthenticationType" : {
-      "$ref" : "#/definitions/AuthenticationType"
+    "delete": {
+      "permissions": [
+        "workspaces-web:GetPortal*",
+        "workspaces-web:DeletePortal",
+        "workspaces-web:DisassociateBrowserSettings",
+        "workspaces-web:DisassociateIpAccessSettings",
+        "workspaces-web:DisassociateNetworkSettings",
+        "workspaces-web:DisassociateTrustStore",
+        "workspaces-web:DisassociateUserAccessLoggingSettings",
+        "workspaces-web:DisassociateUserSettings",
+        "workspaces-web:DisassociateDataProtectionSettings",
+        "workspaces-web:DisassociateSessionLogger",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "sso:DeleteManagedApplicationInstance"
+      ]
     },
-    "BrowserSettingsArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$"
+    "list": {
+      "permissions": [
+        "workspaces-web:List*",
+        "kms:Decrypt",
+        "kms:DescribeKey"
+      ]
     },
-    "BrowserType" : {
-      "$ref" : "#/definitions/BrowserType"
+    "read": {
+      "permissions": [
+        "workspaces-web:GetPortal*",
+        "workspaces-web:List*",
+        "kms:Decrypt",
+        "kms:DescribeKey"
+      ]
     },
-    "CreationDate" : {
-      "type" : "string",
-      "format" : "date-time"
+    "update": {
+      "permissions": [
+        "workspaces-web:GetPortal*",
+        "workspaces-web:UpdatePortal",
+        "workspaces-web:AssociateBrowserSettings",
+        "workspaces-web:AssociateIpAccessSettings",
+        "workspaces-web:AssociateNetworkSettings",
+        "workspaces-web:AssociateTrustStore",
+        "workspaces-web:AssociateUserAccessLoggingSettings",
+        "workspaces-web:AssociateUserSettings",
+        "workspaces-web:AssociateDataProtectionSettings",
+        "workspaces-web:AssociateSessionLogger",
+        "workspaces-web:DisassociateBrowserSettings",
+        "workspaces-web:DisassociateIpAccessSettings",
+        "workspaces-web:DisassociateNetworkSettings",
+        "workspaces-web:DisassociateTrustStore",
+        "workspaces-web:DisassociateUserAccessLoggingSettings",
+        "workspaces-web:DisassociateUserSettings",
+        "workspaces-web:DisassociateDataProtectionSettings",
+        "workspaces-web:DisassociateSessionLogger",
+        "workspaces-web:List*",
+        "workspaces-web:TagResource",
+        "workspaces-web:UntagResource",
+        "kms:CreateGrant",
+        "kms:Encrypt",
+        "kms:GenerateDataKey",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "ec2:CreateNetworkInterface",
+        "ec2:CreateNetworkInterfacePermission",
+        "ec2:DeleteNetworkInterface",
+        "ec2:DeleteNetworkInterfacePermission",
+        "ec2:ModifyNetworkInterfaceAttribute",
+        "kinesis:PutRecord",
+        "kinesis:PutRecords",
+        "kinesis:Describe*",
+        "sso:CreateManagedApplicationInstance",
+        "sso:DeleteManagedApplicationInstance",
+        "sso:Describe*",
+        "sso:GetApplicationInstance",
+        "sso:List*",
+        "s3:PutObject"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/PortalArn"
+  ],
+  "properties": {
+    "AdditionalEncryptionContext": {
+      "$ref": "#/definitions/EncryptionContextMap"
     },
-    "CustomerManagedKey" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:[\\w+=\\/,.@-]+:kms:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:key\\/[a-zA-Z0-9-]+$"
+    "AuthenticationType": {
+      "$ref": "#/definitions/AuthenticationType"
     },
-    "DataProtectionSettingsArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$"
+    "BrowserSettingsArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$",
+      "type": "string"
     },
-    "DisplayName" : {
-      "type" : "string",
-      "maxLength" : 64,
-      "minLength" : 1,
-      "pattern" : "^.+$"
+    "BrowserType": {
+      "$ref": "#/definitions/BrowserType"
     },
-    "InstanceType" : {
-      "$ref" : "#/definitions/InstanceType"
+    "CreationDate": {
+      "format": "date-time",
+      "type": "string"
     },
-    "IpAccessSettingsArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$"
+    "CustomerManagedKey": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:[\\w+=\\/,.@-]+:kms:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:key\\/[a-zA-Z0-9-]+$",
+      "type": "string"
     },
-    "MaxConcurrentSessions" : {
-      "type" : "number",
-      "maximum" : 5000,
-      "minimum" : 1
+    "DataProtectionSettingsArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$",
+      "type": "string"
     },
-    "NetworkSettingsArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$"
+    "DisplayName": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^.+$",
+      "type": "string"
     },
-    "PortalArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$"
+    "InstanceType": {
+      "$ref": "#/definitions/InstanceType"
     },
-    "PortalEndpoint" : {
-      "type" : "string",
-      "maxLength" : 253,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9]?((?!-)([A-Za-z0-9-]*[A-Za-z0-9])\\.)+[a-zA-Z0-9]+$"
+    "IpAccessSettingsArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$",
+      "type": "string"
     },
-    "PortalCustomDomain" : {
-      "type" : "string",
-      "maxLength" : 128,
-      "minLength" : 0,
-      "pattern" : "^[a-zA-Z0-9]?((?!-)([A-Za-z0-9-]*[A-Za-z0-9])\\.)+[a-zA-Z0-9]+$"
+    "MaxConcurrentSessions": {
+      "maximum": 5000,
+      "minimum": 1,
+      "type": "number"
     },
-    "PortalStatus" : {
-      "$ref" : "#/definitions/PortalStatus"
+    "NetworkSettingsArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$",
+      "type": "string"
     },
-    "RendererType" : {
-      "$ref" : "#/definitions/RendererType"
+    "PortalArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$",
+      "type": "string"
     },
-    "ServiceProviderSamlMetadata" : {
-      "type" : "string",
-      "maxLength" : 204800,
-      "minLength" : 0,
-      "pattern" : "^.*$"
+    "PortalCustomDomain": {
+      "maxLength": 128,
+      "minLength": 0,
+      "pattern": "^[a-zA-Z0-9]?((?!-)([A-Za-z0-9-]*[A-Za-z0-9])\\.)+[a-zA-Z0-9]+$",
+      "type": "string"
     },
-    "SessionLoggerArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$"
+    "PortalEndpoint": {
+      "maxLength": 253,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9]?((?!-)([A-Za-z0-9-]*[A-Za-z0-9])\\.)+[a-zA-Z0-9]+$",
+      "type": "string"
     },
-    "StatusReason" : {
-      "type" : "string",
-      "maxLength" : 1024,
-      "minLength" : 1,
-      "pattern" : ".*"
+    "PortalStatus": {
+      "$ref": "#/definitions/PortalStatus"
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "RendererType": {
+      "$ref": "#/definitions/RendererType"
+    },
+    "ServiceProviderSamlMetadata": {
+      "maxLength": 204800,
+      "minLength": 0,
+      "pattern": "^.*$",
+      "type": "string"
+    },
+    "SessionLoggerArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$",
+      "type": "string"
+    },
+    "StatusReason": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "pattern": ".*",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "maxItems" : 200,
-      "minItems" : 0,
-      "insertionOrder" : false
+      "maxItems": 200,
+      "minItems": 0,
+      "type": "array"
     },
-    "TrustStoreArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$"
+    "TrustStoreArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$",
+      "type": "string"
     },
-    "UserAccessLoggingSettingsArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$"
+    "UserAccessLoggingSettingsArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$",
+      "type": "string"
     },
-    "UserSettingsArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$"
+    "UserSettingsArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+$",
+      "type": "string"
     }
   },
-  "readOnlyProperties" : [ "/properties/BrowserType", "/properties/CreationDate", "/properties/PortalArn", "/properties/PortalEndpoint", "/properties/PortalStatus", "/properties/RendererType", "/properties/ServiceProviderSamlMetadata", "/properties/StatusReason" ],
-  "createOnlyProperties" : [ "/properties/AdditionalEncryptionContext", "/properties/CustomerManagedKey" ],
-  "primaryIdentifier" : [ "/properties/PortalArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "workspaces-web:CreatePortal", "workspaces-web:GetPortal*", "workspaces-web:AssociateBrowserSettings", "workspaces-web:AssociateIpAccessSettings", "workspaces-web:AssociateNetworkSettings", "workspaces-web:AssociateTrustStore", "workspaces-web:AssociateUserAccessLoggingSettings", "workspaces-web:AssociateUserSettings", "workspaces-web:AssociateDataProtectionSettings", "workspaces-web:AssociateSessionLogger", "workspaces-web:List*", "workspaces-web:TagResource", "kms:DescribeKey", "kms:GenerateDataKey", "kms:Decrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptTo", "kms:ReEncryptFrom", "ec2:CreateNetworkInterface", "ec2:CreateNetworkInterfacePermission", "ec2:DeleteNetworkInterface", "ec2:DeleteNetworkInterfacePermission", "ec2:ModifyNetworkInterfaceAttribute", "kinesis:PutRecord", "kinesis:PutRecords", "kinesis:Describe*", "sso:CreateManagedApplicationInstance", "sso:Describe*", "s3:PutObject" ]
-    },
-    "read" : {
-      "permissions" : [ "workspaces-web:GetPortal*", "workspaces-web:List*", "kms:Decrypt", "kms:DescribeKey" ]
-    },
-    "update" : {
-      "permissions" : [ "workspaces-web:GetPortal*", "workspaces-web:UpdatePortal", "workspaces-web:AssociateBrowserSettings", "workspaces-web:AssociateIpAccessSettings", "workspaces-web:AssociateNetworkSettings", "workspaces-web:AssociateTrustStore", "workspaces-web:AssociateUserAccessLoggingSettings", "workspaces-web:AssociateUserSettings", "workspaces-web:AssociateDataProtectionSettings", "workspaces-web:AssociateSessionLogger", "workspaces-web:DisassociateBrowserSettings", "workspaces-web:DisassociateIpAccessSettings", "workspaces-web:DisassociateNetworkSettings", "workspaces-web:DisassociateTrustStore", "workspaces-web:DisassociateUserAccessLoggingSettings", "workspaces-web:DisassociateUserSettings", "workspaces-web:DisassociateDataProtectionSettings", "workspaces-web:DisassociateSessionLogger", "workspaces-web:List*", "workspaces-web:TagResource", "workspaces-web:UntagResource", "kms:CreateGrant", "kms:Encrypt", "kms:GenerateDataKey", "kms:Decrypt", "kms:DescribeKey", "ec2:CreateNetworkInterface", "ec2:CreateNetworkInterfacePermission", "ec2:DeleteNetworkInterface", "ec2:DeleteNetworkInterfacePermission", "ec2:ModifyNetworkInterfaceAttribute", "kinesis:PutRecord", "kinesis:PutRecords", "kinesis:Describe*", "sso:CreateManagedApplicationInstance", "sso:DeleteManagedApplicationInstance", "sso:Describe*", "sso:GetApplicationInstance", "sso:List*", "s3:PutObject" ]
-    },
-    "delete" : {
-      "permissions" : [ "workspaces-web:GetPortal*", "workspaces-web:DeletePortal", "workspaces-web:DisassociateBrowserSettings", "workspaces-web:DisassociateIpAccessSettings", "workspaces-web:DisassociateNetworkSettings", "workspaces-web:DisassociateTrustStore", "workspaces-web:DisassociateUserAccessLoggingSettings", "workspaces-web:DisassociateUserSettings", "workspaces-web:DisassociateDataProtectionSettings", "workspaces-web:DisassociateSessionLogger", "kms:Decrypt", "kms:DescribeKey", "sso:DeleteManagedApplicationInstance" ]
-    },
-    "list" : {
-      "permissions" : [ "workspaces-web:List*", "kms:Decrypt", "kms:DescribeKey" ]
-    }
+  "readOnlyProperties": [
+    "/properties/BrowserType",
+    "/properties/CreationDate",
+    "/properties/PortalArn",
+    "/properties/PortalEndpoint",
+    "/properties/PortalStatus",
+    "/properties/RendererType",
+    "/properties/ServiceProviderSamlMetadata",
+    "/properties/StatusReason"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "workspaces-web:UntagResource",
+      "workspaces-web:List*",
+      "workspaces-web:TagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "tagging" : {
-    "cloudFormationSystemTags" : true,
-    "tagOnCreate" : true,
-    "tagProperty" : "/properties/Tags",
-    "tagUpdatable" : true,
-    "taggable" : true,
-    "permissions" : [ "workspaces-web:UntagResource", "workspaces-web:List*", "workspaces-web:TagResource" ]
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::WorkSpacesWeb::Portal"
 }

@@ -49,17 +49,10 @@ spec:
           spec:
             properties:
               typeName:
-                description: |-
-                  The name of the type being registered.
-
-                  We recommend that type names adhere to the following pattern: company_or_organization::service::type.
                 type: string
               typeVersionArn:
-                description: The Amazon Resource Name (ARN) of the type version.
                 type: string
               versionId:
-                description: The ID of an existing version of the resource to set
-                  as the default.
                 type: string
             type: object
           status:
@@ -79,8 +72,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the type. This is used
-                  to uniquely identify a ResourceDefaultVersion
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               applicationId:
-                description: The application ID.
                 type: string
                 x-kubernetes-validations:
                 - message: 'applicationId is create-only (CloudFormation createOnlyProperties):
@@ -76,7 +75,6 @@ spec:
                     cannot change after the resource is made'
                   rule: self == oldSelf
               configurationProfileId:
-                description: The configuration profile ID.
                 type: string
                 x-kubernetes-validations:
                 - message: 'configurationProfileId is create-only (CloudFormation
@@ -84,16 +82,12 @@ spec:
                     made'
                   rule: self == oldSelf
               content:
-                description: The content of the configuration or the configuration
-                  data.
                 type: string
                 x-kubernetes-validations:
                 - message: 'content is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               contentType:
-                description: A standard MIME type describing the format of the configuration
-                  content.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -102,7 +96,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: A description of the hosted configuration version.
                 maxLength: 1024
                 minLength: 0
                 type: string
@@ -111,19 +104,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               latestVersionNumber:
-                description: An optional locking token used to prevent race conditions
-                  from overwriting configuration updates when creating a new version.
-                  To ensure your data is not overwritten when creating multiple hosted
-                  configuration versions in rapid succession, specify the version
-                  number of the latest hosted configuration version.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'latestVersionNumber is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               versionLabel:
-                description: A user-defined label for an AWS AppConfig hosted configuration
-                  version.
                 maxLength: 64
                 minLength: 0
                 type: string
@@ -233,7 +219,6 @@ spec:
                   type: object
                 type: array
               versionNumber:
-                description: Current version number of hosted configuration version.
                 type: string
             type: object
         required:

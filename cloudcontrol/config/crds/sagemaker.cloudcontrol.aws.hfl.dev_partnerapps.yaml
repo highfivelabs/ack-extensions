@@ -49,18 +49,13 @@ spec:
           spec:
             properties:
               appVersion:
-                description: The version of the PartnerApp.
                 maxLength: 64
                 minLength: 1
                 type: string
               applicationConfig:
-                description: A collection of configuration settings for the PartnerApp.
                 properties:
                   adminUsers:
-                    description: A list of users with administrator privileges for
-                      the PartnerApp.
                     items:
-                      description: A collection of AdminUsers for the PartnerApp
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -71,11 +66,9 @@ spec:
                     additionalProperties:
                       maxLength: 1024
                       type: string
-                    description: A list of arguments to pass to the PartnerApp.
                     type: object
                 type: object
               authType:
-                description: The Auth type of PartnerApp.
                 enum:
                 - IAM
                 type: string
@@ -84,18 +77,14 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               clientToken:
-                description: The client token for the PartnerApp.
                 maxLength: 36
                 minLength: 1
                 type: string
               enableAutoMinorVersionUpgrade:
-                description: Enables automatic minor version upgrades for the PartnerApp.
                 type: boolean
               enableIamSessionBasedIdentity:
-                description: Enables IAM Session based Identity for PartnerApp.
                 type: boolean
               executionRoleArn:
-                description: The execution role for the user.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -104,8 +93,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kmsKeyId:
-                description: The AWS KMS customer managed key used to encrypt the
-                  data associated with the PartnerApp.
                 maxLength: 2048
                 type: string
                 x-kubernetes-validations:
@@ -113,19 +100,14 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               maintenanceConfig:
-                description: A collection of settings that specify the maintenance
-                  schedule for the PartnerApp.
                 properties:
                   maintenanceWindowStart:
-                    description: The maintenance window start day and time for the
-                      PartnerApp.
                     maxLength: 9
                     type: string
                 required:
                 - maintenanceWindowStart
                 type: object
               name:
-                description: A name for the PartnerApp.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -134,7 +116,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A list of tags to apply to the PartnerApp.
                 items:
                   properties:
                     key:
@@ -153,12 +134,10 @@ spec:
                 minItems: 0
                 type: array
               tier:
-                description: The tier of the PartnerApp.
                 maxLength: 64
                 minLength: 1
                 type: string
               type:
-                description: The type of PartnerApp.
                 enum:
                 - lakera-guard
                 - comet
@@ -209,10 +188,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the created PartnerApp.
                 type: string
               baseUrl:
-                description: The AppServerUrl based on app and account-info.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -266,7 +243,6 @@ spec:
                   type: object
                 type: array
               currentVersionEolDate:
-                description: The end-of-life date for the current version of the PartnerApp.
                 type: string
             type: object
         required:

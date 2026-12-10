@@ -51,72 +51,47 @@ spec:
               accelerationSettings:
                 properties:
                   mode:
-                    description: Specify the conditions when the service will run
-                      your job with accelerated transcoding.
                     type: string
                 required:
                 - mode
                 type: object
               category:
-                description: Optional. A category for the job template you are creating.
                 type: string
               description:
-                description: Optional. A description of the job template you are creating.
                 type: string
               hopDestinations:
-                description: Optional. Configuration for a destination queue to which
-                  the job can hop once a customer-defined minimum wait time has passed.
                 items:
                   properties:
                     priority:
-                      description: Optional. A different relative priority for the
-                        job in the destination queue.
                       maximum: 50
                       minimum: -50
                       type: integer
                     queue:
-                      description: Optional. The destination queue for queue hopping.
                       type: string
                     waitMinutes:
-                      description: Required for queue hopping. Minimum wait time in
-                        minutes until the job can hop to the destination queue.
                       maximum: 4320
                       minimum: 1
                       type: integer
                   type: object
                 type: array
               name:
-                description: The name of the job template you are creating.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               priority:
-                description: Specify the relative priority for this job. In any given
-                  queue, the service begins processing the job with the highest value
-                  first. When more than one job has the same priority, the service
-                  begins processing the job that you submitted first.
                 maximum: 50
                 minimum: -50
                 type: integer
               queue:
-                description: Optional. The queue that jobs created from this template
-                  are assigned to. Specify the Amazon Resource Name (ARN) of the queue.
                 type: string
               settingsJson:
-                description: Specify, in JSON format, the transcoding job settings
-                  for this job template. This specification must conform to the AWS
-                  Elemental MediaConvert job validation.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               statusUpdateInterval:
-                description: Specify how often MediaConvert sends STATUS_UPDATE events
-                  to Amazon CloudWatch Events. Set the interval, in seconds, between
-                  status updates.
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
             required:
@@ -143,8 +118,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the job template, such
-                  as arn:aws:mediaconvert:us-west-2:123456789012:jobTemplates/my-job-template.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

@@ -47,19 +47,13 @@ spec:
           spec:
             properties:
               autoEnable:
-                description: Whether to automatically enable Security Hub in new member
-                  accounts when they join the organization.
                 type: boolean
               autoEnableStandards:
-                description: Whether to automatically enable Security Hub default
-                  standards in new member accounts when they join the organization.
                 enum:
                 - DEFAULT
                 - NONE
                 type: string
               configurationType:
-                description: Indicates whether the organization uses local or central
-                  configuration.
                 enum:
                 - CENTRAL
                 - LOCAL
@@ -135,20 +129,12 @@ spec:
                   type: object
                 type: array
               memberAccountLimitReached:
-                description: Whether the maximum number of allowed member accounts
-                  are already associated with the Security Hub administrator account.
                 type: boolean
               organizationConfigurationIdentifier:
-                description: The identifier of the OrganizationConfiguration being
-                  created and assigned as the unique identifier.
                 type: string
               status:
-                description: Describes whether central configuration could be enabled
-                  as the ConfigurationType for the organization.
                 type: string
               statusMessage:
-                description: Provides an explanation if the value of Status is equal
-                  to FAILED when ConfigurationType is equal to CENTRAL.
                 type: string
             type: object
         required:

@@ -1,64 +1,91 @@
 {
-  "typeName" : "AWS::ServiceCatalog::LaunchNotificationConstraint",
-  "description" : "Resource Type definition for AWS::ServiceCatalog::LaunchNotificationConstraint",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-servicecatalog/tree/main/aws-servicecatalog-launchnotificationconstraint",
-  "additionalProperties" : false,
-  "properties" : {
-    "Id" : {
-      "type" : "string",
-      "description" : "Unique identifier for the constraint"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/PortfolioId",
+    "/properties/ProductId"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "servicecatalog:CreateConstraint",
+        "servicecatalog:DescribeConstraint",
+        "sns:GetTopicAttributes"
+      ]
     },
-    "Description" : {
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "servicecatalog:DeleteConstraint"
+      ]
     },
-    "NotificationArns" : {
-      "type" : "array",
-      "uniqueItems" : false,
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "AcceptLanguage" : {
-      "type" : "string"
-    },
-    "PortfolioId" : {
-      "type" : "string"
-    },
-    "ProductId" : {
-      "type" : "string"
-    }
-  },
-  "required" : [ "NotificationArns", "PortfolioId", "ProductId" ],
-  "createOnlyProperties" : [ "/properties/PortfolioId", "/properties/ProductId" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "readOnlyProperties" : [ "/properties/Id" ],
-  "writeOnlyProperties" : [ "/properties/AcceptLanguage" ],
-  "tagging" : {
-    "taggable" : false
-  },
-  "handlers" : {
-    "read" : {
-      "permissions" : [ "servicecatalog:DescribeConstraint" ]
-    },
-    "create" : {
-      "permissions" : [ "servicecatalog:CreateConstraint", "servicecatalog:DescribeConstraint", "sns:GetTopicAttributes" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "PortfolioId" : {
-            "$ref" : "resource-schema.json#/properties/PortfolioId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "PortfolioId": {
+            "$ref": "resource-schema.json#/properties/PortfolioId"
           }
         },
-        "required" : [ "PortfolioId" ]
+        "required": [
+          "PortfolioId"
+        ]
       },
-      "permissions" : [ "servicecatalog:ListConstraintsForPortfolio" ]
+      "permissions": [
+        "servicecatalog:ListConstraintsForPortfolio"
+      ]
     },
-    "update" : {
-      "permissions" : [ "servicecatalog:UpdateConstraint", "servicecatalog:DescribeConstraint", "sns:GetTopicAttributes" ]
+    "read": {
+      "permissions": [
+        "servicecatalog:DescribeConstraint"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "servicecatalog:DeleteConstraint" ]
+    "update": {
+      "permissions": [
+        "servicecatalog:UpdateConstraint",
+        "servicecatalog:DescribeConstraint",
+        "sns:GetTopicAttributes"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "AcceptLanguage": {
+      "type": "string"
+    },
+    "Description": {
+      "type": "string"
+    },
+    "Id": {
+      "type": "string"
+    },
+    "NotificationArns": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "PortfolioId": {
+      "type": "string"
+    },
+    "ProductId": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Id"
+  ],
+  "required": [
+    "NotificationArns",
+    "PortfolioId",
+    "ProductId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-servicecatalog/tree/main/aws-servicecatalog-launchnotificationconstraint",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::ServiceCatalog::LaunchNotificationConstraint",
+  "writeOnlyProperties": [
+    "/properties/AcceptLanguage"
+  ]
 }

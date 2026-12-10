@@ -49,28 +49,18 @@ spec:
           spec:
             properties:
               businessOverview:
-                description: A business overview for the organizational profile used
-                  to improve recommendation quality.
                 maxLength: 512
                 type: string
               deletionProtection:
-                description: Whether deletion protection is enabled for the organizational
-                  profile. When enabled, the profile cannot be deleted until deletion
-                  protection is disabled.
                 type: boolean
               description:
-                description: A description of the organizational profile.
                 maxLength: 512
                 type: string
               displayName:
-                description: The human-readable display name of the organizational
-                  profile.
                 maxLength: 128
                 minLength: 3
                 type: string
               name:
-                description: The name of the organizational profile. Unique within
-                  the account and used as the last component of the ARN.
                 maxLength: 128
                 minLength: 3
                 type: string
@@ -79,10 +69,7 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               pillars:
-                description: The list of Well-Architected pillars to focus on.
                 items:
-                  description: A Well-Architected pillar the Agent Organizational
-                    Profile focuses on.
                   enum:
                   - COST_OPTIMIZATION
                   - SECURITY
@@ -94,19 +81,13 @@ spec:
                 minItems: 1
                 type: array
               tags:
-                description: Key-value pairs to associate with the Agent Organizational
-                  Profile.
                 items:
-                  description: A key-value pair to associate with the Agent Organizational
-                    Profile.
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -141,8 +122,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the Agent Organizational
-                  Profile.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -196,19 +175,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the organizational profile was created.
                 type: string
               createdBy:
-                description: The identifier of the system or user that created this
-                  organizational profile.
                 type: string
               lastModifiedAt:
-                description: The timestamp when the organizational profile was last
-                  modified.
                 type: string
               lastModifiedBy:
-                description: The identifier of the system or user that last modified
-                  this organizational profile.
                 type: string
             type: object
         required:

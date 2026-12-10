@@ -49,17 +49,14 @@ spec:
           spec:
             properties:
               active:
-                description: The TagOption active state.
                 type: boolean
               key:
-                description: The TagOption key.
                 type: string
                 x-kubernetes-validations:
                 - message: 'key is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               value:
-                description: The TagOption value.
                 type: string
                 x-kubernetes-validations:
                 - message: 'value is create-only (CloudFormation createOnlyProperties):
@@ -144,7 +141,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The TagOption identifier.
                 type: string
             type: object
         required:

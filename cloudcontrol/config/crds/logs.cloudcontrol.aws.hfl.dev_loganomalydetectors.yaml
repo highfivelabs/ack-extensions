@@ -49,15 +49,12 @@ spec:
           spec:
             properties:
               accountId:
-                description: Account ID for owner of detector
                 type: string
               anomalyVisibilityTime:
                 type: number
               detectorName:
-                description: Name of detector
                 type: string
               evaluationFrequency:
-                description: How often log group is evaluated
                 enum:
                 - FIVE_MIN
                 - TEN_MIN
@@ -68,12 +65,9 @@ spec:
               filterPattern:
                 type: string
               kmsKeyId:
-                description: The Amazon Resource Name (ARN) of the CMK to use when
-                  encrypting log data.
                 maxLength: 256
                 type: string
               logGroupArnList:
-                description: List of Arns for the given log group
                 items:
                   maxLength: 2048
                   minLength: 20
@@ -97,10 +91,8 @@ spec:
                 - region
                 type: object
               anomalyDetectorArn:
-                description: ARN of LogAnomalyDetector
                 type: string
               anomalyDetectorStatus:
-                description: Current status of detector.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -154,10 +146,8 @@ spec:
                   type: object
                 type: array
               creationTimeStamp:
-                description: When detector was created.
                 type: number
               lastModifiedTimeStamp:
-                description: When detector was lsat modified.
                 type: number
             type: object
         required:

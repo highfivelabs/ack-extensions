@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               registrationType:
-                description: The type of registration form to create.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -58,18 +57,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of tags (key and value pairs) to associate with
-                  the registration.
                 items:
                   properties:
                     key:
-                      description: The key identifier, or name, of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The string value associated with the key of the
-                        tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -154,20 +148,14 @@ spec:
                   type: object
                 type: array
               createdTimestamp:
-                description: The time when the registration was created, in UNIX epoch
-                  time format.
                 type: string
               currentVersionNumber:
-                description: The current version number of the registration.
                 type: integer
               registrationArn:
-                description: The Amazon Resource Name (ARN) for the registration.
                 type: string
               registrationId:
-                description: The unique identifier for the registration.
                 type: string
               registrationStatus:
-                description: The status of the registration.
                 type: string
             type: object
         required:

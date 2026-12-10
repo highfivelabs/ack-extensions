@@ -1,111 +1,150 @@
 {
-  "typeName" : "AWS::EC2::Snapshot",
-  "description" : "Creates a snapshot of an EBS volume and stores it in Amazon S3.",
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the snapshot."
+  "additionalIdentifiers": [
+    [
+      "/properties/SnapshotId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/VolumeId",
+    "/properties/Description"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ec2:CreateSnapshot",
+        "ec2:DescribeSnapshots",
+        "ec2:CreateTags"
+      ]
     },
-    "SnapshotId" : {
-      "type" : "string",
-      "description" : "The ID of the snapshot."
+    "delete": {
+      "permissions": [
+        "ec2:DeleteSnapshot",
+        "ec2:DescribeSnapshots"
+      ]
     },
-    "VolumeId" : {
-      "type" : "string",
-      "description" : "The ID of the Amazon EBS volume."
+    "list": {
+      "permissions": [
+        "ec2:DescribeSnapshots"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "description" : "A description for the snapshot."
+    "read": {
+      "permissions": [
+        "ec2:DescribeSnapshots"
+      ]
     },
-    "VolumeSize" : {
-      "type" : "integer",
-      "description" : "The size of the volume, in GiB."
+    "update": {
+      "permissions": [
+        "ec2:DescribeSnapshots",
+        "ec2:CreateTags",
+        "ec2:DeleteTags"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "Encrypted" : {
-      "type" : "boolean",
-      "description" : "Indicates whether the snapshot is encrypted."
+    "Description": {
+      "type": "string"
     },
-    "KmsKeyId" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the KMS key that was used to protect the volume encryption key for the parent volume."
+    "Encrypted": {
+      "type": "boolean"
     },
-    "OwnerId" : {
-      "type" : "string",
-      "description" : "The ID of the Amazon Web Services account that owns the EBS snapshot."
+    "KmsKeyId": {
+      "type": "string"
     },
-    "Progress" : {
-      "type" : "string",
-      "description" : "The progress of the snapshot, as a percentage."
+    "OwnerId": {
+      "type": "string"
     },
-    "StartTime" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The time stamp when the snapshot was initiated."
+    "Progress": {
+      "type": "string"
     },
-    "State" : {
-      "type" : "string",
-      "description" : "The snapshot state.",
-      "enum" : [ "pending", "completed", "error", "recoverable", "recovering" ]
+    "SnapshotId": {
+      "type": "string"
     },
-    "StorageTier" : {
-      "type" : "string",
-      "description" : "The storage tier in which the snapshot is stored.",
-      "enum" : [ "archive", "standard" ]
+    "StartTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Any tags assigned to the snapshot.",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "object",
-        "properties" : {
-          "Key" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 128
+    "State": {
+      "enum": [
+        "pending",
+        "completed",
+        "error",
+        "recoverable",
+        "recovering"
+      ],
+      "type": "string"
+    },
+    "StorageTier": {
+      "enum": [
+        "archive",
+        "standard"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "Key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
           },
-          "Value" : {
-            "type" : "string",
-            "minLength" : 0,
-            "maxLength" : 256
+          "Value": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
           }
         },
-        "required" : [ "Key", "Value" ],
-        "additionalProperties" : false
-      }
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "VolumeId": {
+      "type": "string"
+    },
+    "VolumeSize": {
+      "type": "integer"
     }
   },
-  "required" : [ "VolumeId" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/SnapshotId", "/properties/VolumeSize", "/properties/Encrypted", "/properties/KmsKeyId", "/properties/OwnerId", "/properties/Progress", "/properties/StartTime", "/properties/State", "/properties/StorageTier" ],
-  "createOnlyProperties" : [ "/properties/VolumeId", "/properties/Description" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/SnapshotId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : false,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ec2:CreateTags", "ec2:DeleteTags", "ec2:DescribeSnapshots" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/SnapshotId",
+    "/properties/VolumeSize",
+    "/properties/Encrypted",
+    "/properties/KmsKeyId",
+    "/properties/OwnerId",
+    "/properties/Progress",
+    "/properties/StartTime",
+    "/properties/State",
+    "/properties/StorageTier"
+  ],
+  "required": [
+    "VolumeId"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "ec2:CreateTags",
+      "ec2:DeleteTags",
+      "ec2:DescribeSnapshots"
+    ],
+    "tagOnCreate": false,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ec2:CreateSnapshot", "ec2:DescribeSnapshots", "ec2:CreateTags" ]
-    },
-    "read" : {
-      "permissions" : [ "ec2:DescribeSnapshots" ]
-    },
-    "update" : {
-      "permissions" : [ "ec2:DescribeSnapshots", "ec2:CreateTags", "ec2:DeleteTags" ]
-    },
-    "delete" : {
-      "permissions" : [ "ec2:DeleteSnapshot", "ec2:DescribeSnapshots" ]
-    },
-    "list" : {
-      "permissions" : [ "ec2:DescribeSnapshots" ]
-    }
-  }
+  "typeName": "AWS::EC2::Snapshot"
 }

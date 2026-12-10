@@ -1,455 +1,487 @@
 {
-  "typeName" : "AWS::LakeFormation::PrincipalPermissions",
-  "description" : "The ``AWS::LakeFormation::PrincipalPermissions`` resource represents the permissions that a principal has on a GLUDC resource (such as GLUlong databases or GLUlong tables). When you create a ``PrincipalPermissions`` resource, the permissions are granted via the LFlong``GrantPermissions`` API operation. When you delete a ``PrincipalPermissions`` resource, the permissions on principal-resource pair are revoked via the LFlong``RevokePermissions`` API operation.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "CatalogIdString" : {
-      "type" : "string",
-      "minLength" : 12,
-      "maxLength" : 255
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Catalog",
+    "/properties/Principal",
+    "/properties/Resource",
+    "/properties/Permissions",
+    "/properties/PermissionsWithGrantOption"
+  ],
+  "definitions": {
+    "CatalogIdString": {
+      "maxLength": 255,
+      "minLength": 12,
+      "type": "string"
     },
-    "PathString" : {
-      "type" : "string"
-    },
-    "ResourceArnString" : {
-      "type" : "string"
-    },
-    "NameString" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "IAMRoleArn" : {
-      "type" : "string",
-      "pattern" : "arn:*:iam::[0-9]*:role/.*"
-    },
-    "LFTag" : {
-      "type" : "object",
-      "properties" : {
-        "TagKey" : {
-          "$ref" : "#/definitions/LFTagKey",
-          "description" : "The key-name for the LF-tag."
-        },
-        "TagValues" : {
-          "$ref" : "#/definitions/TagValueList",
-          "description" : "A list of possible values of the corresponding ``TagKey`` of an LF-tag key-value pair."
+    "CatalogResource": {
+      "additionalProperties": false,
+      "properties": {
+        "Id": {
+          "$ref": "#/definitions/CatalogIdString"
         }
       },
-      "additionalProperties" : false,
-      "description" : "The LF-tag key and values attached to a resource."
+      "type": "object"
     },
-    "LFTagPair" : {
-      "type" : "object",
-      "properties" : {
-        "CatalogId" : {
-          "$ref" : "#/definitions/CatalogIdString"
-        },
-        "TagKey" : {
-          "$ref" : "#/definitions/LFTagKey"
-        },
-        "TagValues" : {
-          "$ref" : "#/definitions/TagValueList"
+    "ColumnNames": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/NameString"
+      },
+      "type": "array"
+    },
+    "ColumnWildcard": {
+      "additionalProperties": false,
+      "properties": {
+        "ExcludedColumnNames": {
+          "$ref": "#/definitions/ColumnNames"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "TagKey", "TagValues" ],
-      "description" : ""
+      "type": "object"
     },
-    "LFTagsList" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/LFTagPair"
-      }
-    },
-    "Expression" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/LFTag"
-      },
-      "minItems" : 1,
-      "maxItems" : 5
-    },
-    "DataLakePrincipalString" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "DataLakePrincipal" : {
-      "type" : "object",
-      "properties" : {
-        "DataLakePrincipalIdentifier" : {
-          "$ref" : "#/definitions/DataLakePrincipalString",
-          "description" : "An identifier for the LFlong principal."
+    "DataCellsFilterResource": {
+      "additionalProperties": false,
+      "properties": {
+        "DatabaseName": {
+          "$ref": "#/definitions/NameString"
+        },
+        "Name": {
+          "$ref": "#/definitions/NameString"
+        },
+        "TableCatalogId": {
+          "$ref": "#/definitions/CatalogIdString"
+        },
+        "TableName": {
+          "$ref": "#/definitions/NameString"
         }
       },
-      "additionalProperties" : false,
-      "description" : "The LFlong principal."
+      "required": [
+        "TableCatalogId",
+        "DatabaseName",
+        "TableName",
+        "Name"
+      ],
+      "type": "object"
     },
-    "ResourceType" : {
-      "type" : "string",
-      "enum" : [ "DATABASE", "TABLE" ]
-    },
-    "CatalogResource" : {
-      "type" : "object",
-      "properties" : {
-        "Id" : {
-          "$ref" : "#/definitions/CatalogIdString",
-          "description" : "An identifier for the catalog resource."
+    "DataLakePrincipal": {
+      "additionalProperties": false,
+      "properties": {
+        "DataLakePrincipalIdentifier": {
+          "$ref": "#/definitions/DataLakePrincipalString"
         }
       },
-      "additionalProperties" : false,
-      "description" : "A structure for the catalog object.\n  This is an object with no properties that effectively behaves as a true or false. A valid input for this property type in both yaml or json is null or ``{}``."
+      "type": "object"
     },
-    "DatabaseResource" : {
-      "type" : "object",
-      "properties" : {
-        "CatalogId" : {
-          "$ref" : "#/definitions/CatalogIdString",
-          "description" : "The identifier for the Data Catalog. By default, it is the account ID of the caller."
+    "DataLakePrincipalList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/DataLakePrincipal"
+      },
+      "type": "array"
+    },
+    "DataLakePrincipalString": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "DataLocationResource": {
+      "additionalProperties": false,
+      "properties": {
+        "CatalogId": {
+          "$ref": "#/definitions/CatalogIdString"
         },
-        "Name" : {
-          "$ref" : "#/definitions/NameString",
-          "description" : "The name of the database resource. Unique to the Data Catalog."
+        "ResourceArn": {
+          "$ref": "#/definitions/ResourceArnString"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "CatalogId", "Name" ],
-      "description" : "A structure for the database object."
+      "required": [
+        "CatalogId",
+        "ResourceArn"
+      ],
+      "type": "object"
     },
-    "TableWildcard" : {
-      "type" : "object",
-      "additionalProperties" : false
-    },
-    "TableResource" : {
-      "type" : "object",
-      "properties" : {
-        "CatalogId" : {
-          "$ref" : "#/definitions/CatalogIdString",
-          "description" : "The identifier for the Data Catalog. By default, it is the account ID of the caller."
+    "DatabaseResource": {
+      "additionalProperties": false,
+      "properties": {
+        "CatalogId": {
+          "$ref": "#/definitions/CatalogIdString"
         },
-        "DatabaseName" : {
-          "$ref" : "#/definitions/NameString",
-          "description" : "The name of the database for the table. Unique to a Data Catalog. A database is a set of associated table definitions organized into a logical group. You can Grant and Revoke database privileges to a principal."
-        },
-        "Name" : {
-          "$ref" : "#/definitions/NameString",
-          "description" : "The name of the table."
-        },
-        "TableWildcard" : {
-          "$ref" : "#/definitions/TableWildcard",
-          "description" : "A wildcard object representing every table under a database.\n At least one of ``TableResource$Name`` or ``TableResource$TableWildcard`` is required."
+        "Name": {
+          "$ref": "#/definitions/NameString"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "CatalogId", "DatabaseName" ],
-      "description" : "A structure for the table object. A table is a metadata definition that represents your data. You can Grant and Revoke table privileges to a principal."
+      "required": [
+        "CatalogId",
+        "Name"
+      ],
+      "type": "object"
     },
-    "ColumnNames" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/NameString"
-      }
+    "Expression": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/LFTag"
+      },
+      "maxItems": 5,
+      "minItems": 1,
+      "type": "array"
     },
-    "ColumnWildcard" : {
-      "type" : "object",
-      "properties" : {
-        "ExcludedColumnNames" : {
-          "$ref" : "#/definitions/ColumnNames",
-          "description" : "Excludes column names. Any column with this name will be excluded."
+    "IAMRoleArn": {
+      "pattern": "arn:*:iam::[0-9]*:role/.*",
+      "type": "string"
+    },
+    "LFTag": {
+      "additionalProperties": false,
+      "properties": {
+        "TagKey": {
+          "$ref": "#/definitions/LFTagKey"
+        },
+        "TagValues": {
+          "$ref": "#/definitions/TagValueList"
         }
       },
-      "additionalProperties" : false,
-      "description" : "A wildcard object, consisting of an optional list of excluded column names or indexes."
+      "type": "object"
     },
-    "TableWithColumnsResource" : {
-      "type" : "object",
-      "properties" : {
-        "CatalogId" : {
-          "$ref" : "#/definitions/CatalogIdString",
-          "description" : "The identifier for the GLUDC where the location is registered with LFlong."
+    "LFTagKey": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "LFTagKeyResource": {
+      "additionalProperties": false,
+      "properties": {
+        "CatalogId": {
+          "$ref": "#/definitions/CatalogIdString"
         },
-        "DatabaseName" : {
-          "$ref" : "#/definitions/NameString",
-          "description" : "The name of the database for the table with columns resource. Unique to the Data Catalog. A database is a set of associated table definitions organized into a logical group. You can Grant and Revoke database privileges to a principal."
+        "TagKey": {
+          "$ref": "#/definitions/NameString"
         },
-        "Name" : {
-          "$ref" : "#/definitions/NameString",
-          "description" : "The name of the table resource. A table is a metadata definition that represents your data. You can Grant and Revoke table privileges to a principal."
-        },
-        "ColumnNames" : {
-          "$ref" : "#/definitions/ColumnNames",
-          "description" : "The list of column names for the table. At least one of ``ColumnNames`` or ``ColumnWildcard`` is required."
-        },
-        "ColumnWildcard" : {
-          "$ref" : "#/definitions/ColumnWildcard",
-          "description" : "A wildcard specified by a ``ColumnWildcard`` object. At least one of ``ColumnNames`` or ``ColumnWildcard`` is required."
+        "TagValues": {
+          "$ref": "#/definitions/TagValueList"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "CatalogId", "DatabaseName", "Name" ],
-      "description" : "A structure for a table with columns object. This object is only used when granting a SELECT permission.\n This object must take a value for at least one of ``ColumnsNames``, ``ColumnsIndexes``, or ``ColumnsWildcard``."
+      "required": [
+        "CatalogId",
+        "TagKey",
+        "TagValues"
+      ],
+      "type": "object"
     },
-    "DataLocationResource" : {
-      "type" : "object",
-      "properties" : {
-        "CatalogId" : {
-          "$ref" : "#/definitions/CatalogIdString",
-          "description" : "The identifier for the GLUDC where the location is registered with LFlong."
+    "LFTagPair": {
+      "additionalProperties": false,
+      "properties": {
+        "CatalogId": {
+          "$ref": "#/definitions/CatalogIdString"
         },
-        "ResourceArn" : {
-          "$ref" : "#/definitions/ResourceArnString",
-          "description" : "The Amazon Resource Name (ARN) that uniquely identifies the data location resource."
+        "TagKey": {
+          "$ref": "#/definitions/LFTagKey"
+        },
+        "TagValues": {
+          "$ref": "#/definitions/TagValueList"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "CatalogId", "ResourceArn" ],
-      "description" : "A structure for a data location object where permissions are granted or revoked."
+      "required": [
+        "TagKey",
+        "TagValues"
+      ],
+      "type": "object"
     },
-    "DataCellsFilterResource" : {
-      "type" : "object",
-      "properties" : {
-        "TableCatalogId" : {
-          "$ref" : "#/definitions/CatalogIdString",
-          "description" : "The ID of the catalog to which the table belongs."
+    "LFTagPolicyResource": {
+      "additionalProperties": false,
+      "properties": {
+        "CatalogId": {
+          "$ref": "#/definitions/CatalogIdString"
         },
-        "DatabaseName" : {
-          "$ref" : "#/definitions/NameString",
-          "description" : "A database in the GLUDC."
+        "Expression": {
+          "$ref": "#/definitions/Expression"
         },
-        "TableName" : {
-          "$ref" : "#/definitions/NameString",
-          "description" : "The name of the table."
-        },
-        "Name" : {
-          "$ref" : "#/definitions/NameString",
-          "description" : "The name given by the user to the data filter cell."
+        "ResourceType": {
+          "$ref": "#/definitions/ResourceType"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "TableCatalogId", "DatabaseName", "TableName", "Name" ],
-      "description" : "A structure that describes certain columns on certain rows."
+      "required": [
+        "CatalogId",
+        "ResourceType",
+        "Expression"
+      ],
+      "type": "object"
     },
-    "LFTagKeyResource" : {
-      "type" : "object",
-      "properties" : {
-        "CatalogId" : {
-          "$ref" : "#/definitions/CatalogIdString",
-          "description" : "The identifier for the GLUDC where the location is registered with GLUDC."
+    "LFTagValue": {
+      "maxLength": 256,
+      "minLength": 0,
+      "type": "string"
+    },
+    "LFTagsList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/LFTagPair"
+      },
+      "type": "array"
+    },
+    "NameString": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "NullableBoolean": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "PathString": {
+      "type": "string"
+    },
+    "Permission": {
+      "enum": [
+        "ALL",
+        "SELECT",
+        "ALTER",
+        "DROP",
+        "DELETE",
+        "INSERT",
+        "DESCRIBE",
+        "CREATE_DATABASE",
+        "CREATE_TABLE",
+        "DATA_LOCATION_ACCESS",
+        "CREATE_LF_TAG",
+        "ASSOCIATE",
+        "GRANT_WITH_LF_TAG_EXPRESSION"
+      ],
+      "type": "string"
+    },
+    "PermissionList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Permission"
+      },
+      "type": "array"
+    },
+    "PrincipalPermissions": {
+      "additionalProperties": false,
+      "properties": {
+        "DataLakePrincipal": {
+          "$ref": "#/definitions/DataLakePrincipal"
         },
-        "TagKey" : {
-          "$ref" : "#/definitions/NameString",
-          "description" : "The key-name for the LF-tag."
-        },
-        "TagValues" : {
-          "$ref" : "#/definitions/TagValueList",
-          "description" : "A list of possible values for the corresponding ``TagKey`` of an LF-tag key-value pair."
+        "PermissionList": {
+          "$ref": "#/definitions/PermissionList"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "CatalogId", "TagKey", "TagValues" ],
-      "description" : "A structure containing an LF-tag key and values for a resource."
+      "type": "object"
     },
-    "LFTagPolicyResource" : {
-      "type" : "object",
-      "properties" : {
-        "CatalogId" : {
-          "$ref" : "#/definitions/CatalogIdString",
-          "description" : "The identifier for the GLUDC. The GLUDC is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your LFlong environment."
+    "PrincipalPermissionsList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/PrincipalPermissions"
+      },
+      "type": "array"
+    },
+    "PrincipalResourcePair": {
+      "additionalProperties": false,
+      "properties": {
+        "Principal": {
+          "$ref": "#/definitions/DataLakePrincipal"
         },
-        "ResourceType" : {
-          "$ref" : "#/definitions/ResourceType",
-          "description" : "The resource type for which the LF-tag policy applies."
-        },
-        "Expression" : {
-          "$ref" : "#/definitions/Expression",
-          "description" : "A list of LF-tag conditions that apply to the resource's LF-tag policy."
+        "Resource": {
+          "$ref": "#/definitions/Resource"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "CatalogId", "ResourceType", "Expression" ],
-      "description" : "A list of LF-tag conditions that define a resource's LF-tag policy.\n A structure that allows an admin to grant user permissions on certain conditions. For example, granting a role access to all columns that do not have the LF-tag 'PII' in tables that have the LF-tag 'Prod'."
+      "required": [
+        "Principal",
+        "Resource"
+      ],
+      "type": "object"
     },
-    "Resource" : {
-      "type" : "object",
-      "properties" : {
-        "Catalog" : {
-          "$ref" : "#/definitions/CatalogResource",
-          "description" : "The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your LFlong environment."
+    "Resource": {
+      "additionalProperties": false,
+      "properties": {
+        "Catalog": {
+          "$ref": "#/definitions/CatalogResource"
         },
-        "Database" : {
-          "$ref" : "#/definitions/DatabaseResource",
-          "description" : "The database for the resource. Unique to the Data Catalog. A database is a set of associated table definitions organized into a logical group. You can Grant and Revoke database permissions to a principal."
+        "DataCellsFilter": {
+          "$ref": "#/definitions/DataCellsFilterResource"
         },
-        "Table" : {
-          "$ref" : "#/definitions/TableResource",
-          "description" : "The table for the resource. A table is a metadata definition that represents your data. You can Grant and Revoke table privileges to a principal."
+        "DataLocation": {
+          "$ref": "#/definitions/DataLocationResource"
         },
-        "TableWithColumns" : {
-          "$ref" : "#/definitions/TableWithColumnsResource",
-          "description" : "The table with columns for the resource. A principal with permissions to this resource can select metadata from the columns of a table in the Data Catalog and the underlying data in Amazon S3."
+        "Database": {
+          "$ref": "#/definitions/DatabaseResource"
         },
-        "DataLocation" : {
-          "$ref" : "#/definitions/DataLocationResource",
-          "description" : "The location of an Amazon S3 path where permissions are granted or revoked."
+        "LFTag": {
+          "$ref": "#/definitions/LFTagKeyResource"
         },
-        "DataCellsFilter" : {
-          "$ref" : "#/definitions/DataCellsFilterResource",
-          "description" : "A data cell filter."
+        "LFTagPolicy": {
+          "$ref": "#/definitions/LFTagPolicyResource"
         },
-        "LFTag" : {
-          "$ref" : "#/definitions/LFTagKeyResource",
-          "description" : "The LF-tag key and values attached to a resource."
+        "Table": {
+          "$ref": "#/definitions/TableResource"
         },
-        "LFTagPolicy" : {
-          "$ref" : "#/definitions/LFTagPolicyResource",
-          "description" : "A list of LF-tag conditions that define a resource's LF-tag policy."
+        "TableWithColumns": {
+          "$ref": "#/definitions/TableWithColumnsResource"
         }
       },
-      "additionalProperties" : false,
-      "description" : "A structure for the resource."
+      "type": "object"
     },
-    "NullableBoolean" : {
-      "type" : [ "boolean", "null" ]
+    "ResourceArnString": {
+      "type": "string"
     },
-    "Permission" : {
-      "type" : "string",
-      "enum" : [ "ALL", "SELECT", "ALTER", "DROP", "DELETE", "INSERT", "DESCRIBE", "CREATE_DATABASE", "CREATE_TABLE", "DATA_LOCATION_ACCESS", "CREATE_LF_TAG", "ASSOCIATE", "GRANT_WITH_LF_TAG_EXPRESSION" ]
+    "ResourceType": {
+      "enum": [
+        "DATABASE",
+        "TABLE"
+      ],
+      "type": "string"
     },
-    "LFTagKey" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128
-    },
-    "LFTagValue" : {
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 256
-    },
-    "DataLakePrincipalList" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/DataLakePrincipal"
-      }
-    },
-    "PermissionList" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Permission"
-      }
-    },
-    "TagValueList" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/LFTagValue"
-      },
-      "minItems" : 1,
-      "maxItems" : 50
-    },
-    "PrincipalResourcePair" : {
-      "type" : "object",
-      "properties" : {
-        "Principal" : {
-          "$ref" : "#/definitions/DataLakePrincipal"
+    "TableResource": {
+      "additionalProperties": false,
+      "properties": {
+        "CatalogId": {
+          "$ref": "#/definitions/CatalogIdString"
         },
-        "Resource" : {
-          "$ref" : "#/definitions/Resource"
+        "DatabaseName": {
+          "$ref": "#/definitions/NameString"
+        },
+        "Name": {
+          "$ref": "#/definitions/NameString"
+        },
+        "TableWildcard": {
+          "$ref": "#/definitions/TableWildcard"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Principal", "Resource" ],
-      "description" : ""
+      "required": [
+        "CatalogId",
+        "DatabaseName"
+      ],
+      "type": "object"
     },
-    "PrincipalPermissions" : {
-      "type" : "object",
-      "properties" : {
-        "DataLakePrincipal" : {
-          "$ref" : "#/definitions/DataLakePrincipal"
+    "TableWildcard": {
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "TableWithColumnsResource": {
+      "additionalProperties": false,
+      "properties": {
+        "CatalogId": {
+          "$ref": "#/definitions/CatalogIdString"
         },
-        "PermissionList" : {
-          "$ref" : "#/definitions/PermissionList"
+        "ColumnNames": {
+          "$ref": "#/definitions/ColumnNames"
+        },
+        "ColumnWildcard": {
+          "$ref": "#/definitions/ColumnWildcard"
+        },
+        "DatabaseName": {
+          "$ref": "#/definitions/NameString"
+        },
+        "Name": {
+          "$ref": "#/definitions/NameString"
         }
       },
-      "additionalProperties" : false,
-      "description" : ""
+      "required": [
+        "CatalogId",
+        "DatabaseName",
+        "Name"
+      ],
+      "type": "object"
     },
-    "PrincipalPermissionsList" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/PrincipalPermissions"
-      }
+    "TagValueList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/LFTagValue"
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "type": "array"
     }
   },
-  "properties" : {
-    "Catalog" : {
-      "$ref" : "#/definitions/CatalogIdString",
-      "description" : "The identifier for the GLUDC. By default, the account ID. The GLUDC is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment."
+  "handlers": {
+    "create": {
+      "permissions": [
+        "lakeformation:GrantPermissions",
+        "lakeformation:ListPermissions",
+        "glue:GetTable",
+        "glue:GetDatabase"
+      ]
     },
-    "Principal" : {
-      "$ref" : "#/definitions/DataLakePrincipal",
-      "description" : "The principal to be granted a permission."
+    "delete": {
+      "permissions": [
+        "lakeformation:RevokePermissions",
+        "lakeformation:ListPermissions",
+        "glue:GetTable",
+        "glue:GetDatabase"
+      ]
     },
-    "Resource" : {
-      "$ref" : "#/definitions/Resource",
-      "description" : "The resource to be granted or revoked permissions."
-    },
-    "Permissions" : {
-      "$ref" : "#/definitions/PermissionList",
-      "description" : "The permissions granted or revoked."
-    },
-    "PermissionsWithGrantOption" : {
-      "$ref" : "#/definitions/PermissionList",
-      "description" : "Indicates the ability to grant permissions (as a subset of permissions granted)."
-    },
-    "PrincipalIdentifier" : {
-      "type" : "string",
-      "description" : ""
-    },
-    "ResourceIdentifier" : {
-      "type" : "string",
-      "description" : ""
-    }
-  },
-  "additionalProperties" : false,
-  "required" : [ "Principal", "Resource", "Permissions", "PermissionsWithGrantOption" ],
-  "createOnlyProperties" : [ "/properties/Catalog", "/properties/Principal", "/properties/Resource", "/properties/Permissions", "/properties/PermissionsWithGrantOption" ],
-  "readOnlyProperties" : [ "/properties/PrincipalIdentifier", "/properties/ResourceIdentifier" ],
-  "writeOnlyProperties" : [ "/properties/Catalog" ],
-  "replacementStrategy" : "delete_then_create",
-  "tagging" : {
-    "taggable" : false
-  },
-  "primaryIdentifier" : [ "/properties/PrincipalIdentifier", "/properties/ResourceIdentifier" ],
-  "propertyTransform" : {
-    "/properties/Permissions" : "Permissions=[] ? null : Permissions",
-    "/properties/PermissionsWithGrantOption" : "PermissionsWithGrantOption=[] ? null : PermissionsWithGrantOption"
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "lakeformation:GrantPermissions", "lakeformation:ListPermissions", "glue:GetTable", "glue:GetDatabase" ]
-    },
-    "read" : {
-      "permissions" : [ "lakeformation:ListPermissions", "glue:GetTable", "glue:GetDatabase" ]
-    },
-    "delete" : {
-      "permissions" : [ "lakeformation:RevokePermissions", "lakeformation:ListPermissions", "glue:GetTable", "glue:GetDatabase" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "Resource" : {
-            "$ref" : "resource-schema.json#/properties/Resource"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "Resource": {
+            "$ref": "resource-schema.json#/properties/Resource"
           }
         },
-        "required" : [ "Resource" ]
+        "required": [
+          "Resource"
+        ]
       },
-      "permissions" : [ "lakeformation:ListPermissions", "glue:GetTable", "glue:GetDatabase" ]
+      "permissions": [
+        "lakeformation:ListPermissions",
+        "glue:GetTable",
+        "glue:GetDatabase"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "lakeformation:ListPermissions",
+        "glue:GetTable",
+        "glue:GetDatabase"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/PrincipalIdentifier",
+    "/properties/ResourceIdentifier"
+  ],
+  "properties": {
+    "Catalog": {
+      "$ref": "#/definitions/CatalogIdString"
+    },
+    "Permissions": {
+      "$ref": "#/definitions/PermissionList"
+    },
+    "PermissionsWithGrantOption": {
+      "$ref": "#/definitions/PermissionList"
+    },
+    "Principal": {
+      "$ref": "#/definitions/DataLakePrincipal"
+    },
+    "PrincipalIdentifier": {
+      "type": "string"
+    },
+    "Resource": {
+      "$ref": "#/definitions/Resource"
+    },
+    "ResourceIdentifier": {
+      "type": "string"
+    }
+  },
+  "propertyTransform": {
+    "/properties/Permissions": "Permissions=[] ? null : Permissions",
+    "/properties/PermissionsWithGrantOption": "PermissionsWithGrantOption=[] ? null : PermissionsWithGrantOption"
+  },
+  "readOnlyProperties": [
+    "/properties/PrincipalIdentifier",
+    "/properties/ResourceIdentifier"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "Principal",
+    "Resource",
+    "Permissions",
+    "PermissionsWithGrantOption"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::LakeFormation::PrincipalPermissions",
+  "writeOnlyProperties": [
+    "/properties/Catalog"
+  ]
 }

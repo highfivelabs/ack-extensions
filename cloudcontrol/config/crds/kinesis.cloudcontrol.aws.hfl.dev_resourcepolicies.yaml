@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               resourceArn:
-                description: The ARN of the AWS Kinesis resource to which the policy
-                  applies.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -59,11 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               resourcePolicy:
-                description: A policy document containing permissions to add to the
-                  specified resource. In IAM, you must provide policy documents in
-                  JSON format. However, in CloudFormation you can provide the policy
-                  in JSON or YAML format because CloudFormation converts YAML to JSON
-                  before submitting it to IAM.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
             required:

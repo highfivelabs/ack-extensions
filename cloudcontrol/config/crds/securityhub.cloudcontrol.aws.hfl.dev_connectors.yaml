@@ -49,10 +49,8 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the connector.
                 type: string
               name:
-                description: The name of the connector.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
@@ -61,11 +59,8 @@ spec:
               provider:
                 properties:
                   azure:
-                    description: The configuration for connecting to an Azure environment.
                     properties:
                       awsConfigConnectorArn:
-                        description: The ARN of the multi-cloud configuration connector
-                          used to establish the connection to Azure.
                         type: string
                         x-kubernetes-validations:
                         - message: 'provider.azure.awsConfigConnectorArn is create-only
@@ -73,26 +68,19 @@ spec:
                             after the resource is made'
                           rule: self == oldSelf
                       azureRegions:
-                        description: The list of Azure regions to monitor.
                         items:
                           type: string
                         maxItems: 100
                         minItems: 1
                         type: array
                       scopeConfiguration:
-                        description: The scope configuration for an Azure connector,
-                          defining the tenant or subscription scope.
                         properties:
                           scopeType:
-                            description: The type of scope. Valid values are ``tenant``
-                              and ``subscription``.
                             enum:
                             - TENANT
                             - SUBSCRIPTION
                             type: string
                           scopeValues:
-                            description: The list of scope values, such as subscription
-                              IDs, when the scope type is ``subscription``.
                             items:
                               type: string
                             maxItems: 100
@@ -116,11 +104,9 @@ spec:
                 type: object
               tags:
                 additionalProperties:
-                  description: The value for the tag.
                   maxLength: 256
                   minLength: 0
                   type: string
-                description: A key-value pair to associate with a resource.
                 type: object
             required:
             - name
@@ -202,34 +188,25 @@ spec:
               connectorId:
                 type: string
               connectorStatus:
-                description: The status of the connector
                 type: string
               createdAt:
-                description: The timestamp formatted in ISO8601
                 type: string
               createdBy:
                 type: string
               enablementStatus:
-                description: The enablement status of the connector
                 type: string
               issues:
                 items:
-                  description: Represents a specific health issue detected for a connector.
                   properties:
                     code:
-                      description: The code identifying the type of health issue
                       type: string
                     message:
-                      description: A human-readable message that describes the health
-                        issue.
                       type: string
                   type: object
                 type: array
               lastCheckedAt:
-                description: The timestamp formatted in ISO8601
                 type: string
               lastUpdatedAt:
-                description: The timestamp formatted in ISO8601
                 type: string
               message:
                 type: string

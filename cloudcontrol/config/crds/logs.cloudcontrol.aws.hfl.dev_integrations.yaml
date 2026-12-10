@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               integrationName:
-                description: User provided identifier for integration, unique to the
-                  user account.
                 maxLength: 50
                 minLength: 1
                 type: string
@@ -58,7 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               integrationType:
-                description: The type of the Integration.
                 enum:
                 - OPENSEARCH
                 type: string
@@ -67,7 +64,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               resourceConfig:
-                description: OpenSearchResourceConfig for the given Integration
                 properties:
                   openSearchResourceConfig:
                     properties:
@@ -185,7 +181,6 @@ spec:
                   type: object
                 type: array
               integrationStatus:
-                description: Status of creation for the Integration and its resources
                 type: string
             type: object
         required:

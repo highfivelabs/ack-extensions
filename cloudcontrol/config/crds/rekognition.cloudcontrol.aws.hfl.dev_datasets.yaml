@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               datasetType:
-                description: The type of the dataset. Specify TRAIN to create a training
-                  dataset. Specify TEST to create a test dataset.
                 enum:
                 - TRAIN
                 - TEST
@@ -59,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               projectArn:
-                description: The ARN of the project to which the dataset belongs.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -68,17 +65,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -166,7 +159,6 @@ spec:
                   type: object
                 type: array
               datasetArn:
-                description: The ARN of the dataset.
                 type: string
             type: object
         required:

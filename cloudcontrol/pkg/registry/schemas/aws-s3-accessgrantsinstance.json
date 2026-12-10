@@ -1,82 +1,110 @@
 {
-  "typeName" : "AWS::S3::AccessGrantsInstance",
-  "description" : "The AWS::S3::AccessGrantsInstance resource is an Amazon S3 resource type that hosts Access Grants and their associated locations",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-s3",
-  "definitions" : {
-    "AccessGrantsInstanceArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the specified Access Grants instance.",
-      "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "AccessGrantsInstanceArn": {
+      "type": "string"
     },
-    "IdentityCenterArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the specified AWS Identity Center.",
-      "type" : "string"
+    "IdentityCenterArn": {
+      "type": "string"
     },
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "AccessGrantsInstanceArn" : {
-      "$ref" : "#/definitions/AccessGrantsInstanceArn",
-      "description" : "The Amazon Resource Name (ARN) of the specified Access Grants instance.",
-      "examples" : [ "arn:aws:s3:us-east-2:479290226168:access-grants/default" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "s3:CreateAccessGrantsInstance",
+        "s3:AssociateAccessGrantsIdentityCenter",
+        "s3:TagResource"
+      ]
     },
-    "IdentityCenterArn" : {
-      "$ref" : "#/definitions/IdentityCenterArn",
-      "description" : "The Amazon Resource Name (ARN) of the specified AWS Identity Center.",
-      "examples" : [ "arn:aws:sso:::instance/ssoins-6987e6a2fc43873b" ]
+    "delete": {
+      "permissions": [
+        "s3:GetAccessGrantsInstance",
+        "s3:DeleteAccessGrantsInstance",
+        "s3:DissociateAccessGrantsIdentityCenter"
+      ]
     },
-    "AccessGrantsInstanceId" : {
-      "type" : "string",
-      "description" : "A unique identifier for the specified access grants instance."
+    "list": {
+      "permissions": [
+        "s3:ListAccessGrantsInstances"
+      ]
     },
-    "Tags" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "uniqueItems" : true,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "read": {
+      "permissions": [
+        "s3:GetAccessGrantsInstance",
+        "s3:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "s3:TagResource",
+        "s3:UntagResource"
+      ]
     }
   },
-  "required" : [ ],
-  "readOnlyProperties" : [ "/properties/AccessGrantsInstanceArn", "/properties/AccessGrantsInstanceId" ],
-  "createOnlyProperties" : [ "/properties/Tags" ],
-  "primaryIdentifier" : [ "/properties/AccessGrantsInstanceArn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "s3:UntagResource", "s3:TagResource", "s3:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "s3:CreateAccessGrantsInstance", "s3:AssociateAccessGrantsIdentityCenter", "s3:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/AccessGrantsInstanceArn"
+  ],
+  "properties": {
+    "AccessGrantsInstanceArn": {
+      "$ref": "#/definitions/AccessGrantsInstanceArn",
+      "examples": [
+        "arn:aws:s3:us-east-2:479290226168:access-grants/default"
+      ]
     },
-    "read" : {
-      "permissions" : [ "s3:GetAccessGrantsInstance", "s3:ListTagsForResource" ]
+    "AccessGrantsInstanceId": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "s3:GetAccessGrantsInstance", "s3:DeleteAccessGrantsInstance", "s3:DissociateAccessGrantsIdentityCenter" ]
+    "IdentityCenterArn": {
+      "$ref": "#/definitions/IdentityCenterArn",
+      "examples": [
+        "arn:aws:sso:::instance/ssoins-6987e6a2fc43873b"
+      ]
     },
-    "update" : {
-      "permissions" : [ "s3:TagResource", "s3:UntagResource" ]
-    },
-    "list" : {
-      "permissions" : [ "s3:ListAccessGrantsInstances" ]
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/AccessGrantsInstanceArn",
+    "/properties/AccessGrantsInstanceId"
+  ],
+  "required": [],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-s3",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "s3:UntagResource",
+      "s3:TagResource",
+      "s3:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::S3::AccessGrantsInstance"
 }

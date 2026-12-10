@@ -49,45 +49,26 @@ spec:
           spec:
             properties:
               description:
-                description: A description for the AWS Verified Access group.
                 type: string
               policyDocument:
-                description: The AWS Verified Access policy document.
                 type: string
               policyEnabled:
-                description: The status of the Verified Access policy.
                 type: boolean
               sseSpecification:
-                description: The configuration options for customer provided KMS encryption.
                 properties:
                   customerManagedKeyEnabled:
-                    description: Whether to encrypt the policy with the provided key
-                      or disable encryption
                     type: boolean
                   kmsKeyArn:
-                    description: KMS Key Arn used to encrypt the group policy
                     type: string
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -97,7 +78,6 @@ spec:
                   type: object
                 type: array
               verifiedAccessInstanceId:
-                description: The ID of the AWS Verified Access instance.
                 type: string
               verifiedAccessInstanceRef:
                 description: 'A reference to a VerifiedAccessInstance (ec2.cloudcontrol.aws.hfl.dev)
@@ -192,19 +172,14 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: Time this Verified Access Group was created.
                 type: string
               lastUpdatedTime:
-                description: Time this Verified Access Group was last updated.
                 type: string
               owner:
-                description: The AWS account number that owns the group.
                 type: string
               verifiedAccessGroupArn:
-                description: The ARN of the Verified Access group.
                 type: string
               verifiedAccessGroupId:
-                description: The ID of the AWS Verified Access group.
                 type: string
             type: object
         required:

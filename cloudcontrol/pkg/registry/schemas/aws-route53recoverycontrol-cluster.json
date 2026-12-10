@@ -1,111 +1,146 @@
 {
-  "typeName" : "AWS::Route53RecoveryControl::Cluster",
-  "description" : "AWS Route53 Recovery Control Cluster resource schema",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-route53-recovery-control.git",
-  "definitions" : {
-    "ClusterEndpoint" : {
-      "type" : "object",
-      "properties" : {
-        "Endpoint" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "ClusterEndpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "Endpoint": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Region" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 32
+        "Region": {
+          "maxLength": 32,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ],
-      "additionalProperties" : false
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "Name of a Cluster. You can use any non-white space character in the name",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 64
+  "handlers": {
+    "create": {
+      "permissions": [
+        "route53-recovery-control-config:CreateCluster",
+        "route53-recovery-control-config:DescribeCluster",
+        "route53-recovery-control-config:ListTagsForResource",
+        "route53-recovery-control-config:TagResource"
+      ]
     },
-    "ClusterArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the cluster.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 2048,
-      "pattern" : "^[A-Za-z0-9:\\/_-]*$"
+    "delete": {
+      "permissions": [
+        "route53-recovery-control-config:DescribeCluster",
+        "route53-recovery-control-config:DeleteCluster"
+      ]
     },
-    "Status" : {
-      "description" : "Deployment status of a resource. Status can be one of the following: PENDING, DEPLOYED, PENDING_DELETION.",
-      "type" : "string",
-      "enum" : [ "PENDING", "DEPLOYED", "PENDING_DELETION" ]
+    "list": {
+      "permissions": [
+        "route53-recovery-control-config:ListClusters"
+      ]
     },
-    "ClusterEndpoints" : {
-      "description" : "Endpoints for the cluster.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ClusterEndpoint"
+    "read": {
+      "permissions": [
+        "route53-recovery-control-config:DescribeCluster",
+        "route53-recovery-control-config:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "route53-recovery-control-config:DescribeCluster",
+        "route53-recovery-control-config:ListTagsForResource",
+        "route53-recovery-control-config:UpdateCluster"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ClusterArn"
+  ],
+  "properties": {
+    "ClusterArn": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9:\\/_-]*$",
+      "type": "string"
+    },
+    "ClusterEndpoints": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/ClusterEndpoint"
       },
-      "insertionOrder" : false
+      "type": "array"
     },
-    "Tags" : {
-      "description" : "A collection of tags associated with a resource",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag",
-        "maxItems" : 20
+    "Name": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
+    },
+    "NetworkType": {
+      "enum": [
+        "IPV4",
+        "DUALSTACK"
+      ],
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "PENDING",
+        "DEPLOYED",
+        "PENDING_DELETION"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag",
+        "maxItems": 20
       },
-      "insertionOrder" : false
-    },
-    "NetworkType" : {
-      "description" : "Cluster supports IPv4 endpoints and Dual-stack IPv4 and IPv6 endpoints. NetworkType can be IPV4 or DUALSTACK.",
-      "type" : "string",
-      "enum" : [ "IPV4", "DUALSTACK" ]
+      "type": "array"
     }
   },
-  "required" : [ "Name" ],
-  "additionalProperties" : false,
-  "createOnlyProperties" : [ "/properties/Name", "/properties/Tags" ],
-  "readOnlyProperties" : [ "/properties/ClusterArn", "/properties/ClusterEndpoints", "/properties/Status" ],
-  "primaryIdentifier" : [ "/properties/ClusterArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "route53-recovery-control-config:CreateCluster", "route53-recovery-control-config:DescribeCluster", "route53-recovery-control-config:ListTagsForResource", "route53-recovery-control-config:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "route53-recovery-control-config:DescribeCluster", "route53-recovery-control-config:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "route53-recovery-control-config:DescribeCluster", "route53-recovery-control-config:DeleteCluster" ]
-    },
-    "update" : {
-      "permissions" : [ "route53-recovery-control-config:DescribeCluster", "route53-recovery-control-config:ListTagsForResource", "route53-recovery-control-config:UpdateCluster" ]
-    },
-    "list" : {
-      "permissions" : [ "route53-recovery-control-config:ListClusters" ]
-    }
+  "readOnlyProperties": [
+    "/properties/ClusterArn",
+    "/properties/ClusterEndpoints",
+    "/properties/Status"
+  ],
+  "required": [
+    "Name"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-route53-recovery-control.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "route53-recovery-control-config:TagResource",
+      "route53-recovery-control-config:UntagResource",
+      "route53-recovery-control-config:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "tagProperty" : "/properties/Tags",
-    "cloudFormationSystemTags" : false,
-    "permissions" : [ "route53-recovery-control-config:TagResource", "route53-recovery-control-config:UntagResource", "route53-recovery-control-config:ListTagsForResource" ]
-  }
+  "typeName": "AWS::Route53RecoveryControl::Cluster"
 }

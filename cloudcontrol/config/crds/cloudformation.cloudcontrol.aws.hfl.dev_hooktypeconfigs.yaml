@@ -49,12 +49,8 @@ spec:
           spec:
             properties:
               configuration:
-                description: The configuration data for the extension, in this account
-                  and region.
                 type: string
               configurationAlias:
-                description: An alias by which to refer to this extension configuration
-                  data.
                 enum:
                 - default
                 type: string
@@ -63,14 +59,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               typeArn:
-                description: The Amazon Resource Name (ARN) of the type without version
-                  number.
                 type: string
               typeName:
-                description: |-
-                  The name of the type being registered.
-
-                  We recommend that type names adhere to the following pattern: company_or_organization::service::type.
                 type: string
             type: object
             x-kubernetes-validations:
@@ -145,8 +135,6 @@ spec:
                   type: object
                 type: array
               configurationArn:
-                description: The Amazon Resource Name (ARN) for the configuration
-                  data, in this account and region.
                 type: string
             type: object
         required:

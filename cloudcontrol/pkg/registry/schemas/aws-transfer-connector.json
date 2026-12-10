@@ -1,320 +1,368 @@
 {
-  "typeName" : "AWS::Transfer::Connector",
-  "description" : "Resource Type definition for AWS::Transfer::Connector",
-  "definitions" : {
-    "Tag" : {
-      "description" : "Creates a key-value pair for a specific resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The name assigned to the tag that you create.",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "Value" : {
-          "type" : "string",
-          "description" : "Contains one or more values that you assigned to the key name you create.",
-          "minLength" : 0,
-          "maxLength" : 256
-        }
-      },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
-    },
-    "ServerId" : {
-      "description" : "A unique identifier for the server.",
-      "type" : "string",
-      "pattern" : "^s-([0-9a-f]{17})$",
-      "minLength" : 19,
-      "maxLength" : 19
-    },
-    "SftpConnectorTrustedHostKey" : {
-      "description" : "The public host key for the external server to which you are connecting.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 2048
-    },
-    "ConnectorEgressType" : {
-      "type" : "string",
-      "enum" : [ "SERVICE_MANAGED", "VPC_LATTICE" ]
-    },
-    "ConnectorVpcLatticeEgressConfig" : {
-      "type" : "object",
-      "properties" : {
-        "ResourceConfigurationArn" : {
-          "type" : "string",
-          "description" : "ARN of the VPC Lattice resource configuration",
-          "minLength" : 1,
-          "maxLength" : 2048,
-          "pattern" : "^arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:resourceconfiguration/rcfg-[0-9a-z]{17}$"
-        },
-        "PortNumber" : {
-          "type" : "integer",
-          "description" : "Port to connect to on the target VPC Lattice resource",
-          "minimum" : 1,
-          "maximum" : 65535
-        }
-      },
-      "required" : [ "ResourceConfigurationArn" ],
-      "additionalProperties" : false
-    },
-    "ConnectorEgressConfig" : {
-      "type" : "object",
-      "properties" : {
-        "VpcLattice" : {
-          "$ref" : "#/definitions/ConnectorVpcLatticeEgressConfig"
-        }
-      },
-      "required" : [ "VpcLattice" ],
-      "additionalProperties" : false
-    },
-    "ConnectorStatus" : {
-      "type" : "string",
-      "enum" : [ "ACTIVE", "PENDING", "ERRORED" ]
-    },
-    "ConnectorAsyncMdnConfig" : {
-      "type" : "object",
-      "properties" : {
-        "Url" : {
-          "type" : "string",
-          "description" : "URL of the server to receive the MDN response on"
-        },
-        "ServerIds" : {
-          "type" : "array",
-          "minItems" : 1,
-          "maxItems" : 10,
-          "uniqueItems" : true,
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/ServerId"
-          }
-        }
-      },
-      "required" : [ "Url", "ServerIds" ],
-      "additionalProperties" : false
-    },
-    "IpAddressType" : {
-      "type" : "string",
-      "description" : "IP address type for Connector",
-      "enum" : [ "IPV4", "DUALSTACK" ]
-    }
-  },
-  "properties" : {
-    "AccessRole" : {
-      "description" : "Specifies the access role for the connector.",
-      "type" : "string",
-      "pattern" : "arn:.*role/.*",
-      "minLength" : 20,
-      "maxLength" : 2048
-    },
-    "As2Config" : {
-      "description" : "Configuration for an AS2 connector.",
-      "type" : "object",
-      "properties" : {
-        "LocalProfileId" : {
-          "type" : "string",
-          "description" : "A unique identifier for the local profile.",
-          "pattern" : "^p-([0-9a-f]{17})$",
-          "minLength" : 19,
-          "maxLength" : 19
-        },
-        "PartnerProfileId" : {
-          "type" : "string",
-          "description" : "A unique identifier for the partner profile.",
-          "pattern" : "^p-([0-9a-f]{17})$",
-          "minLength" : 19,
-          "maxLength" : 19
-        },
-        "MessageSubject" : {
-          "type" : "string",
-          "description" : "The message subject for this AS2 connector configuration.",
-          "pattern" : "^[\\u0020-\\u007E\\t]+$",
-          "minLength" : 1,
-          "maxLength" : 1024
-        },
-        "Compression" : {
-          "type" : "string",
-          "description" : "Compression setting for this AS2 connector configuration.",
-          "enum" : [ "ZLIB", "DISABLED" ]
-        },
-        "EncryptionAlgorithm" : {
-          "type" : "string",
-          "description" : "Encryption algorithm for this AS2 connector configuration.",
-          "enum" : [ "AES128_CBC", "AES192_CBC", "AES256_CBC", "NONE", "DES_EDE3_CBC" ]
-        },
-        "SigningAlgorithm" : {
-          "type" : "string",
-          "description" : "Signing algorithm for this AS2 connector configuration.",
-          "enum" : [ "SHA256", "SHA384", "SHA512", "SHA1", "NONE" ]
-        },
-        "MdnSigningAlgorithm" : {
-          "type" : "string",
-          "description" : "MDN Signing algorithm for this AS2 connector configuration.",
-          "enum" : [ "SHA256", "SHA384", "SHA512", "SHA1", "NONE", "DEFAULT" ]
-        },
-        "MdnResponse" : {
-          "type" : "string",
-          "description" : "MDN Response setting for this AS2 connector configuration.",
-          "enum" : [ "SYNC", "ASYNC", "NONE" ]
-        },
-        "BasicAuthSecretId" : {
-          "type" : "string",
-          "description" : "ARN or name of the secret in AWS Secrets Manager which contains the credentials for Basic authentication. If empty, Basic authentication is disabled for the AS2 connector",
-          "minLength" : 0,
-          "maxLength" : 2048
-        },
-        "PreserveContentType" : {
-          "description" : "Specifies whether to use the AWS S3 object content-type as the content-type for the AS2 message.",
-          "type" : "string",
-          "enum" : [ "ENABLED", "DISABLED" ]
-        },
-        "AsyncMdnConfig" : {
-          "description" : "Configuration for an AS2 connector with ASYNC MDN Response",
-          "$ref" : "#/definitions/ConnectorAsyncMdnConfig"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "EgressType" : {
-      "description" : "Specifies the egress type for the connector.",
-      "$ref" : "#/definitions/ConnectorEgressType"
-    },
-    "EgressConfig" : {
-      "description" : "Egress configuration for the connector.",
-      "$ref" : "#/definitions/ConnectorEgressConfig"
-    },
-    "Status" : {
-      "$ref" : "#/definitions/ConnectorStatus"
-    },
-    "SftpConfig" : {
-      "description" : "Configuration for an SFTP connector.",
-      "type" : "object",
-      "properties" : {
-        "UserSecretId" : {
-          "type" : "string",
-          "description" : "ARN or name of the secret in AWS Secrets Manager which contains the SFTP user's private keys or passwords.",
-          "minLength" : 1,
-          "maxLength" : 2048
-        },
-        "TrustedHostKeys" : {
-          "description" : "List of public host keys, for the external server to which you are connecting.",
-          "type" : "array",
-          "maxItems" : 10,
-          "uniqueItems" : false,
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/SftpConnectorTrustedHostKey"
-          }
-        },
-        "MaxConcurrentConnections" : {
-          "description" : "Specifies the number of active connections that your connector can establish with the remote server at the same time.",
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 5,
-          "default" : 1
-        },
-        "OrderedUserSecretVersionStages" : {
-          "description" : "Specifies the order in which the connector attempts to use secret versions during authentication. This enables fallback to alternative credentials if the primary version fails.",
-          "type" : "array",
-          "uniqueItems" : true,
-          "insertionOrder" : true,
-          "items" : {
-            "type" : "string"
+  "additionalProperties": false,
+  "definitions": {
+    "ConnectorAsyncMdnConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "ServerIds": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/ServerId"
           },
-          "minItems" : 1,
-          "maxItems" : 2
+          "maxItems": 10,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "Url": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Url",
+        "ServerIds"
+      ],
+      "type": "object"
     },
-    "Arn" : {
-      "description" : "Specifies the unique Amazon Resource Name (ARN) for the connector.",
-      "type" : "string",
-      "pattern" : "arn:.*",
-      "minLength" : 20,
-      "maxLength" : 1600
+    "ConnectorEgressConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "VpcLattice": {
+          "$ref": "#/definitions/ConnectorVpcLatticeEgressConfig"
+        }
+      },
+      "required": [
+        "VpcLattice"
+      ],
+      "type": "object"
     },
-    "ConnectorId" : {
-      "description" : "A unique identifier for the connector.",
-      "type" : "string",
-      "pattern" : "^c-([0-9a-f]{17})$",
-      "minLength" : 19,
-      "maxLength" : 19
+    "ConnectorEgressType": {
+      "enum": [
+        "SERVICE_MANAGED",
+        "VPC_LATTICE"
+      ],
+      "type": "string"
     },
-    "LoggingRole" : {
-      "description" : "Specifies the logging role for the connector.",
-      "type" : "string",
-      "pattern" : "arn:.*role/.*",
-      "minLength" : 20,
-      "maxLength" : 2048
+    "ConnectorStatus": {
+      "enum": [
+        "ACTIVE",
+        "PENDING",
+        "ERRORED"
+      ],
+      "type": "string"
     },
-    "ServiceManagedEgressIpAddresses" : {
-      "description" : "The list of egress IP addresses of this connector. These IP addresses are assigned automatically when you create the connector.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string",
-        "pattern" : "^\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}$"
-      }
+    "ConnectorVpcLatticeEgressConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "PortNumber": {
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "ResourceConfigurationArn": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "^arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:resourceconfiguration/rcfg-[0-9a-z]{17}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ResourceConfigurationArn"
+      ],
+      "type": "object"
     },
-    "Tags" : {
-      "description" : "Key-value pairs that can be used to group and search for connectors. Tags are metadata attached to connectors for any purpose.",
-      "type" : "array",
-      "maxItems" : 50,
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "IpAddressType": {
+      "enum": [
+        "IPV4",
+        "DUALSTACK"
+      ],
+      "type": "string"
     },
-    "Url" : {
-      "description" : "URL for Connector",
-      "type" : "string",
-      "maxLength" : 255
+    "ServerId": {
+      "maxLength": 19,
+      "minLength": 19,
+      "pattern": "^s-([0-9a-f]{17})$",
+      "type": "string"
     },
-    "SecurityPolicyName" : {
-      "description" : "Security policy for SFTP Connector",
-      "type" : "string",
-      "pattern" : "TransferSFTPConnectorSecurityPolicy-[A-Za-z0-9-]+",
-      "maxLength" : 50
+    "SftpConnectorTrustedHostKey": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "type": "string"
     },
-    "ErrorMessage" : {
-      "description" : "Detailed error message when Connector in ERRORED status",
-      "type" : "string",
-      "maxLength" : 2048
-    },
-    "IpAddressType" : {
-      "$ref" : "#/definitions/IpAddressType"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "AccessRole" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/ConnectorId", "/properties/ServiceManagedEgressIpAddresses", "/properties/Status", "/properties/ErrorMessage" ],
-  "primaryIdentifier" : [ "/properties/ConnectorId" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "transfer:ListTagsForResource", "transfer:UnTagResource", "transfer:TagResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "transfer:CreateConnector", "transfer:DescribeConnector", "transfer:TagResource", "iam:PassRole", "vpc-lattice:CreateServiceNetworkResourceAssociation", "vpc-lattice:GetResourceConfiguration", "vpc-lattice:AssociateViaAWSService" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "transfer:CreateConnector",
+        "transfer:DescribeConnector",
+        "transfer:TagResource",
+        "iam:PassRole",
+        "vpc-lattice:CreateServiceNetworkResourceAssociation",
+        "vpc-lattice:GetResourceConfiguration",
+        "vpc-lattice:AssociateViaAWSService"
+      ]
     },
-    "read" : {
-      "permissions" : [ "transfer:DescribeConnector" ]
+    "delete": {
+      "permissions": [
+        "transfer:DeleteConnector"
+      ]
     },
-    "update" : {
-      "permissions" : [ "transfer:UpdateConnector", "transfer:DescribeConnector", "transfer:UnTagResource", "transfer:TagResource", "iam:PassRole", "vpc-lattice:CreateServiceNetworkResourceAssociation", "vpc-lattice:GetResourceConfiguration", "vpc-lattice:AssociateViaAWSService" ]
+    "list": {
+      "permissions": [
+        "transfer:ListConnectors"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "transfer:DeleteConnector" ]
+    "read": {
+      "permissions": [
+        "transfer:DescribeConnector"
+      ]
     },
-    "list" : {
-      "permissions" : [ "transfer:ListConnectors" ]
+    "update": {
+      "permissions": [
+        "transfer:UpdateConnector",
+        "transfer:DescribeConnector",
+        "transfer:UnTagResource",
+        "transfer:TagResource",
+        "iam:PassRole",
+        "vpc-lattice:CreateServiceNetworkResourceAssociation",
+        "vpc-lattice:GetResourceConfiguration",
+        "vpc-lattice:AssociateViaAWSService"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/ConnectorId"
+  ],
+  "properties": {
+    "AccessRole": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "arn:.*role/.*",
+      "type": "string"
+    },
+    "Arn": {
+      "maxLength": 1600,
+      "minLength": 20,
+      "pattern": "arn:.*",
+      "type": "string"
+    },
+    "As2Config": {
+      "additionalProperties": false,
+      "properties": {
+        "AsyncMdnConfig": {
+          "$ref": "#/definitions/ConnectorAsyncMdnConfig"
+        },
+        "BasicAuthSecretId": {
+          "maxLength": 2048,
+          "minLength": 0,
+          "type": "string"
+        },
+        "Compression": {
+          "enum": [
+            "ZLIB",
+            "DISABLED"
+          ],
+          "type": "string"
+        },
+        "EncryptionAlgorithm": {
+          "enum": [
+            "AES128_CBC",
+            "AES192_CBC",
+            "AES256_CBC",
+            "NONE",
+            "DES_EDE3_CBC"
+          ],
+          "type": "string"
+        },
+        "LocalProfileId": {
+          "maxLength": 19,
+          "minLength": 19,
+          "pattern": "^p-([0-9a-f]{17})$",
+          "type": "string"
+        },
+        "MdnResponse": {
+          "enum": [
+            "SYNC",
+            "ASYNC",
+            "NONE"
+          ],
+          "type": "string"
+        },
+        "MdnSigningAlgorithm": {
+          "enum": [
+            "SHA256",
+            "SHA384",
+            "SHA512",
+            "SHA1",
+            "NONE",
+            "DEFAULT"
+          ],
+          "type": "string"
+        },
+        "MessageSubject": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "pattern": "^[\\u0020-\\u007E\\t]+$",
+          "type": "string"
+        },
+        "PartnerProfileId": {
+          "maxLength": 19,
+          "minLength": 19,
+          "pattern": "^p-([0-9a-f]{17})$",
+          "type": "string"
+        },
+        "PreserveContentType": {
+          "enum": [
+            "ENABLED",
+            "DISABLED"
+          ],
+          "type": "string"
+        },
+        "SigningAlgorithm": {
+          "enum": [
+            "SHA256",
+            "SHA384",
+            "SHA512",
+            "SHA1",
+            "NONE"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ConnectorId": {
+      "maxLength": 19,
+      "minLength": 19,
+      "pattern": "^c-([0-9a-f]{17})$",
+      "type": "string"
+    },
+    "EgressConfig": {
+      "$ref": "#/definitions/ConnectorEgressConfig"
+    },
+    "EgressType": {
+      "$ref": "#/definitions/ConnectorEgressType"
+    },
+    "ErrorMessage": {
+      "maxLength": 2048,
+      "type": "string"
+    },
+    "IpAddressType": {
+      "$ref": "#/definitions/IpAddressType"
+    },
+    "LoggingRole": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "arn:.*role/.*",
+      "type": "string"
+    },
+    "SecurityPolicyName": {
+      "maxLength": 50,
+      "pattern": "TransferSFTPConnectorSecurityPolicy-[A-Za-z0-9-]+",
+      "type": "string"
+    },
+    "ServiceManagedEgressIpAddresses": {
+      "insertionOrder": false,
+      "items": {
+        "pattern": "^\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "SftpConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "MaxConcurrentConnections": {
+          "default": 1,
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "OrderedUserSecretVersionStages": {
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "TrustedHostKeys": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/SftpConnectorTrustedHostKey"
+          },
+          "maxItems": 10,
+          "type": "array",
+          "uniqueItems": false
+        },
+        "UserSecretId": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Status": {
+      "$ref": "#/definitions/ConnectorStatus"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Url": {
+      "maxLength": 255,
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/ConnectorId",
+    "/properties/ServiceManagedEgressIpAddresses",
+    "/properties/Status",
+    "/properties/ErrorMessage"
+  ],
+  "required": [
+    "AccessRole"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "transfer:ListTagsForResource",
+      "transfer:UnTagResource",
+      "transfer:TagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Transfer::Connector"
 }

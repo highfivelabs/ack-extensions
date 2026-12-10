@@ -1,80 +1,108 @@
 {
-  "typeName" : "AWS::GlobalAccelerator::Listener",
-  "description" : "Resource Type definition for AWS::GlobalAccelerator::Listener",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-globalaccelerator",
-  "definitions" : {
-    "Port" : {
-      "description" : "A network port number",
-      "type" : "integer",
-      "minimum" : 0,
-      "maximum" : 65535
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AcceleratorArn"
+  ],
+  "definitions": {
+    "Port": {
+      "maximum": 65535,
+      "minimum": 0,
+      "type": "integer"
     },
-    "PortRange" : {
-      "description" : "A port range to support for connections from  clients to your accelerator.",
-      "type" : "object",
-      "properties" : {
-        "FromPort" : {
-          "$ref" : "#/definitions/Port"
+    "PortRange": {
+      "additionalProperties": false,
+      "properties": {
+        "FromPort": {
+          "$ref": "#/definitions/Port"
         },
-        "ToPort" : {
-          "$ref" : "#/definitions/Port"
+        "ToPort": {
+          "$ref": "#/definitions/Port"
         }
       },
-      "required" : [ "FromPort", "ToPort" ],
-      "additionalProperties" : false
+      "required": [
+        "FromPort",
+        "ToPort"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "ListenerArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the listener.",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "globalaccelerator:CreateListener",
+        "globalaccelerator:DescribeListener",
+        "globalaccelerator:DescribeAccelerator"
+      ]
     },
-    "AcceleratorArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the accelerator.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "globalaccelerator:DescribeListener",
+        "globalaccelerator:DeleteListener",
+        "globalaccelerator:DescribeAccelerator"
+      ]
     },
-    "PortRanges" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/PortRange"
-      }
+    "list": {
+      "permissions": [
+        "globalaccelerator:ListListeners"
+      ]
     },
-    "Protocol" : {
-      "description" : "The protocol for the listener.",
-      "type" : "string",
-      "default" : "TCP",
-      "enum" : [ "TCP", "UDP" ]
+    "read": {
+      "permissions": [
+        "globalaccelerator:DescribeListener"
+      ]
     },
-    "ClientAffinity" : {
-      "description" : "Client affinity lets you direct all requests from a user to the same endpoint.",
-      "type" : "string",
-      "default" : "NONE",
-      "enum" : [ "NONE", "SOURCE_IP" ]
+    "update": {
+      "permissions": [
+        "globalaccelerator:UpdateListener",
+        "globalaccelerator:DescribeListener",
+        "globalaccelerator:DescribeAccelerator"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : false
-  },
-  "required" : [ "AcceleratorArn", "PortRanges", "Protocol" ],
-  "createOnlyProperties" : [ "/properties/AcceleratorArn" ],
-  "readOnlyProperties" : [ "/properties/ListenerArn" ],
-  "primaryIdentifier" : [ "/properties/ListenerArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "globalaccelerator:CreateListener", "globalaccelerator:DescribeListener", "globalaccelerator:DescribeAccelerator" ]
+  "primaryIdentifier": [
+    "/properties/ListenerArn"
+  ],
+  "properties": {
+    "AcceleratorArn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "globalaccelerator:DescribeListener" ]
+    "ClientAffinity": {
+      "default": "NONE",
+      "enum": [
+        "NONE",
+        "SOURCE_IP"
+      ],
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "globalaccelerator:UpdateListener", "globalaccelerator:DescribeListener", "globalaccelerator:DescribeAccelerator" ]
+    "ListenerArn": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "globalaccelerator:DescribeListener", "globalaccelerator:DeleteListener", "globalaccelerator:DescribeAccelerator" ]
+    "PortRanges": {
+      "items": {
+        "$ref": "#/definitions/PortRange"
+      },
+      "type": "array"
     },
-    "list" : {
-      "permissions" : [ "globalaccelerator:ListListeners" ]
+    "Protocol": {
+      "default": "TCP",
+      "enum": [
+        "TCP",
+        "UDP"
+      ],
+      "type": "string"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/ListenerArn"
+  ],
+  "required": [
+    "AcceleratorArn",
+    "PortRanges",
+    "Protocol"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-globalaccelerator",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::GlobalAccelerator::Listener"
 }

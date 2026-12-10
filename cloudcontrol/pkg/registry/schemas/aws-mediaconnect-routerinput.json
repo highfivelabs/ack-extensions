@@ -1,947 +1,1142 @@
 {
-  "typeName" : "AWS::MediaConnect::RouterInput",
-  "description" : "Represents a router input in AWS Elemental MediaConnect that is used to ingest content to be transmitted to router outputs",
-  "definitions" : {
-    "AutomaticEncryptionKeyConfiguration" : {
-      "type" : "object",
-      "description" : "Configuration settings for automatic encryption key management, where MediaConnect handles key creation and rotation.",
-      "additionalProperties" : false
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Configuration/Standard/NetworkInterfaceArn",
+    "/properties/Configuration/Merge/NetworkInterfaceArn",
+    "/properties/Configuration/Failover/NetworkInterfaceArn",
+    "/properties/AvailabilityZone",
+    "/properties/RegionName"
+  ],
+  "definitions": {
+    "AutomaticEncryptionKeyConfiguration": {
+      "additionalProperties": false,
+      "type": "object"
     },
-    "AutomaticEndpointEncryptionConfiguration" : {
-      "type" : "object",
-      "description" : "The configuration for automatic endpoint encryption. In this mode, MediaConnect determines the encryption key when the endpoint connects. This type does not require any additional settings.",
-      "additionalProperties" : false
+    "AutomaticEndpointEncryptionConfiguration": {
+      "additionalProperties": false,
+      "type": "object"
     },
-    "BlackFramesConfiguration" : {
-      "type" : "object",
-      "description" : "Detects black frames in the router input's source content and reports them through a CloudWatch metric, an EventBridge event, and a router input message.",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/ContentQualityAnalysisState"
+    "BlackFramesConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/ContentQualityAnalysisState"
         },
-        "ThresholdSeconds" : {
-          "type" : "integer",
-          "maximum" : 60,
-          "minimum" : 10,
-          "description" : "The number of consecutive seconds of black frames that MediaConnect must detect before it reports an issue."
+        "ThresholdSeconds": {
+          "maximum": 60,
+          "minimum": 10,
+          "type": "integer"
         }
       },
-      "required" : [ "State", "ThresholdSeconds" ],
-      "additionalProperties" : false
+      "required": [
+        "State",
+        "ThresholdSeconds"
+      ],
+      "type": "object"
     },
-    "ContentQualityAnalysisFeatureConfiguration" : {
-      "type" : "object",
-      "description" : "Configures the content quality analysis features for the router input.",
-      "properties" : {
-        "BlackFrames" : {
-          "$ref" : "#/definitions/BlackFramesConfiguration"
+    "ContentQualityAnalysisFeatureConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "BlackFrames": {
+          "$ref": "#/definitions/BlackFramesConfiguration"
         },
-        "FrozenFrames" : {
-          "$ref" : "#/definitions/FrozenFramesConfiguration"
+        "FrozenFrames": {
+          "$ref": "#/definitions/FrozenFramesConfiguration"
         },
-        "SilentAudio" : {
-          "$ref" : "#/definitions/SilentAudioConfiguration"
+        "SilentAudio": {
+          "$ref": "#/definitions/SilentAudioConfiguration"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ContentQualityAnalysisState" : {
-      "type" : "string",
-      "enum" : [ "ENABLED", "DISABLED" ]
+    "ContentQualityAnalysisState": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
     },
-    "Day" : {
-      "type" : "string",
-      "enum" : [ "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY" ]
+    "Day": {
+      "enum": [
+        "MONDAY",
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "FRIDAY",
+        "SATURDAY",
+        "SUNDAY"
+      ],
+      "type": "string"
     },
-    "DefaultMaintenanceConfiguration" : {
-      "type" : "object",
-      "description" : "Configuration settings for default maintenance scheduling.",
-      "additionalProperties" : false
+    "DefaultMaintenanceConfiguration": {
+      "additionalProperties": false,
+      "type": "object"
     },
-    "DestinationEndpointRouterInputConfiguration" : {
-      "type" : "object",
-      "description" : "Configuration settings for a router input that is represented by a destination endpoint.",
-      "properties" : {
-        "EndpointLifecycleManagement" : {
-          "$ref" : "#/definitions/EndpointLifecycle"
+    "DestinationEndpointRouterInputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EndpointLifecycleManagement": {
+          "$ref": "#/definitions/EndpointLifecycle"
         },
-        "SourceTransitDecryptionType" : {
-          "$ref" : "#/definitions/EndpointEncryptionType"
+        "SourceTransitDecryption": {
+          "$ref": "#/definitions/EndpointEncryptionConfiguration"
         },
-        "SourceTransitDecryption" : {
-          "$ref" : "#/definitions/EndpointEncryptionConfiguration"
+        "SourceTransitDecryptionType": {
+          "$ref": "#/definitions/EndpointEncryptionType"
         }
       },
-      "required" : [ "EndpointLifecycleManagement", "SourceTransitDecryption" ],
-      "additionalProperties" : false
+      "required": [
+        "EndpointLifecycleManagement",
+        "SourceTransitDecryption"
+      ],
+      "type": "object"
     },
-    "EndpointEncryptionConfiguration" : {
-      "description" : "The encryption settings for an endpoint connection. This is a union type, so exactly one of its members is set: secretsManager when you store the encryption key or passphrase in Secrets Manager, or automatic when you let MediaConnect determine the encryption key when the endpoint connects.",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "SecretsManager",
-        "properties" : {
-          "SecretsManager" : {
-            "$ref" : "#/definitions/SecretsManagerEndpointEncryptionConfiguration"
-          }
-        },
-        "required" : [ "SecretsManager" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Automatic",
-        "properties" : {
-          "Automatic" : {
-            "$ref" : "#/definitions/AutomaticEndpointEncryptionConfiguration"
-          }
-        },
-        "required" : [ "Automatic" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "EndpointEncryptionSecretConfiguration" : {
-      "type" : "object",
-      "description" : "The configuration for the Secrets Manager secret that holds the key or passphrase used to encrypt an endpoint connection.",
-      "properties" : {
-        "SecretArn" : {
-          "type" : "string",
-          "pattern" : "^arn:(aws[a-zA-Z-]*):secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[a-zA-Z0-9/_+=.@-]+$",
-          "description" : "The ARN of the Secrets Manager secret that holds the key or passphrase. The secret must be encrypted with a customer managed Amazon Web Services KMS key that is enabled and symmetric; it cannot use the Amazon Web Services managed key aws/secretsmanager. The secret must be in the same Amazon Web Services account and Region as the endpoint."
-        }
-      },
-      "required" : [ "SecretArn" ],
-      "additionalProperties" : false
-    },
-    "EndpointEncryptionSecretType" : {
-      "type" : "string",
-      "enum" : [ "AES_128_KEY", "AES_192_KEY", "AES_256_KEY", "SRT_PASSPHRASE" ]
-    },
-    "EndpointEncryptionType" : {
-      "type" : "string",
-      "enum" : [ "SECRETS_MANAGER", "AUTOMATIC" ]
-    },
-    "EndpointLifecycle" : {
-      "type" : "string",
-      "enum" : [ "MANAGED", "UNMANAGED" ]
-    },
-    "FailoverInputSourcePriorityMode" : {
-      "type" : "string",
-      "enum" : [ "NO_PRIORITY", "PRIMARY_SECONDARY" ]
-    },
-    "FailoverRouterInputConfiguration" : {
-      "type" : "object",
-      "description" : "Configuration settings for a failover router input that allows switching between two input sources.",
-      "properties" : {
-        "NetworkInterfaceArn" : {
-          "type" : "string",
-          "pattern" : "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:routerNetworkInterface:[a-z0-9]{12}$",
-          "description" : "The ARN of the network interface to use for this failover router input."
-        },
-        "ProtocolConfigurations" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/FailoverRouterInputProtocolConfiguration"
+    "EndpointEncryptionConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "SecretsManager": {
+              "$ref": "#/definitions/SecretsManagerEndpointEncryptionConfiguration"
+            }
           },
-          "description" : "A list of exactly two protocol configurations for the failover input sources. Both must use the same protocol type."
+          "required": [
+            "SecretsManager"
+          ],
+          "type": "object"
         },
-        "SourcePriorityMode" : {
-          "$ref" : "#/definitions/FailoverInputSourcePriorityMode"
-        },
-        "PrimarySourceIndex" : {
-          "type" : "integer",
-          "maximum" : 1,
-          "minimum" : 0,
-          "description" : "The index (0 or 1) that specifies which source in the protocol configurations list is currently active. Used to control which of the two failover sources is currently selected. This field is ignored when sourcePriorityMode is set to NO_PRIORITY"
-        }
-      },
-      "required" : [ "NetworkInterfaceArn", "ProtocolConfigurations", "SourcePriorityMode" ],
-      "additionalProperties" : false
-    },
-    "FailoverRouterInputProtocolConfiguration" : {
-      "description" : "Protocol configuration settings for failover router inputs.",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Rist",
-        "properties" : {
-          "Rist" : {
-            "$ref" : "#/definitions/RistRouterInputConfiguration"
-          }
-        },
-        "required" : [ "Rist" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "SrtListener",
-        "properties" : {
-          "SrtListener" : {
-            "$ref" : "#/definitions/SrtListenerRouterInputConfiguration"
-          }
-        },
-        "required" : [ "SrtListener" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "SrtCaller",
-        "properties" : {
-          "SrtCaller" : {
-            "$ref" : "#/definitions/SrtCallerRouterInputConfiguration"
-          }
-        },
-        "required" : [ "SrtCaller" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Rtp",
-        "properties" : {
-          "Rtp" : {
-            "$ref" : "#/definitions/RtpRouterInputConfiguration"
-          }
-        },
-        "required" : [ "Rtp" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "FlowTransitEncryption" : {
-      "type" : "object",
-      "description" : "The configuration that defines how content is encrypted during transit between the MediaConnect router and a MediaConnect flow.",
-      "properties" : {
-        "EncryptionKeyType" : {
-          "$ref" : "#/definitions/FlowTransitEncryptionKeyType"
-        },
-        "EncryptionKeyConfiguration" : {
-          "$ref" : "#/definitions/FlowTransitEncryptionKeyConfiguration"
-        }
-      },
-      "required" : [ "EncryptionKeyConfiguration" ],
-      "additionalProperties" : false
-    },
-    "FlowTransitEncryptionKeyConfiguration" : {
-      "description" : "Configuration settings for flow transit encryption keys.",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "SecretsManager",
-        "properties" : {
-          "SecretsManager" : {
-            "$ref" : "#/definitions/SecretsManagerEncryptionKeyConfiguration"
-          }
-        },
-        "required" : [ "SecretsManager" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Automatic",
-        "properties" : {
-          "Automatic" : {
-            "$ref" : "#/definitions/AutomaticEncryptionKeyConfiguration"
-          }
-        },
-        "required" : [ "Automatic" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "FlowTransitEncryptionKeyType" : {
-      "type" : "string",
-      "enum" : [ "SECRETS_MANAGER", "AUTOMATIC" ]
-    },
-    "ForwardErrorCorrectionState" : {
-      "type" : "string",
-      "enum" : [ "ENABLED", "DISABLED" ]
-    },
-    "FrozenFramesConfiguration" : {
-      "type" : "object",
-      "description" : "Detects frozen video frames in the router input's source content and reports them through a CloudWatch metric, an EventBridge event, and a router input message.",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/ContentQualityAnalysisState"
-        },
-        "ThresholdSeconds" : {
-          "type" : "integer",
-          "maximum" : 60,
-          "minimum" : 10,
-          "description" : "The number of consecutive seconds of a frozen frame that MediaConnect must detect before it reports an issue."
-        }
-      },
-      "required" : [ "State", "ThresholdSeconds" ],
-      "additionalProperties" : false
-    },
-    "MaintenanceConfiguration" : {
-      "description" : "The configuration settings for maintenance operations, including preferred maintenance windows and schedules.",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "PreferredDayTime",
-        "properties" : {
-          "PreferredDayTime" : {
-            "$ref" : "#/definitions/PreferredDayTimeMaintenanceConfiguration"
-          }
-        },
-        "required" : [ "PreferredDayTime" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Default",
-        "properties" : {
-          "Default" : {
-            "$ref" : "#/definitions/DefaultMaintenanceConfiguration"
-          }
-        },
-        "required" : [ "Default" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "MaintenanceType" : {
-      "type" : "string",
-      "enum" : [ "PREFERRED_DAY_TIME", "DEFAULT" ]
-    },
-    "MediaConnectFlowRouterInputConfiguration" : {
-      "type" : "object",
-      "description" : "Configuration settings for connecting a router input to a flow output. To connect the router input to the flow output, provide both flowArn and flowOutputArn. To disconnect it, call the update operation and omit both fields while keeping this configuration object. You can't change sourceTransitDecryption while the router input is connected to a flow output. To change it, first disconnect the router input, then update the decryption.",
-      "properties" : {
-        "FlowArn" : {
-          "type" : "string",
-          "pattern" : "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:flow:[a-zA-Z0-9-]+:[a-zA-Z0-9_-]+$",
-          "description" : "The ARN of the flow to connect to."
-        },
-        "FlowOutputArn" : {
-          "type" : "string",
-          "pattern" : "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:output:[a-zA-Z0-9-]+:[a-zA-Z0-9_-]+$",
-          "description" : "The ARN of the flow output to connect to this router input."
-        },
-        "SourceTransitDecryption" : {
-          "$ref" : "#/definitions/FlowTransitEncryption"
-        }
-      },
-      "required" : [ "SourceTransitDecryption" ],
-      "additionalProperties" : false
-    },
-    "MediaLiveChannelPipelineId" : {
-      "type" : "string",
-      "enum" : [ "PIPELINE_0", "PIPELINE_1" ]
-    },
-    "MediaLiveChannelRouterInputConfiguration" : {
-      "type" : "object",
-      "description" : "Configuration settings for connecting a router input to a MediaLive channel output. To connect the router input to the MediaLive channel output, provide all three of mediaLiveChannelArn, mediaLivePipelineId, and mediaLiveChannelOutputName. To disconnect it, call the update operation and omit all three fields while keeping this configuration object. You can't change sourceTransitDecryption while the router input is connected to a MediaLive channel output. To change it, first disconnect the router input, then update the decryption.",
-      "properties" : {
-        "MediaLiveChannelArn" : {
-          "type" : "string",
-          "pattern" : "^arn:(aws[a-zA-Z-]*):medialive:[a-z0-9-]+:[0-9]{12}:channel:[a-zA-Z0-9]+$",
-          "description" : "The ARN of the MediaLive channel to connect to this router input."
-        },
-        "MediaLivePipelineId" : {
-          "$ref" : "#/definitions/MediaLiveChannelPipelineId"
-        },
-        "MediaLiveChannelOutputName" : {
-          "type" : "string",
-          "description" : "The name of the MediaLive channel output to connect to this router input."
-        },
-        "SourceTransitDecryption" : {
-          "$ref" : "#/definitions/MediaLiveTransitEncryption"
-        }
-      },
-      "required" : [ "SourceTransitDecryption" ],
-      "additionalProperties" : false
-    },
-    "MediaLiveTransitEncryption" : {
-      "type" : "object",
-      "description" : "The encryption configuration that defines how content is encrypted during transit between MediaConnect Router and MediaLive. This configuration determines whether encryption keys are automatically managed by the service or manually managed through Secrets Manager.",
-      "properties" : {
-        "EncryptionKeyType" : {
-          "$ref" : "#/definitions/MediaLiveTransitEncryptionKeyType"
-        },
-        "EncryptionKeyConfiguration" : {
-          "$ref" : "#/definitions/MediaLiveTransitEncryptionKeyConfiguration"
-        }
-      },
-      "required" : [ "EncryptionKeyConfiguration" ],
-      "additionalProperties" : false
-    },
-    "MediaLiveTransitEncryptionKeyConfiguration" : {
-      "description" : "Configuration settings for the MediaLive transit encryption key.",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "SecretsManager",
-        "properties" : {
-          "SecretsManager" : {
-            "$ref" : "#/definitions/SecretsManagerEncryptionKeyConfiguration"
-          }
-        },
-        "required" : [ "SecretsManager" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Automatic",
-        "properties" : {
-          "Automatic" : {
-            "$ref" : "#/definitions/AutomaticEncryptionKeyConfiguration"
-          }
-        },
-        "required" : [ "Automatic" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "MediaLiveTransitEncryptionKeyType" : {
-      "type" : "string",
-      "enum" : [ "SECRETS_MANAGER", "AUTOMATIC" ]
-    },
-    "MergeRouterInputConfiguration" : {
-      "type" : "object",
-      "description" : "Configuration settings for a merge router input that combines two input sources.",
-      "properties" : {
-        "NetworkInterfaceArn" : {
-          "type" : "string",
-          "pattern" : "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:routerNetworkInterface:[a-z0-9]{12}$",
-          "description" : "The ARN of the network interface to use for this merge router input."
-        },
-        "ProtocolConfigurations" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/MergeRouterInputProtocolConfiguration"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Automatic": {
+              "$ref": "#/definitions/AutomaticEndpointEncryptionConfiguration"
+            }
           },
-          "description" : "A list of exactly two protocol configurations for the merge input sources. Both must use the same protocol type."
-        },
-        "MergeRecoveryWindowMilliseconds" : {
-          "type" : "integer",
-          "description" : "The time window in milliseconds for merging the two input sources."
+          "required": [
+            "Automatic"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "EndpointEncryptionSecretConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "SecretArn": {
+          "pattern": "^arn:(aws[a-zA-Z-]*):secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[a-zA-Z0-9/_+=.@-]+$",
+          "type": "string"
         }
       },
-      "required" : [ "MergeRecoveryWindowMilliseconds", "NetworkInterfaceArn", "ProtocolConfigurations" ],
-      "additionalProperties" : false
+      "required": [
+        "SecretArn"
+      ],
+      "type": "object"
     },
-    "MergeRouterInputProtocolConfiguration" : {
-      "description" : "Protocol configuration settings for merge router inputs.",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Rtp",
-        "properties" : {
-          "Rtp" : {
-            "$ref" : "#/definitions/RtpRouterInputConfiguration"
-          }
-        },
-        "required" : [ "Rtp" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Rist",
-        "properties" : {
-          "Rist" : {
-            "$ref" : "#/definitions/RistRouterInputConfiguration"
-          }
-        },
-        "required" : [ "Rist" ],
-        "additionalProperties" : false
-      } ]
+    "EndpointEncryptionSecretType": {
+      "enum": [
+        "AES_128_KEY",
+        "AES_192_KEY",
+        "AES_256_KEY",
+        "SRT_PASSPHRASE"
+      ],
+      "type": "string"
     },
-    "PreferredDayTimeMaintenanceConfiguration" : {
-      "type" : "object",
-      "description" : "Configuration for preferred day and time maintenance settings.",
-      "properties" : {
-        "Day" : {
-          "$ref" : "#/definitions/Day"
+    "EndpointEncryptionType": {
+      "enum": [
+        "SECRETS_MANAGER",
+        "AUTOMATIC"
+      ],
+      "type": "string"
+    },
+    "EndpointLifecycle": {
+      "enum": [
+        "MANAGED",
+        "UNMANAGED"
+      ],
+      "type": "string"
+    },
+    "FailoverInputSourcePriorityMode": {
+      "enum": [
+        "NO_PRIORITY",
+        "PRIMARY_SECONDARY"
+      ],
+      "type": "string"
+    },
+    "FailoverRouterInputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "NetworkInterfaceArn": {
+          "pattern": "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:routerNetworkInterface:[a-z0-9]{12}$",
+          "type": "string"
         },
-        "Time" : {
-          "type" : "string",
-          "description" : "The preferred time for maintenance operations."
+        "PrimarySourceIndex": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ProtocolConfigurations": {
+          "items": {
+            "$ref": "#/definitions/FailoverRouterInputProtocolConfiguration"
+          },
+          "type": "array"
+        },
+        "SourcePriorityMode": {
+          "$ref": "#/definitions/FailoverInputSourcePriorityMode"
         }
       },
-      "required" : [ "Day", "Time" ],
-      "additionalProperties" : false
+      "required": [
+        "NetworkInterfaceArn",
+        "ProtocolConfigurations",
+        "SourcePriorityMode"
+      ],
+      "type": "object"
     },
-    "RistRouterInputConfiguration" : {
-      "type" : "object",
-      "description" : "The configuration settings for a router input using the RIST (Reliable Internet Stream Transport) protocol, including the port and recovery latency.",
-      "properties" : {
-        "Port" : {
-          "type" : "integer",
-          "maximum" : 30000,
-          "minimum" : 3000,
-          "description" : "The port number used for the RIST protocol in the router input configuration."
+    "FailoverRouterInputProtocolConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Rist": {
+              "$ref": "#/definitions/RistRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "Rist"
+          ],
+          "type": "object"
         },
-        "RecoveryLatencyMilliseconds" : {
-          "type" : "integer",
-          "maximum" : 10000,
-          "minimum" : 10,
-          "description" : "The recovery latency in milliseconds for the RIST protocol in the router input configuration."
+        {
+          "additionalProperties": false,
+          "properties": {
+            "SrtListener": {
+              "$ref": "#/definitions/SrtListenerRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "SrtListener"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "SrtCaller": {
+              "$ref": "#/definitions/SrtCallerRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "SrtCaller"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Rtp": {
+              "$ref": "#/definitions/RtpRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "Rtp"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "FlowTransitEncryption": {
+      "additionalProperties": false,
+      "properties": {
+        "EncryptionKeyConfiguration": {
+          "$ref": "#/definitions/FlowTransitEncryptionKeyConfiguration"
+        },
+        "EncryptionKeyType": {
+          "$ref": "#/definitions/FlowTransitEncryptionKeyType"
         }
       },
-      "required" : [ "Port", "RecoveryLatencyMilliseconds" ],
-      "additionalProperties" : false
+      "required": [
+        "EncryptionKeyConfiguration"
+      ],
+      "type": "object"
     },
-    "RouterContentQualityAnalysisConfiguration" : {
-      "description" : "The content quality analysis configuration for the router input. The content quality analysis feature only monitors the first video stream and the first audio stream it encounters within the router input source.",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "ContentLevel",
-        "properties" : {
-          "ContentLevel" : {
-            "$ref" : "#/definitions/ContentQualityAnalysisFeatureConfiguration"
-          }
+    "FlowTransitEncryptionKeyConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "SecretsManager": {
+              "$ref": "#/definitions/SecretsManagerEncryptionKeyConfiguration"
+            }
+          },
+          "required": [
+            "SecretsManager"
+          ],
+          "type": "object"
         },
-        "required" : [ "ContentLevel" ],
-        "additionalProperties" : false
-      } ]
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Automatic": {
+              "$ref": "#/definitions/AutomaticEncryptionKeyConfiguration"
+            }
+          },
+          "required": [
+            "Automatic"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "RouterContentQualityAnalysisType" : {
-      "type" : "string",
-      "enum" : [ "CONTENT_LEVEL" ]
+    "FlowTransitEncryptionKeyType": {
+      "enum": [
+        "SECRETS_MANAGER",
+        "AUTOMATIC"
+      ],
+      "type": "string"
     },
-    "RouterInputConfiguration" : {
-      "description" : "The configuration settings for a router input.",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "DestinationEndpoint",
-        "properties" : {
-          "DestinationEndpoint" : {
-            "$ref" : "#/definitions/DestinationEndpointRouterInputConfiguration"
-          }
-        },
-        "required" : [ "DestinationEndpoint" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Standard",
-        "properties" : {
-          "Standard" : {
-            "$ref" : "#/definitions/StandardRouterInputConfiguration"
-          }
-        },
-        "required" : [ "Standard" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "MediaLiveChannel",
-        "properties" : {
-          "MediaLiveChannel" : {
-            "$ref" : "#/definitions/MediaLiveChannelRouterInputConfiguration"
-          }
-        },
-        "required" : [ "MediaLiveChannel" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Failover",
-        "properties" : {
-          "Failover" : {
-            "$ref" : "#/definitions/FailoverRouterInputConfiguration"
-          }
-        },
-        "required" : [ "Failover" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "MediaConnectFlow",
-        "properties" : {
-          "MediaConnectFlow" : {
-            "$ref" : "#/definitions/MediaConnectFlowRouterInputConfiguration"
-          }
-        },
-        "required" : [ "MediaConnectFlow" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Merge",
-        "properties" : {
-          "Merge" : {
-            "$ref" : "#/definitions/MergeRouterInputConfiguration"
-          }
-        },
-        "required" : [ "Merge" ],
-        "additionalProperties" : false
-      } ]
+    "ForwardErrorCorrectionState": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
     },
-    "RouterInputProtocol" : {
-      "type" : "string",
-      "enum" : [ "RTP", "RIST", "SRT_CALLER", "SRT_LISTENER" ]
-    },
-    "RouterInputProtocolConfiguration" : {
-      "description" : "The protocol configuration settings for a router input.",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Rist",
-        "properties" : {
-          "Rist" : {
-            "$ref" : "#/definitions/RistRouterInputConfiguration"
-          }
+    "FrozenFramesConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/ContentQualityAnalysisState"
         },
-        "required" : [ "Rist" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "SrtListener",
-        "properties" : {
-          "SrtListener" : {
-            "$ref" : "#/definitions/SrtListenerRouterInputConfiguration"
-          }
-        },
-        "required" : [ "SrtListener" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "SrtCaller",
-        "properties" : {
-          "SrtCaller" : {
-            "$ref" : "#/definitions/SrtCallerRouterInputConfiguration"
-          }
-        },
-        "required" : [ "SrtCaller" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Rtp",
-        "properties" : {
-          "Rtp" : {
-            "$ref" : "#/definitions/RtpRouterInputConfiguration"
-          }
-        },
-        "required" : [ "Rtp" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "RouterInputState" : {
-      "type" : "string",
-      "enum" : [ "CREATING", "STANDBY", "STARTING", "ACTIVE", "STOPPING", "DELETING", "UPDATING", "ERROR", "RECOVERING", "MIGRATING" ]
-    },
-    "RouterInputTier" : {
-      "type" : "string",
-      "enum" : [ "INPUT_100", "INPUT_50", "INPUT_20", "INPUT_500", "INPUT_250" ]
-    },
-    "RouterInputTransitEncryption" : {
-      "type" : "object",
-      "description" : "The transit encryption settings for a router input.",
-      "properties" : {
-        "EncryptionKeyType" : {
-          "$ref" : "#/definitions/RouterInputTransitEncryptionKeyType"
-        },
-        "EncryptionKeyConfiguration" : {
-          "$ref" : "#/definitions/RouterInputTransitEncryptionKeyConfiguration"
+        "ThresholdSeconds": {
+          "maximum": 60,
+          "minimum": 10,
+          "type": "integer"
         }
       },
-      "required" : [ "EncryptionKeyConfiguration" ],
-      "additionalProperties" : false
+      "required": [
+        "State",
+        "ThresholdSeconds"
+      ],
+      "type": "object"
     },
-    "RouterInputTransitEncryptionKeyConfiguration" : {
-      "description" : "Defines the configuration settings for transit encryption keys.",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "SecretsManager",
-        "properties" : {
-          "SecretsManager" : {
-            "$ref" : "#/definitions/SecretsManagerEncryptionKeyConfiguration"
-          }
+    "MaintenanceConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "PreferredDayTime": {
+              "$ref": "#/definitions/PreferredDayTimeMaintenanceConfiguration"
+            }
+          },
+          "required": [
+            "PreferredDayTime"
+          ],
+          "type": "object"
         },
-        "required" : [ "SecretsManager" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Automatic",
-        "properties" : {
-          "Automatic" : {
-            "$ref" : "#/definitions/AutomaticEncryptionKeyConfiguration"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Default": {
+              "$ref": "#/definitions/DefaultMaintenanceConfiguration"
+            }
+          },
+          "required": [
+            "Default"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "MaintenanceType": {
+      "enum": [
+        "PREFERRED_DAY_TIME",
+        "DEFAULT"
+      ],
+      "type": "string"
+    },
+    "MediaConnectFlowRouterInputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "FlowArn": {
+          "pattern": "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:flow:[a-zA-Z0-9-]+:[a-zA-Z0-9_-]+$",
+          "type": "string"
         },
-        "required" : [ "Automatic" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "RouterInputTransitEncryptionKeyType" : {
-      "type" : "string",
-      "enum" : [ "SECRETS_MANAGER", "AUTOMATIC" ]
-    },
-    "RouterInputType" : {
-      "type" : "string",
-      "enum" : [ "STANDARD", "FAILOVER", "MERGE", "MEDIACONNECT_FLOW", "MEDIALIVE_CHANNEL", "DESTINATION_ENDPOINT" ]
-    },
-    "RoutingScope" : {
-      "type" : "string",
-      "enum" : [ "REGIONAL", "GLOBAL" ]
-    },
-    "RtpRouterInputConfiguration" : {
-      "type" : "object",
-      "description" : "The configuration settings for a Router Input using the RTP (Real-Time Transport Protocol) protocol, including the port and forward error correction state.",
-      "properties" : {
-        "Port" : {
-          "type" : "integer",
-          "maximum" : 30000,
-          "minimum" : 3000,
-          "description" : "The port number used for the RTP protocol in the router input configuration."
+        "FlowOutputArn": {
+          "pattern": "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:output:[a-zA-Z0-9-]+:[a-zA-Z0-9_-]+$",
+          "type": "string"
         },
-        "ForwardErrorCorrection" : {
-          "$ref" : "#/definitions/ForwardErrorCorrectionState"
+        "SourceTransitDecryption": {
+          "$ref": "#/definitions/FlowTransitEncryption"
         }
       },
-      "required" : [ "Port" ],
-      "additionalProperties" : false
+      "required": [
+        "SourceTransitDecryption"
+      ],
+      "type": "object"
     },
-    "SecretsManagerEncryptionKeyConfiguration" : {
-      "type" : "object",
-      "description" : "The configuration settings for transit encryption using Secrets Manager, including the secret ARN and role ARN.",
-      "properties" : {
-        "SecretArn" : {
-          "type" : "string",
-          "pattern" : "^arn:(aws[a-zA-Z-]*):secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[a-zA-Z0-9/_+=.@-]+$",
-          "description" : "The ARN of the Secrets Manager secret used for transit encryption."
+    "MediaLiveChannelPipelineId": {
+      "enum": [
+        "PIPELINE_0",
+        "PIPELINE_1"
+      ],
+      "type": "string"
+    },
+    "MediaLiveChannelRouterInputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "MediaLiveChannelArn": {
+          "pattern": "^arn:(aws[a-zA-Z-]*):medialive:[a-z0-9-]+:[0-9]{12}:channel:[a-zA-Z0-9]+$",
+          "type": "string"
         },
-        "RoleArn" : {
-          "type" : "string",
-          "pattern" : "^arn:(aws[a-zA-Z-]*):iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@-]+$",
-          "description" : "The ARN of the IAM role assumed by MediaConnect to access the Secrets Manager secret."
+        "MediaLiveChannelOutputName": {
+          "type": "string"
+        },
+        "MediaLivePipelineId": {
+          "$ref": "#/definitions/MediaLiveChannelPipelineId"
+        },
+        "SourceTransitDecryption": {
+          "$ref": "#/definitions/MediaLiveTransitEncryption"
         }
       },
-      "required" : [ "RoleArn", "SecretArn" ],
-      "additionalProperties" : false
+      "required": [
+        "SourceTransitDecryption"
+      ],
+      "type": "object"
     },
-    "SecretsManagerEndpointEncryptionConfiguration" : {
-      "type" : "object",
-      "description" : "The endpoint encryption configuration for connections that use a key or passphrase that you store in Secrets Manager.",
-      "properties" : {
-        "EncryptionSecretType" : {
-          "$ref" : "#/definitions/EndpointEncryptionSecretType"
+    "MediaLiveTransitEncryption": {
+      "additionalProperties": false,
+      "properties": {
+        "EncryptionKeyConfiguration": {
+          "$ref": "#/definitions/MediaLiveTransitEncryptionKeyConfiguration"
         },
-        "EncryptionSecret" : {
-          "$ref" : "#/definitions/EndpointEncryptionSecretConfiguration"
+        "EncryptionKeyType": {
+          "$ref": "#/definitions/MediaLiveTransitEncryptionKeyType"
         }
       },
-      "required" : [ "EncryptionSecret" ],
-      "additionalProperties" : false
+      "required": [
+        "EncryptionKeyConfiguration"
+      ],
+      "type": "object"
     },
-    "SilentAudioConfiguration" : {
-      "type" : "object",
-      "description" : "Detects silent audio in the router input's source content and reports it through a CloudWatch metric, an EventBridge event, and a router input message.",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/ContentQualityAnalysisState"
+    "MediaLiveTransitEncryptionKeyConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "SecretsManager": {
+              "$ref": "#/definitions/SecretsManagerEncryptionKeyConfiguration"
+            }
+          },
+          "required": [
+            "SecretsManager"
+          ],
+          "type": "object"
         },
-        "ThresholdSeconds" : {
-          "type" : "integer",
-          "maximum" : 60,
-          "minimum" : 10,
-          "description" : "The number of consecutive seconds of silence that MediaConnect must detect before it reports an issue."
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Automatic": {
+              "$ref": "#/definitions/AutomaticEncryptionKeyConfiguration"
+            }
+          },
+          "required": [
+            "Automatic"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "MediaLiveTransitEncryptionKeyType": {
+      "enum": [
+        "SECRETS_MANAGER",
+        "AUTOMATIC"
+      ],
+      "type": "string"
+    },
+    "MergeRouterInputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "MergeRecoveryWindowMilliseconds": {
+          "type": "integer"
+        },
+        "NetworkInterfaceArn": {
+          "pattern": "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:routerNetworkInterface:[a-z0-9]{12}$",
+          "type": "string"
+        },
+        "ProtocolConfigurations": {
+          "items": {
+            "$ref": "#/definitions/MergeRouterInputProtocolConfiguration"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "State", "ThresholdSeconds" ],
-      "additionalProperties" : false
+      "required": [
+        "MergeRecoveryWindowMilliseconds",
+        "NetworkInterfaceArn",
+        "ProtocolConfigurations"
+      ],
+      "type": "object"
     },
-    "SrtCallerRouterInputConfiguration" : {
-      "type" : "object",
-      "description" : "The configuration settings for a router input using the SRT (Secure Reliable Transport) protocol in caller mode, including the source address and port, minimum latency, stream ID, and decryption key configuration.",
-      "properties" : {
-        "SourceAddress" : {
-          "type" : "string",
-          "description" : "The source IP address for the SRT protocol in caller mode."
+    "MergeRouterInputProtocolConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Rtp": {
+              "$ref": "#/definitions/RtpRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "Rtp"
+          ],
+          "type": "object"
         },
-        "SourcePort" : {
-          "type" : "integer",
-          "maximum" : 65535,
-          "minimum" : 1024,
-          "description" : "The source port number for the SRT protocol in caller mode."
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Rist": {
+              "$ref": "#/definitions/RistRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "Rist"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "PreferredDayTimeMaintenanceConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Day": {
+          "$ref": "#/definitions/Day"
         },
-        "MinimumLatencyMilliseconds" : {
-          "type" : "integer",
-          "maximum" : 10000,
-          "minimum" : 10,
-          "description" : "The minimum latency in milliseconds for the SRT protocol in caller mode."
-        },
-        "StreamId" : {
-          "type" : "string",
-          "description" : "The stream ID for the SRT protocol in caller mode."
-        },
-        "DecryptionConfiguration" : {
-          "$ref" : "#/definitions/SrtDecryptionConfiguration"
+        "Time": {
+          "type": "string"
         }
       },
-      "required" : [ "MinimumLatencyMilliseconds", "SourceAddress", "SourcePort" ],
-      "additionalProperties" : false
+      "required": [
+        "Day",
+        "Time"
+      ],
+      "type": "object"
     },
-    "SrtDecryptionConfiguration" : {
-      "type" : "object",
-      "description" : "Contains the configuration settings for decrypting SRT streams, including the encryption key details and decryption parameters.",
-      "properties" : {
-        "EncryptionKey" : {
-          "$ref" : "#/definitions/SecretsManagerEncryptionKeyConfiguration"
+    "RistRouterInputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Port": {
+          "maximum": 30000,
+          "minimum": 3000,
+          "type": "integer"
+        },
+        "RecoveryLatencyMilliseconds": {
+          "maximum": 10000,
+          "minimum": 10,
+          "type": "integer"
         }
       },
-      "required" : [ "EncryptionKey" ],
-      "additionalProperties" : false
+      "required": [
+        "Port",
+        "RecoveryLatencyMilliseconds"
+      ],
+      "type": "object"
     },
-    "SrtListenerRouterInputConfiguration" : {
-      "type" : "object",
-      "description" : "The configuration settings for a router input using the SRT (Secure Reliable Transport) protocol in listener mode, including the port, minimum latency, and decryption key configuration.",
-      "properties" : {
-        "Port" : {
-          "type" : "integer",
-          "maximum" : 30000,
-          "minimum" : 3000,
-          "description" : "The port number for the SRT protocol in listener mode."
+    "RouterContentQualityAnalysisConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ContentLevel": {
+              "$ref": "#/definitions/ContentQualityAnalysisFeatureConfiguration"
+            }
+          },
+          "required": [
+            "ContentLevel"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RouterContentQualityAnalysisType": {
+      "enum": [
+        "CONTENT_LEVEL"
+      ],
+      "type": "string"
+    },
+    "RouterInputConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "DestinationEndpoint": {
+              "$ref": "#/definitions/DestinationEndpointRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "DestinationEndpoint"
+          ],
+          "type": "object"
         },
-        "MinimumLatencyMilliseconds" : {
-          "type" : "integer",
-          "maximum" : 10000,
-          "minimum" : 10,
-          "description" : "The minimum latency in milliseconds for the SRT protocol in listener mode."
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Standard": {
+              "$ref": "#/definitions/StandardRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "Standard"
+          ],
+          "type": "object"
         },
-        "DecryptionConfiguration" : {
-          "$ref" : "#/definitions/SrtDecryptionConfiguration"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "MediaLiveChannel": {
+              "$ref": "#/definitions/MediaLiveChannelRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "MediaLiveChannel"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Failover": {
+              "$ref": "#/definitions/FailoverRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "Failover"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "MediaConnectFlow": {
+              "$ref": "#/definitions/MediaConnectFlowRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "MediaConnectFlow"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Merge": {
+              "$ref": "#/definitions/MergeRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "Merge"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RouterInputProtocol": {
+      "enum": [
+        "RTP",
+        "RIST",
+        "SRT_CALLER",
+        "SRT_LISTENER"
+      ],
+      "type": "string"
+    },
+    "RouterInputProtocolConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Rist": {
+              "$ref": "#/definitions/RistRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "Rist"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "SrtListener": {
+              "$ref": "#/definitions/SrtListenerRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "SrtListener"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "SrtCaller": {
+              "$ref": "#/definitions/SrtCallerRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "SrtCaller"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Rtp": {
+              "$ref": "#/definitions/RtpRouterInputConfiguration"
+            }
+          },
+          "required": [
+            "Rtp"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RouterInputState": {
+      "enum": [
+        "CREATING",
+        "STANDBY",
+        "STARTING",
+        "ACTIVE",
+        "STOPPING",
+        "DELETING",
+        "UPDATING",
+        "ERROR",
+        "RECOVERING",
+        "MIGRATING"
+      ],
+      "type": "string"
+    },
+    "RouterInputTier": {
+      "enum": [
+        "INPUT_100",
+        "INPUT_50",
+        "INPUT_20",
+        "INPUT_500",
+        "INPUT_250"
+      ],
+      "type": "string"
+    },
+    "RouterInputTransitEncryption": {
+      "additionalProperties": false,
+      "properties": {
+        "EncryptionKeyConfiguration": {
+          "$ref": "#/definitions/RouterInputTransitEncryptionKeyConfiguration"
+        },
+        "EncryptionKeyType": {
+          "$ref": "#/definitions/RouterInputTransitEncryptionKeyType"
         }
       },
-      "required" : [ "MinimumLatencyMilliseconds", "Port" ],
-      "additionalProperties" : false
+      "required": [
+        "EncryptionKeyConfiguration"
+      ],
+      "type": "object"
     },
-    "StandardRouterInputConfiguration" : {
-      "type" : "object",
-      "description" : "The configuration settings for a standard router input, including the protocol, protocol-specific configuration, network interface, and availability zone.",
-      "properties" : {
-        "NetworkInterfaceArn" : {
-          "type" : "string",
-          "pattern" : "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:routerNetworkInterface:[a-z0-9]{12}$",
-          "description" : "The Amazon Resource Name (ARN) of the network interface associated with the standard router input."
+    "RouterInputTransitEncryptionKeyConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "SecretsManager": {
+              "$ref": "#/definitions/SecretsManagerEncryptionKeyConfiguration"
+            }
+          },
+          "required": [
+            "SecretsManager"
+          ],
+          "type": "object"
         },
-        "ProtocolConfiguration" : {
-          "$ref" : "#/definitions/RouterInputProtocolConfiguration"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Automatic": {
+              "$ref": "#/definitions/AutomaticEncryptionKeyConfiguration"
+            }
+          },
+          "required": [
+            "Automatic"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RouterInputTransitEncryptionKeyType": {
+      "enum": [
+        "SECRETS_MANAGER",
+        "AUTOMATIC"
+      ],
+      "type": "string"
+    },
+    "RouterInputType": {
+      "enum": [
+        "STANDARD",
+        "FAILOVER",
+        "MERGE",
+        "MEDIACONNECT_FLOW",
+        "MEDIALIVE_CHANNEL",
+        "DESTINATION_ENDPOINT"
+      ],
+      "type": "string"
+    },
+    "RoutingScope": {
+      "enum": [
+        "REGIONAL",
+        "GLOBAL"
+      ],
+      "type": "string"
+    },
+    "RtpRouterInputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ForwardErrorCorrection": {
+          "$ref": "#/definitions/ForwardErrorCorrectionState"
         },
-        "Protocol" : {
-          "$ref" : "#/definitions/RouterInputProtocol"
+        "Port": {
+          "maximum": 30000,
+          "minimum": 3000,
+          "type": "integer"
         }
       },
-      "required" : [ "NetworkInterfaceArn", "ProtocolConfiguration" ],
-      "additionalProperties" : false
+      "required": [
+        "Port"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+    "SecretsManagerEncryptionKeyConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "RoleArn": {
+          "pattern": "^arn:(aws[a-zA-Z-]*):iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@-]+$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "SecretArn": {
+          "pattern": "^arn:(aws[a-zA-Z-]*):secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[a-zA-Z0-9/_+=.@-]+$",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "RoleArn",
+        "SecretArn"
+      ],
+      "type": "object"
+    },
+    "SecretsManagerEndpointEncryptionConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EncryptionSecret": {
+          "$ref": "#/definitions/EndpointEncryptionSecretConfiguration"
+        },
+        "EncryptionSecretType": {
+          "$ref": "#/definitions/EndpointEncryptionSecretType"
+        }
+      },
+      "required": [
+        "EncryptionSecret"
+      ],
+      "type": "object"
+    },
+    "SilentAudioConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/ContentQualityAnalysisState"
+        },
+        "ThresholdSeconds": {
+          "maximum": 60,
+          "minimum": 10,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "State",
+        "ThresholdSeconds"
+      ],
+      "type": "object"
+    },
+    "SrtCallerRouterInputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DecryptionConfiguration": {
+          "$ref": "#/definitions/SrtDecryptionConfiguration"
+        },
+        "MinimumLatencyMilliseconds": {
+          "maximum": 10000,
+          "minimum": 10,
+          "type": "integer"
+        },
+        "SourceAddress": {
+          "type": "string"
+        },
+        "SourcePort": {
+          "maximum": 65535,
+          "minimum": 1024,
+          "type": "integer"
+        },
+        "StreamId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "MinimumLatencyMilliseconds",
+        "SourceAddress",
+        "SourcePort"
+      ],
+      "type": "object"
+    },
+    "SrtDecryptionConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EncryptionKey": {
+          "$ref": "#/definitions/SecretsManagerEncryptionKeyConfiguration"
+        }
+      },
+      "required": [
+        "EncryptionKey"
+      ],
+      "type": "object"
+    },
+    "SrtListenerRouterInputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DecryptionConfiguration": {
+          "$ref": "#/definitions/SrtDecryptionConfiguration"
+        },
+        "MinimumLatencyMilliseconds": {
+          "maximum": 10000,
+          "minimum": 10,
+          "type": "integer"
+        },
+        "Port": {
+          "maximum": 30000,
+          "minimum": 3000,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "MinimumLatencyMilliseconds",
+        "Port"
+      ],
+      "type": "object"
+    },
+    "StandardRouterInputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "NetworkInterfaceArn": {
+          "pattern": "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:routerNetworkInterface:[a-z0-9]{12}$",
+          "type": "string"
+        },
+        "Protocol": {
+          "$ref": "#/definitions/RouterInputProtocol"
+        },
+        "ProtocolConfiguration": {
+          "$ref": "#/definitions/RouterInputProtocolConfiguration"
+        }
+      },
+      "required": [
+        "NetworkInterfaceArn",
+        "ProtocolConfiguration"
+      ],
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "pattern" : "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:routerInput:[a-z0-9]{12}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "mediaconnect:GetRouterInput",
+        "mediaconnect:ListRouterInputs",
+        "ec2:CreateNetworkInterface",
+        "ec2:CreateTags",
+        "iam:PassRole",
+        "mediaconnect:AssociateDestination",
+        "mediaconnect:AssociateRouterNetworkInterface",
+        "mediaconnect:CreateRouterInput",
+        "mediaconnect:RegisterDestinationEndpoint",
+        "mediaconnect:TagResource",
+        "mediaconnect:UpdateFlowOutput",
+        "medialive:UpdateChannel"
+      ]
     },
-    "AssociatedDestinationEndpointArns" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string",
-        "maxLength" : 128,
-        "minLength" : 64,
-        "pattern" : "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:destinationEndpoint:[a-z0-9]{12}$"
-      },
-      "description" : "The Amazon Resource Names (ARNs) of one or more destination endpoints that are associated with this router input."
+    "delete": {
+      "permissions": [
+        "mediaconnect:GetRouterInput",
+        "mediaconnect:UpdateRouterInput",
+        "mediaconnect:UpdateFlowOutput",
+        "medialive:UpdateChannel",
+        "mediaconnect:ListRouterInputs",
+        "mediaconnect:DeleteRouterInput",
+        "mediaconnect:DeregisterDestinationEndpoint",
+        "mediaconnect:DisassociateDestination"
+      ]
     },
-    "AvailabilityZone" : {
-      "type" : "string",
-      "description" : "The Availability Zone where you want to create the router input. This must be a valid Availability Zone for the region specified by regionName, or the current region if no regionName is provided."
+    "list": {
+      "permissions": [
+        "mediaconnect:ListRouterInputs"
+      ]
     },
-    "Configuration" : {
-      "$ref" : "#/definitions/RouterInputConfiguration"
+    "read": {
+      "permissions": [
+        "mediaconnect:GetRouterInput"
+      ]
     },
-    "ContentQualityAnalysisConfiguration" : {
-      "$ref" : "#/definitions/RouterContentQualityAnalysisConfiguration"
-    },
-    "ContentQualityAnalysisType" : {
-      "$ref" : "#/definitions/RouterContentQualityAnalysisType"
-    },
-    "CreatedAt" : {
-      "type" : "string",
-      "description" : "The timestamp when the router input was created.",
-      "format" : "date-time"
-    },
-    "Id" : {
-      "type" : "string",
-      "description" : "The unique identifier of the router input."
-    },
-    "InputType" : {
-      "$ref" : "#/definitions/RouterInputType"
-    },
-    "IpAddress" : {
-      "type" : "string",
-      "description" : "The IP address of the router input."
-    },
-    "MaintenanceConfiguration" : {
-      "$ref" : "#/definitions/MaintenanceConfiguration"
-    },
-    "MaintenanceType" : {
-      "$ref" : "#/definitions/MaintenanceType"
-    },
-    "MaximumBitrate" : {
-      "type" : "integer",
-      "description" : "The maximum bitrate for the router input."
-    },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 128,
-      "minLength" : 1,
-      "description" : "The name of the router input."
-    },
-    "RegionName" : {
-      "type" : "string",
-      "description" : "The Amazon Web Services Region for the router input. Defaults to the current region if not specified."
-    },
-    "RoutedOutputs" : {
-      "type" : "integer",
-      "description" : "The number of router outputs associated with the router input."
-    },
-    "RoutingScope" : {
-      "$ref" : "#/definitions/RoutingScope"
-    },
-    "State" : {
-      "$ref" : "#/definitions/RouterInputState"
-    },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "description" : "Key-value pairs that can be used to tag and organize this router input.",
-      "insertionOrder" : false
-    },
-    "Tier" : {
-      "$ref" : "#/definitions/RouterInputTier"
-    },
-    "TransitEncryption" : {
-      "$ref" : "#/definitions/RouterInputTransitEncryption"
-    },
-    "UpdatedAt" : {
-      "type" : "string",
-      "description" : "The timestamp when the router input was last updated.",
-      "format" : "date-time"
+    "update": {
+      "permissions": [
+        "mediaconnect:ListTagsForResource",
+        "mediaconnect:TagResource",
+        "mediaconnect:UntagResource",
+        "mediaconnect:GetRouterInput",
+        "ec2:CreateNetworkInterface",
+        "ec2:CreateTags",
+        "iam:PassRole",
+        "mediaconnect:AssociateRouterNetworkInterface",
+        "mediaconnect:UpdateFlowOutput",
+        "mediaconnect:UpdateRouterInput",
+        "medialive:UpdateChannel"
+      ]
     }
   },
-  "required" : [ "Configuration", "MaximumBitrate", "Name", "RoutingScope", "Tier" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/AssociatedDestinationEndpointArns", "/properties/ContentQualityAnalysisType", "/properties/CreatedAt", "/properties/Id", "/properties/InputType", "/properties/IpAddress", "/properties/MaintenanceType", "/properties/RoutedOutputs", "/properties/State", "/properties/UpdatedAt" ],
-  "createOnlyProperties" : [ "/properties/Configuration/Standard/NetworkInterfaceArn", "/properties/Configuration/Merge/NetworkInterfaceArn", "/properties/Configuration/Failover/NetworkInterfaceArn", "/properties/AvailabilityZone", "/properties/RegionName" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "mediaconnect:GetRouterInput", "mediaconnect:ListRouterInputs", "ec2:CreateNetworkInterface", "ec2:CreateTags", "iam:PassRole", "mediaconnect:AssociateDestination", "mediaconnect:AssociateRouterNetworkInterface", "mediaconnect:CreateRouterInput", "mediaconnect:RegisterDestinationEndpoint", "mediaconnect:TagResource", "mediaconnect:UpdateFlowOutput", "medialive:UpdateChannel" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:routerInput:[a-z0-9]{12}$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "mediaconnect:GetRouterInput", "mediaconnect:UpdateRouterInput", "mediaconnect:UpdateFlowOutput", "medialive:UpdateChannel", "mediaconnect:ListRouterInputs", "mediaconnect:DeleteRouterInput", "mediaconnect:DeregisterDestinationEndpoint", "mediaconnect:DisassociateDestination" ]
+    "AssociatedDestinationEndpointArns": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 64,
+        "pattern": "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:destinationEndpoint:[a-z0-9]{12}$",
+        "type": "string"
+      },
+      "type": "array"
     },
-    "list" : {
-      "permissions" : [ "mediaconnect:ListRouterInputs" ]
+    "AvailabilityZone": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "mediaconnect:GetRouterInput" ]
+    "Configuration": {
+      "$ref": "#/definitions/RouterInputConfiguration"
     },
-    "update" : {
-      "permissions" : [ "mediaconnect:ListTagsForResource", "mediaconnect:TagResource", "mediaconnect:UntagResource", "mediaconnect:GetRouterInput", "ec2:CreateNetworkInterface", "ec2:CreateTags", "iam:PassRole", "mediaconnect:AssociateRouterNetworkInterface", "mediaconnect:UpdateFlowOutput", "mediaconnect:UpdateRouterInput", "medialive:UpdateChannel" ]
+    "ContentQualityAnalysisConfiguration": {
+      "$ref": "#/definitions/RouterContentQualityAnalysisConfiguration"
+    },
+    "ContentQualityAnalysisType": {
+      "$ref": "#/definitions/RouterContentQualityAnalysisType"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Id": {
+      "type": "string"
+    },
+    "InputType": {
+      "$ref": "#/definitions/RouterInputType"
+    },
+    "IpAddress": {
+      "type": "string"
+    },
+    "MaintenanceConfiguration": {
+      "$ref": "#/definitions/MaintenanceConfiguration"
+    },
+    "MaintenanceType": {
+      "$ref": "#/definitions/MaintenanceType"
+    },
+    "MaximumBitrate": {
+      "type": "integer"
+    },
+    "Name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "RegionName": {
+      "type": "string"
+    },
+    "RoutedOutputs": {
+      "type": "integer"
+    },
+    "RoutingScope": {
+      "$ref": "#/definitions/RoutingScope"
+    },
+    "State": {
+      "$ref": "#/definitions/RouterInputState"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    },
+    "Tier": {
+      "$ref": "#/definitions/RouterInputTier"
+    },
+    "TransitEncryption": {
+      "$ref": "#/definitions/RouterInputTransitEncryption"
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
     }
   },
-  "tagging" : {
-    "cloudFormationSystemTags" : true,
-    "permissions" : [ "mediaconnect:ListTagsForResource", "mediaconnect:TagResource", "mediaconnect:UntagResource" ],
-    "tagOnCreate" : true,
-    "tagProperty" : "/properties/Tags",
-    "tagUpdatable" : true,
-    "taggable" : true
+  "propertyTransform": {
+    "/properties/MaintenanceConfiguration/PreferredDayTime/Time": "($groups := $match(Time, /^([0-9]{2}):([0-9]{2})(?::([0-9]{2})(?:\\.[0-9]+)?)?(?:Z|([+\\-][0-9]{2}:[0-9]{2}))?$/).groups;$seconds := $groups[2] ? $groups[2] : \"00\";$timezone := $groups[3] ? $groups[3] : \"+00:00\";$join([$groups[0], \":\", $groups[1], \":\", $seconds, \"Z\"]);)"
   },
-  "propertyTransform" : {
-    "/properties/MaintenanceConfiguration/PreferredDayTime/Time" : "($groups := $match(Time, /^([0-9]{2}):([0-9]{2})(?::([0-9]{2})(?:\\.[0-9]+)?)?(?:Z|([+\\-][0-9]{2}:[0-9]{2}))?$/).groups;$seconds := $groups[2] ? $groups[2] : \"00\";$timezone := $groups[3] ? $groups[3] : \"+00:00\";$join([$groups[0], \":\", $groups[1], \":\", $seconds, \"Z\"]);)"
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/AssociatedDestinationEndpointArns",
+    "/properties/ContentQualityAnalysisType",
+    "/properties/CreatedAt",
+    "/properties/Id",
+    "/properties/InputType",
+    "/properties/IpAddress",
+    "/properties/MaintenanceType",
+    "/properties/RoutedOutputs",
+    "/properties/State",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "Configuration",
+    "MaximumBitrate",
+    "Name",
+    "RoutingScope",
+    "Tier"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "mediaconnect:ListTagsForResource",
+      "mediaconnect:TagResource",
+      "mediaconnect:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "additionalProperties" : false
+  "typeName": "AWS::MediaConnect::RouterInput"
 }

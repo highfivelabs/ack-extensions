@@ -49,27 +49,21 @@ spec:
           spec:
             properties:
               deploymentOrder:
-                description: The deployment order for the environment.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'deploymentOrder is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: The description of the Amazon DataZone environment.
                 maxLength: 2048
                 type: string
               domainIdentifier:
-                description: The identifier of the Amazon DataZone domain in which
-                  the environment would be created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'domainIdentifier is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               environmentAccountIdentifier:
-                description: The AWS account in which the Amazon DataZone environment
-                  is created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'environmentAccountIdentifier is create-only (CloudFormation
@@ -77,8 +71,6 @@ spec:
                     made'
                   rule: self == oldSelf
               environmentAccountRegion:
-                description: The AWS region in which the Amazon DataZone environment
-                  is created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'environmentAccountRegion is create-only (CloudFormation
@@ -86,7 +78,6 @@ spec:
                     made'
                   rule: self == oldSelf
               environmentBlueprintIdentifier:
-                description: The identifier of the environment blueprint.
                 type: string
                 x-kubernetes-validations:
                 - message: 'environmentBlueprintIdentifier is create-only (CloudFormation
@@ -94,7 +85,6 @@ spec:
                     made'
                   rule: self == oldSelf
               environmentConfigurationId:
-                description: The identifier of the environment configuration.
                 type: string
                 x-kubernetes-validations:
                 - message: 'environmentConfigurationId is create-only (CloudFormation
@@ -102,8 +92,6 @@ spec:
                     made'
                   rule: self == oldSelf
               environmentProfileIdentifier:
-                description: The ID of the environment profile with which the Amazon
-                  DataZone environment would be created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'environmentProfileIdentifier is create-only (CloudFormation
@@ -111,39 +99,29 @@ spec:
                     made'
                   rule: self == oldSelf
               environmentRoleArn:
-                description: Environment role arn for custom aws environment permissions
                 type: string
               glossaryTerms:
-                description: The glossary terms that can be used in the Amazon DataZone
-                  environment.
                 items:
                   type: string
                 maxItems: 20
                 minItems: 0
                 type: array
               name:
-                description: The name of the environment.
                 maxLength: 64
                 minLength: 1
                 type: string
               projectIdentifier:
-                description: The ID of the Amazon DataZone project in which the environment
-                  would be created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'projectIdentifier is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               userParameters:
-                description: The user parameters of the Amazon DataZone environment.
                 items:
-                  description: The parameter details of an environment.
                   properties:
                     name:
-                      description: The name of an environment parameter.
                       type: string
                     value:
-                      description: The value of an environment parameter.
                       type: string
                   type: object
                 type: array
@@ -205,12 +183,8 @@ spec:
                 - region
                 type: object
               awsAccountId:
-                description: The AWS account in which the Amazon DataZone environment
-                  is created.
                 type: string
               awsAccountRegion:
-                description: The AWS region in which the Amazon DataZone environment
-                  is created.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -264,38 +238,24 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp of when the environment was created.
                 type: string
               createdBy:
-                description: The Amazon DataZone user who created the environment.
                 type: string
               domainId:
-                description: The identifier of the Amazon DataZone domain in which
-                  the environment is created.
                 type: string
               environmentBlueprintId:
-                description: The ID of the blueprint with which the Amazon DataZone
-                  environment was created.
                 type: string
               environmentProfileId:
-                description: The ID of the environment profile with which the Amazon
-                  DataZone environment was created.
                 type: string
               id:
-                description: The ID of the Amazon DataZone environment.
                 type: string
               projectId:
-                description: The ID of the Amazon DataZone project in which the environment
-                  is created.
                 type: string
               provider:
-                description: The provider of the Amazon DataZone environment.
                 type: string
               status:
-                description: The status of the Amazon DataZone environment.
                 type: string
               updatedAt:
-                description: The timestamp of when the environment was updated.
                 type: string
             type: object
         required:

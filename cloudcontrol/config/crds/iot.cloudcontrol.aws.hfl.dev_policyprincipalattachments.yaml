@@ -49,15 +49,12 @@ spec:
           spec:
             properties:
               policyName:
-                description: The name of the AWS IoT policy
                 type: string
                 x-kubernetes-validations:
                 - message: 'policyName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               principal:
-                description: The principal, which can be a certificate ARN (as returned
-                  from the CreateCertificate operation) or an Amazon Cognito ID
                 type: string
                 x-kubernetes-validations:
                 - message: 'principal is create-only (CloudFormation createOnlyProperties):

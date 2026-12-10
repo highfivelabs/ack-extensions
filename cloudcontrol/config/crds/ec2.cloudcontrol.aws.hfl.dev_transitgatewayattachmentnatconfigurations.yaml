@@ -49,27 +49,17 @@ spec:
           spec:
             properties:
               natGatewayRules:
-                description: 'The complete set of NAT rules for the attachment. Updating
-                  this property replaces the entire rule set: rules omitted from the
-                  new value are removed.'
                 items:
-                  description: A static 1:1 NAT rule. Traffic whose source address
-                    falls within MatchSourceCidr is translated to the corresponding
-                    address in NatCidr.
                   properties:
                     matchSourceCidr:
-                      description: The source CIDR that the rule matches on.
                       maxLength: 18
                       minLength: 1
                       type: string
                     natCidr:
-                      description: The CIDR that the matched source addresses are
-                        translated to.
                       maxLength: 18
                       minLength: 1
                       type: string
                     ruleNumber:
-                      description: The rule number.
                       maximum: 32766
                       minimum: 1
                       type: integer
@@ -82,33 +72,16 @@ spec:
                 minItems: 1
                 type: array
               natGatewaySupport:
-                description: Whether NAT gateway support is enabled on the attachment.
-                  Set to disable to stage NAT rules without activating them; the rules
-                  are retained and become active when this is later set to enable.
                 enum:
                 - enable
                 - disable
                 type: string
               natSystemRouteSupport:
-                description: 'Whether routes for the NAT CIDRs are installed into
-                  the transit gateway route tables associated with the attachment.
-                  Whether this is configurable depends on the attachment; where the
-                  value is forced, supplying the opposite value is rejected. Omitting
-                  this property leaves the setting to the service: on a new configuration
-                  the service applies the attachment''s default, but on an attachment
-                  where the value is configurable it keeps the value already in effect
-                  rather than reverting to that default. Removing this property from
-                  a template, or deleting this resource, therefore leaves the setting
-                  at its last value rather than restoring the default, and a resource
-                  later created on the same attachment without this property inherits
-                  that value.'
                 enum:
                 - enable
                 - disable
                 type: string
               transitGatewayAttachmentId:
-                description: The ID of the transit gateway attachment to configure
-                  NAT on.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayAttachmentId is create-only (CloudFormation
@@ -142,10 +115,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Synthetic ARN encoding the NAT configuration's identity
-                  (the transit gateway attachment ID). Transit Gateway does not issue
-                  an ARN for a NAT configuration; this value exists so the configuration
-                  has a primary identifier, and it is not accepted by any EC2 API.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

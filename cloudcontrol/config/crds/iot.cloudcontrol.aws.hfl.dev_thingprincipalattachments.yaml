@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               principal:
-                description: The principal, which can be a certificate ARN (as returned
-                  from the CreateCertificate operation) or an Amazon Cognito ID.
                 type: string
                 x-kubernetes-validations:
                 - message: 'principal is create-only (CloudFormation createOnlyProperties):
@@ -77,15 +75,12 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               thingName:
-                description: The name of the AWS IoT thing.
                 type: string
                 x-kubernetes-validations:
                 - message: 'thingName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               thingPrincipalType:
-                description: The type of the relation you want to specify when you
-                  attach a principal to a thing.
                 type: string
                 x-kubernetes-validations:
                 - message: 'thingPrincipalType is create-only (CloudFormation createOnlyProperties):

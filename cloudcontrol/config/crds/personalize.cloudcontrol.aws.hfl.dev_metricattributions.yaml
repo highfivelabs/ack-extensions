@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               datasetGroupArn:
-                description: The ARN of the destination dataset group.
                 maxLength: 256
                 type: string
                 x-kubernetes-validations:
@@ -57,20 +56,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               metrics:
-                description: A list of metric attributes for the metric attribution.
                 items:
-                  description: A metric attribute for the metric attribution.
                   properties:
                     eventType:
-                      description: The metric's event type.
                       maxLength: 256
                       type: string
                     expression:
-                      description: The attribute's expression.
                       maxLength: 256
                       type: string
                     metricName:
-                      description: The metric's name.
                       maxLength: 256
                       type: string
                   required:
@@ -85,22 +79,16 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               metricsOutputConfig:
-                description: The output configuration details for the metric attribution.
                 properties:
                   roleArn:
-                    description: The ARN of the IAM role for the metric attribution.
                     maxLength: 256
                     type: string
                   s3DataDestination:
-                    description: The configuration details of an Amazon S3 output
-                      bucket.
                     properties:
                       kmsKeyArn:
-                        description: The ARN of the KMS key.
                         maxLength: 2048
                         type: string
                       path:
-                        description: The file path of the Amazon S3 bucket.
                         maxLength: 256
                         type: string
                     required:
@@ -110,7 +98,6 @@ spec:
                 - roleArn
                 type: object
               name:
-                description: The name of the metric attribution.
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -202,10 +189,8 @@ spec:
                   type: object
                 type: array
               metricAttributionArn:
-                description: The ARN of the metric attribution.
                 type: string
               status:
-                description: The status of the metric attribution.
                 type: string
             type: object
         required:

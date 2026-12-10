@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               blueprintName:
-                description: Name of the Blueprint
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -59,29 +58,22 @@ spec:
               kmsEncryptionContext:
                 additionalProperties:
                   type: string
-                description: KMS encryption context
                 type: object
               kmsKeyId:
-                description: KMS key identifier
                 maxLength: 2048
                 minLength: 1
                 type: string
               schema:
-                description: Schema of the blueprint
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               tags:
-                description: List of Tags
                 items:
-                  description: Definition of the key/value pair for a tag
                   properties:
                     key:
-                      description: Key for the tag
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Value for the tag
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -93,7 +85,6 @@ spec:
                 minItems: 0
                 type: array
               type:
-                description: Modality Type
                 enum:
                 - DOCUMENT
                 - IMAGE
@@ -133,10 +124,8 @@ spec:
                 - region
                 type: object
               blueprintArn:
-                description: ARN of a Blueprint
                 type: string
               blueprintStage:
-                description: Stage of the Blueprint
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -190,10 +179,8 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: Creation timestamp
                 type: string
               lastModifiedTime:
-                description: Last modified timestamp
                 type: string
             type: object
         required:

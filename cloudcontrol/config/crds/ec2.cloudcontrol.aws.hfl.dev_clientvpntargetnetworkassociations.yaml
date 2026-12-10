@@ -49,33 +49,24 @@ spec:
           spec:
             properties:
               availabilityZone:
-                description: The Availability Zone to associate with the Client VPN
-                  endpoint. Used for Transit Gateway-based endpoints in place of SubnetId.
                 type: string
                 x-kubernetes-validations:
                 - message: 'availabilityZone is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               availabilityZoneId:
-                description: The ID of the Availability Zone to associate with the
-                  Client VPN endpoint. Used for Transit Gateway-based endpoints in
-                  place of SubnetId.
                 type: string
                 x-kubernetes-validations:
                 - message: 'availabilityZoneId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               clientVpnEndpointId:
-                description: The ID of the Client VPN endpoint.
                 type: string
                 x-kubernetes-validations:
                 - message: 'clientVpnEndpointId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               subnetId:
-                description: The ID of the subnet to associate with the Client VPN
-                  endpoint. Required for VPC-based endpoints. For Transit Gateway-based
-                  endpoints, use AvailabilityZone or AvailabilityZoneId instead.
                 type: string
                 x-kubernetes-validations:
                 - message: 'subnetId is create-only (CloudFormation createOnlyProperties):
@@ -114,8 +105,6 @@ spec:
                 - region
                 type: object
               associationId:
-                description: The ID of the association between the Client VPN endpoint
-                  and the target network.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

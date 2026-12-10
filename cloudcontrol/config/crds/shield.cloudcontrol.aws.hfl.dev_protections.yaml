@@ -48,38 +48,17 @@ spec:
           spec:
             properties:
               applicationLayerAutomaticResponseConfiguration:
-                description: The automatic application layer DDoS mitigation settings
-                  for a Protection. This configuration determines whether Shield Advanced
-                  automatically manages rules in the web ACL in order to respond to
-                  application layer events that Shield Advanced determines to be DDoS
-                  attacks.
                 properties:
                   action:
-                    description: Specifies the action setting that Shield Advanced
-                      should use in the AWS WAF rules that it creates on behalf of
-                      the protected resource in response to DDoS attacks. You specify
-                      this as part of the configuration for the automatic application
-                      layer DDoS mitigation feature, when you enable or update automatic
-                      mitigation. Shield Advanced creates the AWS WAF rules in a Shield
-                      Advanced-managed rule group, inside the web ACL that you have
-                      associated with the resource.
                     properties:
                       block:
-                        description: |-
-                          Specifies that Shield Advanced should configure its AWS WAF rules with the AWS WAF `Block` action.
-                          You must specify exactly one action, either `Block` or `Count`.
                         type: object
                         x-kubernetes-preserve-unknown-fields: true
                       count:
-                        description: |-
-                          Specifies that Shield Advanced should configure its AWS WAF rules with the AWS WAF `Count` action.
-                          You must specify exactly one action, either `Block` or `Count`.
                         type: object
                         x-kubernetes-preserve-unknown-fields: true
                     type: object
                   status:
-                    description: Indicates whether automatic application layer DDoS
-                      mitigation is enabled for the protection.
                     enum:
                     - ENABLED
                     - DISABLED
@@ -89,8 +68,6 @@ spec:
                 - status
                 type: object
               healthCheckArns:
-                description: The Amazon Resource Names (ARNs) of the health check
-                  to associate with the protection.
                 items:
                   maxLength: 2048
                   minLength: 1
@@ -98,7 +75,6 @@ spec:
                 maxItems: 1
                 type: array
               name:
-                description: Friendly name for the Protection.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -107,8 +83,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               resourceArn:
-                description: The ARN (Amazon Resource Name) of the resource to be
-                  protected.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -137,30 +111,13 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: One or more tag key-value pairs for the Protection object.
                 items:
-                  description: A tag associated with an AWS resource. Tags are key:value
-                    pairs that you can use to categorize and manage your resources,
-                    for purposes like billing or other management. Typically, the
-                    tag key represents a category, such as "environment", and the
-                    tag value represents a specific value within that category, such
-                    as "test," "development," or "production". Or you might set the
-                    tag key to "customer" and the value to the customer name or ID.
-                    You can specify one or more tags to add to each AWS resource,
-                    up to 50 tags for a resource.
                   properties:
                     key:
-                      description: Part of the key:value pair that defines a tag.
-                        You can use a tag key to describe a category of information,
-                        such as "customer." Tag keys are case-sensitive.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Part of the key:value pair that defines a tag.
-                        You can use a tag value to describe a specific value within
-                        a category, such as "companyA" or "companyB." Tag values are
-                        case-sensitive.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -255,10 +212,8 @@ spec:
                   type: object
                 type: array
               protectionArn:
-                description: The ARN (Amazon Resource Name) of the protection.
                 type: string
               protectionId:
-                description: The unique identifier (ID) of the protection.
                 type: string
             type: object
         required:

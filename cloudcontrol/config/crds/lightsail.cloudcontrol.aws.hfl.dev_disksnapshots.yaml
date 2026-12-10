@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               diskName:
-                description: The name of the source disk from which the snapshot was
-                  created.
                 maxLength: 255
                 minLength: 2
                 type: string
@@ -59,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               diskSnapshotName:
-                description: The name of the disk snapshot (e.g., my-disk-snapshot).
                 maxLength: 255
                 minLength: 2
                 type: string
@@ -68,25 +65,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -174,47 +159,29 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the disk snapshot was created.
                 type: string
               diskSnapshotArn:
-                description: The Amazon Resource Name (ARN) of the disk snapshot.
                 type: string
               fromDiskName:
-                description: The name of the source disk from which the disk snapshot
-                  was created.
                 type: string
               isFromAutoSnapshot:
-                description: A Boolean value indicating whether the snapshot was created
-                  from an automatic snapshot.
                 type: boolean
               location:
-                description: The AWS Region and Availability Zone where the disk snapshot
-                  was created.
                 properties:
                   availabilityZone:
-                    description: The Availability Zone where the disk snapshot was
-                      created.
                     type: string
                   regionName:
-                    description: The AWS Region where the disk snapshot was created.
                     type: string
                 type: object
               progress:
-                description: The progress of the disk snapshot creation operation.
                 type: string
               resourceType:
-                description: The Lightsail resource type (DiskSnapshot).
                 type: string
               sizeInGb:
-                description: The size of the disk snapshot in GB.
                 type: integer
               state:
-                description: The status of the disk snapshot operation.
                 type: string
               supportCode:
-                description: The support code. Include this code in your email to
-                  support when you have questions about an instance or another resource
-                  in Lightsail.
                 type: string
             type: object
         required:

@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               domainAccessRoleArn:
-                description: The ARN of the customer-provided IAM role in the management
-                  account used for domain access.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -59,22 +57,16 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               identityProviderConfiguration:
-                description: Identity provider configuration for the domain.
                 properties:
                   identityCenterConfiguration:
-                    description: Identity Center configuration. Required when identityProviders
-                      includes IDC.
                     properties:
                       identityCenterInstanceArn:
-                        description: Identity Center instance ARN
                         maxLength: 2048
                         minLength: 1
                         type: string
                     type: object
                 type: object
               identityProviders:
-                description: The identity providers configured for the organization
-                  domain.
                 items:
                   enum:
                   - IAM
@@ -84,22 +76,17 @@ spec:
                 minItems: 1
                 type: array
               name:
-                description: A name that identifies the organization domain.
                 maxLength: 63
                 minLength: 3
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -135,7 +122,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the organization domain.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -189,38 +175,26 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the organization domain was created.
                 type: string
               customEndpointUrls:
-                description: Additional endpoint URLs derived from the domain name.
                 items:
                   type: string
                 type: array
               domainEndpointUrl:
-                description: The HTTPS endpoint URL for accessing the organization
-                  domain.
                 type: string
               domainId:
-                description: The unique ID of the organization domain.
                 type: string
               identityCenterApplicationArn:
-                description: The ARN of the Identity Center application. Absent for
-                  IAM-only domains.
                 type: string
               organizationId:
-                description: The ID of the AWS Organization that owns the domain.
                 type: string
               ownerAccountId:
-                description: The AWS account ID that owns the organization domain.
                 type: string
               region:
-                description: The Region where this organization domain was created.
                 type: string
               status:
-                description: Current status of the organization domain.
                 type: string
               updatedAt:
-                description: The timestamp when the organization domain was last updated.
                 type: string
             type: object
         required:

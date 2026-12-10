@@ -1,201 +1,260 @@
 {
-  "typeName" : "AWS::SecurityAgent::PrivateConnection",
-  "description" : "Resource Type definition for AWS::SecurityAgent::PrivateConnection. A private connection allows Security Agent to reach a target resource privately via a VPC Lattice resource gateway.",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag."
+  "additionalIdentifiers": [
+    [
+      "/properties/PrivateConnectionName"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/PrivateConnectionName",
+    "/properties/Mode"
+  ],
+  "definitions": {
+    "Mode": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "ServiceManaged"
+          ]
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag."
+        {
+          "required": [
+            "SelfManaged"
+          ]
+        }
+      ],
+      "properties": {
+        "SelfManaged": {
+          "$ref": "#/definitions/SelfManaged"
+        },
+        "ServiceManaged": {
+          "$ref": "#/definitions/ServiceManaged"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ServiceManaged" : {
-      "description" : "The configuration for a service-managed private connection, where the service manages the resource gateway lifecycle.",
-      "type" : "object",
-      "properties" : {
-        "HostAddress" : {
-          "type" : "string",
-          "description" : "The IP address or DNS name of the target resource."
-        },
-        "VpcId" : {
-          "type" : "string",
-          "description" : "The VPC to create the service-managed resource gateway in."
-        },
-        "SubnetIds" : {
-          "type" : "array",
-          "description" : "The subnets that the service-managed resource gateway spans.",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "SecurityGroupIds" : {
-          "type" : "array",
-          "description" : "The security groups to attach to the service-managed resource gateway.",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "IpAddressType" : {
-          "type" : "string",
-          "description" : "The IP address type of the service-managed resource gateway.",
-          "enum" : [ "IPV4", "IPV6", "DUAL_STACK" ]
-        },
-        "Ipv4AddressesPerEni" : {
-          "type" : "integer",
-          "description" : "The number of IPv4 addresses in each elastic network interface for the service-managed resource gateway."
-        },
-        "PortRanges" : {
-          "type" : "array",
-          "description" : "The TCP port ranges that a consumer can use to access the resource.",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "DnsResolution" : {
-          "type" : "string",
-          "description" : "The DNS resolution mode for the resource gateway.",
-          "enum" : [ "PUBLIC", "IN_VPC" ]
+    "SelfManaged": {
+      "additionalProperties": false,
+      "properties": {
+        "ResourceConfigurationId": {
+          "type": "string"
         }
       },
-      "required" : [ "HostAddress", "VpcId", "SubnetIds" ],
-      "additionalProperties" : false
+      "required": [
+        "ResourceConfigurationId"
+      ],
+      "type": "object"
     },
-    "SelfManaged" : {
-      "description" : "The configuration for a self-managed private connection, where you manage your own resource configuration.",
-      "type" : "object",
-      "properties" : {
-        "ResourceConfigurationId" : {
-          "type" : "string",
-          "description" : "The identifier or ARN of the resource configuration."
-        }
-      },
-      "required" : [ "ResourceConfigurationId" ],
-      "additionalProperties" : false
-    },
-    "Mode" : {
-      "description" : "The configuration for the private connection. Specify either a service-managed or a self-managed mode.",
-      "type" : "object",
-      "properties" : {
-        "ServiceManaged" : {
-          "$ref" : "#/definitions/ServiceManaged"
+    "ServiceManaged": {
+      "additionalProperties": false,
+      "properties": {
+        "DnsResolution": {
+          "enum": [
+            "PUBLIC",
+            "IN_VPC"
+          ],
+          "type": "string"
         },
-        "SelfManaged" : {
-          "$ref" : "#/definitions/SelfManaged"
+        "HostAddress": {
+          "type": "string"
+        },
+        "IpAddressType": {
+          "enum": [
+            "IPV4",
+            "IPV6",
+            "DUAL_STACK"
+          ],
+          "type": "string"
+        },
+        "Ipv4AddressesPerEni": {
+          "type": "integer"
+        },
+        "PortRanges": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "SecurityGroupIds": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "SubnetIds": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "VpcId": {
+          "type": "string"
         }
       },
-      "oneOf" : [ {
-        "required" : [ "ServiceManaged" ]
-      }, {
-        "required" : [ "SelfManaged" ]
-      } ],
-      "additionalProperties" : false
+      "required": [
+        "HostAddress",
+        "VpcId",
+        "SubnetIds"
+      ],
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the private connection.",
-      "pattern" : "^arn:aws(-[a-z]+)*:securityagent:[a-z0-9-]+:[0-9]{12}:.+$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "securityagent:CreatePrivateConnection",
+        "securityagent:DescribePrivateConnection",
+        "securityagent:TagResource",
+        "securityagent:ListTagsForResource",
+        "iam:CreateServiceLinkedRole",
+        "vpc-lattice:GetResourceConfiguration",
+        "vpc-lattice:CreateServiceNetworkResourceAssociation",
+        "vpc-lattice:AssociateViaAWSService"
+      ]
     },
-    "PrivateConnectionName" : {
-      "type" : "string",
-      "description" : "A unique name for the private connection within your account."
+    "delete": {
+      "permissions": [
+        "securityagent:DeletePrivateConnection",
+        "securityagent:DescribePrivateConnection",
+        "securityagent:ListTagsForResource"
+      ]
     },
-    "Mode" : {
-      "$ref" : "#/definitions/Mode"
+    "list": {
+      "permissions": [
+        "securityagent:ListPrivateConnections"
+      ]
     },
-    "Certificate" : {
-      "type" : "string",
-      "description" : "The PEM-encoded certificate chain for the private connection."
+    "read": {
+      "permissions": [
+        "securityagent:DescribePrivateConnection",
+        "securityagent:ListTagsForResource"
+      ]
     },
-    "Type" : {
-      "type" : "string",
-      "description" : "The type of the private connection, indicating whether it is service-managed or self-managed.",
-      "enum" : [ "SERVICE_MANAGED", "SELF_MANAGED" ]
-    },
-    "Status" : {
-      "type" : "string",
-      "description" : "The current status of the private connection.",
-      "enum" : [ "ACTIVE", "CREATE_IN_PROGRESS", "CREATE_FAILED", "DELETE_IN_PROGRESS", "DELETE_FAILED" ]
-    },
-    "ResourceGatewayId" : {
-      "type" : "string",
-      "description" : "The identifier or ARN of the VPC Lattice resource gateway."
-    },
-    "HostAddress" : {
-      "type" : "string",
-      "description" : "The IP address or DNS name of the target resource."
-    },
-    "VpcId" : {
-      "type" : "string",
-      "description" : "The identifier of the VPC the resource gateway is created in."
-    },
-    "ResourceConfigurationId" : {
-      "type" : "string",
-      "description" : "The identifier or ARN of the VPC Lattice resource configuration."
-    },
-    "CertificateExpiryTime" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The date and time the connection's certificate expires, in UTC format."
-    },
-    "DnsResolution" : {
-      "type" : "string",
-      "description" : "The DNS resolution mode for the resource gateway.",
-      "enum" : [ "PUBLIC", "IN_VPC" ]
-    },
-    "Tags" : {
-      "description" : "The tags attached to the private connection.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "securityagent:UpdatePrivateConnectionCertificate",
+        "securityagent:DescribePrivateConnection",
+        "securityagent:TagResource",
+        "securityagent:UntagResource",
+        "securityagent:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "PrivateConnectionName" ],
-  "writeOnlyProperties" : [ "/properties/Certificate", "/properties/Mode" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Type", "/properties/Status", "/properties/ResourceGatewayId", "/properties/HostAddress", "/properties/VpcId", "/properties/ResourceConfigurationId", "/properties/CertificateExpiryTime", "/properties/DnsResolution" ],
-  "createOnlyProperties" : [ "/properties/PrivateConnectionName", "/properties/Mode" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/PrivateConnectionName" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "securityagent:TagResource", "securityagent:UntagResource", "securityagent:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "securityagent:CreatePrivateConnection", "securityagent:DescribePrivateConnection", "securityagent:TagResource", "securityagent:ListTagsForResource", "iam:CreateServiceLinkedRole", "vpc-lattice:GetResourceConfiguration", "vpc-lattice:CreateServiceNetworkResourceAssociation", "vpc-lattice:AssociateViaAWSService" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "^arn:aws(-[a-z]+)*:securityagent:[a-z0-9-]+:[0-9]{12}:.+$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "securityagent:DescribePrivateConnection", "securityagent:ListTagsForResource" ]
+    "Certificate": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "securityagent:UpdatePrivateConnectionCertificate", "securityagent:DescribePrivateConnection", "securityagent:TagResource", "securityagent:UntagResource", "securityagent:ListTagsForResource" ]
+    "CertificateExpiryTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "securityagent:DeletePrivateConnection", "securityagent:DescribePrivateConnection", "securityagent:ListTagsForResource" ]
+    "DnsResolution": {
+      "enum": [
+        "PUBLIC",
+        "IN_VPC"
+      ],
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "securityagent:ListPrivateConnections" ]
+    "HostAddress": {
+      "type": "string"
+    },
+    "Mode": {
+      "$ref": "#/definitions/Mode"
+    },
+    "PrivateConnectionName": {
+      "type": "string"
+    },
+    "ResourceConfigurationId": {
+      "type": "string"
+    },
+    "ResourceGatewayId": {
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "ACTIVE",
+        "CREATE_IN_PROGRESS",
+        "CREATE_FAILED",
+        "DELETE_IN_PROGRESS",
+        "DELETE_FAILED"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Type": {
+      "enum": [
+        "SERVICE_MANAGED",
+        "SELF_MANAGED"
+      ],
+      "type": "string"
+    },
+    "VpcId": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Type",
+    "/properties/Status",
+    "/properties/ResourceGatewayId",
+    "/properties/HostAddress",
+    "/properties/VpcId",
+    "/properties/ResourceConfigurationId",
+    "/properties/CertificateExpiryTime",
+    "/properties/DnsResolution"
+  ],
+  "required": [
+    "PrivateConnectionName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "securityagent:TagResource",
+      "securityagent:UntagResource",
+      "securityagent:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::SecurityAgent::PrivateConnection",
+  "writeOnlyProperties": [
+    "/properties/Certificate",
+    "/properties/Mode"
+  ]
 }

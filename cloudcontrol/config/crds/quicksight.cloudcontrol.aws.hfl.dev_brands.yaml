@@ -50,144 +50,104 @@ spec:
               brandDefinition:
                 properties:
                   applicationTheme:
-                    description: The application theme.
                     properties:
                       brandColorPalette:
-                        description: The color palette.
                         properties:
                           accent:
-                            description: The palette colors.
                             properties:
                               background:
-                                description: The background color.
                                 type: string
                               foreground:
-                                description: The foreground color.
                                 type: string
                             type: object
                           danger:
-                            description: The palette colors.
                             properties:
                               background:
-                                description: The background color.
                                 type: string
                               foreground:
-                                description: The foreground color.
                                 type: string
                             type: object
                           dimension:
-                            description: The palette colors.
                             properties:
                               background:
-                                description: The background color.
                                 type: string
                               foreground:
-                                description: The foreground color.
                                 type: string
                             type: object
                           info:
-                            description: The palette colors.
                             properties:
                               background:
-                                description: The background color.
                                 type: string
                               foreground:
-                                description: The foreground color.
                                 type: string
                             type: object
                           measure:
-                            description: The palette colors.
                             properties:
                               background:
-                                description: The background color.
                                 type: string
                               foreground:
-                                description: The foreground color.
                                 type: string
                             type: object
                           primary:
-                            description: The palette colors.
                             properties:
                               background:
-                                description: The background color.
                                 type: string
                               foreground:
-                                description: The foreground color.
                                 type: string
                             type: object
                           secondary:
-                            description: The palette colors.
                             properties:
                               background:
-                                description: The background color.
                                 type: string
                               foreground:
-                                description: The foreground color.
                                 type: string
                             type: object
                           success:
-                            description: The palette colors.
                             properties:
                               background:
-                                description: The background color.
                                 type: string
                               foreground:
-                                description: The foreground color.
                                 type: string
                             type: object
                           warning:
-                            description: The palette colors.
                             properties:
                               background:
-                                description: The background color.
                                 type: string
                               foreground:
-                                description: The foreground color.
                                 type: string
                             type: object
                         type: object
                       brandElementStyle:
-                        description: The element style.
                         properties:
                           navbarStyle:
-                            description: The navigation bar style.
                             properties:
                               contextualNavbar:
-                                description: The palette colors.
                                 properties:
                                   background:
-                                    description: The background color.
                                     type: string
                                   foreground:
-                                    description: The foreground color.
                                     type: string
                                 type: object
                               globalNavbar:
-                                description: The palette colors.
                                 properties:
                                   background:
-                                    description: The background color.
                                     type: string
                                   foreground:
-                                    description: The foreground color.
                                     type: string
                                 type: object
                             type: object
                         type: object
                     type: object
                   brandName:
-                    description: The name of the brand.
                     maxLength: 512
                     minLength: 1
                     type: string
                   description:
-                    description: The description of the brand.
                     maxLength: 2048
                     minLength: 1
                     type: string
                 type: object
               brandId:
-                description: The ID of the QuickSight brand.
                 maxLength: 512
                 minLength: 1
                 type: string
@@ -196,16 +156,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags for the brand.
                 items:
                   properties:
                     key:
-                      description: Tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -240,14 +197,10 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the brand.
                 type: string
               awsAccountId:
-                description: The ID of the Amazon Web Services account that owns the
-                  brand.
                 type: string
               brandStatus:
-                description: The status of the brand.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -301,16 +254,12 @@ spec:
                   type: object
                 type: array
               createdTime:
-                description: The time that the brand was created.
                 type: string
               lastUpdatedTime:
-                description: The last time the brand was updated.
                 type: string
               versionId:
-                description: The ID of the version.
                 type: string
               versionStatus:
-                description: The status of the version.
                 type: string
             type: object
         required:

@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               jsonString:
-                description: The JSON representation of a lens.
                 maxLength: 500000
                 minLength: 2
                 type: string
@@ -57,7 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               lensVersion:
-                description: The version of the lens.
                 maxLength: 32
                 minLength: 1
                 type: string
@@ -66,7 +64,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags assigned to the lens.
                 items:
                   properties:
                     key:
@@ -159,19 +156,14 @@ spec:
                   type: object
                 type: array
               description:
-                description: The description of the lens.
                 type: string
               lensArn:
-                description: The ARN of the lens.
                 type: string
               lensId:
-                description: The unique identifier of the lens.
                 type: string
               name:
-                description: The full name of the lens.
                 type: string
               owner:
-                description: The Amazon Web Services account ID that owns the lens.
                 type: string
             type: object
         required:

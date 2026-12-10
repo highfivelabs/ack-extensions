@@ -1,106 +1,130 @@
 {
-  "typeName" : "AWS::Omics::ReferenceStore",
-  "description" : "Definition of AWS::Omics::ReferenceStore Resource Type",
-  "definitions" : {
-    "EncryptionType" : {
-      "type" : "string",
-      "enum" : [ "KMS" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Description",
+    "/properties/Name",
+    "/properties/SseConfig",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "EncryptionType": {
+      "enum": [
+        "KMS"
+      ],
+      "type": "string"
     },
-    "SseConfig" : {
-      "type" : "object",
-      "description" : "Server-side encryption (SSE) settings for a store.",
-      "properties" : {
-        "Type" : {
-          "$ref" : "#/definitions/EncryptionType"
+    "SseConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "KeyArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "arn:([^:\n]*):([^:\n]*):([^:\n]*):([0-9]{12}):([^:\n]*)",
+          "type": "string"
         },
-        "KeyArn" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 20,
-          "pattern" : "arn:([^:\n]*):([^:\n]*):([^:\n]*):([0-9]{12}):([^:\n]*)",
-          "description" : "An encryption key ARN."
+        "Type": {
+          "$ref": "#/definitions/EncryptionType"
         }
       },
-      "required" : [ "Type" ],
-      "additionalProperties" : false
+      "required": [
+        "Type"
+      ],
+      "type": "object"
     },
-    "TagMap" : {
-      "type" : "object",
-      "patternProperties" : {
-        ".+" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+    "TagMap": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "maxLength" : 127,
-      "minLength" : 1,
-      "pattern" : "^arn:.+$",
-      "description" : "The store's ARN."
+  "handlers": {
+    "create": {
+      "permissions": [
+        "omics:CreateReferenceStore",
+        "omics:TagResource",
+        "kms:DescribeKey"
+      ]
     },
-    "CreationTime" : {
-      "type" : "string",
-      "description" : "When the store was created.",
-      "format" : "date-time"
+    "delete": {
+      "permissions": [
+        "omics:DeleteReferenceStore"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 255,
-      "minLength" : 1,
-      "pattern" : "^[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+$",
-      "description" : "A description for the store."
+    "list": {
+      "permissions": [
+        "omics:ListReferenceStores"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 127,
-      "minLength" : 1,
-      "pattern" : "^[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+$",
-      "description" : "A name for the store."
-    },
-    "ReferenceStoreId" : {
-      "type" : "string",
-      "maxLength" : 36,
-      "minLength" : 10,
-      "pattern" : "^[0-9]+$"
-    },
-    "SseConfig" : {
-      "$ref" : "#/definitions/SseConfig"
-    },
-    "Tags" : {
-      "$ref" : "#/definitions/TagMap"
+    "read": {
+      "permissions": [
+        "omics:GetReferenceStore",
+        "omics:ListTagsForResource"
+      ]
     }
   },
-  "required" : [ "Name" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CreationTime", "/properties/ReferenceStoreId" ],
-  "createOnlyProperties" : [ "/properties/Description", "/properties/Name", "/properties/SseConfig", "/properties/Tags" ],
-  "primaryIdentifier" : [ "/properties/ReferenceStoreId" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "omics:TagResource", "omics:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "omics:CreateReferenceStore", "omics:TagResource", "kms:DescribeKey" ]
+  "primaryIdentifier": [
+    "/properties/ReferenceStoreId"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 127,
+      "minLength": 1,
+      "pattern": "^arn:.+$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "omics:GetReferenceStore", "omics:ListTagsForResource" ]
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "omics:DeleteReferenceStore" ]
+    "Description": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+$",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "omics:ListReferenceStores" ]
+    "Name": {
+      "maxLength": 127,
+      "minLength": 1,
+      "pattern": "^[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+$",
+      "type": "string"
+    },
+    "ReferenceStoreId": {
+      "maxLength": 36,
+      "minLength": 10,
+      "pattern": "^[0-9]+$",
+      "type": "string"
+    },
+    "SseConfig": {
+      "$ref": "#/definitions/SseConfig"
+    },
+    "Tags": {
+      "$ref": "#/definitions/TagMap"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CreationTime",
+    "/properties/ReferenceStoreId"
+  ],
+  "required": [
+    "Name"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "omics:TagResource",
+      "omics:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
+  },
+  "typeName": "AWS::Omics::ReferenceStore"
 }

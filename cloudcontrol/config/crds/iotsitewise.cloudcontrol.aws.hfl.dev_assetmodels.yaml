@@ -49,23 +49,12 @@ spec:
           spec:
             properties:
               assetModelCompositeModels:
-                description: The composite asset models that are part of this asset
-                  model. Composite asset models are asset models that contain specific
-                  properties.
                 items:
-                  description: Contains a composite model definition in an asset model.
-                    This composite model definition is applied to all assets created
-                    from the asset model.
                   properties:
                     composedAssetModelId:
-                      description: The component model ID for which the composite
-                        model is composed of
                       type: string
                     compositeModelProperties:
-                      description: The property definitions of the asset model. You
-                        can specify up to 200 properties per asset model.
                       items:
-                        description: Contains information about an asset model property.
                         properties:
                           dataType:
                             enum:
@@ -80,21 +69,16 @@ spec:
                             - AWS/ALARM_STATE
                             type: string
                           externalId:
-                            description: The External ID of the Asset Model Property
                             maxLength: 128
                             minLength: 2
                             type: string
                           logicalId:
-                            description: Customer provided Logical ID for property.
                             maxLength: 256
                             minLength: 1
                             type: string
                           name:
-                            description: The name of the asset model property.
                             type: string
                           type:
-                            description: Contains a property type, which can be one
-                              of attribute, measurement, metric, or transform.
                             properties:
                               attribute:
                                 properties:
@@ -104,30 +88,19 @@ spec:
                               metric:
                                 properties:
                                   expression:
-                                    description: The mathematical expression that
-                                      defines the metric aggregation function. You
-                                      can specify up to 10 functions per expression.
                                     type: string
                                   variables:
-                                    description: The list of variables used in the
-                                      expression.
                                     items:
                                       properties:
                                         name:
-                                          description: The friendly name of the variable
-                                            to be used in the expression.
                                           type: string
                                         value:
                                           properties:
                                             hierarchyExternalId:
-                                              description: The External ID of the
-                                                hierarchy that is trying to be referenced
                                               maxLength: 128
                                               minLength: 2
                                               type: string
                                             hierarchyId:
-                                              description: The ID of the hierarchy
-                                                that is trying to be referenced
                                               maxLength: 36
                                               minLength: 36
                                               type: string
@@ -136,8 +109,6 @@ spec:
                                               minLength: 1
                                               type: string
                                             propertyExternalId:
-                                              description: The External ID of the
-                                                property that is trying to be referenced
                                               maxLength: 128
                                               minLength: 2
                                               type: string
@@ -146,15 +117,9 @@ spec:
                                               minLength: 1
                                               type: string
                                             propertyPath:
-                                              description: The path of the property
-                                                that is trying to be referenced
                                               items:
-                                                description: The definition for property
-                                                  path which is used to reference
-                                                  properties in transforms/metrics
                                                 properties:
                                                   name:
-                                                    description: The name of the property
                                                     type: string
                                                 required:
                                                 - name
@@ -167,24 +132,12 @@ spec:
                                       type: object
                                     type: array
                                   window:
-                                    description: Contains a time interval window used
-                                      for data aggregate computations (for example,
-                                      average, sum, count, and so on).
                                     properties:
                                       tumbling:
-                                        description: Contains a tumbling window, which
-                                          is a repeating fixed-sized, non-overlapping,
-                                          and contiguous time interval. This window
-                                          is used in metric and aggregation computations.
                                         properties:
                                           interval:
-                                            description: The time interval for the
-                                              tumbling window.
                                             type: string
                                           offset:
-                                            description: The shift or reference point
-                                              on timeline for the contiguous time
-                                              intervals.
                                             type: string
                                         required:
                                         - interval
@@ -198,30 +151,19 @@ spec:
                               transform:
                                 properties:
                                   expression:
-                                    description: The mathematical expression that
-                                      defines the transformation function. You can
-                                      specify up to 10 functions per expression.
                                     type: string
                                   variables:
-                                    description: The list of variables used in the
-                                      expression.
                                     items:
                                       properties:
                                         name:
-                                          description: The friendly name of the variable
-                                            to be used in the expression.
                                           type: string
                                         value:
                                           properties:
                                             hierarchyExternalId:
-                                              description: The External ID of the
-                                                hierarchy that is trying to be referenced
                                               maxLength: 128
                                               minLength: 2
                                               type: string
                                             hierarchyId:
-                                              description: The ID of the hierarchy
-                                                that is trying to be referenced
                                               maxLength: 36
                                               minLength: 36
                                               type: string
@@ -230,8 +172,6 @@ spec:
                                               minLength: 1
                                               type: string
                                             propertyExternalId:
-                                              description: The External ID of the
-                                                property that is trying to be referenced
                                               maxLength: 128
                                               minLength: 2
                                               type: string
@@ -240,15 +180,9 @@ spec:
                                               minLength: 1
                                               type: string
                                             propertyPath:
-                                              description: The path of the property
-                                                that is trying to be referenced
                                               items:
-                                                description: The definition for property
-                                                  path which is used to reference
-                                                  properties in transforms/metrics
                                                 properties:
                                                   name:
-                                                    description: The name of the property
                                                     type: string
                                                 required:
                                                 - name
@@ -275,8 +209,6 @@ spec:
                             - typeName
                             type: object
                           unit:
-                            description: The unit of the asset model property, such
-                              as Newtons or RPM.
                             type: string
                         required:
                         - dataType
@@ -285,31 +217,22 @@ spec:
                         type: object
                       type: array
                     description:
-                      description: A description for the asset composite model.
                       type: string
                     externalId:
-                      description: The External ID of the composite model
                       maxLength: 128
                       minLength: 2
                       type: string
                     name:
-                      description: A unique, friendly name for the asset composite
-                        model.
                       type: string
                     parentAssetModelCompositeModelExternalId:
-                      description: The parent composite model External ID
                       maxLength: 128
                       minLength: 2
                       type: string
                     path:
-                      description: The path of the composite model. This is only for
-                        derived composite models
                       items:
                         type: string
                       type: array
                     type:
-                      description: The type of the composite model. For alarm composite
-                        models, this type is AWS/ALARM
                       type: string
                   required:
                   - name
@@ -317,37 +240,25 @@ spec:
                   type: object
                 type: array
               assetModelDescription:
-                description: A description for the asset model.
                 type: string
               assetModelExternalId:
-                description: The external ID of the asset model.
                 maxLength: 128
                 minLength: 2
                 type: string
               assetModelHierarchies:
-                description: The hierarchy definitions of the asset model. Each hierarchy
-                  specifies an asset model whose assets can be children of any other
-                  assets created from this asset model. You can specify up to 10 hierarchies
-                  per asset model.
                 items:
-                  description: Contains information about an asset model hierarchy.
                   properties:
                     childAssetModelId:
-                      description: The ID of the asset model. All assets in this hierarchy
-                        must be instances of the child AssetModelId asset model.
                       type: string
                     externalId:
-                      description: Customer provided external ID for hierarchy
                       maxLength: 128
                       minLength: 2
                       type: string
                     logicalId:
-                      description: Customer provided logical ID for hierarchy.
                       maxLength: 256
                       minLength: 1
                       type: string
                     name:
-                      description: The name of the asset model hierarchy.
                       type: string
                   required:
                   - childAssetModelId
@@ -355,13 +266,9 @@ spec:
                   type: object
                 type: array
               assetModelName:
-                description: A unique, friendly name for the asset model.
                 type: string
               assetModelProperties:
-                description: The property definitions of the asset model. You can
-                  specify up to 200 properties per asset model.
                 items:
-                  description: Contains information about an asset model property.
                   properties:
                     dataType:
                       enum:
@@ -376,21 +283,16 @@ spec:
                       - AWS/ALARM_STATE
                       type: string
                     externalId:
-                      description: The External ID of the Asset Model Property
                       maxLength: 128
                       minLength: 2
                       type: string
                     logicalId:
-                      description: Customer provided Logical ID for property.
                       maxLength: 256
                       minLength: 1
                       type: string
                     name:
-                      description: The name of the asset model property.
                       type: string
                     type:
-                      description: Contains a property type, which can be one of attribute,
-                        measurement, metric, or transform.
                       properties:
                         attribute:
                           properties:
@@ -400,29 +302,19 @@ spec:
                         metric:
                           properties:
                             expression:
-                              description: The mathematical expression that defines
-                                the metric aggregation function. You can specify up
-                                to 10 functions per expression.
                               type: string
                             variables:
-                              description: The list of variables used in the expression.
                               items:
                                 properties:
                                   name:
-                                    description: The friendly name of the variable
-                                      to be used in the expression.
                                     type: string
                                   value:
                                     properties:
                                       hierarchyExternalId:
-                                        description: The External ID of the hierarchy
-                                          that is trying to be referenced
                                         maxLength: 128
                                         minLength: 2
                                         type: string
                                       hierarchyId:
-                                        description: The ID of the hierarchy that
-                                          is trying to be referenced
                                         maxLength: 36
                                         minLength: 36
                                         type: string
@@ -431,8 +323,6 @@ spec:
                                         minLength: 1
                                         type: string
                                       propertyExternalId:
-                                        description: The External ID of the property
-                                          that is trying to be referenced
                                         maxLength: 128
                                         minLength: 2
                                         type: string
@@ -441,15 +331,9 @@ spec:
                                         minLength: 1
                                         type: string
                                       propertyPath:
-                                        description: The path of the property that
-                                          is trying to be referenced
                                         items:
-                                          description: The definition for property
-                                            path which is used to reference properties
-                                            in transforms/metrics
                                           properties:
                                             name:
-                                              description: The name of the property
                                               type: string
                                           required:
                                           - name
@@ -462,23 +346,12 @@ spec:
                                 type: object
                               type: array
                             window:
-                              description: Contains a time interval window used for
-                                data aggregate computations (for example, average,
-                                sum, count, and so on).
                               properties:
                                 tumbling:
-                                  description: Contains a tumbling window, which is
-                                    a repeating fixed-sized, non-overlapping, and
-                                    contiguous time interval. This window is used
-                                    in metric and aggregation computations.
                                   properties:
                                     interval:
-                                      description: The time interval for the tumbling
-                                        window.
                                       type: string
                                     offset:
-                                      description: The shift or reference point on
-                                        timeline for the contiguous time intervals.
                                       type: string
                                   required:
                                   - interval
@@ -492,29 +365,19 @@ spec:
                         transform:
                           properties:
                             expression:
-                              description: The mathematical expression that defines
-                                the transformation function. You can specify up to
-                                10 functions per expression.
                               type: string
                             variables:
-                              description: The list of variables used in the expression.
                               items:
                                 properties:
                                   name:
-                                    description: The friendly name of the variable
-                                      to be used in the expression.
                                     type: string
                                   value:
                                     properties:
                                       hierarchyExternalId:
-                                        description: The External ID of the hierarchy
-                                          that is trying to be referenced
                                         maxLength: 128
                                         minLength: 2
                                         type: string
                                       hierarchyId:
-                                        description: The ID of the hierarchy that
-                                          is trying to be referenced
                                         maxLength: 36
                                         minLength: 36
                                         type: string
@@ -523,8 +386,6 @@ spec:
                                         minLength: 1
                                         type: string
                                       propertyExternalId:
-                                        description: The External ID of the property
-                                          that is trying to be referenced
                                         maxLength: 128
                                         minLength: 2
                                         type: string
@@ -533,15 +394,9 @@ spec:
                                         minLength: 1
                                         type: string
                                       propertyPath:
-                                        description: The path of the property that
-                                          is trying to be referenced
                                         items:
-                                          description: The definition for property
-                                            path which is used to reference properties
-                                            in transforms/metrics
                                           properties:
                                             name:
-                                              description: The name of the property
                                               type: string
                                           required:
                                           - name
@@ -568,8 +423,6 @@ spec:
                       - typeName
                       type: object
                     unit:
-                      description: The unit of the asset model property, such as Newtons
-                        or RPM.
                       type: string
                   required:
                   - dataType
@@ -578,41 +431,24 @@ spec:
                   type: object
                 type: array
               assetModelType:
-                description: The type of the asset model (ASSET_MODEL OR COMPONENT_MODEL
-                  or INTERFACE)
                 type: string
                 x-kubernetes-validations:
                 - message: 'assetModelType is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               enforcedAssetModelInterfaceRelationships:
-                description: a list of asset model and interface relationships
                 items:
-                  description: Contains information about enforced interface hierarchy
-                    and asset model hierarchy
                   properties:
                     interfaceAssetModelId:
-                      description: The ID of the interface that is enforced to the
-                        asset model
                       type: string
                     propertyMappings:
-                      description: Contains information about enforced interface property
-                        and asset model property
                       items:
-                        description: Contains information about enforced interface
-                          property and asset model property
                         properties:
                           assetModelPropertyExternalId:
-                            description: The external ID of the enforced asset model
-                              property
                             type: string
                           assetModelPropertyLogicalId:
-                            description: The logical ID of the enforced asset model
-                              property
                             type: string
                           interfaceAssetModelPropertyExternalId:
-                            description: The external ID of the enforced interface
-                              property
                             type: string
                         required:
                         - interfaceAssetModelPropertyExternalId
@@ -621,8 +457,6 @@ spec:
                   type: object
                 type: array
               tags:
-                description: A list of key-value pairs that contain metadata for the
-                  asset model.
                 items:
                   properties:
                     key:
@@ -658,10 +492,8 @@ spec:
                 - region
                 type: object
               assetModelArn:
-                description: The ARN of the asset model, which has the following format.
                 type: string
               assetModelId:
-                description: The ID of the asset model.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

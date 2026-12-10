@@ -48,26 +48,20 @@ spec:
           spec:
             properties:
               category:
-                description: The category of the OpsItem.
                 type: string
               description:
-                description: The description of the OpsItem.
                 type: string
               priority:
-                description: The priority of the OpsItem.
                 type: integer
               severity:
-                description: The severity of the OpsItem.
                 type: string
               source:
-                description: The origin of the OpsItem.
                 type: string
                 x-kubernetes-validations:
                 - message: 'source is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Tags for the OpsItem.
                 items:
                   properties:
                     key:
@@ -80,7 +74,6 @@ spec:
                   type: object
                 type: array
               title:
-                description: The title of the OpsItem.
                 type: string
             required:
             - description
@@ -159,31 +152,22 @@ spec:
                   type: object
                 type: array
               createdBy:
-                description: The user who created the OpsItem.
                 type: string
               createdTime:
-                description: The time the OpsItem was created.
                 type: string
               lastModifiedBy:
-                description: The user who last modified the OpsItem.
                 type: string
               lastModifiedTime:
-                description: The time the OpsItem was last modified.
                 type: string
               opsItemArn:
-                description: The ARN of the OpsItem.
                 type: string
               opsItemId:
-                description: The ID of the OpsItem.
                 type: string
               opsItemType:
-                description: The type of OpsItem.
                 type: string
               status:
-                description: The status of the OpsItem.
                 type: string
               version:
-                description: The version of the OpsItem.
                 type: string
             type: object
         required:

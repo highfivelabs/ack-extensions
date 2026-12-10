@@ -49,35 +49,23 @@ spec:
           spec:
             properties:
               listName:
-                description: The name of the Firewall Manager protocols list.
                 maxLength: 128
                 minLength: 1
                 type: string
               protocolsList:
-                description: An array of protocols in the Firewall Manager protocols
-                  list.
                 items:
-                  description: The IP protocol name or number. The name can be one
-                    of tcp, udp, or icmp. For information on possible numbers, see
-                    Protocol Numbers (https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml).
                   maxLength: 20
                   minLength: 1
                   type: string
                 type: array
               tags:
-                description: An array of key-value pairs to apply to the protocols
-                  list.
                 items:
-                  description: A tag to associate with the protocols list. A tag is
-                    a key-value pair.
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -108,7 +96,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the protocols list.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -162,15 +149,10 @@ spec:
                   type: object
                 type: array
               createTime:
-                description: The time that the Firewall Manager protocols list was
-                  created.
                 type: string
               lastUpdateTime:
-                description: The time that the Firewall Manager protocols list was
-                  last updated.
                 type: string
               listId:
-                description: The ID of the Firewall Manager protocols list.
                 type: string
             type: object
         required:

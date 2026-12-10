@@ -48,10 +48,8 @@ spec:
           spec:
             properties:
               attachedTo:
-                description: The instance where the static IP is attached.
                 type: string
               staticIpName:
-                description: The name of the static IP address.
                 type: string
                 x-kubernetes-validations:
                 - message: 'staticIpName is create-only (CloudFormation createOnlyProperties):
@@ -132,10 +130,8 @@ spec:
                   type: object
                 type: array
               ipAddress:
-                description: The static IP address.
                 type: string
               isAttached:
-                description: A Boolean value indicating whether the static IP is attached.
                 type: boolean
               staticIpArn:
                 type: string

@@ -1,248 +1,351 @@
 {
-  "typeName" : "AWS::QBusiness::Application",
-  "description" : "Definition of AWS::QBusiness::Application Resource Type",
-  "definitions" : {
-    "ApplicationStatus" : {
-      "type" : "string",
-      "enum" : [ "CREATING", "ACTIVE", "DELETING", "FAILED", "UPDATING" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ClientIdsForOIDC",
+    "/properties/EncryptionConfiguration",
+    "/properties/IamIdentityProviderArn",
+    "/properties/IdentityType",
+    "/properties/QuickSightConfiguration"
+  ],
+  "definitions": {
+    "ApplicationStatus": {
+      "enum": [
+        "CREATING",
+        "ACTIVE",
+        "DELETING",
+        "FAILED",
+        "UPDATING"
+      ],
+      "type": "string"
     },
-    "AttachmentsConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "AttachmentsControlMode" : {
-          "$ref" : "#/definitions/AttachmentsControlMode"
+    "AttachmentsConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AttachmentsControlMode": {
+          "$ref": "#/definitions/AttachmentsControlMode"
         }
       },
-      "required" : [ "AttachmentsControlMode" ],
-      "additionalProperties" : false
+      "required": [
+        "AttachmentsControlMode"
+      ],
+      "type": "object"
     },
-    "AttachmentsControlMode" : {
-      "type" : "string",
-      "enum" : [ "ENABLED", "DISABLED" ]
+    "AttachmentsControlMode": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
     },
-    "AutoSubscriptionConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "AutoSubscribe" : {
-          "$ref" : "#/definitions/AutoSubscriptionStatus"
+    "AutoSubscriptionConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AutoSubscribe": {
+          "$ref": "#/definitions/AutoSubscriptionStatus"
         },
-        "DefaultSubscriptionType" : {
-          "$ref" : "#/definitions/SubscriptionType"
+        "DefaultSubscriptionType": {
+          "$ref": "#/definitions/SubscriptionType"
         }
       },
-      "required" : [ "AutoSubscribe" ],
-      "additionalProperties" : false
+      "required": [
+        "AutoSubscribe"
+      ],
+      "type": "object"
     },
-    "AutoSubscriptionStatus" : {
-      "type" : "string",
-      "enum" : [ "ENABLED", "DISABLED" ]
+    "AutoSubscriptionStatus": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
     },
-    "EncryptionConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "KmsKeyId" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 1
+    "EncryptionConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "KmsKeyId": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "IdentityType" : {
-      "type" : "string",
-      "enum" : [ "AWS_IAM_IDP_SAML", "AWS_IAM_IDP_OIDC", "AWS_IAM_IDC", "AWS_QUICKSIGHT_IDP", "ANONYMOUS" ]
+    "IdentityType": {
+      "enum": [
+        "AWS_IAM_IDP_SAML",
+        "AWS_IAM_IDP_OIDC",
+        "AWS_IAM_IDC",
+        "AWS_QUICKSIGHT_IDP",
+        "ANONYMOUS"
+      ],
+      "type": "string"
     },
-    "PersonalizationConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "PersonalizationControlMode" : {
-          "$ref" : "#/definitions/PersonalizationControlMode"
+    "PersonalizationConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "PersonalizationControlMode": {
+          "$ref": "#/definitions/PersonalizationControlMode"
         }
       },
-      "required" : [ "PersonalizationControlMode" ],
-      "additionalProperties" : false
+      "required": [
+        "PersonalizationControlMode"
+      ],
+      "type": "object"
     },
-    "PersonalizationControlMode" : {
-      "type" : "string",
-      "enum" : [ "ENABLED", "DISABLED" ]
+    "PersonalizationControlMode": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
     },
-    "QAppsConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "QAppsControlMode" : {
-          "$ref" : "#/definitions/QAppsControlMode"
+    "QAppsConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "QAppsControlMode": {
+          "$ref": "#/definitions/QAppsControlMode"
         }
       },
-      "required" : [ "QAppsControlMode" ],
-      "additionalProperties" : false
+      "required": [
+        "QAppsControlMode"
+      ],
+      "type": "object"
     },
-    "QAppsControlMode" : {
-      "type" : "string",
-      "enum" : [ "ENABLED", "DISABLED" ]
+    "QAppsControlMode": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
     },
-    "QuickSightConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "ClientNamespace" : {
-          "type" : "string",
-          "maxLength" : 64,
-          "minLength" : 1,
-          "pattern" : "^[a-zA-Z0-9._-]*$"
+    "QuickSightConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ClientNamespace": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9._-]*$",
+          "type": "string"
         }
       },
-      "required" : [ "ClientNamespace" ],
-      "additionalProperties" : false
+      "required": [
+        "ClientNamespace"
+      ],
+      "type": "object"
     },
-    "SubscriptionType" : {
-      "type" : "string",
-      "enum" : [ "Q_LITE", "Q_BUSINESS" ]
+    "SubscriptionType": {
+      "enum": [
+        "Q_LITE",
+        "Q_BUSINESS"
+      ],
+      "type": "string"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "ApplicationArn" : {
-      "type" : "string",
-      "maxLength" : 1284,
-      "minLength" : 0,
-      "pattern" : "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iam:GetSAMLProvider",
+        "iam:PassRole",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "qbusiness:CreateApplication",
+        "qbusiness:GetApplication",
+        "qbusiness:ListTagsForResource",
+        "qbusiness:TagResource",
+        "qbusiness:UpdateApplication",
+        "quicksight:DescribeAccountSubscription",
+        "quicksight:ListNamespaces",
+        "sso:CreateApplication",
+        "sso:DeleteApplication",
+        "sso:DescribeInstance",
+        "sso:PutApplicationAccessScope",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:PutApplicationGrant"
+      ]
     },
-    "ApplicationId" : {
-      "type" : "string",
-      "maxLength" : 36,
-      "minLength" : 36,
-      "pattern" : "^[a-zA-Z0-9][a-zA-Z0-9-]{35}$"
+    "delete": {
+      "permissions": [
+        "kms:RetireGrant",
+        "qbusiness:DeleteApplication",
+        "qbusiness:GetApplication",
+        "sso:DeleteApplication"
+      ]
     },
-    "AttachmentsConfiguration" : {
-      "$ref" : "#/definitions/AttachmentsConfiguration"
+    "list": {
+      "permissions": [
+        "qbusiness:ListApplications"
+      ]
     },
-    "AutoSubscriptionConfiguration" : {
-      "$ref" : "#/definitions/AutoSubscriptionConfiguration"
+    "read": {
+      "permissions": [
+        "qbusiness:GetApplication",
+        "qbusiness:ListTagsForResource"
+      ]
     },
-    "ClientIdsForOIDC" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string",
-        "maxLength" : 255,
-        "minLength" : 1,
-        "pattern" : "^[a-zA-Z0-9_.:/()*?=-]*$"
-      }
+    "update": {
+      "permissions": [
+        "iam:PassRole",
+        "qbusiness:GetApplication",
+        "qbusiness:ListTagsForResource",
+        "qbusiness:TagResource",
+        "qbusiness:UntagResource",
+        "qbusiness:UpdateApplication",
+        "sso:CreateApplication",
+        "sso:DeleteApplication",
+        "sso:DescribeInstance",
+        "sso:PutApplicationAccessScope",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:PutApplicationGrant"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ApplicationId"
+  ],
+  "properties": {
+    "ApplicationArn": {
+      "maxLength": 1284,
+      "minLength": 0,
+      "pattern": "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}$",
+      "type": "string"
     },
-    "CreatedAt" : {
-      "type" : "string",
-      "format" : "date-time"
+    "ApplicationId": {
+      "maxLength": 36,
+      "minLength": 36,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]{35}$",
+      "type": "string"
     },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 1000,
-      "minLength" : 0,
-      "pattern" : "^[\\s\\S]*$"
+    "AttachmentsConfiguration": {
+      "$ref": "#/definitions/AttachmentsConfiguration"
     },
-    "DisplayName" : {
-      "type" : "string",
-      "maxLength" : 1000,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+    "AutoSubscriptionConfiguration": {
+      "$ref": "#/definitions/AutoSubscriptionConfiguration"
     },
-    "EncryptionConfiguration" : {
-      "$ref" : "#/definitions/EncryptionConfiguration"
-    },
-    "IamIdentityProviderArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):iam::\\d{12}:(oidc-provider|saml-provider)/[a-zA-Z0-9_\\.\\/@\\-]+$"
-    },
-    "IdentityCenterApplicationArn" : {
-      "type" : "string",
-      "maxLength" : 1224,
-      "minLength" : 10,
-      "pattern" : "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso::\\d{12}:application/(sso)?ins-[a-zA-Z0-9-.]{16}/apl-[a-zA-Z0-9]{16}$"
-    },
-    "IdentityCenterInstanceArn" : {
-      "type" : "string",
-      "maxLength" : 1224,
-      "minLength" : 10,
-      "pattern" : "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}$"
-    },
-    "IdentityType" : {
-      "$ref" : "#/definitions/IdentityType"
-    },
-    "PersonalizationConfiguration" : {
-      "$ref" : "#/definitions/PersonalizationConfiguration"
-    },
-    "QAppsConfiguration" : {
-      "$ref" : "#/definitions/QAppsConfiguration"
-    },
-    "QuickSightConfiguration" : {
-      "$ref" : "#/definitions/QuickSightConfiguration"
-    },
-    "RoleArn" : {
-      "type" : "string",
-      "maxLength" : 1284,
-      "minLength" : 0,
-      "pattern" : "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}$"
-    },
-    "Status" : {
-      "$ref" : "#/definitions/ApplicationStatus"
-    },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "ClientIdsForOIDC": {
+      "items": {
+        "maxLength": 255,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:/()*?=-]*$",
+        "type": "string"
       },
-      "maxItems" : 200,
-      "minItems" : 0
+      "type": "array"
     },
-    "UpdatedAt" : {
-      "type" : "string",
-      "format" : "date-time"
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 1000,
+      "minLength": 0,
+      "pattern": "^[\\s\\S]*$",
+      "type": "string"
+    },
+    "DisplayName": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$",
+      "type": "string"
+    },
+    "EncryptionConfiguration": {
+      "$ref": "#/definitions/EncryptionConfiguration"
+    },
+    "IamIdentityProviderArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):iam::\\d{12}:(oidc-provider|saml-provider)/[a-zA-Z0-9_\\.\\/@\\-]+$",
+      "type": "string"
+    },
+    "IdentityCenterApplicationArn": {
+      "maxLength": 1224,
+      "minLength": 10,
+      "pattern": "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso::\\d{12}:application/(sso)?ins-[a-zA-Z0-9-.]{16}/apl-[a-zA-Z0-9]{16}$",
+      "type": "string"
+    },
+    "IdentityCenterInstanceArn": {
+      "maxLength": 1224,
+      "minLength": 10,
+      "pattern": "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}$",
+      "type": "string"
+    },
+    "IdentityType": {
+      "$ref": "#/definitions/IdentityType"
+    },
+    "PersonalizationConfiguration": {
+      "$ref": "#/definitions/PersonalizationConfiguration"
+    },
+    "QAppsConfiguration": {
+      "$ref": "#/definitions/QAppsConfiguration"
+    },
+    "QuickSightConfiguration": {
+      "$ref": "#/definitions/QuickSightConfiguration"
+    },
+    "RoleArn": {
+      "maxLength": 1284,
+      "minLength": 0,
+      "pattern": "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}$",
+      "type": "string"
+    },
+    "Status": {
+      "$ref": "#/definitions/ApplicationStatus"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "minItems": 0,
+      "type": "array"
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
     }
   },
-  "required" : [ "DisplayName" ],
-  "readOnlyProperties" : [ "/properties/ApplicationArn", "/properties/ApplicationId", "/properties/CreatedAt", "/properties/IdentityCenterApplicationArn", "/properties/Status", "/properties/UpdatedAt" ],
-  "writeOnlyProperties" : [ "/properties/IdentityCenterInstanceArn" ],
-  "createOnlyProperties" : [ "/properties/ClientIdsForOIDC", "/properties/EncryptionConfiguration", "/properties/IamIdentityProviderArn", "/properties/IdentityType", "/properties/QuickSightConfiguration" ],
-  "primaryIdentifier" : [ "/properties/ApplicationId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iam:GetSAMLProvider", "iam:PassRole", "kms:CreateGrant", "kms:DescribeKey", "qbusiness:CreateApplication", "qbusiness:GetApplication", "qbusiness:ListTagsForResource", "qbusiness:TagResource", "qbusiness:UpdateApplication", "quicksight:DescribeAccountSubscription", "quicksight:ListNamespaces", "sso:CreateApplication", "sso:DeleteApplication", "sso:DescribeInstance", "sso:PutApplicationAccessScope", "sso:PutApplicationAuthenticationMethod", "sso:PutApplicationGrant" ]
-    },
-    "read" : {
-      "permissions" : [ "qbusiness:GetApplication", "qbusiness:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "iam:PassRole", "qbusiness:GetApplication", "qbusiness:ListTagsForResource", "qbusiness:TagResource", "qbusiness:UntagResource", "qbusiness:UpdateApplication", "sso:CreateApplication", "sso:DeleteApplication", "sso:DescribeInstance", "sso:PutApplicationAccessScope", "sso:PutApplicationAuthenticationMethod", "sso:PutApplicationGrant" ]
-    },
-    "delete" : {
-      "permissions" : [ "kms:RetireGrant", "qbusiness:DeleteApplication", "qbusiness:GetApplication", "sso:DeleteApplication" ]
-    },
-    "list" : {
-      "permissions" : [ "qbusiness:ListApplications" ]
-    }
+  "readOnlyProperties": [
+    "/properties/ApplicationArn",
+    "/properties/ApplicationId",
+    "/properties/CreatedAt",
+    "/properties/IdentityCenterApplicationArn",
+    "/properties/Status",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "DisplayName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "qbusiness:UntagResource",
+      "qbusiness:TagResource",
+      "qbusiness:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagUpdatable" : true,
-    "tagOnCreate" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "qbusiness:UntagResource", "qbusiness:TagResource", "qbusiness:ListTagsForResource" ]
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::QBusiness::Application",
+  "writeOnlyProperties": [
+    "/properties/IdentityCenterInstanceArn"
+  ]
 }

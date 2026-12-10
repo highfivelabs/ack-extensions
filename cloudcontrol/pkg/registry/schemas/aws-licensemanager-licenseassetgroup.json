@@ -1,128 +1,153 @@
 {
-  "typeName" : "AWS::LicenseManager::LicenseAssetGroup",
-  "description" : "Resource Type definition for AWS::LicenseManager::LicenseAssetGroup",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/LicenseAssetGroupConfigurations"
+  ],
+  "definitions": {
+    "LicenseAssetGroupConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "UsageDimension": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "LicenseAssetGroupProperty": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "LicenseAssetGroupConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "UsageDimension" : {
-          "type" : "string"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "LicenseAssetGroupProperty" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "License asset group name.",
-      "type" : "string",
-      "maxLength" : 128
+  "handlers": {
+    "create": {
+      "permissions": [
+        "license-manager:CreateLicenseAssetGroup",
+        "license-manager:GetLicenseAssetGroup",
+        "license-manager:TagResource"
+      ]
     },
-    "LicenseAssetGroupArn" : {
-      "description" : "Amazon Resource Name (ARN) of the license asset group.",
-      "type" : "string",
-      "maxLength" : 2048,
-      "pattern" : "^arn:aws[a-zA-Z-]*:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$"
+    "delete": {
+      "permissions": [
+        "license-manager:DeleteLicenseAssetGroup"
+      ]
     },
-    "Description" : {
-      "description" : "License asset group description.",
-      "type" : "string",
-      "maxLength" : 1024
+    "list": {
+      "permissions": [
+        "license-manager:ListLicenseAssetGroups"
+      ]
     },
-    "AssociatedLicenseAssetRulesetARNs" : {
-      "description" : "ARNs of associated license asset rulesets.",
-      "type" : "array",
-      "items" : {
-        "type" : "string",
-        "maxLength" : 2048,
-        "pattern" : "^arn:aws[a-zA-Z-]*:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$"
-      },
-      "insertionOrder" : false
+    "read": {
+      "permissions": [
+        "license-manager:GetLicenseAssetGroup",
+        "license-manager:ListTagsForResource"
+      ]
     },
-    "LicenseAssetGroupConfigurations" : {
-      "description" : "License asset group configurations.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/LicenseAssetGroupConfiguration"
-      },
-      "insertionOrder" : false
-    },
-    "Properties" : {
-      "description" : "License asset group properties.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/LicenseAssetGroupProperty"
-      },
-      "insertionOrder" : false
-    },
-    "Tags" : {
-      "description" : "Tags to add to the license asset group.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "license-manager:UpdateLicenseAssetGroup",
+        "license-manager:GetLicenseAssetGroup",
+        "license-manager:TagResource",
+        "license-manager:UntagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name", "AssociatedLicenseAssetRulesetARNs", "LicenseAssetGroupConfigurations" ],
-  "readOnlyProperties" : [ "/properties/LicenseAssetGroupArn" ],
-  "createOnlyProperties" : [ "/properties/LicenseAssetGroupConfigurations" ],
-  "primaryIdentifier" : [ "/properties/LicenseAssetGroupArn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "license-manager:TagResource", "license-manager:UntagResource", "license-manager:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "license-manager:CreateLicenseAssetGroup", "license-manager:GetLicenseAssetGroup", "license-manager:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/LicenseAssetGroupArn"
+  ],
+  "properties": {
+    "AssociatedLicenseAssetRulesetARNs": {
+      "insertionOrder": false,
+      "items": {
+        "maxLength": 2048,
+        "pattern": "^arn:aws[a-zA-Z-]*:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$",
+        "type": "string"
+      },
+      "type": "array"
     },
-    "read" : {
-      "permissions" : [ "license-manager:GetLicenseAssetGroup", "license-manager:ListTagsForResource" ]
+    "Description": {
+      "maxLength": 1024,
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "license-manager:UpdateLicenseAssetGroup", "license-manager:GetLicenseAssetGroup", "license-manager:TagResource", "license-manager:UntagResource" ]
+    "LicenseAssetGroupArn": {
+      "maxLength": 2048,
+      "pattern": "^arn:aws[a-zA-Z-]*:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "license-manager:DeleteLicenseAssetGroup" ]
+    "LicenseAssetGroupConfigurations": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/LicenseAssetGroupConfiguration"
+      },
+      "type": "array"
     },
-    "list" : {
-      "permissions" : [ "license-manager:ListLicenseAssetGroups" ]
+    "Name": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "Properties": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/LicenseAssetGroupProperty"
+      },
+      "type": "array"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/LicenseAssetGroupArn"
+  ],
+  "required": [
+    "Name",
+    "AssociatedLicenseAssetRulesetARNs",
+    "LicenseAssetGroupConfigurations"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "license-manager:TagResource",
+      "license-manager:UntagResource",
+      "license-manager:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::LicenseManager::LicenseAssetGroup"
 }

@@ -1,627 +1,672 @@
 {
-  "typeName" : "AWS::Bedrock::PromptVersion",
-  "description" : "Definition of AWS::Bedrock::PromptVersion Resource Type",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-bedrock-prompts",
-  "definitions" : {
-    "PromptTemplateType" : {
-      "type" : "string",
-      "description" : "Prompt template type",
-      "enum" : [ "TEXT", "CHAT" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/PromptArn",
+    "/properties/Description",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "AdditionalModelRequestFields": {
+      "type": "object"
     },
-    "PromptVariant" : {
-      "type" : "object",
-      "description" : "Prompt variant",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "pattern" : "^([0-9a-zA-Z][_-]?){1,100}$",
-          "description" : "Name for a variant."
-        },
-        "TemplateType" : {
-          "$ref" : "#/definitions/PromptTemplateType"
-        },
-        "TemplateConfiguration" : {
-          "$ref" : "#/definitions/PromptTemplateConfiguration"
-        },
-        "ModelId" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 1,
-          "pattern" : "^(arn:aws(-[^:]{1,12})?:(bedrock|sagemaker):[a-z0-9-]{1,20}:([0-9]{12})?:([a-z-]+/)?)?([a-zA-Z0-9.-]{1,63}){0,2}(([:][a-z0-9-]{1,63}){0,2})?(/[a-z0-9]{1,12})?$",
-          "description" : "ARN or Id of a Bedrock Foundational Model or Inference Profile, or the ARN of a imported model, or a provisioned throughput ARN for custom models."
-        },
-        "InferenceConfiguration" : {
-          "$ref" : "#/definitions/PromptInferenceConfiguration"
-        },
-        "GenAiResource" : {
-          "$ref" : "#/definitions/PromptGenAiResource"
-        },
-        "AdditionalModelRequestFields" : {
-          "$ref" : "#/definitions/AdditionalModelRequestFields"
-        },
-        "Metadata" : {
-          "$ref" : "#/definitions/PromptMetadataList"
+    "AnyToolChoice": {
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "AutoToolChoice": {
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "CachePointBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "Type": {
+          "$ref": "#/definitions/CachePointType"
         }
       },
-      "required" : [ "Name", "TemplateType", "TemplateConfiguration" ],
-      "additionalProperties" : false
+      "required": [
+        "Type"
+      ],
+      "type": "object"
     },
-    "TextPromptTemplateConfiguration" : {
-      "type" : "object",
-      "description" : "Configuration for text prompt template",
-      "properties" : {
-        "Text" : {
-          "type" : "string",
-          "maxLength" : 200000,
-          "minLength" : 1,
-          "description" : "Prompt content for String prompt template"
-        },
-        "InputVariables" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/PromptInputVariable"
+    "CachePointType": {
+      "enum": [
+        "default"
+      ],
+      "type": "string"
+    },
+    "ChatPromptTemplateConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "InputVariables": {
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/PromptInputVariable"
           },
-          "maxItems" : 20,
-          "minItems" : 0,
-          "description" : "List of input variables",
-          "insertionOrder" : true
+          "maxItems": 20,
+          "minItems": 0,
+          "type": "array"
         },
-        "CachePoint" : {
-          "$ref" : "#/definitions/CachePointBlock"
-        }
-      },
-      "required" : [ "Text" ],
-      "additionalProperties" : false
-    },
-    "ChatPromptTemplateConfiguration" : {
-      "type" : "object",
-      "description" : "Configuration for chat prompt template",
-      "properties" : {
-        "Messages" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/Message"
+        "Messages": {
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/Message"
           },
-          "minItems" : 0,
-          "description" : "List of messages for chat prompt template",
-          "insertionOrder" : true
+          "minItems": 0,
+          "type": "array"
         },
-        "System" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/SystemContentBlock"
+        "System": {
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/SystemContentBlock"
           },
-          "minItems" : 0,
-          "description" : "Configuration for chat prompt template",
-          "insertionOrder" : true
+          "minItems": 0,
+          "type": "array"
         },
-        "ToolConfiguration" : {
-          "$ref" : "#/definitions/ToolConfiguration"
-        },
-        "InputVariables" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/PromptInputVariable"
+        "ToolConfiguration": {
+          "$ref": "#/definitions/ToolConfiguration"
+        }
+      },
+      "required": [
+        "Messages"
+      ],
+      "type": "object"
+    },
+    "ContentBlock": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Text": {
+              "minLength": 1,
+              "type": "string"
+            }
           },
-          "maxItems" : 20,
-          "minItems" : 0,
-          "description" : "List of input variables",
-          "insertionOrder" : true
-        }
-      },
-      "required" : [ "Messages" ],
-      "additionalProperties" : false
-    },
-    "PromptTemplateConfiguration" : {
-      "description" : "Prompt template configuration",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Text",
-        "properties" : {
-          "Text" : {
-            "$ref" : "#/definitions/TextPromptTemplateConfiguration"
-          }
+          "required": [
+            "Text"
+          ],
+          "type": "object"
         },
-        "required" : [ "Text" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Chat",
-        "properties" : {
-          "Chat" : {
-            "$ref" : "#/definitions/ChatPromptTemplateConfiguration"
-          }
-        },
-        "required" : [ "Chat" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "ConversationRole" : {
-      "type" : "string",
-      "description" : "Conversation roles for the chat prompt",
-      "enum" : [ "user", "assistant" ]
-    },
-    "ContentBlock" : {
-      "description" : "Configuration for chat prompt template",
-      "oneOf" : [ {
-        "title" : "Text",
-        "type" : "object",
-        "properties" : {
-          "Text" : {
-            "type" : "string",
-            "minLength" : 1,
-            "description" : "Configuration for chat prompt template"
-          }
-        },
-        "required" : [ "Text" ],
-        "additionalProperties" : false
-      }, {
-        "title" : "CachePoint",
-        "type" : "object",
-        "properties" : {
-          "CachePoint" : {
-            "$ref" : "#/definitions/CachePointBlock"
-          }
-        },
-        "required" : [ "CachePoint" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "SystemContentBlock" : {
-      "description" : "Configuration for chat prompt template",
-      "oneOf" : [ {
-        "title" : "Text",
-        "type" : "object",
-        "properties" : {
-          "Text" : {
-            "type" : "string",
-            "minLength" : 1,
-            "description" : "Configuration for chat prompt template"
-          }
-        },
-        "required" : [ "Text" ],
-        "additionalProperties" : false
-      }, {
-        "title" : "CachePoint",
-        "type" : "object",
-        "properties" : {
-          "CachePoint" : {
-            "$ref" : "#/definitions/CachePointBlock"
-          }
-        },
-        "required" : [ "CachePoint" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "Message" : {
-      "type" : "object",
-      "description" : "Chat prompt Message",
-      "properties" : {
-        "Role" : {
-          "$ref" : "#/definitions/ConversationRole"
-        },
-        "Content" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/ContentBlock"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CachePoint": {
+              "$ref": "#/definitions/CachePointBlock"
+            }
           },
-          "minItems" : 1,
-          "description" : "List of Content Blocks",
-          "insertionOrder" : true
+          "required": [
+            "CachePoint"
+          ],
+          "type": "object"
         }
-      },
-      "required" : [ "Role", "Content" ],
-      "additionalProperties" : false
+      ]
     },
-    "ToolInputSchema" : {
-      "description" : "Tool input schema",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Json",
-        "properties" : {
-          "Json" : {
-            "type" : "object"
-          }
-        },
-        "description" : "Tool input schema json",
-        "required" : [ "Json" ],
-        "additionalProperties" : false
-      } ]
+    "ConversationRole": {
+      "enum": [
+        "user",
+        "assistant"
+      ],
+      "type": "string"
     },
-    "ToolSpecification" : {
-      "type" : "object",
-      "description" : "Tool specification",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "pattern" : "^[a-zA-Z][a-zA-Z0-9_]*$",
-          "minLength" : 1,
-          "maxLength" : 64,
-          "description" : "Tool name"
-        },
-        "Description" : {
-          "type" : "string",
-          "minLength" : 1
-        },
-        "InputSchema" : {
-          "$ref" : "#/definitions/ToolInputSchema"
-        }
-      },
-      "required" : [ "Name", "InputSchema" ],
-      "additionalProperties" : false
-    },
-    "Tool" : {
-      "description" : "Tool details",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "ToolSpec",
-        "properties" : {
-          "ToolSpec" : {
-            "$ref" : "#/definitions/ToolSpecification"
-          }
-        },
-        "required" : [ "ToolSpec" ],
-        "additionalProperties" : false
-      }, {
-        "title" : "CachePoint",
-        "type" : "object",
-        "properties" : {
-          "CachePoint" : {
-            "$ref" : "#/definitions/CachePointBlock"
-          }
-        },
-        "required" : [ "CachePoint" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "AutoToolChoice" : {
-      "type" : "object",
-      "description" : "Auto Tool choice",
-      "additionalProperties" : false
-    },
-    "AnyToolChoice" : {
-      "type" : "object",
-      "description" : "Any Tool choice",
-      "additionalProperties" : false
-    },
-    "SpecificToolChoice" : {
-      "type" : "object",
-      "description" : "Specific Tool choice",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "pattern" : "^[a-zA-Z][a-zA-Z0-9_]*$",
-          "minLength" : 1,
-          "maxLength" : 64,
-          "description" : "Tool name"
-        }
-      },
-      "required" : [ "Name" ],
-      "additionalProperties" : false
-    },
-    "ToolChoice" : {
-      "description" : "Tool choice",
-      "oneOf" : [ {
-        "title" : "Auto",
-        "type" : "object",
-        "properties" : {
-          "Auto" : {
-            "$ref" : "#/definitions/AutoToolChoice"
-          }
-        },
-        "required" : [ "Auto" ],
-        "additionalProperties" : false
-      }, {
-        "title" : "Any",
-        "type" : "object",
-        "properties" : {
-          "Any" : {
-            "$ref" : "#/definitions/AnyToolChoice"
-          }
-        },
-        "required" : [ "Any" ],
-        "additionalProperties" : false
-      }, {
-        "title" : "Tool",
-        "type" : "object",
-        "properties" : {
-          "Tool" : {
-            "$ref" : "#/definitions/SpecificToolChoice"
-          }
-        },
-        "required" : [ "Tool" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "ToolConfiguration" : {
-      "type" : "object",
-      "description" : "Tool configuration",
-      "properties" : {
-        "Tools" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/Tool"
+    "Message": {
+      "additionalProperties": false,
+      "properties": {
+        "Content": {
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/ContentBlock"
           },
-          "minItems" : 1,
-          "description" : "List of Tools",
-          "insertionOrder" : true
+          "minItems": 1,
+          "type": "array"
         },
-        "ToolChoice" : {
-          "$ref" : "#/definitions/ToolChoice"
+        "Role": {
+          "$ref": "#/definitions/ConversationRole"
         }
       },
-      "required" : [ "Tools" ],
-      "additionalProperties" : false
+      "required": [
+        "Role",
+        "Content"
+      ],
+      "type": "object"
     },
-    "PromptModelInferenceConfiguration" : {
-      "type" : "object",
-      "description" : "Prompt model inference configuration",
-      "properties" : {
-        "Temperature" : {
-          "type" : "number",
-          "maximum" : 1,
-          "minimum" : 0,
-          "description" : "Controls randomness, higher values increase diversity"
-        },
-        "TopP" : {
-          "type" : "number",
-          "maximum" : 1,
-          "minimum" : 0,
-          "description" : "Cumulative probability cutoff for token selection"
-        },
-        "MaxTokens" : {
-          "type" : "number",
-          "maximum" : 4096,
-          "minimum" : 0,
-          "description" : "Maximum length of output"
-        },
-        "StopSequences" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
+    "PromptAgentResource": {
+      "additionalProperties": false,
+      "properties": {
+        "AgentIdentifier": {
+          "maxLength": 2048,
+          "pattern": "^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:agent-alias/[0-9a-zA-Z]{10}/[0-9a-zA-Z]{10}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "AgentIdentifier"
+      ],
+      "type": "object"
+    },
+    "PromptGenAiResource": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Agent": {
+              "$ref": "#/definitions/PromptAgentResource"
+            }
           },
-          "maxItems" : 4,
-          "minItems" : 0,
-          "description" : "List of stop sequences",
-          "insertionOrder" : true
+          "required": [
+            "Agent"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "PromptInferenceConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Text": {
+              "$ref": "#/definitions/PromptModelInferenceConfiguration"
+            }
+          },
+          "required": [
+            "Text"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "PromptInputVariable": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "pattern": "^([0-9a-zA-Z][_-]?){1,100}$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "PromptInferenceConfiguration" : {
-      "description" : "Model inference configuration",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Text",
-        "properties" : {
-          "Text" : {
-            "$ref" : "#/definitions/PromptModelInferenceConfiguration"
-          }
+    "PromptMetadataEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "$ref": "#/definitions/PromptMetadataKey"
         },
-        "required" : [ "Text" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "PromptInputVariable" : {
-      "type" : "object",
-      "description" : "Input variable",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "pattern" : "^([0-9a-zA-Z][_-]?){1,100}$",
-          "description" : "Name for an input variable"
+        "Value": {
+          "$ref": "#/definitions/PromptMetadataValue"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "TagsMap" : {
-      "type" : "object",
-      "description" : "A map of tag keys and values",
-      "patternProperties" : {
-        "^[a-zA-Z0-9\\s._:/=+@-]*$" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0,
-          "pattern" : "^[a-zA-Z0-9\\s._:/=+@-]*$",
-          "description" : "Value of a tag"
-        }
+    "PromptMetadataKey": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\s._:/=+@-]*$",
+      "type": "string"
+    },
+    "PromptMetadataList": {
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/PromptMetadataEntry"
       },
-      "additionalProperties" : false
+      "maxItems": 50,
+      "minItems": 0,
+      "type": "array"
     },
-    "PromptAgentResource" : {
-      "description" : "Target Agent to invoke with Prompt",
-      "type" : "object",
-      "properties" : {
-        "AgentIdentifier" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "pattern" : "^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:agent-alias/[0-9a-zA-Z]{10}/[0-9a-zA-Z]{10}$",
-          "description" : "Arn representation of the Agent Alias."
-        }
-      },
-      "required" : [ "AgentIdentifier" ],
-      "additionalProperties" : false
+    "PromptMetadataValue": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\s._:/=+@-]*$",
+      "type": "string"
     },
-    "PromptGenAiResource" : {
-      "description" : "Target resource to invoke with Prompt",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Agent",
-        "properties" : {
-          "Agent" : {
-            "$ref" : "#/definitions/PromptAgentResource"
-          }
+    "PromptModelInferenceConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "MaxTokens": {
+          "maximum": 4096,
+          "minimum": 0,
+          "type": "number"
         },
-        "required" : [ "Agent" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "CachePointBlock" : {
-      "description" : "CachePointBlock",
-      "type" : "object",
-      "properties" : {
-        "Type" : {
-          "$ref" : "#/definitions/CachePointType"
-        }
-      },
-      "required" : [ "Type" ],
-      "additionalProperties" : false
-    },
-    "CachePointType" : {
-      "description" : "CachePoint types for CachePointBlock",
-      "type" : "string",
-      "enum" : [ "default" ]
-    },
-    "AdditionalModelRequestFields" : {
-      "type" : "object",
-      "description" : "Contains model-specific configurations"
-    },
-    "PromptMetadataList" : {
-      "type" : "array",
-      "description" : "List of metadata to associate with the prompt variant.",
-      "items" : {
-        "$ref" : "#/definitions/PromptMetadataEntry"
-      },
-      "maxItems" : 50,
-      "minItems" : 0,
-      "insertionOrder" : true
-    },
-    "PromptMetadataEntry" : {
-      "type" : "object",
-      "description" : "Contains a key-value pair that defines a metadata tag and value to attach to a prompt variant.",
-      "properties" : {
-        "Key" : {
-          "$ref" : "#/definitions/PromptMetadataKey"
+        "StopSequences": {
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 0,
+          "type": "array"
         },
-        "Value" : {
-          "$ref" : "#/definitions/PromptMetadataValue"
+        "Temperature": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "TopP": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "PromptMetadataKey" : {
-      "type" : "string",
-      "maxLength" : 128,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9\\s._:/=+@-]*$",
-      "description" : "The key of a metadata tag for a prompt variant."
+    "PromptTemplateConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Text": {
+              "$ref": "#/definitions/TextPromptTemplateConfiguration"
+            }
+          },
+          "required": [
+            "Text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Chat": {
+              "$ref": "#/definitions/ChatPromptTemplateConfiguration"
+            }
+          },
+          "required": [
+            "Chat"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "PromptMetadataValue" : {
-      "type" : "string",
-      "maxLength" : 1024,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9\\s._:/=+@-]*$",
-      "description" : "The value of a metadata tag for a prompt variant."
+    "PromptTemplateType": {
+      "enum": [
+        "TEXT",
+        "CHAT"
+      ],
+      "type": "string"
+    },
+    "PromptVariant": {
+      "additionalProperties": false,
+      "properties": {
+        "AdditionalModelRequestFields": {
+          "$ref": "#/definitions/AdditionalModelRequestFields"
+        },
+        "GenAiResource": {
+          "$ref": "#/definitions/PromptGenAiResource"
+        },
+        "InferenceConfiguration": {
+          "$ref": "#/definitions/PromptInferenceConfiguration"
+        },
+        "Metadata": {
+          "$ref": "#/definitions/PromptMetadataList"
+        },
+        "ModelId": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "^(arn:aws(-[^:]{1,12})?:(bedrock|sagemaker):[a-z0-9-]{1,20}:([0-9]{12})?:([a-z-]+/)?)?([a-zA-Z0-9.-]{1,63}){0,2}(([:][a-z0-9-]{1,63}){0,2})?(/[a-z0-9]{1,12})?$",
+          "type": "string"
+        },
+        "Name": {
+          "pattern": "^([0-9a-zA-Z][_-]?){1,100}$",
+          "type": "string"
+        },
+        "TemplateConfiguration": {
+          "$ref": "#/definitions/PromptTemplateConfiguration"
+        },
+        "TemplateType": {
+          "$ref": "#/definitions/PromptTemplateType"
+        }
+      },
+      "required": [
+        "Name",
+        "TemplateType",
+        "TemplateConfiguration"
+      ],
+      "type": "object"
+    },
+    "SpecificToolChoice": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Name"
+      ],
+      "type": "object"
+    },
+    "SystemContentBlock": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Text": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "Text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CachePoint": {
+              "$ref": "#/definitions/CachePointBlock"
+            }
+          },
+          "required": [
+            "CachePoint"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TagsMap": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-zA-Z0-9\\s._:/=+@-]*$": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^[a-zA-Z0-9\\s._:/=+@-]*$",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TextPromptTemplateConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "CachePoint": {
+          "$ref": "#/definitions/CachePointBlock"
+        },
+        "InputVariables": {
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/PromptInputVariable"
+          },
+          "maxItems": 20,
+          "minItems": 0,
+          "type": "array"
+        },
+        "Text": {
+          "maxLength": 200000,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Text"
+      ],
+      "type": "object"
+    },
+    "Tool": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ToolSpec": {
+              "$ref": "#/definitions/ToolSpecification"
+            }
+          },
+          "required": [
+            "ToolSpec"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CachePoint": {
+              "$ref": "#/definitions/CachePointBlock"
+            }
+          },
+          "required": [
+            "CachePoint"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ToolChoice": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Auto": {
+              "$ref": "#/definitions/AutoToolChoice"
+            }
+          },
+          "required": [
+            "Auto"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Any": {
+              "$ref": "#/definitions/AnyToolChoice"
+            }
+          },
+          "required": [
+            "Any"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Tool": {
+              "$ref": "#/definitions/SpecificToolChoice"
+            }
+          },
+          "required": [
+            "Tool"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ToolConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ToolChoice": {
+          "$ref": "#/definitions/ToolChoice"
+        },
+        "Tools": {
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/Tool"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "Tools"
+      ],
+      "type": "object"
+    },
+    "ToolInputSchema": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Json": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "Json"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ToolSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "Description": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "InputSchema": {
+          "$ref": "#/definitions/ToolInputSchema"
+        },
+        "Name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Name",
+        "InputSchema"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "PromptArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 1,
-      "pattern" : "^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:prompt/[0-9a-zA-Z]{10})$",
-      "description" : "ARN of a prompt resource possibly with a version"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "bedrock:CreatePromptVersion",
+        "bedrock:GetPrompt",
+        "bedrock:TagResource",
+        "bedrock:ListTagsForResource",
+        "kms:GenerateDataKey",
+        "kms:Decrypt"
+      ]
     },
-    "Arn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 1,
-      "pattern" : "^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:prompt/[0-9a-zA-Z]{10}:[0-9]{1,20})$",
-      "description" : "ARN of a prompt version resource"
+    "delete": {
+      "permissions": [
+        "bedrock:DeletePrompt",
+        "bedrock:GetPrompt"
+      ]
     },
-    "CreatedAt" : {
-      "type" : "string",
-      "description" : "Time Stamp.",
-      "format" : "date-time"
-    },
-    "PromptId" : {
-      "type" : "string",
-      "pattern" : "^[0-9a-zA-Z]{10}$",
-      "description" : "Identifier for a Prompt"
-    },
-    "UpdatedAt" : {
-      "type" : "string",
-      "description" : "Time Stamp.",
-      "format" : "date-time"
-    },
-    "Version" : {
-      "type" : "string",
-      "maxLength" : 5,
-      "minLength" : 1,
-      "pattern" : "^(DRAFT|[0-9]{0,4}[1-9][0-9]{0,4})$",
-      "description" : "Version."
-    },
-    "Variants" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/PromptVariant"
-      },
-      "maxItems" : 1,
-      "minItems" : 1,
-      "description" : "List of prompt variants",
-      "insertionOrder" : true
-    },
-    "DefaultVariant" : {
-      "type" : "string",
-      "pattern" : "^([0-9a-zA-Z][_-]?){1,100}$",
-      "description" : "Name for a variant."
-    },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 200,
-      "minLength" : 1,
-      "description" : "Description for a prompt version resource."
-    },
-    "CustomerEncryptionKeyArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 1,
-      "pattern" : "^arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$",
-      "description" : "A KMS key ARN"
-    },
-    "Name" : {
-      "type" : "string",
-      "pattern" : "^([0-9a-zA-Z][_-]?){1,100}$",
-      "description" : "Name for a prompt resource."
-    },
-    "Tags" : {
-      "$ref" : "#/definitions/TagsMap"
-    }
-  },
-  "required" : [ "PromptArn" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CreatedAt", "/properties/PromptId", "/properties/UpdatedAt", "/properties/Version", "/properties/Name", "/properties/DefaultVariant", "/properties/Variants", "/properties/CustomerEncryptionKeyArn" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "createOnlyProperties" : [ "/properties/PromptArn", "/properties/Description", "/properties/Tags" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "bedrock:CreatePromptVersion", "bedrock:GetPrompt", "bedrock:TagResource", "bedrock:ListTagsForResource", "kms:GenerateDataKey", "kms:Decrypt" ]
-    },
-    "read" : {
-      "permissions" : [ "bedrock:GetPrompt", "bedrock:ListTagsForResource", "kms:Decrypt" ]
-    },
-    "delete" : {
-      "permissions" : [ "bedrock:DeletePrompt", "bedrock:GetPrompt" ]
-    },
-    "list" : {
-      "permissions" : [ "bedrock:ListPrompts" ],
-      "handlerSchema" : {
-        "properties" : {
-          "PromptArn" : {
-            "$ref" : "resource-schema.json#/properties/PromptArn"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "PromptArn": {
+            "$ref": "resource-schema.json#/properties/PromptArn"
           }
         },
-        "required" : [ "PromptArn" ]
-      }
+        "required": [
+          "PromptArn"
+        ]
+      },
+      "permissions": [
+        "bedrock:ListPrompts"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "bedrock:GetPrompt",
+        "bedrock:ListTagsForResource",
+        "kms:Decrypt"
+      ]
     }
   },
-  "tagging" : {
-    "cloudFormationSystemTags" : false,
-    "tagOnCreate" : true,
-    "tagProperty" : "/properties/Tags",
-    "tagUpdatable" : false,
-    "taggable" : true,
-    "permissions" : [ "bedrock:TagResource", "bedrock:ListTagsForResource" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:prompt/[0-9a-zA-Z]{10}:[0-9]{1,20})$",
+      "type": "string"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "CustomerEncryptionKeyArn": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "^arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$",
+      "type": "string"
+    },
+    "DefaultVariant": {
+      "pattern": "^([0-9a-zA-Z][_-]?){1,100}$",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Name": {
+      "pattern": "^([0-9a-zA-Z][_-]?){1,100}$",
+      "type": "string"
+    },
+    "PromptArn": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:prompt/[0-9a-zA-Z]{10})$",
+      "type": "string"
+    },
+    "PromptId": {
+      "pattern": "^[0-9a-zA-Z]{10}$",
+      "type": "string"
+    },
+    "Tags": {
+      "$ref": "#/definitions/TagsMap"
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Variants": {
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/PromptVariant"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "type": "array"
+    },
+    "Version": {
+      "maxLength": 5,
+      "minLength": 1,
+      "pattern": "^(DRAFT|[0-9]{0,4}[1-9][0-9]{0,4})$",
+      "type": "string"
+    }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CreatedAt",
+    "/properties/PromptId",
+    "/properties/UpdatedAt",
+    "/properties/Version",
+    "/properties/Name",
+    "/properties/DefaultVariant",
+    "/properties/Variants",
+    "/properties/CustomerEncryptionKeyArn"
+  ],
+  "required": [
+    "PromptArn"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-bedrock-prompts",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "bedrock:TagResource",
+      "bedrock:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
+  },
+  "typeName": "AWS::Bedrock::PromptVersion"
 }

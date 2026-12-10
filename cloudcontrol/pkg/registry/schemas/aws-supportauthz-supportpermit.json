@@ -1,228 +1,263 @@
 {
-  "typeName" : "AWS::SupportAuthZ::SupportPermit",
-  "description" : "Resource Type definition for AWS::SupportAuthZ::SupportPermit. Represents a support permit that grants AWS support time-bounded access to one or more resources for a set of actions.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "ActionSet" : {
-      "description" : "The set of actions a support permit grants. Exactly one of AllActions or Actions must be provided.",
-      "type" : "object",
-      "properties" : {
-        "AllActions" : {
-          "description" : "Grants all actions.",
-          "type" : "object",
-          "additionalProperties" : false
+  "additionalIdentifiers": [
+    [
+      "/properties/PermitId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/Description",
+    "/properties/Permit",
+    "/properties/SigningKeyInfo",
+    "/properties/SupportCaseDisplayId"
+  ],
+  "definitions": {
+    "ActionSet": {
+      "additionalProperties": false,
+      "properties": {
+        "Actions": {
+          "insertionOrder": true,
+          "items": {
+            "maxLength": 255,
+            "minLength": 3,
+            "pattern": "^[a-z][a-z0-9-]*:[A-Za-z0-9_.-]+$",
+            "type": "string"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "type": "array"
         },
-        "Actions" : {
-          "description" : "An explicit list of actions to grant.",
-          "type" : "array",
-          "insertionOrder" : true,
-          "minItems" : 1,
-          "maxItems" : 10,
-          "items" : {
-            "type" : "string",
-            "minLength" : 3,
-            "maxLength" : 255,
-            "pattern" : "^[a-z][a-z0-9-]*:[A-Za-z0-9_.-]+$"
-          }
+        "AllActions": {
+          "additionalProperties": false,
+          "type": "object"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ResourceSet" : {
-      "description" : "The set of resources a support permit applies to. Exactly one of AllResourcesInRegion or Resources must be provided.",
-      "type" : "object",
-      "properties" : {
-        "AllResourcesInRegion" : {
-          "description" : "Applies to all resources in the region.",
-          "type" : "object",
-          "additionalProperties" : false
+    "Condition": {
+      "additionalProperties": false,
+      "properties": {
+        "AllowAfter": {
+          "format": "date-time",
+          "type": "string"
         },
-        "Resources" : {
-          "description" : "An explicit list of resource ARNs.",
-          "type" : "array",
-          "insertionOrder" : true,
-          "minItems" : 1,
-          "maxItems" : 5,
-          "items" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 512,
-            "pattern" : "^[a-zA-Z0-9:/_.-]+$"
-          }
+        "AllowBefore": {
+          "format": "date-time",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Condition" : {
-      "description" : "A time-bound condition controlling when the permit is active. Exactly one of AllowAfter or AllowBefore must be provided.",
-      "type" : "object",
-      "properties" : {
-        "AllowAfter" : {
-          "description" : "The permit is active only after this time.",
-          "type" : "string",
-          "format" : "date-time"
+    "Permit": {
+      "additionalProperties": false,
+      "properties": {
+        "Actions": {
+          "$ref": "#/definitions/ActionSet"
         },
-        "AllowBefore" : {
-          "description" : "The permit is active only before this time.",
-          "type" : "string",
-          "format" : "date-time"
+        "Conditions": {
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/Condition"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "Resources": {
+          "$ref": "#/definitions/ResourceSet"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Actions",
+        "Resources"
+      ],
+      "type": "object"
     },
-    "Permit" : {
-      "description" : "The grant definition: which actions on which resources, optionally constrained by time conditions.",
-      "type" : "object",
-      "properties" : {
-        "Actions" : {
-          "$ref" : "#/definitions/ActionSet"
+    "ResourceSet": {
+      "additionalProperties": false,
+      "properties": {
+        "AllResourcesInRegion": {
+          "additionalProperties": false,
+          "type": "object"
         },
-        "Resources" : {
-          "$ref" : "#/definitions/ResourceSet"
-        },
-        "Conditions" : {
-          "description" : "Optional time-bound conditions (at most two).",
-          "type" : "array",
-          "insertionOrder" : true,
-          "maxItems" : 2,
-          "items" : {
-            "$ref" : "#/definitions/Condition"
-          }
+        "Resources": {
+          "insertionOrder": true,
+          "items": {
+            "maxLength": 512,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9:/_.-]+$",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "Actions", "Resources" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SigningKeyInfo" : {
-      "description" : "The signing key used by the permit. Exactly one key type must be provided.",
-      "type" : "object",
-      "properties" : {
-        "KmsKey" : {
-          "description" : "The ARN of the KMS key used to sign permit grants.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 512,
-          "pattern" : "^[a-zA-Z0-9/:_-]{1,512}$"
+    "SigningKeyInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "KmsKey": {
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9/:_-]{1,512}$",
+          "type": "string"
         }
       },
-      "required" : [ "KmsKey" ],
-      "additionalProperties" : false
+      "required": [
+        "KmsKey"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$",
+          "type": "string"
         },
-        "Value" : {
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length.",
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256,
-          "pattern" : "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "description" : "The Amazon Resource Name (ARN) of the support permit.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 512,
-      "pattern" : "^[a-zA-Z0-9:/-]{1,512}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "supportauthz:CreateSupportPermit",
+        "supportauthz:GetSupportPermit",
+        "supportauthz:RegisterKey",
+        "supportauthz:TagResource",
+        "supportauthz:ListTagsForResource",
+        "kms:DescribeKey",
+        "kms:CreateGrant"
+      ]
     },
-    "PermitId" : {
-      "description" : "The service-generated identifier of the support permit (the resource segment of the ARN).",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 512,
-      "pattern" : "^[a-zA-Z0-9-]{1,512}$"
+    "delete": {
+      "permissions": [
+        "supportauthz:DeleteSupportPermit",
+        "supportauthz:GetSupportPermit",
+        "supportauthz:ListTagsForResource"
+      ]
     },
-    "Name" : {
-      "description" : "The name of the support permit.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256,
-      "pattern" : "^[a-zA-Z0-9]{1,256}$"
+    "list": {
+      "permissions": [
+        "supportauthz:ListSupportPermits"
+      ]
     },
-    "Description" : {
-      "description" : "An optional description of the support permit.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1024
+    "read": {
+      "permissions": [
+        "supportauthz:GetSupportPermit",
+        "supportauthz:ListTagsForResource"
+      ]
     },
-    "Permit" : {
-      "$ref" : "#/definitions/Permit"
-    },
-    "SigningKeyInfo" : {
-      "$ref" : "#/definitions/SigningKeyInfo"
-    },
-    "SupportCaseDisplayId" : {
-      "description" : "The support case display identifier associated with the permit. When provided, the permit is linked to the specified AWS Support case.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 512,
-      "pattern" : "^[a-zA-Z0-9:/-]{1,512}$"
-    },
-    "Status" : {
-      "description" : "The current status of the support permit.",
-      "type" : "string",
-      "enum" : [ "ACTIVE", "INACTIVE", "DELETING" ]
-    },
-    "CreatedAt" : {
-      "description" : "The time at which the support permit was created.",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "Tags" : {
-      "description" : "A list of key-value pairs to apply to this resource.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "maxItems" : 50,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "supportauthz:GetSupportPermit",
+        "supportauthz:TagResource",
+        "supportauthz:UntagResource",
+        "supportauthz:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name", "Permit", "SigningKeyInfo" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/PermitId", "/properties/Status", "/properties/CreatedAt" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/Description", "/properties/Permit", "/properties/SigningKeyInfo", "/properties/SupportCaseDisplayId" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "replacementStrategy" : "delete_then_create",
-  "additionalIdentifiers" : [ [ "/properties/PermitId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "supportauthz:TagResource", "supportauthz:UntagResource", "supportauthz:ListTagsForResource", "supportauthz:GetSupportPermit" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "supportauthz:CreateSupportPermit", "supportauthz:GetSupportPermit", "supportauthz:RegisterKey", "supportauthz:TagResource", "supportauthz:ListTagsForResource", "kms:DescribeKey", "kms:CreateGrant" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9:/-]{1,512}$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "supportauthz:GetSupportPermit", "supportauthz:ListTagsForResource" ]
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "supportauthz:GetSupportPermit", "supportauthz:TagResource", "supportauthz:UntagResource", "supportauthz:ListTagsForResource" ]
+    "Description": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "supportauthz:DeleteSupportPermit", "supportauthz:GetSupportPermit", "supportauthz:ListTagsForResource" ]
+    "Name": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9]{1,256}$",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "supportauthz:ListSupportPermits" ]
+    "Permit": {
+      "$ref": "#/definitions/Permit"
+    },
+    "PermitId": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9-]{1,512}$",
+      "type": "string"
+    },
+    "SigningKeyInfo": {
+      "$ref": "#/definitions/SigningKeyInfo"
+    },
+    "Status": {
+      "enum": [
+        "ACTIVE",
+        "INACTIVE",
+        "DELETING"
+      ],
+      "type": "string"
+    },
+    "SupportCaseDisplayId": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9:/-]{1,512}$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/PermitId",
+    "/properties/Status",
+    "/properties/CreatedAt"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "Name",
+    "Permit",
+    "SigningKeyInfo"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "supportauthz:TagResource",
+      "supportauthz:UntagResource",
+      "supportauthz:ListTagsForResource",
+      "supportauthz:GetSupportPermit"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::SupportAuthZ::SupportPermit"
 }

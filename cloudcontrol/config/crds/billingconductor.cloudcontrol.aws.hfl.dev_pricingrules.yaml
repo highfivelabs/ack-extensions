@@ -49,9 +49,6 @@ spec:
           spec:
             properties:
               billingEntity:
-                description: The seller of services provided by AWS, their affiliates,
-                  or third-party providers selling services via AWS Marketplaces.
-                  Supported billing entities are AWS, AWS Marketplace, and AISPL.
                 enum:
                 - AWS
                 - AWS Marketplace
@@ -62,20 +59,16 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: Pricing rule description
                 maxLength: 1024
                 type: string
               modifierPercentage:
-                description: Pricing rule modifier percentage
                 minimum: 0
                 type: number
               name:
-                description: Pricing rule name
                 maxLength: 128
                 minLength: 1
                 type: string
               operation:
-                description: The Operation which a SKU pricing rule is modifying
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -84,8 +77,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               scope:
-                description: A term used to categorize the granularity of a Pricing
-                  Rule.
                 enum:
                 - GLOBAL
                 - SERVICE
@@ -97,7 +88,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               service:
-                description: The service which a pricing rule is applied on
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -122,29 +112,17 @@ spec:
                   type: object
                 type: array
               tiering:
-                description: The set of tiering configurations for the pricing rule.
                 properties:
                   customTiers:
-                    description: The set of custom volume tiers for a SKU-scoped TIERING
-                      pricing rule. Tiers must start at 0, be contiguous, and the
-                      last tier must have no end range.
                     items:
-                      description: A custom volume tier that defines the rate applied
-                        to usage within the given range.
                       properties:
                         beginRangeInclusive:
-                          description: The inclusive beginning of the tier's usage
-                            range.
                           minimum: 0
                           type: number
                         endRangeExclusive:
-                          description: The exclusive end of the tier's usage range.
-                            Omit for the last tier (infinity).
                           minimum: 0
                           type: number
                         rateValue:
-                          description: The custom rate applied to usage within the
-                            tier's range.
                           minimum: 0
                           type: number
                       required:
@@ -155,7 +133,6 @@ spec:
                     minItems: 1
                     type: array
                   freeTier:
-                    description: The possible customizable free tier configurations.
                     properties:
                       activated:
                         type: boolean
@@ -164,15 +141,12 @@ spec:
                     type: object
                 type: object
               type:
-                description: One of MARKUP, DISCOUNT or TIERING that describes the
-                  behaviour of the pricing rule.
                 enum:
                 - MARKUP
                 - DISCOUNT
                 - TIERING
                 type: string
               usageType:
-                description: The UsageType which a SKU pricing rule is modifying
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -218,10 +192,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: Pricing rule ARN
                 type: string
               associatedPricingPlanCount:
-                description: The number of pricing plans associated with pricing rule
                 type: integer
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -275,10 +247,8 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: Creation timestamp in UNIX epoch time format
                 type: integer
               lastModifiedTime:
-                description: Latest modified timestamp in UNIX epoch time format
                 type: integer
             type: object
         required:

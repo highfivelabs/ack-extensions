@@ -67,10 +67,8 @@ spec:
                     applyNormalization:
                       type: boolean
                     inputSourceARN:
-                      description: An Glue table ARN for the input source table
                       type: string
                     schemaArn:
-                      description: The SchemaMapping arn associated with the Schema
                       type: string
                   required:
                   - inputSourceARN
@@ -85,16 +83,10 @@ spec:
                     applyNormalization:
                       type: boolean
                     customerProfilesIntegrationConfig:
-                      description: The Customer Profiles integration configuration
-                        for the output source
                       properties:
                         domainArn:
-                          description: The Amazon Resource Name (ARN) of the Customer
-                            Profiles domain
                           type: string
                         objectTypeArn:
-                          description: The Amazon Resource Name (ARN) of the Customer
-                            Profiles object type
                           type: string
                       required:
                       - domainArn
@@ -118,8 +110,6 @@ spec:
                       minItems: 0
                       type: array
                     outputS3Path:
-                      description: The S3 path to which Entity Resolution will write
-                        the output table
                       type: string
                   required:
                   - output
@@ -130,9 +120,6 @@ spec:
               resolutionTechniques:
                 properties:
                   enableRealTimeMatching:
-                    description: Enables the workflow to use real-time matching. Can
-                      only be set on creation for RULE_MATCHING workflows that define
-                      RuleConditionProperties.
                     type: boolean
                     x-kubernetes-validations:
                     - message: 'resolutionTechniques.enableRealTimeMatching is create-only
@@ -144,8 +131,6 @@ spec:
                       intermediateSourceConfiguration:
                         properties:
                           intermediateS3Path:
-                            description: The s3 path that would be used to stage the
-                              intermediate data being generated during workflow execution.
                             type: string
                         required:
                         - intermediateS3Path
@@ -153,12 +138,8 @@ spec:
                       providerConfiguration:
                         additionalProperties:
                           type: string
-                        description: Additional Provider configuration that would
-                          be required for the provider service. The Configuration
-                          must be in JSON string format
                         type: object
                       providerServiceArn:
-                        description: Arn of the Provider service being used.
                         type: string
                     required:
                     - providerServiceArn
@@ -210,13 +191,8 @@ spec:
                   ruleConditionProperties:
                     properties:
                       matchingConfig:
-                        description: Configuration for matching behavior within rule
-                          condition properties
                         properties:
                           enableTransitiveMatching:
-                            description: Enables transitive matching to process records
-                              across all rule levels and connect unmatched records
-                              to existing match groups
                             type: boolean
                         type: object
                       rules:
@@ -245,23 +221,12 @@ spec:
                 type: string
               tags:
                 items:
-                  description: A key-value pair to associate with a resource
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -359,13 +324,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time of this MatchingWorkflow got created
                 type: string
               updatedAt:
-                description: The time of this MatchingWorkflow got last updated at
                 type: string
               workflowArn:
-                description: The default MatchingWorkflow arn
                 type: string
             type: object
         required:

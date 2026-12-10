@@ -48,13 +48,9 @@ spec:
           spec:
             properties:
               abortConfig:
-                description: The criteria that determine when and how a job abort
-                  takes place.
                 properties:
                   criteriaList:
                     items:
-                      description: The criteria that determine when and how a job
-                        abort takes place.
                       properties:
                         action:
                           enum:
@@ -89,7 +85,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: A description of the Job Template.
                 maxLength: 2028
                 type: string
                 x-kubernetes-validations:
@@ -98,8 +93,6 @@ spec:
                   rule: self == oldSelf
               destinationPackageVersions:
                 items:
-                  description: Specifies target package version ARNs for a software
-                    update job.
                   maxLength: 1600
                   minLength: 1
                   type: string
@@ -110,8 +103,6 @@ spec:
                     made'
                   rule: self == oldSelf
               document:
-                description: The job document. Required if you don't specify a value
-                  for documentSource.
                 maxLength: 32768
                 type: string
                 x-kubernetes-validations:
@@ -119,8 +110,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               documentSource:
-                description: An S3 link to the job document to use in the template.
-                  Required if you don't specify a value for document.
                 maxLength: 1350
                 minLength: 1
                 type: string
@@ -129,8 +118,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               jobArn:
-                description: Optional for copying a JobTemplate from a pre-existing
-                  Job configuration.
                 type: string
                 x-kubernetes-validations:
                 - message: 'jobArn is create-only (CloudFormation createOnlyProperties):
@@ -140,8 +127,6 @@ spec:
                 properties:
                   retryCriteriaList:
                     items:
-                      description: Specifies how many times a failure type should
-                        be retried.
                       properties:
                         failureType:
                           enum:
@@ -164,11 +149,8 @@ spec:
                     made'
                   rule: self == oldSelf
               jobExecutionsRolloutConfig:
-                description: Allows you to create a staged rollout of a job.
                 properties:
                   exponentialRolloutRate:
-                    description: Allows you to create an exponential rate of rollout
-                      for a job.
                     properties:
                       baseRatePerMinute:
                         minimum: 1
@@ -210,8 +192,6 @@ spec:
                   rule: self == oldSelf
               maintenanceWindows:
                 items:
-                  description: Specifies a start time and duration for a scheduled
-                    Job.
                   properties:
                     durationInMinutes:
                       maximum: 1430
@@ -228,18 +208,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               presignedUrlConfig:
-                description: Configuration for pre-signed S3 URLs.
                 properties:
                   expiresInSec:
-                    description: How number (in seconds) pre-signed URLs are valid.
                     maximum: 3600
                     minimum: 60
                     type: integer
                   roleArn:
-                    description: The ARN of an IAM role that grants grants permission
-                      to download files from the S3 bucket where the job data/updates
-                      are stored. The role must also grant permission for IoT to download
-                      the files.
                     maxLength: 2048
                     minLength: 20
                     type: string
@@ -251,17 +225,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Metadata that can be used to manage the JobTemplate.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The tag's key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag's value.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -276,12 +246,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               timeoutConfig:
-                description: Specifies the amount of time each device has to finish
-                  its execution of the job.
                 properties:
                   inProgressTimeoutInMinutes:
-                    description: Specifies the amount of time, in minutes, this device
-                      has to finish execution of this job.
                     maximum: 10080
                     minimum: 1
                     type: integer

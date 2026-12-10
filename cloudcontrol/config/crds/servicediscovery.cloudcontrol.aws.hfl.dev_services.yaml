@@ -49,21 +49,15 @@ spec:
           spec:
             properties:
               description:
-                description: A description for the service.
                 type: string
               dnsConfig:
-                description: DNS configuration settings for the service.
                 properties:
                   dnsRecords:
-                    description: A list of DNS records associated with the service.
                     items:
-                      description: A DNS record associated with the service.
                       properties:
                         ttl:
-                          description: The time-to-live (TTL) for the DNS record.
                           type: number
                         type:
-                          description: The DNS record type (e.g., A, AAAA, SRV).
                           type: string
                       required:
                       - ttl
@@ -71,36 +65,26 @@ spec:
                       type: object
                     type: array
                   namespaceId:
-                    description: The ID of the namespace for the DNS configuration.
                     type: string
                   routingPolicy:
-                    description: The routing policy to use for DNS queries.
                     type: string
                 required:
                 - dnsRecords
                 type: object
               healthCheckConfig:
-                description: Configuration for health checks for the service.
                 properties:
                   failureThreshold:
-                    description: The number of consecutive health check failures that
-                      must occur before declaring the service unhealthy.
                     type: number
                   resourcePath:
-                    description: The path to ping on the service for health checks.
                     type: string
                   type:
-                    description: The type of health check (e.g., HTTP, HTTPS, TCP).
                     type: string
                 required:
                 - type
                 type: object
               healthCheckCustomConfig:
-                description: Configurations for custom health checks for the service.
                 properties:
                   failureThreshold:
-                    description: The number of consecutive health check failures required
-                      before the service is considered unhealthy.
                     type: number
                 type: object
                 x-kubernetes-validations:
@@ -109,14 +93,12 @@ spec:
                     made'
                   rule: self == oldSelf
               name:
-                description: The name of the service.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               namespaceId:
-                description: The ID of the namespace in which the service is created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'namespaceId is create-only (CloudFormation createOnlyProperties):
@@ -125,19 +107,13 @@ spec:
               serviceAttributes:
                 additionalProperties:
                   type: string
-                description: A string map that contains attributes and values for
-                  the service. You can specify a maximum of 30 key-value pairs.
                 type: object
               tags:
-                description: An array of key-value pairs to associate with the service.
                 items:
-                  description: A key-value pair to associate with the service.
                   properties:
                     key:
-                      description: The key name of the tag.
                       type: string
                     value:
-                      description: The value of the tag.
                       type: string
                   required:
                   - key
@@ -145,7 +121,6 @@ spec:
                   type: object
                 type: array
               type:
-                description: The type of service. Supported values are HTTP or DNS.
                 type: string
                 x-kubernetes-validations:
                 - message: 'type is create-only (CloudFormation createOnlyProperties):
@@ -182,7 +157,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the service.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -236,7 +210,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The unique identifier for the service.
                 type: string
             type: object
         required:

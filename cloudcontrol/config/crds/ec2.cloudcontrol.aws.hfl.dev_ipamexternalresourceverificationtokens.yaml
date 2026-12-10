@@ -49,23 +49,19 @@ spec:
           spec:
             properties:
               ipamId:
-                description: The ID of the IPAM that will create the token.
                 type: string
                 x-kubernetes-validations:
                 - message: 'ipamId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags for the token.
                 items:
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -149,31 +145,22 @@ spec:
                   type: object
                 type: array
               ipamArn:
-                description: The ARN of the IPAM that created the token.
                 type: string
               ipamExternalResourceVerificationTokenArn:
-                description: The ARN of the IPAM external resource verification token.
                 type: string
               ipamExternalResourceVerificationTokenId:
-                description: The ID of the token.
                 type: string
               ipamRegion:
-                description: The Region of the IPAM that created the token.
                 type: string
               notAfter:
-                description: The token expiration.
                 type: string
               state:
-                description: The token state.
                 type: string
               status:
-                description: The token status.
                 type: string
               tokenName:
-                description: The token name.
                 type: string
               tokenValue:
-                description: The token value.
                 type: string
             type: object
         required:

@@ -1,323 +1,378 @@
 {
-  "typeName" : "AWS::IoT::Command",
-  "description" : "Represents the resource definition of AWS IoT Command.",
-  "definitions" : {
-    "CommandParameterList" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/CommandParameter"
-      },
-      "minItems" : 1,
-      "insertionOrder" : false
-    },
-    "CommandParameter" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "$ref" : "#/definitions/CommandParameterName"
-        },
-        "Value" : {
-          "$ref" : "#/definitions/CommandParameterValue"
-        },
-        "DefaultValue" : {
-          "$ref" : "#/definitions/CommandParameterValue"
-        },
-        "Description" : {
-          "$ref" : "#/definitions/CommandParameterDescription"
-        },
-        "Type" : {
-          "$ref" : "#/definitions/CommandParameterType"
-        },
-        "ValueConditions" : {
-          "$ref" : "#/definitions/CommandParameterValueConditionList"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/CommandId",
+    "/properties/PayloadTemplate",
+    "/properties/Preprocessor"
+  ],
+  "definitions": {
+    "AwsJsonSubstitutionCommandPreprocessorConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "OutputFormat": {
+          "$ref": "#/definitions/OutputFormat"
         }
       },
-      "required" : [ "Name" ],
-      "additionalProperties" : false
+      "required": [
+        "OutputFormat"
+      ],
+      "type": "object"
     },
-    "CommandParameterName" : {
-      "type" : "string",
-      "pattern" : "^[.$a-zA-Z0-9_-]+$",
-      "minLength" : 1,
-      "maxLength" : 192
-    },
-    "CommandParameterDescription" : {
-      "type" : "string",
-      "maxLength" : 2028
-    },
-    "CommandParameterValue" : {
-      "type" : "object",
-      "properties" : {
-        "S" : {
-          "type" : "string",
-          "minLength" : 1
+    "CommandParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "DefaultValue": {
+          "$ref": "#/definitions/CommandParameterValue"
         },
-        "B" : {
-          "type" : "boolean"
+        "Description": {
+          "$ref": "#/definitions/CommandParameterDescription"
         },
-        "I" : {
-          "type" : "integer"
+        "Name": {
+          "$ref": "#/definitions/CommandParameterName"
         },
-        "L" : {
-          "type" : "string",
-          "pattern" : "^-?\\d+$",
-          "maxLength" : 19
+        "Type": {
+          "$ref": "#/definitions/CommandParameterType"
         },
-        "D" : {
-          "type" : "number"
+        "Value": {
+          "$ref": "#/definitions/CommandParameterValue"
         },
-        "BIN" : {
-          "type" : "string",
-          "minLength" : 1
-        },
-        "UL" : {
-          "type" : "string",
-          "pattern" : "^[0-9]*$",
-          "minLength" : 1,
-          "maxLength" : 20
+        "ValueConditions": {
+          "$ref": "#/definitions/CommandParameterValueConditionList"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Name"
+      ],
+      "type": "object"
     },
-    "CommandParameterType" : {
-      "type" : "string",
-      "enum" : [ "STRING", "INTEGER", "DOUBLE", "LONG", "UNSIGNEDLONG", "BOOLEAN", "BINARY" ]
+    "CommandParameterDescription": {
+      "maxLength": 2028,
+      "type": "string"
     },
-    "CommandParameterValueConditionList" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/CommandParameterValueCondition"
+    "CommandParameterList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/CommandParameter"
       },
-      "minItems" : 1,
-      "insertionOrder" : true
+      "minItems": 1,
+      "type": "array"
     },
-    "CommandParameterValueCondition" : {
-      "type" : "object",
-      "properties" : {
-        "ComparisonOperator" : {
-          "$ref" : "#/definitions/CommandParameterValueComparisonOperator"
+    "CommandParameterName": {
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[.$a-zA-Z0-9_-]+$",
+      "type": "string"
+    },
+    "CommandParameterType": {
+      "enum": [
+        "STRING",
+        "INTEGER",
+        "DOUBLE",
+        "LONG",
+        "UNSIGNEDLONG",
+        "BOOLEAN",
+        "BINARY"
+      ],
+      "type": "string"
+    },
+    "CommandParameterValue": {
+      "additionalProperties": false,
+      "properties": {
+        "B": {
+          "type": "boolean"
         },
-        "Operand" : {
-          "$ref" : "#/definitions/CommandParameterValueComparisonOperand"
+        "BIN": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "D": {
+          "type": "number"
+        },
+        "I": {
+          "type": "integer"
+        },
+        "L": {
+          "maxLength": 19,
+          "pattern": "^-?\\d+$",
+          "type": "string"
+        },
+        "S": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "UL": {
+          "maxLength": 20,
+          "minLength": 1,
+          "pattern": "^[0-9]*$",
+          "type": "string"
         }
       },
-      "required" : [ "ComparisonOperator", "Operand" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CommandParameterValueComparisonOperator" : {
-      "type" : "string",
-      "enum" : [ "EQUALS", "NOT_EQUALS", "LESS_THAN", "LESS_THAN_EQUALS", "GREATER_THAN", "GREATER_THAN_EQUALS", "IN_SET", "NOT_IN_SET", "IN_RANGE", "NOT_IN_RANGE" ]
-    },
-    "CommandParameterValueComparisonOperand" : {
-      "type" : "object",
-      "properties" : {
-        "Number" : {
-          "type" : "string"
+    "CommandParameterValueComparisonOperand": {
+      "additionalProperties": false,
+      "properties": {
+        "Number": {
+          "type": "string"
         },
-        "Numbers" : {
-          "$ref" : "#/definitions/CommandParameterValueStringList"
+        "NumberRange": {
+          "$ref": "#/definitions/CommandParameterValueNumberRange"
         },
-        "String" : {
-          "type" : "string"
+        "Numbers": {
+          "$ref": "#/definitions/CommandParameterValueStringList"
         },
-        "Strings" : {
-          "$ref" : "#/definitions/CommandParameterValueStringList"
+        "String": {
+          "type": "string"
         },
-        "NumberRange" : {
-          "$ref" : "#/definitions/CommandParameterValueNumberRange"
+        "Strings": {
+          "$ref": "#/definitions/CommandParameterValueStringList"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CommandParameterValueNumberRange" : {
-      "type" : "object",
-      "properties" : {
-        "Min" : {
-          "type" : "string",
-          "minLength" : 1
+    "CommandParameterValueComparisonOperator": {
+      "enum": [
+        "EQUALS",
+        "NOT_EQUALS",
+        "LESS_THAN",
+        "LESS_THAN_EQUALS",
+        "GREATER_THAN",
+        "GREATER_THAN_EQUALS",
+        "IN_SET",
+        "NOT_IN_SET",
+        "IN_RANGE",
+        "NOT_IN_RANGE"
+      ],
+      "type": "string"
+    },
+    "CommandParameterValueCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "ComparisonOperator": {
+          "$ref": "#/definitions/CommandParameterValueComparisonOperator"
         },
-        "Max" : {
-          "type" : "string",
-          "minLength" : 1
+        "Operand": {
+          "$ref": "#/definitions/CommandParameterValueComparisonOperand"
         }
       },
-      "required" : [ "Min", "Max" ],
-      "additionalProperties" : false
+      "required": [
+        "ComparisonOperator",
+        "Operand"
+      ],
+      "type": "object"
     },
-    "CommandParameterValueStringList" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string"
+    "CommandParameterValueConditionList": {
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/CommandParameterValueCondition"
       },
-      "minItems" : 1,
-      "maxItems" : 10
+      "minItems": 1,
+      "type": "array"
     },
-    "MimeType" : {
-      "type" : "string",
-      "minLength" : 1
-    },
-    "CommandPayloadContent" : {
-      "type" : "string"
-    },
-    "CommandPayload" : {
-      "type" : "object",
-      "properties" : {
-        "Content" : {
-          "$ref" : "#/definitions/CommandPayloadContent"
+    "CommandParameterValueNumberRange": {
+      "additionalProperties": false,
+      "properties": {
+        "Max": {
+          "minLength": 1,
+          "type": "string"
         },
-        "ContentType" : {
-          "$ref" : "#/definitions/MimeType"
+        "Min": {
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Min",
+        "Max"
+      ],
+      "type": "object"
     },
-    "OutputFormat" : {
-      "type" : "string",
-      "enum" : [ "JSON", "CBOR" ]
-    },
-    "AwsJsonSubstitutionCommandPreprocessorConfig" : {
-      "type" : "object",
-      "properties" : {
-        "OutputFormat" : {
-          "$ref" : "#/definitions/OutputFormat"
-        }
+    "CommandParameterValueStringList": {
+      "items": {
+        "type": "string"
       },
-      "required" : [ "OutputFormat" ],
-      "additionalProperties" : false
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
     },
-    "CommandPreprocessor" : {
-      "type" : "object",
-      "properties" : {
-        "AwsJsonSubstitution" : {
-          "$ref" : "#/definitions/AwsJsonSubstitutionCommandPreprocessorConfig"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The tag's key.",
-          "minLength" : 1,
-          "maxLength" : 128
+    "CommandPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "Content": {
+          "$ref": "#/definitions/CommandPayloadContent"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The tag's value.",
-          "minLength" : 1,
-          "maxLength" : 256
+        "ContentType": {
+          "$ref": "#/definitions/MimeType"
         }
       },
-      "required" : [ "Value", "Key" ],
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "CommandPayloadContent": {
+      "type": "string"
+    },
+    "CommandPreprocessor": {
+      "additionalProperties": false,
+      "properties": {
+        "AwsJsonSubstitution": {
+          "$ref": "#/definitions/AwsJsonSubstitutionCommandPreprocessorConfig"
+        }
+      },
+      "type": "object"
+    },
+    "MimeType": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "OutputFormat": {
+      "enum": [
+        "JSON",
+        "CBOR"
+      ],
+      "type": "string"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "CommandArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the command."
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iam:PassRole",
+        "iot:CreateCommand",
+        "iot:TagResource"
+      ]
     },
-    "CommandId" : {
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9_-]+$",
-      "minLength" : 1,
-      "maxLength" : 64,
-      "description" : "The unique identifier for the command."
+    "delete": {
+      "permissions": [
+        "iot:GetCommand",
+        "iot:UpdateCommand",
+        "iot:DeleteCommand"
+      ]
     },
-    "CreatedAt" : {
-      "type" : "string",
-      "description" : "The date and time when the command was created."
+    "list": {
+      "permissions": [
+        "iot:ListCommands"
+      ]
     },
-    "Deprecated" : {
-      "type" : "boolean",
-      "description" : "A flag indicating whether the command is deprecated."
+    "read": {
+      "permissions": [
+        "iot:GetCommand",
+        "iot:ListTagsForResource"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 2028,
-      "description" : "The description of the command."
+    "update": {
+      "permissions": [
+        "iam:PassRole",
+        "iot:UpdateCommand",
+        "iot:GetCommand",
+        "iot:TagResource",
+        "iot:UntagResource",
+        "iot:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/CommandId"
+  ],
+  "properties": {
+    "CommandArn": {
+      "type": "string"
     },
-    "DisplayName" : {
-      "type" : "string",
-      "description" : "The display name for the command."
+    "CommandId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
     },
-    "LastUpdatedAt" : {
-      "type" : "string",
-      "description" : "The date and time when the command was last updated."
+    "CreatedAt": {
+      "type": "string"
     },
-    "MandatoryParameters" : {
-      "$ref" : "#/definitions/CommandParameterList",
-      "description" : "The list of mandatory parameters for the command."
+    "Deprecated": {
+      "type": "boolean"
     },
-    "Namespace" : {
-      "type" : "string",
-      "enum" : [ "AWS-IoT", "AWS-IoT-FleetWise" ],
-      "description" : "The namespace to which the command belongs."
+    "Description": {
+      "maxLength": 2028,
+      "type": "string"
     },
-    "RoleArn" : {
-      "type" : "string",
-      "minLength" : 20,
-      "maxLength" : 2028,
-      "description" : "The customer role associated with the command."
+    "DisplayName": {
+      "type": "string"
     },
-    "Payload" : {
-      "$ref" : "#/definitions/CommandPayload",
-      "description" : "The payload associated with the command."
+    "LastUpdatedAt": {
+      "type": "string"
     },
-    "PayloadTemplate" : {
-      "type" : "string",
-      "maxLength" : 32768,
-      "description" : "The payload template associated with the command."
+    "MandatoryParameters": {
+      "$ref": "#/definitions/CommandParameterList"
     },
-    "Preprocessor" : {
-      "$ref" : "#/definitions/CommandPreprocessor",
-      "description" : "The command preprocessor configuration."
+    "Namespace": {
+      "enum": [
+        "AWS-IoT",
+        "AWS-IoT-FleetWise"
+      ],
+      "type": "string"
     },
-    "PendingDeletion" : {
-      "type" : "boolean",
-      "description" : "A flag indicating whether the command is pending deletion."
+    "Payload": {
+      "$ref": "#/definitions/CommandPayload"
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "PayloadTemplate": {
+      "maxLength": 32768,
+      "type": "string"
+    },
+    "PendingDeletion": {
+      "type": "boolean"
+    },
+    "Preprocessor": {
+      "$ref": "#/definitions/CommandPreprocessor"
+    },
+    "RoleArn": {
+      "maxLength": 2028,
+      "minLength": 20,
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "description" : "The tags to be associated with the command.",
-      "insertionOrder" : true
+      "type": "array"
     }
   },
-  "required" : [ "CommandId" ],
-  "createOnlyProperties" : [ "/properties/CommandId", "/properties/PayloadTemplate", "/properties/Preprocessor" ],
-  "readOnlyProperties" : [ "/properties/CommandArn" ],
-  "writeOnlyProperties" : [ "/properties/LastUpdatedAt" ],
-  "primaryIdentifier" : [ "/properties/CommandId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iam:PassRole", "iot:CreateCommand", "iot:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "iot:GetCommand", "iot:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "iam:PassRole", "iot:UpdateCommand", "iot:GetCommand", "iot:TagResource", "iot:UntagResource", "iot:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "iot:GetCommand", "iot:UpdateCommand", "iot:DeleteCommand" ]
-    },
-    "list" : {
-      "permissions" : [ "iot:ListCommands" ]
-    }
+  "readOnlyProperties": [
+    "/properties/CommandArn"
+  ],
+  "required": [
+    "CommandId"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "iot:TagResource",
+      "iot:UntagResource",
+      "iot:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iot:TagResource", "iot:UntagResource", "iot:ListTagsForResource" ]
-  }
+  "typeName": "AWS::IoT::Command",
+  "writeOnlyProperties": [
+    "/properties/LastUpdatedAt"
+  ]
 }

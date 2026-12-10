@@ -1,138 +1,164 @@
 {
-  "typeName" : "AWS::FMS::ApplicationsList",
-  "description" : "Creates an AWS Firewall Manager applications list.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-fms.git",
-  "definitions" : {
-    "App" : {
-      "description" : "An individual Firewall Manager application.",
-      "type" : "object",
-      "properties" : {
-        "AppName" : {
-          "description" : "The application's name.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+  "additionalIdentifiers": [
+    [
+      "/properties/ListId"
+    ]
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "App": {
+      "additionalProperties": false,
+      "properties": {
+        "AppName": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         },
-        "Protocol" : {
-          "description" : "The IP protocol name or number. The name can be one of tcp, udp, or icmp. For information on possible numbers, see Protocol Numbers (https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml).",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 20,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+        "Port": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
         },
-        "Port" : {
-          "description" : "The application's port number, for example 80.",
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 65535
+        "Protocol": {
+          "maxLength": 20,
+          "minLength": 1,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         }
       },
-      "required" : [ "AppName", "Protocol", "Port" ],
-      "additionalProperties" : false
+      "required": [
+        "AppName",
+        "Protocol",
+        "Port"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "description" : "A tag to associate with the applications list. A tag is a key-value pair.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "description" : "The tag key.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         },
-        "Value" : {
-          "description" : "The tag value.",
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "description" : "The Amazon Resource Name (ARN) of the applications list.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1024,
-      "pattern" : "^arn:aws(-[a-z0-9-]+)?:fms:[a-z0-9-]*:[0-9]{12}:applications-list/[a-z0-9A-Z-]{36}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "fms:PutAppsList",
+        "fms:TagResource"
+      ]
     },
-    "ListId" : {
-      "description" : "The ID of the Firewall Manager applications list.",
-      "type" : "string",
-      "minLength" : 36,
-      "maxLength" : 36,
-      "pattern" : "^[a-z0-9A-Z-]{36}$"
+    "delete": {
+      "permissions": [
+        "fms:DeleteAppsList"
+      ]
     },
-    "ListName" : {
-      "description" : "The name of the Firewall Manager applications list.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128,
-      "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+    "list": {
+      "permissions": [
+        "fms:ListAppsLists"
+      ]
     },
-    "AppsList" : {
-      "description" : "An array of applications in the Firewall Manager applications list.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/App"
-      }
+    "read": {
+      "permissions": [
+        "fms:GetAppsList",
+        "fms:ListTagsForResource"
+      ]
     },
-    "CreateTime" : {
-      "description" : "The time that the Firewall Manager applications list was created.",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "LastUpdateTime" : {
-      "description" : "The time that the Firewall Manager applications list was last updated.",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "Tags" : {
-      "description" : "An array of key-value pairs to apply to the applications list.",
-      "type" : "array",
-      "maxItems" : 200,
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "fms:PutAppsList",
+        "fms:GetAppsList",
+        "fms:TagResource",
+        "fms:UntagResource",
+        "fms:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "ListName", "AppsList" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/ListId", "/properties/CreateTime", "/properties/LastUpdateTime" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/ListId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "fms:TagResource", "fms:UntagResource", "fms:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "fms:PutAppsList", "fms:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "AppsList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/App"
+      },
+      "type": "array"
     },
-    "read" : {
-      "permissions" : [ "fms:GetAppsList", "fms:ListTagsForResource" ]
+    "Arn": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "pattern": "^arn:aws(-[a-z0-9-]+)?:fms:[a-z0-9-]*:[0-9]{12}:applications-list/[a-z0-9A-Z-]{36}$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "fms:PutAppsList", "fms:GetAppsList", "fms:TagResource", "fms:UntagResource", "fms:ListTagsForResource" ]
+    "CreateTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "fms:DeleteAppsList" ]
+    "LastUpdateTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "fms:ListAppsLists" ]
+    "ListId": {
+      "maxLength": 36,
+      "minLength": 36,
+      "pattern": "^[a-z0-9A-Z-]{36}$",
+      "type": "string"
+    },
+    "ListName": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/ListId",
+    "/properties/CreateTime",
+    "/properties/LastUpdateTime"
+  ],
+  "required": [
+    "ListName",
+    "AppsList"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-fms.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "fms:TagResource",
+      "fms:UntagResource",
+      "fms:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::FMS::ApplicationsList"
 }

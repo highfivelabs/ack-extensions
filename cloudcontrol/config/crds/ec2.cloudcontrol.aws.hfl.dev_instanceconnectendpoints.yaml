@@ -49,24 +49,19 @@ spec:
           spec:
             properties:
               clientToken:
-                description: The client token of the instance connect endpoint.
                 type: string
                 x-kubernetes-validations:
                 - message: 'clientToken is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               preserveClientIp:
-                description: Indicates whether your client's IP address is preserved
-                  as the source when you connect to a resource.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'preserveClientIp is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               securityGroupIds:
-                description: The security groups associated with the endpoint.
                 items:
-                  description: The ID of the security group.
                   type: string
                 type: array
                 x-kubernetes-validations:
@@ -74,17 +69,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               subnetId:
-                description: The ID of the subnet in which the EC2 Instance Connect
-                  Endpoint was created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'subnetId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags assigned to the EC2 Instance Connect Endpoint.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       type: string
@@ -128,11 +119,8 @@ spec:
                 - region
                 type: object
               availabilityZone:
-                description: The Availability Zone of the EC2 Instance Connect Endpoint
                 type: string
               availabilityZoneId:
-                description: The ID of the Availability Zone of the EC2 Instance Connect
-                  Endpoint
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -186,64 +174,39 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The date and time that the EC2 Instance Connect Endpoint
-                  was created
                 type: string
               id:
-                description: The ID of the EC2 Instance Connect Endpoint.
                 type: string
               instanceConnectEndpointArn:
-                description: The Amazon Resource Name (ARN) of the EC2 Instance Connect
-                  Endpoint
                 type: string
               networkInterfaceIds:
-                description: The ID of the elastic network interface that Amazon EC2
-                  automatically created when creating the EC2 Instance Connect Endpoint
                 items:
-                  description: The ID of the network interface.
                   type: string
                 type: array
               ownerId:
-                description: The ID of the AWS account that created the EC2 Instance
-                  Connect Endpoint
                 type: string
               publicDnsNames:
-                description: The public DNS names of the endpoint, including IPv4-only
-                  and dualstack DNS names.
                 properties:
                   dualstack:
-                    description: The DNS names of the endpoint.
                     properties:
                       dnsName:
-                        description: The DNS name of the EC2 Instance Connect Endpoint.
                         type: string
                       fipsDnsName:
-                        description: The Federal Information Processing Standards
-                          (FIPS) compliant DNS name of the EC2 Instance Connect Endpoint.
                         type: string
                     type: object
                   ipv4:
-                    description: The DNS names of the endpoint.
                     properties:
                       dnsName:
-                        description: The DNS name of the EC2 Instance Connect Endpoint.
                         type: string
                       fipsDnsName:
-                        description: The Federal Information Processing Standards
-                          (FIPS) compliant DNS name of the EC2 Instance Connect Endpoint.
                         type: string
                     type: object
                 type: object
               state:
-                description: The current state of the EC2 Instance Connect Endpoint
                 type: string
               stateMessage:
-                description: The message for the current state of the EC2 Instance
-                  Connect Endpoint. Can include a failure message
                 type: string
               vpcId:
-                description: The ID of the VPC in which the EC2 Instance Connect Endpoint
-                  was created
                 type: string
             type: object
         required:

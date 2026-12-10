@@ -49,68 +49,46 @@ spec:
           spec:
             properties:
               certificate:
-                description: The PEM-encoded certificate chain for the private connection.
                 type: string
               mode:
-                description: The configuration for the private connection. Specify
-                  either a service-managed or a self-managed mode.
                 properties:
                   selfManaged:
-                    description: The configuration for a self-managed private connection,
-                      where you manage your own resource configuration.
                     properties:
                       resourceConfigurationId:
-                        description: The identifier or ARN of the resource configuration.
                         type: string
                     required:
                     - resourceConfigurationId
                     type: object
                   serviceManaged:
-                    description: The configuration for a service-managed private connection,
-                      where the service manages the resource gateway lifecycle.
                     properties:
                       dnsResolution:
-                        description: The DNS resolution mode for the resource gateway.
                         enum:
                         - PUBLIC
                         - IN_VPC
                         type: string
                       hostAddress:
-                        description: The IP address or DNS name of the target resource.
                         type: string
                       ipAddressType:
-                        description: The IP address type of the service-managed resource
-                          gateway.
                         enum:
                         - IPV4
                         - IPV6
                         - DUAL_STACK
                         type: string
                       ipv4AddressesPerEni:
-                        description: The number of IPv4 addresses in each elastic
-                          network interface for the service-managed resource gateway.
                         type: integer
                       portRanges:
-                        description: The TCP port ranges that a consumer can use to
-                          access the resource.
                         items:
                           type: string
                         type: array
                       securityGroupIds:
-                        description: The security groups to attach to the service-managed
-                          resource gateway.
                         items:
                           type: string
                         type: array
                       subnetIds:
-                        description: The subnets that the service-managed resource
-                          gateway spans.
                         items:
                           type: string
                         type: array
                       vpcId:
-                        description: The VPC to create the service-managed resource
-                          gateway in.
                         type: string
                     required:
                     - hostAddress
@@ -123,23 +101,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               privateConnectionName:
-                description: A unique name for the private connection within your
-                  account.
                 type: string
                 x-kubernetes-validations:
                 - message: 'privateConnectionName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags attached to the private connection.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       type: string
                     value:
-                      description: The value for the tag.
                       type: string
                   required:
                   - key
@@ -173,11 +145,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the private connection.
                 type: string
               certificateExpiryTime:
-                description: The date and time the connection's certificate expires,
-                  in UTC format.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -231,27 +200,18 @@ spec:
                   type: object
                 type: array
               dnsResolution:
-                description: The DNS resolution mode for the resource gateway.
                 type: string
               hostAddress:
-                description: The IP address or DNS name of the target resource.
                 type: string
               resourceConfigurationId:
-                description: The identifier or ARN of the VPC Lattice resource configuration.
                 type: string
               resourceGatewayId:
-                description: The identifier or ARN of the VPC Lattice resource gateway.
                 type: string
               status:
-                description: The current status of the private connection.
                 type: string
               type:
-                description: The type of the private connection, indicating whether
-                  it is service-managed or self-managed.
                 type: string
               vpcId:
-                description: The identifier of the VPC the resource gateway is created
-                  in.
                 type: string
             type: object
         required:

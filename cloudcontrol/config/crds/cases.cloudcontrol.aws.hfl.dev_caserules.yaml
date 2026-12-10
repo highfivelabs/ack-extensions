@@ -48,13 +48,9 @@ spec:
           spec:
             properties:
               description:
-                description: A description explaining the purpose and behavior of
-                  this case rule. Helps administrators understand when and why this
-                  rule applies to case fields.
                 maxLength: 255
                 type: string
               domainId:
-                description: The unique identifier of the Cases domain.
                 maxLength: 500
                 minLength: 1
                 type: string
@@ -63,66 +59,40 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: A descriptive name for the case rule. Must be unique
-                  within the domain and should clearly indicate the rule's purpose
-                  (e.g., 'Priority Field Required for Urgent Cases').
                 maxLength: 100
                 minLength: 1
                 type: string
               rule:
-                description: Defines the rule behavior and conditions. Specifies the
-                  rule type and the conditions under which it applies. In the Amazon
-                  Connect admin website, this corresponds to case field conditions.
                 properties:
                   hidden:
-                    description: Hidden rule type, used to indicate whether a field
-                      is hidden
                     properties:
                       conditions:
-                        description: List of conditions for the hidden rule; the first
-                          condition to evaluate to true dictates the value of the
-                          rule
                         items:
-                          description: A boolean condition for a rule.
                           properties:
                             equalTo:
-                              description: Boolean operands for a condition.
                               properties:
                                 operandOne:
-                                  description: The left hand operand in the condition.
                                   properties:
                                     fieldId:
-                                      description: The field ID this operand should
-                                        take the value of.
                                       maxLength: 500
                                       minLength: 1
                                       type: string
                                   type: object
                                 operandTwo:
-                                  description: The right hand operand in the condition.
                                   properties:
                                     booleanValue:
-                                      description: A boolean value to compare against
-                                        the field value in the condition evaluation.
                                       type: boolean
                                     doubleValue:
-                                      description: A numeric value to compare against
-                                        the field value in the condition evaluation.
                                       type: number
                                     emptyValue:
-                                      description: An empty operand value.
                                       type: object
                                       x-kubernetes-preserve-unknown-fields: true
                                     stringValue:
-                                      description: A string value to compare against
-                                        the field value in the condition evaluation.
                                       maxLength: 1500
                                       minLength: 1
                                       type: string
                                   type: object
                                 result:
-                                  description: The value of the outer rule if the
-                                    condition evaluates to true.
                                   type: boolean
                               required:
                               - operandOne
@@ -130,43 +100,29 @@ spec:
                               - result
                               type: object
                             notEqualTo:
-                              description: Boolean operands for a condition.
                               properties:
                                 operandOne:
-                                  description: The left hand operand in the condition.
                                   properties:
                                     fieldId:
-                                      description: The field ID this operand should
-                                        take the value of.
                                       maxLength: 500
                                       minLength: 1
                                       type: string
                                   type: object
                                 operandTwo:
-                                  description: The right hand operand in the condition.
                                   properties:
                                     booleanValue:
-                                      description: A boolean value to compare against
-                                        the field value in the condition evaluation.
                                       type: boolean
                                     doubleValue:
-                                      description: A numeric value to compare against
-                                        the field value in the condition evaluation.
                                       type: number
                                     emptyValue:
-                                      description: An empty operand value.
                                       type: object
                                       x-kubernetes-preserve-unknown-fields: true
                                     stringValue:
-                                      description: A string value to compare against
-                                        the field value in the condition evaluation.
                                       maxLength: 1500
                                       minLength: 1
                                       type: string
                                   type: object
                                 result:
-                                  description: The value of the outer rule if the
-                                    condition evaluates to true.
                                   type: boolean
                               required:
                               - operandOne
@@ -177,64 +133,40 @@ spec:
                         maxItems: 100
                         type: array
                       defaultValue:
-                        description: The value of the rule (i.e. whether the field
-                          is hidden) should none of the conditions evaluate to true
                         type: boolean
                     required:
                     - conditions
                     - defaultValue
                     type: object
                   required:
-                    description: A required rule type, used to indicate whether a
-                      field is required.
                     properties:
                       conditions:
-                        description: An ordered list of boolean conditions that determine
-                          when the field should be required. Conditions are evaluated
-                          in order, and the first condition that evaluates to true
-                          determines whether the field is required, overriding the
-                          default value.
                         items:
-                          description: A boolean condition for a rule.
                           properties:
                             equalTo:
-                              description: Boolean operands for a condition.
                               properties:
                                 operandOne:
-                                  description: The left hand operand in the condition.
                                   properties:
                                     fieldId:
-                                      description: The field ID this operand should
-                                        take the value of.
                                       maxLength: 500
                                       minLength: 1
                                       type: string
                                   type: object
                                 operandTwo:
-                                  description: The right hand operand in the condition.
                                   properties:
                                     booleanValue:
-                                      description: A boolean value to compare against
-                                        the field value in the condition evaluation.
                                       type: boolean
                                     doubleValue:
-                                      description: A numeric value to compare against
-                                        the field value in the condition evaluation.
                                       type: number
                                     emptyValue:
-                                      description: An empty operand value.
                                       type: object
                                       x-kubernetes-preserve-unknown-fields: true
                                     stringValue:
-                                      description: A string value to compare against
-                                        the field value in the condition evaluation.
                                       maxLength: 1500
                                       minLength: 1
                                       type: string
                                   type: object
                                 result:
-                                  description: The value of the outer rule if the
-                                    condition evaluates to true.
                                   type: boolean
                               required:
                               - operandOne
@@ -242,43 +174,29 @@ spec:
                               - result
                               type: object
                             notEqualTo:
-                              description: Boolean operands for a condition.
                               properties:
                                 operandOne:
-                                  description: The left hand operand in the condition.
                                   properties:
                                     fieldId:
-                                      description: The field ID this operand should
-                                        take the value of.
                                       maxLength: 500
                                       minLength: 1
                                       type: string
                                   type: object
                                 operandTwo:
-                                  description: The right hand operand in the condition.
                                   properties:
                                     booleanValue:
-                                      description: A boolean value to compare against
-                                        the field value in the condition evaluation.
                                       type: boolean
                                     doubleValue:
-                                      description: A numeric value to compare against
-                                        the field value in the condition evaluation.
                                       type: number
                                     emptyValue:
-                                      description: An empty operand value.
                                       type: object
                                       x-kubernetes-preserve-unknown-fields: true
                                     stringValue:
-                                      description: A string value to compare against
-                                        the field value in the condition evaluation.
                                       maxLength: 1500
                                       minLength: 1
                                       type: string
                                   type: object
                                 result:
-                                  description: The value of the outer rule if the
-                                    condition evaluates to true.
                                   type: boolean
                               required:
                               - operandOne
@@ -289,10 +207,6 @@ spec:
                         maxItems: 100
                         type: array
                       defaultValue:
-                        description: The default required state for the field when
-                          none of the specified conditions are met. If true, the field
-                          is required by default; if false, the field is optional
-                          by default.
                         type: boolean
                     required:
                     - conditions
@@ -300,24 +214,13 @@ spec:
                     type: object
                 type: object
               tags:
-                description: The tags that you attach to this case rule.
                 items:
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -351,10 +254,8 @@ spec:
                 - region
                 type: object
               caseRuleArn:
-                description: The Amazon Resource Name (ARN) of a case rule.
                 type: string
               caseRuleId:
-                description: The unique identifier of a case rule.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -408,10 +309,8 @@ spec:
                   type: object
                 type: array
               createdTime:
-                description: The time at which the case rule was created.
                 type: string
               lastModifiedTime:
-                description: The time at which the case rule was created or last modified.
                 type: string
             type: object
         required:

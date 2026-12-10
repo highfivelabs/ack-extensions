@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               certificateArn:
-                description: The Amazon Resource Name (ARN) of the ACM certificate
-                  with which to associate the IAM role.
                 maxLength: 1283
                 minLength: 1
                 type: string
@@ -59,9 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: The Amazon Resource Name (ARN) of the IAM role to associate
-                  with the ACM certificate. You can associate up to 16 IAM roles with
-                  an ACM certificate.
                 maxLength: 1283
                 minLength: 1
                 type: string
@@ -97,12 +92,8 @@ spec:
                 - region
                 type: object
               certificateS3BucketName:
-                description: The name of the Amazon S3 bucket to which the certificate
-                  was uploaded.
                 type: string
               certificateS3ObjectKey:
-                description: The Amazon S3 object key where the certificate, certificate
-                  chain, and encrypted private key bundle are stored.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -156,8 +147,6 @@ spec:
                   type: object
                 type: array
               encryptionKmsKeyId:
-                description: The ID of the AWS KMS CMK used to encrypt the private
-                  key of the certificate.
                 type: string
             type: object
         required:

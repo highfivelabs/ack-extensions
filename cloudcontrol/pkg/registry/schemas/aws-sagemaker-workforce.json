@@ -1,240 +1,293 @@
 {
-  "typeName" : "AWS::SageMaker::Workforce",
-  "description" : "Resource Type definition for AWS::SageMaker::Workforce. Use to create a private workforce that you can use to label your training data using Amazon SageMaker Ground Truth.",
-  "definitions" : {
-    "CognitoConfig" : {
-      "type" : "object",
-      "description" : "The configuration of an Amazon Cognito workforce. A single Cognito workforce is created using and corresponds to a single Amazon Cognito user pool.",
-      "properties" : {
-        "ClientId" : {
-          "type" : "string",
-          "description" : "The client ID for your Amazon Cognito user pool."
+  "additionalIdentifiers": [
+    [
+      "/properties/WorkforceName"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/WorkforceName",
+    "/properties/CognitoConfig"
+  ],
+  "definitions": {
+    "CognitoConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "ClientId": {
+          "type": "string"
         },
-        "UserPool" : {
-          "type" : "string",
-          "description" : "The ID for your Amazon Cognito user pool."
+        "UserPool": {
+          "type": "string"
         }
       },
-      "required" : [ "ClientId", "UserPool" ],
-      "additionalProperties" : false
+      "required": [
+        "ClientId",
+        "UserPool"
+      ],
+      "type": "object"
     },
-    "OidcConfig" : {
-      "type" : "object",
-      "description" : "The configuration of an OIDC Identity Provider (IdP) private workforce.",
-      "properties" : {
-        "AuthenticationRequestExtraParams" : {
-          "type" : "object",
-          "description" : "A string to string map of identifiers specific to the custom identity provider (IdP) being used.",
-          "patternProperties" : {
-            "^.+$" : {
-              "type" : "string",
-              "maxLength" : 512,
-              "pattern" : "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+$"
+    "OidcConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "AuthenticationRequestExtraParams": {
+          "additionalProperties": false,
+          "maxProperties": 10,
+          "patternProperties": {
+            "^.+$": {
+              "maxLength": 512,
+              "pattern": "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+$",
+              "type": "string"
             }
           },
-          "maxProperties" : 10,
-          "additionalProperties" : false
+          "type": "object"
         },
-        "AuthorizationEndpoint" : {
-          "type" : "string",
-          "description" : "The OIDC IdP authorization endpoint used to configure your private workforce.",
-          "maxLength" : 500,
-          "pattern" : "^https://.*$"
+        "AuthorizationEndpoint": {
+          "maxLength": 500,
+          "pattern": "^https://.*$",
+          "type": "string"
         },
-        "ClientId" : {
-          "type" : "string",
-          "description" : "The OIDC IdP client ID used to configure your private workforce.",
-          "maxLength" : 1024,
-          "pattern" : "^[\\w+]+$"
+        "ClientId": {
+          "maxLength": 1024,
+          "pattern": "^[\\w+]+$",
+          "type": "string"
         },
-        "ClientSecret" : {
-          "type" : "string",
-          "description" : "The OIDC IdP client secret used to configure your private workforce.",
-          "maxLength" : 1024,
-          "pattern" : "^[\\w+]+$"
+        "ClientSecret": {
+          "maxLength": 1024,
+          "pattern": "^[\\w+]+$",
+          "type": "string"
         },
-        "Issuer" : {
-          "type" : "string",
-          "description" : "The OIDC IdP issuer used to configure your private workforce.",
-          "maxLength" : 500,
-          "pattern" : "^https://.*$"
+        "Issuer": {
+          "maxLength": 500,
+          "pattern": "^https://.*$",
+          "type": "string"
         },
-        "JwksUri" : {
-          "type" : "string",
-          "description" : "The OIDC IdP JSON Web Key Set (Jwks) URI used to configure your private workforce.",
-          "maxLength" : 500,
-          "pattern" : "^https://.*$"
+        "JwksUri": {
+          "maxLength": 500,
+          "pattern": "^https://.*$",
+          "type": "string"
         },
-        "LogoutEndpoint" : {
-          "type" : "string",
-          "description" : "The OIDC IdP logout endpoint used to configure your private workforce.",
-          "maxLength" : 500,
-          "pattern" : "^https://.*$"
+        "LogoutEndpoint": {
+          "maxLength": 500,
+          "pattern": "^https://.*$",
+          "type": "string"
         },
-        "Scope" : {
-          "type" : "string",
-          "description" : "An array of string identifiers used to refer to the specific pieces of user data or claims that the client application wants to access.",
-          "maxLength" : 500,
-          "pattern" : "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\s]+$"
+        "Scope": {
+          "maxLength": 500,
+          "pattern": "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\s]+$",
+          "type": "string"
         },
-        "TokenEndpoint" : {
-          "type" : "string",
-          "description" : "The OIDC IdP token endpoint used to configure your private workforce.",
-          "maxLength" : 500,
-          "pattern" : "^https://.*$"
+        "TokenEndpoint": {
+          "maxLength": 500,
+          "pattern": "^https://.*$",
+          "type": "string"
         },
-        "UserInfoEndpoint" : {
-          "type" : "string",
-          "description" : "The OIDC IdP user info endpoint used to configure your private workforce.",
-          "maxLength" : 500,
-          "pattern" : "^https://.*$"
+        "UserInfoEndpoint": {
+          "maxLength": 500,
+          "pattern": "^https://.*$",
+          "type": "string"
         }
       },
-      "required" : [ "AuthorizationEndpoint", "ClientId", "Issuer", "JwksUri", "LogoutEndpoint", "TokenEndpoint", "UserInfoEndpoint" ],
-      "additionalProperties" : false
+      "required": [
+        "AuthorizationEndpoint",
+        "ClientId",
+        "Issuer",
+        "JwksUri",
+        "LogoutEndpoint",
+        "TokenEndpoint",
+        "UserInfoEndpoint"
+      ],
+      "type": "object"
     },
-    "SourceIpConfig" : {
-      "type" : "object",
-      "description" : "A list of IP address ranges used to access your training data.",
-      "properties" : {
-        "Cidrs" : {
-          "type" : "array",
-          "description" : "A list of one to ten Classless Inter-Domain Routing (CIDR) values.",
-          "items" : {
-            "type" : "string"
+    "SourceIpConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "Cidrs": {
+          "items": {
+            "type": "string"
           },
-          "maxItems" : 10
+          "maxItems": 10,
+          "type": "array"
         }
       },
-      "required" : [ "Cidrs" ],
-      "additionalProperties" : false
+      "required": [
+        "Cidrs"
+      ],
+      "type": "object"
     },
-    "WorkforceVpcConfigRequest" : {
-      "type" : "object",
-      "description" : "The VPC configuration for the workforce.",
-      "properties" : {
-        "SecurityGroupIds" : {
-          "type" : "array",
-          "description" : "The VPC security group IDs.",
-          "items" : {
-            "type" : "string"
-          },
-          "maxItems" : 5,
-          "minItems" : 1
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         },
-        "Subnets" : {
-          "type" : "array",
-          "description" : "The VPC subnets.",
-          "items" : {
-            "type" : "string"
-          },
-          "maxItems" : 16,
-          "minItems" : 1
-        },
-        "VpcId" : {
-          "type" : "string",
-          "description" : "The ID of the VPC."
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The tag key.",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+    "WorkforceVpcConfigRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "SecurityGroupIds": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The tag value.",
-          "minLength" : 0,
-          "maxLength" : 256,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+        "Subnets": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "type": "array"
+        },
+        "VpcId": {
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "WorkforceName" : {
-      "type" : "string",
-      "description" : "The name of the private workforce.",
-      "minLength" : 1,
-      "maxLength" : 63,
-      "pattern" : "^[a-zA-Z0-9]([a-zA-Z0-9\\-]){0,62}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "sagemaker:CreateWorkforce",
+        "sagemaker:DescribeWorkforce",
+        "sagemaker:AddTags",
+        "sagemaker:ListTags",
+        "cognito-idp:DescribeUserPool",
+        "cognito-idp:DescribeUserPoolClient",
+        "cognito-idp:DescribeUserPoolDomain",
+        "cognito-idp:ListGroups",
+        "cognito-idp:ListUsers",
+        "cognito-idp:UpdateUserPool",
+        "cognito-idp:UpdateUserPoolClient",
+        "ec2:CreateVpcEndpoint",
+        "ec2:DescribeVpcEndpoints",
+        "ec2:DeleteVpcEndpoints",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcs"
+      ]
     },
-    "WorkforceArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the private workforce.",
-      "maxLength" : 256,
-      "pattern" : "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:workforce/.*$"
+    "delete": {
+      "permissions": [
+        "sagemaker:DeleteWorkforce",
+        "sagemaker:DescribeWorkforce",
+        "sagemaker:ListTags",
+        "ec2:DeleteVpcEndpoints",
+        "ec2:DescribeVpcEndpoints"
+      ]
     },
-    "CognitoConfig" : {
-      "$ref" : "#/definitions/CognitoConfig"
+    "list": {
+      "permissions": [
+        "sagemaker:ListWorkforces"
+      ]
     },
-    "OidcConfig" : {
-      "$ref" : "#/definitions/OidcConfig"
+    "read": {
+      "permissions": [
+        "sagemaker:DescribeWorkforce",
+        "sagemaker:ListTags"
+      ]
     },
-    "SourceIpConfig" : {
-      "$ref" : "#/definitions/SourceIpConfig"
+    "update": {
+      "permissions": [
+        "sagemaker:UpdateWorkforce",
+        "sagemaker:DescribeWorkforce",
+        "sagemaker:AddTags",
+        "sagemaker:DeleteTags",
+        "sagemaker:ListTags",
+        "ec2:CreateVpcEndpoint",
+        "ec2:DescribeVpcEndpoints",
+        "ec2:DeleteVpcEndpoints",
+        "ec2:ModifyVpcEndpoint",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcs"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/WorkforceArn"
+  ],
+  "properties": {
+    "CognitoConfig": {
+      "$ref": "#/definitions/CognitoConfig"
     },
-    "WorkforceVpcConfig" : {
-      "$ref" : "#/definitions/WorkforceVpcConfigRequest"
+    "IpAddressType": {
+      "enum": [
+        "ipv4",
+        "dualstack"
+      ],
+      "type": "string"
     },
-    "IpAddressType" : {
-      "type" : "string",
-      "description" : "The IP address type for the workforce. IPv4 only or dualstack (IPv4 and IPv6).",
-      "enum" : [ "ipv4", "dualstack" ]
+    "OidcConfig": {
+      "$ref": "#/definitions/OidcConfig"
     },
-    "SubDomain" : {
-      "type" : "string",
-      "description" : "The subdomain for your OIDC Identity Provider."
+    "SourceIpConfig": {
+      "$ref": "#/definitions/SourceIpConfig"
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "An array of key-value pairs.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "SubDomain": {
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "maxItems" : 50
+      "maxItems": 50,
+      "type": "array"
+    },
+    "WorkforceArn": {
+      "maxLength": 256,
+      "pattern": "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:workforce/.*$",
+      "type": "string"
+    },
+    "WorkforceName": {
+      "maxLength": 63,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9\\-]){0,62}$",
+      "type": "string"
+    },
+    "WorkforceVpcConfig": {
+      "$ref": "#/definitions/WorkforceVpcConfigRequest"
     }
   },
-  "required" : [ "WorkforceName" ],
-  "readOnlyProperties" : [ "/properties/WorkforceArn", "/properties/SubDomain" ],
-  "writeOnlyProperties" : [ "/properties/OidcConfig/ClientSecret" ],
-  "createOnlyProperties" : [ "/properties/WorkforceName", "/properties/CognitoConfig" ],
-  "primaryIdentifier" : [ "/properties/WorkforceArn" ],
-  "additionalIdentifiers" : [ [ "/properties/WorkforceName" ] ],
-  "replacementStrategy" : "delete_then_create",
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "sagemaker:AddTags", "sagemaker:DeleteTags", "sagemaker:ListTags" ]
+  "readOnlyProperties": [
+    "/properties/WorkforceArn",
+    "/properties/SubDomain"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "WorkforceName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "sagemaker:AddTags",
+      "sagemaker:DeleteTags",
+      "sagemaker:ListTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "additionalProperties" : false,
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "sagemaker:CreateWorkforce", "sagemaker:DescribeWorkforce", "sagemaker:AddTags", "sagemaker:ListTags", "cognito-idp:DescribeUserPool", "cognito-idp:DescribeUserPoolClient", "cognito-idp:DescribeUserPoolDomain", "cognito-idp:ListGroups", "cognito-idp:ListUsers", "cognito-idp:UpdateUserPool", "cognito-idp:UpdateUserPoolClient", "ec2:CreateVpcEndpoint", "ec2:DescribeVpcEndpoints", "ec2:DeleteVpcEndpoints", "ec2:DescribeSecurityGroups", "ec2:DescribeSubnets", "ec2:DescribeVpcs" ]
-    },
-    "read" : {
-      "permissions" : [ "sagemaker:DescribeWorkforce", "sagemaker:ListTags" ]
-    },
-    "update" : {
-      "permissions" : [ "sagemaker:UpdateWorkforce", "sagemaker:DescribeWorkforce", "sagemaker:AddTags", "sagemaker:DeleteTags", "sagemaker:ListTags", "ec2:CreateVpcEndpoint", "ec2:DescribeVpcEndpoints", "ec2:DeleteVpcEndpoints", "ec2:ModifyVpcEndpoint", "ec2:DescribeSecurityGroups", "ec2:DescribeSubnets", "ec2:DescribeVpcs" ]
-    },
-    "delete" : {
-      "permissions" : [ "sagemaker:DeleteWorkforce", "sagemaker:DescribeWorkforce", "sagemaker:ListTags", "ec2:DeleteVpcEndpoints", "ec2:DescribeVpcEndpoints" ]
-    },
-    "list" : {
-      "permissions" : [ "sagemaker:ListWorkforces" ]
-    }
-  }
+  "typeName": "AWS::SageMaker::Workforce",
+  "writeOnlyProperties": [
+    "/properties/OidcConfig/ClientSecret"
+  ]
 }

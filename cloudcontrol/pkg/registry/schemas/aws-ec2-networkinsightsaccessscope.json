@@ -1,204 +1,242 @@
 {
-  "typeName" : "AWS::EC2::NetworkInsightsAccessScope",
-  "description" : "Resource schema for AWS::EC2::NetworkInsightsAccessScope",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ec2-ni.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+  "additionalIdentifiers": [
+    [
+      "/properties/NetworkInsightsAccessScopeArn"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/MatchPaths",
+    "/properties/ExcludePaths"
+  ],
+  "definitions": {
+    "AccessScopePathRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "Destination": {
+          "$ref": "#/definitions/PathStatementRequest"
         },
-        "Value" : {
-          "type" : "string"
+        "Source": {
+          "$ref": "#/definitions/PathStatementRequest"
+        },
+        "ThroughResources": {
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/ThroughResourcesStatementRequest"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "Key" ]
+      "type": "object"
     },
-    "AccessScopePathRequest" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Source" : {
-          "$ref" : "#/definitions/PathStatementRequest"
+    "PacketHeaderStatementRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "DestinationAddresses": {
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "Destination" : {
-          "$ref" : "#/definitions/PathStatementRequest"
+        "DestinationPorts": {
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "ThroughResources" : {
-          "type" : "array",
-          "insertionOrder" : true,
-          "items" : {
-            "$ref" : "#/definitions/ThroughResourcesStatementRequest"
-          }
+        "DestinationPrefixLists": {
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "Protocols": {
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/Protocol"
+          },
+          "type": "array"
+        },
+        "SourceAddresses": {
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "SourcePorts": {
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "SourcePrefixLists": {
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
-      }
+      },
+      "type": "object"
     },
-    "PathStatementRequest" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "PacketHeaderStatement" : {
-          "$ref" : "#/definitions/PacketHeaderStatementRequest"
+    "PathStatementRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "PacketHeaderStatement": {
+          "$ref": "#/definitions/PacketHeaderStatementRequest"
         },
-        "ResourceStatement" : {
-          "$ref" : "#/definitions/ResourceStatementRequest"
+        "ResourceStatement": {
+          "$ref": "#/definitions/ResourceStatementRequest"
         }
-      }
+      },
+      "type": "object"
     },
-    "PacketHeaderStatementRequest" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "SourceAddresses" : {
-          "type" : "array",
-          "insertionOrder" : true,
-          "items" : {
-            "type" : "string"
-          }
+    "Protocol": {
+      "enum": [
+        "tcp",
+        "udp"
+      ],
+      "type": "string"
+    },
+    "ResourceStatementRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "ResourceTypes": {
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "DestinationAddresses" : {
-          "type" : "array",
-          "insertionOrder" : true,
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "SourcePorts" : {
-          "type" : "array",
-          "insertionOrder" : true,
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "DestinationPorts" : {
-          "type" : "array",
-          "insertionOrder" : true,
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "SourcePrefixLists" : {
-          "type" : "array",
-          "insertionOrder" : true,
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "DestinationPrefixLists" : {
-          "type" : "array",
-          "insertionOrder" : true,
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "Protocols" : {
-          "type" : "array",
-          "insertionOrder" : true,
-          "items" : {
-            "$ref" : "#/definitions/Protocol"
-          }
+        "Resources": {
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
-      }
+      },
+      "type": "object"
     },
-    "Protocol" : {
-      "type" : "string",
-      "enum" : [ "tcp", "udp" ]
-    },
-    "ResourceStatementRequest" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Resources" : {
-          "type" : "array",
-          "insertionOrder" : true,
-          "items" : {
-            "type" : "string"
-          }
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "ResourceTypes" : {
-          "type" : "array",
-          "insertionOrder" : true,
-          "items" : {
-            "type" : "string"
-          }
+        "Value": {
+          "type": "string"
         }
-      }
+      },
+      "required": [
+        "Key"
+      ],
+      "type": "object"
     },
-    "ThroughResourcesStatementRequest" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "ResourceStatement" : {
-          "$ref" : "#/definitions/ResourceStatementRequest"
+    "ThroughResourcesStatementRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "ResourceStatement": {
+          "$ref": "#/definitions/ResourceStatementRequest"
         }
-      }
+      },
+      "type": "object"
     }
   },
-  "properties" : {
-    "NetworkInsightsAccessScopeId" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ec2:CreateNetworkInsightsAccessScope",
+        "ec2:CreateTags",
+        "tiros:CreateQuery"
+      ]
     },
-    "NetworkInsightsAccessScopeArn" : {
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "ec2:DeleteNetworkInsightsAccessScope",
+        "ec2:DeleteTags"
+      ]
     },
-    "CreatedDate" : {
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "ec2:DescribeNetworkInsightsAccessScopes"
+      ]
     },
-    "UpdatedDate" : {
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "ec2:DescribeNetworkInsightsAccessScopes",
+        "ec2:GetNetworkInsightsAccessScopeContent"
+      ]
     },
-    "Tags" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "MatchPaths" : {
-      "type" : "array",
-      "insertionOrder" : true,
-      "items" : {
-        "$ref" : "#/definitions/AccessScopePathRequest"
-      }
-    },
-    "ExcludePaths" : {
-      "type" : "array",
-      "insertionOrder" : true,
-      "items" : {
-        "$ref" : "#/definitions/AccessScopePathRequest"
-      }
+    "update": {
+      "permissions": [
+        "ec2:DescribeNetworkInsightsAccessScopes",
+        "ec2:GetNetworkInsightsAccessScopeContent",
+        "ec2:CreateTags",
+        "ec2:DeleteTags"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ec2:CreateTags", "ec2:DeleteTags" ]
-  },
-  "readOnlyProperties" : [ "/properties/NetworkInsightsAccessScopeId", "/properties/NetworkInsightsAccessScopeArn", "/properties/CreatedDate", "/properties/UpdatedDate" ],
-  "createOnlyProperties" : [ "/properties/MatchPaths", "/properties/ExcludePaths" ],
-  "primaryIdentifier" : [ "/properties/NetworkInsightsAccessScopeId" ],
-  "additionalIdentifiers" : [ [ "/properties/NetworkInsightsAccessScopeArn" ] ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ec2:CreateNetworkInsightsAccessScope", "ec2:CreateTags", "tiros:CreateQuery" ]
+  "primaryIdentifier": [
+    "/properties/NetworkInsightsAccessScopeId"
+  ],
+  "properties": {
+    "CreatedDate": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "ec2:DescribeNetworkInsightsAccessScopes", "ec2:GetNetworkInsightsAccessScopeContent" ]
+    "ExcludePaths": {
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/AccessScopePathRequest"
+      },
+      "type": "array"
     },
-    "update" : {
-      "permissions" : [ "ec2:DescribeNetworkInsightsAccessScopes", "ec2:GetNetworkInsightsAccessScopeContent", "ec2:CreateTags", "ec2:DeleteTags" ]
+    "MatchPaths": {
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/AccessScopePathRequest"
+      },
+      "type": "array"
     },
-    "delete" : {
-      "permissions" : [ "ec2:DeleteNetworkInsightsAccessScope", "ec2:DeleteTags" ]
+    "NetworkInsightsAccessScopeArn": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "ec2:DescribeNetworkInsightsAccessScopes" ]
+    "NetworkInsightsAccessScopeId": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    },
+    "UpdatedDate": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/NetworkInsightsAccessScopeId",
+    "/properties/NetworkInsightsAccessScopeArn",
+    "/properties/CreatedDate",
+    "/properties/UpdatedDate"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ec2-ni.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ec2:CreateTags",
+      "ec2:DeleteTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::EC2::NetworkInsightsAccessScope"
 }

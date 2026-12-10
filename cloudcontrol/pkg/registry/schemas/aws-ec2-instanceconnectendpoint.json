@@ -1,173 +1,203 @@
 {
-  "typeName" : "AWS::EC2::InstanceConnectEndpoint",
-  "description" : "Resource Type definition for AWS::EC2::InstanceConnectEndpoint",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/SubnetId",
+    "/properties/ClientToken",
+    "/properties/PreserveClientIp",
+    "/properties/SecurityGroupIds"
+  ],
+  "definitions": {
+    "InstanceConnectEndpointDnsNames": {
+      "additionalProperties": false,
+      "properties": {
+        "DnsName": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "FipsDnsName": {
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SecurityGroupId" : {
-      "description" : "The ID of the security group.",
-      "type" : "string"
-    },
-    "NetworkInterfaceId" : {
-      "description" : "The ID of the network interface.",
-      "type" : "string"
-    },
-    "InstanceConnectEndpointPublicDnsNames" : {
-      "description" : "The public DNS names of the endpoint, including IPv4-only and dualstack DNS names.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Ipv4" : {
-          "description" : "The IPv4-only DNS name of the EC2 Instance Connect Endpoint.",
-          "type" : "object",
-          "$ref" : "#/definitions/InstanceConnectEndpointDnsNames"
+    "InstanceConnectEndpointPublicDnsNames": {
+      "additionalProperties": false,
+      "properties": {
+        "Dualstack": {
+          "$ref": "#/definitions/InstanceConnectEndpointDnsNames",
+          "type": "object"
         },
-        "Dualstack" : {
-          "description" : "The dualstack DNS name of the EC2 Instance Connect Endpoint. A dualstack DNS name supports connections from both IPv4 and IPv6 clients.",
-          "type" : "object",
-          "$ref" : "#/definitions/InstanceConnectEndpointDnsNames"
+        "Ipv4": {
+          "$ref": "#/definitions/InstanceConnectEndpointDnsNames",
+          "type": "object"
         }
-      }
+      },
+      "type": "object"
     },
-    "InstanceConnectEndpointDnsNames" : {
-      "description" : "The DNS names of the endpoint.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "DnsName" : {
-          "description" : "The DNS name of the EC2 Instance Connect Endpoint.",
-          "type" : "string"
+    "NetworkInterfaceId": {
+      "type": "string"
+    },
+    "SecurityGroupId": {
+      "type": "string"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "FipsDnsName" : {
-          "description" : "The Federal Information Processing Standards (FIPS) compliant DNS name of the EC2 Instance Connect Endpoint.",
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
-      }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Id" : {
-      "description" : "The ID of the EC2 Instance Connect Endpoint.",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ec2:CreateInstanceConnectEndpoint",
+        "ec2:DescribeInstanceConnectEndpoints",
+        "ec2:CreateTags",
+        "ec2:CreateNetworkInterface",
+        "iam:CreateServiceLinkedRole"
+      ]
     },
-    "SubnetId" : {
-      "description" : "The ID of the subnet in which the EC2 Instance Connect Endpoint was created.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "ec2:DeleteInstanceConnectEndpoint",
+        "ec2:DescribeInstanceConnectEndpoints"
+      ]
     },
-    "ClientToken" : {
-      "description" : "The client token of the instance connect endpoint.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "ec2:DescribeInstanceConnectEndpoints"
+      ]
     },
-    "PreserveClientIp" : {
-      "description" : "Indicates whether your client's IP address is preserved as the source when you connect to a resource.",
-      "type" : "boolean"
+    "read": {
+      "permissions": [
+        "ec2:DescribeInstanceConnectEndpoints"
+      ]
     },
-    "Tags" : {
-      "description" : "The tags assigned to the EC2 Instance Connect Endpoint.",
-      "type" : "array",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "SecurityGroupIds" : {
-      "description" : "The security groups associated with the endpoint.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/SecurityGroupId"
-      }
-    },
-    "AvailabilityZone" : {
-      "description" : "The Availability Zone of the EC2 Instance Connect Endpoint",
-      "type" : "string"
-    },
-    "AvailabilityZoneId" : {
-      "description" : "The ID of the Availability Zone of the EC2 Instance Connect Endpoint",
-      "type" : "string"
-    },
-    "CreatedAt" : {
-      "description" : "The date and time that the EC2 Instance Connect Endpoint was created",
-      "type" : "string"
-    },
-    "InstanceConnectEndpointArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the EC2 Instance Connect Endpoint",
-      "type" : "string"
-    },
-    "NetworkInterfaceIds" : {
-      "description" : "The ID of the elastic network interface that Amazon EC2 automatically created when creating the EC2 Instance Connect Endpoint",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/NetworkInterfaceId"
-      }
-    },
-    "OwnerId" : {
-      "description" : "The ID of the AWS account that created the EC2 Instance Connect Endpoint",
-      "type" : "string"
-    },
-    "PublicDnsNames" : {
-      "description" : "The public DNS names of the endpoint",
-      "type" : "object",
-      "$ref" : "#/definitions/InstanceConnectEndpointPublicDnsNames"
-    },
-    "State" : {
-      "description" : "The current state of the EC2 Instance Connect Endpoint",
-      "type" : "string",
-      "enum" : [ "create-in-progress", "create-complete", "create-failed", "delete-in-progress", "delete-complete", "delete-failed", "update-in-progress", "update-complete", "update-failed" ]
-    },
-    "StateMessage" : {
-      "description" : "The message for the current state of the EC2 Instance Connect Endpoint. Can include a failure message",
-      "type" : "string"
-    },
-    "VpcId" : {
-      "description" : "The ID of the VPC in which the EC2 Instance Connect Endpoint was created",
-      "type" : "string"
+    "update": {
+      "permissions": [
+        "ec2:DescribeInstanceConnectEndpoints",
+        "ec2:CreateTags",
+        "ec2:DeleteTags"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "SubnetId" ],
-  "readOnlyProperties" : [ "/properties/Id", "/properties/AvailabilityZone", "/properties/AvailabilityZoneId", "/properties/CreatedAt", "/properties/InstanceConnectEndpointArn", "/properties/NetworkInterfaceIds", "/properties/OwnerId", "/properties/PublicDnsNames", "/properties/State", "/properties/StateMessage", "/properties/VpcId" ],
-  "createOnlyProperties" : [ "/properties/SubnetId", "/properties/ClientToken", "/properties/PreserveClientIp", "/properties/SecurityGroupIds" ],
-  "writeOnlyProperties" : [ "/properties/ClientToken" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ec2:CreateTags", "ec2:DeleteTags" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ec2:CreateInstanceConnectEndpoint", "ec2:DescribeInstanceConnectEndpoints", "ec2:CreateTags", "ec2:CreateNetworkInterface", "iam:CreateServiceLinkedRole" ]
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "AvailabilityZone": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "ec2:DescribeInstanceConnectEndpoints" ]
+    "AvailabilityZoneId": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "ec2:DescribeInstanceConnectEndpoints", "ec2:CreateTags", "ec2:DeleteTags" ]
+    "ClientToken": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "ec2:DeleteInstanceConnectEndpoint", "ec2:DescribeInstanceConnectEndpoints" ]
+    "CreatedAt": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "ec2:DescribeInstanceConnectEndpoints" ]
+    "Id": {
+      "type": "string"
+    },
+    "InstanceConnectEndpointArn": {
+      "type": "string"
+    },
+    "NetworkInterfaceIds": {
+      "items": {
+        "$ref": "#/definitions/NetworkInterfaceId"
+      },
+      "type": "array"
+    },
+    "OwnerId": {
+      "type": "string"
+    },
+    "PreserveClientIp": {
+      "type": "boolean"
+    },
+    "PublicDnsNames": {
+      "$ref": "#/definitions/InstanceConnectEndpointPublicDnsNames",
+      "type": "object"
+    },
+    "SecurityGroupIds": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/SecurityGroupId"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "State": {
+      "enum": [
+        "create-in-progress",
+        "create-complete",
+        "create-failed",
+        "delete-in-progress",
+        "delete-complete",
+        "delete-failed",
+        "update-in-progress",
+        "update-complete",
+        "update-failed"
+      ],
+      "type": "string"
+    },
+    "StateMessage": {
+      "type": "string"
+    },
+    "SubnetId": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "VpcId": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Id",
+    "/properties/AvailabilityZone",
+    "/properties/AvailabilityZoneId",
+    "/properties/CreatedAt",
+    "/properties/InstanceConnectEndpointArn",
+    "/properties/NetworkInterfaceIds",
+    "/properties/OwnerId",
+    "/properties/PublicDnsNames",
+    "/properties/State",
+    "/properties/StateMessage",
+    "/properties/VpcId"
+  ],
+  "required": [
+    "SubnetId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ec2:CreateTags",
+      "ec2:DeleteTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::EC2::InstanceConnectEndpoint",
+  "writeOnlyProperties": [
+    "/properties/ClientToken"
+  ]
 }

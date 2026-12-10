@@ -1,76 +1,94 @@
 {
-  "typeName" : "AWS::ApiGateway::GatewayResponse",
-  "description" : "The ``AWS::ApiGateway::GatewayResponse`` resource creates a gateway response for your API. When you delete a stack containing this resource, your custom gateway responses are reset. For more information, see [API Gateway Responses](https://docs.aws.amazon.com/apigateway/latest/developerguide/customize-gateway-responses.html#api-gateway-gatewayResponse-definition) in the *API Gateway Developer Guide*.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "additionalProperties" : false,
-  "properties" : {
-    "Id" : {
-      "description" : "",
-      "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ResponseType",
+    "/properties/RestApiId"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "apigateway:PUT",
+        "apigateway:GET"
+      ]
     },
-    "RestApiId" : {
-      "description" : "",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "apigateway:GET",
+        "apigateway:DELETE"
+      ]
     },
-    "ResponseType" : {
-      "description" : "",
-      "type" : "string"
-    },
-    "StatusCode" : {
-      "description" : "",
-      "type" : "string"
-    },
-    "ResponseParameters" : {
-      "description" : "",
-      "type" : "object",
-      "additionalProperties" : false,
-      "patternProperties" : {
-        "[a-zA-Z0-9]+" : {
-          "type" : "string"
-        }
-      }
-    },
-    "ResponseTemplates" : {
-      "description" : "",
-      "type" : "object",
-      "additionalProperties" : false,
-      "patternProperties" : {
-        "[a-zA-Z0-9]+" : {
-          "type" : "string"
-        }
-      }
-    }
-  },
-  "required" : [ "ResponseType", "RestApiId" ],
-  "createOnlyProperties" : [ "/properties/ResponseType", "/properties/RestApiId" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "readOnlyProperties" : [ "/properties/Id" ],
-  "tagging" : {
-    "taggable" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "apigateway:PUT", "apigateway:GET" ]
-    },
-    "read" : {
-      "permissions" : [ "apigateway:GET" ]
-    },
-    "update" : {
-      "permissions" : [ "apigateway:GET", "apigateway:PUT" ]
-    },
-    "delete" : {
-      "permissions" : [ "apigateway:GET", "apigateway:DELETE" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "RestApiId" : {
-            "$ref" : "resource-schema.json#/properties/RestApiId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "RestApiId": {
+            "$ref": "resource-schema.json#/properties/RestApiId"
           }
         },
-        "required" : [ "RestApiId" ]
+        "required": [
+          "RestApiId"
+        ]
       },
-      "permissions" : [ "apigateway:GET" ]
+      "permissions": [
+        "apigateway:GET"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "apigateway:GET"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "apigateway:GET",
+        "apigateway:PUT"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Id": {
+      "type": "string"
+    },
+    "ResponseParameters": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "[a-zA-Z0-9]+": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ResponseTemplates": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "[a-zA-Z0-9]+": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ResponseType": {
+      "type": "string"
+    },
+    "RestApiId": {
+      "type": "string"
+    },
+    "StatusCode": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Id"
+  ],
+  "required": [
+    "ResponseType",
+    "RestApiId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::ApiGateway::GatewayResponse"
 }

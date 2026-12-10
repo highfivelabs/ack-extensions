@@ -48,18 +48,14 @@ spec:
           spec:
             properties:
               mode:
-                description: The current state of the SdiSource.
                 enum:
                 - QUADRANT
                 - INTERLEAVE
                 type: string
               name:
-                description: The name of the SdiSource.
                 type: string
               tags:
-                description: A collection of key-value pairs.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       type: string
@@ -68,7 +64,6 @@ spec:
                   type: object
                 type: array
               type:
-                description: The interface mode of the SdiSource.
                 enum:
                 - SINGLE
                 - QUAD
@@ -94,7 +89,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The unique arn of the SdiSource.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -148,15 +142,12 @@ spec:
                   type: object
                 type: array
               id:
-                description: The unique identifier of the SdiSource.
                 type: string
               inputs:
-                description: The list of inputs currently using this SDI source.
                 items:
                   type: string
                 type: array
               state:
-                description: The current state of the SdiSource.
                 type: string
             type: object
         required:

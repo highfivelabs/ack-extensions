@@ -556,8 +556,6 @@ spec:
                     type: object
                 type: object
               tags:
-                description: An arbitrary set of tags (key-value pairs) for this cleanrooms
-                  collaboration.
                 items:
                   properties:
                     key:

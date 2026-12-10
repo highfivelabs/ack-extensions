@@ -48,52 +48,36 @@ spec:
           spec:
             properties:
               gatewayCapabilitySummaries:
-                description: A list of gateway capability summaries that each contain
-                  a namespace and status.
                 items:
-                  description: Contains a summary of a gateway capability configuration.
                   properties:
                     capabilityConfiguration:
-                      description: The JSON document that defines the gateway capability's
-                        configuration.
                       type: string
                     capabilityNamespace:
-                      description: The namespace of the capability configuration.
                       type: string
                   required:
                   - capabilityNamespace
                   type: object
                 type: array
               gatewayName:
-                description: A unique, friendly name for the gateway.
                 type: string
               gatewayPlatform:
-                description: Contains a gateway's platform information.
                 properties:
                   greengrassV2:
-                    description: Contains the CoreDeviceThingName of AWS IoT Greengrass
-                      Group V2 that the gateway runs on.
                     properties:
                       coreDeviceOperatingSystem:
-                        description: The operating system of the core device in AWS
-                          IoT Greengrass V2.
                         enum:
                         - LINUX_AARCH64
                         - LINUX_AMD64
                         - WINDOWS_AMD64
                         type: string
                       coreDeviceThingName:
-                        description: The name of the CoreDevice in GreenGrass V2.
                         type: string
                     required:
                     - coreDeviceThingName
                     type: object
                   siemensIE:
-                    description: Contains the IotCoreThingName of AWS IoT Thing that
-                      the gateway runs on.
                     properties:
                       iotCoreThingName:
-                        description: The name of the IoT Core Thing.
                         type: string
                     required:
                     - iotCoreThingName
@@ -104,18 +88,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               gatewayVersion:
-                description: The version of the gateway you want to create.
                 type: string
                 x-kubernetes-validations:
                 - message: 'gatewayVersion is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A list of key-value pairs that contain metadata for the
-                  gateway.
                 items:
-                  description: To add or update tag, provide both key and value. To
-                    delete tag, provide only tag key to be deleted
                   properties:
                     key:
                       type: string
@@ -205,7 +184,6 @@ spec:
                   type: object
                 type: array
               gatewayId:
-                description: The ID of the gateway device.
                 type: string
             type: object
         required:

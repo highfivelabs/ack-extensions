@@ -1,89 +1,141 @@
 {
-  "typeName" : "AWS::EC2::NetworkInsightsAccessScopeAnalysis",
-  "description" : "Resource schema for AWS::EC2::NetworkInsightsAccessScopeAnalysis",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ec2-ni.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+  "additionalIdentifiers": [
+    [
+      "/properties/NetworkInsightsAccessScopeAnalysisArn"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/NetworkInsightsAccessScopeId"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Key" ]
+      "required": [
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "NetworkInsightsAccessScopeAnalysisId" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ec2:CreateTags",
+        "ec2:StartNetworkInsightsAccessScopeAnalysis",
+        "ec2:GetTransitGatewayRouteTablePropagations",
+        "ec2:Describe*",
+        "elasticloadbalancing:Describe*",
+        "directconnect:Describe*",
+        "tiros:CreateQuery",
+        "tiros:GetQueryAnswer",
+        "tiros:GetQueryExplanation"
+      ]
     },
-    "NetworkInsightsAccessScopeAnalysisArn" : {
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "ec2:DeleteNetworkInsightsAccessScopeAnalysis",
+        "ec2:DeleteTags"
+      ]
     },
-    "NetworkInsightsAccessScopeId" : {
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "ec2:DescribeNetworkInsightsAccessScopeAnalyses"
+      ]
     },
-    "Status" : {
-      "type" : "string",
-      "enum" : [ "running", "failed", "succeeded" ]
+    "read": {
+      "permissions": [
+        "ec2:DescribeNetworkInsightsAccessScopeAnalyses"
+      ]
     },
-    "StatusMessage" : {
-      "type" : "string"
-    },
-    "StartDate" : {
-      "type" : "string"
-    },
-    "EndDate" : {
-      "type" : "string"
-    },
-    "FindingsFound" : {
-      "type" : "string",
-      "enum" : [ "true", "false", "unknown" ]
-    },
-    "AnalyzedEniCount" : {
-      "type" : "integer"
-    },
-    "Tags" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "ec2:DescribeNetworkInsightsAccessScopeAnalyses",
+        "ec2:CreateTags",
+        "ec2:DeleteTags"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ec2:CreateTags", "ec2:DeleteTags" ]
-  },
-  "required" : [ "NetworkInsightsAccessScopeId" ],
-  "readOnlyProperties" : [ "/properties/NetworkInsightsAccessScopeAnalysisId", "/properties/NetworkInsightsAccessScopeAnalysisArn", "/properties/Status", "/properties/StatusMessage", "/properties/StartDate", "/properties/EndDate", "/properties/FindingsFound", "/properties/AnalyzedEniCount" ],
-  "createOnlyProperties" : [ "/properties/NetworkInsightsAccessScopeId" ],
-  "primaryIdentifier" : [ "/properties/NetworkInsightsAccessScopeAnalysisId" ],
-  "additionalIdentifiers" : [ [ "/properties/NetworkInsightsAccessScopeAnalysisArn" ] ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ec2:CreateTags", "ec2:StartNetworkInsightsAccessScopeAnalysis", "ec2:GetTransitGatewayRouteTablePropagations", "ec2:Describe*", "elasticloadbalancing:Describe*", "directconnect:Describe*", "tiros:CreateQuery", "tiros:GetQueryAnswer", "tiros:GetQueryExplanation" ]
+  "primaryIdentifier": [
+    "/properties/NetworkInsightsAccessScopeAnalysisId"
+  ],
+  "properties": {
+    "AnalyzedEniCount": {
+      "type": "integer"
     },
-    "read" : {
-      "permissions" : [ "ec2:DescribeNetworkInsightsAccessScopeAnalyses" ]
+    "EndDate": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "ec2:DescribeNetworkInsightsAccessScopeAnalyses", "ec2:CreateTags", "ec2:DeleteTags" ]
+    "FindingsFound": {
+      "enum": [
+        "true",
+        "false",
+        "unknown"
+      ],
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "ec2:DeleteNetworkInsightsAccessScopeAnalysis", "ec2:DeleteTags" ]
+    "NetworkInsightsAccessScopeAnalysisArn": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "ec2:DescribeNetworkInsightsAccessScopeAnalyses" ]
+    "NetworkInsightsAccessScopeAnalysisId": {
+      "type": "string"
+    },
+    "NetworkInsightsAccessScopeId": {
+      "type": "string"
+    },
+    "StartDate": {
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "running",
+        "failed",
+        "succeeded"
+      ],
+      "type": "string"
+    },
+    "StatusMessage": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/NetworkInsightsAccessScopeAnalysisId",
+    "/properties/NetworkInsightsAccessScopeAnalysisArn",
+    "/properties/Status",
+    "/properties/StatusMessage",
+    "/properties/StartDate",
+    "/properties/EndDate",
+    "/properties/FindingsFound",
+    "/properties/AnalyzedEniCount"
+  ],
+  "required": [
+    "NetworkInsightsAccessScopeId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ec2-ni.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ec2:CreateTags",
+      "ec2:DeleteTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::EC2::NetworkInsightsAccessScopeAnalysis"
 }

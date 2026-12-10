@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               name:
-                description: The name of the Domain.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -57,7 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Tags associated with the Domain.
                 items:
                   properties:
                     key:
@@ -97,7 +95,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the Domain.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -151,20 +148,15 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the Domain was created.
                 type: string
               domainId:
-                description: The unique identifier of the Domain.
                 type: string
               encryptionContext:
-                description: Encryption context for the Domain.
                 properties:
                   encryptionType:
-                    description: The type of encryption key used.
                     type: string
                 type: object
               status:
-                description: The status of the Domain.
                 type: string
             type: object
         required:

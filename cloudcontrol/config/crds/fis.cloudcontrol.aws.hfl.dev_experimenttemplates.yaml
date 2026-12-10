@@ -50,25 +50,19 @@ spec:
             properties:
               actions:
                 additionalProperties:
-                  description: Specifies an action for the experiment template.
                   properties:
                     actionId:
-                      description: The ID of the action.
                       maxLength: 64
                       type: string
                     description:
-                      description: A description for the action.
                       maxLength: 512
                       type: string
                     parameters:
                       additionalProperties:
                         maxLength: 1024
                         type: string
-                      description: The parameters for the action, if applicable.
                       type: object
                     startAfter:
-                      description: The names of the actions that must be completed
-                        before the current action starts.
                       items:
                         maxLength: 64
                         type: string
@@ -77,22 +71,17 @@ spec:
                       additionalProperties:
                         maxLength: 64
                         type: string
-                      description: One or more targets for the action.
                       type: object
                   required:
                   - actionId
                   type: object
-                description: The actions for the experiment.
                 type: object
               description:
-                description: A description for the experiment template.
                 maxLength: 512
                 type: string
               experimentOptions:
                 properties:
                   accountTargeting:
-                    description: The account targeting setting for the experiment
-                      template.
                     enum:
                     - multi-account
                     - single-account
@@ -103,8 +92,6 @@ spec:
                         the resource is made'
                       rule: self == oldSelf
                   emptyTargetResolutionMode:
-                    description: The target resolution failure mode for the experiment
-                      template.
                     enum:
                     - fail
                     - skip
@@ -187,9 +174,6 @@ spec:
                 - logSchemaVersion
                 type: object
               roleArn:
-                description: The Amazon Resource Name (ARN) of an IAM role that grants
-                  the AWS FIS service permission to perform service actions on your
-                  behalf.
                 maxLength: 1224
                 type: string
               roleRef:
@@ -208,7 +192,6 @@ spec:
                     type: object
                 type: object
               stopConditions:
-                description: One or more stop conditions.
                 items:
                   properties:
                     source:
@@ -229,19 +212,14 @@ spec:
                 type: object
               targets:
                 additionalProperties:
-                  description: Specifies a target for an experiment.
                   properties:
                     filters:
                       items:
-                        description: Describes a filter used for the target resource
-                          input in an experiment template.
                         properties:
                           path:
-                            description: The attribute path for the filter.
                             maxLength: 256
                             type: string
                           values:
-                            description: The attribute values for the filter.
                             items:
                               maxLength: 128
                               type: string
@@ -257,8 +235,6 @@ spec:
                         type: string
                       type: object
                     resourceArns:
-                      description: The Amazon Resource Names (ARNs) of the target
-                        resources.
                       items:
                         maxLength: 2048
                         minLength: 20
@@ -270,20 +246,15 @@ spec:
                         type: string
                       type: object
                     resourceType:
-                      description: The AWS resource type. The resource type must be
-                        supported for the specified action.
                       maxLength: 64
                       type: string
                     selectionMode:
-                      description: Scopes the identified resources to a specific number
-                        of the resources at random, or a percentage of the resources.
                       maxLength: 64
                       type: string
                   required:
                   - resourceType
                   - selectionMode
                   type: object
-                description: The targets for the experiment.
                 type: object
             required:
             - description

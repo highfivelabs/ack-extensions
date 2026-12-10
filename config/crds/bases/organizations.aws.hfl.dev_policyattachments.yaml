@@ -17,7 +17,6 @@ spec:
   - name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: PolicyAttachment is the Schema for the PolicyAttachments API
         properties:
           apiVersion:
             description: |-
@@ -37,18 +36,8 @@ spec:
           metadata:
             type: object
           spec:
-            description: PolicyAttachmentSpec defines the desired state of PolicyAttachment.
             properties:
               policyID:
-                description: |-
-                  The unique identifier (ID) of the policy that you want to attach to the target.
-                  You can get the ID for the policy by calling the ListPolicies operation.
-
-                  The regex pattern (http://wikipedia.org/wiki/regex) for a policy ID string
-                  requires "p-" followed by from 8 to 128 lowercase or uppercase letters, digits,
-                  or the underscore character (_).
-
-                  Regex Pattern: `^p-[0-9a-zA-Z_]{8,128}$`
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -71,25 +60,6 @@ spec:
                     type: object
                 type: object
               targetID:
-                description: |-
-                  The unique identifier (ID) of the root, OU, or account that you want to attach
-                  the policy to. You can get the ID by calling the ListRoots, ListOrganizationalUnitsForParent,
-                  or ListAccounts operations.
-
-                  The regex pattern (http://wikipedia.org/wiki/regex) for a target ID string
-                  requires one of the following:
-
-                     * Root - A string that begins with "r-" followed by from 4 to 32 lowercase
-                     letters or digits.
-
-                     * Account - A string that consists of exactly 12 digits.
-
-                     * Organizational unit (OU) - A string that begins with "ou-" followed
-                     by from 4 to 32 lowercase letters or digits (the ID of the root that the
-                     OU is in). This string is followed by a second "-" dash and from 8 to
-                     32 additional lowercase letters or digits.
-
-                  Regex Pattern: `^(r-[0-9a-z]{4,32})|(\d{12})|(ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$`
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -113,13 +83,13 @@ spec:
                 type: object
             type: object
           status:
-            description: PolicyAttachmentStatus defines the observed state of PolicyAttachment
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -149,11 +119,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service

@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               certificateAlternativeNames:
-                description: An array of strings listing alternative domains and subdomains
-                  for your SSL/TLS certificate.
                 items:
                   type: string
                 type: array
@@ -60,30 +58,22 @@ spec:
                     made'
                   rule: self == oldSelf
               certificateDomainName:
-                description: The domain name (e.g., example.com ) for your SSL/TLS
-                  certificate.
                 type: string
                 x-kubernetes-validations:
                 - message: 'certificateDomainName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               certificateName:
-                description: The SSL/TLS certificate name.
                 type: string
                 x-kubernetes-validations:
                 - message: 'certificateName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               httpsRedirectionEnabled:
-                description: A Boolean value that indicates whether HTTPS redirection
-                  is enabled for the load balancer.
                 type: boolean
               isAttached:
-                description: When true, the SSL/TLS certificate is attached to the
-                  Lightsail load balancer.
                 type: boolean
               loadBalancerName:
-                description: The name of your load balancer.
                 type: string
                 x-kubernetes-validations:
                 - message: 'loadBalancerName is create-only (CloudFormation createOnlyProperties):
@@ -178,7 +168,6 @@ spec:
               loadBalancerTlsCertificateArn:
                 type: string
               status:
-                description: The validation status of the SSL/TLS certificate.
                 type: string
             type: object
         required:

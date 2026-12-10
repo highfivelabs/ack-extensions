@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               accessLevel:
-                description: The access level of the network, which determines available
-                  features and capabilities.
                 enum:
                 - STANDARD
                 - PREMIUM
@@ -59,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               networkName:
-                description: The name of the network. Must be between 1 and 20 characters.
                 type: string
             required:
             - accessLevel
@@ -86,7 +83,6 @@ spec:
                 - region
                 type: object
               awsAccountId:
-                description: The AWS account ID that owns the network.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -140,17 +136,12 @@ spec:
                   type: object
                 type: array
               migrationState:
-                description: 'The SSO redirect URI migration state. Values: 0 (not
-                  started), 1 (in progress), or 2 (completed).'
                 type: integer
               networkArn:
-                description: The Amazon Resource Name (ARN) of the network.
                 type: string
               networkId:
-                description: The unique identifier of the network.
                 type: string
               standing:
-                description: The current standing or status of the network.
                 type: integer
             type: object
         required:

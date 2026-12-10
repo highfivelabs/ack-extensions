@@ -1,50 +1,77 @@
 {
-  "typeName" : "AWS::Lightsail::StaticIp",
-  "description" : "Resource Type definition for AWS::Lightsail::StaticIp",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-lightsail.git",
-  "definitions" : { },
-  "properties" : {
-    "StaticIpName" : {
-      "description" : "The name of the static IP address.",
-      "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/StaticIpName"
+  ],
+  "definitions": {},
+  "handlers": {
+    "create": {
+      "permissions": [
+        "lightsail:AllocateStaticIp",
+        "lightsail:AttachStaticIp",
+        "lightsail:DetachStaticIp",
+        "lightsail:GetInstance",
+        "lightsail:GetStaticIp",
+        "lightsail:GetStaticIps"
+      ]
     },
-    "AttachedTo" : {
-      "description" : "The instance where the static IP is attached.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "lightsail:GetStaticIp",
+        "lightsail:GetStaticIps",
+        "lightsail:ReleaseStaticIp"
+      ]
     },
-    "IsAttached" : {
-      "description" : "A Boolean value indicating whether the static IP is attached.",
-      "type" : "boolean"
+    "list": {
+      "permissions": [
+        "lightsail:GetStaticIps"
+      ]
     },
-    "IpAddress" : {
-      "description" : "The static IP address.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "lightsail:GetStaticIp",
+        "lightsail:GetStaticIps"
+      ]
     },
-    "StaticIpArn" : {
-      "type" : "string"
+    "update": {
+      "permissions": [
+        "lightsail:AttachStaticIp",
+        "lightsail:DetachStaticIp",
+        "lightsail:GetInstance",
+        "lightsail:GetStaticIp",
+        "lightsail:GetStaticIps"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "StaticIpName" ],
-  "readOnlyProperties" : [ "/properties/StaticIpArn", "/properties/IsAttached", "/properties/IpAddress" ],
-  "taggable" : true,
-  "primaryIdentifier" : [ "/properties/StaticIpName" ],
-  "createOnlyProperties" : [ "/properties/StaticIpName" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "lightsail:AllocateStaticIp", "lightsail:AttachStaticIp", "lightsail:DetachStaticIp", "lightsail:GetInstance", "lightsail:GetStaticIp", "lightsail:GetStaticIps" ]
+  "primaryIdentifier": [
+    "/properties/StaticIpName"
+  ],
+  "properties": {
+    "AttachedTo": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "lightsail:GetStaticIp", "lightsail:GetStaticIps" ]
+    "IpAddress": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "lightsail:AttachStaticIp", "lightsail:DetachStaticIp", "lightsail:GetInstance", "lightsail:GetStaticIp", "lightsail:GetStaticIps" ]
+    "IsAttached": {
+      "type": "boolean"
     },
-    "delete" : {
-      "permissions" : [ "lightsail:GetStaticIp", "lightsail:GetStaticIps", "lightsail:ReleaseStaticIp" ]
+    "StaticIpArn": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "lightsail:GetStaticIps" ]
+    "StaticIpName": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/StaticIpArn",
+    "/properties/IsAttached",
+    "/properties/IpAddress"
+  ],
+  "required": [
+    "StaticIpName"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-lightsail.git",
+  "taggable": true,
+  "typeName": "AWS::Lightsail::StaticIp"
 }

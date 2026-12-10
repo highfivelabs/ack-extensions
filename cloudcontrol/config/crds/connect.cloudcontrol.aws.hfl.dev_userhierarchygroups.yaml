@@ -49,41 +49,25 @@ spec:
           spec:
             properties:
               instanceArn:
-                description: The identifier of the Amazon Connect instance.
                 type: string
               name:
-                description: The name of the user hierarchy group.
                 maxLength: 100
                 minLength: 1
                 type: string
               parentGroupArn:
-                description: The Amazon Resource Name (ARN) for the User hierarchy
-                  group.
                 type: string
                 x-kubernetes-validations:
                 - message: 'parentGroupArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: One or more tags.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is maximum of 256 Unicode characters in length and cannot
-                        be prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       type: string
                   required:
@@ -168,8 +152,6 @@ spec:
                   type: object
                 type: array
               userHierarchyGroupArn:
-                description: The Amazon Resource Name (ARN) for the User hierarchy
-                  group.
                 type: string
             type: object
         required:

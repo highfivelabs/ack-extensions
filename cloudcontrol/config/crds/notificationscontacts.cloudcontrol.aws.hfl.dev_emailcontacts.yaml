@@ -65,7 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A list of tags that are attached to the role.
                 items:
                   properties:
                     key:

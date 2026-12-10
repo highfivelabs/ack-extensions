@@ -1,451 +1,592 @@
 {
-  "typeName" : "AWS::DMS::DataProvider",
-  "description" : "Resource schema for AWS::DMS::DataProvider",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-dms.git",
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "dms:AddTagsToResource", "dms:RemoveTagsFromResource", "dms:ListTagsForResource" ]
-  },
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalIdentifiers": [
+    [
+      "/properties/DataProviderName"
+    ]
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "Db2SslModeValue": {
+      "enum": [
+        "none",
+        "verify-ca"
+      ],
+      "type": "string"
+    },
+    "DmsSslModeValue": {
+      "enum": [
+        "none",
+        "require",
+        "verify-ca",
+        "verify-full"
+      ],
+      "type": "string"
+    },
+    "MongoDbAuthMechanism": {
+      "enum": [
+        "default",
+        "mongodb_cr",
+        "scram_sha_1"
+      ],
+      "type": "string"
+    },
+    "MongoDbAuthType": {
+      "enum": [
+        "no",
+        "password"
+      ],
+      "type": "string"
+    },
+    "MongoDbSslModeValue": {
+      "enum": [
+        "none",
+        "require",
+        "verify-full"
+      ],
+      "type": "string"
+    },
+    "SybaseSslModeValue": {
+      "enum": [
+        "none",
+        "require",
+        "verify-ca"
+      ],
+      "type": "string"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
-    },
-    "DmsSslModeValue" : {
-      "type" : "string",
-      "enum" : [ "none", "require", "verify-ca", "verify-full" ]
-    },
-    "Db2SslModeValue" : {
-      "type" : "string",
-      "enum" : [ "none", "verify-ca" ]
-    },
-    "MongoDbSslModeValue" : {
-      "type" : "string",
-      "enum" : [ "none", "require", "verify-full" ]
-    },
-    "MongoDbAuthType" : {
-      "type" : "string",
-      "enum" : [ "no", "password" ]
-    },
-    "MongoDbAuthMechanism" : {
-      "type" : "string",
-      "enum" : [ "default", "mongodb_cr", "scram_sha_1" ]
-    },
-    "SybaseSslModeValue" : {
-      "type" : "string",
-      "enum" : [ "none", "require", "verify-ca" ]
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "DataProviderName" : {
-      "description" : "The property describes a name to identify the data provider.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+  "deprecatedProperties": [
+    "/properties/DataProviderIdentifier"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "dms:CreateDataProvider",
+        "dms:ListDataProviders",
+        "dms:DescribeDataProviders",
+        "dms:AddTagsToResource",
+        "dms:ListTagsForResource",
+        "iam:GetRole",
+        "iam:PassRole"
+      ]
     },
-    "DataProviderIdentifier" : {
-      "description" : "[DEPRECATED] This property is unused and will be ignored. Identity is managed via the resource ARN (primaryIdentifier) and Name (additionalIdentifier).",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+    "delete": {
+      "permissions": [
+        "dms:DeleteDataProvider"
+      ]
     },
-    "DataProviderArn" : {
-      "description" : "The data provider ARN.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+    "list": {
+      "permissions": [
+        "dms:ListDataProviders",
+        "dms:DescribeDataProviders",
+        "dms:ListTagsForResource"
+      ]
     },
-    "DataProviderCreationTime" : {
-      "description" : "The data provider creation time.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 40
+    "read": {
+      "permissions": [
+        "dms:ListDataProviders",
+        "dms:DescribeDataProviders",
+        "dms:ListTagsForResource"
+      ]
     },
-    "Description" : {
-      "description" : "The optional description of the data provider.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+    "update": {
+      "permissions": [
+        "dms:UpdateDataProvider",
+        "dms:ModifyDataProvider",
+        "dms:AddTagsToResource",
+        "dms:RemoveTagsFromResource",
+        "dms:ListTagsForResource",
+        "iam:GetRole",
+        "iam:PassRole"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/DataProviderArn"
+  ],
+  "properties": {
+    "DataProviderArn": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
     },
-    "Engine" : {
-      "description" : "The property describes a data engine for the data provider.",
-      "type" : "string",
-      "enum" : [ "aurora", "aurora_postgresql", "mysql", "oracle", "postgres", "sqlserver", "redshift", "mariadb", "mongodb", "docdb", "db2", "db2_zos", "sybase" ]
+    "DataProviderCreationTime": {
+      "maxLength": 40,
+      "minLength": 1,
+      "type": "string"
     },
-    "ExactSettings" : {
-      "description" : "The property describes the exact settings which can be modified",
-      "type" : "boolean",
-      "default" : false
+    "DataProviderIdentifier": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
     },
-    "Virtual" : {
-      "description" : "Indicates whether the data provider is virtual.",
-      "type" : "boolean",
-      "default" : false
+    "DataProviderName": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
     },
-    "Settings" : {
-      "description" : "The property identifies the exact type of settings for the data provider.",
-      "type" : "object",
-      "properties" : {
-        "PostgreSqlSettings" : {
-          "description" : "PostgreSqlSettings property identifier.",
-          "type" : "object",
-          "properties" : {
-            "ServerName" : {
-              "type" : "string"
-            },
-            "Port" : {
-              "type" : "integer"
-            },
-            "DatabaseName" : {
-              "type" : "string"
-            },
-            "SslMode" : {
-              "$ref" : "#/definitions/DmsSslModeValue"
-            },
-            "CertificateArn" : {
-              "type" : "string"
-            }
-          },
-          "required" : [ "ServerName", "Port", "SslMode", "DatabaseName" ],
-          "additionalProperties" : false
+    "Description": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Engine": {
+      "enum": [
+        "aurora",
+        "aurora_postgresql",
+        "mysql",
+        "oracle",
+        "postgres",
+        "sqlserver",
+        "redshift",
+        "mariadb",
+        "mongodb",
+        "docdb",
+        "db2",
+        "db2_zos",
+        "sybase"
+      ],
+      "type": "string"
+    },
+    "ExactSettings": {
+      "default": false,
+      "type": "boolean"
+    },
+    "Settings": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "PostgreSqlSettings"
+          ]
         },
-        "MySqlSettings" : {
-          "description" : "MySqlSettings property identifier.",
-          "type" : "object",
-          "properties" : {
-            "ServerName" : {
-              "type" : "string"
-            },
-            "Port" : {
-              "type" : "integer"
-            },
-            "SslMode" : {
-              "$ref" : "#/definitions/DmsSslModeValue"
-            },
-            "CertificateArn" : {
-              "type" : "string"
-            }
-          },
-          "required" : [ "ServerName", "Port", "SslMode" ],
-          "additionalProperties" : false
+        {
+          "required": [
+            "MySqlSettings"
+          ]
         },
-        "OracleSettings" : {
-          "description" : "OracleSettings property identifier.",
-          "type" : "object",
-          "properties" : {
-            "ServerName" : {
-              "type" : "string"
-            },
-            "Port" : {
-              "type" : "integer"
-            },
-            "DatabaseName" : {
-              "type" : "string"
-            },
-            "SslMode" : {
-              "$ref" : "#/definitions/DmsSslModeValue"
-            },
-            "CertificateArn" : {
-              "type" : "string"
-            },
-            "AsmServer" : {
-              "type" : "string"
-            },
-            "SecretsManagerOracleAsmSecretId" : {
-              "type" : "string"
-            },
-            "SecretsManagerOracleAsmAccessRoleArn" : {
-              "type" : "string"
-            },
-            "SecretsManagerSecurityDbEncryptionSecretId" : {
-              "type" : "string"
-            },
-            "SecretsManagerSecurityDbEncryptionAccessRoleArn" : {
-              "type" : "string"
-            }
-          },
-          "required" : [ "ServerName", "Port", "SslMode", "DatabaseName" ],
-          "additionalProperties" : false
+        {
+          "required": [
+            "OracleSettings"
+          ]
         },
-        "MicrosoftSqlServerSettings" : {
-          "description" : "MicrosoftSqlServerSettings property identifier.",
-          "type" : "object",
-          "properties" : {
-            "ServerName" : {
-              "type" : "string"
-            },
-            "Port" : {
-              "type" : "integer"
-            },
-            "DatabaseName" : {
-              "type" : "string"
-            },
-            "SslMode" : {
-              "$ref" : "#/definitions/DmsSslModeValue"
-            },
-            "CertificateArn" : {
-              "type" : "string"
-            },
-            "S3Path" : {
-              "type" : "string",
-              "description" : "The path for the Amazon S3 bucket that the application uses for accessing the user-defined schema."
-            },
-            "S3AccessRoleArn" : {
-              "type" : "string",
-              "description" : "The ARN for the role the application uses to access its Amazon S3 bucket."
-            }
-          },
-          "required" : [ "ServerName", "Port", "SslMode", "DatabaseName" ],
-          "additionalProperties" : false
+        {
+          "required": [
+            "MicrosoftSqlServerSettings"
+          ]
         },
-        "RedshiftSettings" : {
-          "description" : "RedshiftSettings property identifier.",
-          "type" : "object",
-          "properties" : {
-            "ServerName" : {
-              "type" : "string"
-            },
-            "Port" : {
-              "type" : "integer"
-            },
-            "DatabaseName" : {
-              "type" : "string"
-            }
-          },
-          "required" : [ "ServerName", "Port", "DatabaseName" ],
-          "additionalProperties" : false
+        {
+          "required": [
+            "RedshiftSettings"
+          ]
         },
-        "MariaDbSettings" : {
-          "description" : "MariaDbSettings property identifier.",
-          "type" : "object",
-          "properties" : {
-            "ServerName" : {
-              "type" : "string"
-            },
-            "Port" : {
-              "type" : "integer"
-            },
-            "SslMode" : {
-              "$ref" : "#/definitions/DmsSslModeValue"
-            },
-            "CertificateArn" : {
-              "type" : "string"
-            }
-          },
-          "required" : [ "ServerName", "Port", "SslMode" ],
-          "additionalProperties" : false
+        {
+          "required": [
+            "DocDbSettings"
+          ]
         },
-        "DocDbSettings" : {
-          "description" : "DocDbSettings property identifier.",
-          "type" : "object",
-          "properties" : {
-            "ServerName" : {
-              "type" : "string"
-            },
-            "Port" : {
-              "type" : "integer"
-            },
-            "DatabaseName" : {
-              "type" : "string"
-            },
-            "SslMode" : {
-              "$ref" : "#/definitions/MongoDbSslModeValue"
-            },
-            "CertificateArn" : {
-              "type" : "string"
-            }
-          },
-          "required" : [ "ServerName", "Port", "DatabaseName" ],
-          "additionalProperties" : false
+        {
+          "required": [
+            "MariaDbSettings"
+          ]
         },
-        "MongoDbSettings" : {
-          "description" : "MongoDbSettings property identifier.",
-          "type" : "object",
-          "properties" : {
-            "ServerName" : {
-              "type" : "string"
-            },
-            "Port" : {
-              "type" : "integer"
-            },
-            "DatabaseName" : {
-              "type" : "string"
-            },
-            "SslMode" : {
-              "$ref" : "#/definitions/MongoDbSslModeValue"
-            },
-            "CertificateArn" : {
-              "type" : "string"
-            },
-            "AuthType" : {
-              "$ref" : "#/definitions/MongoDbAuthType"
-            },
-            "AuthSource" : {
-              "type" : "string"
-            },
-            "AuthMechanism" : {
-              "$ref" : "#/definitions/MongoDbAuthMechanism"
-            }
-          },
-          "required" : [ "ServerName", "Port" ],
-          "additionalProperties" : false
+        {
+          "required": [
+            "MongoDbSettings"
+          ]
         },
-        "IbmDb2LuwSettings" : {
-          "description" : "IbmDb2LuwSettings property identifier.",
-          "type" : "object",
-          "properties" : {
-            "ServerName" : {
-              "type" : "string"
-            },
-            "Port" : {
-              "type" : "integer"
-            },
-            "DatabaseName" : {
-              "type" : "string"
-            },
-            "SslMode" : {
-              "$ref" : "#/definitions/Db2SslModeValue"
-            },
-            "CertificateArn" : {
-              "type" : "string"
-            },
-            "EncryptionAlgorithm" : {
-              "type" : "integer"
-            },
-            "SecurityMechanism" : {
-              "type" : "integer"
-            }
-          },
-          "required" : [ "ServerName", "Port", "SslMode", "DatabaseName" ],
-          "additionalProperties" : false
+        {
+          "required": [
+            "IbmDb2LuwSettings"
+          ]
         },
-        "IbmDb2zOsSettings" : {
-          "description" : "IbmDb2zOsSettings property identifier.",
-          "type" : "object",
-          "properties" : {
-            "ServerName" : {
-              "type" : "string"
-            },
-            "Port" : {
-              "type" : "integer"
-            },
-            "DatabaseName" : {
-              "type" : "string"
-            },
-            "SslMode" : {
-              "$ref" : "#/definitions/Db2SslModeValue"
-            },
-            "CertificateArn" : {
-              "type" : "string"
-            }
-          },
-          "required" : [ "ServerName", "Port", "SslMode", "DatabaseName" ],
-          "additionalProperties" : false
+        {
+          "required": [
+            "IbmDb2zOsSettings"
+          ]
         },
-        "SybaseAseSettings" : {
-          "description" : "SybaseAseSettings property identifier.",
-          "type" : "object",
-          "properties" : {
-            "ServerName" : {
-              "type" : "string"
+        {
+          "required": [
+            "SybaseAseSettings"
+          ]
+        }
+      ],
+      "properties": {
+        "DocDbSettings": {
+          "additionalProperties": false,
+          "properties": {
+            "CertificateArn": {
+              "type": "string"
             },
-            "Port" : {
-              "type" : "integer"
+            "DatabaseName": {
+              "type": "string"
             },
-            "DatabaseName" : {
-              "type" : "string"
+            "Port": {
+              "type": "integer"
             },
-            "EncryptPassword" : {
-              "type" : "boolean"
+            "ServerName": {
+              "type": "string"
             },
-            "SslMode" : {
-              "$ref" : "#/definitions/SybaseSslModeValue"
-            },
-            "CertificateArn" : {
-              "type" : "string"
+            "SslMode": {
+              "$ref": "#/definitions/MongoDbSslModeValue"
             }
           },
-          "required" : [ "ServerName", "Port", "SslMode" ],
-          "additionalProperties" : false
+          "required": [
+            "ServerName",
+            "Port",
+            "DatabaseName"
+          ],
+          "type": "object"
+        },
+        "IbmDb2LuwSettings": {
+          "additionalProperties": false,
+          "properties": {
+            "CertificateArn": {
+              "type": "string"
+            },
+            "DatabaseName": {
+              "type": "string"
+            },
+            "EncryptionAlgorithm": {
+              "type": "integer"
+            },
+            "Port": {
+              "type": "integer"
+            },
+            "SecurityMechanism": {
+              "type": "integer"
+            },
+            "ServerName": {
+              "type": "string"
+            },
+            "SslMode": {
+              "$ref": "#/definitions/Db2SslModeValue"
+            }
+          },
+          "required": [
+            "ServerName",
+            "Port",
+            "SslMode",
+            "DatabaseName"
+          ],
+          "type": "object"
+        },
+        "IbmDb2zOsSettings": {
+          "additionalProperties": false,
+          "properties": {
+            "CertificateArn": {
+              "type": "string"
+            },
+            "DatabaseName": {
+              "type": "string"
+            },
+            "Port": {
+              "type": "integer"
+            },
+            "ServerName": {
+              "type": "string"
+            },
+            "SslMode": {
+              "$ref": "#/definitions/Db2SslModeValue"
+            }
+          },
+          "required": [
+            "ServerName",
+            "Port",
+            "SslMode",
+            "DatabaseName"
+          ],
+          "type": "object"
+        },
+        "MariaDbSettings": {
+          "additionalProperties": false,
+          "properties": {
+            "CertificateArn": {
+              "type": "string"
+            },
+            "Port": {
+              "type": "integer"
+            },
+            "ServerName": {
+              "type": "string"
+            },
+            "SslMode": {
+              "$ref": "#/definitions/DmsSslModeValue"
+            }
+          },
+          "required": [
+            "ServerName",
+            "Port",
+            "SslMode"
+          ],
+          "type": "object"
+        },
+        "MicrosoftSqlServerSettings": {
+          "additionalProperties": false,
+          "properties": {
+            "CertificateArn": {
+              "type": "string"
+            },
+            "DatabaseName": {
+              "type": "string"
+            },
+            "Port": {
+              "type": "integer"
+            },
+            "S3AccessRoleArn": {
+              "type": "string"
+            },
+            "S3Path": {
+              "type": "string"
+            },
+            "ServerName": {
+              "type": "string"
+            },
+            "SslMode": {
+              "$ref": "#/definitions/DmsSslModeValue"
+            }
+          },
+          "required": [
+            "ServerName",
+            "Port",
+            "SslMode",
+            "DatabaseName"
+          ],
+          "type": "object"
+        },
+        "MongoDbSettings": {
+          "additionalProperties": false,
+          "properties": {
+            "AuthMechanism": {
+              "$ref": "#/definitions/MongoDbAuthMechanism"
+            },
+            "AuthSource": {
+              "type": "string"
+            },
+            "AuthType": {
+              "$ref": "#/definitions/MongoDbAuthType"
+            },
+            "CertificateArn": {
+              "type": "string"
+            },
+            "DatabaseName": {
+              "type": "string"
+            },
+            "Port": {
+              "type": "integer"
+            },
+            "ServerName": {
+              "type": "string"
+            },
+            "SslMode": {
+              "$ref": "#/definitions/MongoDbSslModeValue"
+            }
+          },
+          "required": [
+            "ServerName",
+            "Port"
+          ],
+          "type": "object"
+        },
+        "MySqlSettings": {
+          "additionalProperties": false,
+          "properties": {
+            "CertificateArn": {
+              "type": "string"
+            },
+            "Port": {
+              "type": "integer"
+            },
+            "ServerName": {
+              "type": "string"
+            },
+            "SslMode": {
+              "$ref": "#/definitions/DmsSslModeValue"
+            }
+          },
+          "required": [
+            "ServerName",
+            "Port",
+            "SslMode"
+          ],
+          "type": "object"
+        },
+        "OracleSettings": {
+          "additionalProperties": false,
+          "properties": {
+            "AsmServer": {
+              "type": "string"
+            },
+            "CertificateArn": {
+              "type": "string"
+            },
+            "DatabaseName": {
+              "type": "string"
+            },
+            "Port": {
+              "type": "integer"
+            },
+            "SecretsManagerOracleAsmAccessRoleArn": {
+              "type": "string"
+            },
+            "SecretsManagerOracleAsmSecretId": {
+              "type": "string"
+            },
+            "SecretsManagerSecurityDbEncryptionAccessRoleArn": {
+              "type": "string"
+            },
+            "SecretsManagerSecurityDbEncryptionSecretId": {
+              "type": "string"
+            },
+            "ServerName": {
+              "type": "string"
+            },
+            "SslMode": {
+              "$ref": "#/definitions/DmsSslModeValue"
+            }
+          },
+          "required": [
+            "ServerName",
+            "Port",
+            "SslMode",
+            "DatabaseName"
+          ],
+          "type": "object"
+        },
+        "PostgreSqlSettings": {
+          "additionalProperties": false,
+          "properties": {
+            "CertificateArn": {
+              "type": "string"
+            },
+            "DatabaseName": {
+              "type": "string"
+            },
+            "Port": {
+              "type": "integer"
+            },
+            "ServerName": {
+              "type": "string"
+            },
+            "SslMode": {
+              "$ref": "#/definitions/DmsSslModeValue"
+            }
+          },
+          "required": [
+            "ServerName",
+            "Port",
+            "SslMode",
+            "DatabaseName"
+          ],
+          "type": "object"
+        },
+        "RedshiftSettings": {
+          "additionalProperties": false,
+          "properties": {
+            "DatabaseName": {
+              "type": "string"
+            },
+            "Port": {
+              "type": "integer"
+            },
+            "ServerName": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ServerName",
+            "Port",
+            "DatabaseName"
+          ],
+          "type": "object"
+        },
+        "SybaseAseSettings": {
+          "additionalProperties": false,
+          "properties": {
+            "CertificateArn": {
+              "type": "string"
+            },
+            "DatabaseName": {
+              "type": "string"
+            },
+            "EncryptPassword": {
+              "type": "boolean"
+            },
+            "Port": {
+              "type": "integer"
+            },
+            "ServerName": {
+              "type": "string"
+            },
+            "SslMode": {
+              "$ref": "#/definitions/SybaseSslModeValue"
+            }
+          },
+          "required": [
+            "ServerName",
+            "Port",
+            "SslMode"
+          ],
+          "type": "object"
         }
       },
-      "anyOf" : [ {
-        "required" : [ "PostgreSqlSettings" ]
-      }, {
-        "required" : [ "MySqlSettings" ]
-      }, {
-        "required" : [ "OracleSettings" ]
-      }, {
-        "required" : [ "MicrosoftSqlServerSettings" ]
-      }, {
-        "required" : [ "RedshiftSettings" ]
-      }, {
-        "required" : [ "DocDbSettings" ]
-      }, {
-        "required" : [ "MariaDbSettings" ]
-      }, {
-        "required" : [ "MongoDbSettings" ]
-      }, {
-        "required" : [ "IbmDb2LuwSettings" ]
-      }, {
-        "required" : [ "IbmDb2zOsSettings" ]
-      }, {
-        "required" : [ "SybaseAseSettings" ]
-      } ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tags" : {
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Virtual": {
+      "default": false,
+      "type": "boolean"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Engine" ],
-  "primaryIdentifier" : [ "/properties/DataProviderArn" ],
-  "additionalIdentifiers" : [ [ "/properties/DataProviderName" ] ],
-  "readOnlyProperties" : [ "/properties/DataProviderArn", "/properties/DataProviderCreationTime" ],
-  "writeOnlyProperties" : [ "/properties/ExactSettings", "/properties/DataProviderIdentifier" ],
-  "deprecatedProperties" : [ "/properties/DataProviderIdentifier" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "dms:CreateDataProvider", "dms:ListDataProviders", "dms:DescribeDataProviders", "dms:AddTagsToResource", "dms:ListTagsForResource", "iam:GetRole", "iam:PassRole" ]
-    },
-    "read" : {
-      "permissions" : [ "dms:ListDataProviders", "dms:DescribeDataProviders", "dms:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "dms:UpdateDataProvider", "dms:ModifyDataProvider", "dms:AddTagsToResource", "dms:RemoveTagsFromResource", "dms:ListTagsForResource", "iam:GetRole", "iam:PassRole" ]
-    },
-    "delete" : {
-      "permissions" : [ "dms:DeleteDataProvider" ]
-    },
-    "list" : {
-      "permissions" : [ "dms:ListDataProviders", "dms:DescribeDataProviders", "dms:ListTagsForResource" ]
-    }
-  }
+  "readOnlyProperties": [
+    "/properties/DataProviderArn",
+    "/properties/DataProviderCreationTime"
+  ],
+  "required": [
+    "Engine"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-dms.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "dms:AddTagsToResource",
+      "dms:RemoveTagsFromResource",
+      "dms:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::DMS::DataProvider",
+  "writeOnlyProperties": [
+    "/properties/ExactSettings",
+    "/properties/DataProviderIdentifier"
+  ]
 }

@@ -1,422 +1,503 @@
 {
-  "typeName" : "AWS::SageMaker::Algorithm",
-  "description" : "Resource Type definition for AWS::SageMaker::Algorithm",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
-        }
-      },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
-    },
-    "MetricDefinition" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 255,
-          "pattern" : "^.+$"
-        },
-        "Regex" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 500,
-          "pattern" : "^.+$"
-        }
-      },
-      "required" : [ "Name", "Regex" ],
-      "additionalProperties" : false
-    },
-    "HyperParameterSpecification" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "maxLength" : 256
-        },
-        "Description" : {
-          "type" : "string",
-          "maxLength" : 1024
-        },
-        "Type" : {
-          "type" : "string",
-          "enum" : [ "Integer", "Continuous", "Categorical", "FreeText" ]
-        },
-        "Range" : {
-          "$ref" : "#/definitions/ParameterRange"
-        },
-        "IsTunable" : {
-          "type" : "boolean"
-        },
-        "IsRequired" : {
-          "type" : "boolean"
-        },
-        "DefaultValue" : {
-          "type" : "string",
-          "maxLength" : 2500
-        }
-      },
-      "required" : [ "Name", "Type" ],
-      "additionalProperties" : false
-    },
-    "ParameterRange" : {
-      "type" : "object",
-      "properties" : {
-        "IntegerParameterRangeSpecification" : {
-          "$ref" : "#/definitions/IntegerParameterRangeSpecification"
-        },
-        "ContinuousParameterRangeSpecification" : {
-          "$ref" : "#/definitions/ContinuousParameterRangeSpecification"
-        },
-        "CategoricalParameterRangeSpecification" : {
-          "$ref" : "#/definitions/CategoricalParameterRangeSpecification"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "IntegerParameterRangeSpecification" : {
-      "type" : "object",
-      "properties" : {
-        "MinValue" : {
-          "type" : "string",
-          "maxLength" : 256
-        },
-        "MaxValue" : {
-          "type" : "string",
-          "maxLength" : 256
-        }
-      },
-      "required" : [ "MinValue", "MaxValue" ],
-      "additionalProperties" : false
-    },
-    "ContinuousParameterRangeSpecification" : {
-      "type" : "object",
-      "properties" : {
-        "MinValue" : {
-          "type" : "string",
-          "maxLength" : 256
-        },
-        "MaxValue" : {
-          "type" : "string",
-          "maxLength" : 256
-        }
-      },
-      "required" : [ "MinValue", "MaxValue" ],
-      "additionalProperties" : false
-    },
-    "CategoricalParameterRangeSpecification" : {
-      "type" : "object",
-      "properties" : {
-        "Values" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 256
+  "additionalIdentifiers": [
+    [
+      "/properties/AlgorithmName"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AlgorithmName",
+    "/properties/AlgorithmDescription",
+    "/properties/TrainingSpecification",
+    "/properties/InferenceSpecification",
+    "/properties/CertifyForMarketplace"
+  ],
+  "definitions": {
+    "CategoricalParameterRangeSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "Values": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
           },
-          "minItems" : 1,
-          "maxItems" : 30
+          "maxItems": 30,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "Values" ],
-      "additionalProperties" : false
+      "required": [
+        "Values"
+      ],
+      "type": "object"
     },
-    "ChannelSpecification" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 64,
-          "pattern" : "^[A-Za-z0-9\\.\\-_]+$"
+    "ChannelSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "Description": {
+          "maxLength": 1024,
+          "type": "string"
         },
-        "Description" : {
-          "type" : "string",
-          "maxLength" : 1024
+        "IsRequired": {
+          "type": "boolean"
         },
-        "IsRequired" : {
-          "type" : "boolean"
+        "Name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9\\.\\-_]+$",
+          "type": "string"
         },
-        "SupportedContentTypes" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 256
-          }
-        },
-        "SupportedCompressionTypes" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "enum" : [ "None", "Gzip" ]
-          }
-        },
-        "SupportedInputModes" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "enum" : [ "Pipe", "File", "FastFile" ]
+        "SupportedCompressionTypes": {
+          "items": {
+            "enum": [
+              "None",
+              "Gzip"
+            ],
+            "type": "string"
           },
-          "minItems" : 1
+          "type": "array"
+        },
+        "SupportedContentTypes": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "SupportedInputModes": {
+          "items": {
+            "enum": [
+              "Pipe",
+              "File",
+              "FastFile"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "Name", "SupportedContentTypes", "SupportedInputModes" ],
-      "additionalProperties" : false
+      "required": [
+        "Name",
+        "SupportedContentTypes",
+        "SupportedInputModes"
+      ],
+      "type": "object"
     },
-    "HyperParameterTuningJobObjective" : {
-      "type" : "object",
-      "properties" : {
-        "Type" : {
-          "type" : "string",
-          "enum" : [ "Maximize", "Minimize" ]
+    "ContinuousParameterRangeSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "MaxValue": {
+          "maxLength": 256,
+          "type": "string"
         },
-        "MetricName" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 255,
-          "pattern" : "^.+$"
+        "MinValue": {
+          "maxLength": 256,
+          "type": "string"
         }
       },
-      "required" : [ "Type", "MetricName" ],
-      "additionalProperties" : false
+      "required": [
+        "MinValue",
+        "MaxValue"
+      ],
+      "type": "object"
     },
-    "TrainingSpecification" : {
-      "type" : "object",
-      "properties" : {
-        "TrainingImage" : {
-          "type" : "string",
-          "maxLength" : 255
+    "HyperParameterSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "DefaultValue": {
+          "maxLength": 2500,
+          "type": "string"
         },
-        "TrainingImageDigest" : {
-          "type" : "string",
-          "maxLength" : 72,
-          "pattern" : "^[Ss][Hh][Aa]256:[0-9a-fA-F]{64}$"
+        "Description": {
+          "maxLength": 1024,
+          "type": "string"
         },
-        "SupportedHyperParameters" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/HyperParameterSpecification"
-          },
-          "maxItems" : 100
+        "IsRequired": {
+          "type": "boolean"
         },
-        "SupportedTrainingInstanceTypes" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+        "IsTunable": {
+          "type": "boolean"
         },
-        "SupportsDistributedTraining" : {
-          "type" : "boolean"
+        "Name": {
+          "maxLength": 256,
+          "type": "string"
         },
-        "MetricDefinitions" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/MetricDefinition"
-          },
-          "maxItems" : 40
+        "Range": {
+          "$ref": "#/definitions/ParameterRange"
         },
-        "TrainingChannels" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/ChannelSpecification"
-          },
-          "minItems" : 1,
-          "maxItems" : 8
-        },
-        "SupportedTuningJobObjectiveMetrics" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/HyperParameterTuningJobObjective"
-          }
+        "Type": {
+          "enum": [
+            "Integer",
+            "Continuous",
+            "Categorical",
+            "FreeText"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "TrainingImage", "SupportedTrainingInstanceTypes", "TrainingChannels" ],
-      "additionalProperties" : false
+      "required": [
+        "Name",
+        "Type"
+      ],
+      "type": "object"
     },
-    "ModelPackageContainerDefinition" : {
-      "type" : "object",
-      "properties" : {
-        "ContainerHostname" : {
-          "type" : "string",
-          "maxLength" : 63,
-          "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$"
+    "HyperParameterTuningJobObjective": {
+      "additionalProperties": false,
+      "properties": {
+        "MetricName": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^.+$",
+          "type": "string"
         },
-        "Image" : {
-          "type" : "string",
-          "maxLength" : 255
+        "Type": {
+          "enum": [
+            "Maximize",
+            "Minimize"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "Type",
+        "MetricName"
+      ],
+      "type": "object"
+    },
+    "InferenceSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "Containers": {
+          "items": {
+            "$ref": "#/definitions/ModelPackageContainerDefinition"
+          },
+          "maxItems": 15,
+          "minItems": 1,
+          "type": "array"
         },
-        "ImageDigest" : {
-          "type" : "string",
-          "maxLength" : 72,
-          "pattern" : "^[Ss][Hh][Aa]256:[0-9a-fA-F]{64}$"
+        "SupportedContentTypes": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "type": "array"
         },
-        "Environment" : {
-          "type" : "object",
-          "patternProperties" : {
-            "^[\\S]+$" : {
-              "type" : "string"
+        "SupportedRealtimeInferenceInstanceTypes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "SupportedResponseMIMETypes": {
+          "items": {
+            "maxLength": 1024,
+            "pattern": "^[-\\w]+\\/.+$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "SupportedTransformInstanceTypes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "Containers"
+      ],
+      "type": "object"
+    },
+    "IntegerParameterRangeSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "MaxValue": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "MinValue": {
+          "maxLength": 256,
+          "type": "string"
+        }
+      },
+      "required": [
+        "MinValue",
+        "MaxValue"
+      ],
+      "type": "object"
+    },
+    "MetricDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^.+$",
+          "type": "string"
+        },
+        "Regex": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^.+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Name",
+        "Regex"
+      ],
+      "type": "object"
+    },
+    "ModelInput": {
+      "additionalProperties": false,
+      "properties": {
+        "DataInputConfig": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "DataInputConfig"
+      ],
+      "type": "object"
+    },
+    "ModelPackageContainerDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "ContainerHostname": {
+          "maxLength": 63,
+          "pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$",
+          "type": "string"
+        },
+        "Environment": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[\\S]+$": {
+              "type": "string"
             }
           },
-          "additionalProperties" : false
+          "type": "object"
         },
-        "ModelInput" : {
-          "$ref" : "#/definitions/ModelInput"
+        "Framework": {
+          "type": "string"
         },
-        "Framework" : {
-          "type" : "string"
+        "FrameworkVersion": {
+          "maxLength": 10,
+          "minLength": 3,
+          "pattern": "^[0-9]\\.[A-Za-z0-9.-]+$",
+          "type": "string"
         },
-        "FrameworkVersion" : {
-          "type" : "string",
-          "minLength" : 3,
-          "maxLength" : 10,
-          "pattern" : "^[0-9]\\.[A-Za-z0-9.-]+$"
+        "Image": {
+          "maxLength": 255,
+          "type": "string"
         },
-        "NearestModelName" : {
-          "type" : "string"
+        "ImageDigest": {
+          "maxLength": 72,
+          "pattern": "^[Ss][Hh][Aa]256:[0-9a-fA-F]{64}$",
+          "type": "string"
         },
-        "IsCheckpoint" : {
-          "type" : "boolean"
+        "IsCheckpoint": {
+          "type": "boolean"
+        },
+        "ModelInput": {
+          "$ref": "#/definitions/ModelInput"
+        },
+        "NearestModelName": {
+          "type": "string"
         }
       },
-      "required" : [ "Image" ],
-      "additionalProperties" : false
+      "required": [
+        "Image"
+      ],
+      "type": "object"
     },
-    "ModelInput" : {
-      "type" : "object",
-      "properties" : {
-        "DataInputConfig" : {
-          "type" : "string"
+    "ParameterRange": {
+      "additionalProperties": false,
+      "properties": {
+        "CategoricalParameterRangeSpecification": {
+          "$ref": "#/definitions/CategoricalParameterRangeSpecification"
+        },
+        "ContinuousParameterRangeSpecification": {
+          "$ref": "#/definitions/ContinuousParameterRangeSpecification"
+        },
+        "IntegerParameterRangeSpecification": {
+          "$ref": "#/definitions/IntegerParameterRangeSpecification"
         }
       },
-      "required" : [ "DataInputConfig" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "InferenceSpecification" : {
-      "type" : "object",
-      "properties" : {
-        "Containers" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/ModelPackageContainerDefinition"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "TrainingSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "MetricDefinitions": {
+          "items": {
+            "$ref": "#/definitions/MetricDefinition"
           },
-          "minItems" : 1,
-          "maxItems" : 15
+          "maxItems": 40,
+          "type": "array"
         },
-        "SupportedTransformInstanceTypes" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
+        "SupportedHyperParameters": {
+          "items": {
+            "$ref": "#/definitions/HyperParameterSpecification"
           },
-          "minItems" : 1
+          "maxItems": 100,
+          "type": "array"
         },
-        "SupportedRealtimeInferenceInstanceTypes" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+        "SupportedTrainingInstanceTypes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "SupportedContentTypes" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 256
-          }
+        "SupportedTuningJobObjectiveMetrics": {
+          "items": {
+            "$ref": "#/definitions/HyperParameterTuningJobObjective"
+          },
+          "type": "array"
         },
-        "SupportedResponseMIMETypes" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 1024,
-            "pattern" : "^[-\\w]+\\/.+$"
-          }
+        "SupportsDistributedTraining": {
+          "type": "boolean"
+        },
+        "TrainingChannels": {
+          "items": {
+            "$ref": "#/definitions/ChannelSpecification"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "type": "array"
+        },
+        "TrainingImage": {
+          "maxLength": 255,
+          "type": "string"
+        },
+        "TrainingImageDigest": {
+          "maxLength": 72,
+          "pattern": "^[Ss][Hh][Aa]256:[0-9a-fA-F]{64}$",
+          "type": "string"
         }
       },
-      "required" : [ "Containers" ],
-      "additionalProperties" : false
+      "required": [
+        "TrainingImage",
+        "SupportedTrainingInstanceTypes",
+        "TrainingChannels"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "AlgorithmName" : {
-      "type" : "string",
-      "description" : "The name of the algorithm.",
-      "minLength" : 1,
-      "maxLength" : 63,
-      "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "sagemaker:CreateAlgorithm",
+        "sagemaker:DescribeAlgorithm",
+        "sagemaker:AddTags"
+      ]
     },
-    "AlgorithmArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the algorithm.",
-      "minLength" : 1,
-      "maxLength" : 2048
+    "delete": {
+      "permissions": [
+        "sagemaker:DeleteAlgorithm",
+        "sagemaker:DescribeAlgorithm"
+      ]
     },
-    "AlgorithmDescription" : {
-      "type" : "string",
-      "description" : "A description of the algorithm.",
-      "maxLength" : 1024
+    "list": {
+      "permissions": [
+        "sagemaker:ListAlgorithms"
+      ]
     },
-    "TrainingSpecification" : {
-      "$ref" : "#/definitions/TrainingSpecification"
+    "read": {
+      "permissions": [
+        "sagemaker:DescribeAlgorithm",
+        "sagemaker:ListTags"
+      ]
     },
-    "InferenceSpecification" : {
-      "$ref" : "#/definitions/InferenceSpecification"
+    "update": {
+      "permissions": [
+        "sagemaker:DescribeAlgorithm",
+        "sagemaker:AddTags",
+        "sagemaker:DeleteTags",
+        "sagemaker:ListTags"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/AlgorithmArn"
+  ],
+  "properties": {
+    "AlgorithmArn": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "type": "string"
     },
-    "CertifyForMarketplace" : {
-      "type" : "boolean",
-      "description" : "Whether to certify the algorithm so that it can be listed in AWS Marketplace."
+    "AlgorithmDescription": {
+      "maxLength": 1024,
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "AlgorithmName": {
+      "maxLength": 63,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$",
+      "type": "string"
+    },
+    "CertifyForMarketplace": {
+      "type": "boolean"
+    },
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "InferenceSpecification": {
+      "$ref": "#/definitions/InferenceSpecification"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "maxItems" : 50
+      "maxItems": 50,
+      "type": "array"
     },
-    "CreationTime" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "A timestamp specifying when the algorithm was created."
+    "TrainingSpecification": {
+      "$ref": "#/definitions/TrainingSpecification"
     }
   },
-  "required" : [ "AlgorithmName", "TrainingSpecification" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/AlgorithmArn", "/properties/CreationTime" ],
-  "createOnlyProperties" : [ "/properties/AlgorithmName", "/properties/AlgorithmDescription", "/properties/TrainingSpecification", "/properties/InferenceSpecification", "/properties/CertifyForMarketplace" ],
-  "primaryIdentifier" : [ "/properties/AlgorithmArn" ],
-  "additionalIdentifiers" : [ [ "/properties/AlgorithmName" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "sagemaker:AddTags", "sagemaker:DeleteTags", "sagemaker:ListTags" ]
+  "readOnlyProperties": [
+    "/properties/AlgorithmArn",
+    "/properties/CreationTime"
+  ],
+  "required": [
+    "AlgorithmName",
+    "TrainingSpecification"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "sagemaker:AddTags",
+      "sagemaker:DeleteTags",
+      "sagemaker:ListTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "sagemaker:CreateAlgorithm", "sagemaker:DescribeAlgorithm", "sagemaker:AddTags" ]
-    },
-    "read" : {
-      "permissions" : [ "sagemaker:DescribeAlgorithm", "sagemaker:ListTags" ]
-    },
-    "update" : {
-      "permissions" : [ "sagemaker:DescribeAlgorithm", "sagemaker:AddTags", "sagemaker:DeleteTags", "sagemaker:ListTags" ]
-    },
-    "delete" : {
-      "permissions" : [ "sagemaker:DeleteAlgorithm", "sagemaker:DescribeAlgorithm" ]
-    },
-    "list" : {
-      "permissions" : [ "sagemaker:ListAlgorithms" ]
-    }
-  }
+  "typeName": "AWS::SageMaker::Algorithm"
 }

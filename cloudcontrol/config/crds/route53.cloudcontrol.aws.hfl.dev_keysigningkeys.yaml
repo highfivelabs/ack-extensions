@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               hostedZoneId:
-                description: The unique string (ID) used to identify a hosted zone.
                 type: string
                 x-kubernetes-validations:
                 - message: 'hostedZoneId is create-only (CloudFormation createOnlyProperties):
@@ -75,10 +74,6 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               keyManagementServiceArn:
-                description: The Amazon resource name (ARN) for a customer managed
-                  key (CMK) in AWS Key Management Service (KMS). The KeyManagementServiceArn
-                  must be unique for each key signing key (KSK) in a single hosted
-                  zone.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -108,17 +103,12 @@ spec:
                     is: it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: An alphanumeric string used to identify a key signing
-                  key (KSK). Name must be unique for each key signing key in the same
-                  hosted zone.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               status:
-                description: A string specifying the initial status of the key signing
-                  key (KSK). You can set the value to ACTIVE or INACTIVE.
                 enum:
                 - ACTIVE
                 - INACTIVE

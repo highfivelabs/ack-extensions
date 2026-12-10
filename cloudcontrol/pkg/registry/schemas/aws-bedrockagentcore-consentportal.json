@@ -1,169 +1,233 @@
 {
-  "typeName" : "AWS::BedrockAgentCore::ConsentPortal",
-  "description" : "Resource Type definition for AWS::BedrockAgentCore::ConsentPortal",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^[a-zA-Z0-9\\s._:/=+@-]*$"
+  "additionalIdentifiers": [
+    [
+      "/properties/ConsentPortalId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/Sources"
+  ],
+  "definitions": {
+    "ConsentPortalSource": {
+      "additionalProperties": false,
+      "properties": {
+        "Identifier": {
+          "pattern": "^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$|^arn:aws(-[a-z-]+)?:bedrock-agentcore:[a-z0-9-]{1,20}:[0-9]{12}:gateway/([0-9a-z][-]?){1,48}-[a-z0-9]{10}$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256,
-          "pattern" : "^[a-zA-Z0-9\\s._:/=+@-]*$"
+        "Type": {
+          "enum": [
+            "agentcore-gateway"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Identifier",
+        "Type"
+      ],
+      "type": "object"
     },
-    "TagsMap" : {
-      "type" : "object",
-      "description" : "A map of tags (key-value pairs) to apply to a resource",
-      "patternProperties" : {
-        "^[a-zA-Z0-9\\s._:/=+@-]{1,128}$" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256,
-          "pattern" : "^[a-zA-Z0-9\\s._:/=+@-]*$"
-        }
-      },
-      "additionalProperties" : false,
-      "maxProperties" : 50
-    },
-    "IdpConfig" : {
-      "type" : "object",
-      "properties" : {
-        "CredentialProviderArn" : {
-          "type" : "string",
-          "description" : "The ARN of an AWS::BedrockAgentCore::OAuth2CredentialProvider resource.",
-          "pattern" : "^arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b|aws-iso-e|aws-iso-f|aws-eusc):bedrock-agentcore:[a-z0-9-]{1,32}:[0-9]{12}:token-vault/[a-zA-Z0-9_-]{1,64}/oauth2credentialprovider/[a-zA-Z0-9_-]{1,128}$"
+    "IdpConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "Audience": {
+          "type": "string"
         },
-        "Scopes" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
+        "CredentialProviderArn": {
+          "pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b|aws-iso-e|aws-iso-f|aws-eusc):bedrock-agentcore:[a-z0-9-]{1,32}:[0-9]{12}:token-vault/[a-zA-Z0-9_-]{1,64}/oauth2credentialprovider/[a-zA-Z0-9_-]{1,128}$",
+          "type": "string"
+        },
+        "Scopes": {
+          "items": {
+            "type": "string"
           },
-          "minItems" : 1
-        },
-        "Audience" : {
-          "type" : "string"
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "CredentialProviderArn", "Scopes" ],
-      "additionalProperties" : false
+      "required": [
+        "CredentialProviderArn",
+        "Scopes"
+      ],
+      "type": "object"
     },
-    "ConsentPortalSource" : {
-      "type" : "object",
-      "properties" : {
-        "Identifier" : {
-          "type" : "string",
-          "pattern" : "^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$|^arn:aws(-[a-z-]+)?:bedrock-agentcore:[a-z0-9-]{1,20}:[0-9]{12}:gateway/([0-9a-z][-]?){1,48}-[a-z0-9]{10}$"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9\\s._:/=+@-]*$",
+          "type": "string"
         },
-        "Type" : {
-          "type" : "string",
-          "enum" : [ "agentcore-gateway" ]
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^[a-zA-Z0-9\\s._:/=+@-]*$",
+          "type": "string"
         }
       },
-      "required" : [ "Identifier", "Type" ],
-      "additionalProperties" : false
-    }
-  },
-  "properties" : {
-    "ExecutionRoleArn" : {
-      "type" : "string",
-      "pattern" : "^arn:aws(-[a-z-]+)?:iam::[0-9]{12}:role/[a-zA-Z0-9+=,.@\\-_/]+$"
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "IdpConfig" : {
-      "$ref" : "#/definitions/IdpConfig"
-    },
-    "Name" : {
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9_-]{1,50}$",
-      "minLength" : 1,
-      "maxLength" : 50
-    },
-    "Sources" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ConsentPortalSource"
+    "TagsMap": {
+      "additionalProperties": false,
+      "maxProperties": 50,
+      "patternProperties": {
+        "^[a-zA-Z0-9\\s._:/=+@-]{1,128}$": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^[a-zA-Z0-9\\s._:/=+@-]*$",
+          "type": "string"
+        }
       },
-      "minItems" : 1,
-      "maxItems" : 1
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "bedrock-agentcore:CreateConsentPortal",
+        "bedrock-agentcore:GetConsentPortal",
+        "bedrock-agentcore:GetGateway",
+        "bedrock-agentcore:GetOauth2CredentialProvider",
+        "bedrock-agentcore:TagResource",
+        "bedrock-agentcore:ListTagsForResource",
+        "iam:PassRole"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 512
+    "delete": {
+      "permissions": [
+        "bedrock-agentcore:DeleteConsentPortal",
+        "bedrock-agentcore:GetConsentPortal",
+        "bedrock-agentcore:ListTagsForResource"
+      ]
     },
-    "ConsentPortalId" : {
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9\\-_]{1,50}-[A-Za-z0-9]{10}$"
+    "list": {
+      "permissions": [
+        "bedrock-agentcore:ListConsentPortals"
+      ]
     },
-    "CreatedAt" : {
-      "type" : "string",
-      "format" : "date-time"
+    "read": {
+      "permissions": [
+        "bedrock-agentcore:GetConsentPortal",
+        "bedrock-agentcore:ListTagsForResource"
+      ]
     },
-    "PortalUrl" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 2000
+    "update": {
+      "permissions": [
+        "bedrock-agentcore:UpdateConsentPortal",
+        "bedrock-agentcore:GetConsentPortal",
+        "bedrock-agentcore:GetGateway",
+        "bedrock-agentcore:GetOauth2CredentialProvider",
+        "bedrock-agentcore:TagResource",
+        "bedrock-agentcore:UntagResource",
+        "bedrock-agentcore:ListTagsForResource",
+        "iam:PassRole"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ConsentPortalArn"
+  ],
+  "properties": {
+    "ConsentPortalArn": {
+      "pattern": "^arn:[^:]+:bedrock-agentcore:[^:]*:[0-9]{12}:consent-portal/(?:[a-zA-Z0-9\\-_]{1,50}-[A-Za-z0-9]{10})$",
+      "type": "string"
     },
-    "Status" : {
-      "type" : "string",
-      "enum" : [ "CREATING", "ACTIVE", "UPDATING", "UPDATE_FAILED", "DELETING", "FAILED" ]
+    "ConsentPortalId": {
+      "pattern": "^[a-zA-Z0-9\\-_]{1,50}-[A-Za-z0-9]{10}$",
+      "type": "string"
     },
-    "UpdatedAt" : {
-      "type" : "string",
-      "format" : "date-time"
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
     },
-    "ConsentPortalArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the resource.",
-      "pattern" : "^arn:[^:]+:bedrock-agentcore:[^:]*:[0-9]{12}:consent-portal/(?:[a-zA-Z0-9\\-_]{1,50}-[A-Za-z0-9]{10})$"
+    "Description": {
+      "maxLength": 512,
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Tags to assign to the consent portal",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "ExecutionRoleArn": {
+      "pattern": "^arn:aws(-[a-z-]+)?:iam::[0-9]{12}:role/[a-zA-Z0-9+=,.@\\-_/]+$",
+      "type": "string"
+    },
+    "IdpConfig": {
+      "$ref": "#/definitions/IdpConfig"
+    },
+    "Name": {
+      "maxLength": 50,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]{1,50}$",
+      "type": "string"
+    },
+    "PortalUrl": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Sources": {
+      "items": {
+        "$ref": "#/definitions/ConsentPortalSource"
       },
-      "maxItems" : 50,
-      "insertionOrder" : false
+      "maxItems": 1,
+      "minItems": 1,
+      "type": "array"
+    },
+    "Status": {
+      "enum": [
+        "CREATING",
+        "ACTIVE",
+        "UPDATING",
+        "UPDATE_FAILED",
+        "DELETING",
+        "FAILED"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array"
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
     }
   },
-  "primaryIdentifier" : [ "/properties/ConsentPortalArn" ],
-  "additionalIdentifiers" : [ [ "/properties/ConsentPortalId" ] ],
-  "required" : [ "ExecutionRoleArn", "IdpConfig", "Name", "Sources" ],
-  "readOnlyProperties" : [ "/properties/ConsentPortalId", "/properties/CreatedAt", "/properties/PortalUrl", "/properties/Status", "/properties/UpdatedAt", "/properties/ConsentPortalArn" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/Sources" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "tagProperty" : "/properties/Tags",
-    "cloudFormationSystemTags" : true,
-    "permissions" : [ "bedrock-agentcore:TagResource", "bedrock-agentcore:UntagResource", "bedrock-agentcore:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/ConsentPortalId",
+    "/properties/CreatedAt",
+    "/properties/PortalUrl",
+    "/properties/Status",
+    "/properties/UpdatedAt",
+    "/properties/ConsentPortalArn"
+  ],
+  "required": [
+    "ExecutionRoleArn",
+    "IdpConfig",
+    "Name",
+    "Sources"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "bedrock-agentcore:TagResource",
+      "bedrock-agentcore:UntagResource",
+      "bedrock-agentcore:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "bedrock-agentcore:CreateConsentPortal", "bedrock-agentcore:GetConsentPortal", "bedrock-agentcore:GetGateway", "bedrock-agentcore:GetOauth2CredentialProvider", "bedrock-agentcore:TagResource", "bedrock-agentcore:ListTagsForResource", "iam:PassRole" ]
-    },
-    "read" : {
-      "permissions" : [ "bedrock-agentcore:GetConsentPortal", "bedrock-agentcore:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "bedrock-agentcore:UpdateConsentPortal", "bedrock-agentcore:GetConsentPortal", "bedrock-agentcore:GetGateway", "bedrock-agentcore:GetOauth2CredentialProvider", "bedrock-agentcore:TagResource", "bedrock-agentcore:UntagResource", "bedrock-agentcore:ListTagsForResource", "iam:PassRole" ]
-    },
-    "delete" : {
-      "permissions" : [ "bedrock-agentcore:DeleteConsentPortal", "bedrock-agentcore:GetConsentPortal", "bedrock-agentcore:ListTagsForResource" ]
-    },
-    "list" : {
-      "permissions" : [ "bedrock-agentcore:ListConsentPortals" ]
-    }
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::BedrockAgentCore::ConsentPortal"
 }

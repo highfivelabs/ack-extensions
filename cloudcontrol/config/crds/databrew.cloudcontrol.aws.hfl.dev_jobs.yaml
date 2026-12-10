@@ -65,7 +65,6 @@ spec:
                           minLength: 1
                           type: string
                         tempDirectory:
-                          description: S3 Output location
                           properties:
                             bucket:
                               type: string
@@ -86,7 +85,6 @@ spec:
                     s3Options:
                       properties:
                         location:
-                          description: S3 Output location
                           properties:
                             bucket:
                               type: string
@@ -121,7 +119,6 @@ spec:
                           minLength: 1
                           type: string
                         tempDirectory:
-                          description: S3 Output location
                           properties:
                             bucket:
                               type: string
@@ -138,12 +135,10 @@ spec:
                       - tableName
                       type: object
                     databaseOutputMode:
-                      description: Database table name
                       enum:
                       - NEW_TABLE
                       type: string
                     glueConnectionName:
-                      description: Glue connection name
                       type: string
                   required:
                   - databaseOptions
@@ -151,48 +146,38 @@ spec:
                   type: object
                 type: array
               datasetName:
-                description: Dataset name
                 maxLength: 255
                 minLength: 1
                 type: string
               encryptionKeyArn:
-                description: Encryption Key Arn
                 maxLength: 2048
                 minLength: 20
                 type: string
               encryptionMode:
-                description: Encryption mode
                 enum:
                 - SSE-KMS
                 - SSE-S3
                 type: string
               jobSample:
-                description: Job Sample
                 properties:
                   mode:
-                    description: Sample configuration mode for profile jobs.
                     enum:
                     - FULL_DATASET
                     - CUSTOM_ROWS
                     type: string
                   size:
-                    description: Sample configuration size for profile jobs.
                     type: integer
                 type: object
               logSubscription:
-                description: Log subscription
                 enum:
                 - ENABLE
                 - DISABLE
                 type: string
               maxCapacity:
-                description: Max capacity
                 type: integer
               maxRetries:
-                description: Max retries
                 type: integer
               name:
-                description: Job name
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -201,7 +186,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               outputLocation:
-                description: Output location
                 properties:
                   bucket:
                     type: string
@@ -241,10 +225,8 @@ spec:
                       - TABLEAUHYPER
                       type: string
                     formatOptions:
-                      description: Format options for job Output
                       properties:
                         csv:
-                          description: Output Csv options
                           properties:
                             delimiter:
                               maxLength: 1
@@ -253,7 +235,6 @@ spec:
                           type: object
                       type: object
                     location:
-                      description: S3 Output location
                       properties:
                         bucket:
                           type: string
@@ -398,27 +379,22 @@ spec:
                     type: array
                 type: object
               projectName:
-                description: Project name
                 maxLength: 255
                 minLength: 1
                 type: string
               recipe:
                 properties:
                   name:
-                    description: Recipe name
                     type: string
                   version:
-                    description: Recipe version
                     type: string
                 required:
                 - name
                 type: object
               roleArn:
-                description: Role arn
                 type: string
               tags:
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       maxLength: 128
@@ -434,10 +410,8 @@ spec:
                   type: object
                 type: array
               timeout:
-                description: Timeout
                 type: integer
               type:
-                description: Job type
                 enum:
                 - PROFILE
                 - RECIPE
@@ -447,12 +421,9 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               validationConfigurations:
-                description: Data quality rules configuration
                 items:
-                  description: Configuration to attach Rulesets to the job
                   properties:
                     rulesetArn:
-                      description: Arn of the Ruleset
                       maxLength: 2048
                       minLength: 20
                       type: string

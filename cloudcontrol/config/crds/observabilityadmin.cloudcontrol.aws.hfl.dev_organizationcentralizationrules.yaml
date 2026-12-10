@@ -106,14 +106,10 @@ spec:
                           tagPropagationConfiguration:
                             properties:
                               destinationRoleArn:
-                                description: The ARN of the destination account IAM
-                                  role used for tag propagation.
                                 maxLength: 2048
                                 minLength: 20
                                 type: string
                               tagConflictResolutionStrategy:
-                                description: The strategy to resolve tag conflicts
-                                  during propagation.
                                 enum:
                                 - IN_SYNC
                                 - ADD_ONLY
@@ -193,25 +189,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string

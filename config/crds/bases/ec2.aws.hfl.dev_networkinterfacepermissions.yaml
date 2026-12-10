@@ -21,8 +21,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: NetworkInterfacePermission is the Schema for the NetworkInterfacePermissions
-          API
         properties:
           apiVersion:
             description: |-
@@ -42,31 +40,23 @@ spec:
           metadata:
             type: object
           spec:
-            description: |-
-              NetworkInterfacePermissionSpec defines the desired state of NetworkInterfacePermission.
-
-              Describes a permission for a network interface.
             properties:
               awsAccountID:
-                description: The Amazon Web Services account ID.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               awsService:
-                description: The Amazon Web Services service. Currently not supported.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               networkInterfaceID:
-                description: The ID of the network interface.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               permission:
-                description: The type of permission to grant.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -76,14 +66,13 @@ spec:
             - permission
             type: object
           status:
-            description: NetworkInterfacePermissionStatus defines the observed state
-              of NetworkInterfacePermission
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -113,11 +102,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service
@@ -148,10 +132,8 @@ spec:
                   type: object
                 type: array
               networkInterfacePermissionID:
-                description: The ID of the network interface permission.
                 type: string
               permissionState:
-                description: Information about the state of the permission.
                 properties:
                   state:
                     type: string

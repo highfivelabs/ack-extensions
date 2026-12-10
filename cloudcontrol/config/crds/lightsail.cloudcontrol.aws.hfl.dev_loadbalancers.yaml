@@ -49,65 +49,41 @@ spec:
           spec:
             properties:
               attachedInstances:
-                description: The names of the instances attached to the load balancer.
                 items:
                   type: string
                 type: array
               healthCheckPath:
-                description: The path you provided to perform the load balancer health
-                  check. If you didn't specify a health check path, Lightsail uses
-                  the root path of your website (e.g., "/").
                 type: string
               instancePort:
-                description: The instance port where you're creating your load balancer.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'instancePort is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               ipAddressType:
-                description: The IP address type for the load balancer. The possible
-                  values are ipv4 for IPv4 only, and dualstack for IPv4 and IPv6.
-                  The default value is dualstack.
                 type: string
                 x-kubernetes-validations:
                 - message: 'ipAddressType is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               loadBalancerName:
-                description: The name of your load balancer.
                 type: string
                 x-kubernetes-validations:
                 - message: 'loadBalancerName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sessionStickinessEnabled:
-                description: Configuration option to enable session stickiness.
                 type: boolean
               sessionStickinessLBCookieDurationSeconds:
-                description: Configuration option to adjust session stickiness cookie
-                  duration parameter.
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -116,7 +92,6 @@ spec:
                   type: object
                 type: array
               tlsPolicyName:
-                description: The name of the TLS policy to apply to the load balancer.
                 type: string
             required:
             - instancePort

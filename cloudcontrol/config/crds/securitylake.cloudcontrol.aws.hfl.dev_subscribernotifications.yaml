@@ -51,15 +51,12 @@ spec:
               notificationConfiguration:
                 properties:
                   httpsNotificationConfiguration:
-                    description: The configuration for HTTPS subscriber notification.
                     properties:
                       authorizationApiKeyName:
-                        description: The key name for the notification subscription.
                         type: string
                       authorizationApiKeyValue:
-                        description: The key value for the notification subscription.
-                          A reference to a key of a Kubernetes Secret holding this
-                          write-only value.
+                        description: A reference to a key of a Kubernetes Secret holding
+                          this write-only value.
                         properties:
                           key:
                             description: The key in the Secret's data.
@@ -76,30 +73,23 @@ spec:
                         - name
                         type: object
                       endpoint:
-                        description: The subscription endpoint in Security Lake.
                         type: string
                       httpMethod:
-                        description: The HTTPS method used for the notification subscription.
                         enum:
                         - POST
                         - PUT
                         type: string
                       targetRoleArn:
-                        description: The Amazon Resource Name (ARN) of the EventBridge
-                          API destinations IAM role that you created.
                         type: string
                     required:
                     - endpoint
                     - targetRoleArn
                     type: object
                   sqsNotificationConfiguration:
-                    description: The configurations for SQS subscriber notification.
-                      The members of this structure are context-dependent.
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
                 type: object
               subscriberArn:
-                description: The ARN for the subscriber
                 type: string
                 x-kubernetes-validations:
                 - message: 'subscriberArn is create-only (CloudFormation createOnlyProperties):
@@ -181,7 +171,6 @@ spec:
                   type: object
                 type: array
               subscriberEndpoint:
-                description: The endpoint the subscriber should listen to for notifications
                 type: string
             type: object
         required:

@@ -1,219 +1,249 @@
 {
-  "typeName" : "AWS::MediaTailor::Channel",
-  "description" : "Definition of AWS::MediaTailor::Channel Resource Type",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-mediatailor.git",
-  "definitions" : {
-    "DashPlaylistSettings" : {
-      "type" : "object",
-      "description" : "<p>Dash manifest configuration parameters.</p>",
-      "properties" : {
-        "ManifestWindowSeconds" : {
-          "type" : "number",
-          "description" : "<p>The total duration (in seconds) of each manifest. Minimum value: <code>30</code> seconds. Maximum value: <code>3600</code> seconds.</p>"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ChannelName",
+    "/properties/Tier"
+  ],
+  "definitions": {
+    "AdMarkupType": {
+      "enum": [
+        "DATERANGE",
+        "SCTE35_ENHANCED"
+      ],
+      "type": "string"
+    },
+    "DashPlaylistSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "ManifestWindowSeconds": {
+          "type": "number"
         },
-        "MinBufferTimeSeconds" : {
-          "type" : "number",
-          "description" : "<p>Minimum amount of content (measured in seconds) that a player must keep available in the buffer. Minimum value: <code>2</code> seconds. Maximum value: <code>60</code> seconds.</p>"
+        "MinBufferTimeSeconds": {
+          "type": "number"
         },
-        "MinUpdatePeriodSeconds" : {
-          "type" : "number",
-          "description" : "<p>Minimum amount of time (in seconds) that the player should wait before requesting updates to the manifest. Minimum value: <code>2</code> seconds. Maximum value: <code>60</code> seconds.</p>"
+        "MinUpdatePeriodSeconds": {
+          "type": "number"
         },
-        "SuggestedPresentationDelaySeconds" : {
-          "type" : "number",
-          "description" : "<p>Amount of time (in seconds) that the player should be from the live point at the end of the manifest. Minimum value: <code>2</code> seconds. Maximum value: <code>60</code> seconds.</p>"
+        "SuggestedPresentationDelaySeconds": {
+          "type": "number"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "HlsPlaylistSettings" : {
-      "type" : "object",
-      "description" : "<p>HLS playlist configuration parameters.</p>",
-      "properties" : {
-        "ManifestWindowSeconds" : {
-          "type" : "number",
-          "description" : "<p>The total duration (in seconds) of each manifest. Minimum value: <code>30</code> seconds. Maximum value: <code>3600</code> seconds.</p>"
-        },
-        "AdMarkupType" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/AdMarkupType"
+    "HlsPlaylistSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "AdMarkupType": {
+          "items": {
+            "$ref": "#/definitions/AdMarkupType"
           },
-          "description" : "<p>Determines the type of SCTE 35 tags to use in ad markup. Specify <code>DATERANGE</code> to use <code>DATERANGE</code> tags (for live or VOD content). Specify <code>SCTE35_ENHANCED</code> to use <code>EXT-X-CUE-OUT</code> and <code>EXT-X-CUE-IN</code> tags (for VOD content only).</p>"
+          "type": "array"
+        },
+        "ManifestWindowSeconds": {
+          "type": "number"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "LogConfigurationForChannel" : {
-      "type" : "object",
-      "description" : "<p>The log configuration for the channel.</p>",
-      "properties" : {
-        "LogTypes" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/LogType"
+    "LogConfigurationForChannel": {
+      "additionalProperties": false,
+      "properties": {
+        "LogTypes": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/LogType"
           },
-          "description" : "<p>The log types.</p>"
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "LogType" : {
-      "type" : "string",
-      "enum" : [ "AS_RUN" ]
+    "LogType": {
+      "enum": [
+        "AS_RUN"
+      ],
+      "type": "string"
     },
-    "PlaybackMode" : {
-      "type" : "string",
-      "enum" : [ "LOOP", "LINEAR" ]
+    "PlaybackMode": {
+      "enum": [
+        "LOOP",
+        "LINEAR"
+      ],
+      "type": "string"
     },
-    "AdMarkupType" : {
-      "type" : "string",
-      "enum" : [ "DATERANGE", "SCTE35_ENHANCED" ]
-    },
-    "RequestOutputItem" : {
-      "type" : "object",
-      "description" : "<p>The output configuration for this channel.</p>",
-      "properties" : {
-        "DashPlaylistSettings" : {
-          "$ref" : "#/definitions/DashPlaylistSettings"
+    "RequestOutputItem": {
+      "additionalProperties": false,
+      "properties": {
+        "DashPlaylistSettings": {
+          "$ref": "#/definitions/DashPlaylistSettings"
         },
-        "HlsPlaylistSettings" : {
-          "$ref" : "#/definitions/HlsPlaylistSettings"
+        "HlsPlaylistSettings": {
+          "$ref": "#/definitions/HlsPlaylistSettings"
         },
-        "ManifestName" : {
-          "type" : "string",
-          "description" : "<p>The name of the manifest for the channel. The name appears in the <code>PlaybackUrl</code>.</p>"
+        "ManifestName": {
+          "type": "string"
         },
-        "SourceGroup" : {
-          "type" : "string",
-          "description" : "<p>A string used to match which <code>HttpPackageConfiguration</code> is used for each <code>VodSource</code>.</p>"
+        "SourceGroup": {
+          "type": "string"
         }
       },
-      "required" : [ "ManifestName", "SourceGroup" ],
-      "additionalProperties" : false
+      "required": [
+        "ManifestName",
+        "SourceGroup"
+      ],
+      "type": "object"
     },
-    "SlateSource" : {
-      "type" : "object",
-      "description" : "<p>Slate VOD source configuration.</p>",
-      "properties" : {
-        "SourceLocationName" : {
-          "type" : "string",
-          "description" : "<p>The name of the source location where the slate VOD source is stored.</p>"
+    "SlateSource": {
+      "additionalProperties": false,
+      "properties": {
+        "SourceLocationName": {
+          "type": "string"
         },
-        "VodSourceName" : {
-          "type" : "string",
-          "description" : "<p>The slate VOD source name. The VOD source must already exist in a source location before it can be used for slate.</p>"
+        "VodSourceName": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     },
-    "Tier" : {
-      "type" : "string",
-      "enum" : [ "BASIC", "STANDARD" ]
+    "Tier": {
+      "enum": [
+        "BASIC",
+        "STANDARD"
+      ],
+      "type": "string"
     },
-    "TimeShiftConfiguration" : {
-      "type" : "object",
-      "description" : "<p>The configuration for time-shifted viewing.</p>",
-      "properties" : {
-        "MaxTimeDelaySeconds" : {
-          "type" : "number",
-          "description" : "<p>The maximum time delay for time-shifted viewing. The minimum allowed maximum time delay is 0 seconds, and the maximum allowed maximum time delay is 21600 seconds (6 hours).</p>"
+    "TimeShiftConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "MaxTimeDelaySeconds": {
+          "type": "number"
         }
       },
-      "required" : [ "MaxTimeDelaySeconds" ],
-      "additionalProperties" : false
+      "required": [
+        "MaxTimeDelaySeconds"
+      ],
+      "type": "object"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "mediatailor:TagResource", "mediatailor:UntagResource" ]
-  },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "<p>The ARN of the channel.</p>"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "mediatailor:CreateChannel",
+        "mediatailor:TagResource",
+        "mediatailor:ConfigureLogsForChannel",
+        "iam:CreateServiceLinkedRole",
+        "mediatailor:DescribeChannel"
+      ]
     },
-    "Audiences" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string"
-      },
-      "description" : "<p>The list of audiences defined in channel.</p>"
+    "delete": {
+      "permissions": [
+        "mediatailor:DeleteChannel",
+        "mediatailor:DescribeChannel"
+      ]
     },
-    "ChannelName" : {
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "mediatailor:ListChannels"
+      ]
     },
-    "FillerSlate" : {
-      "$ref" : "#/definitions/SlateSource"
+    "read": {
+      "permissions": [
+        "mediatailor:DescribeChannel"
+      ]
     },
-    "LogConfiguration" : {
-      "$ref" : "#/definitions/LogConfigurationForChannel"
-    },
-    "Outputs" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/RequestOutputItem"
-      },
-      "description" : "<p>The channel's output properties.</p>"
-    },
-    "PlaybackMode" : {
-      "$ref" : "#/definitions/PlaybackMode"
-    },
-    "Tags" : {
-      "description" : "The tags to assign to the channel.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "Tier" : {
-      "$ref" : "#/definitions/Tier"
-    },
-    "TimeShiftConfiguration" : {
-      "$ref" : "#/definitions/TimeShiftConfiguration"
+    "update": {
+      "permissions": [
+        "mediatailor:UpdateChannel",
+        "mediatailor:TagResource",
+        "mediatailor:UntagResource",
+        "iam:CreateServiceLinkedRole",
+        "mediatailor:ConfigureLogsForChannel",
+        "mediatailor:DescribeChannel"
+      ]
     }
   },
-  "required" : [ "ChannelName", "Outputs", "PlaybackMode" ],
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "createOnlyProperties" : [ "/properties/ChannelName", "/properties/Tier" ],
-  "primaryIdentifier" : [ "/properties/ChannelName" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "mediatailor:CreateChannel", "mediatailor:TagResource", "mediatailor:ConfigureLogsForChannel", "iam:CreateServiceLinkedRole", "mediatailor:DescribeChannel" ]
+  "primaryIdentifier": [
+    "/properties/ChannelName"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "mediatailor:DescribeChannel" ]
+    "Audiences": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
-    "update" : {
-      "permissions" : [ "mediatailor:UpdateChannel", "mediatailor:TagResource", "mediatailor:UntagResource", "iam:CreateServiceLinkedRole", "mediatailor:ConfigureLogsForChannel", "mediatailor:DescribeChannel" ]
+    "ChannelName": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "mediatailor:DeleteChannel", "mediatailor:DescribeChannel" ]
+    "FillerSlate": {
+      "$ref": "#/definitions/SlateSource"
     },
-    "list" : {
-      "permissions" : [ "mediatailor:ListChannels" ]
+    "LogConfiguration": {
+      "$ref": "#/definitions/LogConfigurationForChannel"
+    },
+    "Outputs": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/RequestOutputItem"
+      },
+      "type": "array"
+    },
+    "PlaybackMode": {
+      "$ref": "#/definitions/PlaybackMode"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Tier": {
+      "$ref": "#/definitions/Tier"
+    },
+    "TimeShiftConfiguration": {
+      "$ref": "#/definitions/TimeShiftConfiguration"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "required": [
+    "ChannelName",
+    "Outputs",
+    "PlaybackMode"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-mediatailor.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "mediatailor:TagResource",
+      "mediatailor:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::MediaTailor::Channel"
 }

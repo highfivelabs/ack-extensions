@@ -49,97 +49,59 @@ spec:
           spec:
             properties:
               resourceSetName:
-                description: The name of the resource set to create.
                 type: string
                 x-kubernetes-validations:
                 - message: 'resourceSetName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               resourceSetType:
-                description: "The resource type of the resources in the resource set.
-                  Enter one of the following values for resource type: \n\nAWS: :AutoScaling:
-                  :AutoScalingGroup, AWS: :CloudWatch: :Alarm, AWS: :EC2: :CustomerGateway,
-                  AWS: :DynamoDB: :Table, AWS: :EC2: :Volume, AWS: :ElasticLoadBalancing:
-                  :LoadBalancer, AWS: :ElasticLoadBalancingV2: :LoadBalancer, AWS:
-                  :MSK: :Cluster, AWS: :RDS: :DBCluster, AWS: :Route53: :HealthCheck,
-                  AWS: :SQS: :Queue, AWS: :SNS: :Topic, AWS: :SNS: :Subscription,
-                  AWS: :EC2: :VPC, AWS: :EC2: :VPNConnection, AWS: :EC2: :VPNGateway,
-                  AWS::Route53RecoveryReadiness::DNSTargetResource"
                 type: string
                 x-kubernetes-validations:
                 - message: 'resourceSetType is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               resources:
-                description: A list of resource objects in the resource set.
                 items:
-                  description: The resource element of a ResourceSet
                   properties:
                     componentId:
-                      description: The component identifier of the resource, generated
-                        when DNS target resource is used.
                       type: string
                     dnsTargetResource:
-                      description: A component for DNS/routing control readiness checks.
                       properties:
                         domainName:
-                          description: The domain name that acts as an ingress point
-                            to a portion of the customer application.
                           type: string
                         hostedZoneArn:
-                          description: The hosted zone Amazon Resource Name (ARN)
-                            that contains the DNS record with the provided name of
-                            the target resource.
                           type: string
                         recordSetId:
-                          description: The Route 53 record set ID that will uniquely
-                            identify a DNS record, given a name and a type.
                           type: string
                         recordType:
-                          description: The type of DNS record of the target resource.
                           type: string
                         targetResource:
-                          description: The target resource that the Route 53 record
-                            points to.
                           properties:
                             nlbResource:
-                              description: The Network Load Balancer resource that
-                                a DNS target resource points to.
                               properties:
                                 arn:
-                                  description: A Network Load Balancer resource Amazon
-                                    Resource Name (ARN).
                                   type: string
                               type: object
                             r53Resource:
-                              description: The Route 53 resource that a DNS target
-                                resource record points to.
                               properties:
                                 domainName:
-                                  description: The DNS target domain name.
                                   type: string
                                 recordSetId:
-                                  description: The Resource Record set id.
                                   type: string
                               type: object
                           type: object
                       type: object
                     readinessScopes:
-                      description: A list of recovery group Amazon Resource Names
-                        (ARNs) and cell ARNs that this resource is contained within.
                       items:
                         type: string
                       type: array
                     resourceArn:
-                      description: The Amazon Resource Name (ARN) of the AWS resource.
                       type: string
                   type: object
                 maxItems: 6
                 minItems: 1
                 type: array
               tags:
-                description: A tag to associate with the parameters for a resource
-                  set.
                 items:
                   properties:
                     key:
@@ -230,7 +192,6 @@ spec:
                   type: object
                 type: array
               resourceSetArn:
-                description: The Amazon Resource Name (ARN) of the resource set.
                 type: string
             type: object
         required:

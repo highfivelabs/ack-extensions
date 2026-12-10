@@ -35,7 +35,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: DBProxyTarget is the Schema for the DBProxyTargets API.
         properties:
           apiVersion:
             description: |-
@@ -64,9 +63,6 @@ spec:
               instance and cluster fields (or their references) must be set.
             properties:
               dbClusterIdentifier:
-                description: |-
-                  The identifier of an Aurora DB cluster to register. RDS Proxy then
-                  tracks the cluster's writer and readers itself. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -88,7 +84,6 @@ spec:
                     type: object
                 type: object
               dbInstanceIdentifier:
-                description: The identifier of an RDS DB instance to register. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -110,7 +105,6 @@ spec:
                     type: object
                 type: object
               dbProxyName:
-                description: The name of the DB proxy. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -131,9 +125,6 @@ spec:
                     type: object
                 type: object
               targetGroupName:
-                description: |-
-                  The proxy's target group. RDS Proxy has exactly one, "default", and
-                  that is the default here. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set

@@ -65,14 +65,11 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               domainFileUrl:
-                description: S3 URL to import domains from.
                 maxLength: 1024
                 minLength: 1
                 type: string
               domains:
-                description: An inline list of domains to use for this domain list.
                 items:
-                  description: FirewallDomainName
                   maxLength: 255
                   minLength: 1
                   type: string

@@ -1,124 +1,155 @@
 {
-  "typeName" : "AWS::QuickSight::ApprovalPolicy",
-  "description" : "Definition of the AWS::QuickSight::ApprovalPolicy Resource Type.",
-  "definitions" : {
-    "ApplicableTo" : {
-      "type" : "object",
-      "description" : "Scoping: who the policy applies to.",
-      "properties" : {
-        "Type" : {
-          "$ref" : "#/definitions/ApplicableToType"
-        },
-        "GroupArns" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/PolicyId"
+  ],
+  "definitions": {
+    "ApplicableTo": {
+      "additionalProperties": false,
+      "properties": {
+        "GroupArns": {
+          "items": {
+            "type": "string"
           },
-          "minItems" : 1,
-          "description" : "Required when type = GROUP. One or more group ARNs."
+          "minItems": 1,
+          "type": "array"
+        },
+        "Type": {
+          "$ref": "#/definitions/ApplicableToType"
         }
       },
-      "required" : [ "Type" ],
-      "additionalProperties" : false
+      "required": [
+        "Type"
+      ],
+      "type": "object"
     },
-    "ApplicableToType" : {
-      "type" : "string",
-      "enum" : [ "GROUP" ]
+    "ApplicableToType": {
+      "enum": [
+        "GROUP"
+      ],
+      "type": "string"
     },
-    "AssetType" : {
-      "type" : "string",
-      "description" : "Asset types that can be governed by approval policies.",
-      "enum" : [ "AGENT", "SPACE", "KNOWLEDGE_BASE", "FLOW" ]
+    "AssetType": {
+      "enum": [
+        "AGENT",
+        "SPACE",
+        "KNOWLEDGE_BASE",
+        "FLOW"
+      ],
+      "type": "string"
     },
-    "GovernedAction" : {
-      "type" : "string",
-      "description" : "Actions that can be governed by approval policies.",
-      "enum" : [ "SHARE" ]
+    "GovernedAction": {
+      "enum": [
+        "SHARE"
+      ],
+      "type": "string"
     }
   },
-  "properties" : {
-    "Actions" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/GovernedAction"
-      },
-      "maxItems" : 10,
-      "minItems" : 1,
-      "description" : "List of governed actions a policy applies to."
+  "handlers": {
+    "create": {
+      "permissions": [
+        "quicksight:CreateApprovalPolicy",
+        "quicksight:DescribeApprovalPolicy"
+      ]
     },
-    "ApplicableTo" : {
-      "$ref" : "#/definitions/ApplicableTo"
+    "delete": {
+      "permissions": [
+        "quicksight:DeleteApprovalPolicy",
+        "quicksight:DescribeApprovalPolicy"
+      ]
     },
-    "ApprovalGroups" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string"
-      },
-      "minItems" : 1,
-      "description" : "List of approval group ARNs (e.g. QuickSight group ARNs).\nAt least one approval group is required."
+    "list": {
+      "permissions": [
+        "quicksight:ListApprovalPolicies"
+      ]
     },
-    "AssetTypes" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/AssetType"
-      },
-      "minItems" : 1,
-      "description" : "List of asset types a policy applies to.\nAt least one asset type is required."
+    "read": {
+      "permissions": [
+        "quicksight:DescribeApprovalPolicy"
+      ]
     },
-    "CreatedAt" : {
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 1024,
-      "minLength" : 0
-    },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 1
-    },
-    "PolicyArn" : {
-      "type" : "string"
-    },
-    "PolicyId" : {
-      "type" : "string",
-      "maxLength" : 64,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9\\-_]+$"
-    },
-    "UpdatedAt" : {
-      "type" : "string",
-      "format" : "date-time"
+    "update": {
+      "permissions": [
+        "quicksight:UpdateApprovalPolicy",
+        "quicksight:DescribeApprovalPolicy"
+      ]
     }
   },
-  "required" : [ "PolicyId", "Name", "Actions", "AssetTypes", "ApplicableTo", "ApprovalGroups" ],
-  "readOnlyProperties" : [ "/properties/CreatedAt", "/properties/PolicyArn", "/properties/UpdatedAt" ],
-  "createOnlyProperties" : [ "/properties/PolicyId" ],
-  "primaryIdentifier" : [ "/properties/PolicyId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "quicksight:CreateApprovalPolicy", "quicksight:DescribeApprovalPolicy" ]
+  "primaryIdentifier": [
+    "/properties/PolicyId"
+  ],
+  "properties": {
+    "Actions": {
+      "items": {
+        "$ref": "#/definitions/GovernedAction"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
     },
-    "read" : {
-      "permissions" : [ "quicksight:DescribeApprovalPolicy" ]
+    "ApplicableTo": {
+      "$ref": "#/definitions/ApplicableTo"
     },
-    "update" : {
-      "permissions" : [ "quicksight:UpdateApprovalPolicy", "quicksight:DescribeApprovalPolicy" ]
+    "ApprovalGroups": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
     },
-    "delete" : {
-      "permissions" : [ "quicksight:DeleteApprovalPolicy", "quicksight:DescribeApprovalPolicy" ]
+    "AssetTypes": {
+      "items": {
+        "$ref": "#/definitions/AssetType"
+      },
+      "minItems": 1,
+      "type": "array"
     },
-    "list" : {
-      "permissions" : [ "quicksight:ListApprovalPolicies" ]
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 1024,
+      "minLength": 0,
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "PolicyArn": {
+      "type": "string"
+    },
+    "PolicyId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-_]+$",
+      "type": "string"
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  }
+  "readOnlyProperties": [
+    "/properties/CreatedAt",
+    "/properties/PolicyArn",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "PolicyId",
+    "Name",
+    "Actions",
+    "AssetTypes",
+    "ApplicableTo",
+    "ApprovalGroups"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::QuickSight::ApprovalPolicy"
 }

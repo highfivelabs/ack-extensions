@@ -48,34 +48,25 @@ spec:
           spec:
             properties:
               ipPools:
-                description: The list of IP address cidr pools for the network
                 items:
-                  description: IP address cidr pool
                   properties:
                     cidr:
-                      description: IP address cidr pool
                       type: string
                   type: object
                 type: array
               name:
-                description: The user-specified name of the Network to be created.
                 type: string
               routes:
-                description: The routes for the network
                 items:
                   properties:
                     cidr:
-                      description: Ip address cidr
                       type: string
                     gateway:
-                      description: IP address for the route packet paths
                       type: string
                   type: object
                 type: array
               tags:
-                description: A collection of key-value pairs.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       type: string
@@ -104,12 +95,9 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the Network.
                 type: string
               associatedClusterIds:
                 items:
-                  description: Cluster Ids which have this network ID in their Interface
-                    Network Mappings
                   type: string
                 type: array
               cloudControl:
@@ -164,7 +152,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The unique ID of the Network.
                 type: string
               state:
                 type: string

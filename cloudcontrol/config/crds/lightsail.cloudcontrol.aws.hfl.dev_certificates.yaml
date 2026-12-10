@@ -49,23 +49,18 @@ spec:
           spec:
             properties:
               certificateName:
-                description: The name for the certificate.
                 type: string
                 x-kubernetes-validations:
                 - message: 'certificateName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               domainName:
-                description: The domain name (e.g., example.com ) for the certificate.
                 type: string
                 x-kubernetes-validations:
                 - message: 'domainName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               subjectAlternativeNames:
-                description: An array of strings that specify the alternate domains
-                  (e.g., example2.com) and subdomains (e.g., blog.example.com) for
-                  the certificate.
                 items:
                   type: string
                 type: array
@@ -75,25 +70,13 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -185,7 +168,6 @@ spec:
                   type: object
                 type: array
               status:
-                description: The validation status of the certificate.
                 type: string
             type: object
         required:

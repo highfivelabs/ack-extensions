@@ -1,165 +1,190 @@
 {
-  "typeName" : "AWS::CloudWatch::AlarmMuteRule",
-  "description" : "Resource Type definition for AWS::CloudWatch::AlarmMuteRule that allows defining a rule and targeting alarms to mute their actions during the specified window.",
-  "additionalProperties" : false,
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-cloudwatch.git",
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "cloudwatch:TagResource", "cloudwatch:UntagResource", "cloudwatch:ListTagsForResource" ]
-  },
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "AlarmName": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
-    },
-    "AlarmName" : {
-      "type" : "string",
-      "description" : "Name of an alarm",
-      "minLength" : 1,
-      "maxLength" : 255
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "Amazon Resource Name (ARN) of the AlarmMuteRule",
-      "minLength" : 1,
-      "maxLength" : 1600
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cloudwatch:PutAlarmMuteRule",
+        "cloudwatch:GetAlarmMuteRule",
+        "cloudwatch:TagResource"
+      ]
     },
-    "Name" : {
-      "description" : "The name of the AlarmMuteRule",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+    "delete": {
+      "permissions": [
+        "cloudwatch:GetAlarmMuteRule",
+        "cloudwatch:DeleteAlarmMuteRule"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "description" : "The description of the AlarmMuteRule",
-      "minLength" : 0,
-      "maxLength" : 1024
+    "list": {
+      "permissions": [
+        "cloudwatch:ListAlarmMuteRules"
+      ]
     },
-    "Rule" : {
-      "type" : "object",
-      "description" : "The rule for the mute",
-      "properties" : {
-        "Schedule" : {
-          "type" : "object",
-          "description" : "Schedule for the mute to be active",
-          "properties" : {
-            "Expression" : {
-              "type" : "string",
-              "description" : "The expression of the schedule",
-              "minLength" : 1,
-              "maxLength" : 256
+    "read": {
+      "permissions": [
+        "cloudwatch:GetAlarmMuteRule",
+        "cloudwatch:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "cloudwatch:GetAlarmMuteRule",
+        "cloudwatch:PutAlarmMuteRule",
+        "cloudwatch:TagResource",
+        "cloudwatch:UntagResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 1600,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 1024,
+      "minLength": 0,
+      "type": "string"
+    },
+    "ExpireDate": {
+      "type": "string"
+    },
+    "LastUpdatedTimestamp": {
+      "type": "string"
+    },
+    "MuteTargets": {
+      "additionalProperties": false,
+      "properties": {
+        "AlarmNames": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AlarmName"
+          },
+          "maxItems": 500,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "AlarmNames"
+      ],
+      "type": "object"
+    },
+    "MuteType": {
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Rule": {
+      "additionalProperties": false,
+      "properties": {
+        "Schedule": {
+          "additionalProperties": false,
+          "properties": {
+            "Duration": {
+              "maxLength": 50,
+              "minLength": 1,
+              "type": "string"
             },
-            "Duration" : {
-              "type" : "string",
-              "description" : "The duration of the schedule when it triggers",
-              "minLength" : 1,
-              "maxLength" : 50
+            "Expression": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
             },
-            "Timezone" : {
-              "type" : "string",
-              "description" : "The timezone of the schedule",
-              "minLength" : 1,
-              "maxLength" : 50
+            "Timezone": {
+              "maxLength": 50,
+              "minLength": 1,
+              "type": "string"
             }
           },
-          "required" : [ "Duration", "Expression" ],
-          "additionalProperties" : false
+          "required": [
+            "Duration",
+            "Expression"
+          ],
+          "type": "object"
         }
       },
-      "required" : [ "Schedule" ],
-      "additionalProperties" : false
+      "required": [
+        "Schedule"
+      ],
+      "type": "object"
     },
-    "MuteTargets" : {
-      "type" : "object",
-      "description" : "Targets to be muted",
-      "properties" : {
-        "AlarmNames" : {
-          "type" : "array",
-          "description" : "The alarm names to be mute by the AlarmMuteRule",
-          "uniqueItems" : true,
-          "insertionOrder" : false,
-          "maxItems" : 500,
-          "items" : {
-            "$ref" : "#/definitions/AlarmName"
-          }
-        }
+    "StartDate": {
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "SCHEDULED",
+        "ACTIVE",
+        "EXPIRED"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "required" : [ "AlarmNames" ],
-      "additionalProperties" : false
-    },
-    "StartDate" : {
-      "type" : "string",
-      "description" : "The date, with the same timezone offset as \"ScheduleTimezone\", after which the alarm mute rule will become active."
-    },
-    "ExpireDate" : {
-      "type" : "string",
-      "description" : "The date, with the same timezone offset as \"ScheduleTimezone\" after which the alarm mute rule will be expired."
-    },
-    "Status" : {
-      "type" : "string",
-      "description" : "The current status of the AlarmMuteRule",
-      "enum" : [ "SCHEDULED", "ACTIVE", "EXPIRED" ]
-    },
-    "LastUpdatedTimestamp" : {
-      "type" : "string",
-      "description" : "The last update timestamp of the alarm mute schedule"
-    },
-    "MuteType" : {
-      "type" : "string",
-      "description" : "The mute type of the alarm mute "
-    },
-    "Tags" : {
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+      "type": "array",
+      "uniqueItems": true
     }
   },
-  "required" : [ "Rule" ],
-  "readOnlyProperties" : [ "/properties/Status", "/properties/LastUpdatedTimestamp", "/properties/MuteType", "/properties/Arn" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "cloudwatch:PutAlarmMuteRule", "cloudwatch:GetAlarmMuteRule", "cloudwatch:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "cloudwatch:GetAlarmMuteRule", "cloudwatch:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "cloudwatch:GetAlarmMuteRule", "cloudwatch:PutAlarmMuteRule", "cloudwatch:TagResource", "cloudwatch:UntagResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "cloudwatch:GetAlarmMuteRule", "cloudwatch:DeleteAlarmMuteRule" ]
-    },
-    "list" : {
-      "permissions" : [ "cloudwatch:ListAlarmMuteRules" ]
-    }
-  }
+  "readOnlyProperties": [
+    "/properties/Status",
+    "/properties/LastUpdatedTimestamp",
+    "/properties/MuteType",
+    "/properties/Arn"
+  ],
+  "required": [
+    "Rule"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-cloudwatch.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "cloudwatch:TagResource",
+      "cloudwatch:UntagResource",
+      "cloudwatch:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::CloudWatch::AlarmMuteRule"
 }

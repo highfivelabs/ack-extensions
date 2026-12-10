@@ -48,30 +48,22 @@ spec:
           spec:
             properties:
               bufferOptions:
-                description: Key-value pairs to configure buffering.
                 properties:
                   persistentBufferEnabled:
-                    description: Whether persistent buffering should be enabled.
                     type: boolean
                 required:
                 - persistentBufferEnabled
                 type: object
               encryptionAtRestOptions:
-                description: Key-value pairs to configure encryption at rest.
                 properties:
                   kmsKeyArn:
-                    description: The KMS key to use for encrypting data. By default
-                      an AWS owned key is used
                     type: string
                 required:
                 - kmsKeyArn
                 type: object
               logPublishingOptions:
-                description: Key-value pairs to configure log publishing.
                 properties:
                   cloudWatchLogDestination:
-                    description: The destination for OpenSearch Ingestion Service
-                      logs sent to Amazon CloudWatch.
                     properties:
                       logGroup:
                         maxLength: 512
@@ -81,30 +73,21 @@ spec:
                     - logGroup
                     type: object
                   isLoggingEnabled:
-                    description: Whether logs should be published.
                     type: boolean
                 type: object
               maxUnits:
-                description: The maximum pipeline capacity, in Ingestion OpenSearch
-                  Compute Units (OCUs).
                 maximum: 384
                 minimum: 1
                 type: integer
               minUnits:
-                description: The minimum pipeline capacity, in Ingestion OpenSearch
-                  Compute Units (OCUs).
                 maximum: 384
                 minimum: 1
                 type: integer
               pipelineConfigurationBody:
-                description: The Data Prepper pipeline configuration.
                 maxLength: 100000
                 minLength: 1
                 type: string
               pipelineName:
-                description: Name of the OpenSearch Ingestion Service pipeline to
-                  create. Pipeline names are unique across the pipelines owned by
-                  an account within an AWS Region.
                 maxLength: 28
                 minLength: 3
                 type: string
@@ -113,7 +96,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               pipelineRoleArn:
-                description: The Pipeline Role (ARN) for the pipeline.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -142,25 +124,13 @@ spec:
                 - policy
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -170,44 +140,30 @@ spec:
                   type: object
                 type: array
               vpcOptions:
-                description: Container for the values required to configure VPC access
-                  for the pipeline. If you don't specify these values, OpenSearch
-                  Ingestion Service creates the pipeline with a public endpoint.
                 properties:
                   securityGroupIds:
-                    description: A list of security groups associated with the VPC
-                      endpoint.
                     items:
                       maxLength: 20
                       minLength: 11
                       type: string
                     type: array
                   subnetIds:
-                    description: A list of subnet IDs associated with the VPC endpoint.
                     items:
                       maxLength: 24
                       minLength: 15
                       type: string
                     type: array
                   vpcAttachmentOptions:
-                    description: Options for attaching a VPC to the pipeline.
                     properties:
                       attachToVpc:
-                        description: Whether the pipeline should be attached to the
-                          provided VPC
                         type: boolean
                       cidrBlock:
-                        description: The CIDR block to be reserved for OpenSearch
-                          Ingestion to create elastic network interfaces (ENIs).
                         type: string
                     required:
                     - attachToVpc
                     - cidrBlock
                     type: object
                   vpcEndpointManagement:
-                    description: Defines whether you or Amazon OpenSearch Ingestion
-                      service create and manage the VPC endpoint configured for the
-                      pipeline.
                     enum:
                     - CUSTOMER
                     - SERVICE
@@ -295,64 +251,38 @@ spec:
                   type: object
                 type: array
               ingestEndpointUrls:
-                description: A list of endpoints that can be used for ingesting data
-                  into a pipeline
                 items:
                   type: string
                 type: array
               pipelineArn:
-                description: The Amazon Resource Name (ARN) of the pipeline.
                 type: string
               vpcEndpointService:
-                description: The VPC endpoint service name for the pipeline.
                 type: string
               vpcEndpoints:
-                description: The VPC interface endpoints that have access to the pipeline.
                 items:
-                  description: An OpenSearch Ingestion Service-managed VPC endpoint
-                    that will access one or more pipelines.
                   properties:
                     vpcEndpointId:
-                      description: The unique identifier of the endpoint.
                       type: string
                     vpcId:
-                      description: The ID for your VPC. AWS Privatelink generates
-                        this value when you create a VPC.
                       type: string
                     vpcOptions:
-                      description: Container for the values required to configure
-                        VPC access for the pipeline. If you don't specify these values,
-                        OpenSearch Ingestion Service creates the pipeline with a public
-                        endpoint.
                       properties:
                         securityGroupIds:
-                          description: A list of security groups associated with the
-                            VPC endpoint.
                           items:
                             type: string
                           type: array
                         subnetIds:
-                          description: A list of subnet IDs associated with the VPC
-                            endpoint.
                           items:
                             type: string
                           type: array
                         vpcAttachmentOptions:
-                          description: Options for attaching a VPC to the pipeline.
                           properties:
                             attachToVpc:
-                              description: Whether the pipeline should be attached
-                                to the provided VPC
                               type: boolean
                             cidrBlock:
-                              description: The CIDR block to be reserved for OpenSearch
-                                Ingestion to create elastic network interfaces (ENIs).
                               type: string
                           type: object
                         vpcEndpointManagement:
-                          description: Defines whether you or Amazon OpenSearch Ingestion
-                            service create and manage the VPC endpoint configured
-                            for the pipeline.
                           type: string
                       type: object
                   type: object

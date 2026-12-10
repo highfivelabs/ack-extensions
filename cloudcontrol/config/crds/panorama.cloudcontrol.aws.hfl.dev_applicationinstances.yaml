@@ -75,9 +75,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               manifestOverridesPayload:
-                description: Parameter overrides for an application instance. This
-                  is a JSON document that has a single key (``PayloadData``) where
-                  the value is an escaped string representation of the overrides document.
                 properties:
                   payloadData:
                     maxLength: 51200
@@ -90,11 +87,6 @@ spec:
                     made'
                   rule: self == oldSelf
               manifestPayload:
-                description: A application verion's manifest file. This is a JSON
-                  document that has a single key (``PayloadData``) where the value
-                  is an escaped string representation of the application manifest
-                  (``graph.json``). This file is located in the ``graphs`` folder
-                  in your application source.
                 properties:
                   payloadData:
                     maxLength: 51200
@@ -122,7 +114,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: List of tags
                 items:
                   properties:
                     key:

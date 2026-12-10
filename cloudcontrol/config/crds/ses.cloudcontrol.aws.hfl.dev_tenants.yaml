@@ -48,13 +48,10 @@ spec:
           spec:
             properties:
               reputationEntity:
-                description: The reputation configuration for the tenant.
                 properties:
                   policy:
-                    description: The reputation policy for the tenant.
                     properties:
                       reputationEntityPolicy:
-                        description: The ARN of an SES-managed reputation policy.
                         type: string
                     required:
                     - reputationEntityPolicy
@@ -63,12 +60,9 @@ spec:
                 - policy
                 type: object
               resourceAssociations:
-                description: The list of resources to associate with the tenant.
                 items:
-                  description: The resource to associate with the tenant
                   properties:
                     resourceArn:
-                      description: The ARN of the resource to associate with the tenant
                       minLength: 1
                       type: string
                   required:
@@ -77,11 +71,8 @@ spec:
                 minItems: 0
                 type: array
               suppressionAttributes:
-                description: The suppression attributes for the tenant.
                 properties:
                   suppressedReasons:
-                    description: The reasons that cause messages to be added to the
-                      suppression list.
                     items:
                       enum:
                       - BOUNCE
@@ -89,7 +80,6 @@ spec:
                       type: string
                     type: array
                   suppressionScope:
-                    description: The scope of the suppression list for the tenant.
                     enum:
                     - ACCOUNT
                     - TENANT
@@ -99,18 +89,13 @@ spec:
                 - suppressionScope
                 type: object
               tags:
-                description: The tags (keys and values) associated with the tenant.
                 items:
-                  description: An object that defines the tags (keys and values) that
-                    you want to associate with the tenant.
                   properties:
                     key:
-                      description: The key of the key-value tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the key-value tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -122,7 +107,6 @@ spec:
                 minItems: 0
                 type: array
               tenantName:
-                description: The name of the tenant.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -154,7 +138,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Amazon Resource Name (ARN) of the tenant.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

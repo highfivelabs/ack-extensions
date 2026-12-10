@@ -1,85 +1,108 @@
 {
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-appconfig.git",
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  },
-  "handlers" : {
-    "read" : {
-      "permissions" : [ "appconfig:GetHostedConfigurationVersion" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ApplicationId",
+    "/properties/ConfigurationProfileId",
+    "/properties/Description",
+    "/properties/Content",
+    "/properties/ContentType",
+    "/properties/LatestVersionNumber",
+    "/properties/VersionLabel"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "appconfig:CreateHostedConfigurationVersion"
+      ]
     },
-    "create" : {
-      "permissions" : [ "appconfig:CreateHostedConfigurationVersion" ]
+    "delete": {
+      "permissions": [
+        "appconfig:DeleteHostedConfigurationVersion"
+      ]
     },
-    "list" : {
-      "permissions" : [ "appconfig:ListHostedConfigurationVersions" ],
-      "handlerSchema" : {
-        "properties" : {
-          "ConfigurationProfileId" : {
-            "$ref" : "resource-schema.json#/properties/ConfigurationProfileId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ApplicationId": {
+            "$ref": "resource-schema.json#/properties/ApplicationId"
           },
-          "ApplicationId" : {
-            "$ref" : "resource-schema.json#/properties/ApplicationId"
+          "ConfigurationProfileId": {
+            "$ref": "resource-schema.json#/properties/ConfigurationProfileId"
           }
         },
-        "required" : [ "ApplicationId", "ConfigurationProfileId" ]
-      }
+        "required": [
+          "ApplicationId",
+          "ConfigurationProfileId"
+        ]
+      },
+      "permissions": [
+        "appconfig:ListHostedConfigurationVersions"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "appconfig:DeleteHostedConfigurationVersion" ]
+    "read": {
+      "permissions": [
+        "appconfig:GetHostedConfigurationVersion"
+      ]
     }
   },
-  "typeName" : "AWS::AppConfig::HostedConfigurationVersion",
-  "readOnlyProperties" : [ "/properties/VersionNumber" ],
-  "description" : "Resource Type definition for AWS::AppConfig::HostedConfigurationVersion",
-  "writeOnlyProperties" : [ "/properties/LatestVersionNumber" ],
-  "createOnlyProperties" : [ "/properties/ApplicationId", "/properties/ConfigurationProfileId", "/properties/Description", "/properties/Content", "/properties/ContentType", "/properties/LatestVersionNumber", "/properties/VersionLabel" ],
-  "additionalProperties" : false,
-  "primaryIdentifier" : [ "/properties/ApplicationId", "/properties/ConfigurationProfileId", "/properties/VersionNumber" ],
-  "properties" : {
-    "ConfigurationProfileId" : {
-      "pattern" : "[a-z0-9]{4,7}",
-      "description" : "The configuration profile ID.",
-      "type" : "string"
+  "primaryIdentifier": [
+    "/properties/ApplicationId",
+    "/properties/ConfigurationProfileId",
+    "/properties/VersionNumber"
+  ],
+  "properties": {
+    "ApplicationId": {
+      "pattern": "[a-z0-9]{4,7}",
+      "type": "string"
     },
-    "Description" : {
-      "minLength" : 0,
-      "description" : "A description of the hosted configuration version.",
-      "type" : "string",
-      "maxLength" : 1024
+    "ConfigurationProfileId": {
+      "pattern": "[a-z0-9]{4,7}",
+      "type": "string"
     },
-    "ContentType" : {
-      "minLength" : 1,
-      "description" : "A standard MIME type describing the format of the configuration content.",
-      "type" : "string",
-      "maxLength" : 255
+    "Content": {
+      "type": "string"
     },
-    "LatestVersionNumber" : {
-      "description" : "An optional locking token used to prevent race conditions from overwriting configuration updates when creating a new version. To ensure your data is not overwritten when creating multiple hosted configuration versions in rapid succession, specify the version number of the latest hosted configuration version.",
-      "type" : "integer"
+    "ContentType": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
     },
-    "Content" : {
-      "description" : "The content of the configuration or the configuration data.",
-      "type" : "string"
+    "Description": {
+      "maxLength": 1024,
+      "minLength": 0,
+      "type": "string"
     },
-    "VersionLabel" : {
-      "minLength" : 0,
-      "pattern" : "^$|.*[^0-9].*",
-      "description" : "A user-defined label for an AWS AppConfig hosted configuration version.",
-      "type" : "string",
-      "maxLength" : 64
+    "LatestVersionNumber": {
+      "type": "integer"
     },
-    "ApplicationId" : {
-      "pattern" : "[a-z0-9]{4,7}",
-      "description" : "The application ID.",
-      "type" : "string"
+    "VersionLabel": {
+      "maxLength": 64,
+      "minLength": 0,
+      "pattern": "^$|.*[^0-9].*",
+      "type": "string"
     },
-    "VersionNumber" : {
-      "description" : "Current version number of hosted configuration version.",
-      "type" : "string"
+    "VersionNumber": {
+      "type": "string"
     }
   },
-  "required" : [ "ApplicationId", "ConfigurationProfileId", "Content", "ContentType" ]
+  "readOnlyProperties": [
+    "/properties/VersionNumber"
+  ],
+  "required": [
+    "ApplicationId",
+    "ConfigurationProfileId",
+    "Content",
+    "ContentType"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-appconfig.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::AppConfig::HostedConfigurationVersion",
+  "writeOnlyProperties": [
+    "/properties/LatestVersionNumber"
+  ]
 }

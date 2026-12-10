@@ -128,7 +128,7 @@ func docsReadme(m *model, r *results) []byte {
 	// Pinned sources.
 	w("## Pinned sources\n\n")
 	cf := src.CloudFormation
-	w("**CloudFormation resource schemas.** `%s` (region %s), fetched %s (`Last-Modified: %s`), %s bytes, sha256 `%s`. AWS rebuilds the file at that URL every hour, so it cannot reproduce an old pin; the pinned copy is committed as [`%s`](inputs/CloudformationSchema.zip) and the generator refuses a copy whose checksum differs from this one.\n\n", cf.URL, cf.Region, cf.Fetched, cf.LastModified, commas(int(cf.Bytes)), cf.SHA256, strings.TrimPrefix(cf.File, "docs/coverage/"))
+	w("**CloudFormation resource schemas.** `%s` (region %s), fetched %s (`Last-Modified: %s`), %s bytes, sha256 `%s`. AWS rebuilds the file at that URL every hour, so it cannot reproduce an old pin; the pinned copy, with its description and title text removed, is committed as [`%s`](inputs/CloudformationSchema.zip) and the generator refuses a copy whose checksum differs from this one.\n\n", cf.URL, cf.Region, cf.Fetched, cf.LastModified, commas(int(cf.Bytes)), cf.SHA256, strings.TrimPrefix(cf.File, "docs/coverage/"))
 	w("**ACK controllers.** %s, resolved %s: the latest GitHub release of every `*-controller` repository that has one and has CRDs. Source: `https://raw.githubusercontent.com/%s/<repo>/<commit>/helm/crds/<file>`; the commit is the release tag resolved at the time (tags can move; commits cannot). The same table, with each CRD's path, is [sources.yaml](sources.yaml).\n\n", src.ACK.Org, src.ACK.Resolved, src.ACK.Org)
 	w("| Controller | Release | Commit | CRDs |\n| --- | --- | --- | ---: |\n")
 	for _, c := range src.ACK.Controllers {

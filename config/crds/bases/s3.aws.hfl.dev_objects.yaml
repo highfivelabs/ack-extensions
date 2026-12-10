@@ -35,7 +35,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: Object is the Schema for the Objects API.
         properties:
           apiVersion:
             description: |-
@@ -67,7 +66,6 @@ spec:
               1.5 MB, so inline content is bounded too.
             properties:
               bucketName:
-                description: The bucket's name. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -141,8 +139,6 @@ spec:
               contentType:
                 type: string
               key:
-                description: 'The object''s key. Immutable: another key is another
-                  object.'
                 maxLength: 1024
                 minLength: 1
                 type: string
@@ -174,7 +170,6 @@ spec:
               tags:
                 description: The object's tags (PutObjectTagging), at most 10.
                 items:
-                  description: A container of a key value name pair.
                   properties:
                     key:
                       type: string

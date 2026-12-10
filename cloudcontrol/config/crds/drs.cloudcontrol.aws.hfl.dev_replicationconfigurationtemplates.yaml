@@ -49,31 +49,20 @@ spec:
           spec:
             properties:
               associateDefaultSecurityGroup:
-                description: Whether to associate the default Elastic Disaster Recovery
-                  Security group with the Replication Configuration Template.
                 type: boolean
               autoReplicateNewDisks:
-                description: Whether to allow the AWS replication agent to automatically
-                  replicate newly added disks.
                 type: boolean
               bandwidthThrottling:
-                description: Configure bandwidth throttling for the outbound data
-                  transfer rate of the Source Server in Mbps.
                 minimum: 0
                 type: integer
               createPublicIP:
-                description: Whether to create a Public IP for the Recovery Instance
-                  by default.
                 type: boolean
               dataPlaneRouting:
-                description: The data plane routing mechanism that will be used for
-                  replication.
                 enum:
                 - PRIVATE_IP
                 - PUBLIC_IP
                 type: string
               defaultLargeStagingDiskType:
-                description: The Staging Disk EBS volume type to be used during replication.
                 enum:
                 - GP2
                 - GP3
@@ -81,48 +70,35 @@ spec:
                 - AUTO
                 type: string
               ebsEncryption:
-                description: The type of EBS encryption to be used during replication.
                 enum:
                 - DEFAULT
                 - CUSTOM
                 - NONE
                 type: string
               ebsEncryptionKeyArn:
-                description: The ARN of the EBS encryption key to be used during replication.
                 maxLength: 2048
                 minLength: 20
                 type: string
               internetProtocol:
-                description: Which version of the Internet Protocol to use for replication
-                  of data.
                 enum:
                 - IPV4
                 - IPV6
                 type: string
               pitPolicy:
-                description: The Point in time (PIT) policy to manage snapshots taken
-                  during replication.
                 items:
                   properties:
                     enabled:
-                      description: Whether this rule is enabled or not.
                       type: boolean
                     interval:
-                      description: How often, in the chosen units, a snapshot should
-                        be taken.
                       minimum: 1
                       type: integer
                     retentionDuration:
-                      description: The duration to retain a snapshot for, in the chosen
-                        units.
                       minimum: 1
                       type: integer
                     ruleID:
-                      description: The ID of the rule.
                       minimum: 0
                       type: integer
                     units:
-                      description: The units used to measure the interval and retentionDuration.
                       enum:
                       - MINUTE
                       - HOUR
@@ -137,12 +113,9 @@ spec:
                 minItems: 1
                 type: array
               replicationServerInstanceType:
-                description: The instance type to be used for the replication server.
                 maxLength: 255
                 type: string
               replicationServersSecurityGroupsIDs:
-                description: The security group IDs that will be used by the replication
-                  server.
                 items:
                   maxLength: 255
                   type: string
@@ -150,29 +123,21 @@ spec:
                 minItems: 0
                 type: array
               stagingAreaSubnetId:
-                description: The subnet to be used by the replication staging area.
                 maxLength: 255
                 type: string
               stagingAreaTags:
                 additionalProperties:
                   maxLength: 256
                   type: string
-                description: 'A set of tags to be associated with all resources created
-                  in the replication staging area: EC2 replication server, EBS volumes,
-                  EBS snapshots, etc.'
                 type: object
               tags:
-                description: A set of tags to be associated with the Replication Configuration
-                  Template resource.
                 items:
                   properties:
                     key:
-                      description: The key of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
                     value:
-                      description: The value of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -182,8 +147,6 @@ spec:
                   type: object
                 type: array
               useDedicatedReplicationServer:
-                description: Whether to use a dedicated Replication Server in the
-                  replication staging area.
                 type: boolean
             required:
             - bandwidthThrottling
@@ -210,7 +173,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Replication Configuration Template ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -264,7 +226,6 @@ spec:
                   type: object
                 type: array
               replicationConfigurationTemplateID:
-                description: The Replication Configuration Template ID.
                 type: string
             type: object
         required:

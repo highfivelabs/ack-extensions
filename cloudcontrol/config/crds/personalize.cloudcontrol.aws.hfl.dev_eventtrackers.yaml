@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               datasetGroupArn:
-                description: The Amazon Resource Name (ARN) of the dataset group that
-                  receives the event data.
                 maxLength: 256
                 type: string
                 x-kubernetes-validations:
@@ -58,7 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name for the event tracker.
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -67,17 +64,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A list of tags to apply to the event tracker.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -167,11 +160,8 @@ spec:
                   type: object
                 type: array
               eventTrackerArn:
-                description: The Amazon Resource Name (ARN) of the event tracker.
                 type: string
               trackingId:
-                description: The ID of the event tracker. Include this ID in requests
-                  to the PutEvents API.
                 type: string
             type: object
         required:

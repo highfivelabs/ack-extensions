@@ -55,7 +55,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               currentRevisionId:
-                description: The revision ID of robot application.
                 maxLength: 40
                 minLength: 1
                 type: string

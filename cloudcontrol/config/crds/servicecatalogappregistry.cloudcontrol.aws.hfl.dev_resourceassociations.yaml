@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               application:
-                description: The name or the Id of the Application.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -58,14 +57,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               resource:
-                description: The name or the Id of the Resource.
                 type: string
                 x-kubernetes-validations:
                 - message: 'resource is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               resourceType:
-                description: The type of the CFN Resource for now it's enum CFN_STACK.
                 enum:
                 - CFN_STACK
                 type: string

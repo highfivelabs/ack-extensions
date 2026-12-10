@@ -1,138 +1,163 @@
 {
-  "typeName" : "AWS::CodeDeploy::DeploymentConfig",
-  "description" : "Resource Type definition for AWS::CodeDeploy::DeploymentConfig",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-codedeploy",
-  "definitions" : {
-    "TimeBasedLinear" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "LinearInterval" : {
-          "type" : "integer"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/DeploymentConfigName",
+    "/properties/MinimumHealthyHosts",
+    "/properties/ComputePlatform",
+    "/properties/ZonalConfig",
+    "/properties/TrafficRoutingConfig"
+  ],
+  "definitions": {
+    "MinimumHealthyHosts": {
+      "additionalProperties": false,
+      "properties": {
+        "Type": {
+          "type": "string"
         },
-        "LinearPercentage" : {
-          "type" : "integer"
+        "Value": {
+          "type": "integer"
         }
       },
-      "required" : [ "LinearInterval", "LinearPercentage" ]
+      "required": [
+        "Type",
+        "Value"
+      ],
+      "type": "object"
     },
-    "TimeBasedCanary" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "CanaryPercentage" : {
-          "type" : "integer"
+    "MinimumHealthyHostsPerZone": {
+      "additionalProperties": false,
+      "properties": {
+        "Type": {
+          "type": "string"
         },
-        "CanaryInterval" : {
-          "type" : "integer"
+        "Value": {
+          "type": "integer"
         }
       },
-      "required" : [ "CanaryPercentage", "CanaryInterval" ]
+      "required": [
+        "Type",
+        "Value"
+      ],
+      "type": "object"
     },
-    "TrafficRoutingConfig" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Type" : {
-          "type" : "string"
+    "TimeBasedCanary": {
+      "additionalProperties": false,
+      "properties": {
+        "CanaryInterval": {
+          "type": "integer"
         },
-        "TimeBasedLinear" : {
-          "$ref" : "#/definitions/TimeBasedLinear"
-        },
-        "TimeBasedCanary" : {
-          "$ref" : "#/definitions/TimeBasedCanary"
+        "CanaryPercentage": {
+          "type": "integer"
         }
       },
-      "required" : [ "Type" ]
+      "required": [
+        "CanaryPercentage",
+        "CanaryInterval"
+      ],
+      "type": "object"
     },
-    "MinimumHealthyHostsPerZone" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Value" : {
-          "type" : "integer"
+    "TimeBasedLinear": {
+      "additionalProperties": false,
+      "properties": {
+        "LinearInterval": {
+          "type": "integer"
         },
-        "Type" : {
-          "type" : "string"
+        "LinearPercentage": {
+          "type": "integer"
         }
       },
-      "required" : [ "Type", "Value" ]
+      "required": [
+        "LinearInterval",
+        "LinearPercentage"
+      ],
+      "type": "object"
     },
-    "ZonalConfig" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "FirstZoneMonitorDurationInSeconds" : {
-          "type" : "integer",
-          "format" : "int64"
+    "TrafficRoutingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "TimeBasedCanary": {
+          "$ref": "#/definitions/TimeBasedCanary"
         },
-        "MonitorDurationInSeconds" : {
-          "type" : "integer",
-          "format" : "int64"
+        "TimeBasedLinear": {
+          "$ref": "#/definitions/TimeBasedLinear"
         },
-        "MinimumHealthyHostsPerZone" : {
-          "$ref" : "#/definitions/MinimumHealthyHostsPerZone"
+        "Type": {
+          "type": "string"
         }
       },
-      "required" : [ ]
+      "required": [
+        "Type"
+      ],
+      "type": "object"
     },
-    "MinimumHealthyHosts" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Value" : {
-          "type" : "integer"
+    "ZonalConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "FirstZoneMonitorDurationInSeconds": {
+          "format": "int64",
+          "type": "integer"
         },
-        "Type" : {
-          "type" : "string"
+        "MinimumHealthyHostsPerZone": {
+          "$ref": "#/definitions/MinimumHealthyHostsPerZone"
+        },
+        "MonitorDurationInSeconds": {
+          "format": "int64",
+          "type": "integer"
         }
       },
-      "required" : [ "Type", "Value" ]
+      "required": [],
+      "type": "object"
     }
   },
-  "properties" : {
-    "ComputePlatform" : {
-      "description" : "The destination platform type for the deployment (Lambda, Server, or ECS).",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "codedeploy:CreateDeploymentConfig"
+      ]
     },
-    "DeploymentConfigName" : {
-      "description" : "A name for the deployment configuration. If you don't specify a name, AWS CloudFormation generates a unique physical ID and uses that ID for the deployment configuration name. For more information, see Name Type.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "codedeploy:GetDeploymentConfig",
+        "codedeploy:DeleteDeploymentConfig"
+      ]
     },
-    "MinimumHealthyHosts" : {
-      "description" : "The minimum number of healthy instances that should be available at any time during the deployment. There are two parameters expected in the input: type and value.",
-      "$ref" : "#/definitions/MinimumHealthyHosts"
+    "list": {
+      "permissions": [
+        "codedeploy:ListDeploymentConfigs"
+      ]
     },
-    "ZonalConfig" : {
-      "description" : "The zonal deployment config that specifies how the zonal deployment behaves",
-      "$ref" : "#/definitions/ZonalConfig"
-    },
-    "TrafficRoutingConfig" : {
-      "description" : "The configuration that specifies how the deployment traffic is routed.",
-      "$ref" : "#/definitions/TrafficRoutingConfig"
+    "read": {
+      "permissions": [
+        "codedeploy:GetDeploymentConfig"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "createOnlyProperties" : [ "/properties/DeploymentConfigName", "/properties/MinimumHealthyHosts", "/properties/ComputePlatform", "/properties/ZonalConfig", "/properties/TrafficRoutingConfig" ],
-  "primaryIdentifier" : [ "/properties/DeploymentConfigName" ],
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "codedeploy:CreateDeploymentConfig" ]
+  "primaryIdentifier": [
+    "/properties/DeploymentConfigName"
+  ],
+  "properties": {
+    "ComputePlatform": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "codedeploy:GetDeploymentConfig" ]
+    "DeploymentConfigName": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "codedeploy:GetDeploymentConfig", "codedeploy:DeleteDeploymentConfig" ]
+    "MinimumHealthyHosts": {
+      "$ref": "#/definitions/MinimumHealthyHosts"
     },
-    "list" : {
-      "permissions" : [ "codedeploy:ListDeploymentConfigs" ]
+    "TrafficRoutingConfig": {
+      "$ref": "#/definitions/TrafficRoutingConfig"
+    },
+    "ZonalConfig": {
+      "$ref": "#/definitions/ZonalConfig"
     }
-  }
+  },
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-codedeploy",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::CodeDeploy::DeploymentConfig"
 }

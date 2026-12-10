@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               analysisParameters:
-                description: The member who can query can provide this placeholder
-                  for a literal data value in an analysis template
                 items:
                   properties:
                     defaultValue:
@@ -289,8 +287,6 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: An arbitrary set of tags (key-value pairs) for this cleanrooms
-                  analysis template.
                 items:
                   properties:
                     key:

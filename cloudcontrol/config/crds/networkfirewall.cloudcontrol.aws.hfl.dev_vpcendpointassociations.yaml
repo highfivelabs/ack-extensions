@@ -56,7 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               firewallArn:
-                description: A resource ARN.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -67,10 +66,8 @@ spec:
               subnetMapping:
                 properties:
                   ipAddressType:
-                    description: A IPAddressType
                     type: string
                   subnetId:
-                    description: A SubnetId.
                     type: string
                 required:
                 - subnetId
@@ -189,10 +186,8 @@ spec:
                   type: object
                 type: array
               endpointId:
-                description: An endpoint Id.
                 type: string
               vpcEndpointAssociationArn:
-                description: A resource ARN.
                 type: string
               vpcEndpointAssociationId:
                 type: string

@@ -1,55 +1,82 @@
 {
-  "typeName" : "AWS::S3::MultiRegionAccessPointPolicy",
-  "description" : "The policy to be attached to a Multi Region Access Point",
-  "properties" : {
-    "MrapName" : {
-      "description" : "The name of the Multi Region Access Point to apply policy",
-      "type" : "string",
-      "pattern" : "^[a-z0-9][-a-z0-9]{1,48}[a-z0-9]$",
-      "minLength" : 3,
-      "maxLength" : 50
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/MrapName"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "s3:PutMultiRegionAccessPointPolicy",
+        "s3:DescribeMultiRegionAccessPointOperation",
+        "s3:GetMultiRegionAccessPointPolicy",
+        "s3:GetMultiRegionAccessPointPolicyStatus"
+      ]
     },
-    "Policy" : {
-      "description" : "Policy document to apply to a Multi Region Access Point",
-      "type" : "object"
+    "delete": {
+      "permissions": [
+        "s3:GetMultiRegionAccessPoint",
+        "s3:PutMultiRegionAccessPointPolicy",
+        "s3:DescribeMultiRegionAccessPointOperation"
+      ]
     },
-    "PolicyStatus" : {
-      "description" : "The Policy Status associated with this Multi Region Access Point",
-      "type" : "object",
-      "properties" : {
-        "IsPublic" : {
-          "type" : "string",
-          "description" : "Specifies whether the policy is public or not.",
-          "enum" : [ "true", "false" ]
+    "list": {
+      "permissions": []
+    },
+    "read": {
+      "permissions": [
+        "s3:GetMultiRegionAccessPointPolicy",
+        "s3:GetMultiRegionAccessPointPolicyStatus"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "s3:PutMultiRegionAccessPointPolicy",
+        "s3:DescribeMultiRegionAccessPointOperation",
+        "s3:GetMultiRegionAccessPointPolicy",
+        "s3:GetMultiRegionAccessPointPolicyStatus"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/MrapName"
+  ],
+  "properties": {
+    "MrapName": {
+      "maxLength": 50,
+      "minLength": 3,
+      "pattern": "^[a-z0-9][-a-z0-9]{1,48}[a-z0-9]$",
+      "type": "string"
+    },
+    "Policy": {
+      "type": "object"
+    },
+    "PolicyStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "IsPublic": {
+          "enum": [
+            "true",
+            "false"
+          ],
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "IsPublic" ]
+      "required": [
+        "IsPublic"
+      ],
+      "type": "object"
     }
   },
-  "tagging" : {
-    "taggable" : false
+  "readOnlyProperties": [
+    "/properties/PolicyStatus",
+    "/properties/PolicyStatus/IsPublic"
+  ],
+  "required": [
+    "Policy",
+    "MrapName"
+  ],
+  "tagging": {
+    "taggable": false
   },
-  "additionalProperties" : false,
-  "required" : [ "Policy", "MrapName" ],
-  "createOnlyProperties" : [ "/properties/MrapName" ],
-  "readOnlyProperties" : [ "/properties/PolicyStatus", "/properties/PolicyStatus/IsPublic" ],
-  "primaryIdentifier" : [ "/properties/MrapName" ],
-  "handlers" : {
-    "update" : {
-      "permissions" : [ "s3:PutMultiRegionAccessPointPolicy", "s3:DescribeMultiRegionAccessPointOperation", "s3:GetMultiRegionAccessPointPolicy", "s3:GetMultiRegionAccessPointPolicyStatus" ]
-    },
-    "read" : {
-      "permissions" : [ "s3:GetMultiRegionAccessPointPolicy", "s3:GetMultiRegionAccessPointPolicyStatus" ]
-    },
-    "list" : {
-      "permissions" : [ ]
-    },
-    "delete" : {
-      "permissions" : [ "s3:GetMultiRegionAccessPoint", "s3:PutMultiRegionAccessPointPolicy", "s3:DescribeMultiRegionAccessPointOperation" ]
-    },
-    "create" : {
-      "permissions" : [ "s3:PutMultiRegionAccessPointPolicy", "s3:DescribeMultiRegionAccessPointOperation", "s3:GetMultiRegionAccessPointPolicy", "s3:GetMultiRegionAccessPointPolicyStatus" ]
-    }
-  }
+  "typeName": "AWS::S3::MultiRegionAccessPointPolicy"
 }

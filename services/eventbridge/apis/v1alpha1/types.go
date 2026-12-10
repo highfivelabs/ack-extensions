@@ -20,13 +20,11 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// Hack to avoid import errors during build...
 var (
 	_ = &metav1.Time{}
 	_ = ackv1alpha1.AWSAccountID("")
 )
 
-// Contains details about an API destination.
 type APIDestination_SDK struct {
 	APIDestinationARN            *string      `json:"apiDestinationARN,omitempty"`
 	APIDestinationState          *string      `json:"apiDestinationState,omitempty"`
@@ -39,113 +37,72 @@ type APIDestination_SDK struct {
 	Name                         *string      `json:"name,omitempty"`
 }
 
-// An Archive object that contains details about an archive.
 type Archive struct {
 	CreationTime *metav1.Time `json:"creationTime,omitempty"`
 }
 
-// The custom parameters to be used when the target is an Batch job.
 type BatchParameters struct {
 	JobDefinition *string `json:"jobDefinition,omitempty"`
 	JobName       *string `json:"jobName,omitempty"`
 }
 
-// A JSON string which you can use to limit the event bus permissions you are
-// granting to only accounts that fulfill the condition. Currently, the only
-// supported condition is membership in a certain Amazon Web Services organization.
-// The string must contain Type, Key, and Value fields. The Value field specifies
-// the ID of the Amazon Web Services organization. Following is an example value
-// for Condition:
-//
-// '{"Type" : "StringEquals", "Key": "aws:PrincipalOrgID", "Value": "o-1234567890"}'
 type Condition struct {
 	Key   *string `json:"key,omitempty"`
 	Type  *string `json:"type_,omitempty"`
 	Value *string `json:"value,omitempty"`
 }
 
-// Contains the authorization parameters for the connection if API Key is specified
-// as the authorization type.
 type ConnectionAPIKeyAuthResponseParameters struct {
 	APIKeyName *string `json:"apiKeyName,omitempty"`
 }
 
-// Tthe authorization parameters to use for the connection.
 type ConnectionAuthResponseParameters struct {
-	// Contains the authorization parameters for the connection if API Key is specified
-	// as the authorization type.
-	APIKeyAuthParameters *ConnectionAPIKeyAuthResponseParameters `json:"apiKeyAuthParameters,omitempty"`
-	// The authorization parameters for the connection if Basic is specified as
-	// the authorization type.
-	BasicAuthParameters *ConnectionBasicAuthResponseParameters `json:"basicAuthParameters,omitempty"`
-	// If the connection uses a private OAuth endpoint, the parameters for EventBridge
-	// to use when authenticating against the endpoint.
-	//
-	// For more information, see Authorization methods for connections (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-target-connection-auth.html)
-	// in the Amazon EventBridge User Guide .
-	ConnectivityParameters *DescribeConnectionConnectivityParameters `json:"connectivityParameters,omitempty"`
-	// Any additional parameters for the connection.
-	InvocationHTTPParameters *ConnectionHTTPParameters `json:"invocationHTTPParameters,omitempty"`
-	// The response parameters when OAuth is specified as the authorization type.
-	OAuthParameters *ConnectionOAuthResponseParameters `json:"oAuthParameters,omitempty"`
+	APIKeyAuthParameters     *ConnectionAPIKeyAuthResponseParameters   `json:"apiKeyAuthParameters,omitempty"`
+	BasicAuthParameters      *ConnectionBasicAuthResponseParameters    `json:"basicAuthParameters,omitempty"`
+	ConnectivityParameters   *DescribeConnectionConnectivityParameters `json:"connectivityParameters,omitempty"`
+	InvocationHTTPParameters *ConnectionHTTPParameters                 `json:"invocationHTTPParameters,omitempty"`
+	OAuthParameters          *ConnectionOAuthResponseParameters        `json:"oAuthParameters,omitempty"`
 }
 
-// The authorization parameters for the connection if Basic is specified as
-// the authorization type.
 type ConnectionBasicAuthResponseParameters struct {
 	Username *string `json:"username,omitempty"`
 }
 
-// Additional parameter included in the body. You can include up to 100 additional
-// body parameters per request. An event payload cannot exceed 64 KB.
 type ConnectionBodyParameter struct {
 	IsValueSecret *bool   `json:"isValueSecret,omitempty"`
 	Key           *string `json:"key,omitempty"`
 	Value         *string `json:"value,omitempty"`
 }
 
-// Any additional parameters for the connection.
 type ConnectionHTTPParameters struct {
 	BodyParameters        []*ConnectionBodyParameter        `json:"bodyParameters,omitempty"`
 	HeaderParameters      []*ConnectionHeaderParameter      `json:"headerParameters,omitempty"`
 	QueryStringParameters []*ConnectionQueryStringParameter `json:"queryStringParameters,omitempty"`
 }
 
-// Additional parameter included in the header. You can include up to 100 additional
-// header parameters per request. An event payload cannot exceed 64 KB.
 type ConnectionHeaderParameter struct {
 	IsValueSecret *bool   `json:"isValueSecret,omitempty"`
 	Key           *string `json:"key,omitempty"`
 	Value         *string `json:"value,omitempty"`
 }
 
-// The client response parameters for the connection when OAuth is specified
-// as the authorization type.
 type ConnectionOAuthClientResponseParameters struct {
 	ClientID *string `json:"clientID,omitempty"`
 }
 
-// The response parameters when OAuth is specified as the authorization type.
 type ConnectionOAuthResponseParameters struct {
-	AuthorizationEndpoint *string `json:"authorizationEndpoint,omitempty"`
-	// The client response parameters for the connection when OAuth is specified
-	// as the authorization type.
-	ClientParameters *ConnectionOAuthClientResponseParameters `json:"clientParameters,omitempty"`
-	HTTPMethod       *string                                  `json:"httpMethod,omitempty"`
-	// Any additional parameters for the connection.
-	OAuthHTTPParameters *ConnectionHTTPParameters `json:"oAuthHTTPParameters,omitempty"`
+	AuthorizationEndpoint *string                                  `json:"authorizationEndpoint,omitempty"`
+	ClientParameters      *ConnectionOAuthClientResponseParameters `json:"clientParameters,omitempty"`
+	HTTPMethod            *string                                  `json:"httpMethod,omitempty"`
+	OAuthHTTPParameters   *ConnectionHTTPParameters                `json:"oAuthHTTPParameters,omitempty"`
 }
 
-// Any additional query string parameter for the connection. You can include
-// up to 100 additional query string parameters per request. Each additional
-// parameter counts towards the event payload size, which cannot exceed 64 KB.
 type ConnectionQueryStringParameter struct {
 	IsValueSecret *bool   `json:"isValueSecret,omitempty"`
 	Key           *string `json:"key,omitempty"`
 	Value         *string `json:"value,omitempty"`
 }
 
-// Contains information about a connection.
 type Connection_SDK struct {
 	AuthorizationType  *string      `json:"authorizationType,omitempty"`
 	ConnectionARN      *string      `json:"connectionARN,omitempty"`
@@ -157,81 +114,53 @@ type Connection_SDK struct {
 	StateReason        *string      `json:"stateReason,omitempty"`
 }
 
-// The Amazon Resource Name (ARN) of the resource configuration for the resource
-// endpoint.
 type ConnectivityResourceConfigurationARN struct {
 	ResourceConfigurationARN *string `json:"resourceConfigurationARN,omitempty"`
 }
 
-// The parameters for EventBridge to use when invoking the resource endpoint.
 type ConnectivityResourceParameters struct {
-	// The Amazon Resource Name (ARN) of the resource configuration for the resource
-	// endpoint.
 	ResourceParameters *ConnectivityResourceConfigurationARN `json:"resourceParameters,omitempty"`
 }
 
-// The API key authorization parameters for the connection.
 type CreateConnectionAPIKeyAuthRequestParameters struct {
 	APIKeyName  *string                         `json:"apiKeyName,omitempty"`
 	APIKeyValue *ackv1alpha1.SecretKeyReference `json:"apiKeyValue,omitempty"`
 }
 
-// The authorization parameters for the connection.
-//
-// You must include only authorization parameters for the AuthorizationType
-// you specify.
 type CreateConnectionAuthRequestParameters struct {
-	// The API key authorization parameters for the connection.
-	APIKeyAuthParameters *CreateConnectionAPIKeyAuthRequestParameters `json:"apiKeyAuthParameters,omitempty"`
-	// Contains the Basic authorization parameters to use for the connection.
-	BasicAuthParameters *CreateConnectionBasicAuthRequestParameters `json:"basicAuthParameters,omitempty"`
-	// The parameters for EventBridge to use when invoking the resource endpoint.
-	ConnectivityParameters *ConnectivityResourceParameters `json:"connectivityParameters,omitempty"`
-	// Any additional parameters for the connection.
-	InvocationHTTPParameters *ConnectionHTTPParameters `json:"invocationHTTPParameters,omitempty"`
-	// Contains the OAuth authorization parameters to use for the connection.
-	OAuthParameters *CreateConnectionOAuthRequestParameters `json:"oAuthParameters,omitempty"`
+	APIKeyAuthParameters     *CreateConnectionAPIKeyAuthRequestParameters `json:"apiKeyAuthParameters,omitempty"`
+	BasicAuthParameters      *CreateConnectionBasicAuthRequestParameters  `json:"basicAuthParameters,omitempty"`
+	ConnectivityParameters   *ConnectivityResourceParameters              `json:"connectivityParameters,omitempty"`
+	InvocationHTTPParameters *ConnectionHTTPParameters                    `json:"invocationHTTPParameters,omitempty"`
+	OAuthParameters          *CreateConnectionOAuthRequestParameters      `json:"oAuthParameters,omitempty"`
 }
 
-// Contains the Basic authorization parameters to use for the connection.
 type CreateConnectionBasicAuthRequestParameters struct {
 	Password *ackv1alpha1.SecretKeyReference `json:"password,omitempty"`
 	Username *string                         `json:"username,omitempty"`
 }
 
-// The Basic authorization parameters to use for the connection.
 type CreateConnectionOAuthClientRequestParameters struct {
 	ClientID     *string                         `json:"clientID,omitempty"`
 	ClientSecret *ackv1alpha1.SecretKeyReference `json:"clientSecret,omitempty"`
 }
 
-// Contains the OAuth authorization parameters to use for the connection.
 type CreateConnectionOAuthRequestParameters struct {
-	AuthorizationEndpoint *string `json:"authorizationEndpoint,omitempty"`
-	// The Basic authorization parameters to use for the connection.
-	ClientParameters *CreateConnectionOAuthClientRequestParameters `json:"clientParameters,omitempty"`
-	HTTPMethod       *string                                       `json:"httpMethod,omitempty"`
-	// Any additional parameters for the connection.
-	OAuthHTTPParameters *ConnectionHTTPParameters `json:"oAuthHTTPParameters,omitempty"`
+	AuthorizationEndpoint *string                                       `json:"authorizationEndpoint,omitempty"`
+	ClientParameters      *CreateConnectionOAuthClientRequestParameters `json:"clientParameters,omitempty"`
+	HTTPMethod            *string                                       `json:"httpMethod,omitempty"`
+	OAuthHTTPParameters   *ConnectionHTTPParameters                     `json:"oAuthHTTPParameters,omitempty"`
 }
 
-// If the connection uses a private OAuth endpoint, the parameters for EventBridge
-// to use when authenticating against the endpoint.
-//
-// For more information, see Authorization methods for connections (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-target-connection-auth.html)
-// in the Amazon EventBridge User Guide .
 type DescribeConnectionConnectivityParameters struct {
-	// The parameters for EventBridge to use when invoking the resource endpoint.
 	ResourceParameters *DescribeConnectionResourceParameters `json:"resourceParameters,omitempty"`
 }
 
-// The parameters for EventBridge to use when invoking the resource endpoint.
 type DescribeConnectionResourceParameters struct {
 	ResourceAssociationARN   *string `json:"resourceAssociationARN,omitempty"`
 	ResourceConfigurationARN *string `json:"resourceConfigurationARN,omitempty"`
 }
 
-// The custom parameters to be used when the target is an Amazon ECS task.
 type ECSParameters struct {
 	EnableECSManagedTags *bool   `json:"enableECSManagedTags,omitempty"`
 	EnableExecuteCommand *bool   `json:"enableExecuteCommand,omitempty"`
@@ -239,23 +168,11 @@ type ECSParameters struct {
 	PlatformVersion      *string `json:"platformVersion,omitempty"`
 }
 
-// A global endpoint used to improve your application's availability by making
-// it regional-fault tolerant. For more information about global endpoints,
-// see Making applications Regional-fault tolerant with global endpoints and
-// event replication (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html)
-// in the Amazon EventBridge User Guide .
 type Endpoint struct {
 	CreationTime     *metav1.Time `json:"creationTime,omitempty"`
 	LastModifiedTime *metav1.Time `json:"lastModifiedTime,omitempty"`
 }
 
-// An event bus receives events from a source, uses rules to evaluate them,
-// applies any configured input transformation, and routes them to the appropriate
-// target(s). Your account's default event bus receives events from Amazon Web
-// Services services. A custom event bus can receive events from your custom
-// applications and services. A partner event bus receives events from an event
-// source created by an SaaS partner. These events come from the partners services
-// or applications.
 type EventBus struct {
 	ARN              *string      `json:"arn,omitempty"`
 	CreationTime     *metav1.Time `json:"creationTime,omitempty"`
@@ -264,9 +181,6 @@ type EventBus struct {
 	Policy           *string      `json:"policy,omitempty"`
 }
 
-// A partner event source is created by an SaaS partner. If a customer creates
-// a partner event bus that matches this event source, that Amazon Web Services
-// account can receive events from the partner's applications or services.
 type EventSource struct {
 	ARN            *string      `json:"arn,omitempty"`
 	CreatedBy      *string      `json:"createdBy,omitempty"`
@@ -275,42 +189,31 @@ type EventSource struct {
 	Name           *string      `json:"name,omitempty"`
 }
 
-// A partner event source is created by an SaaS partner. If a customer creates
-// a partner event bus that matches this event source, that Amazon Web Services
-// account can receive events from the partner's applications or services.
 type PartnerEventSource struct {
 	ARN  *string `json:"arn,omitempty"`
 	Name *string `json:"name,omitempty"`
 }
 
-// The Amazon Web Services account that a partner event source has been offered
-// to.
 type PartnerEventSourceAccount struct {
 	CreationTime   *metav1.Time `json:"creationTime,omitempty"`
 	ExpirationTime *metav1.Time `json:"expirationTime,omitempty"`
 }
 
-// Represents an event to be submitted.
 type PutEventsRequestEntry struct {
 	Detail     *string `json:"detail,omitempty"`
 	DetailType *string `json:"detailType,omitempty"`
 	Source     *string `json:"source,omitempty"`
 }
 
-// The details about an event generated by an SaaS partner.
 type PutPartnerEventsRequestEntry struct {
 	Detail     *string `json:"detail,omitempty"`
 	DetailType *string `json:"detailType,omitempty"`
 }
 
-// These are custom parameters to be used when the target is a Amazon Redshift
-// cluster to invoke the Amazon Redshift Data API ExecuteStatement based on
-// EventBridge events.
 type RedshiftDataParameters struct {
 	WithEvent *bool `json:"withEvent,omitempty"`
 }
 
-// A Replay object that contains details about a replay.
 type Replay struct {
 	EventEndTime          *metav1.Time `json:"eventEndTime,omitempty"`
 	EventLastReplayedTime *metav1.Time `json:"eventLastReplayedTime,omitempty"`
@@ -319,44 +222,32 @@ type Replay struct {
 	ReplayStartTime       *metav1.Time `json:"replayStartTime,omitempty"`
 }
 
-// Contains the API key authorization parameters to use to update the connection.
 type UpdateConnectionAPIKeyAuthRequestParameters struct {
 	APIKeyName  *string `json:"apiKeyName,omitempty"`
 	APIKeyValue *string `json:"apiKeyValue,omitempty"`
 }
 
-// Contains the additional parameters to use for the connection.
 type UpdateConnectionAuthRequestParameters struct {
-	// Contains the API key authorization parameters to use to update the connection.
-	APIKeyAuthParameters *UpdateConnectionAPIKeyAuthRequestParameters `json:"apiKeyAuthParameters,omitempty"`
-	// The Basic authorization parameters for the connection.
-	BasicAuthParameters *UpdateConnectionBasicAuthRequestParameters `json:"basicAuthParameters,omitempty"`
-	// The parameters for EventBridge to use when invoking the resource endpoint.
-	ConnectivityParameters *ConnectivityResourceParameters `json:"connectivityParameters,omitempty"`
-	// Any additional parameters for the connection.
-	InvocationHTTPParameters *ConnectionHTTPParameters `json:"invocationHTTPParameters,omitempty"`
-	// The OAuth request parameters to use for the connection.
-	OAuthParameters *UpdateConnectionOAuthRequestParameters `json:"oAuthParameters,omitempty"`
+	APIKeyAuthParameters     *UpdateConnectionAPIKeyAuthRequestParameters `json:"apiKeyAuthParameters,omitempty"`
+	BasicAuthParameters      *UpdateConnectionBasicAuthRequestParameters  `json:"basicAuthParameters,omitempty"`
+	ConnectivityParameters   *ConnectivityResourceParameters              `json:"connectivityParameters,omitempty"`
+	InvocationHTTPParameters *ConnectionHTTPParameters                    `json:"invocationHTTPParameters,omitempty"`
+	OAuthParameters          *UpdateConnectionOAuthRequestParameters      `json:"oAuthParameters,omitempty"`
 }
 
-// The Basic authorization parameters for the connection.
 type UpdateConnectionBasicAuthRequestParameters struct {
 	Password *string `json:"password,omitempty"`
 	Username *string `json:"username,omitempty"`
 }
 
-// The OAuth authorization parameters to use for the connection.
 type UpdateConnectionOAuthClientRequestParameters struct {
 	ClientID     *string `json:"clientID,omitempty"`
 	ClientSecret *string `json:"clientSecret,omitempty"`
 }
 
-// The OAuth request parameters to use for the connection.
 type UpdateConnectionOAuthRequestParameters struct {
-	AuthorizationEndpoint *string `json:"authorizationEndpoint,omitempty"`
-	// The OAuth authorization parameters to use for the connection.
-	ClientParameters *UpdateConnectionOAuthClientRequestParameters `json:"clientParameters,omitempty"`
-	HTTPMethod       *string                                       `json:"httpMethod,omitempty"`
-	// Any additional parameters for the connection.
-	OAuthHTTPParameters *ConnectionHTTPParameters `json:"oAuthHTTPParameters,omitempty"`
+	AuthorizationEndpoint *string                                       `json:"authorizationEndpoint,omitempty"`
+	ClientParameters      *UpdateConnectionOAuthClientRequestParameters `json:"clientParameters,omitempty"`
+	HTTPMethod            *string                                       `json:"httpMethod,omitempty"`
+	OAuthHTTPParameters   *ConnectionHTTPParameters                     `json:"oAuthHTTPParameters,omitempty"`
 }

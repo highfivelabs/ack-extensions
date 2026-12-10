@@ -1,132 +1,167 @@
 {
-  "typeName" : "AWS::BcmPricingCalculator::BillScenario",
-  "description" : "Resource Type definition for AWS::BcmPricingCalculator::BillScenario",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-bcm-pricing-calculator",
-  "definitions" : {
-    "BillInterval" : {
-      "type" : "object",
-      "properties" : {
-        "Start" : {
-          "type" : "string",
-          "format" : "date-time"
+  "additionalIdentifiers": [
+    [
+      "/properties/Id"
+    ]
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "BillInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "End": {
+          "format": "date-time",
+          "type": "string"
         },
-        "End" : {
-          "type" : "string",
-          "format" : "date-time"
+        "Start": {
+          "format": "date-time",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "BillScenarioStatus" : {
-      "type" : "string",
-      "enum" : [ "READY", "LOCKED", "FAILED" ]
+    "BillScenarioStatus": {
+      "enum": [
+        "READY",
+        "LOCKED",
+        "FAILED"
+      ],
+      "type": "string"
     },
-    "GroupSharingPreference" : {
-      "type" : "string",
-      "enum" : [ "OPEN", "PRIORITIZED", "RESTRICTED" ]
+    "GroupSharingPreference": {
+      "enum": [
+        "OPEN",
+        "PRIORITIZED",
+        "RESTRICTED"
+      ],
+      "type": "string"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the bill scenario.",
-      "pattern" : "^arn:aws[-a-z]*:bcm-pricing-calculator::[0-9]{12}:bill-scenario/[a-f0-9-]+$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "bcm-pricing-calculator:CreateBillScenario",
+        "bcm-pricing-calculator:UpdateBillScenario",
+        "bcm-pricing-calculator:GetBillScenario",
+        "bcm-pricing-calculator:TagResource"
+      ]
     },
-    "Id" : {
-      "type" : "string",
-      "description" : "The unique identifier of the bill scenario"
+    "delete": {
+      "permissions": [
+        "bcm-pricing-calculator:DeleteBillScenario",
+        "bcm-pricing-calculator:GetBillScenario"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the bill scenario",
-      "minLength" : 1,
-      "maxLength" : 64
+    "list": {
+      "permissions": [
+        "bcm-pricing-calculator:ListBillScenarios"
+      ]
     },
-    "BillInterval" : {
-      "$ref" : "#/definitions/BillInterval",
-      "description" : "The time period covered by the bill scenario"
+    "read": {
+      "permissions": [
+        "bcm-pricing-calculator:GetBillScenario",
+        "bcm-pricing-calculator:ListTagsForResource"
+      ]
     },
-    "Status" : {
-      "$ref" : "#/definitions/BillScenarioStatus",
-      "description" : "The status of the bill scenario"
+    "update": {
+      "permissions": [
+        "bcm-pricing-calculator:UpdateBillScenario",
+        "bcm-pricing-calculator:GetBillScenario",
+        "bcm-pricing-calculator:TagResource",
+        "bcm-pricing-calculator:UntagResource",
+        "bcm-pricing-calculator:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "^arn:aws[-a-z]*:bcm-pricing-calculator::[0-9]{12}:bill-scenario/[a-f0-9-]+$",
+      "type": "string"
     },
-    "CreatedAt" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The timestamp when the bill scenario was created"
+    "BillInterval": {
+      "$ref": "#/definitions/BillInterval"
     },
-    "ExpiresAt" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The timestamp when the bill scenario expires"
+    "CostCategoryGroupSharingPreferenceArn": {
+      "pattern": "^arn:aws[a-z-]*:ce::[0-9]{12}:costcategory/[a-f0-9-]{36}$",
+      "type": "string"
     },
-    "FailureMessage" : {
-      "type" : "string",
-      "description" : "The failure message if the bill scenario failed"
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
     },
-    "CostCategoryGroupSharingPreferenceArn" : {
-      "type" : "string",
-      "description" : "The ARN of the cost category group sharing preference",
-      "pattern" : "^arn:aws[a-z-]*:ce::[0-9]{12}:costcategory/[a-f0-9-]{36}$"
+    "ExpiresAt": {
+      "format": "date-time",
+      "type": "string"
     },
-    "GroupSharingPreference" : {
-      "$ref" : "#/definitions/GroupSharingPreference",
-      "description" : "The group sharing preference for the bill scenario"
+    "FailureMessage": {
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "An array of key-value pairs to apply to this resource",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "GroupSharingPreference": {
+      "$ref": "#/definitions/GroupSharingPreference"
+    },
+    "Id": {
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Status": {
+      "$ref": "#/definitions/BillScenarioStatus"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "maxItems" : 200,
-      "insertionOrder" : false
+      "maxItems": 200,
+      "type": "array"
     }
   },
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Id", "/properties/BillInterval", "/properties/Status", "/properties/CreatedAt", "/properties/FailureMessage" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/Id" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "bcm-pricing-calculator:TagResource", "bcm-pricing-calculator:UntagResource", "bcm-pricing-calculator:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Id",
+    "/properties/BillInterval",
+    "/properties/Status",
+    "/properties/CreatedAt",
+    "/properties/FailureMessage"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-bcm-pricing-calculator",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "bcm-pricing-calculator:TagResource",
+      "bcm-pricing-calculator:UntagResource",
+      "bcm-pricing-calculator:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "bcm-pricing-calculator:CreateBillScenario", "bcm-pricing-calculator:UpdateBillScenario", "bcm-pricing-calculator:GetBillScenario", "bcm-pricing-calculator:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "bcm-pricing-calculator:GetBillScenario", "bcm-pricing-calculator:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "bcm-pricing-calculator:UpdateBillScenario", "bcm-pricing-calculator:GetBillScenario", "bcm-pricing-calculator:TagResource", "bcm-pricing-calculator:UntagResource", "bcm-pricing-calculator:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "bcm-pricing-calculator:DeleteBillScenario", "bcm-pricing-calculator:GetBillScenario" ]
-    },
-    "list" : {
-      "permissions" : [ "bcm-pricing-calculator:ListBillScenarios" ]
-    }
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::BcmPricingCalculator::BillScenario"
 }

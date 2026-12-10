@@ -49,17 +49,10 @@ spec:
           spec:
             properties:
               filter:
-                description: A structure that describes the IP address filter to create,
-                  which consists of a name, an IP address range, and whether to allow
-                  or block mail from it.
                 properties:
                   ipFilter:
-                    description: A structure that provides the IP addresses to block
-                      or allow, and whether to block or allow incoming mail from them.
                     properties:
                       cidr:
-                        description: A single IP address or a range of IP addresses
-                          to block or allow, specified in CIDR notation.
                         type: string
                         x-kubernetes-validations:
                         - message: 'filter.ipFilter.cidr is create-only (CloudFormation
@@ -67,8 +60,6 @@ spec:
                             is made'
                           rule: self == oldSelf
                       policy:
-                        description: Indicates whether to block or allow incoming
-                          mail from the specified IP addresses.
                         type: string
                         x-kubernetes-validations:
                         - message: 'filter.ipFilter.policy is create-only (CloudFormation
@@ -92,7 +83,6 @@ spec:
                         the resource is made'
                       rule: has(self.policy) == has(oldSelf.policy)
                   name:
-                    description: The name of the IP address filter.
                     type: string
                     x-kubernetes-validations:
                     - message: 'filter.name is create-only (CloudFormation createOnlyProperties):

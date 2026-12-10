@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               amazonSideAsn:
-                description: The Amazon-side ASN of the Route Server.
                 maximum: 4294967294
                 minimum: 1
                 type: integer
@@ -57,39 +56,24 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               persistRoutes:
-                description: Whether to enable persistent routes
                 enum:
                 - enable
                 - disable
                 type: string
               persistRoutesDuration:
-                description: The duration of persistent routes in minutes
                 maximum: 5
                 minimum: 0
                 type: integer
               snsNotificationsEnabled:
-                description: Whether to enable SNS notifications
                 type: boolean
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -122,7 +106,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the Route Server.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -176,7 +159,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The ID of the Route Server.
                 type: string
             type: object
         required:

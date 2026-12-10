@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               applicationIdentifier:
-                description: The application name or ID used to create the experiment
-                  run.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -59,12 +57,9 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: Description of the experiment run.
                 maxLength: 1024
                 type: string
               experimentDefinitionIdentifier:
-                description: The experiment definition name or ID used to create the
-                  experiment run.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -74,21 +69,17 @@ spec:
                     made'
                   rule: self == oldSelf
               exposurePercentage:
-                description: Percentage of traffic exposed to the experiment (0-100).
                 maximum: 100
                 minimum: 0
                 type: number
               tags:
-                description: Tags to associate with the experiment run.
                 items:
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -98,13 +89,10 @@ spec:
                   type: object
                 type: array
               treatmentOverrides:
-                description: Treatment overrides for specific entities.
                 properties:
                   inline:
                     additionalProperties:
                       type: string
-                    description: Map of entity ID to treatment key (t1, t2, ..., or
-                      c for control).
                     type: object
                 type: object
             required:
@@ -137,7 +125,6 @@ spec:
                 - region
                 type: object
               applicationId:
-                description: The resolved application ID.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -191,19 +178,14 @@ spec:
                   type: object
                 type: array
               experimentDefinitionId:
-                description: The resolved experiment definition ID.
                 type: string
               run:
-                description: The run number (auto-assigned by the service).
                 type: string
               startedAt:
-                description: ISO-8601 timestamp when the run started.
                 type: string
               status:
-                description: Current status of the run.
                 type: string
               updatedAt:
-                description: ISO-8601 timestamp when the run was last updated.
                 type: string
             type: object
         required:

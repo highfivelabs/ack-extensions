@@ -1,94 +1,125 @@
 {
-  "typeName" : "AWS::SMSVOICE::VerifiedDestinationNumber",
-  "description" : "A destination phone number that has been registered for verification with AWS End User Messaging SMS. A newly created number is in PENDING status; it becomes VERIFIED only after the recipient supplies the one-time code out of band.",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key of the tag.",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^.+$"
+  "additionalIdentifiers": [
+    [
+      "/properties/VerifiedDestinationNumberId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/DestinationPhoneNumber"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^.+$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value of the tag.",
-          "maxLength" : 256,
-          "pattern" : "^.*$"
+        "Value": {
+          "maxLength": 256,
+          "pattern": "^.*$",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "VerifiedDestinationNumberArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) for the verified destination phone number."
+  "handlers": {
+    "create": {
+      "permissions": [
+        "sms-voice:CreateVerifiedDestinationNumber",
+        "sms-voice:TagResource"
+      ]
     },
-    "VerifiedDestinationNumberId" : {
-      "type" : "string",
-      "description" : "The unique identifier for the verified destination phone number."
+    "delete": {
+      "permissions": [
+        "sms-voice:DeleteVerifiedDestinationNumber"
+      ]
     },
-    "DestinationPhoneNumber" : {
-      "type" : "string",
-      "description" : "The verified destination phone number, in E.164 format.",
-      "minLength" : 1,
-      "maxLength" : 20,
-      "pattern" : "^\\+?[1-9][0-9]{1,18}$"
+    "list": {
+      "permissions": [
+        "sms-voice:DescribeVerifiedDestinationNumbers"
+      ]
     },
-    "Status" : {
-      "type" : "string",
-      "description" : "The status of the verified destination phone number. PENDING means the phone number has not been verified yet; VERIFIED means it is verified and can receive messages.",
-      "enum" : [ "PENDING", "VERIFIED", "UNSUPPORTED" ]
+    "read": {
+      "permissions": [
+        "sms-voice:DescribeVerifiedDestinationNumbers",
+        "sms-voice:ListTagsForResource"
+      ]
     },
-    "CreatedTimestamp" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The time when the verified destination phone number was created."
-    },
-    "Tags" : {
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "sms-voice:DescribeVerifiedDestinationNumbers",
+        "sms-voice:ListTagsForResource",
+        "sms-voice:TagResource",
+        "sms-voice:UntagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "DestinationPhoneNumber" ],
-  "readOnlyProperties" : [ "/properties/VerifiedDestinationNumberArn", "/properties/VerifiedDestinationNumberId", "/properties/Status", "/properties/CreatedTimestamp" ],
-  "createOnlyProperties" : [ "/properties/DestinationPhoneNumber" ],
-  "primaryIdentifier" : [ "/properties/VerifiedDestinationNumberArn" ],
-  "additionalIdentifiers" : [ [ "/properties/VerifiedDestinationNumberId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "sms-voice:TagResource", "sms-voice:UntagResource", "sms-voice:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "sms-voice:CreateVerifiedDestinationNumber", "sms-voice:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/VerifiedDestinationNumberArn"
+  ],
+  "properties": {
+    "CreatedTimestamp": {
+      "format": "date-time",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "sms-voice:DescribeVerifiedDestinationNumbers", "sms-voice:ListTagsForResource" ]
+    "DestinationPhoneNumber": {
+      "maxLength": 20,
+      "minLength": 1,
+      "pattern": "^\\+?[1-9][0-9]{1,18}$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "sms-voice:DescribeVerifiedDestinationNumbers", "sms-voice:ListTagsForResource", "sms-voice:TagResource", "sms-voice:UntagResource" ]
+    "Status": {
+      "enum": [
+        "PENDING",
+        "VERIFIED",
+        "UNSUPPORTED"
+      ],
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "sms-voice:DeleteVerifiedDestinationNumber" ]
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     },
-    "list" : {
-      "permissions" : [ "sms-voice:DescribeVerifiedDestinationNumbers" ]
+    "VerifiedDestinationNumberArn": {
+      "type": "string"
+    },
+    "VerifiedDestinationNumberId": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/VerifiedDestinationNumberArn",
+    "/properties/VerifiedDestinationNumberId",
+    "/properties/Status",
+    "/properties/CreatedTimestamp"
+  ],
+  "required": [
+    "DestinationPhoneNumber"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "sms-voice:TagResource",
+      "sms-voice:UntagResource",
+      "sms-voice:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::SMSVOICE::VerifiedDestinationNumber"
 }

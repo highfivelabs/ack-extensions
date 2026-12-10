@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               gatewayId:
-                description: The ID of the gateway.
                 type: string
                 x-kubernetes-validations:
                 - message: 'gatewayId is create-only (CloudFormation createOnlyProperties):
@@ -76,7 +75,6 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               routeTableId:
-                description: The ID of the route table.
                 type: string
               routeTableRef:
                 description: 'A reference to a RouteTable (ec2.services.k8s.aws) whose
@@ -127,7 +125,6 @@ spec:
                 - region
                 type: object
               associationId:
-                description: The route table association ID.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

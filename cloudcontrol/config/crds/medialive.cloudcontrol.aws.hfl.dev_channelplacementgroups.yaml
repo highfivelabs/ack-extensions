@@ -49,24 +49,19 @@ spec:
           spec:
             properties:
               clusterId:
-                description: The ID of the cluster the node is on.
                 type: string
                 x-kubernetes-validations:
                 - message: 'clusterId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the channel placement group.
                 type: string
               nodes:
-                description: List of nodes added to the channel placement group
                 items:
                   type: string
                 type: array
               tags:
-                description: A collection of key-value pairs.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       type: string
@@ -96,10 +91,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the channel placement group.
                 type: string
               channels:
-                description: List of channel IDs added to the channel placement group.
                 items:
                   type: string
                 type: array
@@ -155,10 +148,8 @@ spec:
                   type: object
                 type: array
               id:
-                description: Unique internal identifier.
                 type: string
               state:
-                description: The current state of the ChannelPlacementGroupState
                 type: string
             type: object
         required:

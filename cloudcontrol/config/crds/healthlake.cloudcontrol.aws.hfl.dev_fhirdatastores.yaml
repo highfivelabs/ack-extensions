@@ -49,11 +49,8 @@ spec:
           spec:
             properties:
               analyticsConfiguration:
-                description: The analytics configuration for the Data Store. Omitted
-                  when the Data Store can't carry analytics.
                 properties:
                   status:
-                    description: The analytics status for the Data Store.
                     enum:
                     - ENABLED
                     - PAUSED
@@ -62,12 +59,10 @@ spec:
                 - status
                 type: object
               datastoreName:
-                description: The user-generated name for the Data Store.
                 maxLength: 256
                 minLength: 1
                 type: string
               datastoreTypeVersion:
-                description: The FHIR version. Only R4 version data is supported.
                 enum:
                 - R4
                 type: string
@@ -76,41 +71,27 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               identityProviderConfiguration:
-                description: The identity provider configuration for the datastore
                 properties:
                   authorizationStrategy:
-                    description: Type of Authorization Strategy. The two types of
-                      supported Authorization strategies are SMART_ON_FHIR_V1 and
-                      AWS_AUTH.
                     enum:
                     - SMART_ON_FHIR_V1
                     - AWS_AUTH
                     - SMART_ON_FHIR
                     type: string
                   fineGrainedAuthorizationEnabled:
-                    description: Flag to indicate if fine-grained authorization will
-                      be enabled for the datastore
                     type: boolean
                   idpLambdaArn:
-                    description: The Amazon Resource Name (ARN) of the Lambda function
-                      that will be used to decode the access token created by the
-                      authorization server.
                     maxLength: 256
                     minLength: 49
                     type: string
                   metadata:
-                    description: The JSON metadata elements for identity provider
-                      configuration.
                     type: string
                 required:
                 - authorizationStrategy
                 type: object
               nlpConfiguration:
-                description: The natural language processing (NLP) configuration for
-                  the Data Store.
                 properties:
                   status:
-                    description: The NLP status for the Data Store.
                     enum:
                     - ENABLED
                     - DISABLED
@@ -119,12 +100,8 @@ spec:
                 - status
                 type: object
               preloadDataConfig:
-                description: The preloaded data configuration for the Data Store.
-                  Only data preloaded from Synthea is supported.
                 properties:
                   preloadDataType:
-                    description: The type of preloaded data. Only Synthea preloaded
-                      data is supported.
                     enum:
                     - SYNTHEA
                     type: string
@@ -136,11 +113,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               profileConfiguration:
-                description: The profile configuration for the Data Store.
                 properties:
                   defaultProfiles:
-                    description: The FHIR profiles the Data Store validates resources
-                      against by default, for example us-core-3.1.1.
                     items:
                       type: string
                     type: array
@@ -148,25 +122,15 @@ spec:
                 - defaultProfiles
                 type: object
               sseConfiguration:
-                description: The server-side encryption key configuration for a customer
-                  provided encryption key.
                 properties:
                   kmsEncryptionConfig:
-                    description: The customer-managed-key (CMK) used when creating
-                      a Data Store. If a customer owned key is not specified, an AWS
-                      owned key will be used for encryption.
                     properties:
                       cmkType:
-                        description: The type of customer-managed-key (CMK) used for
-                          encryption. The two types of supported CMKs are customer
-                          owned CMKs and AWS owned CMKs.
                         enum:
                         - CUSTOMER_MANAGED_KMS_KEY
                         - AWS_OWNED_KMS_KEY
                         type: string
                       kmsKeyId:
-                        description: The KMS encryption key id/alias used to encrypt
-                          the Data Store contents at rest.
                         maxLength: 400
                         minLength: 1
                         type: string
@@ -182,17 +146,12 @@ spec:
                   rule: self == oldSelf
               tags:
                 items:
-                  description: A key-value pair. A tag consists of a tag key and a
-                    tag value. Tag keys and tag values are both required, but tag
-                    values can be empty (null) strings.
                   properties:
                     key:
-                      description: The key of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -282,29 +241,19 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time that a Data Store was created.
                 properties:
                   nanos:
-                    description: Nanoseconds.
                     type: integer
                   seconds:
-                    description: Seconds since epoch.
                     type: string
                 type: object
               datastoreArn:
-                description: The Amazon Resource Name used in the creation of the
-                  Data Store.
                 type: string
               datastoreEndpoint:
-                description: The AWS endpoint for the Data Store. Each Data Store
-                  will have it's own endpoint with Data Store ID in the endpoint URL.
                 type: string
               datastoreId:
-                description: The AWS-generated ID number for the Data Store.
                 type: string
               datastoreStatus:
-                description: The status of the Data Store. Possible statuses are 'CREATING',
-                  'ACTIVE', 'UPDATING', 'UPDATE_FAILED', 'DELETING', or 'DELETED'.
                 type: string
             type: object
         required:

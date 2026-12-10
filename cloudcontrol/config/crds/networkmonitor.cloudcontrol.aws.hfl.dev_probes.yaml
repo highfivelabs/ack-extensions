@@ -48,19 +48,14 @@ spec:
           spec:
             properties:
               destination:
-                description: The literal IPv4 or IPv6 address the probe sends traffic
-                  to. The service rejects a domain name and a CIDR block.
                 maxLength: 255
                 minLength: 1
                 type: string
               destinationPort:
-                description: The port the probe sends traffic to. Applies to the TCP
-                  protocol only.
                 maximum: 65536
                 minimum: 0
                 type: integer
               monitorName:
-                description: The name of the monitor the probe belongs to.
                 maxLength: 200
                 minLength: 1
                 type: string
@@ -69,18 +64,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               packetSize:
-                description: The size, in bytes, of the packets the probe sends.
                 maximum: 8500
                 minimum: 56
                 type: integer
               protocol:
-                description: The protocol the probe uses.
                 enum:
                 - TCP
                 - ICMP
                 type: string
               sourceArn:
-                description: The ARN of the subnet the probe sends traffic from.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -109,7 +101,6 @@ spec:
                     after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags for the probe.
                 items:
                   properties:
                     key:
@@ -162,8 +153,6 @@ spec:
                 - region
                 type: object
               addressFamily:
-                description: The IP address family the probe uses, computed by the
-                  service from the source and destination.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -217,22 +206,16 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time and date when the probe was created.
                 type: string
               modifiedAt:
-                description: The time and date when the probe was last modified.
                 type: string
               probeArn:
-                description: The ARN of the probe.
                 type: string
               probeId:
-                description: The ID of the probe.
                 type: string
               state:
-                description: The state of the probe.
                 type: string
               vpcId:
-                description: The ID of the VPC containing the probe's source subnet.
                 type: string
             type: object
         required:

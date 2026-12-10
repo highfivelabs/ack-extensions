@@ -48,18 +48,13 @@ spec:
           spec:
             properties:
               locations:
-                description: A complex type that contains information about the list
-                  of CIDR locations.
                 items:
                   properties:
                     cidrList:
-                      description: A list of CIDR blocks.
                       items:
                         type: string
                       type: array
                     locationName:
-                      description: The name of the location that is associated with
-                        the CIDR collection.
                       maxLength: 16
                       minLength: 1
                       type: string
@@ -69,7 +64,6 @@ spec:
                   type: object
                 type: array
               name:
-                description: A unique name for the CIDR collection.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -101,8 +95,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon resource name (ARN) to uniquely identify the
-                  AWS resource.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -156,7 +148,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: UUID of the CIDR collection.
                 type: string
             type: object
         required:

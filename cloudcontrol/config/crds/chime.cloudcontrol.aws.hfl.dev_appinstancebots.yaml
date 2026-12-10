@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               appInstanceArn:
-                description: The ARN of the AppInstance.
                 maxLength: 1600
                 minLength: 5
                 type: string
@@ -58,17 +57,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               configuration:
-                description: A structure that contains configuration data.
                 properties:
                   lex:
-                    description: The configuration for an Amazon Lex V2 bot.
                     properties:
                       invokedBy:
-                        description: Specifies the type of message that triggers a
-                          bot.
                         properties:
                           standardMessages:
-                            description: Sets standard messages as the bot trigger.
                             enum:
                             - AUTO
                             - ALL
@@ -76,7 +70,6 @@ spec:
                             - NONE
                             type: string
                           targetedMessages:
-                            description: Sets targeted messages as the bot trigger.
                             enum:
                             - ALL
                             - NONE
@@ -86,23 +79,16 @@ spec:
                         - targetedMessages
                         type: object
                       lexBotAliasArn:
-                        description: The ARN of the Amazon Lex V2 bot's alias.
                         maxLength: 2048
                         minLength: 15
                         type: string
                       localeId:
-                        description: Identifies the Amazon Lex V2 bot's language and
-                          locale.
                         type: string
                       respondsTo:
-                        description: Determines whether the Amazon Lex V2 bot responds
-                          to all standard messages. Control messages are not supported.
                         enum:
                         - STANDARD_MESSAGES
                         type: string
                       welcomeIntent:
-                        description: The name of the welcome intent configured in
-                          the Amazon Lex V2 bot.
                         maxLength: 100
                         minLength: 1
                         type: string
@@ -114,27 +100,21 @@ spec:
                 - lex
                 type: object
               metadata:
-                description: The metadata of the AppInstanceBot.
                 maxLength: 1024
                 minLength: 0
                 type: string
               name:
-                description: The name of the AppInstanceBot.
                 maxLength: 256
                 minLength: 0
                 type: string
               tags:
-                description: The tags assigned to the AppInstanceBot.
                 items:
-                  description: A tag object containing a key-value pair.
                   properties:
                     key:
-                      description: The key in a tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value in a tag.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -168,7 +148,6 @@ spec:
                 - region
                 type: object
               appInstanceBotArn:
-                description: The ARN of the AppInstanceBot.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -222,12 +201,8 @@ spec:
                   type: object
                 type: array
               createdTimestamp:
-                description: The time at which the AppInstanceBot was created, as
-                  an ISO 8601 timestamp.
                 type: string
               lastUpdatedTimestamp:
-                description: The time at which the AppInstanceBot was last updated,
-                  as an ISO 8601 timestamp.
                 type: string
             type: object
         required:

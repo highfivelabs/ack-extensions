@@ -64,7 +64,6 @@ spec:
                   capacityTags:
                     additionalProperties:
                       type: string
-                    description: Capacity-level tags for compute environments.
                     type: object
                   desiredvCpus:
                     type: integer
@@ -249,7 +248,6 @@ spec:
                   tags:
                     additionalProperties:
                       type: string
-                    description: A key-value pair to associate with a resource.
                     type: object
                   type:
                     type: string
@@ -269,15 +267,6 @@ spec:
               ecsSettings:
                 properties:
                   containerInsights:
-                    description: The CloudWatch Container Insights setting applied
-                      to the Amazon ECS cluster that backs this compute environment.
-                      After you set this property, you can't revert it to the default
-                      (unset) state in which the setting is managed outside of AWS
-                      Batch. If you remove this property after previously setting
-                      it, AWS Batch treats the omission as DISABLED, because the underlying
-                      API has no way to unset the value. Because of this, if a stack
-                      rollback would return this property to its previous unset state,
-                      AWS Batch sets it to DISABLED instead.
                     enum:
                     - ENABLED
                     - ENHANCED
@@ -287,14 +276,8 @@ spec:
               eksConfiguration:
                 properties:
                   accessEntry:
-                    description: The EKS access entry configuration for the compute
-                      environment. Controls whether AWS Batch manages the EKS access
-                      entry for the compute environment's service role, or inherits
-                      it from the cluster.
                     properties:
                       desiredState:
-                        description: The desired state of the EKS access entry managed
-                          by AWS Batch. When omitted, AWS Batch applies INHERIT_FROM_CLUSTER.
                         enum:
                         - ENABLED
                         - DISABLED
@@ -353,7 +336,6 @@ spec:
               tags:
                 additionalProperties:
                   type: string
-                description: A key-value pair to associate with a resource.
                 type: object
                 x-kubernetes-validations:
                 - message: 'tags is create-only (CloudFormation createOnlyProperties):

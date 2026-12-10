@@ -49,16 +49,9 @@ spec:
           spec:
             properties:
               mediaTailorPlaybackConfigurations:
-                description: List of integration configurations with MediaTailor resources.
-                  The first item in the list is the default playback configuration
-                  used for the ad configuration.
                 items:
-                  description: Object specifying a configuration for integration with
-                    an AWS Elemental MediaTailor (EMT).
                   properties:
                     playbackConfigurationArn:
-                      description: ARN of the customer-created EMT PlaybackConfiguration
-                        resource in the same region and account.
                       maxLength: 128
                       minLength: 0
                       type: string
@@ -67,39 +60,29 @@ spec:
                 minItems: 1
                 type: array
               name:
-                description: Ad configuration name. The value does not need to be
-                  unique.
                 maxLength: 128
                 minLength: 0
                 type: string
               postRollConfiguration:
-                description: Configuration for the post-roll ad break to use for this
-                  ad configuration.
                 properties:
                   durationSeconds:
-                    description: Duration of the post-roll ad break, in seconds.
                     maximum: 300
                     minimum: 1
                     type: integer
                   enabled:
-                    description: Whether the post-roll ad configuration is enabled.
                     type: boolean
                 required:
                 - durationSeconds
                 - enabled
                 type: object
               tags:
-                description: Tags attached to the resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -129,7 +112,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Ad configuration ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               device:
-                description: The device name for the volume attachment
                 maxLength: 32
                 type: string
                 x-kubernetes-validations:
@@ -57,20 +56,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               disassociateMode:
-                description: Mode to use when disassociating the volume
                 enum:
                 - FORCE
                 - NO_FORCE
                 type: string
               volumeId:
-                description: ID of the volume to attach to the workspace instance
                 type: string
                 x-kubernetes-validations:
                 - message: 'volumeId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               workspaceInstanceId:
-                description: ID of the workspace instance to associate with the volume
                 type: string
                 x-kubernetes-validations:
                 - message: 'workspaceInstanceId is create-only (CloudFormation createOnlyProperties):

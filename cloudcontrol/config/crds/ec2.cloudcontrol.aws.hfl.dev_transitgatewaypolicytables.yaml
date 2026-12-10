@@ -61,7 +61,6 @@ spec:
                   type: object
                 type: array
               transitGatewayId:
-                description: The Id of transit gateway
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayId is create-only (CloudFormation createOnlyProperties):
@@ -167,13 +166,10 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: Creation time of the transit gateway policy table
                 type: string
               state:
-                description: State of the transit gateway policy table
                 type: string
               transitGatewayPolicyTableId:
-                description: The Id of transit gateway policy table.
                 type: string
             type: object
         required:

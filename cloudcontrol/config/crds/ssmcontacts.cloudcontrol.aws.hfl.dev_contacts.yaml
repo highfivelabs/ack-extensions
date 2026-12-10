@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               alias:
-                description: Alias of the contact. String value with 20 to 256 characters.
-                  Only alphabetical, numeric characters, dash, or underscore allowed.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -58,63 +56,36 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               displayName:
-                description: Name of the contact. String value with 3 to 256 characters.
-                  Only alphabetical, space, numeric characters, dash, or underscore
-                  allowed.
                 maxLength: 255
                 minLength: 1
                 type: string
               plan:
-                description: The stages that an escalation plan or engagement plan
-                  engages contacts and contact methods in.
                 items:
-                  description: A set amount of time that an escalation plan or engagement
-                    plan engages the specified contacts or contact methods.
                   properties:
                     durationInMinutes:
-                      description: The time to wait until beginning the next stage.
                       type: integer
                     rotationIds:
-                      description: List of Rotation Ids to associate with Contact
                       items:
                         type: string
                       type: array
                     targets:
-                      description: The contacts or contact methods that the escalation
-                        plan or engagement plan is engaging.
                       items:
-                        description: The contacts or contact methods that the escalation
-                          plan or engagement plan is engaging.
                         properties:
                           channelTargetInfo:
-                            description: Information about the contact channel that
-                              SSM Incident Manager uses to engage the contact.
                             properties:
                               channelId:
-                                description: The Amazon Resource Name (ARN) of the
-                                  contact channel.
                                 type: string
                               retryIntervalInMinutes:
-                                description: The number of minutes to wait to retry
-                                  sending engagement in the case the engagement initially
-                                  fails.
                                 type: integer
                             required:
                             - channelId
                             - retryIntervalInMinutes
                             type: object
                           contactTargetInfo:
-                            description: The contact that SSM Incident Manager is
-                              engaging during an incident.
                             properties:
                               contactId:
-                                description: The Amazon Resource Name (ARN) of the
-                                  contact.
                                 type: string
                               isEssential:
-                                description: A Boolean value determining if the contact's
-                                  acknowledgement stops the progress of stages in
-                                  the plan.
                                 type: boolean
                             required:
                             - contactId
@@ -126,15 +97,12 @@ spec:
                 type: array
               tags:
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -144,8 +112,6 @@ spec:
                   type: object
                 type: array
               type:
-                description: 'Contact type, which specify type of contact. Currently
-                  supported values: “PERSONAL”, “SHARED”, “OTHER“.'
                 enum:
                 - PERSONAL
                 - ESCALATION
@@ -184,7 +150,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the contact.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

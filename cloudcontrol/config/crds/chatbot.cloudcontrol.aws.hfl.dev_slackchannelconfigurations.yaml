@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               configurationName:
-                description: The name of the configuration
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -58,34 +57,22 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               customizationResourceArns:
-                description: ARNs of Custom Actions to associate with notifications
-                  in the provided chat channel.
                 items:
                   type: string
                 type: array
               guardrailPolicies:
-                description: The list of IAM policy ARNs that are applied as channel
-                  guardrails. The AWS managed 'AdministratorAccess' policy is applied
-                  as a default if this is not set.
                 items:
                   type: string
                 type: array
               iamRoleArn:
-                description: The ARN of the IAM role that defines the permissions
-                  for AWS Chatbot
                 type: string
               loggingLevel:
-                description: Specifies the logging level for this configuration:ERROR,INFO
-                  or NONE. This property affects the log entries pushed to Amazon
-                  CloudWatch logs
                 type: string
               slackChannelId:
-                description: The id of the Slack channel
                 maxLength: 256
                 minLength: 1
                 type: string
               slackWorkspaceId:
-                description: The id of the Slack workspace
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -94,13 +81,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               snsTopicArns:
-                description: ARNs of SNS topics which delivers notifications to AWS
-                  Chatbot, for example CloudWatch alarm notifications.
                 items:
                   type: string
                 type: array
               tags:
-                description: The tags to add to the configuration
                 items:
                   properties:
                     key:
@@ -117,7 +101,6 @@ spec:
                   type: object
                 type: array
               userRoleRequired:
-                description: Enables use of a user role requirement in your chat configuration
                 type: boolean
             required:
             - configurationName
@@ -149,7 +132,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Amazon Resource Name (ARN) of the configuration
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

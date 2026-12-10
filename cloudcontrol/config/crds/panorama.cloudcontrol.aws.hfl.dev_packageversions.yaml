@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               markLatest:
-                description: Whether to mark the new version as the latest version.
                 type: boolean
               ownerAccount:
                 maxLength: 12

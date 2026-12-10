@@ -86,7 +86,6 @@ spec:
                     type: string
                 type: object
               tags:
-                description: The tags to add to the policy store
                 items:
                   properties:
                     key:

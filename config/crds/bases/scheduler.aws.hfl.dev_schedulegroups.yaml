@@ -17,7 +17,6 @@ spec:
   - name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: ScheduleGroup is the Schema for the ScheduleGroups API
         properties:
           apiVersion:
             description: |-
@@ -37,21 +36,14 @@ spec:
           metadata:
             type: object
           spec:
-            description: ScheduleGroupSpec defines the desired state of ScheduleGroup.
             properties:
               name:
-                description: |-
-                  The name of the schedule group that you are creating.
-
-                  Regex Pattern: `^[0-9a-zA-Z-_.]+$`
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               tags:
-                description: The list of tags to associate with the schedule group.
                 items:
-                  description: Tag to associate with a schedule group.
                   properties:
                     key:
                       type: string
@@ -63,13 +55,13 @@ spec:
             - name
             type: object
           status:
-            description: ScheduleGroupStatus defines the observed state of ScheduleGroup
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -99,11 +91,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service

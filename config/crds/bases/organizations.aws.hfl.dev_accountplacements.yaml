@@ -17,7 +17,6 @@ spec:
   - name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: AccountPlacement is the Schema for the AccountPlacements API
         properties:
           apiVersion:
             description: |-
@@ -37,16 +36,8 @@ spec:
           metadata:
             type: object
           spec:
-            description: AccountPlacementSpec defines the desired state of AccountPlacement.
             properties:
               accountID:
-                description: |-
-                  The unique identifier (ID) of the account that you want to move.
-
-                  The regex pattern (http://wikipedia.org/wiki/regex) for an account ID string
-                  requires exactly 12 digits.
-
-                  Regex Pattern: `^\d{12}$`
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -69,22 +60,6 @@ spec:
                     type: object
                 type: object
               parentID:
-                description: |-
-                  The unique identifier (ID) of the root or organizational unit that you want
-                  to move the account to.
-
-                  The regex pattern (http://wikipedia.org/wiki/regex) for a parent ID string
-                  requires one of the following:
-
-                     * Root - A string that begins with "r-" followed by from 4 to 32 lowercase
-                     letters or digits.
-
-                     * Organizational unit (OU) - A string that begins with "ou-" followed
-                     by from 4 to 32 lowercase letters or digits (the ID of the root that the
-                     OU is in). This string is followed by a second "-" dash and from 8 to
-                     32 additional lowercase letters or digits.
-
-                  Regex Pattern: `^(r-[0-9a-z]{4,32})|(ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$`
                 type: string
               parentRef:
                 description: "AWSResourceReferenceWrapper provides a wrapper around
@@ -105,13 +80,13 @@ spec:
                 type: object
             type: object
           status:
-            description: AccountPlacementStatus defines the observed state of AccountPlacement
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -141,11 +116,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service

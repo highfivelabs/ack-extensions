@@ -1,66 +1,106 @@
 {
-  "typeName" : "AWS::ResourceExplorer2::Index",
-  "description" : "Definition of AWS::ResourceExplorer2::Index Resource Type",
-  "definitions" : {
-    "IndexType" : {
-      "type" : "string",
-      "enum" : [ "LOCAL", "AGGREGATOR" ]
+  "additionalProperties": false,
+  "definitions": {
+    "IndexState": {
+      "enum": [
+        "ACTIVE",
+        "CREATING",
+        "DELETING",
+        "DELETED",
+        "UPDATING"
+      ],
+      "type": "string"
     },
-    "TagMap" : {
-      "type" : "object",
-      "patternProperties" : {
-        ".+" : {
-          "type" : "string"
+    "IndexType": {
+      "enum": [
+        "LOCAL",
+        "AGGREGATOR"
+      ],
+      "type": "string"
+    },
+    "TagMap": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
-    },
-    "IndexState" : {
-      "type" : "string",
-      "enum" : [ "ACTIVE", "CREATING", "DELETING", "DELETED", "UPDATING" ]
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "resource-explorer-2:CreateIndex",
+        "resource-explorer-2:GetIndex",
+        "resource-explorer-2:TagResource",
+        "resource-explorer-2:UpdateIndexType",
+        "resource-explorer-2:DeleteIndex",
+        "iam:CreateServiceLinkedRole"
+      ]
     },
-    "Tags" : {
-      "$ref" : "#/definitions/TagMap"
+    "delete": {
+      "permissions": [
+        "resource-explorer-2:DeleteIndex",
+        "resource-explorer-2:GetIndex",
+        "resource-explorer-2:UntagResource"
+      ]
     },
-    "Type" : {
-      "$ref" : "#/definitions/IndexType"
+    "list": {
+      "permissions": [
+        "resource-explorer-2:ListIndexes"
+      ]
     },
-    "IndexState" : {
-      "$ref" : "#/definitions/IndexState"
+    "read": {
+      "permissions": [
+        "resource-explorer-2:GetIndex"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "resource-explorer-2:GetIndex",
+        "resource-explorer-2:UpdateIndexType",
+        "resource-explorer-2:TagResource",
+        "resource-explorer-2:UntagResource",
+        "resource-explorer-2:ListTagsForResource"
+      ]
     }
   },
-  "required" : [ "Type" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/IndexState" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "resource-explorer-2:CreateIndex", "resource-explorer-2:GetIndex", "resource-explorer-2:TagResource", "resource-explorer-2:UpdateIndexType", "resource-explorer-2:DeleteIndex", "iam:CreateServiceLinkedRole" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "resource-explorer-2:GetIndex", "resource-explorer-2:UpdateIndexType", "resource-explorer-2:TagResource", "resource-explorer-2:UntagResource", "resource-explorer-2:ListTagsForResource" ]
+    "IndexState": {
+      "$ref": "#/definitions/IndexState"
     },
-    "delete" : {
-      "permissions" : [ "resource-explorer-2:DeleteIndex", "resource-explorer-2:GetIndex", "resource-explorer-2:UntagResource" ]
+    "Tags": {
+      "$ref": "#/definitions/TagMap"
     },
-    "list" : {
-      "permissions" : [ "resource-explorer-2:ListIndexes" ]
-    },
-    "read" : {
-      "permissions" : [ "resource-explorer-2:GetIndex" ]
+    "Type": {
+      "$ref": "#/definitions/IndexType"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "cloudFormationSystemTags" : true,
-    "tagUpdatable" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "resource-explorer-2:ListTagsForResource", "resource-explorer-2:TagResource", "resource-explorer-2:UntagResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/IndexState"
+  ],
+  "required": [
+    "Type"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "resource-explorer-2:ListTagsForResource",
+      "resource-explorer-2:TagResource",
+      "resource-explorer-2:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "additionalProperties" : false
+  "typeName": "AWS::ResourceExplorer2::Index"
 }

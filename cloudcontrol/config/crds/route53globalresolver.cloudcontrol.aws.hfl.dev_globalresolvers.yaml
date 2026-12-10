@@ -74,9 +74,6 @@ spec:
                 minLength: 1
                 type: string
               regions:
-                description: The list of regions the Global Resolver exists in. Regions
-                  can be added or removed on update; the order of this list is not
-                  significant.
                 items:
                   maxLength: 32
                   minLength: 1

@@ -1,124 +1,156 @@
 {
-  "typeName" : "AWS::IVS::IngestConfiguration",
-  "description" : "Resource Type definition for AWS::IVS::IngestConfiguration",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/InsecureIngest",
+    "/properties/UserId",
+    "/properties/Name",
+    "/properties/IngestProtocol"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "description" : "IngestConfiguration ARN is automatically generated on creation and assigned as the unique identifier.",
-      "type" : "string",
-      "pattern" : "^arn:aws:ivs:[a-z0-9-]+:[0-9]+:ingest-configuration/[a-zA-Z0-9-]+$",
-      "minLength" : 1,
-      "maxLength" : 128
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ivs:CreateIngestConfiguration",
+        "ivs:TagResource"
+      ]
     },
-    "Name" : {
-      "description" : "IngestConfiguration",
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 128,
-      "pattern" : "^[a-zA-Z0-9-_]*$",
-      "default" : "-"
+    "delete": {
+      "permissions": [
+        "ivs:DeleteIngestConfiguration",
+        "ivs:UntagResource"
+      ]
     },
-    "StageArn" : {
-      "description" : "Stage ARN. A value other than an empty string indicates that stage is linked to IngestConfiguration. Default: \"\" (recording is disabled).",
-      "type" : "string",
-      "default" : "",
-      "pattern" : "^arn:aws:ivs:[a-z0-9-]+:[0-9]+:stage/[a-zA-Z0-9-]+$",
-      "minLength" : 0,
-      "maxLength" : 128
+    "list": {
+      "permissions": [
+        "ivs:ListIngestConfigurations",
+        "ivs:ListTagsForResource"
+      ]
     },
-    "ParticipantId" : {
-      "description" : "Participant Id is automatically generated on creation and assigned.",
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 64,
-      "pattern" : "^[a-zA-Z0-9-_]*$"
+    "read": {
+      "permissions": [
+        "ivs:GetIngestConfiguration",
+        "ivs:ListTagsForResource"
+      ]
     },
-    "IngestProtocol" : {
-      "description" : "Ingest Protocol.",
-      "type" : "string",
-      "enum" : [ "RTMP", "RTMPS" ],
-      "default" : "RTMPS"
-    },
-    "InsecureIngest" : {
-      "description" : "Whether ingest configuration allows insecure ingest.",
-      "type" : "boolean",
-      "default" : false
-    },
-    "State" : {
-      "description" : "State of IngestConfiguration which determines whether IngestConfiguration is in use or not.",
-      "type" : "string",
-      "enum" : [ "ACTIVE", "INACTIVE" ],
-      "default" : "INACTIVE"
-    },
-    "StreamKey" : {
-      "description" : "Stream-key value.",
-      "type" : "string"
-    },
-    "UserId" : {
-      "description" : "User defined indentifier for participant associated with IngestConfiguration.",
-      "type" : "string"
-    },
-    "Tags" : {
-      "description" : "A list of key-value pairs that contain metadata for the asset model.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "maxItems" : 50,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "ivs:GetIngestConfiguration",
+        "ivs:UpdateIngestConfiguration",
+        "ivs:TagResource",
+        "ivs:UntagResource",
+        "ivs:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ivs:TagResource", "ivs:UntagResource", "ivs:ListTagsForResource" ]
-  },
-  "createOnlyProperties" : [ "/properties/InsecureIngest", "/properties/UserId", "/properties/Name", "/properties/IngestProtocol" ],
-  "writeOnlyProperties" : [ "/properties/InsecureIngest" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/ParticipantId", "/properties/StreamKey", "/properties/State" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ivs:CreateIngestConfiguration", "ivs:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^arn:aws:ivs:[a-z0-9-]+:[0-9]+:ingest-configuration/[a-zA-Z0-9-]+$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "ivs:GetIngestConfiguration", "ivs:ListTagsForResource" ]
+    "IngestProtocol": {
+      "default": "RTMPS",
+      "enum": [
+        "RTMP",
+        "RTMPS"
+      ],
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "ivs:GetIngestConfiguration", "ivs:UpdateIngestConfiguration", "ivs:TagResource", "ivs:UntagResource", "ivs:ListTagsForResource" ]
+    "InsecureIngest": {
+      "default": false,
+      "type": "boolean"
     },
-    "delete" : {
-      "permissions" : [ "ivs:DeleteIngestConfiguration", "ivs:UntagResource" ]
+    "Name": {
+      "default": "-",
+      "maxLength": 128,
+      "minLength": 0,
+      "pattern": "^[a-zA-Z0-9-_]*$",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "ivs:ListIngestConfigurations", "ivs:ListTagsForResource" ]
+    "ParticipantId": {
+      "maxLength": 64,
+      "minLength": 0,
+      "pattern": "^[a-zA-Z0-9-_]*$",
+      "type": "string"
+    },
+    "StageArn": {
+      "default": "",
+      "maxLength": 128,
+      "minLength": 0,
+      "pattern": "^arn:aws:ivs:[a-z0-9-]+:[0-9]+:stage/[a-zA-Z0-9-]+$",
+      "type": "string"
+    },
+    "State": {
+      "default": "INACTIVE",
+      "enum": [
+        "ACTIVE",
+        "INACTIVE"
+      ],
+      "type": "string"
+    },
+    "StreamKey": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "UserId": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/ParticipantId",
+    "/properties/StreamKey",
+    "/properties/State"
+  ],
+  "required": [],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ivs:TagResource",
+      "ivs:UntagResource",
+      "ivs:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::IVS::IngestConfiguration",
+  "writeOnlyProperties": [
+    "/properties/InsecureIngest"
+  ]
 }

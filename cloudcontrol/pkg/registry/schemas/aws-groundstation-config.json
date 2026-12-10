@@ -1,355 +1,414 @@
 {
-  "typeName" : "AWS::GroundStation::Config",
-  "description" : "AWS Ground Station config resource type for CloudFormation.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ground-station.git",
-  "definitions" : {
-    "JsonString" : {
-      "type" : "string",
-      "pattern" : "^[{}\\[\\]:.,\"0-9A-z\\-_\\s]{1,8192}$"
-    },
-    "ConfigData" : {
-      "type" : "object",
-      "minProperties" : 1,
-      "maxProperties" : 1,
-      "properties" : {
-        "AntennaDownlinkConfig" : {
-          "$ref" : "#/definitions/AntennaDownlinkConfig"
-        },
-        "TrackingConfig" : {
-          "$ref" : "#/definitions/TrackingConfig"
-        },
-        "DataflowEndpointConfig" : {
-          "$ref" : "#/definitions/DataflowEndpointConfig"
-        },
-        "AntennaDownlinkDemodDecodeConfig" : {
-          "$ref" : "#/definitions/AntennaDownlinkDemodDecodeConfig"
-        },
-        "AntennaUplinkConfig" : {
-          "$ref" : "#/definitions/AntennaUplinkConfig"
-        },
-        "UplinkEchoConfig" : {
-          "$ref" : "#/definitions/UplinkEchoConfig"
-        },
-        "S3RecordingConfig" : {
-          "$ref" : "#/definitions/S3RecordingConfig"
-        },
-        "TelemetrySinkConfig" : {
-          "$ref" : "#/definitions/TelemetrySinkConfig"
+  "additionalProperties": false,
+  "definitions": {
+    "AntennaDownlinkConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "SpectrumConfig": {
+          "$ref": "#/definitions/SpectrumConfig"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "EirpUnits" : {
-      "type" : "string",
-      "enum" : [ "dBW" ]
-    },
-    "Eirp" : {
-      "type" : "object",
-      "properties" : {
-        "Value" : {
-          "type" : "number"
+    "AntennaDownlinkDemodDecodeConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "DecodeConfig": {
+          "$ref": "#/definitions/DecodeConfig"
         },
-        "Units" : {
-          "$ref" : "#/definitions/EirpUnits"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "FrequencyUnits" : {
-      "type" : "string",
-      "enum" : [ "GHz", "MHz", "kHz" ]
-    },
-    "BandwidthUnits" : {
-      "type" : "string",
-      "enum" : [ "GHz", "MHz", "kHz" ]
-    },
-    "FrequencyBandwidth" : {
-      "type" : "object",
-      "properties" : {
-        "Value" : {
-          "type" : "number"
+        "DemodulationConfig": {
+          "$ref": "#/definitions/DemodulationConfig"
         },
-        "Units" : {
-          "$ref" : "#/definitions/BandwidthUnits"
+        "SpectrumConfig": {
+          "$ref": "#/definitions/SpectrumConfig"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Frequency" : {
-      "type" : "object",
-      "properties" : {
-        "Value" : {
-          "type" : "number"
+    "AntennaUplinkConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "SpectrumConfig": {
+          "$ref": "#/definitions/UplinkSpectrumConfig"
         },
-        "Units" : {
-          "$ref" : "#/definitions/FrequencyUnits"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "Polarization" : {
-      "type" : "string",
-      "enum" : [ "LEFT_HAND", "RIGHT_HAND", "NONE" ]
-    },
-    "S3KeyPrefix" : {
-      "type" : "string",
-      "pattern" : "^([a-zA-Z0-9_\\-=/]|\\{satellite_id\\}|\\{config\\-name}|\\{s3\\-config-id}|\\{year\\}|\\{month\\}|\\{day\\}){1,900}$"
-    },
-    "BucketArn" : {
-      "type" : "string",
-      "pattern" : "^arn:aws[A-Za-z0-9-]{0,64}:s3:::[A-Za-z0-9-]{1,64}$"
-    },
-    "RoleArn" : {
-      "type" : "string",
-      "pattern" : "^arn:[^:\\n]+:iam::[^:\\n]+:role\\/.+$"
-    },
-    "KinesisDataStreamArn" : {
-      "type" : "string",
-      "pattern" : "^arn:[a-z0-9-.]{1,63}:kinesis:[-a-z0-9]{1,50}:[0-9]{12}:stream/[a-zA-Z0-9_.-]{1,128}$"
-    },
-    "UplinkSpectrumConfig" : {
-      "type" : "object",
-      "properties" : {
-        "CenterFrequency" : {
-          "$ref" : "#/definitions/Frequency"
+        "TargetEirp": {
+          "$ref": "#/definitions/Eirp"
         },
-        "Polarization" : {
-          "$ref" : "#/definitions/Polarization"
+        "TransmitDisabled": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SpectrumConfig" : {
-      "type" : "object",
-      "properties" : {
-        "CenterFrequency" : {
-          "$ref" : "#/definitions/Frequency"
+    "BandwidthUnits": {
+      "enum": [
+        "GHz",
+        "MHz",
+        "kHz"
+      ],
+      "type": "string"
+    },
+    "BucketArn": {
+      "pattern": "^arn:aws[A-Za-z0-9-]{0,64}:s3:::[A-Za-z0-9-]{1,64}$",
+      "type": "string"
+    },
+    "ConfigData": {
+      "additionalProperties": false,
+      "maxProperties": 1,
+      "minProperties": 1,
+      "properties": {
+        "AntennaDownlinkConfig": {
+          "$ref": "#/definitions/AntennaDownlinkConfig"
         },
-        "Bandwidth" : {
-          "$ref" : "#/definitions/FrequencyBandwidth"
+        "AntennaDownlinkDemodDecodeConfig": {
+          "$ref": "#/definitions/AntennaDownlinkDemodDecodeConfig"
         },
-        "Polarization" : {
-          "$ref" : "#/definitions/Polarization"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "AntennaDownlinkConfig" : {
-      "type" : "object",
-      "properties" : {
-        "SpectrumConfig" : {
-          "$ref" : "#/definitions/SpectrumConfig"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "TrackingConfig" : {
-      "type" : "object",
-      "properties" : {
-        "Autotrack" : {
-          "type" : "string",
-          "enum" : [ "REQUIRED", "PREFERRED", "REMOVED" ]
-        }
-      },
-      "additionalProperties" : false
-    },
-    "DataflowEndpointConfig" : {
-      "type" : "object",
-      "properties" : {
-        "DataflowEndpointName" : {
-          "type" : "string"
+        "AntennaUplinkConfig": {
+          "$ref": "#/definitions/AntennaUplinkConfig"
         },
-        "DataflowEndpointRegion" : {
-          "type" : "string"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "DemodulationConfig" : {
-      "type" : "object",
-      "properties" : {
-        "UnvalidatedJSON" : {
-          "$ref" : "#/definitions/JsonString"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "DecodeConfig" : {
-      "type" : "object",
-      "properties" : {
-        "UnvalidatedJSON" : {
-          "$ref" : "#/definitions/JsonString"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "AntennaDownlinkDemodDecodeConfig" : {
-      "type" : "object",
-      "properties" : {
-        "SpectrumConfig" : {
-          "$ref" : "#/definitions/SpectrumConfig"
+        "DataflowEndpointConfig": {
+          "$ref": "#/definitions/DataflowEndpointConfig"
         },
-        "DemodulationConfig" : {
-          "$ref" : "#/definitions/DemodulationConfig"
+        "S3RecordingConfig": {
+          "$ref": "#/definitions/S3RecordingConfig"
         },
-        "DecodeConfig" : {
-          "$ref" : "#/definitions/DecodeConfig"
+        "TelemetrySinkConfig": {
+          "$ref": "#/definitions/TelemetrySinkConfig"
+        },
+        "TrackingConfig": {
+          "$ref": "#/definitions/TrackingConfig"
+        },
+        "UplinkEchoConfig": {
+          "$ref": "#/definitions/UplinkEchoConfig"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "AntennaUplinkConfig" : {
-      "type" : "object",
-      "properties" : {
-        "SpectrumConfig" : {
-          "$ref" : "#/definitions/UplinkSpectrumConfig"
+    "DataflowEndpointConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "DataflowEndpointName": {
+          "type": "string"
         },
-        "TargetEirp" : {
-          "$ref" : "#/definitions/Eirp"
-        },
-        "TransmitDisabled" : {
-          "type" : "boolean"
+        "DataflowEndpointRegion": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "UplinkEchoConfig" : {
-      "type" : "object",
-      "properties" : {
-        "Enabled" : {
-          "type" : "boolean"
-        },
-        "AntennaUplinkConfigArn" : {
-          "type" : "string",
-          "pattern" : "^(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()$"
+    "DecodeConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "UnvalidatedJSON": {
+          "$ref": "#/definitions/JsonString"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "S3RecordingConfig" : {
-      "type" : "object",
-      "properties" : {
-        "BucketArn" : {
-          "$ref" : "#/definitions/BucketArn"
-        },
-        "RoleArn" : {
-          "$ref" : "#/definitions/RoleArn"
-        },
-        "Prefix" : {
-          "$ref" : "#/definitions/S3KeyPrefix"
+    "DemodulationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "UnvalidatedJSON": {
+          "$ref": "#/definitions/JsonString"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TelemetrySinkType" : {
-      "type" : "string",
-      "enum" : [ "KINESIS_DATA_STREAM" ]
-    },
-    "KinesisDataStreamData" : {
-      "type" : "object",
-      "properties" : {
-        "KinesisRoleArn" : {
-          "$ref" : "#/definitions/RoleArn"
+    "Eirp": {
+      "additionalProperties": false,
+      "properties": {
+        "Units": {
+          "$ref": "#/definitions/EirpUnits"
         },
-        "KinesisDataStreamArn" : {
-          "$ref" : "#/definitions/KinesisDataStreamArn"
+        "Value": {
+          "type": "number"
         }
       },
-      "required" : [ "KinesisRoleArn", "KinesisDataStreamArn" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TelemetrySinkData" : {
-      "type" : "object",
-      "oneOf" : [ {
-        "required" : [ "KinesisDataStreamData" ]
-      } ],
-      "properties" : {
-        "KinesisDataStreamData" : {
-          "$ref" : "#/definitions/KinesisDataStreamData"
-        }
-      },
-      "additionalProperties" : false
+    "EirpUnits": {
+      "enum": [
+        "dBW"
+      ],
+      "type": "string"
     },
-    "TelemetrySinkConfig" : {
-      "type" : "object",
-      "properties" : {
-        "TelemetrySinkType" : {
-          "$ref" : "#/definitions/TelemetrySinkType"
+    "Frequency": {
+      "additionalProperties": false,
+      "properties": {
+        "Units": {
+          "$ref": "#/definitions/FrequencyUnits"
         },
-        "TelemetrySinkData" : {
-          "$ref" : "#/definitions/TelemetrySinkData"
+        "Value": {
+          "type": "number"
         }
       },
-      "required" : [ "TelemetrySinkType", "TelemetrySinkData" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "pattern" : "^[ a-zA-Z0-9\\+\\-=._:/@]{1,128}$"
+    "FrequencyBandwidth": {
+      "additionalProperties": false,
+      "properties": {
+        "Units": {
+          "$ref": "#/definitions/BandwidthUnits"
         },
-        "Value" : {
-          "type" : "string",
-          "pattern" : "^[ a-zA-Z0-9\\+\\-=._:/@]{1,256}$"
+        "Value": {
+          "type": "number"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "FrequencyUnits": {
+      "enum": [
+        "GHz",
+        "MHz",
+        "kHz"
+      ],
+      "type": "string"
+    },
+    "JsonString": {
+      "pattern": "^[{}\\[\\]:.,\"0-9A-z\\-_\\s]{1,8192}$",
+      "type": "string"
+    },
+    "KinesisDataStreamArn": {
+      "pattern": "^arn:[a-z0-9-.]{1,63}:kinesis:[-a-z0-9]{1,50}:[0-9]{12}:stream/[a-zA-Z0-9_.-]{1,128}$",
+      "type": "string"
+    },
+    "KinesisDataStreamData": {
+      "additionalProperties": false,
+      "properties": {
+        "KinesisDataStreamArn": {
+          "$ref": "#/definitions/KinesisDataStreamArn"
+        },
+        "KinesisRoleArn": {
+          "$ref": "#/definitions/RoleArn"
+        }
+      },
+      "required": [
+        "KinesisRoleArn",
+        "KinesisDataStreamArn"
+      ],
+      "type": "object"
+    },
+    "Polarization": {
+      "enum": [
+        "LEFT_HAND",
+        "RIGHT_HAND",
+        "NONE"
+      ],
+      "type": "string"
+    },
+    "RoleArn": {
+      "pattern": "^arn:[^:\\n]+:iam::[^:\\n]+:role\\/.+$",
+      "type": "string"
+    },
+    "S3KeyPrefix": {
+      "pattern": "^([a-zA-Z0-9_\\-=/]|\\{satellite_id\\}|\\{config\\-name}|\\{s3\\-config-id}|\\{year\\}|\\{month\\}|\\{day\\}){1,900}$",
+      "type": "string"
+    },
+    "S3RecordingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "BucketArn": {
+          "$ref": "#/definitions/BucketArn"
+        },
+        "Prefix": {
+          "$ref": "#/definitions/S3KeyPrefix"
+        },
+        "RoleArn": {
+          "$ref": "#/definitions/RoleArn"
+        }
+      },
+      "type": "object"
+    },
+    "SpectrumConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "Bandwidth": {
+          "$ref": "#/definitions/FrequencyBandwidth"
+        },
+        "CenterFrequency": {
+          "$ref": "#/definitions/Frequency"
+        },
+        "Polarization": {
+          "$ref": "#/definitions/Polarization"
+        }
+      },
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "pattern": "^[ a-zA-Z0-9\\+\\-=._:/@]{1,128}$",
+          "type": "string"
+        },
+        "Value": {
+          "pattern": "^[ a-zA-Z0-9\\+\\-=._:/@]{1,256}$",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TelemetrySinkConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "TelemetrySinkData": {
+          "$ref": "#/definitions/TelemetrySinkData"
+        },
+        "TelemetrySinkType": {
+          "$ref": "#/definitions/TelemetrySinkType"
+        }
+      },
+      "required": [
+        "TelemetrySinkType",
+        "TelemetrySinkData"
+      ],
+      "type": "object"
+    },
+    "TelemetrySinkData": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "KinesisDataStreamData"
+          ]
+        }
+      ],
+      "properties": {
+        "KinesisDataStreamData": {
+          "$ref": "#/definitions/KinesisDataStreamData"
+        }
+      },
+      "type": "object"
+    },
+    "TelemetrySinkType": {
+      "enum": [
+        "KINESIS_DATA_STREAM"
+      ],
+      "type": "string"
+    },
+    "TrackingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "Autotrack": {
+          "enum": [
+            "REQUIRED",
+            "PREFERRED",
+            "REMOVED"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UplinkEchoConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "AntennaUplinkConfigArn": {
+          "pattern": "^(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()$",
+          "type": "string"
+        },
+        "Enabled": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "UplinkSpectrumConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "CenterFrequency": {
+          "$ref": "#/definitions/Frequency"
+        },
+        "Polarization": {
+          "$ref": "#/definitions/Polarization"
+        }
+      },
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "type" : "string",
-      "pattern" : "^[ a-zA-Z0-9_:-]{1,256}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "groundstation:CreateConfig",
+        "groundstation:TagResource",
+        "iam:PassRole"
+      ]
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "delete": {
+      "permissions": [
+        "groundstation:DeleteConfig"
+      ]
     },
-    "Type" : {
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "groundstation:ListConfigs"
+      ]
     },
-    "ConfigData" : {
-      "$ref" : "#/definitions/ConfigData"
+    "read": {
+      "permissions": [
+        "groundstation:GetConfig",
+        "groundstation:ListTagsForResource"
+      ]
     },
-    "Arn" : {
-      "type" : "string",
-      "pattern" : "^(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()$"
-    },
-    "Id" : {
-      "type" : "string"
+    "update": {
+      "permissions": [
+        "groundstation:UpdateConfig",
+        "groundstation:ListTagsForResource",
+        "groundstation:TagResource",
+        "groundstation:UntagResource",
+        "iam:PassRole"
+      ]
     }
   },
-  "required" : [ "Name", "ConfigData" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Id", "/properties/Type" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "groundstation:TagResource", "groundstation:UntagResource", "groundstation:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "groundstation:CreateConfig", "groundstation:TagResource", "iam:PassRole" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "^(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "groundstation:GetConfig", "groundstation:ListTagsForResource" ]
+    "ConfigData": {
+      "$ref": "#/definitions/ConfigData"
     },
-    "update" : {
-      "permissions" : [ "groundstation:UpdateConfig", "groundstation:ListTagsForResource", "groundstation:TagResource", "groundstation:UntagResource", "iam:PassRole" ]
+    "Id": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "groundstation:DeleteConfig" ]
+    "Name": {
+      "pattern": "^[ a-zA-Z0-9_:-]{1,256}$",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "groundstation:ListConfigs" ]
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    },
+    "Type": {
+      "type": "string"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Id",
+    "/properties/Type"
+  ],
+  "required": [
+    "Name",
+    "ConfigData"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ground-station.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "groundstation:TagResource",
+      "groundstation:UntagResource",
+      "groundstation:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::GroundStation::Config"
 }

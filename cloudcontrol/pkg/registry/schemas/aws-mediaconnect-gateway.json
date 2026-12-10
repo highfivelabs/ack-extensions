@@ -1,78 +1,104 @@
 {
-  "typeName" : "AWS::MediaConnect::Gateway",
-  "description" : "Resource schema for AWS::MediaConnect::Gateway",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-mediaconnect.git",
-  "definitions" : {
-    "GatewayNetwork" : {
-      "description" : "The network settings for a gateway.",
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "description" : "The name of the network. This name is used to reference the network and must be unique among networks in this gateway."
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/EgressCidrBlocks",
+    "/properties/Networks"
+  ],
+  "definitions": {
+    "GatewayNetwork": {
+      "additionalProperties": false,
+      "properties": {
+        "CidrBlock": {
+          "type": "string"
         },
-        "CidrBlock" : {
-          "type" : "string",
-          "description" : "A unique IP address range to use for this network. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16."
+        "Name": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Name", "CidrBlock" ]
+      "required": [
+        "Name",
+        "CidrBlock"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "The name of the gateway. This name can not be modified after the gateway is created.",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iam:CreateServiceLinkedRole",
+        "mediaconnect:CreateGateway",
+        "mediaconnect:DescribeGateway"
+      ]
     },
-    "GatewayArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the gateway.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "iam:CreateServiceLinkedRole",
+        "mediaconnect:DescribeGateway",
+        "mediaconnect:DeleteGateway"
+      ]
     },
-    "GatewayState" : {
-      "description" : "The current status of the gateway.",
-      "type" : "string",
-      "enum" : [ "CREATING", "ACTIVE", "UPDATING", "ERROR", "DELETING", "DELETED" ]
+    "list": {
+      "permissions": [
+        "mediaconnect:ListGateways"
+      ]
     },
-    "EgressCidrBlocks" : {
-      "description" : "The range of IP addresses that contribute content or initiate output requests for flows communicating with this gateway. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.",
-      "type" : "array",
-      "items" : {
-        "type" : "string"
+    "read": {
+      "permissions": [
+        "mediaconnect:DescribeGateway"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/GatewayArn"
+  ],
+  "properties": {
+    "EgressCidrBlocks": {
+      "insertionOrder": true,
+      "items": {
+        "type": "string"
       },
-      "insertionOrder" : true
+      "type": "array"
     },
-    "Networks" : {
-      "type" : "array",
-      "description" : "The list of networks in the gateway.",
-      "minItems" : 1,
-      "maxItems" : 4,
-      "items" : {
-        "$ref" : "#/definitions/GatewayNetwork"
+    "GatewayArn": {
+      "type": "string"
+    },
+    "GatewayState": {
+      "enum": [
+        "CREATING",
+        "ACTIVE",
+        "UPDATING",
+        "ERROR",
+        "DELETING",
+        "DELETED"
+      ],
+      "type": "string"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "Networks": {
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/GatewayNetwork"
       },
-      "insertionOrder" : true
+      "maxItems": 4,
+      "minItems": 1,
+      "type": "array"
     }
   },
-  "required" : [ "Name", "EgressCidrBlocks", "Networks" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/GatewayArn", "/properties/GatewayState" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/EgressCidrBlocks", "/properties/Networks" ],
-  "primaryIdentifier" : [ "/properties/GatewayArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iam:CreateServiceLinkedRole", "mediaconnect:CreateGateway", "mediaconnect:DescribeGateway" ]
-    },
-    "read" : {
-      "permissions" : [ "mediaconnect:DescribeGateway" ]
-    },
-    "delete" : {
-      "permissions" : [ "iam:CreateServiceLinkedRole", "mediaconnect:DescribeGateway", "mediaconnect:DeleteGateway" ]
-    },
-    "list" : {
-      "permissions" : [ "mediaconnect:ListGateways" ]
-    }
+  "readOnlyProperties": [
+    "/properties/GatewayArn",
+    "/properties/GatewayState"
+  ],
+  "required": [
+    "Name",
+    "EgressCidrBlocks",
+    "Networks"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-mediaconnect.git",
+  "tagging": {
+    "taggable": false
   },
-  "tagging" : {
-    "taggable" : false
-  }
+  "typeName": "AWS::MediaConnect::Gateway"
 }

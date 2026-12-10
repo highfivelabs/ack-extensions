@@ -1,125 +1,157 @@
 {
-  "typeName" : "AWS::SSM::OpsItem",
-  "description" : "Resource schema for AWS::SSM::OpsItem.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+  "additionalIdentifiers": [
+    [
+      "/properties/OpsItemId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Source"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "OpsItemId" : {
-      "description" : "The ID of the OpsItem.",
-      "type" : "string",
-      "pattern" : "^(oi)-[0-9a-f]{12}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ssm:CreateOpsItem",
+        "ssm:GetOpsItem",
+        "ssm:DescribeOpsItems",
+        "ssm:AddTagsToResource"
+      ]
     },
-    "OpsItemArn" : {
-      "description" : "The ARN of the OpsItem.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "ssm:GetOpsItem",
+        "ssm:ListTagsForResource",
+        "ssm:DeleteOpsItem"
+      ]
     },
-    "Title" : {
-      "description" : "The title of the OpsItem.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "ssm:DescribeOpsItems"
+      ]
     },
-    "Description" : {
-      "description" : "The description of the OpsItem.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "ssm:GetOpsItem",
+        "ssm:ListTagsForResource"
+      ]
     },
-    "Source" : {
-      "description" : "The origin of the OpsItem.",
-      "type" : "string"
-    },
-    "Priority" : {
-      "description" : "The priority of the OpsItem.",
-      "type" : "integer"
-    },
-    "Severity" : {
-      "description" : "The severity of the OpsItem.",
-      "type" : "string"
-    },
-    "Category" : {
-      "description" : "The category of the OpsItem.",
-      "type" : "string"
-    },
-    "Status" : {
-      "description" : "The status of the OpsItem.",
-      "type" : "string"
-    },
-    "CreatedBy" : {
-      "description" : "The user who created the OpsItem.",
-      "type" : "string"
-    },
-    "CreatedTime" : {
-      "description" : "The time the OpsItem was created.",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "LastModifiedBy" : {
-      "description" : "The user who last modified the OpsItem.",
-      "type" : "string"
-    },
-    "LastModifiedTime" : {
-      "description" : "The time the OpsItem was last modified.",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "OpsItemType" : {
-      "description" : "The type of OpsItem.",
-      "type" : "string"
-    },
-    "Version" : {
-      "description" : "The version of the OpsItem.",
-      "type" : "string"
-    },
-    "Tags" : {
-      "description" : "Tags for the OpsItem.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "ssm:UpdateOpsItem",
+        "ssm:GetOpsItem",
+        "ssm:AddTagsToResource",
+        "ssm:RemoveTagsFromResource",
+        "ssm:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Title", "Description", "Source" ],
-  "readOnlyProperties" : [ "/properties/OpsItemId", "/properties/OpsItemArn", "/properties/Status", "/properties/CreatedBy", "/properties/CreatedTime", "/properties/LastModifiedBy", "/properties/LastModifiedTime", "/properties/OpsItemType", "/properties/Version" ],
-  "createOnlyProperties" : [ "/properties/Source" ],
-  "primaryIdentifier" : [ "/properties/OpsItemArn" ],
-  "additionalIdentifiers" : [ [ "/properties/OpsItemId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ssm:AddTagsToResource", "ssm:RemoveTagsFromResource", "ssm:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ssm:CreateOpsItem", "ssm:GetOpsItem", "ssm:DescribeOpsItems", "ssm:AddTagsToResource" ]
+  "primaryIdentifier": [
+    "/properties/OpsItemArn"
+  ],
+  "properties": {
+    "Category": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "ssm:GetOpsItem", "ssm:ListTagsForResource" ]
+    "CreatedBy": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "ssm:UpdateOpsItem", "ssm:GetOpsItem", "ssm:AddTagsToResource", "ssm:RemoveTagsFromResource", "ssm:ListTagsForResource" ]
+    "CreatedTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "ssm:GetOpsItem", "ssm:ListTagsForResource", "ssm:DeleteOpsItem" ]
+    "Description": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "ssm:DescribeOpsItems" ]
+    "LastModifiedBy": {
+      "type": "string"
+    },
+    "LastModifiedTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "OpsItemArn": {
+      "type": "string"
+    },
+    "OpsItemId": {
+      "pattern": "^(oi)-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "OpsItemType": {
+      "type": "string"
+    },
+    "Priority": {
+      "type": "integer"
+    },
+    "Severity": {
+      "type": "string"
+    },
+    "Source": {
+      "type": "string"
+    },
+    "Status": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Title": {
+      "type": "string"
+    },
+    "Version": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/OpsItemId",
+    "/properties/OpsItemArn",
+    "/properties/Status",
+    "/properties/CreatedBy",
+    "/properties/CreatedTime",
+    "/properties/LastModifiedBy",
+    "/properties/LastModifiedTime",
+    "/properties/OpsItemType",
+    "/properties/Version"
+  ],
+  "required": [
+    "Title",
+    "Description",
+    "Source"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "ssm:AddTagsToResource",
+      "ssm:RemoveTagsFromResource",
+      "ssm:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::SSM::OpsItem"
 }

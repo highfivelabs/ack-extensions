@@ -1,154 +1,215 @@
 {
-  "typeName" : "AWS::Logs::ScheduledQuery",
-  "description" : "Creates a new Scheduled Query that allows you to define a Logs Insights query that will run on a schedule and configure actions to take with the query results.",
-  "definitions" : {
-    "ScheduledQueryState" : {
-      "type" : "string",
-      "enum" : [ "ENABLED", "DISABLED" ]
+  "additionalIdentifiers": [
+    [
+      "/properties/Name"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "DestinationConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "S3Configuration": {
+          "$ref": "#/definitions/S3Configuration"
+        }
+      },
+      "type": "object"
     },
-    "S3Configuration" : {
-      "type" : "object",
-      "properties" : {
-        "DestinationIdentifier" : {
-          "type" : "string",
-          "pattern" : "^s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+    "S3Configuration": {
+      "additionalProperties": false,
+      "properties": {
+        "DestinationIdentifier": {
+          "pattern": "^s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?",
+          "type": "string"
         },
-        "RoleArn" : {
-          "type" : "string"
+        "RoleArn": {
+          "type": "string"
         }
       },
-      "required" : [ "DestinationIdentifier", "RoleArn" ],
-      "additionalProperties" : false
+      "required": [
+        "DestinationIdentifier",
+        "RoleArn"
+      ],
+      "type": "object"
     },
-    "DestinationConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "S3Configuration" : {
-          "$ref" : "#/definitions/S3Configuration"
-        }
-      },
-      "additionalProperties" : false
+    "ScheduledQueryState": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
     }
   },
-  "properties" : {
-    "ScheduledQueryArn" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "logs:CreateScheduledQuery",
+        "logs:GetScheduledQuery",
+        "logs:StartQuery",
+        "logs:TagResource",
+        "iam:PassRole",
+        "logs:ListTagsForResource"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255,
-      "pattern" : "^[a-zA-Z0-9_\\-/.#]+$"
+    "delete": {
+      "permissions": [
+        "logs:DeleteScheduledQuery",
+        "logs:GetScheduledQuery",
+        "logs:UntagResource"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 1024
+    "list": {
+      "permissions": [
+        "logs:ListScheduledQueries"
+      ]
     },
-    "QueryLanguage" : {
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "logs:GetScheduledQuery",
+        "logs:ListTagsForResource"
+      ]
     },
-    "QueryString" : {
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 10000
+    "update": {
+      "permissions": [
+        "logs:UpdateScheduledQuery",
+        "logs:GetScheduledQuery",
+        "logs:ListTagsForResource",
+        "logs:TagResource",
+        "logs:UntagResource",
+        "iam:PassRole"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ScheduledQueryArn"
+  ],
+  "properties": {
+    "CreationTime": {
+      "type": "number"
     },
-    "LogGroupIdentifiers" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string"
+    "Description": {
+      "maxLength": 1024,
+      "type": "string"
+    },
+    "DestinationConfiguration": {
+      "$ref": "#/definitions/DestinationConfiguration"
+    },
+    "ExecutionRoleArn": {
+      "type": "string"
+    },
+    "LastExecutionStatus": {
+      "enum": [
+        "Pending",
+        "InvalidQuery",
+        "Complete",
+        "Failed",
+        "Timeout"
+      ],
+      "type": "string"
+    },
+    "LastTriggeredTime": {
+      "type": "number"
+    },
+    "LastUpdatedTime": {
+      "type": "number"
+    },
+    "LogGroupIdentifiers": {
+      "items": {
+        "type": "string"
       },
-      "minItems" : 1,
-      "maxItems" : 50
+      "maxItems": 50,
+      "minItems": 1,
+      "type": "array"
     },
-    "ScheduleExpression" : {
-      "type" : "string",
-      "maxLength" : 256
+    "Name": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_\\-/.#]+$",
+      "type": "string"
     },
-    "Timezone" : {
-      "type" : "string",
-      "minLength" : 1
+    "QueryLanguage": {
+      "type": "string"
     },
-    "StartTimeOffset" : {
-      "type" : "integer"
+    "QueryString": {
+      "maxLength": 10000,
+      "minLength": 0,
+      "type": "string"
     },
-    "DestinationConfiguration" : {
-      "$ref" : "#/definitions/DestinationConfiguration"
+    "ScheduleEndTime": {
+      "type": "number"
     },
-    "ScheduleStartTime" : {
-      "type" : "number"
+    "ScheduleExpression": {
+      "maxLength": 256,
+      "type": "string"
     },
-    "ScheduleEndTime" : {
-      "type" : "number"
+    "ScheduleStartTime": {
+      "type": "number"
     },
-    "ExecutionRoleArn" : {
-      "type" : "string"
+    "ScheduledQueryArn": {
+      "type": "string"
     },
-    "State" : {
-      "$ref" : "#/definitions/ScheduledQueryState"
+    "StartTimeOffset": {
+      "type": "integer"
     },
-    "LastTriggeredTime" : {
-      "type" : "number"
+    "State": {
+      "$ref": "#/definitions/ScheduledQueryState"
     },
-    "LastExecutionStatus" : {
-      "type" : "string",
-      "enum" : [ "Pending", "InvalidQuery", "Complete", "Failed", "Timeout" ]
-    },
-    "CreationTime" : {
-      "type" : "number"
-    },
-    "LastUpdatedTime" : {
-      "type" : "number"
-    },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "type" : "object",
-        "properties" : {
-          "Key" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 128
+    "Tags": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "Key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
           },
-          "Value" : {
-            "type" : "string",
-            "minLength" : 0,
-            "maxLength" : 256
+          "Value": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
           }
         },
-        "required" : [ "Key", "Value" ],
-        "additionalProperties" : false
-      }
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "Timezone": {
+      "minLength": 1,
+      "type": "string"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name", "QueryLanguage", "QueryString", "ScheduleExpression", "ExecutionRoleArn" ],
-  "primaryIdentifier" : [ "/properties/ScheduledQueryArn" ],
-  "additionalIdentifiers" : [ [ "/properties/Name" ] ],
-  "readOnlyProperties" : [ "/properties/ScheduledQueryArn", "/properties/LastTriggeredTime", "/properties/LastExecutionStatus", "/properties/CreationTime", "/properties/LastUpdatedTime" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "logs:TagResource", "logs:UntagResource", "logs:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/ScheduledQueryArn",
+    "/properties/LastTriggeredTime",
+    "/properties/LastExecutionStatus",
+    "/properties/CreationTime",
+    "/properties/LastUpdatedTime"
+  ],
+  "required": [
+    "Name",
+    "QueryLanguage",
+    "QueryString",
+    "ScheduleExpression",
+    "ExecutionRoleArn"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "logs:TagResource",
+      "logs:UntagResource",
+      "logs:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "logs:CreateScheduledQuery", "logs:GetScheduledQuery", "logs:StartQuery", "logs:TagResource", "iam:PassRole", "logs:ListTagsForResource" ]
-    },
-    "read" : {
-      "permissions" : [ "logs:GetScheduledQuery", "logs:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "logs:UpdateScheduledQuery", "logs:GetScheduledQuery", "logs:ListTagsForResource", "logs:TagResource", "logs:UntagResource", "iam:PassRole" ]
-    },
-    "delete" : {
-      "permissions" : [ "logs:DeleteScheduledQuery", "logs:GetScheduledQuery", "logs:UntagResource" ]
-    },
-    "list" : {
-      "permissions" : [ "logs:ListScheduledQueries" ]
-    }
-  }
+  "typeName": "AWS::Logs::ScheduledQuery"
 }

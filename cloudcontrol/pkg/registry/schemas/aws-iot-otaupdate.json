@@ -1,474 +1,519 @@
 {
-  "typeName" : "AWS::IoT::OTAUpdate",
-  "description" : "Creates an IoT OTA update on a target group of things or groups.",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256
+  "additionalIdentifiers": [
+    [
+      "/properties/OtaUpdateId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/OtaUpdateId",
+    "/properties/Targets",
+    "/properties/Protocols",
+    "/properties/TargetSelection",
+    "/properties/AwsJobExecutionsRolloutConfig",
+    "/properties/AwsJobPresignedUrlConfig",
+    "/properties/AwsJobAbortConfig",
+    "/properties/AwsJobTimeoutConfig",
+    "/properties/Files",
+    "/properties/RoleArn",
+    "/properties/AdditionalParameters",
+    "/properties/Description"
+  ],
+  "definitions": {
+    "AwsJobAbortConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "AbortCriteriaList": {
+          "items": {
+            "$ref": "#/definitions/AwsJobAbortCriteria"
+          },
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "AbortCriteriaList"
+      ],
+      "type": "object"
     },
-    "OTAUpdateFile" : {
-      "type" : "object",
-      "properties" : {
-        "FileName" : {
-          "type" : "string",
-          "description" : "The name of the file."
+    "AwsJobAbortCriteria": {
+      "additionalProperties": false,
+      "properties": {
+        "Action": {
+          "enum": [
+            "CANCEL"
+          ],
+          "type": "string"
         },
-        "FileType" : {
-          "type" : "integer",
-          "description" : "An integer value you can include in the job document to allow your devices to identify the type of file received from the cloud.",
-          "minimum" : 0,
-          "maximum" : 255
+        "FailureType": {
+          "enum": [
+            "FAILED",
+            "REJECTED",
+            "TIMED_OUT",
+            "ALL"
+          ],
+          "type": "string"
         },
-        "FileVersion" : {
-          "type" : "string",
-          "description" : "The file version."
+        "MinNumberOfExecutedThings": {
+          "minimum": 1,
+          "type": "integer"
         },
-        "FileLocation" : {
-          "$ref" : "#/definitions/FileLocation"
+        "ThresholdPercentage": {
+          "maximum": 100,
+          "type": "number"
+        }
+      },
+      "required": [
+        "FailureType",
+        "Action",
+        "ThresholdPercentage",
+        "MinNumberOfExecutedThings"
+      ],
+      "type": "object"
+    },
+    "AwsJobExecutionsRolloutConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "ExponentialRate": {
+          "$ref": "#/definitions/AwsJobExponentialRolloutRate"
         },
-        "CodeSigning" : {
-          "$ref" : "#/definitions/CodeSigning"
+        "MaximumPerMinute": {
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "AwsJobExponentialRolloutRate": {
+      "additionalProperties": false,
+      "properties": {
+        "BaseRatePerMinute": {
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
         },
-        "Attributes" : {
-          "type" : "object",
-          "description" : "A list of name-attribute pairs.",
-          "patternProperties" : {
-            "^.+$" : {
-              "type" : "string",
-              "maxLength" : 4096
+        "IncrementFactor": {
+          "type": "number"
+        },
+        "RateIncreaseCriteria": {
+          "$ref": "#/definitions/AwsJobRateIncreaseCriteria"
+        }
+      },
+      "required": [
+        "BaseRatePerMinute",
+        "IncrementFactor",
+        "RateIncreaseCriteria"
+      ],
+      "type": "object"
+    },
+    "AwsJobPresignedUrlConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "ExpiresInSec": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "AwsJobRateIncreaseCriteria": {
+      "additionalProperties": false,
+      "properties": {
+        "NumberOfNotifiedThings": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "NumberOfSucceededThings": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "AwsJobTimeoutConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "InProgressTimeoutInMinutes": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "CodeSigning": {
+      "additionalProperties": false,
+      "properties": {
+        "AwsSignerJobId": {
+          "type": "string"
+        },
+        "CustomCodeSigning": {
+          "$ref": "#/definitions/CustomCodeSigning"
+        },
+        "StartSigningJobParameter": {
+          "$ref": "#/definitions/StartSigningJobParameter"
+        }
+      },
+      "type": "object"
+    },
+    "CodeSigningCertificateChain": {
+      "additionalProperties": false,
+      "properties": {
+        "CertificateName": {
+          "type": "string"
+        },
+        "InlineDocument": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CodeSigningSignature": {
+      "additionalProperties": false,
+      "properties": {
+        "InlineDocument": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CustomCodeSigning": {
+      "additionalProperties": false,
+      "properties": {
+        "CertificateChain": {
+          "$ref": "#/definitions/CodeSigningCertificateChain"
+        },
+        "HashAlgorithm": {
+          "type": "string"
+        },
+        "Signature": {
+          "$ref": "#/definitions/CodeSigningSignature"
+        },
+        "SignatureAlgorithm": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Destination": {
+      "additionalProperties": false,
+      "properties": {
+        "S3Destination": {
+          "$ref": "#/definitions/S3Destination"
+        }
+      },
+      "type": "object"
+    },
+    "FileLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "S3Location": {
+          "$ref": "#/definitions/S3Location"
+        },
+        "Stream": {
+          "$ref": "#/definitions/Stream"
+        }
+      },
+      "type": "object"
+    },
+    "OTAUpdateFile": {
+      "additionalProperties": false,
+      "properties": {
+        "Attributes": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^.+$": {
+              "maxLength": 4096,
+              "type": "string"
             }
           },
-          "additionalProperties" : false
+          "type": "object"
+        },
+        "CodeSigning": {
+          "$ref": "#/definitions/CodeSigning"
+        },
+        "FileLocation": {
+          "$ref": "#/definitions/FileLocation"
+        },
+        "FileName": {
+          "type": "string"
+        },
+        "FileType": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "FileVersion": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "FileLocation" : {
-      "type" : "object",
-      "properties" : {
-        "Stream" : {
-          "$ref" : "#/definitions/Stream"
+    "S3Destination": {
+      "additionalProperties": false,
+      "properties": {
+        "Bucket": {
+          "minLength": 1,
+          "type": "string"
         },
-        "S3Location" : {
-          "$ref" : "#/definitions/S3Location"
+        "Prefix": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Stream" : {
-      "type" : "object",
-      "properties" : {
-        "StreamId" : {
-          "type" : "string",
-          "description" : "The stream ID.",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^[a-zA-Z0-9_-]+$"
+    "S3Location": {
+      "additionalProperties": false,
+      "properties": {
+        "Bucket": {
+          "minLength": 1,
+          "type": "string"
         },
-        "FileId" : {
-          "type" : "integer",
-          "description" : "The ID of a file associated with a stream.",
-          "minimum" : 0,
-          "maximum" : 255
+        "Key": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "Version": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "S3Location" : {
-      "type" : "object",
-      "properties" : {
-        "Bucket" : {
-          "type" : "string",
-          "description" : "The S3 bucket.",
-          "minLength" : 1
+    "SigningProfileParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "CertificateArn": {
+          "type": "string"
         },
-        "Key" : {
-          "type" : "string",
-          "description" : "The S3 key.",
-          "minLength" : 1
+        "CertificatePathOnDevice": {
+          "type": "string"
         },
-        "Version" : {
-          "type" : "string",
-          "description" : "The S3 bucket version."
+        "Platform": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CodeSigning" : {
-      "type" : "object",
-      "properties" : {
-        "AwsSignerJobId" : {
-          "type" : "string",
-          "description" : "The ID of the AWSSignerJob which was created to sign the file."
+    "StartSigningJobParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "Destination": {
+          "$ref": "#/definitions/Destination"
         },
-        "StartSigningJobParameter" : {
-          "$ref" : "#/definitions/StartSigningJobParameter"
+        "SigningProfileName": {
+          "type": "string"
         },
-        "CustomCodeSigning" : {
-          "$ref" : "#/definitions/CustomCodeSigning"
+        "SigningProfileParameter": {
+          "$ref": "#/definitions/SigningProfileParameter"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "StartSigningJobParameter" : {
-      "type" : "object",
-      "properties" : {
-        "SigningProfileParameter" : {
-          "$ref" : "#/definitions/SigningProfileParameter"
+    "Stream": {
+      "additionalProperties": false,
+      "properties": {
+        "FileId": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
         },
-        "SigningProfileName" : {
-          "type" : "string",
-          "description" : "The code-signing profile name."
-        },
-        "Destination" : {
-          "$ref" : "#/definitions/Destination"
+        "StreamId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SigningProfileParameter" : {
-      "type" : "object",
-      "properties" : {
-        "CertificateArn" : {
-          "type" : "string",
-          "description" : "Certificate ARN."
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Platform" : {
-          "type" : "string",
-          "description" : "The hardware platform of your device."
-        },
-        "CertificatePathOnDevice" : {
-          "type" : "string",
-          "description" : "The location of the code-signing certificate on your device."
+        "Value": {
+          "maxLength": 256,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
-    },
-    "Destination" : {
-      "type" : "object",
-      "properties" : {
-        "S3Destination" : {
-          "$ref" : "#/definitions/S3Destination"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "S3Destination" : {
-      "type" : "object",
-      "properties" : {
-        "Bucket" : {
-          "type" : "string",
-          "description" : "The S3 bucket that contains the updated firmware.",
-          "minLength" : 1
-        },
-        "Prefix" : {
-          "type" : "string",
-          "description" : "The S3 prefix."
-        }
-      },
-      "additionalProperties" : false
-    },
-    "CustomCodeSigning" : {
-      "type" : "object",
-      "properties" : {
-        "Signature" : {
-          "$ref" : "#/definitions/CodeSigningSignature"
-        },
-        "CertificateChain" : {
-          "$ref" : "#/definitions/CodeSigningCertificateChain"
-        },
-        "HashAlgorithm" : {
-          "type" : "string",
-          "description" : "The hash algorithm used to code sign the file."
-        },
-        "SignatureAlgorithm" : {
-          "type" : "string",
-          "description" : "The signature algorithm used to code sign the file."
-        }
-      },
-      "additionalProperties" : false
-    },
-    "CodeSigningSignature" : {
-      "type" : "object",
-      "properties" : {
-        "InlineDocument" : {
-          "type" : "string",
-          "description" : "A base64 encoded binary representation of the code signing signature."
-        }
-      },
-      "additionalProperties" : false
-    },
-    "CodeSigningCertificateChain" : {
-      "type" : "object",
-      "properties" : {
-        "CertificateName" : {
-          "type" : "string",
-          "description" : "The name of the certificate."
-        },
-        "InlineDocument" : {
-          "type" : "string",
-          "description" : "A base64 encoded binary representation of the code signing certificate chain."
-        }
-      },
-      "additionalProperties" : false
-    },
-    "AwsJobExecutionsRolloutConfig" : {
-      "type" : "object",
-      "properties" : {
-        "MaximumPerMinute" : {
-          "type" : "integer",
-          "description" : "The maximum number of OTA update job executions started per minute.",
-          "minimum" : 1,
-          "maximum" : 1000
-        },
-        "ExponentialRate" : {
-          "$ref" : "#/definitions/AwsJobExponentialRolloutRate"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "AwsJobExponentialRolloutRate" : {
-      "type" : "object",
-      "properties" : {
-        "BaseRatePerMinute" : {
-          "type" : "integer",
-          "description" : "The minimum number of things that will be notified of a pending job, per minute, at the start of the job rollout.",
-          "minimum" : 1,
-          "maximum" : 1000
-        },
-        "IncrementFactor" : {
-          "type" : "number",
-          "description" : "The rate of increase for a job rollout."
-        },
-        "RateIncreaseCriteria" : {
-          "$ref" : "#/definitions/AwsJobRateIncreaseCriteria"
-        }
-      },
-      "required" : [ "BaseRatePerMinute", "IncrementFactor", "RateIncreaseCriteria" ],
-      "additionalProperties" : false
-    },
-    "AwsJobRateIncreaseCriteria" : {
-      "type" : "object",
-      "properties" : {
-        "NumberOfNotifiedThings" : {
-          "type" : "integer",
-          "description" : "When this number of things have been notified, it will initiate an increase in the rollout rate.",
-          "minimum" : 1
-        },
-        "NumberOfSucceededThings" : {
-          "type" : "integer",
-          "description" : "When this number of things have succeeded in their job execution, it will initiate an increase in the rollout rate.",
-          "minimum" : 1
-        }
-      },
-      "additionalProperties" : false
-    },
-    "AwsJobPresignedUrlConfig" : {
-      "type" : "object",
-      "properties" : {
-        "ExpiresInSec" : {
-          "type" : "integer",
-          "description" : "How long (in seconds) pre-signed URLs are valid. Valid values are 60 - 3600, the default value is 1800 seconds."
-        }
-      },
-      "additionalProperties" : false
-    },
-    "AwsJobAbortConfig" : {
-      "type" : "object",
-      "properties" : {
-        "AbortCriteriaList" : {
-          "type" : "array",
-          "description" : "The list of criteria that determine when and how to abort the job.",
-          "items" : {
-            "$ref" : "#/definitions/AwsJobAbortCriteria"
-          },
-          "minItems" : 1
-        }
-      },
-      "required" : [ "AbortCriteriaList" ],
-      "additionalProperties" : false
-    },
-    "AwsJobAbortCriteria" : {
-      "type" : "object",
-      "properties" : {
-        "FailureType" : {
-          "type" : "string",
-          "description" : "The type of job execution failures that can initiate a job abort.",
-          "enum" : [ "FAILED", "REJECTED", "TIMED_OUT", "ALL" ]
-        },
-        "Action" : {
-          "type" : "string",
-          "description" : "The type of job action to take to initiate the job abort.",
-          "enum" : [ "CANCEL" ]
-        },
-        "ThresholdPercentage" : {
-          "type" : "number",
-          "description" : "The minimum percentage of job execution failures that must occur to initiate the job abort.",
-          "maximum" : 100
-        },
-        "MinNumberOfExecutedThings" : {
-          "type" : "integer",
-          "description" : "The minimum number of things which must receive job execution notifications before the job can be aborted.",
-          "minimum" : 1
-        }
-      },
-      "required" : [ "FailureType", "Action", "ThresholdPercentage", "MinNumberOfExecutedThings" ],
-      "additionalProperties" : false
-    },
-    "AwsJobTimeoutConfig" : {
-      "type" : "object",
-      "properties" : {
-        "InProgressTimeoutInMinutes" : {
-          "type" : "integer",
-          "description" : "Specifies the amount of time, in minutes, this device has to finish execution of this job."
-        }
-      },
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "OtaUpdateId" : {
-      "type" : "string",
-      "description" : "The ID of the OTA update to be created.",
-      "minLength" : 1,
-      "maxLength" : 128,
-      "pattern" : "^[a-zA-Z0-9_-]+$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iot:CreateOTAUpdate",
+        "iot:GetOTAUpdate",
+        "iot:TagResource",
+        "iam:PassRole",
+        "iot:ListTagsForResource"
+      ]
     },
-    "OtaUpdateArn" : {
-      "type" : "string",
-      "description" : "The OTA update ARN."
+    "delete": {
+      "permissions": [
+        "iot:DeleteOTAUpdate",
+        "iot:GetOTAUpdate",
+        "iot:DescribeJob",
+        "iot:ListTagsForResource"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "description" : "The description of the OTA update.",
-      "maxLength" : 2028,
-      "pattern" : "^[^\\p{C}]+$"
+    "list": {
+      "permissions": [
+        "iot:ListOTAUpdates"
+      ]
     },
-    "Targets" : {
-      "type" : "array",
-      "description" : "The devices targeted to receive OTA updates.",
-      "items" : {
-        "type" : "string"
-      },
-      "minItems" : 1
+    "read": {
+      "permissions": [
+        "iot:GetOTAUpdate",
+        "iot:ListTagsForResource"
+      ]
     },
-    "Protocols" : {
-      "type" : "array",
-      "description" : "The protocol used to transfer the OTA update image.",
-      "items" : {
-        "type" : "string",
-        "enum" : [ "MQTT", "HTTP" ]
-      },
-      "minItems" : 1,
-      "maxItems" : 2
-    },
-    "TargetSelection" : {
-      "type" : "string",
-      "description" : "Specifies whether the update will continue to run (CONTINUOUS), or will be complete after all things specified as targets have completed the update (SNAPSHOT).",
-      "enum" : [ "CONTINUOUS", "SNAPSHOT" ]
-    },
-    "AwsJobExecutionsRolloutConfig" : {
-      "$ref" : "#/definitions/AwsJobExecutionsRolloutConfig"
-    },
-    "AwsJobPresignedUrlConfig" : {
-      "$ref" : "#/definitions/AwsJobPresignedUrlConfig"
-    },
-    "AwsJobAbortConfig" : {
-      "$ref" : "#/definitions/AwsJobAbortConfig"
-    },
-    "AwsJobTimeoutConfig" : {
-      "$ref" : "#/definitions/AwsJobTimeoutConfig"
-    },
-    "Files" : {
-      "type" : "array",
-      "description" : "The files to be streamed by the OTA update.",
-      "items" : {
-        "$ref" : "#/definitions/OTAUpdateFile"
-      },
-      "minItems" : 1
-    },
-    "RoleArn" : {
-      "type" : "string",
-      "description" : "The IAM role that grants AWS IoT Core access to the Amazon S3, IoT jobs and AWS Code Signing resources to create an OTA update job.",
-      "minLength" : 20,
-      "maxLength" : 2048
-    },
-    "AdditionalParameters" : {
-      "type" : "object",
-      "description" : "A list of additional OTA update parameters, which are name-value pairs.",
-      "patternProperties" : {
-        "^.+$" : {
-          "type" : "string",
-          "maxLength" : 4096
+    "update": {
+      "permissions": [
+        "iot:GetOTAUpdate",
+        "iot:TagResource",
+        "iot:UntagResource",
+        "iot:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/OtaUpdateArn"
+  ],
+  "properties": {
+    "AdditionalParameters": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^.+$": {
+          "maxLength": 4096,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Metadata which can be used to manage updates.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "AwsJobAbortConfig": {
+      "$ref": "#/definitions/AwsJobAbortConfig"
     },
-    "OtaUpdateStatus" : {
-      "type" : "string",
-      "description" : "The status of the OTA update.",
-      "enum" : [ "CREATE_PENDING", "CREATE_IN_PROGRESS", "CREATE_COMPLETE", "CREATE_FAILED", "DELETE_IN_PROGRESS", "DELETE_FAILED" ]
+    "AwsJobExecutionsRolloutConfig": {
+      "$ref": "#/definitions/AwsJobExecutionsRolloutConfig"
     },
-    "CreationDate" : {
-      "type" : "string",
-      "description" : "The date when the OTA update was created.",
-      "format" : "date-time"
+    "AwsJobPresignedUrlConfig": {
+      "$ref": "#/definitions/AwsJobPresignedUrlConfig"
     },
-    "LastModifiedDate" : {
-      "type" : "string",
-      "description" : "The date when the OTA update was last updated.",
-      "format" : "date-time"
+    "AwsJobTimeoutConfig": {
+      "$ref": "#/definitions/AwsJobTimeoutConfig"
+    },
+    "CreationDate": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 2028,
+      "pattern": "^[^\\p{C}]+$",
+      "type": "string"
+    },
+    "Files": {
+      "items": {
+        "$ref": "#/definitions/OTAUpdateFile"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "LastModifiedDate": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "OtaUpdateArn": {
+      "type": "string"
+    },
+    "OtaUpdateId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
+    },
+    "OtaUpdateStatus": {
+      "enum": [
+        "CREATE_PENDING",
+        "CREATE_IN_PROGRESS",
+        "CREATE_COMPLETE",
+        "CREATE_FAILED",
+        "DELETE_IN_PROGRESS",
+        "DELETE_FAILED"
+      ],
+      "type": "string"
+    },
+    "Protocols": {
+      "items": {
+        "enum": [
+          "MQTT",
+          "HTTP"
+        ],
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "type": "array"
+    },
+    "RoleArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    },
+    "TargetSelection": {
+      "enum": [
+        "CONTINUOUS",
+        "SNAPSHOT"
+      ],
+      "type": "string"
+    },
+    "Targets": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
     }
   },
-  "required" : [ "OtaUpdateId", "Targets", "Files" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/OtaUpdateArn", "/properties/OtaUpdateStatus", "/properties/CreationDate", "/properties/LastModifiedDate" ],
-  "writeOnlyProperties" : [ "/properties/RoleArn", "/properties/AwsJobAbortConfig", "/properties/AwsJobTimeoutConfig", "/properties/AwsJobExecutionsRolloutConfig/ExponentialRate" ],
-  "primaryIdentifier" : [ "/properties/OtaUpdateArn" ],
-  "additionalIdentifiers" : [ [ "/properties/OtaUpdateId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iot:TagResource", "iot:UntagResource", "iot:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/OtaUpdateArn",
+    "/properties/OtaUpdateStatus",
+    "/properties/CreationDate",
+    "/properties/LastModifiedDate"
+  ],
+  "required": [
+    "OtaUpdateId",
+    "Targets",
+    "Files"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "iot:TagResource",
+      "iot:UntagResource",
+      "iot:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iot:CreateOTAUpdate", "iot:GetOTAUpdate", "iot:TagResource", "iam:PassRole", "iot:ListTagsForResource" ]
-    },
-    "read" : {
-      "permissions" : [ "iot:GetOTAUpdate", "iot:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "iot:GetOTAUpdate", "iot:TagResource", "iot:UntagResource", "iot:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "iot:DeleteOTAUpdate", "iot:GetOTAUpdate", "iot:DescribeJob", "iot:ListTagsForResource" ]
-    },
-    "list" : {
-      "permissions" : [ "iot:ListOTAUpdates" ]
-    }
-  },
-  "createOnlyProperties" : [ "/properties/OtaUpdateId", "/properties/Targets", "/properties/Protocols", "/properties/TargetSelection", "/properties/AwsJobExecutionsRolloutConfig", "/properties/AwsJobPresignedUrlConfig", "/properties/AwsJobAbortConfig", "/properties/AwsJobTimeoutConfig", "/properties/Files", "/properties/RoleArn", "/properties/AdditionalParameters", "/properties/Description" ]
+  "typeName": "AWS::IoT::OTAUpdate",
+  "writeOnlyProperties": [
+    "/properties/RoleArn",
+    "/properties/AwsJobAbortConfig",
+    "/properties/AwsJobTimeoutConfig",
+    "/properties/AwsJobExecutionsRolloutConfig/ExponentialRate"
+  ]
 }

@@ -43,7 +43,6 @@ type ObjectKeyRef struct {
 // +kubebuilder:validation:XValidation:rule="has(self.bucketName) != has(self.bucketRef)",message="exactly one of bucketName and bucketRef"
 // +kubebuilder:validation:XValidation:rule="(has(self.content) ? 1 : 0) + (has(self.contentBase64) ? 1 : 0) + (has(self.contentFrom) ? 1 : 0) == 1",message="exactly one of content, contentBase64 and contentFrom"
 type ObjectSpec struct {
-	// The bucket's name. Immutable.
 	// +kubebuilder:validation:Optional
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	BucketName *string `json:"bucketName,omitempty"`
@@ -51,7 +50,6 @@ type ObjectSpec struct {
 	// spec.name, once it is synced.
 	// +kubebuilder:validation:Optional
 	BucketRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"bucketRef,omitempty"`
-	// The object's key. Immutable: another key is another object.
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:MinLength=1
 	// +kubebuilder:validation:MaxLength=1024
@@ -114,7 +112,6 @@ type ObjectStatus struct {
 	VersionID *string `json:"versionID,omitempty"`
 }
 
-// Object is the Schema for the Objects API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hflobject

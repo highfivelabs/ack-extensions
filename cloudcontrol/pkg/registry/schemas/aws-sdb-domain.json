@@ -1,37 +1,48 @@
 {
-  "typeName" : "AWS::SDB::Domain",
-  "description" : "Resource Type definition for AWS::SDB::Domain",
-  "properties" : {
-    "Id" : {
-      "description" : "The name of the domain to create.",
-      "type" : "string"
+  "additionalProperties": false,
+  "handlers": {
+    "create": {
+      "permissions": [
+        "sdb:CreateDomain",
+        "sdb:DomainMetadata"
+      ]
     },
-    "Description" : {
-      "description" : "Information about the SimpleDB domain.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "sdb:DeleteDomain",
+        "sdb:DomainMetadata"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "sdb:ListDomains"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "sdb:DomainMetadata"
+      ]
+    },
+    "update": {
+      "permissions": []
     }
   },
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/Id" ],
-  "tagging" : {
-    "taggable" : false
-  },
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "sdb:CreateDomain", "sdb:DomainMetadata" ]
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Description": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "sdb:DomainMetadata" ]
-    },
-    "update" : {
-      "permissions" : [ ]
-    },
-    "delete" : {
-      "permissions" : [ "sdb:DeleteDomain", "sdb:DomainMetadata" ]
-    },
-    "list" : {
-      "permissions" : [ "sdb:ListDomains" ]
+    "Id": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Id"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::SDB::Domain"
 }

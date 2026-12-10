@@ -49,31 +49,24 @@ spec:
           spec:
             properties:
               description:
-                description: A description for the internet registry association.
                 type: string
                 x-kubernetes-validations:
                 - message: 'description is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               ipamId:
-                description: The ID of the IPAM to associate with the internet registry.
                 type: string
                 x-kubernetes-validations:
                 - message: 'ipamId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               organizationHandle:
-                description: The organization handle at the internet registry (for
-                  example, a RIPE NCC organization ID or ARIN Org ID).
                 type: string
                 x-kubernetes-validations:
                 - message: 'organizationHandle is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               rir:
-                description: The Regional Internet Registry to associate with. The
-                  service returns these values in upper case, so the enum uses the
-                  round-tripping form.
                 enum:
                 - RIPE
                 - APNIC
@@ -85,16 +78,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags assigned to the internet registry association.
                 items:
                   properties:
                     key:
-                      description: The key of the tag.
                       maxLength: 127
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -138,8 +128,6 @@ spec:
                 - region
                 type: object
               childRequestXml:
-                description: The XML content for the child request to be submitted
-                  to the internet registry to complete the BPKI setup.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -193,21 +181,14 @@ spec:
                   type: object
                 type: array
               ipamInternetRegistryAssociationArn:
-                description: The Amazon Resource Name (ARN) of the internet registry
-                  association.
                 type: string
               ipamInternetRegistryAssociationId:
-                description: The ID of the internet registry association.
                 type: string
               ipamRegion:
-                description: The Amazon Web Services Region of the IPAM.
                 type: string
               ownerId:
-                description: The ID of the Amazon Web Services account that owns the
-                  internet registry association.
                 type: string
               state:
-                description: The state of the internet registry association.
                 type: string
             type: object
         required:

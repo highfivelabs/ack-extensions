@@ -1,196 +1,252 @@
 {
-  "typeName" : "AWS::QuickSight::VPCConnection",
-  "description" : "Definition of the AWS::QuickSight::VPCConnection Resource Type.",
-  "definitions" : {
-    "NetworkInterface" : {
-      "type" : "object",
-      "description" : "<p>The structure that contains information about a network interface.</p>",
-      "properties" : {
-        "SubnetId" : {
-          "type" : "string",
-          "maxLength" : 255,
-          "minLength" : 1,
-          "pattern" : "^subnet-[0-9a-z]*$",
-          "description" : "<p>The subnet ID associated with the network interface.</p>"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AwsAccountId",
+    "/properties/VPCConnectionId"
+  ],
+  "definitions": {
+    "NetworkInterface": {
+      "additionalProperties": false,
+      "properties": {
+        "AvailabilityZone": {
+          "type": "string"
         },
-        "AvailabilityZone" : {
-          "type" : "string",
-          "description" : "<p>The availability zone that the network interface resides in.</p>"
+        "ErrorMessage": {
+          "type": "string"
         },
-        "ErrorMessage" : {
-          "type" : "string",
-          "description" : "<p>An error message.</p>"
+        "NetworkInterfaceId": {
+          "maxLength": 255,
+          "minLength": 0,
+          "pattern": "^eni-[0-9a-z]*$",
+          "type": "string"
         },
-        "Status" : {
-          "$ref" : "#/definitions/NetworkInterfaceStatus"
+        "Status": {
+          "$ref": "#/definitions/NetworkInterfaceStatus"
         },
-        "NetworkInterfaceId" : {
-          "type" : "string",
-          "maxLength" : 255,
-          "minLength" : 0,
-          "pattern" : "^eni-[0-9a-z]*$",
-          "description" : "<p>The network interface ID.</p>"
+        "SubnetId": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^subnet-[0-9a-z]*$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "NetworkInterfaceStatus" : {
-      "type" : "string",
-      "enum" : [ "CREATING", "AVAILABLE", "CREATION_FAILED", "UPDATING", "UPDATE_FAILED", "DELETING", "DELETED", "DELETION_FAILED", "DELETION_SCHEDULED", "ATTACHMENT_FAILED_ROLLBACK_FAILED" ]
+    "NetworkInterfaceStatus": {
+      "enum": [
+        "CREATING",
+        "AVAILABLE",
+        "CREATION_FAILED",
+        "UPDATING",
+        "UPDATE_FAILED",
+        "DELETING",
+        "DELETED",
+        "DELETION_FAILED",
+        "DELETION_SCHEDULED",
+        "ATTACHMENT_FAILED_ROLLBACK_FAILED"
+      ],
+      "type": "string"
     },
-    "Tag" : {
-      "type" : "object",
-      "description" : "<p>The key or keys of the key-value pairs for the resource tag or tags assigned to the\n            resource.</p>",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1,
-          "description" : "<p>Tag key.</p>"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1,
-          "description" : "<p>Tag value.</p>"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "VPCConnectionAvailabilityStatus" : {
-      "type" : "string",
-      "enum" : [ "AVAILABLE", "UNAVAILABLE", "PARTIALLY_AVAILABLE" ]
+    "VPCConnectionAvailabilityStatus": {
+      "enum": [
+        "AVAILABLE",
+        "UNAVAILABLE",
+        "PARTIALLY_AVAILABLE"
+      ],
+      "type": "string"
     },
-    "VPCConnectionResourceStatus" : {
-      "type" : "string",
-      "enum" : [ "CREATION_IN_PROGRESS", "CREATION_SUCCESSFUL", "CREATION_FAILED", "UPDATE_IN_PROGRESS", "UPDATE_SUCCESSFUL", "UPDATE_FAILED", "DELETION_IN_PROGRESS", "DELETION_FAILED", "DELETED" ]
+    "VPCConnectionResourceStatus": {
+      "enum": [
+        "CREATION_IN_PROGRESS",
+        "CREATION_SUCCESSFUL",
+        "CREATION_FAILED",
+        "UPDATE_IN_PROGRESS",
+        "UPDATE_SUCCESSFUL",
+        "UPDATE_FAILED",
+        "DELETION_IN_PROGRESS",
+        "DELETION_FAILED",
+        "DELETED"
+      ],
+      "type": "string"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "<p>The Amazon Resource Name (ARN) of the VPC connection.</p>"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "quicksight:CreateVPCConnection",
+        "quicksight:DescribeVPCConnection",
+        "quicksight:ListTagsForResource",
+        "quicksight:TagResource",
+        "iam:PassRole"
+      ]
     },
-    "AvailabilityStatus" : {
-      "$ref" : "#/definitions/VPCConnectionAvailabilityStatus"
+    "delete": {
+      "permissions": [
+        "quicksight:DescribeVPCConnection",
+        "quicksight:DeleteVPCConnection",
+        "quicksight:ListTagsForResource",
+        "iam:PassRole"
+      ]
     },
-    "AwsAccountId" : {
-      "type" : "string",
-      "maxLength" : 12,
-      "minLength" : 12,
-      "pattern" : "^[0-9]{12}$"
+    "list": {
+      "permissions": [
+        "quicksight:ListVPCConnections"
+      ]
     },
-    "CreatedTime" : {
-      "type" : "string",
-      "description" : "<p>The time that the VPC connection was created.</p>",
-      "format" : "date-time"
+    "read": {
+      "permissions": [
+        "quicksight:DescribeVPCConnection",
+        "quicksight:ListTagsForResource"
+      ]
     },
-    "DnsResolvers" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string"
-      },
-      "insertionOrder" : false
-    },
-    "LastUpdatedTime" : {
-      "type" : "string",
-      "description" : "<p>The time that the VPC connection was last updated.</p>",
-      "format" : "date-time"
-    },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 128,
-      "minLength" : 1
-    },
-    "NetworkInterfaces" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/NetworkInterface"
-      },
-      "maxItems" : 15,
-      "minItems" : 0,
-      "description" : "<p>A list of network interfaces.</p>",
-      "insertionOrder" : false
-    },
-    "RoleArn" : {
-      "type" : "string"
-    },
-    "SecurityGroupIds" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string",
-        "maxLength" : 255,
-        "minLength" : 1,
-        "pattern" : "^sg-[0-9a-z]*$"
-      },
-      "maxItems" : 16,
-      "minItems" : 1,
-      "insertionOrder" : false
-    },
-    "Status" : {
-      "$ref" : "#/definitions/VPCConnectionResourceStatus"
-    },
-    "SubnetIds" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string",
-        "maxLength" : 255,
-        "minLength" : 1,
-        "pattern" : "^subnet-[0-9a-z]*$"
-      },
-      "maxItems" : 15,
-      "minItems" : 2,
-      "insertionOrder" : false
-    },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "maxItems" : 200,
-      "minItems" : 1,
-      "insertionOrder" : false
-    },
-    "VPCConnectionId" : {
-      "type" : "string",
-      "maxLength" : 1000,
-      "minLength" : 1,
-      "pattern" : "[\\w\\-]+"
-    },
-    "VPCId" : {
-      "type" : "string",
-      "description" : "<p>The Amazon EC2 VPC ID associated with the VPC connection.</p>"
+    "update": {
+      "permissions": [
+        "quicksight:DescribeVPCConnection",
+        "quicksight:UpdateVPCConnection",
+        "quicksight:TagResource",
+        "quicksight:UntagResource",
+        "quicksight:ListTagsForResource",
+        "iam:PassRole"
+      ]
     }
   },
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CreatedTime", "/properties/LastUpdatedTime", "/properties/NetworkInterfaces", "/properties/Status", "/properties/VPCId" ],
-  "writeOnlyProperties" : [ "/properties/SubnetIds" ],
-  "createOnlyProperties" : [ "/properties/AwsAccountId", "/properties/VPCConnectionId" ],
-  "primaryIdentifier" : [ "/properties/AwsAccountId", "/properties/VPCConnectionId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "quicksight:CreateVPCConnection", "quicksight:DescribeVPCConnection", "quicksight:ListTagsForResource", "quicksight:TagResource", "iam:PassRole" ]
+  "primaryIdentifier": [
+    "/properties/AwsAccountId",
+    "/properties/VPCConnectionId"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "quicksight:DescribeVPCConnection", "quicksight:ListTagsForResource" ]
+    "AvailabilityStatus": {
+      "$ref": "#/definitions/VPCConnectionAvailabilityStatus"
     },
-    "update" : {
-      "permissions" : [ "quicksight:DescribeVPCConnection", "quicksight:UpdateVPCConnection", "quicksight:TagResource", "quicksight:UntagResource", "quicksight:ListTagsForResource", "iam:PassRole" ]
+    "AwsAccountId": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "^[0-9]{12}$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "quicksight:DescribeVPCConnection", "quicksight:DeleteVPCConnection", "quicksight:ListTagsForResource", "iam:PassRole" ]
+    "CreatedTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "quicksight:ListVPCConnections" ]
+    "DnsResolvers": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "LastUpdatedTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "NetworkInterfaces": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/NetworkInterface"
+      },
+      "maxItems": 15,
+      "minItems": 0,
+      "type": "array"
+    },
+    "RoleArn": {
+      "type": "string"
+    },
+    "SecurityGroupIds": {
+      "insertionOrder": false,
+      "items": {
+        "maxLength": 255,
+        "minLength": 1,
+        "pattern": "^sg-[0-9a-z]*$",
+        "type": "string"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "type": "array"
+    },
+    "Status": {
+      "$ref": "#/definitions/VPCConnectionResourceStatus"
+    },
+    "SubnetIds": {
+      "insertionOrder": false,
+      "items": {
+        "maxLength": 255,
+        "minLength": 1,
+        "pattern": "^subnet-[0-9a-z]*$",
+        "type": "string"
+      },
+      "maxItems": 15,
+      "minItems": 2,
+      "type": "array"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "type": "array"
+    },
+    "VPCConnectionId": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "pattern": "[\\w\\-]+",
+      "type": "string"
+    },
+    "VPCId": {
+      "type": "string"
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "quicksight:TagResource", "quicksight:UntagResource", "quicksight:ListTagsForResource" ]
-  }
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CreatedTime",
+    "/properties/LastUpdatedTime",
+    "/properties/NetworkInterfaces",
+    "/properties/Status",
+    "/properties/VPCId"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "quicksight:TagResource",
+      "quicksight:UntagResource",
+      "quicksight:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::QuickSight::VPCConnection",
+  "writeOnlyProperties": [
+    "/properties/SubnetIds"
+  ]
 }

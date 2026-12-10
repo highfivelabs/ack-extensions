@@ -21,7 +21,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: CustomerGateway is the Schema for the CustomerGateways API
         properties:
           apiVersion:
             description: |-
@@ -41,70 +40,36 @@ spec:
           metadata:
             type: object
           spec:
-            description: |-
-              CustomerGatewaySpec defines the desired state of CustomerGateway.
-
-              Describes a customer gateway.
             properties:
               bgpASN:
-                description: |-
-                  For customer gateway devices that support BGP, specify the device's ASN.
-                  You must specify either BgpAsn or BgpAsnExtended when creating the customer
-                  gateway. If the ASN is larger than 2,147,483,647, you must use BgpAsnExtended.
-
-                  Default: 65000
-
-                  Valid values: 1 to 2,147,483,647
                 format: int64
                 type: integer
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               bgpASNExtended:
-                description: |-
-                  For customer gateway devices that support BGP, specify the device's ASN.
-                  You must specify either BgpAsn or BgpAsnExtended when creating the customer
-                  gateway. If the ASN is larger than 2,147,483,647, you must use BgpAsnExtended.
-
-                  Valid values: 2,147,483,648 to 4,294,967,295
                 format: int64
                 type: integer
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               certificateARN:
-                description: The Amazon Resource Name (ARN) for the customer gateway
-                  certificate.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               deviceName:
-                description: |-
-                  A name for the customer gateway device.
-
-                  Length Constraints: Up to 255 characters.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               ipAddress:
-                description: |-
-                  The IP address for the customer gateway device's outside interface. The address
-                  must be static. If OutsideIpAddressType in your VPN connection options is
-                  set to PrivateIpv4, you can use an RFC6598 or RFC1918 private IPv4 address.
-                  If OutsideIpAddressType is set to Ipv6, you can use an IPv6 address.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               tags:
-                description: |-
-                  The tags. The value parameter is required, but if you don't want the tag
-                  to have a value, specify the parameter with no value, and we set the value
-                  to an empty string.
                 items:
-                  description: Describes a tag.
                   properties:
                     key:
                       type: string
@@ -113,8 +78,6 @@ spec:
                   type: object
                 type: array
               type_:
-                description: The type of VPN connection that this customer gateway
-                  supports (ipsec.1).
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -123,13 +86,13 @@ spec:
             - type_
             type: object
           status:
-            description: CustomerGatewayStatus defines the observed state of CustomerGateway
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -159,11 +122,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service
@@ -194,12 +152,8 @@ spec:
                   type: object
                 type: array
               customerGatewayID:
-                description: The ID of the customer gateway.
                 type: string
               state:
-                description: |-
-                  The current state of the customer gateway (pending | available | deleting
-                  | deleted).
                 type: string
             type: object
         type: object

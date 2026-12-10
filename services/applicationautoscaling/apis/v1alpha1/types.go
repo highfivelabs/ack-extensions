@@ -20,16 +20,11 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// Hack to avoid import errors during build...
 var (
 	_ = &metav1.Time{}
 	_ = ackv1alpha1.AWSAccountID("")
 )
 
-// Describes the reason for an activity that isn't scaled (not scaled activity),
-// in machine-readable format. For help interpreting the not scaled reason details,
-// see Scaling activities for Application Auto Scaling (https://docs.aws.amazon.com/autoscaling/application/userguide/application-auto-scaling-scaling-activities.html)
-// in the Application Auto Scaling User Guide.
 type NotScaledReason struct {
 	Code            *string `json:"code,omitempty"`
 	CurrentCapacity *int64  `json:"currentCapacity,omitempty"`
@@ -37,21 +32,14 @@ type NotScaledReason struct {
 	MinCapacity     *int64  `json:"minCapacity,omitempty"`
 }
 
-// The metric data to return. Also defines whether this call is returning data
-// for one metric only, or whether it is performing a math expression on the
-// values of returned metric statistics to create a new time series. A time
-// series is a series of data points, each of which is associated with a timestamp.
 type PredictiveScalingMetricDataQuery struct {
 	Label *string `json:"label,omitempty"`
 }
 
-// This structure defines the CloudWatch metric to return, along with the statistic
-// and unit.
 type PredictiveScalingMetricStat struct {
 	Stat *string `json:"stat,omitempty"`
 }
 
-// Represents a scalable target.
 type ScalableTarget struct {
 	CreationTime      *metav1.Time `json:"creationTime,omitempty"`
 	MaxCapacity       *int64       `json:"maxCapacity,omitempty"`
@@ -64,13 +52,11 @@ type ScalableTarget struct {
 	ServiceNamespace  *string      `json:"serviceNamespace,omitempty"`
 }
 
-// Represents the minimum and maximum capacity for a scheduled action.
 type ScalableTargetAction struct {
 	MaxCapacity *int64 `json:"maxCapacity,omitempty"`
 	MinCapacity *int64 `json:"minCapacity,omitempty"`
 }
 
-// Represents a scaling activity.
 type ScalingActivity struct {
 	Cause             *string      `json:"cause,omitempty"`
 	Description       *string      `json:"description,omitempty"`
@@ -83,12 +69,6 @@ type ScalingActivity struct {
 	StatusMessage     *string      `json:"statusMessage,omitempty"`
 }
 
-// Represents a scaling policy to use with Application Auto Scaling.
-//
-// For more information about configuring scaling policies for a specific service,
-// see Amazon Web Services services that you can use with Application Auto Scaling
-// (https://docs.aws.amazon.com/autoscaling/application/userguide/integrated-services-list.html)
-// in the Application Auto Scaling User Guide.
 type ScalingPolicy struct {
 	CreationTime      *metav1.Time `json:"creationTime,omitempty"`
 	PolicyARN         *string      `json:"policyARN,omitempty"`
@@ -97,13 +77,11 @@ type ScalingPolicy struct {
 	ServiceNamespace  *string      `json:"serviceNamespace,omitempty"`
 }
 
-// Represents a scheduled action.
 type ScheduledAction_SDK struct {
-	CreationTime      *metav1.Time `json:"creationTime,omitempty"`
-	EndTime           *metav1.Time `json:"endTime,omitempty"`
-	ResourceID        *string      `json:"resourceID,omitempty"`
-	ScalableDimension *string      `json:"scalableDimension,omitempty"`
-	// Represents the minimum and maximum capacity for a scheduled action.
+	CreationTime         *metav1.Time          `json:"creationTime,omitempty"`
+	EndTime              *metav1.Time          `json:"endTime,omitempty"`
+	ResourceID           *string               `json:"resourceID,omitempty"`
+	ScalableDimension    *string               `json:"scalableDimension,omitempty"`
 	ScalableTargetAction *ScalableTargetAction `json:"scalableTargetAction,omitempty"`
 	Schedule             *string               `json:"schedule,omitempty"`
 	ScheduledActionARN   *string               `json:"scheduledActionARN,omitempty"`
@@ -113,24 +91,10 @@ type ScheduledAction_SDK struct {
 	Timezone             *string               `json:"timezone,omitempty"`
 }
 
-// The metric data to return. Also defines whether this call is returning data
-// for one metric only, or whether it is performing a math expression on the
-// values of returned metric statistics to create a new time series. A time
-// series is a series of data points, each of which is associated with a timestamp.
-//
-// For more information and examples, see Create a target tracking scaling policy
-// for Application Auto Scaling using metric math (https://docs.aws.amazon.com/autoscaling/application/userguide/application-auto-scaling-target-tracking-metric-math.html)
-// in the Application Auto Scaling User Guide.
 type TargetTrackingMetricDataQuery struct {
 	Label *string `json:"label,omitempty"`
 }
 
-// This structure defines the CloudWatch metric to return, along with the statistic
-// and unit.
-//
-// For more information about the CloudWatch terminology below, see Amazon CloudWatch
-// concepts (https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html)
-// in the Amazon CloudWatch User Guide.
 type TargetTrackingMetricStat struct {
 	Stat *string `json:"stat,omitempty"`
 }

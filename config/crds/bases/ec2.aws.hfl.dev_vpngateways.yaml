@@ -21,7 +21,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: VPNGateway is the Schema for the VPNGateways API
         properties:
           apiVersion:
             description: |-
@@ -41,36 +40,20 @@ spec:
           metadata:
             type: object
           spec:
-            description: |-
-              VpnGatewaySpec defines the desired state of VpnGateway.
-
-              Describes a virtual private gateway.
             properties:
               amazonSideASN:
-                description: |-
-                  A private Autonomous System Number (ASN) for the Amazon side of a BGP session.
-                  If you're using a 16-bit ASN, it must be in the 64512 to 65534 range. If
-                  you're using a 32-bit ASN, it must be in the 4200000000 to 4294967294 range.
-
-                  Default: 64512
                 format: int64
                 type: integer
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               availabilityZone:
-                description: The Availability Zone for the virtual private gateway.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               tags:
-                description: |-
-                  The tags. The value parameter is required, but if you don't want the tag
-                  to have a value, specify the parameter with no value, and we set the value
-                  to an empty string.
                 items:
-                  description: Describes a tag.
                   properties:
                     key:
                       type: string
@@ -79,14 +62,11 @@ spec:
                   type: object
                 type: array
               type_:
-                description: The type of VPN connection this virtual private gateway
-                  supports.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               vpc:
-                description: The ID of the VPC.
                 type: string
               vpcRef:
                 description: "AWSResourceReferenceWrapper provides a wrapper around
@@ -109,13 +89,13 @@ spec:
             - type_
             type: object
           status:
-            description: VPNGatewayStatus defines the observed state of VPNGateway
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -145,11 +125,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service
@@ -180,13 +155,9 @@ spec:
                   type: object
                 type: array
               state:
-                description: The current state of the virtual private gateway.
                 type: string
               vpcAttachments:
-                description: Any VPCs attached to the virtual private gateway.
                 items:
-                  description: Describes an attachment between a virtual private gateway
-                    and a VPC.
                   properties:
                     state:
                       type: string
@@ -195,7 +166,6 @@ spec:
                   type: object
                 type: array
               vpnGatewayID:
-                description: The ID of the virtual private gateway.
                 type: string
             type: object
         type: object

@@ -49,46 +49,26 @@ spec:
           spec:
             properties:
               amiId:
-                description: The ID of the Amazon Machine Image (AMI) that AWS PCS
-                  uses to launch instances. If not provided, AWS PCS uses the AMI
-                  ID specified in the custom launch template.
                 type: string
               clusterId:
-                description: The ID of the cluster of the compute node group.
                 type: string
                 x-kubernetes-validations:
                 - message: 'clusterId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               customLaunchTemplate:
-                description: An Amazon EC2 launch template AWS PCS uses to launch
-                  compute nodes.
                 properties:
                   templateId:
-                    description: The ID of the EC2 launch template to use to provision
-                      instances.
                     type: string
                   version:
-                    description: The version of the EC2 launch template to use to
-                      provision instances.
                     type: string
                 type: object
               iamInstanceProfileArn:
-                description: The Amazon Resource Name (ARN) of the IAM instance profile
-                  used to pass an IAM role when launching EC2 instances. The role
-                  contained in your instance profile must have pcs:RegisterComputeNodeGroupInstance
-                  permissions attached to provision instances correctly.
                 type: string
               instanceConfigs:
-                description: A list of EC2 instance configurations that AWS PCS can
-                  provision in the compute node group.
                 items:
-                  description: An EC2 instance configuration AWS PCS uses to launch
-                    compute nodes.
                   properties:
                     instanceType:
-                      description: The EC2 instance type that AWS PCS can provision
-                        in the compute node group.
                       type: string
                   type: object
                 type: array
@@ -97,92 +77,59 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               launchTemplateMode:
-                description: How AWS PCS gets the launch template for the compute
-                  node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS
-                  generate and manage the launch template from the instance settings;
-                  omit CustomLaunchTemplate. Defaults to CUSTOM on create.
                 enum:
                 - CUSTOM
                 - MANAGED
                 type: string
               name:
-                description: The name that identifies the compute node group.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               nodeLifecycleActions:
-                description: Custom scripts that run at defined points in a compute
-                  node's lifecycle.
                 properties:
                   scriptCachingPolicy:
-                    description: Controls whether lifecycle scripts are downloaded
-                      once at first boot (CACHE_ONCE) or re-downloaded on every reboot
-                      (REFRESH_ON_REBOOT). Defaults to CACHE_ONCE.
                     enum:
                     - CACHE_ONCE
                     - REFRESH_ON_REBOOT
                     type: string
                   stages:
-                    description: The ordered scripts to run at each compute node lifecycle
-                      stage.
                     properties:
                       nodeBootstrapped:
-                        description: Scripts to run after the node is bootstrapped,
-                          once the PCS configuration phase completes and before slurmd
-                          starts.
                         items:
-                          description: A single lifecycle script with its source,
-                            arguments, and error behavior.
                           properties:
                             arguments:
-                              description: An ordered list of arguments passed to
-                                the script.
                               items:
                                 maxLength: 256
                                 type: string
                               maxItems: 20
                               type: array
                             executionPolicy:
-                              description: Whether the script runs only on the node's
-                                first boot (FIRST_BOOT_ONLY) or on every boot including
-                                reboots (EVERY_BOOT). Defaults to FIRST_BOOT_ONLY.
                               enum:
                               - FIRST_BOOT_ONLY
                               - EVERY_BOOT
                               type: string
                             name:
-                              description: A human-readable name that identifies the
-                                script.
                               maxLength: 64
                               minLength: 1
                               type: string
                             onError:
-                              description: The behavior when the script exits with
-                                an error. Defaults to TERMINATE.
                               enum:
                               - TERMINATE
                               - STOP_SEQUENCE
                               - CONTINUE
                               type: string
                             scriptSource:
-                              description: The external location of a lifecycle script.
                               properties:
                                 checksum:
-                                  description: A 64-character hexadecimal SHA-256
-                                    digest used to verify script integrity.
                                   maxLength: 64
                                   minLength: 64
                                   type: string
                                 s3VersionId:
-                                  description: The S3 object version ID of the script,
-                                    when stored in a versioned bucket.
                                   maxLength: 1024
                                   type: string
                                 scriptLocation:
-                                  description: The S3 URI or HTTPS URL where the script
-                                    is stored.
                                   maxLength: 1024
                                   minLength: 1
                                   type: string
@@ -197,59 +144,39 @@ spec:
                         minItems: 1
                         type: array
                       nodeReady:
-                        description: Scripts to execute when the node becomes ready
-                          (every boot).
                         items:
-                          description: A single lifecycle script with its source,
-                            arguments, and error behavior.
                           properties:
                             arguments:
-                              description: An ordered list of arguments passed to
-                                the script.
                               items:
                                 maxLength: 256
                                 type: string
                               maxItems: 20
                               type: array
                             executionPolicy:
-                              description: Whether the script runs only on the node's
-                                first boot (FIRST_BOOT_ONLY) or on every boot including
-                                reboots (EVERY_BOOT). Defaults to FIRST_BOOT_ONLY.
                               enum:
                               - FIRST_BOOT_ONLY
                               - EVERY_BOOT
                               type: string
                             name:
-                              description: A human-readable name that identifies the
-                                script.
                               maxLength: 64
                               minLength: 1
                               type: string
                             onError:
-                              description: The behavior when the script exits with
-                                an error. Defaults to TERMINATE.
                               enum:
                               - TERMINATE
                               - STOP_SEQUENCE
                               - CONTINUE
                               type: string
                             scriptSource:
-                              description: The external location of a lifecycle script.
                               properties:
                                 checksum:
-                                  description: A 64-character hexadecimal SHA-256
-                                    digest used to verify script integrity.
                                   maxLength: 64
                                   minLength: 64
                                   type: string
                                 s3VersionId:
-                                  description: The S3 object version ID of the script,
-                                    when stored in a versioned bucket.
                                   maxLength: 1024
                                   type: string
                                 scriptLocation:
-                                  description: The S3 URI or HTTPS URL where the script
-                                    is stored.
                                   maxLength: 1024
                                   minLength: 1
                                   type: string
@@ -268,11 +195,6 @@ spec:
                 - stages
                 type: object
               purchaseOption:
-                description: Specifies how EC2 instances are purchased on your behalf.
-                  AWS PCS supports On-Demand, Spot, Capacity Block, and Interruptible
-                  Capacity Reservation instances. For more information, see Instance
-                  purchasing options in the Amazon Elastic Compute Cloud User Guide.
-                  If you don't provide this option, it defaults to On-Demand.
                 enum:
                 - ONDEMAND
                 - SPOT
@@ -280,17 +202,11 @@ spec:
                 - INTERRUPTIBLE_CAPACITY_RESERVATION
                 type: string
               scalingConfiguration:
-                description: Specifies the boundaries of the compute node group auto
-                  scaling.
                 properties:
                   maxInstanceCount:
-                    description: The upper bound of the number of instances allowed
-                      in the compute fleet.
                     minimum: 0
                     type: integer
                   minInstanceCount:
-                    description: The lower bound of the number of instances allowed
-                      in the compute fleet.
                     minimum: 0
                     type: integer
                 required:
@@ -298,54 +214,27 @@ spec:
                 - minInstanceCount
                 type: object
               securityGroupIds:
-                description: The IDs of the EC2 security groups configured directly
-                  on the compute node group. These replace the security groups from
-                  the custom launch template. A request cannot specify this property
-                  with a launch template that defines NetworkInterfaces. When not
-                  provided and a custom launch template is present, AWS PCS uses the
-                  security groups from the launch template.
                 items:
-                  description: An EC2 security group ID.
                   type: string
                 type: array
               slurmConfiguration:
-                description: Additional options related to the Slurm scheduler.
                 properties:
                   gresCustomSettings:
-                    description: Additional Slurm gres.conf records for the compute
-                      node group. Each item is a map of gres.conf attribute names
-                      to values describing one gres.conf record (for example a GPU
-                      topology, MIG, MPS, or custom GRES entry). AWS PCS adds the
-                      NodeName= prefix and merges these records with the GPU record
-                      it derives from the instance type.
                     items:
                       additionalProperties:
                         type: string
-                      description: 'A single Slurm gres.conf record, expressed as
-                        a map of gres.conf attribute names to their values (for example,
-                        {"Name": "gpu", "Type": "a100", "File": "/dev/nvidia[0-7]"}
-                        or {"AutoDetect": "nvml"}). AWS PCS adds the NodeName= prefix
-                        for the compute node group.'
                       type: object
                     type: array
                   scaleDownIdleTimeInSeconds:
-                    description: The time before an idle node is scaled down.
                     maximum: 10000000
                     minimum: 1
                     type: integer
                   slurmCustomSettings:
-                    description: Additional Slurm-specific configuration that directly
-                      maps to Slurm settings.
                     items:
-                      description: Additional settings that directly map to Slurm
-                        settings.
                       properties:
                         parameterName:
-                          description: 'AWS PCS supports configuration of the following
-                            Slurm parameters for compute node groups: Weight and RealMemory.'
                           type: string
                         parameterValue:
-                          description: The value for the configured Slurm setting.
                           type: string
                       required:
                       - parameterName
@@ -354,14 +243,8 @@ spec:
                     type: array
                 type: object
               spotOptions:
-                description: Additional configuration when you specify SPOT as the
-                  purchase option.
                 properties:
                   allocationStrategy:
-                    description: The Amazon EC2 allocation strategy AWS PCS uses to
-                      provision EC2 instances. AWS PCS supports lowest price, capacity
-                      optimized, and price capacity optimized. If you don't provide
-                      this option, it defaults to price capacity optimized.
                     enum:
                     - lowest-price
                     - capacity-optimized
@@ -369,26 +252,14 @@ spec:
                     type: string
                 type: object
               sshKeyName:
-                description: The name of the EC2 key pair configured directly on the
-                  compute node group. The key pair must exist in the caller's account
-                  and Region and overrides the key pair from the custom launch template.
-                  When not provided and a custom launch template is present, AWS PCS
-                  uses the key pair from the launch template.
                 type: string
               subnetIds:
-                description: The list of subnet IDs where instances are provisioned
-                  by the compute node group. The subnets must be in the same VPC as
-                  the cluster.
                 items:
-                  description: A VPC subnet ID.
                   type: string
                 type: array
               tags:
                 additionalProperties:
                   type: string
-                description: 1 or more tags added to the resource. Each tag consists
-                  of a tag key and tag value. The tag value is optional and can be
-                  an empty string.
                 type: object
             required:
             - clusterId
@@ -424,8 +295,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The unique Amazon Resource Name (ARN) of the compute
-                  node group.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -479,26 +348,17 @@ spec:
                   type: object
                 type: array
               errorInfo:
-                description: The list of errors that occurred during compute node
-                  group provisioning.
                 items:
-                  description: An error that occurred during resource provisioning.
                   properties:
                     code:
-                      description: The short-form error code.
                       type: string
                     message:
-                      description: The detailed error information.
                       type: string
                   type: object
                 type: array
               id:
-                description: The generated unique ID of the compute node group.
                 type: string
               status:
-                description: The provisioning status of the compute node group. The
-                  provisioning status doesn't indicate the overall health of the compute
-                  node group.
                 type: string
             type: object
         required:

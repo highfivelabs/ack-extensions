@@ -49,52 +49,34 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the status.
                 maxLength: 250
                 minLength: 1
                 type: string
               displayOrder:
-                description: The display order of the status.
                 maximum: 50
                 minimum: 1
                 type: integer
               instanceArn:
-                description: The identifier of the Amazon Connect instance.
                 type: string
               name:
-                description: The name of the status.
                 maxLength: 127
                 minLength: 1
                 type: string
               resetOrderNumber:
-                description: A number indicating the reset order of the agent status.
                 type: boolean
               state:
-                description: The state of the status.
                 enum:
                 - ENABLED
                 - DISABLED
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       type: string
                   required:
@@ -104,7 +86,6 @@ spec:
                 maxItems: 50
                 type: array
               type:
-                description: The type of agent status.
                 enum:
                 - ROUTABLE
                 - CUSTOM
@@ -132,7 +113,6 @@ spec:
                 - region
                 type: object
               agentStatusArn:
-                description: The Amazon Resource Name (ARN) of the agent status.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -186,10 +166,8 @@ spec:
                   type: object
                 type: array
               lastModifiedRegion:
-                description: Last modified region.
                 type: string
               lastModifiedTime:
-                description: Last modified time.
                 type: number
             type: object
         required:

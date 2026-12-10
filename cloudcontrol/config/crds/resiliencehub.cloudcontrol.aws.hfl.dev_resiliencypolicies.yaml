@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               dataLocationConstraint:
-                description: Data Location Constraint of the Policy.
                 enum:
                 - AnyLocation
                 - SameContinent
@@ -58,52 +57,40 @@ spec:
               policy:
                 properties:
                   az:
-                    description: Failure Policy.
                     properties:
                       rpoInSecs:
-                        description: RPO in seconds.
                         type: integer
                       rtoInSecs:
-                        description: RTO in seconds.
                         type: integer
                     required:
                     - rpoInSecs
                     - rtoInSecs
                     type: object
                   hardware:
-                    description: Failure Policy.
                     properties:
                       rpoInSecs:
-                        description: RPO in seconds.
                         type: integer
                       rtoInSecs:
-                        description: RTO in seconds.
                         type: integer
                     required:
                     - rpoInSecs
                     - rtoInSecs
                     type: object
                   region:
-                    description: Failure Policy.
                     properties:
                       rpoInSecs:
-                        description: RPO in seconds.
                         type: integer
                       rtoInSecs:
-                        description: RTO in seconds.
                         type: integer
                     required:
                     - rpoInSecs
                     - rtoInSecs
                     type: object
                   software:
-                    description: Failure Policy.
                     properties:
                       rpoInSecs:
-                        description: RPO in seconds.
                         type: integer
                       rtoInSecs:
-                        description: RTO in seconds.
                         type: integer
                     required:
                     - rpoInSecs
@@ -115,11 +102,9 @@ spec:
                 - software
                 type: object
               policyDescription:
-                description: Description of Resiliency Policy.
                 maxLength: 500
                 type: string
               policyName:
-                description: Name of Resiliency Policy.
                 type: string
               tags:
                 additionalProperties:
@@ -127,7 +112,6 @@ spec:
                   type: string
                 type: object
               tier:
-                description: Resiliency Policy Tier.
                 enum:
                 - MissionCritical
                 - Critical
@@ -208,7 +192,6 @@ spec:
                   type: object
                 type: array
               policyArn:
-                description: Amazon Resource Name (ARN) of the Resiliency Policy.
                 type: string
             type: object
         required:

@@ -49,11 +49,8 @@ spec:
           spec:
             properties:
               description:
-                description: Description of the SourceApiAssociation.
                 type: string
               mergedApiIdentifier:
-                description: Identifier of the Merged GraphQLApi to associate. It
-                  could be either GraphQLApi ApiId or ARN
                 type: string
                 x-kubernetes-validations:
                 - message: 'mergedApiIdentifier is create-only (CloudFormation createOnlyProperties):
@@ -62,16 +59,12 @@ spec:
               sourceApiAssociationConfig:
                 properties:
                   mergeType:
-                    description: Configuration of the merged behavior for the association.
-                      For example when it could be auto or has to be manual.
                     enum:
                     - AUTO_MERGE
                     - MANUAL_MERGE
                     type: string
                 type: object
               sourceApiIdentifier:
-                description: Identifier of the Source GraphQLApi to associate. It
-                  could be either GraphQLApi ApiId or ARN
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourceApiIdentifier is create-only (CloudFormation createOnlyProperties):
@@ -102,10 +95,8 @@ spec:
                 - region
                 type: object
               associationArn:
-                description: ARN of the SourceApiAssociation.
                 type: string
               associationId:
-                description: Id of the SourceApiAssociation.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -159,25 +150,18 @@ spec:
                   type: object
                 type: array
               lastSuccessfulMergeDate:
-                description: Date of last schema successful merge.
                 type: string
               mergedApiArn:
-                description: ARN of the Merged API in the association.
                 type: string
               mergedApiId:
-                description: GraphQLApiId of the Merged API in the association.
                 type: string
               sourceApiArn:
-                description: ARN of the source API in the association.
                 type: string
               sourceApiAssociationStatus:
-                description: Current status of SourceApiAssociation.
                 type: string
               sourceApiAssociationStatusDetail:
-                description: Current SourceApiAssociation status details.
                 type: string
               sourceApiId:
-                description: GraphQLApiId of the source API in the association.
                 type: string
             type: object
         required:

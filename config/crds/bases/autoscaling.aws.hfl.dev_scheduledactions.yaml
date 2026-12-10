@@ -17,7 +17,6 @@ spec:
   - name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: ScheduledAction is the Schema for the ScheduledActions API
         properties:
           apiVersion:
             description: |-
@@ -37,98 +36,48 @@ spec:
           metadata:
             type: object
           spec:
-            description: ScheduledActionSpec defines the desired state of ScheduledAction.
             properties:
               autoScalingGroupName:
-                description: |-
-                  The name of the Auto Scaling group.
-
-                  Regex Pattern: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$`
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               desiredCapacity:
-                description: |-
-                  The desired capacity is the initial capacity of the Auto Scaling group after
-                  the scheduled action runs and the capacity it attempts to maintain. It can
-                  scale beyond this capacity if you add more scaling conditions.
-
-                  You must specify at least one of the following properties: MaxSize, MinSize,
-                  or DesiredCapacity.
                 format: int64
                 type: integer
               endTime:
-                description: |-
-                  The date and time for the recurring schedule to end, in UTC. For example,
-                  "2021-06-01T00:00:00Z".
                 format: date-time
                 type: string
               maxSize:
-                description: The maximum size of the Auto Scaling group.
                 format: int64
                 type: integer
               minSize:
-                description: The minimum size of the Auto Scaling group.
                 format: int64
                 type: integer
               recurrence:
-                description: |-
-                  The recurring schedule for this action. This format consists of five fields
-                  separated by white spaces: [Minute] [Hour] [Day_of_Month] [Month_of_Year]
-                  [Day_of_Week]. The value must be in quotes (for example, "30 0 1 1,6,12 *").
-                  For more information about this format, see Crontab (http://crontab.org).
-
-                  When StartTime and EndTime are specified with Recurrence, they form the boundaries
-                  of when the recurring action starts and stops.
-
-                  Cron expressions use Universal Coordinated Time (UTC) by default.
-
-                  Regex Pattern: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$`
                 type: string
               scheduledActionName:
-                description: |-
-                  The name of this scaling action.
-
-                  Regex Pattern: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$`
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               startTime:
-                description: |-
-                  The date and time for this action to start, in YYYY-MM-DDThh:mm:ssZ format
-                  in UTC/GMT only and in quotes (for example, "2021-06-01T00:00:00Z").
-
-                  If you specify Recurrence and StartTime, Amazon EC2 Auto Scaling performs
-                  the action at this time, and then performs the action based on the specified
-                  recurrence.
                 format: date-time
                 type: string
               timeZone:
-                description: |-
-                  Specifies the time zone for a cron expression. If a time zone is not provided,
-                  UTC is used by default.
-
-                  Valid values are the canonical names of the IANA time zones, derived from
-                  the IANA Time Zone Database (such as Etc/GMT+9 or Pacific/Tahiti). For more
-                  information, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-                  (https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
-
-                  Regex Pattern: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$`
                 type: string
             required:
             - autoScalingGroupName
             - scheduledActionName
             type: object
           status:
-            description: ScheduledActionStatus defines the observed state of ScheduledAction
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -158,11 +107,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service

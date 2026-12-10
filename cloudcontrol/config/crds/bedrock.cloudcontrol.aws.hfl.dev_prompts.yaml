@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               customerEncryptionKeyArn:
-                description: A KMS key ARN
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -69,41 +68,30 @@ spec:
                     type: object
                 type: object
               defaultVariant:
-                description: Name for a variant.
                 type: string
               description:
-                description: Name for a prompt resource.
                 maxLength: 200
                 minLength: 1
                 type: string
               name:
-                description: Name for a prompt resource.
                 type: string
               tags:
                 additionalProperties:
-                  description: Value of a tag
                   maxLength: 256
                   minLength: 0
                   type: string
-                description: A map of tag keys and values
                 type: object
               variants:
-                description: List of prompt variants
                 items:
-                  description: Prompt variant
                   properties:
                     additionalModelRequestFields:
-                      description: Contains model-specific configurations
                       type: object
                       x-kubernetes-preserve-unknown-fields: true
                     genAiResource:
-                      description: Target resource to invoke with Prompt
                       properties:
                         agent:
-                          description: Target Agent to invoke with Prompt
                           properties:
                             agentIdentifier:
-                              description: Arn representation of the Agent Alias.
                               maxLength: 2048
                               type: string
                           required:
@@ -111,51 +99,37 @@ spec:
                           type: object
                       type: object
                     inferenceConfiguration:
-                      description: Model inference configuration
                       properties:
                         text:
-                          description: Prompt model inference configuration
                           properties:
                             maxTokens:
-                              description: Maximum length of output
                               maximum: 512000
                               minimum: 0
                               type: number
                             stopSequences:
-                              description: List of stop sequences
                               items:
                                 type: string
                               maxItems: 4
                               minItems: 0
                               type: array
                             temperature:
-                              description: Controls randomness, higher values increase
-                                diversity
                               maximum: 1
                               minimum: 0
                               type: number
                             topP:
-                              description: Cumulative probability cutoff for token
-                                selection
                               maximum: 1
                               minimum: 0
                               type: number
                           type: object
                       type: object
                     metadata:
-                      description: List of metadata to associate with the prompt variant.
                       items:
-                        description: Contains a key-value pair that defines a metadata
-                          tag and value to attach to a prompt variant.
                         properties:
                           key:
-                            description: The key of a metadata tag for a prompt variant.
                             maxLength: 128
                             minLength: 1
                             type: string
                           value:
-                            description: The value of a metadata tag for a prompt
-                              variant.
                             maxLength: 1024
                             minLength: 1
                             type: string
@@ -167,48 +141,33 @@ spec:
                       minItems: 0
                       type: array
                     modelId:
-                      description: ARN or Id of a Bedrock Foundational Model or Inference
-                        Profile, or the ARN of a imported model, or a provisioned
-                        throughput ARN for custom models.
                       maxLength: 2048
                       minLength: 1
                       type: string
                     name:
-                      description: Name for a variant.
                       type: string
                     templateConfiguration:
-                      description: Prompt template configuration
                       properties:
                         chat:
-                          description: Configuration for chat prompt template
                           properties:
                             inputVariables:
-                              description: List of input variables
                               items:
-                                description: Input variable
                                 properties:
                                   name:
-                                    description: Name for an input variable
                                     type: string
                                 type: object
                               maxItems: 20
                               minItems: 0
                               type: array
                             messages:
-                              description: List of messages for chat prompt template
                               items:
-                                description: Chat prompt Message
                                 properties:
                                   content:
-                                    description: List of Content Blocks
                                     items:
-                                      description: Configuration for chat prompt template
                                       properties:
                                         cachePoint:
-                                          description: CachePointBlock
                                           properties:
                                             type:
-                                              description: CachePoint types for CachePointBlock
                                               enum:
                                               - default
                                               type: string
@@ -216,15 +175,12 @@ spec:
                                           - type
                                           type: object
                                         text:
-                                          description: Configuration for chat prompt
-                                            template
                                           minLength: 1
                                           type: string
                                       type: object
                                     minItems: 1
                                     type: array
                                   role:
-                                    description: Conversation roles for the chat prompt
                                     enum:
                                     - user
                                     - assistant
@@ -236,15 +192,11 @@ spec:
                               minItems: 0
                               type: array
                             system:
-                              description: Configuration for chat prompt template
                               items:
-                                description: Configuration for chat prompt template
                                 properties:
                                   cachePoint:
-                                    description: CachePointBlock
                                     properties:
                                       type:
-                                        description: CachePoint types for CachePointBlock
                                         enum:
                                         - default
                                         type: string
@@ -252,31 +204,24 @@ spec:
                                     - type
                                     type: object
                                   text:
-                                    description: Configuration for chat prompt template
                                     minLength: 1
                                     type: string
                                 type: object
                               minItems: 0
                               type: array
                             toolConfiguration:
-                              description: Tool configuration
                               properties:
                                 toolChoice:
-                                  description: Tool choice
                                   properties:
                                     any:
-                                      description: Any Tool choice
                                       type: object
                                       x-kubernetes-preserve-unknown-fields: true
                                     auto:
-                                      description: Auto Tool choice
                                       type: object
                                       x-kubernetes-preserve-unknown-fields: true
                                     tool:
-                                      description: Specific Tool choice
                                       properties:
                                         name:
-                                          description: Tool name
                                           maxLength: 64
                                           minLength: 1
                                           type: string
@@ -285,15 +230,11 @@ spec:
                                       type: object
                                   type: object
                                 tools:
-                                  description: List of Tools
                                   items:
-                                    description: Tool details
                                     properties:
                                       cachePoint:
-                                        description: CachePointBlock
                                         properties:
                                           type:
-                                            description: CachePoint types for CachePointBlock
                                             enum:
                                             - default
                                             type: string
@@ -301,20 +242,17 @@ spec:
                                         - type
                                         type: object
                                       toolSpec:
-                                        description: Tool specification
                                         properties:
                                           description:
                                             minLength: 1
                                             type: string
                                           inputSchema:
-                                            description: Tool input schema
                                             properties:
                                               json:
                                                 type: object
                                                 x-kubernetes-preserve-unknown-fields: true
                                             type: object
                                           name:
-                                            description: Tool name
                                             maxLength: 64
                                             minLength: 1
                                             type: string
@@ -332,13 +270,10 @@ spec:
                           - messages
                           type: object
                         text:
-                          description: Configuration for text prompt template
                           properties:
                             cachePoint:
-                              description: CachePointBlock
                               properties:
                                 type:
-                                  description: CachePoint types for CachePointBlock
                                   enum:
                                   - default
                                   type: string
@@ -346,38 +281,29 @@ spec:
                               - type
                               type: object
                             inputVariables:
-                              description: List of input variables
                               items:
-                                description: Input variable
                                 properties:
                                   name:
-                                    description: Name for an input variable
                                     type: string
                                 type: object
                               maxItems: 20
                               minItems: 0
                               type: array
                             text:
-                              description: Prompt content for String prompt template
                               maxLength: 200000
                               minLength: 1
                               type: string
                             textS3Location:
-                              description: The identifier for the S3 resource.
                               properties:
                                 bucket:
-                                  description: A bucket in S3
                                   maxLength: 63
                                   minLength: 3
                                   type: string
                                 key:
-                                  description: A object key in S3
                                   maxLength: 1024
                                   minLength: 1
                                   type: string
                                 version:
-                                  description: The version of the the S3 object to
-                                    use
                                   maxLength: 1024
                                   minLength: 1
                                   type: string
@@ -388,7 +314,6 @@ spec:
                           type: object
                       type: object
                     templateType:
-                      description: Prompt template type
                       enum:
                       - TEXT
                       - CHAT
@@ -425,7 +350,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: ARN of a prompt resource possibly with a version
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -479,16 +403,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: Time Stamp.
                 type: string
               id:
-                description: Identifier for a Prompt
                 type: string
               updatedAt:
-                description: Time Stamp.
                 type: string
               version:
-                description: Draft Version.
                 type: string
             type: object
         required:

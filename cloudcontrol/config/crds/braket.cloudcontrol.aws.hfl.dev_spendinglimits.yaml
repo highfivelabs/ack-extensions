@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               deviceArn:
-                description: The Amazon Resource Name (ARN) of the quantum device
-                  to apply the spending limit to.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -59,22 +57,16 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               spendingLimit:
-                description: The maximum amount that can be spent on the specified
-                  device, in USD.
                 minLength: 1
                 type: string
               tags:
-                description: The tags to apply to the spending limit.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -84,16 +76,10 @@ spec:
                   type: object
                 type: array
               timePeriod:
-                description: Defines a time range for spending limits, specifying
-                  when the limit is active.
                 properties:
                   endAt:
-                    description: The end date and time for the spending limit period,
-                      in ISO 8601 format.
                     type: string
                   startAt:
-                    description: The start date and time for the spending limit period,
-                      in ISO 8601 format.
                     type: string
                 required:
                 - endAt
@@ -175,24 +161,14 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The date and time when the spending limit was created,
-                  in ISO 8601 format.
                 type: string
               queuedSpend:
-                description: The amount currently queued for spending on the device,
-                  in USD.
                 type: string
               spendingLimitArn:
-                description: The Amazon Resource Name (ARN) that uniquely identifies
-                  the spending limit.
                 type: string
               totalSpend:
-                description: The total amount spent on the device so far during the
-                  current time period, in USD.
                 type: string
               updatedAt:
-                description: The date and time when the spending limit was last modified,
-                  in ISO 8601 format.
                 type: string
             type: object
         required:

@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               blueGreenDeploymentName:
-                description: The name of the Blue/Green Deployment.
                 maxLength: 60
                 minLength: 1
                 type: string
@@ -58,7 +57,6 @@ spec:
                     made'
                   rule: self == oldSelf
               source:
-                description: The ARN of the source production database.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -67,16 +65,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags assigned to the Blue/Green Deployment.
                 items:
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -86,7 +81,6 @@ spec:
                   type: object
                 type: array
               targetAllocatedStorage:
-                description: The allocated storage size in GiB for the target DB instance.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'targetAllocatedStorage is create-only (CloudFormation
@@ -94,8 +88,6 @@ spec:
                     made'
                   rule: self == oldSelf
               targetDBClusterParameterGroupName:
-                description: The DB cluster parameter group for the target Aurora
-                  DB cluster.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -105,7 +97,6 @@ spec:
                     made'
                   rule: self == oldSelf
               targetDBInstanceClass:
-                description: The DB instance class for target RDS DB instances.
                 maxLength: 20
                 minLength: 5
                 type: string
@@ -114,7 +105,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               targetDBParameterGroupName:
-                description: The DB parameter group for the target DB instance.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -124,7 +114,6 @@ spec:
                     made'
                   rule: self == oldSelf
               targetEngineVersion:
-                description: The DB engine version for the target database.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -133,14 +122,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               targetIops:
-                description: The Provisioned IOPS value for the target DB instance.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'targetIops is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               targetStorageThroughput:
-                description: The storage throughput value for the target DB instance.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'targetStorageThroughput is create-only (CloudFormation
@@ -148,15 +135,12 @@ spec:
                     made'
                   rule: self == oldSelf
               targetStorageType:
-                description: The storage type for the target DB instance.
                 type: string
                 x-kubernetes-validations:
                 - message: 'targetStorageType is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               upgradeTargetStorageConfig:
-                description: Whether to upgrade the storage file system configuration
-                  on the target database.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'upgradeTargetStorageConfig is create-only (CloudFormation
@@ -221,10 +205,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the Blue/Green Deployment.
                 type: string
               blueGreenDeploymentIdentifier:
-                description: The system-generated identifier of the Blue/Green Deployment.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -278,42 +260,28 @@ spec:
                   type: object
                 type: array
               createTime:
-                description: The time when the Blue/Green Deployment was created in
-                  UTC.
                 type: string
               status:
-                description: The status of the Blue/Green Deployment.
                 type: string
               switchoverDetails:
-                description: The source and target member mappings in the Blue/Green
-                  Deployment.
                 items:
                   properties:
                     sourceMember:
-                      description: The source database member in the Blue/Green Deployment.
                       type: string
                     switchoverDetailStatus:
-                      description: The status of this source and target member pair.
                       type: string
                     targetMember:
-                      description: The target database member in the Blue/Green Deployment.
                       type: string
                   type: object
                 type: array
               target:
-                description: The ARN of the target database in the green environment.
                 type: string
               tasks:
-                description: The provisioning tasks for the Blue/Green Deployment.
                 items:
                   properties:
                     taskName:
-                      description: The name of a Blue/Green Deployment provisioning
-                        task.
                       type: string
                     taskStatus:
-                      description: The status of a Blue/Green Deployment provisioning
-                        task.
                       type: string
                   type: object
                 type: array

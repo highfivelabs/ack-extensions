@@ -1,70 +1,95 @@
 {
-  "typeName" : "AWS::EventSchemas::Registry",
-  "description" : "Resource Type definition for AWS::EventSchemas::Registry",
-  "additionalProperties" : false,
-  "properties" : {
-    "RegistryName" : {
-      "type" : "string",
-      "description" : "The name of the schema registry."
-    },
-    "Description" : {
-      "type" : "string",
-      "description" : "A description of the registry to be created."
-    },
-    "RegistryArn" : {
-      "type" : "string",
-      "description" : "The ARN of the registry."
-    },
-    "Tags" : {
-      "type" : "array",
-      "uniqueItems" : false,
-      "items" : {
-        "$ref" : "#/definitions/TagsEntry"
-      },
-      "description" : "Tags associated with the resource."
-    }
-  },
-  "definitions" : {
-    "TagsEntry" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Value" : {
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/RegistryName"
+  ],
+  "definitions": {
+    "TagsEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Key" : {
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "primaryIdentifier" : [ "/properties/RegistryArn" ],
-  "readOnlyProperties" : [ "/properties/RegistryArn" ],
-  "createOnlyProperties" : [ "/properties/RegistryName" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "schemas:TagResource", "schemas:UntagResource", "schemas:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "schemas:DescribeRegistry", "schemas:CreateRegistry", "schemas:TagResource" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "schemas:DescribeRegistry",
+        "schemas:CreateRegistry",
+        "schemas:TagResource"
+      ]
     },
-    "read" : {
-      "permissions" : [ "schemas:DescribeRegistry" ]
+    "delete": {
+      "permissions": [
+        "schemas:DescribeRegistry",
+        "schemas:DeleteRegistry"
+      ]
     },
-    "update" : {
-      "permissions" : [ "schemas:DescribeRegistry", "schemas:UpdateRegistry", "schemas:TagResource", "schemas:UntagResource", "schemas:ListTagsForResource" ]
+    "list": {
+      "permissions": [
+        "schemas:ListRegistries"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "schemas:DescribeRegistry", "schemas:DeleteRegistry" ]
+    "read": {
+      "permissions": [
+        "schemas:DescribeRegistry"
+      ]
     },
-    "list" : {
-      "permissions" : [ "schemas:ListRegistries" ]
+    "update": {
+      "permissions": [
+        "schemas:DescribeRegistry",
+        "schemas:UpdateRegistry",
+        "schemas:TagResource",
+        "schemas:UntagResource",
+        "schemas:ListTagsForResource"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/RegistryArn"
+  ],
+  "properties": {
+    "Description": {
+      "type": "string"
+    },
+    "RegistryArn": {
+      "type": "string"
+    },
+    "RegistryName": {
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/TagsEntry"
+      },
+      "type": "array",
+      "uniqueItems": false
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/RegistryArn"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "schemas:TagResource",
+      "schemas:UntagResource",
+      "schemas:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::EventSchemas::Registry"
 }

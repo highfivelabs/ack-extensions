@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               instanceId:
-                description: Amazon Connect instance identifier
                 maxLength: 100
                 minLength: 1
                 type: string
@@ -58,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               key:
-                description: A valid security key in PEM format.
                 maxLength: 1024
                 minLength: 1
                 type: string
@@ -94,8 +92,6 @@ spec:
                 - region
                 type: object
               associationId:
-                description: An associationID is automatically generated when a storage
-                  config is associated with an instance
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

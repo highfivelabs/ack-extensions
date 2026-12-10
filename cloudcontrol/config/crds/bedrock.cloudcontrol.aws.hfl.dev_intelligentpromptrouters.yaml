@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               description:
-                description: Description of the Prompt Router.
                 maxLength: 200
                 minLength: 1
                 type: string
@@ -58,11 +57,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               fallbackModel:
-                description: Model configuration
                 properties:
                   modelArn:
-                    description: Arn of underlying model which are added in the Prompt
-                      Router.
                     maxLength: 2048
                     minLength: 1
                     type: string
@@ -74,13 +70,9 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               models:
-                description: List of model configuration
                 items:
-                  description: Model configuration
                   properties:
                     modelArn:
-                      description: Arn of underlying model which are added in the
-                        Prompt Router.
                       maxLength: 2048
                       minLength: 1
                       type: string
@@ -93,7 +85,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               promptRouterName:
-                description: Name of the Prompt Router.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -102,7 +93,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               routingCriteria:
-                description: Represents the criteria used for routing requests.
                 properties:
                   responseQualityDifference:
                     maximum: 100
@@ -116,17 +106,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: List of Tags
                 items:
-                  description: Definition of the key/value pair for a tag
                   properties:
                     key:
-                      description: Tag Key
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Tag Value
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -227,19 +213,14 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: Time Stamp
                 type: string
               promptRouterArn:
-                description: Arn of the Prompt Router.
                 type: string
               status:
-                description: Status of a PromptRouter
                 type: string
               type:
-                description: Type of a Prompt Router
                 type: string
               updatedAt:
-                description: Time Stamp
                 type: string
             type: object
         required:

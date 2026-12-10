@@ -49,54 +49,35 @@ spec:
           spec:
             properties:
               accessPolicyIdentity:
-                description: The identity for this access policy. Choose either an
-                  SSO user or group or an IAM user or role.
                 properties:
                   iamRole:
-                    description: Contains information for an IAM role identity in
-                      an access policy.
                     properties:
                       arn:
-                        description: The ARN of the IAM role.
                         type: string
                     type: object
                   iamUser:
-                    description: Contains information for an IAM user identity in
-                      an access policy.
                     properties:
                       arn:
-                        description: The ARN of the IAM user.
                         type: string
                     type: object
                   user:
-                    description: Contains information for a user identity in an access
-                      policy.
                     properties:
                       id:
-                        description: The AWS SSO ID of the user.
                         type: string
                     type: object
                 type: object
               accessPolicyPermission:
-                description: The permission level for this access policy. Valid values
-                  are ADMINISTRATOR or VIEWER.
                 type: string
               accessPolicyResource:
-                description: The AWS IoT SiteWise Monitor resource for this access
-                  policy. Choose either portal or project but not both.
                 properties:
                   portal:
-                    description: A portal resource.
                     properties:
                       id:
-                        description: The ID of the portal.
                         type: string
                     type: object
                   project:
-                    description: A project resource.
                     properties:
                       id:
-                        description: The ID of the project.
                         type: string
                     type: object
                 type: object
@@ -108,10 +89,8 @@ spec:
           status:
             properties:
               accessPolicyArn:
-                description: The ARN of the access policy.
                 type: string
               accessPolicyId:
-                description: The ID of the access policy.
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and

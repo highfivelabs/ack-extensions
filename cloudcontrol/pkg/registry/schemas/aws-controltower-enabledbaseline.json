@@ -1,129 +1,244 @@
 {
-  "typeName" : "AWS::ControlTower::EnabledBaseline",
-  "description" : "Definition of AWS::ControlTower::EnabledBaseline Resource Type",
-  "definitions" : {
-    "Parameter" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/TargetIdentifier",
+    "/properties/BaselineIdentifier"
+  ],
+  "definitions": {
+    "AnyType": {
+      "anyOf": [
+        {
+          "type": "string"
         },
-        "Value" : {
-          "$ref" : "#/definitions/AnyType"
+        {
+          "type": "object"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "insertionOrder": false,
+          "items": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "object"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "Parameter": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "$ref": "#/definitions/AnyType"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
-    },
-    "AnyType" : {
-      "anyOf" : [ {
-        "type" : "string"
-      }, {
-        "type" : "object"
-      }, {
-        "type" : "number"
-      }, {
-        "type" : "array",
-        "items" : {
-          "anyOf" : [ {
-            "type" : "boolean"
-          }, {
-            "type" : "number"
-          }, {
-            "type" : "object"
-          }, {
-            "type" : "string"
-          } ]
-        },
-        "insertionOrder" : false
-      }, {
-        "type" : "boolean"
-      } ]
+      "type": "object"
     }
   },
-  "properties" : {
-    "BaselineIdentifier" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:aws[0-9a-zA-Z_\\-:\\/]+$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "controltower:EnableBaseline",
+        "controltower:TagResource",
+        "controltower:UntagResource",
+        "controltower:GetBaselineOperation",
+        "controltower:GetEnabledBaseline",
+        "controltower:ListTagsForResource",
+        "organizations:CreateOrganizationalUnit",
+        "organizations:CreateOrganization",
+        "organizations:UpdatePolicy",
+        "organizations:CreatePolicy",
+        "organizations:AttachPolicy",
+        "organizations:DetachPolicy",
+        "organizations:DeletePolicy",
+        "organizations:EnablePolicyType",
+        "organizations:EnableAWSServiceAccess",
+        "organizations:ListRoots",
+        "servicecatalog:AssociatePrincipalWithPortfolio",
+        "servicecatalog:AssociateProductWithPortfolio",
+        "servicecatalog:CreatePortfolio",
+        "servicecatalog:CreateProduct",
+        "servicecatalog:CreateProvisioningArtifact",
+        "servicecatalog:ListPortfolios",
+        "servicecatalog:ListProvisioningArtifacts",
+        "servicecatalog:SearchProductsAsAdmin",
+        "servicecatalog:UpdatePortfolio",
+        "servicecatalog:UpdateProvisioningArtifact",
+        "servicecatalog:ListPrincipalsForPortfolio",
+        "servicecatalog:DeleteProvisioningArtifact"
+      ]
     },
-    "BaselineVersion" : {
-      "type" : "string",
-      "pattern" : "^\\d+(?:\\.\\d+){0,2}$"
+    "delete": {
+      "permissions": [
+        "controltower:DisableBaseline",
+        "controltower:GetBaselineOperation",
+        "controltower:ListTagsForResource",
+        "organizations:CreateOrganizationalUnit",
+        "organizations:CreateOrganization",
+        "organizations:UpdatePolicy",
+        "organizations:CreatePolicy",
+        "organizations:AttachPolicy",
+        "organizations:DetachPolicy",
+        "organizations:DeletePolicy",
+        "organizations:EnablePolicyType",
+        "organizations:EnableAWSServiceAccess",
+        "organizations:ListRoots",
+        "servicecatalog:AssociatePrincipalWithPortfolio",
+        "servicecatalog:AssociateProductWithPortfolio",
+        "servicecatalog:CreatePortfolio",
+        "servicecatalog:CreateProduct",
+        "servicecatalog:CreateProvisioningArtifact",
+        "servicecatalog:ListPortfolios",
+        "servicecatalog:ListProvisioningArtifacts",
+        "servicecatalog:SearchProductsAsAdmin",
+        "servicecatalog:UpdatePortfolio",
+        "servicecatalog:UpdateProvisioningArtifact",
+        "servicecatalog:ListPrincipalsForPortfolio",
+        "servicecatalog:DeleteProvisioningArtifact"
+      ]
     },
-    "EnabledBaselineIdentifier" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:aws[0-9a-zA-Z_\\-:\\/]+$"
+    "list": {
+      "permissions": [
+        "controltower:ListEnabledBaselines"
+      ]
     },
-    "TargetIdentifier" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:aws[0-9a-zA-Z_\\-:\\/]+$"
+    "read": {
+      "permissions": [
+        "controltower:GetEnabledBaseline",
+        "controltower:ListEnabledBaselines",
+        "controltower:ListTagsForResource"
+      ]
     },
-    "Parameters" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Parameter"
+    "update": {
+      "permissions": [
+        "controltower:UpdateEnabledBaseline",
+        "controltower:GetBaselineOperation",
+        "organizations:CreateOrganizationalUnit",
+        "organizations:CreateOrganization",
+        "organizations:UpdatePolicy",
+        "organizations:CreatePolicy",
+        "organizations:AttachPolicy",
+        "organizations:DetachPolicy",
+        "organizations:DeletePolicy",
+        "organizations:EnablePolicyType",
+        "organizations:EnableAWSServiceAccess",
+        "organizations:ListRoots",
+        "servicecatalog:AssociatePrincipalWithPortfolio",
+        "servicecatalog:AssociateProductWithPortfolio",
+        "servicecatalog:CreatePortfolio",
+        "servicecatalog:CreateProduct",
+        "servicecatalog:CreateProvisioningArtifact",
+        "servicecatalog:ListPortfolios",
+        "servicecatalog:ListProvisioningArtifacts",
+        "servicecatalog:SearchProductsAsAdmin",
+        "servicecatalog:UpdatePortfolio",
+        "servicecatalog:UpdateProvisioningArtifact",
+        "servicecatalog:ListPrincipalsForPortfolio",
+        "servicecatalog:DeleteProvisioningArtifact",
+        "controltower:TagResource",
+        "controltower:UntagResource",
+        "controltower:ListTagsForResource",
+        "controltower:GetEnabledBaseline"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/EnabledBaselineIdentifier"
+  ],
+  "properties": {
+    "BaselineIdentifier": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:aws[0-9a-zA-Z_\\-:\\/]+$",
+      "type": "string"
+    },
+    "BaselineVersion": {
+      "pattern": "^\\d+(?:\\.\\d+){0,2}$",
+      "type": "string"
+    },
+    "EnabledBaselineIdentifier": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:aws[0-9a-zA-Z_\\-:\\/]+$",
+      "type": "string"
+    },
+    "Parameters": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Parameter"
       },
-      "insertionOrder" : false
+      "type": "array"
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "insertionOrder" : false
+      "type": "array"
+    },
+    "TargetIdentifier": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:aws[0-9a-zA-Z_\\-:\\/]+$",
+      "type": "string"
     }
   },
-  "required" : [ "BaselineIdentifier", "TargetIdentifier", "BaselineVersion" ],
-  "readOnlyProperties" : [ "/properties/EnabledBaselineIdentifier" ],
-  "createOnlyProperties" : [ "/properties/TargetIdentifier", "/properties/BaselineIdentifier" ],
-  "primaryIdentifier" : [ "/properties/EnabledBaselineIdentifier" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "controltower:TagResource", "controltower:UntagResource", "controltower:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/EnabledBaselineIdentifier"
+  ],
+  "required": [
+    "BaselineIdentifier",
+    "TargetIdentifier",
+    "BaselineVersion"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "controltower:TagResource",
+      "controltower:UntagResource",
+      "controltower:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "controltower:EnableBaseline", "controltower:TagResource", "controltower:UntagResource", "controltower:GetBaselineOperation", "controltower:GetEnabledBaseline", "controltower:ListTagsForResource", "organizations:CreateOrganizationalUnit", "organizations:CreateOrganization", "organizations:UpdatePolicy", "organizations:CreatePolicy", "organizations:AttachPolicy", "organizations:DetachPolicy", "organizations:DeletePolicy", "organizations:EnablePolicyType", "organizations:EnableAWSServiceAccess", "organizations:ListRoots", "servicecatalog:AssociatePrincipalWithPortfolio", "servicecatalog:AssociateProductWithPortfolio", "servicecatalog:CreatePortfolio", "servicecatalog:CreateProduct", "servicecatalog:CreateProvisioningArtifact", "servicecatalog:ListPortfolios", "servicecatalog:ListProvisioningArtifacts", "servicecatalog:SearchProductsAsAdmin", "servicecatalog:UpdatePortfolio", "servicecatalog:UpdateProvisioningArtifact", "servicecatalog:ListPrincipalsForPortfolio", "servicecatalog:DeleteProvisioningArtifact" ]
-    },
-    "read" : {
-      "permissions" : [ "controltower:GetEnabledBaseline", "controltower:ListEnabledBaselines", "controltower:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "controltower:UpdateEnabledBaseline", "controltower:GetBaselineOperation", "organizations:CreateOrganizationalUnit", "organizations:CreateOrganization", "organizations:UpdatePolicy", "organizations:CreatePolicy", "organizations:AttachPolicy", "organizations:DetachPolicy", "organizations:DeletePolicy", "organizations:EnablePolicyType", "organizations:EnableAWSServiceAccess", "organizations:ListRoots", "servicecatalog:AssociatePrincipalWithPortfolio", "servicecatalog:AssociateProductWithPortfolio", "servicecatalog:CreatePortfolio", "servicecatalog:CreateProduct", "servicecatalog:CreateProvisioningArtifact", "servicecatalog:ListPortfolios", "servicecatalog:ListProvisioningArtifacts", "servicecatalog:SearchProductsAsAdmin", "servicecatalog:UpdatePortfolio", "servicecatalog:UpdateProvisioningArtifact", "servicecatalog:ListPrincipalsForPortfolio", "servicecatalog:DeleteProvisioningArtifact", "controltower:TagResource", "controltower:UntagResource", "controltower:ListTagsForResource", "controltower:GetEnabledBaseline" ]
-    },
-    "delete" : {
-      "permissions" : [ "controltower:DisableBaseline", "controltower:GetBaselineOperation", "controltower:ListTagsForResource", "organizations:CreateOrganizationalUnit", "organizations:CreateOrganization", "organizations:UpdatePolicy", "organizations:CreatePolicy", "organizations:AttachPolicy", "organizations:DetachPolicy", "organizations:DeletePolicy", "organizations:EnablePolicyType", "organizations:EnableAWSServiceAccess", "organizations:ListRoots", "servicecatalog:AssociatePrincipalWithPortfolio", "servicecatalog:AssociateProductWithPortfolio", "servicecatalog:CreatePortfolio", "servicecatalog:CreateProduct", "servicecatalog:CreateProvisioningArtifact", "servicecatalog:ListPortfolios", "servicecatalog:ListProvisioningArtifacts", "servicecatalog:SearchProductsAsAdmin", "servicecatalog:UpdatePortfolio", "servicecatalog:UpdateProvisioningArtifact", "servicecatalog:ListPrincipalsForPortfolio", "servicecatalog:DeleteProvisioningArtifact" ]
-    },
-    "list" : {
-      "permissions" : [ "controltower:ListEnabledBaselines" ]
-    }
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::ControlTower::EnabledBaseline"
 }

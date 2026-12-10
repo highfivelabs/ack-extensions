@@ -49,62 +49,39 @@ spec:
           spec:
             properties:
               content:
-                description: The content of the contact flow module in JSON format.
                 maxLength: 256000
                 minLength: 1
                 type: string
               description:
-                description: The description of the contact flow module.
                 maxLength: 500
                 type: string
               externalInvocationConfiguration:
-                description: Defines the external invocation configuration of the
-                  flow module resource
                 properties:
                   enabled:
-                    description: Specifies whether the flow module resource is enabled
-                      for external invocation
                     type: boolean
                 type: object
               instanceArn:
-                description: The identifier of the Amazon Connect instance (ARN).
                 maxLength: 256
                 minLength: 1
                 type: string
               name:
-                description: The name of the contact flow module.
                 maxLength: 127
                 minLength: 1
                 type: string
               settings:
-                description: The schema of the settings for contact flow module in
-                  JSON Schema V4 format.
                 maxLength: 256000
                 type: string
               state:
-                description: The state of the contact flow module.
                 maxLength: 500
                 type: string
               tags:
-                description: One or more tags.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is maximum of 256 Unicode characters in length and cannot
-                        be prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -187,10 +164,8 @@ spec:
                   type: object
                 type: array
               contactFlowModuleArn:
-                description: The identifier of the contact flow module (ARN).
                 type: string
               status:
-                description: The status of the contact flow module.
                 type: string
             type: object
         required:

@@ -1,112 +1,142 @@
 {
-  "typeName" : "AWS::WellArchitected::ReviewTemplate",
-  "description" : "Creates a review template for the Well-Architected Tool.",
-  "properties" : {
-    "TemplateArn" : {
-      "type" : "string",
-      "description" : "The review template ARN.",
-      "minLength" : 50,
-      "maxLength" : 250,
-      "pattern" : "^arn:aws(-us-gov|-iso(-[a-z])?|-cn)?:wellarchitected:[a-z]{2}(-gov|-iso([a-z])?)?-[a-z]+-\\d:\\d{12}:(review-template)/[a-f0-9]{32}$"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Lenses"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "wellarchitected:CreateReviewTemplate",
+        "wellarchitected:GetReviewTemplate",
+        "wellarchitected:TagResource"
+      ]
     },
-    "TemplateName" : {
-      "type" : "string",
-      "description" : "The name of the review template.",
-      "minLength" : 3,
-      "maxLength" : 100,
-      "pattern" : "^[A-Za-z0-9-_.,:/()@!&?#+''\\s]+$"
+    "delete": {
+      "permissions": [
+        "wellarchitected:DeleteReviewTemplate",
+        "wellarchitected:GetReviewTemplate"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "description" : "The review template description.",
-      "minLength" : 3,
-      "maxLength" : 250,
-      "pattern" : "^[A-Za-z0-9-_.,:/()@!&?#+''\\s]+$"
+    "list": {
+      "permissions": [
+        "wellarchitected:ListReviewTemplates"
+      ]
     },
-    "Lenses" : {
-      "type" : "array",
-      "description" : "The lenses applied to the review template.",
-      "items" : {
-        "type" : "string",
-        "minLength" : 1,
-        "maxLength" : 128
-      }
+    "read": {
+      "permissions": [
+        "wellarchitected:GetReviewTemplate"
+      ]
     },
-    "Notes" : {
-      "type" : "string",
-      "description" : "The notes associated with the review template.",
-      "minLength" : 0,
-      "maxLength" : 2084
+    "update": {
+      "permissions": [
+        "wellarchitected:UpdateReviewTemplate",
+        "wellarchitected:GetReviewTemplate",
+        "wellarchitected:TagResource",
+        "wellarchitected:UntagResource",
+        "wellarchitected:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/TemplateArn"
+  ],
+  "properties": {
+    "Description": {
+      "maxLength": 250,
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9-_.,:/()@!&?#+''\\s]+$",
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "The tags assigned to the review template.",
-      "insertionOrder" : false,
-      "uniqueItems" : true,
-      "items" : {
-        "type" : "object",
-        "additionalProperties" : false,
-        "properties" : {
-          "Key" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 128
+    "Lenses": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "Notes": {
+      "maxLength": 2084,
+      "minLength": 0,
+      "type": "string"
+    },
+    "Owner": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "^[0-9]{12}$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "Key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
           },
-          "Value" : {
-            "type" : "string",
-            "minLength" : 0,
-            "maxLength" : 256
+          "Value": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
           }
         },
-        "required" : [ "Key", "Value" ]
-      }
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": true
     },
-    "Owner" : {
-      "type" : "string",
-      "description" : "The owner of the review template.",
-      "minLength" : 12,
-      "maxLength" : 12,
-      "pattern" : "^[0-9]{12}$"
+    "TemplateArn": {
+      "maxLength": 250,
+      "minLength": 50,
+      "pattern": "^arn:aws(-us-gov|-iso(-[a-z])?|-cn)?:wellarchitected:[a-z]{2}(-gov|-iso([a-z])?)?-[a-z]+-\\d:\\d{12}:(review-template)/[a-f0-9]{32}$",
+      "type": "string"
     },
-    "UpdatedAt" : {
-      "type" : "string",
-      "description" : "The date and time the review template was last updated.",
-      "format" : "date-time"
+    "TemplateName": {
+      "maxLength": 100,
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9-_.,:/()@!&?#+''\\s]+$",
+      "type": "string"
     },
-    "UpdateStatus" : {
-      "type" : "string",
-      "description" : "The latest status of the review template.",
-      "enum" : [ "CURRENT", "LENS_NOT_CURRENT" ]
+    "UpdateStatus": {
+      "enum": [
+        "CURRENT",
+        "LENS_NOT_CURRENT"
+      ],
+      "type": "string"
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
     }
   },
-  "required" : [ "TemplateName", "Description", "Lenses" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/TemplateArn", "/properties/Owner", "/properties/UpdatedAt", "/properties/UpdateStatus" ],
-  "createOnlyProperties" : [ "/properties/Lenses" ],
-  "primaryIdentifier" : [ "/properties/TemplateArn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "wellarchitected:TagResource", "wellarchitected:UntagResource", "wellarchitected:GetReviewTemplate" ]
+  "readOnlyProperties": [
+    "/properties/TemplateArn",
+    "/properties/Owner",
+    "/properties/UpdatedAt",
+    "/properties/UpdateStatus"
+  ],
+  "required": [
+    "TemplateName",
+    "Description",
+    "Lenses"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "wellarchitected:TagResource",
+      "wellarchitected:UntagResource",
+      "wellarchitected:GetReviewTemplate"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "wellarchitected:CreateReviewTemplate", "wellarchitected:GetReviewTemplate", "wellarchitected:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "wellarchitected:GetReviewTemplate" ]
-    },
-    "update" : {
-      "permissions" : [ "wellarchitected:UpdateReviewTemplate", "wellarchitected:GetReviewTemplate", "wellarchitected:TagResource", "wellarchitected:UntagResource", "wellarchitected:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "wellarchitected:DeleteReviewTemplate", "wellarchitected:GetReviewTemplate" ]
-    },
-    "list" : {
-      "permissions" : [ "wellarchitected:ListReviewTemplates" ]
-    }
-  }
+  "typeName": "AWS::WellArchitected::ReviewTemplate"
 }

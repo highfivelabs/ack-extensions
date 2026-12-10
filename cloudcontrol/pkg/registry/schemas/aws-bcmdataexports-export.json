@@ -1,237 +1,309 @@
 {
-  "typeName" : "AWS::BCMDataExports::Export",
-  "description" : "Definition of AWS::BCMDataExports::Export Resource Type",
-  "definitions" : {
-    "CompressionOption" : {
-      "type" : "string",
-      "enum" : [ "GZIP", "PARQUET", "ZIP" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Export/Name",
+    "/properties/Export/RefreshCadence"
+  ],
+  "definitions": {
+    "CompressionOption": {
+      "enum": [
+        "GZIP",
+        "PARQUET",
+        "ZIP"
+      ],
+      "type": "string"
     },
-    "DataQuery" : {
-      "type" : "object",
-      "properties" : {
-        "QueryStatement" : {
-          "type" : "string",
-          "maxLength" : 36000,
-          "minLength" : 1,
-          "pattern" : "^[\\S\\s]*$"
+    "DataQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "QueryStatement": {
+          "maxLength": 36000,
+          "minLength": 1,
+          "pattern": "^[\\S\\s]*$",
+          "type": "string"
         },
-        "TableConfigurations" : {
-          "$ref" : "#/definitions/TableConfigurations"
+        "TableConfigurations": {
+          "$ref": "#/definitions/TableConfigurations"
         }
       },
-      "required" : [ "QueryStatement" ],
-      "additionalProperties" : false
+      "required": [
+        "QueryStatement"
+      ],
+      "type": "object"
     },
-    "DestinationConfigurations" : {
-      "type" : "object",
-      "properties" : {
-        "S3Destination" : {
-          "$ref" : "#/definitions/S3Destination"
+    "DestinationConfigurations": {
+      "additionalProperties": false,
+      "properties": {
+        "S3Destination": {
+          "$ref": "#/definitions/S3Destination"
         }
       },
-      "required" : [ "S3Destination" ],
-      "additionalProperties" : false
+      "required": [
+        "S3Destination"
+      ],
+      "type": "object"
     },
-    "Export" : {
-      "type" : "object",
-      "properties" : {
-        "ExportArn" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 20,
-          "pattern" : "^arn:aws[-a-z0-9]*:(bcm-data-exports):[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$"
+    "Export": {
+      "additionalProperties": false,
+      "properties": {
+        "DataQuery": {
+          "$ref": "#/definitions/DataQuery"
         },
-        "Name" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1,
-          "pattern" : "^[0-9A-Za-z\\-_]+$"
+        "Description": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "pattern": "^[\\S\\s]*$",
+          "type": "string"
         },
-        "Description" : {
-          "type" : "string",
-          "maxLength" : 1024,
-          "minLength" : 0,
-          "pattern" : "^[\\S\\s]*$"
+        "DestinationConfigurations": {
+          "$ref": "#/definitions/DestinationConfigurations"
         },
-        "DataQuery" : {
-          "$ref" : "#/definitions/DataQuery"
+        "ExportArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "^arn:aws[-a-z0-9]*:(bcm-data-exports):[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$",
+          "type": "string"
         },
-        "DestinationConfigurations" : {
-          "$ref" : "#/definitions/DestinationConfigurations"
+        "Name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[0-9A-Za-z\\-_]+$",
+          "type": "string"
         },
-        "RefreshCadence" : {
-          "$ref" : "#/definitions/RefreshCadence"
+        "RefreshCadence": {
+          "$ref": "#/definitions/RefreshCadence"
         }
       },
-      "required" : [ "DataQuery", "DestinationConfigurations", "Name", "RefreshCadence" ],
-      "additionalProperties" : false
+      "required": [
+        "DataQuery",
+        "DestinationConfigurations",
+        "Name",
+        "RefreshCadence"
+      ],
+      "type": "object"
     },
-    "FormatOption" : {
-      "type" : "string",
-      "enum" : [ "TEXT_OR_CSV", "PARQUET" ]
+    "FormatOption": {
+      "enum": [
+        "TEXT_OR_CSV",
+        "PARQUET"
+      ],
+      "type": "string"
     },
-    "FrequencyOption" : {
-      "type" : "string",
-      "enum" : [ "SYNCHRONOUS" ]
+    "FrequencyOption": {
+      "enum": [
+        "SYNCHRONOUS"
+      ],
+      "type": "string"
     },
-    "OverwriteOption" : {
-      "type" : "string",
-      "enum" : [ "CREATE_NEW_REPORT", "OVERWRITE_REPORT" ]
+    "OverwriteOption": {
+      "enum": [
+        "CREATE_NEW_REPORT",
+        "OVERWRITE_REPORT"
+      ],
+      "type": "string"
     },
-    "RefreshCadence" : {
-      "type" : "object",
-      "properties" : {
-        "Frequency" : {
-          "$ref" : "#/definitions/FrequencyOption"
+    "RefreshCadence": {
+      "additionalProperties": false,
+      "properties": {
+        "Frequency": {
+          "$ref": "#/definitions/FrequencyOption"
         }
       },
-      "required" : [ "Frequency" ],
-      "additionalProperties" : false
+      "required": [
+        "Frequency"
+      ],
+      "type": "object"
     },
-    "ResourceTag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1
+    "ResourceTag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "S3Destination" : {
-      "type" : "object",
-      "properties" : {
-        "S3Bucket" : {
-          "type" : "string",
-          "maxLength" : 1024,
-          "minLength" : 0,
-          "pattern" : "^[\\S\\s]*$"
+    "S3Destination": {
+      "additionalProperties": false,
+      "properties": {
+        "S3Bucket": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "pattern": "^[\\S\\s]*$",
+          "type": "string"
         },
-        "S3BucketOwner" : {
-          "type" : "string",
-          "maxLength" : 12,
-          "minLength" : 12,
-          "pattern" : "^[0-9]{12}$"
+        "S3BucketOwner": {
+          "maxLength": 12,
+          "minLength": 12,
+          "pattern": "^[0-9]{12}$",
+          "type": "string"
         },
-        "S3Prefix" : {
-          "type" : "string",
-          "maxLength" : 1024,
-          "minLength" : 0,
-          "pattern" : "^[\\S\\s]*$"
+        "S3OutputConfigurations": {
+          "$ref": "#/definitions/S3OutputConfigurations"
         },
-        "S3Region" : {
-          "type" : "string",
-          "maxLength" : 1024,
-          "minLength" : 0,
-          "pattern" : "^[\\S\\s]*$"
+        "S3Prefix": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "pattern": "^[\\S\\s]*$",
+          "type": "string"
         },
-        "S3OutputConfigurations" : {
-          "$ref" : "#/definitions/S3OutputConfigurations"
+        "S3Region": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "pattern": "^[\\S\\s]*$",
+          "type": "string"
         }
       },
-      "required" : [ "S3Bucket", "S3OutputConfigurations", "S3Prefix", "S3Region" ],
-      "additionalProperties" : false
+      "required": [
+        "S3Bucket",
+        "S3OutputConfigurations",
+        "S3Prefix",
+        "S3Region"
+      ],
+      "type": "object"
     },
-    "S3OutputConfigurations" : {
-      "type" : "object",
-      "properties" : {
-        "OutputType" : {
-          "$ref" : "#/definitions/S3OutputType"
+    "S3OutputConfigurations": {
+      "additionalProperties": false,
+      "properties": {
+        "Compression": {
+          "$ref": "#/definitions/CompressionOption"
         },
-        "Format" : {
-          "$ref" : "#/definitions/FormatOption"
+        "Format": {
+          "$ref": "#/definitions/FormatOption"
         },
-        "Compression" : {
-          "$ref" : "#/definitions/CompressionOption"
+        "OutputType": {
+          "$ref": "#/definitions/S3OutputType"
         },
-        "Overwrite" : {
-          "$ref" : "#/definitions/OverwriteOption"
+        "Overwrite": {
+          "$ref": "#/definitions/OverwriteOption"
         }
       },
-      "required" : [ "Compression", "Format", "OutputType", "Overwrite" ],
-      "additionalProperties" : false
+      "required": [
+        "Compression",
+        "Format",
+        "OutputType",
+        "Overwrite"
+      ],
+      "type": "object"
     },
-    "S3OutputType" : {
-      "type" : "string",
-      "enum" : [ "CUSTOM", "ATHENA", "REDSHIFT" ]
+    "S3OutputType": {
+      "enum": [
+        "CUSTOM",
+        "ATHENA",
+        "REDSHIFT"
+      ],
+      "type": "string"
     },
-    "TableConfigurations" : {
-      "type" : "object",
-      "patternProperties" : {
-        "^[\\S\\s]*$" : {
-          "$ref" : "#/definitions/TableProperties"
+    "TableConfigurations": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[\\S\\s]*$": {
+          "$ref": "#/definitions/TableProperties"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TableProperties" : {
-      "type" : "object",
-      "patternProperties" : {
-        "^[\\S\\s]*$" : {
-          "type" : "string",
-          "maxLength" : 16384,
-          "minLength" : 0,
-          "pattern" : "^[\\S\\s]*$"
+    "TableProperties": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[\\S\\s]*$": {
+          "maxLength": 16384,
+          "minLength": 0,
+          "pattern": "^[\\S\\s]*$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "Export" : {
-      "$ref" : "#/definitions/Export"
+  "documentationUrl": "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DataExports_CreateExport.html#API_DataExports_CreateExport_RequestSyntax",
+  "handlers": {
+    "create": {
+      "permissions": [
+        "bcm-data-exports:CreateExport",
+        "bcm-data-exports:GetExport",
+        "bcm-data-exports:ListTagsForResource",
+        "bcm-data-exports:TagResource",
+        "cur:PutReportDefinition"
+      ]
     },
-    "ExportArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:aws[-a-z0-9]*:(bcm-data-exports):[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$"
+    "delete": {
+      "permissions": [
+        "bcm-data-exports:DeleteExport"
+      ]
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ResourceTag"
+    "list": {
+      "permissions": [
+        "bcm-data-exports:ListExports"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "bcm-data-exports:GetExport",
+        "bcm-data-exports:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "bcm-data-exports:UpdateExport",
+        "bcm-data-exports:TagResource",
+        "bcm-data-exports:UntagResource",
+        "bcm-data-exports:GetExport",
+        "bcm-data-exports:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ExportArn"
+  ],
+  "properties": {
+    "Export": {
+      "$ref": "#/definitions/Export"
+    },
+    "ExportArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:aws[-a-z0-9]*:(bcm-data-exports):[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$",
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/ResourceTag"
       },
-      "maxItems" : 200,
-      "minItems" : 0
+      "maxItems": 200,
+      "minItems": 0,
+      "type": "array"
     }
   },
-  "required" : [ "Export" ],
-  "readOnlyProperties" : [ "/properties/ExportArn", "/properties/Export/ExportArn" ],
-  "primaryIdentifier" : [ "/properties/ExportArn" ],
-  "createOnlyProperties" : [ "/properties/Export/Name", "/properties/Export/RefreshCadence" ],
-  "documentationUrl" : "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DataExports_CreateExport.html#API_DataExports_CreateExport_RequestSyntax",
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "bcm-data-exports:CreateExport", "bcm-data-exports:GetExport", "bcm-data-exports:ListTagsForResource", "bcm-data-exports:TagResource", "cur:PutReportDefinition" ]
-    },
-    "read" : {
-      "permissions" : [ "bcm-data-exports:GetExport", "bcm-data-exports:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "bcm-data-exports:UpdateExport", "bcm-data-exports:TagResource", "bcm-data-exports:UntagResource", "bcm-data-exports:GetExport", "bcm-data-exports:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "bcm-data-exports:DeleteExport" ]
-    },
-    "list" : {
-      "permissions" : [ "bcm-data-exports:ListExports" ]
-    }
+  "readOnlyProperties": [
+    "/properties/ExportArn",
+    "/properties/Export/ExportArn"
+  ],
+  "required": [
+    "Export"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "bcm-data-exports:ListTagsForResource",
+      "bcm-data-exports:TagResource",
+      "bcm-data-exports:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "permissions" : [ "bcm-data-exports:ListTagsForResource", "bcm-data-exports:TagResource", "bcm-data-exports:UntagResource" ],
-    "tagProperty" : "/properties/Tags"
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::BCMDataExports::Export"
 }

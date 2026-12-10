@@ -20,49 +20,31 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// NetworkInterfacePermissionSpec defines the desired state of NetworkInterfacePermission.
-//
-// Describes a permission for a network interface.
 type NetworkInterfacePermissionSpec struct {
 
-	// The Amazon Web Services account ID.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	AWSAccountID *string `json:"awsAccountID,omitempty"`
-	// The Amazon Web Services service. Currently not supported.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	AWSService *string `json:"awsService,omitempty"`
-	// The ID of the network interface.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	// +kubebuilder:validation:Required
 	NetworkInterfaceID *string `json:"networkInterfaceID"`
-	// The type of permission to grant.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	// +kubebuilder:validation:Required
 	Permission *string `json:"permission"`
 }
 
-// NetworkInterfacePermissionStatus defines the observed state of NetworkInterfacePermission
 type NetworkInterfacePermissionStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
-	// The ID of the network interface permission.
 	// +kubebuilder:validation:Optional
 	NetworkInterfacePermissionID *string `json:"networkInterfacePermissionID,omitempty"`
-	// Information about the state of the permission.
 	// +kubebuilder:validation:Optional
 	PermissionState *NetworkInterfacePermissionState `json:"permissionState,omitempty"`
 }
 
-// NetworkInterfacePermission is the Schema for the NetworkInterfacePermissions API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:printcolumn:name="ID",type=string,priority=0,JSONPath=`.status.networkInterfacePermissionID`
@@ -73,7 +55,6 @@ type NetworkInterfacePermission struct {
 	Status            NetworkInterfacePermissionStatus `json:"status,omitempty"`
 }
 
-// NetworkInterfacePermissionList contains a list of NetworkInterfacePermission
 // +kubebuilder:object:root=true
 type NetworkInterfacePermissionList struct {
 	metav1.TypeMeta `json:",inline"`

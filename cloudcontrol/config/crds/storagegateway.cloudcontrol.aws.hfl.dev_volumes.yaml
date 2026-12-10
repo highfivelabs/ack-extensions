@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               gatewayARN:
-                description: The Amazon Resource Name (ARN) of the gateway on which
-                  to create the volume.
                 maxLength: 500
                 minLength: 50
                 type: string
@@ -58,16 +56,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kmsEncrypted:
-                description: Set to true to use Amazon S3 server-side encryption with
-                  your own KMS key, or false to use a key managed by Amazon S3.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'kmsEncrypted is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kmsKey:
-                description: The Amazon Resource Name (ARN) of a symmetric customer
-                  master key (CMK) used for Amazon S3 server-side encryption.
                 maxLength: 2048
                 minLength: 7
                 type: string
@@ -76,24 +70,18 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               networkInterfaceId:
-                description: The network interface of the gateway on which to expose
-                  the iSCSI target. Only IPv4 addresses are accepted.
                 type: string
                 x-kubernetes-validations:
                 - message: 'networkInterfaceId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               snapshotId:
-                description: The snapshot ID of the snapshot to restore as the new
-                  cached volume (e.g., snap-1122aabb).
                 type: string
                 x-kubernetes-validations:
                 - message: 'snapshotId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceVolumeARN:
-                description: The ARN of an existing volume from which to create the
-                  new volume.
                 maxLength: 500
                 minLength: 50
                 type: string
@@ -102,16 +90,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A list of up to 50 tags to assign to the volume.
                 items:
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -122,8 +107,6 @@ spec:
                 maxItems: 50
                 type: array
               targetName:
-                description: The name of the iSCSI target used by an initiator to
-                  connect to a volume and used as a suffix for the target ARN.
                 maxLength: 200
                 minLength: 1
                 type: string
@@ -132,7 +115,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               volumeSizeInBytes:
-                description: The size of the volume in bytes.
                 type: number
                 x-kubernetes-validations:
                 - message: 'volumeSizeInBytes is create-only (CloudFormation createOnlyProperties):
@@ -237,31 +219,20 @@ spec:
                   type: object
                 type: array
               createdDate:
-                description: The date the volume was created.
                 type: string
               targetARN:
-                description: The Amazon Resource Name (ARN) of the volume target,
-                  which includes the iSCSI target name.
                 type: string
               volumeARN:
-                description: The Amazon Resource Name (ARN) of the storage volume.
                 type: string
               volumeAttachmentStatus:
-                description: Indicates whether the storage volume is attached to or
-                  detached from the gateway.
                 type: string
               volumeId:
-                description: The unique identifier of the volume, extracted from the
-                  ARN.
                 type: string
               volumeStatus:
-                description: The status of the storage volume.
                 type: string
               volumeType:
-                description: The type of the volume (CACHED iSCSI).
                 type: string
               volumeUsedInBytes:
-                description: The size of the data stored on the volume in bytes.
                 type: number
             type: object
         required:

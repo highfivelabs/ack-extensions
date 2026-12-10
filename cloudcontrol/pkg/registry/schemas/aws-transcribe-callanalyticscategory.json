@@ -1,278 +1,334 @@
 {
-  "typeName" : "AWS::Transcribe::CallAnalyticsCategory",
-  "description" : "Resource type definition for AWS::Transcribe::CallAnalyticsCategory",
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the Call Analytics category.",
-      "minLength" : 1,
-      "maxLength" : 1011,
-      "pattern" : "^arn:aws(-[^:]+)?:transcribe:[a-zA-Z0-9-]*:[0-9]{12}:analytics-category/[0-9a-zA-Z._-]+$"
-    },
-    "CategoryName" : {
-      "type" : "string",
-      "description" : "A unique name, chosen by you, for your Call Analytics category.",
-      "minLength" : 1,
-      "maxLength" : 200,
-      "pattern" : "^[0-9a-zA-Z._-]+$"
-    },
-    "Rules" : {
-      "type" : "array",
-      "description" : "Rules define a Call Analytics category.",
-      "items" : {
-        "$ref" : "#/definitions/Rule"
-      },
-      "minItems" : 1,
-      "maxItems" : 20
-    },
-    "InputType" : {
-      "type" : "string",
-      "description" : "The input type associated with the specified category.",
-      "enum" : [ "REAL_TIME", "POST_CALL" ]
-    },
-    "CreateTime" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The date and time the Call Analytics category was created."
-    },
-    "LastUpdateTime" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The date and time the Call Analytics category was last updated."
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Tags associated with the Call Analytics category.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "maxItems" : 200
-    }
-  },
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalIdentifiers": [
+    [
+      "/properties/CategoryName"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/CategoryName",
+    "/properties/InputType"
+  ],
+  "definitions": {
+    "AbsoluteTimeRange": {
+      "additionalProperties": false,
+      "properties": {
+        "EndTime": {
+          "maximum": 14400000,
+          "minimum": 0,
+          "type": "integer"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "First": {
+          "maximum": 14400000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "Last": {
+          "maximum": 14400000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "StartTime": {
+          "maximum": 14400000,
+          "minimum": 0,
+          "type": "integer"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Rule" : {
-      "type" : "object",
-      "properties" : {
-        "NonTalkTimeFilter" : {
-          "$ref" : "#/definitions/NonTalkTimeFilter"
+    "InterruptionFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "AbsoluteTimeRange": {
+          "$ref": "#/definitions/AbsoluteTimeRange"
         },
-        "InterruptionFilter" : {
-          "$ref" : "#/definitions/InterruptionFilter"
+        "Negate": {
+          "type": "boolean"
         },
-        "TranscriptFilter" : {
-          "$ref" : "#/definitions/TranscriptFilter"
+        "ParticipantRole": {
+          "enum": [
+            "AGENT",
+            "CUSTOMER"
+          ],
+          "type": "string"
         },
-        "SentimentFilter" : {
-          "$ref" : "#/definitions/SentimentFilter"
+        "RelativeTimeRange": {
+          "$ref": "#/definitions/RelativeTimeRange"
+        },
+        "Threshold": {
+          "maximum": 14400000,
+          "minimum": 0,
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "NonTalkTimeFilter" : {
-      "type" : "object",
-      "properties" : {
-        "Threshold" : {
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 14400000
+    "NonTalkTimeFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "AbsoluteTimeRange": {
+          "$ref": "#/definitions/AbsoluteTimeRange"
         },
-        "AbsoluteTimeRange" : {
-          "$ref" : "#/definitions/AbsoluteTimeRange"
+        "Negate": {
+          "type": "boolean"
         },
-        "RelativeTimeRange" : {
-          "$ref" : "#/definitions/RelativeTimeRange"
+        "RelativeTimeRange": {
+          "$ref": "#/definitions/RelativeTimeRange"
         },
-        "Negate" : {
-          "type" : "boolean"
+        "Threshold": {
+          "maximum": 14400000,
+          "minimum": 0,
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "InterruptionFilter" : {
-      "type" : "object",
-      "properties" : {
-        "Threshold" : {
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 14400000
+    "RelativeTimeRange": {
+      "additionalProperties": false,
+      "properties": {
+        "EndPercentage": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
         },
-        "ParticipantRole" : {
-          "type" : "string",
-          "enum" : [ "AGENT", "CUSTOMER" ]
+        "First": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
         },
-        "AbsoluteTimeRange" : {
-          "$ref" : "#/definitions/AbsoluteTimeRange"
+        "Last": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
         },
-        "RelativeTimeRange" : {
-          "$ref" : "#/definitions/RelativeTimeRange"
-        },
-        "Negate" : {
-          "type" : "boolean"
+        "StartPercentage": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TranscriptFilter" : {
-      "type" : "object",
-      "properties" : {
-        "TranscriptFilterType" : {
-          "type" : "string",
-          "enum" : [ "EXACT" ]
+    "Rule": {
+      "additionalProperties": false,
+      "properties": {
+        "InterruptionFilter": {
+          "$ref": "#/definitions/InterruptionFilter"
         },
-        "AbsoluteTimeRange" : {
-          "$ref" : "#/definitions/AbsoluteTimeRange"
+        "NonTalkTimeFilter": {
+          "$ref": "#/definitions/NonTalkTimeFilter"
         },
-        "RelativeTimeRange" : {
-          "$ref" : "#/definitions/RelativeTimeRange"
+        "SentimentFilter": {
+          "$ref": "#/definitions/SentimentFilter"
         },
-        "ParticipantRole" : {
-          "type" : "string",
-          "enum" : [ "AGENT", "CUSTOMER" ]
+        "TranscriptFilter": {
+          "$ref": "#/definitions/TranscriptFilter"
+        }
+      },
+      "type": "object"
+    },
+    "SentimentFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "AbsoluteTimeRange": {
+          "$ref": "#/definitions/AbsoluteTimeRange"
         },
-        "Negate" : {
-          "type" : "boolean"
+        "Negate": {
+          "type": "boolean"
         },
-        "Targets" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 2000
+        "ParticipantRole": {
+          "enum": [
+            "AGENT",
+            "CUSTOMER"
+          ],
+          "type": "string"
+        },
+        "RelativeTimeRange": {
+          "$ref": "#/definitions/RelativeTimeRange"
+        },
+        "Sentiments": {
+          "items": {
+            "enum": [
+              "POSITIVE",
+              "NEGATIVE",
+              "NEUTRAL",
+              "MIXED"
+            ],
+            "type": "string"
           },
-          "minItems" : 1
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "TranscriptFilterType", "Targets" ],
-      "additionalProperties" : false
+      "required": [
+        "Sentiments"
+      ],
+      "type": "object"
     },
-    "SentimentFilter" : {
-      "type" : "object",
-      "properties" : {
-        "Sentiments" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "enum" : [ "POSITIVE", "NEGATIVE", "NEUTRAL", "MIXED" ]
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "TranscriptFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "AbsoluteTimeRange": {
+          "$ref": "#/definitions/AbsoluteTimeRange"
+        },
+        "Negate": {
+          "type": "boolean"
+        },
+        "ParticipantRole": {
+          "enum": [
+            "AGENT",
+            "CUSTOMER"
+          ],
+          "type": "string"
+        },
+        "RelativeTimeRange": {
+          "$ref": "#/definitions/RelativeTimeRange"
+        },
+        "Targets": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
           },
-          "minItems" : 1,
-          "maxItems" : 1
+          "minItems": 1,
+          "type": "array"
         },
-        "AbsoluteTimeRange" : {
-          "$ref" : "#/definitions/AbsoluteTimeRange"
-        },
-        "RelativeTimeRange" : {
-          "$ref" : "#/definitions/RelativeTimeRange"
-        },
-        "ParticipantRole" : {
-          "type" : "string",
-          "enum" : [ "AGENT", "CUSTOMER" ]
-        },
-        "Negate" : {
-          "type" : "boolean"
+        "TranscriptFilterType": {
+          "enum": [
+            "EXACT"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "Sentiments" ],
-      "additionalProperties" : false
-    },
-    "AbsoluteTimeRange" : {
-      "type" : "object",
-      "properties" : {
-        "StartTime" : {
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 14400000
-        },
-        "EndTime" : {
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 14400000
-        },
-        "First" : {
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 14400000
-        },
-        "Last" : {
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 14400000
-        }
-      },
-      "additionalProperties" : false
-    },
-    "RelativeTimeRange" : {
-      "type" : "object",
-      "properties" : {
-        "StartPercentage" : {
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 100
-        },
-        "EndPercentage" : {
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 100
-        },
-        "First" : {
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 100
-        },
-        "Last" : {
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 100
-        }
-      },
-      "additionalProperties" : false
+      "required": [
+        "TranscriptFilterType",
+        "Targets"
+      ],
+      "type": "object"
     }
   },
-  "required" : [ "CategoryName", "Rules" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CreateTime", "/properties/LastUpdateTime" ],
-  "createOnlyProperties" : [ "/properties/CategoryName", "/properties/InputType" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/CategoryName" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "transcribe:TagResource", "transcribe:UntagResource", "transcribe:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "transcribe:CreateCallAnalyticsCategory", "transcribe:GetCallAnalyticsCategory", "transcribe:TagResource" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "transcribe:CreateCallAnalyticsCategory",
+        "transcribe:GetCallAnalyticsCategory",
+        "transcribe:TagResource"
+      ]
     },
-    "read" : {
-      "permissions" : [ "transcribe:GetCallAnalyticsCategory", "transcribe:ListTagsForResource" ]
+    "delete": {
+      "permissions": [
+        "transcribe:DeleteCallAnalyticsCategory"
+      ]
     },
-    "update" : {
-      "permissions" : [ "transcribe:UpdateCallAnalyticsCategory", "transcribe:GetCallAnalyticsCategory", "transcribe:TagResource", "transcribe:UntagResource", "transcribe:ListTagsForResource" ]
+    "list": {
+      "permissions": [
+        "transcribe:ListCallAnalyticsCategories"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "transcribe:DeleteCallAnalyticsCategory" ]
+    "read": {
+      "permissions": [
+        "transcribe:GetCallAnalyticsCategory",
+        "transcribe:ListTagsForResource"
+      ]
     },
-    "list" : {
-      "permissions" : [ "transcribe:ListCallAnalyticsCategories" ]
+    "update": {
+      "permissions": [
+        "transcribe:UpdateCallAnalyticsCategory",
+        "transcribe:GetCallAnalyticsCategory",
+        "transcribe:TagResource",
+        "transcribe:UntagResource",
+        "transcribe:ListTagsForResource"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 1011,
+      "minLength": 1,
+      "pattern": "^arn:aws(-[^:]+)?:transcribe:[a-zA-Z0-9-]*:[0-9]{12}:analytics-category/[0-9a-zA-Z._-]+$",
+      "type": "string"
+    },
+    "CategoryName": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^[0-9a-zA-Z._-]+$",
+      "type": "string"
+    },
+    "CreateTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "InputType": {
+      "enum": [
+        "REAL_TIME",
+        "POST_CALL"
+      ],
+      "type": "string"
+    },
+    "LastUpdateTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Rules": {
+      "items": {
+        "$ref": "#/definitions/Rule"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "type": "array"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CreateTime",
+    "/properties/LastUpdateTime"
+  ],
+  "required": [
+    "CategoryName",
+    "Rules"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "transcribe:TagResource",
+      "transcribe:UntagResource",
+      "transcribe:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Transcribe::CallAnalyticsCategory"
 }

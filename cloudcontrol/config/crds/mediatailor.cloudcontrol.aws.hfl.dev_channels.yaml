@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               audiences:
-                description: <p>The list of audiences defined in channel.</p>
                 items:
                   type: string
                 type: array
@@ -59,23 +58,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               fillerSlate:
-                description: <p>Slate VOD source configuration.</p>
                 properties:
                   sourceLocationName:
-                    description: <p>The name of the source location where the slate
-                      VOD source is stored.</p>
                     type: string
                   vodSourceName:
-                    description: <p>The slate VOD source name. The VOD source must
-                      already exist in a source location before it can be used for
-                      slate.</p>
                     type: string
                 type: object
               logConfiguration:
-                description: <p>The log configuration for the channel.</p>
                 properties:
                   logTypes:
-                    description: <p>The log types.</p>
                     items:
                       enum:
                       - AS_RUN
@@ -83,46 +74,22 @@ spec:
                     type: array
                 type: object
               outputs:
-                description: <p>The channel's output properties.</p>
                 items:
-                  description: <p>The output configuration for this channel.</p>
                   properties:
                     dashPlaylistSettings:
-                      description: <p>Dash manifest configuration parameters.</p>
                       properties:
                         manifestWindowSeconds:
-                          description: '<p>The total duration (in seconds) of each
-                            manifest. Minimum value: <code>30</code> seconds. Maximum
-                            value: <code>3600</code> seconds.</p>'
                           type: number
                         minBufferTimeSeconds:
-                          description: '<p>Minimum amount of content (measured in
-                            seconds) that a player must keep available in the buffer.
-                            Minimum value: <code>2</code> seconds. Maximum value:
-                            <code>60</code> seconds.</p>'
                           type: number
                         minUpdatePeriodSeconds:
-                          description: '<p>Minimum amount of time (in seconds) that
-                            the player should wait before requesting updates to the
-                            manifest. Minimum value: <code>2</code> seconds. Maximum
-                            value: <code>60</code> seconds.</p>'
                           type: number
                         suggestedPresentationDelaySeconds:
-                          description: '<p>Amount of time (in seconds) that the player
-                            should be from the live point at the end of the manifest.
-                            Minimum value: <code>2</code> seconds. Maximum value:
-                            <code>60</code> seconds.</p>'
                           type: number
                       type: object
                     hlsPlaylistSettings:
-                      description: <p>HLS playlist configuration parameters.</p>
                       properties:
                         adMarkupType:
-                          description: <p>Determines the type of SCTE 35 tags to use
-                            in ad markup. Specify <code>DATERANGE</code> to use <code>DATERANGE</code>
-                            tags (for live or VOD content). Specify <code>SCTE35_ENHANCED</code>
-                            to use <code>EXT-X-CUE-OUT</code> and <code>EXT-X-CUE-IN</code>
-                            tags (for VOD content only).</p>
                           items:
                             enum:
                             - DATERANGE
@@ -130,18 +97,11 @@ spec:
                             type: string
                           type: array
                         manifestWindowSeconds:
-                          description: '<p>The total duration (in seconds) of each
-                            manifest. Minimum value: <code>30</code> seconds. Maximum
-                            value: <code>3600</code> seconds.</p>'
                           type: number
                       type: object
                     manifestName:
-                      description: <p>The name of the manifest for the channel. The
-                        name appears in the <code>PlaybackUrl</code>.</p>
                       type: string
                     sourceGroup:
-                      description: <p>A string used to match which <code>HttpPackageConfiguration</code>
-                        is used for each <code>VodSource</code>.</p>
                       type: string
                   required:
                   - manifestName
@@ -154,7 +114,6 @@ spec:
                 - LINEAR
                 type: string
               tags:
-                description: The tags to assign to the channel.
                 items:
                   properties:
                     key:
@@ -176,12 +135,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               timeShiftConfiguration:
-                description: <p>The configuration for time-shifted viewing.</p>
                 properties:
                   maxTimeDelaySeconds:
-                    description: <p>The maximum time delay for time-shifted viewing.
-                      The minimum allowed maximum time delay is 0 seconds, and the
-                      maximum allowed maximum time delay is 21600 seconds (6 hours).</p>
                     type: number
                 required:
                 - maxTimeDelaySeconds
@@ -215,7 +170,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: <p>The ARN of the channel.</p>
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

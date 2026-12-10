@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               copyTagsToDataRepositoryAssociations:
-                description: Whether tags should be copied to data repository associations
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'copyTagsToDataRepositoryAssociations is create-only (CloudFormation
@@ -56,7 +55,6 @@ spec:
                     made'
                   rule: self == oldSelf
               dataRepositoryAssociations:
-                description: Data repository associations for the cache
                 items:
                   properties:
                     dataRepositoryPath:
@@ -79,7 +77,6 @@ spec:
                     made'
                   rule: self == oldSelf
               fileCacheType:
-                description: The type of cache, which must be LUSTRE
                 enum:
                 - LUSTRE
                 type: string
@@ -88,7 +85,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               fileCacheTypeVersion:
-                description: The Lustre version of the cache, which must be 2.12
                 maxLength: 20
                 minLength: 1
                 type: string
@@ -97,7 +93,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kmsKeyId:
-                description: The KMS key ID for encrypting data
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -162,7 +157,6 @@ spec:
                     after the resource is made'
                   rule: has(self.perUnitStorageThroughput) == has(oldSelf.perUnitStorageThroughput)
               securityGroupIds:
-                description: A list of security group IDs for the cache
                 items:
                   maxLength: 20
                   minLength: 11
@@ -174,7 +168,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               storageCapacity:
-                description: The storage capacity of the cache in gibibytes (GiB)
                 maximum: 2147483647
                 minimum: 0
                 type: integer
@@ -183,7 +176,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               subnetIds:
-                description: A list of subnet IDs for the cache
                 items:
                   maxLength: 24
                   minLength: 15
@@ -195,7 +187,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Tags to associate with the file cache
                 items:
                   properties:
                     key:
@@ -313,36 +304,26 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The time the cache was created
                 type: string
               dataRepositoryAssociationIds:
-                description: A list of IDs of data repository associations that are
-                  associated with this cache
                 items:
                   type: string
                 type: array
               dnsName:
-                description: The DNS name for the cache
                 type: string
               fileCacheId:
-                description: The ID of the file cache
                 type: string
               lifecycle:
-                description: The lifecycle status of the cache
                 type: string
               networkInterfaceIds:
-                description: Network interface IDs for the cache
                 items:
                   type: string
                 type: array
               ownerId:
-                description: The AWS account ID of the cache owner
                 type: string
               resourceARN:
-                description: The Amazon Resource Name (ARN) of the file cache
                 type: string
               vpcId:
-                description: The VPC ID of the cache
                 type: string
             type: object
         required:

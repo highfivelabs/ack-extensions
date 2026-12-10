@@ -1,102 +1,128 @@
 {
-  "typeName" : "AWS::Macie::CustomDataIdentifier",
-  "description" : "Macie CustomDataIdentifier resource schema",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-macie.git",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The tag's key."
+  "additionalIdentifiers": [
+    [
+      "/properties/Arn"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/Description",
+    "/properties/Regex",
+    "/properties/MaximumMatchDistance",
+    "/properties/Keywords",
+    "/properties/IgnoreWords"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The tag's value."
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ],
-      "additionalProperties" : false
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "Name of custom data identifier.",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "macie2:CreateCustomDataIdentifier",
+        "macie2:GetCustomDataIdentifier",
+        "macie2:TagResource"
+      ]
     },
-    "Description" : {
-      "description" : "Description of custom data identifier.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "macie2:DeleteCustomDataIdentifier"
+      ]
     },
-    "Regex" : {
-      "description" : "Regular expression for custom data identifier.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "macie2:ListCustomDataIdentifiers"
+      ]
     },
-    "MaximumMatchDistance" : {
-      "description" : "Maximum match distance.",
-      "type" : "integer"
+    "read": {
+      "permissions": [
+        "macie2:GetCustomDataIdentifier"
+      ]
     },
-    "Keywords" : {
-      "description" : "Keywords to be matched against.",
-      "type" : "array",
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "IgnoreWords" : {
-      "description" : "Words to be ignored.",
-      "type" : "array",
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "Id" : {
-      "description" : "Custom data identifier ID.",
-      "type" : "string"
-    },
-    "Arn" : {
-      "description" : "Custom data identifier ARN.",
-      "type" : "string"
-    },
-    "Tags" : {
-      "description" : "A collection of tags associated with a resource",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "macie2:TagResource",
+        "macie2:UntagResource",
+        "macie2:GetCustomDataIdentifier"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "macie2:TagResource", "macie2:UntagResource" ]
-  },
-  "required" : [ "Name", "Regex" ],
-  "additionalProperties" : false,
-  "createOnlyProperties" : [ "/properties/Name", "/properties/Description", "/properties/Regex", "/properties/MaximumMatchDistance", "/properties/Keywords", "/properties/IgnoreWords" ],
-  "readOnlyProperties" : [ "/properties/Id", "/properties/Arn" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "additionalIdentifiers" : [ [ "/properties/Arn" ] ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "macie2:CreateCustomDataIdentifier", "macie2:GetCustomDataIdentifier", "macie2:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "macie2:GetCustomDataIdentifier" ]
+    "Description": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "macie2:DeleteCustomDataIdentifier" ]
+    "Id": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "macie2:ListCustomDataIdentifiers" ]
+    "IgnoreWords": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
-    "update" : {
-      "permissions" : [ "macie2:TagResource", "macie2:UntagResource", "macie2:GetCustomDataIdentifier" ]
+    "Keywords": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "MaximumMatchDistance": {
+      "type": "integer"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "Regex": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Id",
+    "/properties/Arn"
+  ],
+  "required": [
+    "Name",
+    "Regex"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-macie.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "macie2:TagResource",
+      "macie2:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Macie::CustomDataIdentifier"
 }

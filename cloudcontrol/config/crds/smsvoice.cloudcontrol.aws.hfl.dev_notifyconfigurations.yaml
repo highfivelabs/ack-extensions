@@ -49,17 +49,11 @@ spec:
           spec:
             properties:
               defaultTemplateId:
-                description: The default template identifier to associate with the
-                  notify configuration. If specified, this template is used when sending
-                  messages without an explicit template identifier.
                 maxLength: 256
                 type: string
               deletionProtectionEnabled:
-                description: By default this is set to false. When set to true the
-                  notify configuration can't be deleted.
                 type: boolean
               displayName:
-                description: The display name to associate with the notify configuration.
                 maxLength: 15
                 minLength: 1
                 type: string
@@ -68,8 +62,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               enabledChannels:
-                description: An array of channels to enable for the notify configuration.
-                  Supported values include SMS and VOICE.
                 items:
                   enum:
                   - SMS
@@ -81,8 +73,6 @@ spec:
                 minItems: 1
                 type: array
               enabledCountries:
-                description: An array of two-character ISO country codes, in ISO 3166-1
-                  alpha-2 format, that are enabled for the notify configuration.
                 items:
                   maxLength: 2
                   minLength: 2
@@ -90,24 +80,17 @@ spec:
                 maxItems: 300
                 type: array
               poolId:
-                description: The identifier of the pool to associate with the notify
-                  configuration.
                 maxLength: 256
                 minLength: 1
                 type: string
               tags:
-                description: An array of tags (key and value pairs) associated with
-                  the notify configuration.
                 items:
                   properties:
                     key:
-                      description: The key identifier, or name, of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The string value associated with the key of the
-                        tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -118,7 +101,6 @@ spec:
                 maxItems: 200
                 type: array
               useCase:
-                description: The use case for the notify configuration.
                 enum:
                 - CODE_VERIFICATION
                 type: string
@@ -206,22 +188,16 @@ spec:
                   type: object
                 type: array
               createdTimestamp:
-                description: The time when the notify configuration was created.
                 type: string
               notifyConfigurationArn:
-                description: The Amazon Resource Name (ARN) for the notify configuration.
                 type: string
               notifyConfigurationId:
-                description: The unique identifier for the notify configuration.
                 type: string
               status:
-                description: The current status of the notify configuration.
                 type: string
               tier:
-                description: The tier of the notify configuration.
                 type: string
               tierUpgradeStatus:
-                description: The tier upgrade status of the notify configuration.
                 type: string
             type: object
         required:

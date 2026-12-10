@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               instanceId:
-                description: Amazon Connect instance identifier
                 maxLength: 100
                 minLength: 1
                 type: string
@@ -58,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               origin:
-                description: Domain name to be added to the allowlist of instance
                 maxLength: 267
                 type: string
                 x-kubernetes-validations:

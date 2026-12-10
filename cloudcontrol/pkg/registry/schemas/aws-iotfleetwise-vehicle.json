@@ -1,188 +1,254 @@
 {
-  "typeName" : "AWS::IoTFleetWise::Vehicle",
-  "description" : "Definition of AWS::IoTFleetWise::Vehicle Resource Type",
-  "definitions" : {
-    "VehicleAssociationBehavior" : {
-      "type" : "string",
-      "enum" : [ "CreateIotThing", "ValidateIotThingExists" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "OnChangeStateTemplateUpdateStrategy": {
+      "additionalProperties": false,
+      "type": "object"
     },
-    "attributesMap" : {
-      "type" : "object",
-      "patternProperties" : {
-        "^[a-zA-Z0-9_.-]+$" : {
-          "type" : "string"
+    "PeriodicStateTemplateUpdateStrategy": {
+      "additionalProperties": false,
+      "properties": {
+        "StateTemplateUpdateRate": {
+          "$ref": "#/definitions/TimePeriod"
         }
       },
-      "minProperties" : 1,
-      "additionalProperties" : false
+      "required": [
+        "StateTemplateUpdateRate"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1
+    "StateTemplateAssociation": {
+      "additionalProperties": false,
+      "minProperties": 0,
+      "properties": {
+        "Identifier": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "StateTemplateUpdateStrategy": {
+          "$ref": "#/definitions/StateTemplateUpdateStrategy"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Identifier",
+        "StateTemplateUpdateStrategy"
+      ],
+      "type": "object"
     },
-    "OnChangeStateTemplateUpdateStrategy" : {
-      "additionalProperties" : false,
-      "type" : "object"
+    "StateTemplateUpdateStrategy": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Periodic": {
+              "$ref": "#/definitions/PeriodicStateTemplateUpdateStrategy"
+            }
+          },
+          "required": [
+            "Periodic"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "OnChange": {
+              "$ref": "#/definitions/OnChangeStateTemplateUpdateStrategy"
+            }
+          },
+          "required": [
+            "OnChange"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "PeriodicStateTemplateUpdateStrategy" : {
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "StateTemplateUpdateRate" : {
-          "$ref" : "#/definitions/TimePeriod"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "StateTemplateUpdateRate" ]
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "StateTemplateUpdateStrategy" : {
-      "oneOf" : [ {
-        "additionalProperties" : false,
-        "type" : "object",
-        "properties" : {
-          "Periodic" : {
-            "$ref" : "#/definitions/PeriodicStateTemplateUpdateStrategy"
-          }
+    "TimePeriod": {
+      "additionalProperties": false,
+      "properties": {
+        "Unit": {
+          "$ref": "#/definitions/TimeUnit"
         },
-        "required" : [ "Periodic" ]
-      }, {
-        "additionalProperties" : false,
-        "type" : "object",
-        "properties" : {
-          "OnChange" : {
-            "$ref" : "#/definitions/OnChangeStateTemplateUpdateStrategy"
-          }
-        },
-        "required" : [ "OnChange" ]
-      } ]
-    },
-    "StateTemplateAssociation" : {
-      "type" : "object",
-      "properties" : {
-        "Identifier" : {
-          "type" : "string",
-          "maxLength" : 100,
-          "minLength" : 1
-        },
-        "StateTemplateUpdateStrategy" : {
-          "$ref" : "#/definitions/StateTemplateUpdateStrategy"
+        "Value": {
+          "minimum": 1,
+          "type": "number"
         }
       },
-      "required" : [ "Identifier", "StateTemplateUpdateStrategy" ],
-      "additionalProperties" : false,
-      "minProperties" : 0
+      "required": [
+        "Unit",
+        "Value"
+      ],
+      "type": "object"
     },
-    "TimePeriod" : {
-      "type" : "object",
-      "properties" : {
-        "Unit" : {
-          "$ref" : "#/definitions/TimeUnit"
-        },
-        "Value" : {
-          "type" : "number",
-          "minimum" : 1
+    "TimeUnit": {
+      "enum": [
+        "MILLISECOND",
+        "SECOND",
+        "MINUTE",
+        "HOUR"
+      ],
+      "type": "string"
+    },
+    "VehicleAssociationBehavior": {
+      "enum": [
+        "CreateIotThing",
+        "ValidateIotThingExists"
+      ],
+      "type": "string"
+    },
+    "attributesMap": {
+      "additionalProperties": false,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-zA-Z0-9_.-]+$": {
+          "type": "string"
         }
       },
-      "required" : [ "Unit", "Value" ],
-      "additionalProperties" : false
-    },
-    "TimeUnit" : {
-      "type" : "string",
-      "enum" : [ "MILLISECOND", "SECOND", "MINUTE", "HOUR" ]
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iotfleetwise:GetVehicle",
+        "iotfleetwise:CreateVehicle",
+        "iot:CreateThing",
+        "iot:DeleteThing",
+        "iot:DescribeThing",
+        "iotfleetwise:ListTagsForResource",
+        "iotfleetwise:ListVehicles",
+        "iotfleetwise:TagResource"
+      ]
     },
-    "AssociationBehavior" : {
-      "$ref" : "#/definitions/VehicleAssociationBehavior"
+    "delete": {
+      "permissions": [
+        "iotfleetwise:GetVehicle",
+        "iotfleetwise:DeleteVehicle"
+      ]
     },
-    "Attributes" : {
-      "$ref" : "#/definitions/attributesMap"
+    "list": {
+      "permissions": [
+        "iotfleetwise:ListVehicles"
+      ]
     },
-    "CreationTime" : {
-      "type" : "string",
-      "format" : "date-time"
+    "read": {
+      "permissions": [
+        "iotfleetwise:GetVehicle",
+        "iotfleetwise:ListTagsForResource"
+      ]
     },
-    "DecoderManifestArn" : {
-      "type" : "string"
-    },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 100,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z\\d\\-_:]+$"
-    },
-    "LastModificationTime" : {
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "ModelManifestArn" : {
-      "type" : "string"
-    },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "insertionOrder" : false,
-      "uniqueItems" : true,
-      "maxItems" : 50,
-      "minItems" : 0
-    },
-    "StateTemplates" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "uniqueItems" : true,
-      "items" : {
-        "$ref" : "#/definitions/StateTemplateAssociation"
-      },
-      "maxItems" : 20,
-      "minItems" : 0
+    "update": {
+      "permissions": [
+        "iotfleetwise:GetVehicle",
+        "iotfleetwise:UpdateVehicle",
+        "iotfleetwise:ListTagsForResource",
+        "iotfleetwise:TagResource",
+        "iotfleetwise:UntagResource"
+      ]
     }
   },
-  "required" : [ "Name", "DecoderManifestArn", "ModelManifestArn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iotfleetwise:UntagResource", "iotfleetwise:TagResource", "iotfleetwise:ListTagsForResource" ]
-  },
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CreationTime", "/properties/LastModificationTime" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "writeOnlyProperties" : [ "/properties/AssociationBehavior" ],
-  "primaryIdentifier" : [ "/properties/Name" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iotfleetwise:GetVehicle", "iotfleetwise:CreateVehicle", "iot:CreateThing", "iot:DeleteThing", "iot:DescribeThing", "iotfleetwise:ListTagsForResource", "iotfleetwise:ListVehicles", "iotfleetwise:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Name"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "iotfleetwise:GetVehicle", "iotfleetwise:ListTagsForResource" ]
+    "AssociationBehavior": {
+      "$ref": "#/definitions/VehicleAssociationBehavior"
     },
-    "update" : {
-      "permissions" : [ "iotfleetwise:GetVehicle", "iotfleetwise:UpdateVehicle", "iotfleetwise:ListTagsForResource", "iotfleetwise:TagResource", "iotfleetwise:UntagResource" ]
+    "Attributes": {
+      "$ref": "#/definitions/attributesMap"
     },
-    "delete" : {
-      "permissions" : [ "iotfleetwise:GetVehicle", "iotfleetwise:DeleteVehicle" ]
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "iotfleetwise:ListVehicles" ]
+    "DecoderManifestArn": {
+      "type": "string"
+    },
+    "LastModificationTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "ModelManifestArn": {
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z\\d\\-_:]+$",
+      "type": "string"
+    },
+    "StateTemplates": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/StateTemplateAssociation"
+      },
+      "maxItems": 20,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CreationTime",
+    "/properties/LastModificationTime"
+  ],
+  "required": [
+    "Name",
+    "DecoderManifestArn",
+    "ModelManifestArn"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "iotfleetwise:UntagResource",
+      "iotfleetwise:TagResource",
+      "iotfleetwise:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::IoTFleetWise::Vehicle",
+  "writeOnlyProperties": [
+    "/properties/AssociationBehavior"
+  ]
 }

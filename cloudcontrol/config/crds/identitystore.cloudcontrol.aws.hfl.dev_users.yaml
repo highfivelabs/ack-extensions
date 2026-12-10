@@ -46,44 +46,35 @@ spec:
           spec:
             properties:
               addresses:
-                description: A list of addresses associated with the user.
                 items:
                   properties:
                     country:
-                      description: The country of the address.
                       maxLength: 1024
                       minLength: 1
                       type: string
                     formatted:
-                      description: A formatted version of the address for display.
                       maxLength: 1024
                       minLength: 1
                       type: string
                     locality:
-                      description: A string of the address locality.
                       maxLength: 1024
                       minLength: 1
                       type: string
                     postalCode:
-                      description: The postal code of the address.
                       maxLength: 1024
                       minLength: 1
                       type: string
                     primary:
-                      description: Whether this is the primary address.
                       type: boolean
                     region:
-                      description: The region of the address.
                       maxLength: 1024
                       minLength: 1
                       type: string
                     streetAddress:
-                      description: The street of the address.
                       maxLength: 1024
                       minLength: 1
                       type: string
                     type:
-                      description: The type of address.
                       maxLength: 1024
                       minLength: 1
                       type: string
@@ -95,29 +86,23 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               birthdate:
-                description: The user's birthdate in YYYY-MM-DD format.
                 maxLength: 1024
                 minLength: 1
                 type: string
               displayName:
-                description: A string containing the name of the user for display.
                 maxLength: 1024
                 minLength: 1
                 type: string
               emails:
-                description: A list of email addresses associated with the user.
                 items:
                   properties:
                     primary:
-                      description: Whether this is the primary email address.
                       type: boolean
                     type:
-                      description: The type of email address.
                       maxLength: 1024
                       minLength: 1
                       type: string
                     value:
-                      description: The email address.
                       maxLength: 1024
                       minLength: 1
                       type: string
@@ -129,7 +114,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               identityStoreId:
-                description: The globally unique identifier for the identity store.
                 maxLength: 36
                 minLength: 1
                 type: string
@@ -138,64 +122,50 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               locale:
-                description: The geographical region or location of the user.
                 maxLength: 1024
                 minLength: 1
                 type: string
               name:
-                description: The name of the user.
                 properties:
                   familyName:
-                    description: The family name of the user.
                     maxLength: 1024
                     minLength: 1
                     type: string
                   formatted:
-                    description: A string containing a formatted version of the name
-                      for display.
                     maxLength: 1024
                     minLength: 1
                     type: string
                   givenName:
-                    description: The given name of the user.
                     maxLength: 1024
                     minLength: 1
                     type: string
                   honorificPrefix:
-                    description: The honorific prefix of the user.
                     maxLength: 1024
                     minLength: 1
                     type: string
                   honorificSuffix:
-                    description: The honorific suffix of the user.
                     maxLength: 1024
                     minLength: 1
                     type: string
                   middleName:
-                    description: The middle name of the user.
                     maxLength: 1024
                     minLength: 1
                     type: string
                 type: object
               nickName:
-                description: An alternate name for the user.
                 maxLength: 1024
                 minLength: 1
                 type: string
               phoneNumbers:
-                description: A list of phone numbers associated with the user.
                 items:
                   properties:
                     primary:
-                      description: Whether this is the primary phone number.
                       type: boolean
                     type:
-                      description: The type of phone number.
                       maxLength: 1024
                       minLength: 1
                       type: string
                     value:
-                      description: The phone number.
                       maxLength: 1024
                       minLength: 1
                       type: string
@@ -207,24 +177,19 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               photos:
-                description: A list of photos associated with the user.
                 items:
                   properties:
                     display:
-                      description: A display name for the photo.
                       maxLength: 1024
                       minLength: 1
                       type: string
                     primary:
-                      description: Whether this is the primary photo.
                       type: boolean
                     type:
-                      description: The type of photo.
                       maxLength: 1024
                       minLength: 1
                       type: string
                     value:
-                      description: The photo data or URL.
                       maxLength: 1024
                       minLength: 1
                       type: string
@@ -238,29 +203,23 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               preferredLanguage:
-                description: The preferred language of the user.
                 maxLength: 1024
                 minLength: 1
                 type: string
               profileUrl:
-                description: A URL associated with the user.
                 maxLength: 1024
                 minLength: 1
                 type: string
               roles:
-                description: A list of roles associated with the user.
                 items:
                   properties:
                     primary:
-                      description: Whether this is the primary role.
                       type: boolean
                     type:
-                      description: The type of role.
                       maxLength: 1024
                       minLength: 1
                       type: string
                     value:
-                      description: The role name.
                       maxLength: 1024
                       minLength: 1
                       type: string
@@ -271,17 +230,14 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               timezone:
-                description: The time zone for the user.
                 maxLength: 1024
                 minLength: 1
                 type: string
               title:
-                description: The title of the user.
                 maxLength: 1024
                 minLength: 1
                 type: string
               userName:
-                description: A unique string used to identify the user.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -290,12 +246,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               userType:
-                description: A string indicating the type of user.
                 maxLength: 1024
                 minLength: 1
                 type: string
               website:
-                description: The user's personal website or blog URL.
                 maxLength: 1024
                 minLength: 1
                 type: string
@@ -341,7 +295,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the user.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -395,24 +348,16 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The date and time the user was created.
                 type: string
               createdBy:
-                description: The identifier of the user or system that created the
-                  user.
                 type: string
               updatedAt:
-                description: The date and time the user was last updated.
                 type: string
               updatedBy:
-                description: The identifier of the user or system that last updated
-                  the user.
                 type: string
               userId:
-                description: The identifier for a user in the identity store.
                 type: string
               userStatus:
-                description: The current status of the user account.
                 type: string
             type: object
         required:

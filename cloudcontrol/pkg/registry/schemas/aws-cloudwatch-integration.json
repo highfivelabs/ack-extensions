@@ -1,143 +1,194 @@
 {
-  "typeName" : "AWS::CloudWatch::Integration",
-  "description" : "Resource Type definition for AWS::CloudWatch::Integration. Manages a CloudWatch (Amazon CloudWatch Observability / Omni) account-scoped integration. V1 supports AWS_CONFIG_SLREC, AWS_INTEGRATION, and EXTERNAL_AGENT.",
-  "definitions" : {
-    "IntegrationCredential" : {
-      "type" : "object",
-      "description" : "Write-only API-key credential material for the integration. Stored encrypted and never returned on read.",
-      "properties" : {
-        "ApiKeyCredential" : {
-          "type" : "object",
-          "description" : "API-key credential material that can be rotated in place on update.",
-          "properties" : {
-            "ApiKeyValue" : {
-              "type" : "string",
-              "minLength" : 1,
-              "maxLength" : 4096
+  "additionalIdentifiers": [
+    [
+      "/properties/IntegrationId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/IntegrationType",
+    "/properties/Name"
+  ],
+  "definitions": {
+    "IntegrationCredential": {
+      "additionalProperties": false,
+      "properties": {
+        "ApiKeyCredential": {
+          "additionalProperties": false,
+          "properties": {
+            "ApiKeyValue": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
             }
           },
-          "required" : [ "ApiKeyValue" ],
-          "additionalProperties" : false
+          "required": [
+            "ApiKeyValue"
+          ],
+          "type": "object"
         }
       },
-      "required" : [ "ApiKeyCredential" ],
-      "additionalProperties" : false
+      "required": [
+        "ApiKeyCredential"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "IntegrationArn" : {
-      "type" : "string",
-      "description" : "The ARN of the integration. arn:aws:cloudwatch:{region}:{account}:integration/{integrationId}.",
-      "minLength" : 1,
-      "maxLength" : 2048
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cloudwatch:CreateIntegration",
+        "cloudwatch:GetIntegration",
+        "cloudwatch:TagResource",
+        "cloudwatch:ListTagsForResource",
+        "iam:PassRole"
+      ]
     },
-    "IntegrationId" : {
-      "type" : "string",
-      "description" : "The service-generated unique identifier (UUID) of the integration.",
-      "minLength" : 1,
-      "maxLength" : 128
+    "delete": {
+      "permissions": [
+        "cloudwatch:DeleteIntegration",
+        "cloudwatch:GetIntegration",
+        "cloudwatch:ListTagsForResource"
+      ]
     },
-    "IntegrationType" : {
-      "type" : "string",
-      "description" : "The type of integration. Immutable after creation.",
-      "enum" : [ "AWS_CONFIG_SLREC", "AWS_INTEGRATION", "EXTERNAL_AGENT" ]
+    "list": {
+      "permissions": [
+        "cloudwatch:ListIntegrations"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "description" : "The customer-supplied name of the integration. Unique per account.",
-      "minLength" : 1,
-      "maxLength" : 256
+    "read": {
+      "permissions": [
+        "cloudwatch:GetIntegration",
+        "cloudwatch:ListTagsForResource"
+      ]
     },
-    "RoleArn" : {
-      "type" : "string",
-      "description" : "IAM role ARN the integration assumes. Required for AWS_INTEGRATION (a valid, service-assumable IAM role ARN). Not used by AWS_CONFIG_SLREC or EXTERNAL_AGENT.",
-      "minLength" : 1,
-      "maxLength" : 2048
+    "update": {
+      "permissions": [
+        "cloudwatch:UpdateIntegration",
+        "cloudwatch:GetIntegration",
+        "cloudwatch:TagResource",
+        "cloudwatch:UntagResource",
+        "cloudwatch:ListTagsForResource",
+        "iam:PassRole"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/IntegrationArn"
+  ],
+  "properties": {
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
     },
-    "IntegrationAttributes" : {
-      "type" : "object",
-      "description" : "Type-specific configuration attributes (max 50 entries). EXTERNAL_AGENT requires 'catalogId'. On update, supplied attributes merge into the existing map; omitting a key does not remove it.",
-      "patternProperties" : {
-        "^.+$" : {
-          "type" : "string"
+    "Credential": {
+      "$ref": "#/definitions/IntegrationCredential"
+    },
+    "IntegrationArn": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "type": "string"
+    },
+    "IntegrationAttributes": {
+      "additionalProperties": false,
+      "maxProperties": 50,
+      "patternProperties": {
+        "^.+$": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "maxProperties" : 50
+      "type": "object"
     },
-    "Credential" : {
-      "$ref" : "#/definitions/IntegrationCredential"
+    "IntegrationId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
     },
-    "Status" : {
-      "type" : "string",
-      "description" : "Lifecycle status of the integration.",
-      "enum" : [ "PENDING", "PENDING_OAUTH", "ACTIVE", "ERROR", "FAILED", "DELETED" ]
+    "IntegrationType": {
+      "enum": [
+        "AWS_CONFIG_SLREC",
+        "AWS_INTEGRATION",
+        "EXTERNAL_AGENT"
+      ],
+      "type": "string"
     },
-    "CreatedAt" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The time at which the integration was created."
+    "Name": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
     },
-    "UpdatedAt" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The time at which the integration was last updated."
+    "RoleArn": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Tags associated with the integration.",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "object",
-        "additionalProperties" : false,
-        "properties" : {
-          "Key" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 128
+    "Status": {
+      "enum": [
+        "PENDING",
+        "PENDING_OAUTH",
+        "ACTIVE",
+        "ERROR",
+        "FAILED",
+        "DELETED"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "Key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
           },
-          "Value" : {
-            "type" : "string",
-            "minLength" : 0,
-            "maxLength" : 256
+          "Value": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
           }
         },
-        "required" : [ "Key", "Value" ]
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
       },
-      "maxItems" : 50
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "IntegrationType", "Name" ],
-  "readOnlyProperties" : [ "/properties/IntegrationArn", "/properties/IntegrationId", "/properties/Status", "/properties/CreatedAt", "/properties/UpdatedAt" ],
-  "createOnlyProperties" : [ "/properties/IntegrationType", "/properties/Name" ],
-  "writeOnlyProperties" : [ "/properties/Credential" ],
-  "primaryIdentifier" : [ "/properties/IntegrationArn" ],
-  "additionalIdentifiers" : [ [ "/properties/IntegrationId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : false,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "cloudwatch:TagResource", "cloudwatch:UntagResource", "cloudwatch:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/IntegrationArn",
+    "/properties/IntegrationId",
+    "/properties/Status",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "IntegrationType",
+    "Name"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "cloudwatch:TagResource",
+      "cloudwatch:UntagResource",
+      "cloudwatch:ListTagsForResource"
+    ],
+    "tagOnCreate": false,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "cloudwatch:CreateIntegration", "cloudwatch:GetIntegration", "cloudwatch:TagResource", "cloudwatch:ListTagsForResource", "iam:PassRole" ]
-    },
-    "read" : {
-      "permissions" : [ "cloudwatch:GetIntegration", "cloudwatch:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "cloudwatch:UpdateIntegration", "cloudwatch:GetIntegration", "cloudwatch:TagResource", "cloudwatch:UntagResource", "cloudwatch:ListTagsForResource", "iam:PassRole" ]
-    },
-    "delete" : {
-      "permissions" : [ "cloudwatch:DeleteIntegration", "cloudwatch:GetIntegration", "cloudwatch:ListTagsForResource" ]
-    },
-    "list" : {
-      "permissions" : [ "cloudwatch:ListIntegrations" ]
-    }
-  }
+  "typeName": "AWS::CloudWatch::Integration",
+  "writeOnlyProperties": [
+    "/properties/Credential"
+  ]
 }

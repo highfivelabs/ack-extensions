@@ -49,12 +49,10 @@ spec:
           spec:
             properties:
               allocatedStorage:
-                description: The allocated storage for the InfluxDB instance.
                 maximum: 16384
                 minimum: 20
                 type: integer
               bucket:
-                description: The bucket for the InfluxDB instance.
                 maxLength: 64
                 minLength: 2
                 type: string
@@ -63,7 +61,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               dbInstanceType:
-                description: The compute instance of the InfluxDB instance.
                 enum:
                 - db.influx.medium
                 - db.influx.large
@@ -76,26 +73,21 @@ spec:
                 - db.influx.24xlarge
                 type: string
               dbParameterGroupIdentifier:
-                description: The name of an existing InfluxDB parameter group.
                 maxLength: 64
                 minLength: 3
                 type: string
               dbStorageType:
-                description: The storage type of the InfluxDB instance.
                 enum:
                 - InfluxIOIncludedT1
                 - InfluxIOIncludedT2
                 - InfluxIOIncludedT3
                 type: string
               deploymentType:
-                description: Deployment type of the InfluxDB Instance.
                 enum:
                 - SINGLE_AZ
                 - WITH_MULTIAZ_STANDBY
                 type: string
               kmsKeyId:
-                description: The customer managed key used to encrypt data in the
-                  InfluxDB instance.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -104,22 +96,14 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               logDeliveryConfiguration:
-                description: Configuration for sending logs to customer account from
-                  the InfluxDB instance.
                 properties:
                   s3Configuration:
-                    description: S3 configuration for sending logs to customer account
-                      from the InfluxDB instance.
                     properties:
                       bucketName:
-                        description: The bucket name for logs to be sent from the
-                          InfluxDB instance
                         maxLength: 63
                         minLength: 3
                         type: string
                       enabled:
-                        description: Specifies whether logging to customer specified
-                          bucket is enabled.
                         type: boolean
                     required:
                     - bucketName
@@ -129,16 +113,12 @@ spec:
                 - s3Configuration
                 type: object
               maintenanceSchedule:
-                description: The maintenance schedule for the InfluxDB instance.
                 properties:
                   preferredMaintenanceWindow:
-                    description: The preferred maintenance window in format ddd:HH:MM-ddd:HH:MM.
                     maxLength: 19
                     minLength: 0
                     type: string
                   timezone:
-                    description: The IANA timezone identifier for the maintenance
-                      schedule.
                     maxLength: 64
                     minLength: 1
                     type: string
@@ -147,8 +127,6 @@ spec:
                 - timezone
                 type: object
               name:
-                description: The unique name that is associated with the InfluxDB
-                  instance.
                 maxLength: 40
                 minLength: 3
                 type: string
@@ -157,7 +135,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               networkType:
-                description: Network type of the InfluxDB Instance.
                 enum:
                 - IPV4
                 - DUAL
@@ -167,7 +144,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               organization:
-                description: The organization for the InfluxDB instance.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -176,7 +152,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               password:
-                description: The password for the InfluxDB instance.
                 maxLength: 64
                 minLength: 8
                 type: string
@@ -185,38 +160,23 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               port:
-                description: The port number on which InfluxDB accepts connections.
                 maximum: 65535
                 minimum: 1024
                 type: integer
               publiclyAccessible:
-                description: Attach a public IP to the customer ENI.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'publiclyAccessible is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An arbitrary set of tags (key-value pairs) for this DB
-                  instance.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -227,7 +187,6 @@ spec:
                 minItems: 1
                 type: array
               username:
-                description: The username for the InfluxDB instance.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -236,8 +195,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               vpcSecurityGroupIds:
-                description: A list of Amazon EC2 VPC security groups to associate
-                  with this InfluxDB instance.
                 items:
                   type: string
                 maxItems: 5
@@ -248,7 +205,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               vpcSubnetIds:
-                description: A list of EC2 subnet IDs for this InfluxDB instance.
                 items:
                   type: string
                 maxItems: 3
@@ -307,12 +263,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) that is associated with
-                  the InfluxDB instance.
                 type: string
               availabilityZone:
-                description: The Availability Zone (AZ) where the InfluxDB instance
-                  is created.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -366,29 +318,18 @@ spec:
                   type: object
                 type: array
               dbClusterId:
-                description: The service generated unique identifier of the InfluxDB
-                  cluster containing this instance.
                 type: string
               endpoint:
-                description: The connection endpoint for the InfluxDB instance.
                 type: string
               id:
-                description: The service generated unique identifier for InfluxDB
-                  instance.
                 type: string
               influxAuthParametersSecretArn:
-                description: The Auth parameters secret Amazon Resource name (ARN)
-                  that is associated with the InfluxDB instance.
                 type: string
               nextMaintenanceTime:
-                description: The timestamp of the next scheduled maintenance event.
                 type: string
               secondaryAvailabilityZone:
-                description: The Secondary Availability Zone (AZ) where the InfluxDB
-                  instance is created, if DeploymentType is set as WITH_MULTIAZ_STANDBY.
                 type: string
               status:
-                description: Status of the InfluxDB Instance.
                 type: string
             type: object
         required:

@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               codeRepositoryName:
-                description: The name of the Git repository.
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -60,14 +59,12 @@ spec:
               gitConfig:
                 properties:
                   branch:
-                    description: The default branch for the Git repository.
                     type: string
                     x-kubernetes-validations:
                     - message: 'gitConfig.branch is create-only (CloudFormation createOnlyProperties):
                         it cannot change after the resource is made'
                       rule: self == oldSelf
                   repositoryUrl:
-                    description: The URL where the Git repository is located.
                     type: string
                     x-kubernetes-validations:
                     - message: 'gitConfig.repositoryUrl is create-only (CloudFormation
@@ -75,9 +72,6 @@ spec:
                         is made'
                       rule: self == oldSelf
                   secretArn:
-                    description: The Amazon Resource Name (ARN) of the AWS Secrets
-                      Manager secret that contains the credentials used to access
-                      the git repository.
                     type: string
                 required:
                 - repositoryUrl
@@ -91,14 +85,11 @@ spec:
                     resource is made'
                   rule: has(self.repositoryUrl) == has(oldSelf.repositoryUrl)
               tags:
-                description: An array of key-value pairs.
                 items:
                   properties:
                     key:
-                      description: The key of the tag.
                       type: string
                     value:
-                      description: The value of the tag.
                       type: string
                   required:
                   - key
@@ -159,7 +150,6 @@ spec:
                     type: string
                 type: object
               codeRepositoryArn:
-                description: The Amazon Resource Name (ARN) of the code repository.
                 type: string
               conditions:
                 description: 'ACK''s conditions: ACK.ResourceSynced, Ready, ACK.Terminal,

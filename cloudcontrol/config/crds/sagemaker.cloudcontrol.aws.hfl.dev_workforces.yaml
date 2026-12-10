@@ -48,15 +48,10 @@ spec:
           spec:
             properties:
               cognitoConfig:
-                description: The configuration of an Amazon Cognito workforce. A single
-                  Cognito workforce is created using and corresponds to a single Amazon
-                  Cognito user pool.
                 properties:
                   clientId:
-                    description: The client ID for your Amazon Cognito user pool.
                     type: string
                   userPool:
-                    description: The ID for your Amazon Cognito user pool.
                     type: string
                 required:
                 - clientId
@@ -67,67 +62,42 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               ipAddressType:
-                description: The IP address type for the workforce. IPv4 only or dualstack
-                  (IPv4 and IPv6).
                 enum:
                 - ipv4
                 - dualstack
                 type: string
               oidcConfig:
-                description: The configuration of an OIDC Identity Provider (IdP)
-                  private workforce.
                 properties:
                   authenticationRequestExtraParams:
                     additionalProperties:
                       maxLength: 512
                       type: string
-                    description: A string to string map of identifiers specific to
-                      the custom identity provider (IdP) being used.
                     type: object
                   authorizationEndpoint:
-                    description: The OIDC IdP authorization endpoint used to configure
-                      your private workforce.
                     maxLength: 500
                     type: string
                   clientId:
-                    description: The OIDC IdP client ID used to configure your private
-                      workforce.
                     maxLength: 1024
                     type: string
                   clientSecret:
-                    description: The OIDC IdP client secret used to configure your
-                      private workforce.
                     maxLength: 1024
                     type: string
                   issuer:
-                    description: The OIDC IdP issuer used to configure your private
-                      workforce.
                     maxLength: 500
                     type: string
                   jwksUri:
-                    description: The OIDC IdP JSON Web Key Set (Jwks) URI used to
-                      configure your private workforce.
                     maxLength: 500
                     type: string
                   logoutEndpoint:
-                    description: The OIDC IdP logout endpoint used to configure your
-                      private workforce.
                     maxLength: 500
                     type: string
                   scope:
-                    description: An array of string identifiers used to refer to the
-                      specific pieces of user data or claims that the client application
-                      wants to access.
                     maxLength: 500
                     type: string
                   tokenEndpoint:
-                    description: The OIDC IdP token endpoint used to configure your
-                      private workforce.
                     maxLength: 500
                     type: string
                   userInfoEndpoint:
-                    description: The OIDC IdP user info endpoint used to configure
-                      your private workforce.
                     maxLength: 500
                     type: string
                 required:
@@ -140,12 +110,8 @@ spec:
                 - userInfoEndpoint
                 type: object
               sourceIpConfig:
-                description: A list of IP address ranges used to access your training
-                  data.
                 properties:
                   cidrs:
-                    description: A list of one to ten Classless Inter-Domain Routing
-                      (CIDR) values.
                     items:
                       type: string
                     maxItems: 10
@@ -154,16 +120,13 @@ spec:
                 - cidrs
                 type: object
               tags:
-                description: An array of key-value pairs.
                 items:
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -174,7 +137,6 @@ spec:
                 maxItems: 50
                 type: array
               workforceName:
-                description: The name of the private workforce.
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -183,24 +145,20 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               workforceVpcConfig:
-                description: The VPC configuration for the workforce.
                 properties:
                   securityGroupIds:
-                    description: The VPC security group IDs.
                     items:
                       type: string
                     maxItems: 5
                     minItems: 1
                     type: array
                   subnets:
-                    description: The VPC subnets.
                     items:
                       type: string
                     maxItems: 16
                     minItems: 1
                     type: array
                   vpcId:
-                    description: The ID of the VPC.
                     type: string
                 type: object
             required:
@@ -281,10 +239,8 @@ spec:
                   type: object
                 type: array
               subDomain:
-                description: The subdomain for your OIDC Identity Provider.
                 type: string
               workforceArn:
-                description: The Amazon Resource Name (ARN) of the private workforce.
                 type: string
             type: object
         required:

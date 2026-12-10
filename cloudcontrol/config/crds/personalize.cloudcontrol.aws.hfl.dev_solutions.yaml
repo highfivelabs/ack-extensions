@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               datasetGroupArn:
-                description: The ARN of the dataset group that provides the training
-                  data.
                 maxLength: 256
                 type: string
                 x-kubernetes-validations:
@@ -57,11 +55,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               eventType:
-                description: When your have multiple event types (using an EVENT_TYPE
-                  schema field), this parameter specifies which event type (for example,
-                  'click' or 'like') is used for training the model. If you do not
-                  provide an eventType, Amazon Personalize will use all interactions
-                  for training with equal weight regardless of type.
                 maxLength: 256
                 type: string
                 x-kubernetes-validations:
@@ -69,7 +62,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name for the solution
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -78,26 +70,18 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               performAutoML:
-                description: Whether to perform automated machine learning (AutoML).
-                  The default is false. For this case, you must specify recipeArn.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'performAutoML is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               performHPO:
-                description: Whether to perform hyperparameter optimization (HPO)
-                  on the specified or selected recipe. The default is false. When
-                  performing AutoML, this parameter is always true and you should
-                  not set it to false.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'performHPO is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               recipeArn:
-                description: The ARN of the recipe to use for model training. Only
-                  specified when performAutoML is false.
                 maxLength: 256
                 type: string
                 x-kubernetes-validations:
@@ -105,25 +89,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               solutionConfig:
-                description: The configuration to use with the solution. When performAutoML
-                  is set to true, Amazon Personalize only evaluates the autoMLConfig
-                  section of the solution configuration.
                 properties:
                   algorithmHyperParameters:
                     additionalProperties:
                       type: string
-                    description: Lists the hyperparameter names and ranges.
                     type: object
                   autoMLConfig:
-                    description: The AutoMLConfig object containing a list of recipes
-                      to search when AutoML is performed.
                     properties:
                       metricName:
-                        description: The metric to optimize.
                         maxLength: 256
                         type: string
                       recipeList:
-                        description: The list of candidate recipes.
                         items:
                           maxLength: 256
                           type: string
@@ -131,35 +107,23 @@ spec:
                         type: array
                     type: object
                   eventValueThreshold:
-                    description: Only events with a value greater than or equal to
-                      this threshold are used for training a model.
                     maxLength: 256
                     type: string
                   featureTransformationParameters:
                     additionalProperties:
                       type: string
-                    description: Lists the feature transformation parameters.
                     type: object
                   hpoConfig:
-                    description: Describes the properties for hyperparameter optimization
-                      (HPO)
                     properties:
                       algorithmHyperParameterRanges:
-                        description: The hyperparameters and their allowable ranges
                         properties:
                           categoricalHyperParameterRanges:
-                            description: The categorical hyperparameters and their
-                              ranges.
                             items:
-                              description: Provides the name and values of a Categorical
-                                hyperparameter.
                               properties:
                                 name:
-                                  description: The name of the hyperparameter.
                                   maxLength: 256
                                   type: string
                                 values:
-                                  description: A list of the categories for the hyperparameter.
                                   items:
                                     maxLength: 1000
                                     type: string
@@ -169,47 +133,30 @@ spec:
                             maxItems: 100
                             type: array
                           continuousHyperParameterRanges:
-                            description: The continuous hyperparameters and their
-                              ranges.
                             items:
-                              description: Provides the name and range of a continuous
-                                hyperparameter.
                               properties:
                                 maxValue:
-                                  description: The maximum allowable value for the
-                                    hyperparameter.
                                   minimum: -1000000
                                   type: number
                                 minValue:
-                                  description: The minimum allowable value for the
-                                    hyperparameter.
                                   minimum: -1000000
                                   type: number
                                 name:
-                                  description: The name of the hyperparameter.
                                   maxLength: 256
                                   type: string
                               type: object
                             maxItems: 100
                             type: array
                           integerHyperParameterRanges:
-                            description: The integer hyperparameters and their ranges.
                             items:
-                              description: Provides the name and range of an integer-valued
-                                hyperparameter.
                               properties:
                                 maxValue:
-                                  description: The maximum allowable value for the
-                                    hyperparameter.
                                   maximum: 1000000
                                   type: integer
                                 minValue:
-                                  description: The minimum allowable value for the
-                                    hyperparameter.
                                   minimum: -1000000
                                   type: integer
                                 name:
-                                  description: The name of the hyperparameter.
                                   maxLength: 256
                                   type: string
                               type: object
@@ -217,39 +164,25 @@ spec:
                             type: array
                         type: object
                       hpoObjective:
-                        description: The metric to optimize during HPO.
                         properties:
                           metricName:
-                            description: The name of the metric
                             maxLength: 256
                             type: string
                           metricRegex:
-                            description: A regular expression for finding the metric
-                              in the training job logs.
                             maxLength: 256
                             type: string
                           type:
-                            description: The type of the metric. Valid values are
-                              Maximize and Minimize.
                             enum:
                             - Maximize
                             - Minimize
                             type: string
                         type: object
                       hpoResourceConfig:
-                        description: Describes the resource configuration for hyperparameter
-                          optimization (HPO).
                         properties:
                           maxNumberOfTrainingJobs:
-                            description: The maximum number of training jobs when
-                              you create a solution version. The maximum value for
-                              maxNumberOfTrainingJobs is 40.
                             maxLength: 256
                             type: string
                           maxParallelTrainingJobs:
-                            description: The maximum number of parallel training jobs
-                              when you create a solution version. The maximum value
-                              for maxParallelTrainingJobs is 10.
                             maxLength: 256
                             type: string
                         type: object
@@ -260,8 +193,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags used to organize, track, or control access for
-                  this resource.
                 items:
                   properties:
                     key:
@@ -380,7 +311,6 @@ spec:
                   type: object
                 type: array
               solutionArn:
-                description: The ARN of the solution
                 type: string
             type: object
         required:

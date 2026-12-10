@@ -49,15 +49,12 @@ spec:
           spec:
             properties:
               graphIdentifier:
-                description: The unique identifier of the Neptune Analytics graph
-                  to create the snapshot from.
                 type: string
                 x-kubernetes-validations:
                 - message: 'graphIdentifier is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               snapshotName:
-                description: The snapshot name.
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -66,17 +63,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -114,7 +107,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the graph snapshot.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -168,17 +160,12 @@ spec:
                   type: object
                 type: array
               id:
-                description: The unique identifier of the graph snapshot.
                 type: string
               kmsKeyIdentifier:
-                description: The ID of the KMS key used to encrypt and decrypt the
-                  snapshot.
                 type: string
               snapshotCreateTime:
-                description: The time when the snapshot was created.
                 type: string
               status:
-                description: The current status of the graph snapshot.
                 type: string
             type: object
         required:

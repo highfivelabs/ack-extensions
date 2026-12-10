@@ -49,12 +49,9 @@ spec:
           spec:
             properties:
               content:
-                description: The free-form content of the Agent Context, supplied
-                  as an arbitrary JSON object.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               contextType:
-                description: The type of the Agent Context.
                 enum:
                 - APPLICATION
                 type: string
@@ -63,9 +60,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               profileArn:
-                description: The Amazon Resource Name (ARN) of the parent Agent Profile
-                  that owns this context. Pass `!Ref` of the parent AWS::WellArchitected::AgentProfile
-                  to flow its ARN here.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -74,7 +68,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               title:
-                description: The title of the Agent Context.
                 maxLength: 1000
                 minLength: 1
                 type: string
@@ -108,13 +101,8 @@ spec:
                 - region
                 type: object
               applicationType:
-                description: Type of the application described by this context. Mirrors
-                  the value stored in `Content.applicationType` and is surfaced as
-                  a typed read-only attribute by the service for discoverability.
                 type: string
               arn:
-                description: The synthetic Amazon Resource Name (ARN) of the Agent
-                  Context, composed of the parent profile ARN and the context id.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -168,28 +156,16 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the context was created.
                 type: string
               createdBy:
-                description: The identifier of the system or user that created this
-                  context.
                 type: string
               criticality:
-                description: Business criticality of the application described by
-                  this context. Mirrors the value stored in `Content.criticality`
-                  and is surfaced as a typed read-only attribute by the service for
-                  discoverability.
                 type: string
               id:
-                description: The service-generated unique identifier of the Agent
-                  Context.
                 type: string
               lastModifiedAt:
-                description: The timestamp when the context was last modified.
                 type: string
               lastModifiedBy:
-                description: The identifier of the system or user that last modified
-                  this context.
                 type: string
             type: object
         required:

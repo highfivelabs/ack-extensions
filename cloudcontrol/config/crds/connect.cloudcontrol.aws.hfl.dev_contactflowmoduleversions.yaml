@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               contactFlowModuleId:
-                description: The identifier of the contact flow module (ARN) this
-                  version is tied to.
                 maxLength: 500
                 minLength: 1
                 type: string
@@ -59,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: The description of the version.
                 maxLength: 500
                 type: string
                 x-kubernetes-validations:
@@ -144,14 +141,10 @@ spec:
                   type: object
                 type: array
               contactFlowModuleVersionARN:
-                description: The identifier of the contact flow module version (ARN).
                 type: string
               flowModuleContentSha256:
-                description: Indicates the checksum value of the latest published
-                  flow module content
                 type: string
               version:
-                description: The version number of this revision
                 type: integer
             type: object
         required:

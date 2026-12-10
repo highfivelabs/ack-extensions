@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               format:
-                description: Dataset format
                 enum:
                 - CSV
                 - JSON
@@ -57,10 +56,8 @@ spec:
                 - ORC
                 type: string
               formatOptions:
-                description: Format options for dataset
                 properties:
                   csv:
-                    description: Csv options
                     properties:
                       delimiter:
                         maxLength: 1
@@ -87,33 +84,26 @@ spec:
                         type: array
                     type: object
                   json:
-                    description: Json options
                     properties:
                       multiLine:
                         type: boolean
                     type: object
                 type: object
               input:
-                description: Input
                 properties:
                   dataCatalogInputDefinition:
                     properties:
                       catalogId:
-                        description: Catalog id
                         type: string
                       databaseName:
-                        description: Database name
                         type: string
                       tableName:
-                        description: Table name
                         type: string
                       tempDirectory:
-                        description: Input location
                         properties:
                           bucket:
                             type: string
                           bucketOwner:
-                            description: Bucket owner
                             maxLength: 12
                             minLength: 12
                             type: string
@@ -126,23 +116,16 @@ spec:
                   databaseInputDefinition:
                     properties:
                       databaseTableName:
-                        description: Database table name
                         type: string
                       glueConnectionName:
-                        description: Glue connection name
                         type: string
                       queryString:
-                        description: Custom SQL to run against the provided AWS Glue
-                          connection. This SQL will be used as the input for DataBrew
-                          projects and jobs.
                         type: string
                       tempDirectory:
-                        description: Input location
                         properties:
                           bucket:
                             type: string
                           bucketOwner:
-                            description: Bucket owner
                             maxLength: 12
                             minLength: 12
                             type: string
@@ -157,17 +140,13 @@ spec:
                   metadata:
                     properties:
                       sourceArn:
-                        description: 'Arn of the source of the dataset. For e.g.:
-                          AppFlow Flow ARN.'
                         type: string
                     type: object
                   s3InputDefinition:
-                    description: Input location
                     properties:
                       bucket:
                         type: string
                       bucketOwner:
-                        description: Bucket owner
                         maxLength: 12
                         minLength: 12
                         type: string
@@ -178,7 +157,6 @@ spec:
                     type: object
                 type: object
               name:
-                description: Dataset name
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -187,21 +165,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               pathOptions:
-                description: Path options for dataset
                 properties:
                   filesLimit:
                     properties:
                       maxFiles:
-                        description: Maximum number of files
                         type: integer
                       order:
-                        description: Order
                         enum:
                         - ASCENDING
                         - DESCENDING
                         type: string
                       orderedBy:
-                        description: Ordered by
                         enum:
                         - LAST_MODIFIED_DATE
                         type: string
@@ -211,21 +185,17 @@ spec:
                   lastModifiedDateCondition:
                     properties:
                       expression:
-                        description: Filtering expression for a parameter
                         maxLength: 1024
                         minLength: 4
                         type: string
                       valuesMap:
                         items:
-                          description: A key-value pair to associate expression variable
-                            names with their values
                           properties:
                             value:
                               maxLength: 1024
                               minLength: 0
                               type: string
                             valueReference:
-                              description: Variable name
                               maxLength: 128
                               minLength: 2
                               type: string
@@ -240,29 +210,22 @@ spec:
                     type: object
                   parameters:
                     items:
-                      description: A key-value pair to associate dataset parameter
-                        name with its definition.
                       properties:
                         datasetParameter:
                           properties:
                             createColumn:
-                              description: Add the value of this parameter as a column
-                                in a dataset.
                               type: boolean
                             datetimeOptions:
                               properties:
                                 format:
-                                  description: Date/time format of a date parameter
                                   maxLength: 100
                                   minLength: 2
                                   type: string
                                 localeCode:
-                                  description: Locale code for a date parameter
                                   maxLength: 100
                                   minLength: 2
                                   type: string
                                 timezoneOffset:
-                                  description: Timezone offset
                                   maxLength: 6
                                   minLength: 1
                                   type: string
@@ -272,21 +235,17 @@ spec:
                             filter:
                               properties:
                                 expression:
-                                  description: Filtering expression for a parameter
                                   maxLength: 1024
                                   minLength: 4
                                   type: string
                                 valuesMap:
                                   items:
-                                    description: A key-value pair to associate expression
-                                      variable names with their values
                                     properties:
                                       value:
                                         maxLength: 1024
                                         minLength: 0
                                         type: string
                                       valueReference:
-                                        description: Variable name
                                         maxLength: 128
                                         minLength: 2
                                         type: string
@@ -300,12 +259,10 @@ spec:
                               - valuesMap
                               type: object
                             name:
-                              description: Parameter name
                               maxLength: 255
                               minLength: 1
                               type: string
                             type:
-                              description: Parameter type
                               enum:
                               - String
                               - Number
@@ -316,7 +273,6 @@ spec:
                           - type
                           type: object
                         pathParameterName:
-                          description: Parameter name
                           maxLength: 255
                           minLength: 1
                           type: string
@@ -327,7 +283,6 @@ spec:
                     type: array
                 type: object
               source:
-                description: Source type of the dataset
                 enum:
                 - S3
                 - DATA-CATALOG
@@ -335,7 +290,6 @@ spec:
                 type: string
               tags:
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       maxLength: 128

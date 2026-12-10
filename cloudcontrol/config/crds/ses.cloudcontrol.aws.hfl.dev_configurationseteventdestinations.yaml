@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               configurationSetName:
-                description: The name of the configuration set that contains the event
-                  destination.
                 type: string
                 x-kubernetes-validations:
                 - message: 'configurationSetName is create-only (CloudFormation createOnlyProperties):
@@ -79,40 +77,19 @@ spec:
               eventDestination:
                 properties:
                   cloudWatchDestination:
-                    description: An object that contains the names, default values,
-                      and sources of the dimensions associated with an Amazon CloudWatch
-                      event destination.
                     properties:
                       dimensionConfigurations:
-                        description: A list of dimensions upon which to categorize
-                          your emails when you publish email sending events to Amazon
-                          CloudWatch.
                         items:
-                          description: A list of dimensions upon which to categorize
-                            your emails when you publish email sending events to Amazon
-                            CloudWatch.
                           properties:
                             defaultDimensionValue:
-                              description: The default value of the dimension that
-                                is published to Amazon CloudWatch if you do not provide
-                                the value of the dimension when you send an email.
                               maxLength: 256
                               minLength: 1
                               type: string
                             dimensionName:
-                              description: The name of an Amazon CloudWatch dimension
-                                associated with an email sending metric.
                               maxLength: 256
                               minLength: 1
                               type: string
                             dimensionValueSource:
-                              description: The place where Amazon SES finds the value
-                                of a dimension to publish to Amazon CloudWatch. To
-                                use the message tags that you specify using an X-SES-MESSAGE-TAGS
-                                header or a parameter to the SendEmail/SendRawEmail
-                                API, specify messageTag. To use your own email headers,
-                                specify emailHeader. To put a custom tag on any link
-                                included in your email, specify linkTag.
                               type: string
                           required:
                           - defaultDimensionValue
@@ -122,15 +99,8 @@ spec:
                         type: array
                     type: object
                   enabled:
-                    description: Sets whether Amazon SES publishes events to this
-                      destination when you send an email with the associated configuration
-                      set. Set to true to enable publishing to this destination; set
-                      to false to prevent publishing to this destination. The default
-                      value is false.
                     type: boolean
                   eventBridgeDestination:
-                    description: An object that contains Event bus ARN associated
-                      with the event bridge destination.
                     properties:
                       eventBusArn:
                         maxLength: 1024
@@ -140,37 +110,22 @@ spec:
                     - eventBusArn
                     type: object
                   kinesisFirehoseDestination:
-                    description: An object that contains the delivery stream ARN and
-                      the IAM role ARN associated with an Amazon Kinesis Firehose
-                      event destination.
                     properties:
                       deliveryStreamARN:
-                        description: The ARN of the Amazon Kinesis Firehose stream
-                          that email sending events should be published to.
                         type: string
                       iamRoleARN:
-                        description: The ARN of the IAM role under which Amazon SES
-                          publishes email sending events to the Amazon Kinesis Firehose
-                          stream.
                         type: string
                     required:
                     - deliveryStreamARN
                     - iamRoleARN
                     type: object
                   matchingEventTypes:
-                    description: The type of email sending events, send, reject, bounce,
-                      complaint, delivery, open, click, renderingFailure, deliveryDelay,
-                      and subscription.
                     items:
                       type: string
                     type: array
                   name:
-                    description: The name of the event destination set. SES cannot
-                      rename an event destination, so changing the name replaces it.
                     type: string
                   snsDestination:
-                    description: An object that contains SNS topic ARN associated
-                      event destination.
                     properties:
                       topicARN:
                         maxLength: 1024

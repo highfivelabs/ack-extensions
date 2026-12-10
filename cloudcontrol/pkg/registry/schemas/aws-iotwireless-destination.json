@@ -1,95 +1,123 @@
 {
-  "typeName" : "AWS::IoTWireless::Destination",
-  "description" : "Destination's resource schema demonstrating some basic constructs and validation rules.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 127
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 127,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 255
+        "Value": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "Unique name of destination",
-      "type" : "string",
-      "pattern" : "[a-zA-Z0-9:_-]+",
-      "maxLength" : 128
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iam:PassRole",
+        "iotwireless:CreateDestination",
+        "iotwireless:TagResource"
+      ]
     },
-    "Expression" : {
-      "description" : "Destination expression",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "iotwireless:DeleteDestination"
+      ]
     },
-    "ExpressionType" : {
-      "description" : "Must be RuleName",
-      "type" : "string",
-      "enum" : [ "RuleName", "MqttTopic", "SnsTopic" ]
+    "list": {
+      "permissions": [
+        "iotwireless:ListDestinations",
+        "iotwireless:ListTagsForResource"
+      ]
     },
-    "Description" : {
-      "description" : "Destination description",
-      "type" : "string",
-      "maxLength" : 2048
+    "read": {
+      "permissions": [
+        "iotwireless:GetDestination",
+        "iotwireless:ListTagsForResource"
+      ]
     },
-    "Tags" : {
-      "description" : "A list of key-value pairs that contain metadata for the destination.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "maxItems" : 200,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "RoleArn" : {
-      "description" : "AWS role ARN that grants access",
-      "type" : "string",
-      "minLength" : 20,
-      "maxLength" : 2048
-    },
-    "Arn" : {
-      "description" : "Destination arn. Returned after successful create.",
-      "type" : "string"
+    "update": {
+      "permissions": [
+        "iam:PassRole",
+        "iotwireless:GetDestination",
+        "iotwireless:UpdateDestination",
+        "iotwireless:UntagResource",
+        "iotwireless:TagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name", "Expression", "ExpressionType" ],
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "primaryIdentifier" : [ "/properties/Name" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iotwireless:TagResource", "iotwireless:UntagResource", "iotwireless:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iam:PassRole", "iotwireless:CreateDestination", "iotwireless:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Name"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "iotwireless:GetDestination", "iotwireless:ListTagsForResource" ]
+    "Description": {
+      "maxLength": 2048,
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "iam:PassRole", "iotwireless:GetDestination", "iotwireless:UpdateDestination", "iotwireless:UntagResource", "iotwireless:TagResource" ]
+    "Expression": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "iotwireless:DeleteDestination" ]
+    "ExpressionType": {
+      "enum": [
+        "RuleName",
+        "MqttTopic",
+        "SnsTopic"
+      ],
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "iotwireless:ListDestinations", "iotwireless:ListTagsForResource" ]
+    "Name": {
+      "maxLength": 128,
+      "pattern": "[a-zA-Z0-9:_-]+",
+      "type": "string"
+    },
+    "RoleArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "required": [
+    "Name",
+    "Expression",
+    "ExpressionType"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "iotwireless:TagResource",
+      "iotwireless:UntagResource",
+      "iotwireless:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::IoTWireless::Destination"
 }

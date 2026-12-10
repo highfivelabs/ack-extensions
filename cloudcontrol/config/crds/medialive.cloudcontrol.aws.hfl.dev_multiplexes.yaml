@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               availabilityZones:
-                description: A list of availability zones for the multiplex.
                 items:
                   type: string
                 type: array
@@ -57,41 +56,31 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               destinations:
-                description: A list of the multiplex output destinations.
                 items:
-                  description: Multiplex MediaConnect output destination settings.
                   properties:
                     multiplexMediaConnectOutputDestinationSettings:
-                      description: Multiplex MediaConnect output destination settings.
                       properties:
                         entitlementArn:
-                          description: The MediaConnect entitlement ARN available
-                            as a Flow source.
                           minLength: 1
                           type: string
                       type: object
                   type: object
                 type: array
               multiplexSettings:
-                description: A key-value pair to associate with a resource.
                 properties:
                   maximumVideoBufferDelayMilliseconds:
-                    description: Maximum video buffer delay in milliseconds.
                     maximum: 3000
                     minimum: 800
                     type: integer
                   transportStreamBitrate:
-                    description: Transport stream bit rate.
                     maximum: 100000000
                     minimum: 1000000
                     type: integer
                   transportStreamId:
-                    description: Transport stream ID.
                     maximum: 65535
                     minimum: 0
                     type: integer
                   transportStreamReservedBitrate:
-                    description: Transport stream reserved bit rate.
                     maximum: 100000000
                     minimum: 0
                     type: integer
@@ -100,12 +89,9 @@ spec:
                 - transportStreamId
                 type: object
               name:
-                description: Name of multiplex.
                 type: string
               tags:
-                description: A collection of key-value pairs.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       type: string
@@ -139,7 +125,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The unique arn of the multiplex.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -193,13 +178,10 @@ spec:
                   type: object
                 type: array
               id:
-                description: The unique id of the multiplex.
                 type: string
               pipelinesRunningCount:
-                description: The number of currently healthy pipelines.
                 type: integer
               programCount:
-                description: The number of programs in the multiplex.
                 type: integer
               state:
                 type: string

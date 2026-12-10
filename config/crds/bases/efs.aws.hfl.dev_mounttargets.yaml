@@ -51,7 +51,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: MountTarget is the Schema for the MountTargets API
         properties:
           apiVersion:
             description: |-
@@ -71,13 +70,8 @@ spec:
           metadata:
             type: object
           spec:
-            description: MountTargetSpec defines the desired state of MountTarget.
             properties:
               fileSystemID:
-                description: |-
-                  The ID of the file system for which to create the mount target.
-
-                  Regex Pattern: `^(arn:aws[-a-z]*:elasticfilesystem:[0-9a-z-:]+:file-system/fs-[0-9a-f]{8,40}|fs-[0-9a-f]{8,40})$`
                 type: string
               fileSystemRef:
                 description: "AWSResourceReferenceWrapper provides a wrapper around
@@ -97,34 +91,13 @@ spec:
                     type: object
                 type: object
               ipAddress:
-                description: |-
-                  If the IP address type for the mount target is IPv4, then specify the IPv4
-                  address within the address range of the specified subnet.
-
-                  Regex Pattern: `^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$`
                 type: string
               ipAddressType:
-                description: |-
-                  Specify the type of IP address of the mount target you are creating. Options
-                  are IPv4, dual stack, or IPv6. If you don’t specify an IpAddressType, then
-                  IPv4 is used.
-
-                     * IPV4_ONLY – Create mount target with IPv4 only subnet or dual-stack
-                     subnet.
-
-                     * DUAL_STACK – Create mount target with dual-stack subnet.
-
-                     * IPV6_ONLY – Create mount target with IPv6 only subnet.
-
-                  Creating IPv6 mount target only ENI in dual-stack subnet is not supported.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               ipv6Address:
-                description: |-
-                  If the IP address type for the mount target is IPv6, then specify the IPv6
-                  address within the address range of the specified subnet.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -149,20 +122,10 @@ spec:
                   type: object
                 type: array
               securityGroups:
-                description: |-
-                  VPC security group IDs, of the form sg-xxxxxxxx. These must be for the same
-                  VPC as the subnet specified. The maximum number of security groups depends
-                  on account quota. For more information, see Amazon VPC Quotas (https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html)
-                  in the Amazon VPC User Guide (see the Security Groups table).
                 items:
                   type: string
                 type: array
               subnetID:
-                description: |-
-                  The ID of the subnet to add the mount target in. For One Zone file systems,
-                  use the subnet that is associated with the file system's Availability Zone.
-
-                  Regex Pattern: `^subnet-[0-9a-f]{8,40}$`
                 type: string
               subnetRef:
                 description: "AWSResourceReferenceWrapper provides a wrapper around
@@ -183,13 +146,13 @@ spec:
                 type: object
             type: object
           status:
-            description: MountTargetStatus defines the observed state of MountTarget
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -219,27 +182,10 @@ spec:
                 - region
                 type: object
               availabilityZoneID:
-                description: |-
-                  The unique and consistent identifier of the Availability Zone that the mount
-                  target resides in. For example, use1-az1 is an AZ ID for the us-east-1 Region
-                  and it has the same location in every Amazon Web Services account.
                 type: string
               availabilityZoneName:
-                description: |-
-                  The name of the Availability Zone in which the mount target is located. Availability
-                  Zones are independently mapped to names for each Amazon Web Services account.
-                  For example, the Availability Zone us-east-1a for your Amazon Web Services
-                  account might not be the same location as us-east-1a for another Amazon Web
-                  Services account.
-
-                  Regex Pattern: `^.+$`
                 type: string
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service
@@ -270,28 +216,14 @@ spec:
                   type: object
                 type: array
               lifeCycleState:
-                description: Lifecycle state of the mount target.
                 type: string
               mountTargetID:
-                description: |-
-                  System-assigned mount target ID.
-
-                  Regex Pattern: `^fsmt-[0-9a-f]{8,40}$`
                 type: string
               networkInterfaceID:
-                description: |-
-                  The ID of the network interface that Amazon EFS created when it created the
-                  mount target.
                 type: string
               ownerID:
-                description: |-
-                  Amazon Web Services account ID that owns the resource.
-
-                  Regex Pattern: `^(\d{12})|(\d{4}-\d{4}-\d{4})$`
                 type: string
               vpcID:
-                description: The virtual private cloud (VPC) ID that the mount target
-                  is configured in.
                 type: string
             type: object
         type: object

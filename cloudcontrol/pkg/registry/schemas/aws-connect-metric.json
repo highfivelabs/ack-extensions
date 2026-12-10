@@ -1,345 +1,420 @@
 {
-  "typeName" : "AWS::Connect::Metric",
-  "description" : "Resource Type definition for AWS::Connect::Metric, a custom metric configured for an Amazon Connect instance",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "properties" : {
-    "InstanceArn" : {
-      "description" : "The identifier of the Amazon Connect instance.",
-      "type" : "string",
-      "pattern" : "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*$"
-    },
-    "MetricArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) for the custom metric.",
-      "pattern" : "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/metric/[-a-zA-Z0-9]*$"
-    },
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the custom metric",
-      "minLength" : 1,
-      "maxLength" : 128
-    },
-    "Description" : {
-      "type" : "string",
-      "description" : "The description of the custom metric",
-      "minLength" : 0,
-      "maxLength" : 500
-    },
-    "MetricCalculation" : {
-      "type" : "object",
-      "description" : "The calculation configuration for the metric",
-      "additionalProperties" : false,
-      "properties" : {
-        "CalculationComponents" : {
-          "type" : "array",
-          "description" : "The calculation components for the metric",
-          "minItems" : 1,
-          "maxItems" : 5,
-          "items" : {
-            "$ref" : "#/definitions/CalculationComponent"
-          }
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/InstanceArn",
+    "/properties/Status"
+  ],
+  "definitions": {
+    "AvailableFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "Id": {
+          "type": "string"
         },
-        "Calculation" : {
-          "type" : "string",
-          "description" : "The calculation formula",
-          "minLength" : 1,
-          "maxLength" : 1024
+        "Type": {
+          "enum": [
+            "METRIC_LEVEL",
+            "RESOURCE_LEVEL"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "CalculationComponents", "Calculation" ]
+      "required": [
+        "Id",
+        "Type"
+      ],
+      "type": "object"
     },
-    "CreationMethod" : {
-      "type" : "string",
-      "description" : "Whether the metric was built with the guided Service Level (SL) experience, or with the free-form metric builder",
-      "enum" : [ "SERVICE_LEVEL_BUILDER", "METRIC_BUILDER" ]
+    "CalculationComponent": {
+      "additionalProperties": false,
+      "properties": {
+        "Alias": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "[a-zA-Z_][a-zA-Z0-9_]*",
+          "type": "string"
+        },
+        "MetricFilters": {
+          "items": {
+            "$ref": "#/definitions/MetricFilter"
+          },
+          "maxItems": 5,
+          "minItems": 0,
+          "type": "array"
+        },
+        "MetricId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "MetricName": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Alias"
+      ],
+      "type": "object"
     },
-    "Status" : {
-      "type" : "string",
-      "description" : "The status of the custom metric",
-      "enum" : [ "SAVED", "PUBLISHED" ]
+    "CreatedByInfo": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "AWSIdentityArn": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "AWSIdentityArn"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ConnectUserArn": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ConnectUserArn"
+          ]
+        }
+      ],
+      "type": "object"
     },
-    "Unit" : {
-      "type" : "string",
-      "description" : "Display unit for the metric data",
-      "enum" : [ "INTEGER", "DOUBLE", "PERCENT", "SECONDS" ]
+    "MetricFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "BooleanCondition": {
+          "$ref": "#/definitions/MetricFilterBooleanCondition"
+        },
+        "MetricFilterKey": {
+          "type": "string"
+        },
+        "Negate": {
+          "type": "boolean"
+        },
+        "NumberCondition": {
+          "$ref": "#/definitions/MetricFilterNumberCondition"
+        },
+        "StringCondition": {
+          "$ref": "#/definitions/MetricFilterStringCondition"
+        }
+      },
+      "required": [
+        "MetricFilterKey"
+      ],
+      "type": "object"
     },
-    "PositiveTrendIndicator" : {
-      "type" : "string",
-      "description" : "Indicates how to classify a positive trend in metric data on the UI",
-      "enum" : [ "POSITIVE", "NEGATIVE", "NEUTRAL" ]
+    "MetricFilterBooleanCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "Comparison": {
+          "enum": [
+            "IS_TRUE",
+            "IS_FALSE"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "Comparison"
+      ],
+      "type": "object"
     },
-    "Groupings" : {
-      "type" : "array",
-      "description" : "List of groupings that may be used with this metric",
-      "items" : {
-        "type" : "string"
-      }
+    "MetricFilterNumberCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "Comparison": {
+          "enum": [
+            "LESSER",
+            "LESSER_OR_EQUAL",
+            "GREATER",
+            "GREATER_OR_EQUAL"
+          ],
+          "type": "string"
+        },
+        "Values": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "Comparison",
+        "Values"
+      ],
+      "type": "object"
     },
-    "Filters" : {
-      "type" : "array",
-      "description" : "List of filter types that may be used with this metric",
-      "items" : {
-        "$ref" : "#/definitions/AvailableFilter"
-      }
+    "MetricFilterStringCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "Comparison": {
+          "enum": [
+            "MATCHES_ANY",
+            "MATCHES_NONE"
+          ],
+          "type": "string"
+        },
+        "Values": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 15,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "Comparison",
+        "Values"
+      ],
+      "type": "object"
     },
-    "EffectiveTime" : {
-      "type" : "number",
-      "description" : "Earliest time that can be queried for this metric"
-    },
-    "RefreshRate" : {
-      "type" : "integer",
-      "description" : "Recommended time to wait between each refresh of data for the metric",
-      "minimum" : 0,
-      "maximum" : 2147483647
-    },
-    "Category" : {
-      "type" : "string",
-      "description" : "The category of the custom metric"
-    },
-    "Type" : {
-      "type" : "string",
-      "description" : "Whether the metric is provided out-of-the-box or created by each customer",
-      "enum" : [ "AWS_MANAGED", "CUSTOMER_MANAGED" ]
-    },
-    "SupportedStats" : {
-      "type" : "array",
-      "description" : "List of stat aggregations available for the metric",
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "SupportsPreaggregateCalculation" : {
-      "type" : "boolean",
-      "description" : "The metric may be used to compose other (custom) metrics, meaning it can be used inside of aggregate stat functions"
-    },
-    "SupportsCustomCalculation" : {
-      "type" : "boolean",
-      "description" : "The metric may be used to compose other (custom) metrics"
-    },
-    "PrimaryEventSource" : {
-      "type" : "string",
-      "description" : "Main provider of the document/row-level data for the metric; should match Data Lake table names"
-    },
-    "PrimaryEventSourceEffectiveTimestampType" : {
-      "type" : "string",
-      "description" : "Identifies the timestamp used to place the metrics on a time-series; should match public attribute name"
-    },
-    "CreatedTime" : {
-      "type" : "number",
-      "description" : "The timestamp where the metric was created"
-    },
-    "CreatedUser" : {
-      "$ref" : "#/definitions/CreatedByInfo"
-    },
-    "LastModifiedRegion" : {
-      "type" : "string",
-      "description" : "The AWS region where the metric was last modified"
-    },
-    "LastModifiedTime" : {
-      "type" : "number",
-      "description" : "The timestamp where the metric was last modified"
-    },
-    "LastModifiedUser" : {
-      "$ref" : "#/definitions/CreatedByInfo"
-    },
-    "Tags" : {
-      "type" : "array",
-      "maxItems" : 50,
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "description" : "One or more tags.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "InstanceArn", "Name", "MetricCalculation", "Unit", "Status" ],
-  "createOnlyProperties" : [ "/properties/InstanceArn", "/properties/Status" ],
-  "readOnlyProperties" : [ "/properties/MetricArn", "/properties/CreatedTime", "/properties/CreatedUser", "/properties/LastModifiedTime", "/properties/LastModifiedRegion", "/properties/LastModifiedUser", "/properties/CreationMethod", "/properties/Category", "/properties/Type", "/properties/SupportsPreaggregateCalculation", "/properties/SupportsCustomCalculation", "/properties/Groupings", "/properties/Filters", "/properties/EffectiveTime", "/properties/RefreshRate", "/properties/SupportedStats", "/properties/PrimaryEventSource", "/properties/PrimaryEventSourceEffectiveTimestampType" ],
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$"
-        },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is maximum of 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
-          "maxLength" : 256
-        }
-      },
-      "required" : [ "Key", "Value" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "connect:CreateMetric",
+        "connect:TagResource"
+      ]
     },
-    "CalculationComponent" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Alias" : {
-          "type" : "string",
-          "description" : "Metric calculation component alias for use within a calculation",
-          "pattern" : "[a-zA-Z_][a-zA-Z0-9_]*",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "MetricName" : {
-          "type" : "string",
-          "minLength" : 1
-        },
-        "MetricId" : {
-          "type" : "string",
-          "minLength" : 1
-        },
-        "MetricFilters" : {
-          "type" : "array",
-          "minItems" : 0,
-          "maxItems" : 5,
-          "items" : {
-            "$ref" : "#/definitions/MetricFilter"
-          }
-        }
-      },
-      "required" : [ "Alias" ]
+    "delete": {
+      "permissions": [
+        "connect:DeleteMetric",
+        "connect:UntagResource"
+      ]
     },
-    "AvailableFilter" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Id" : {
-          "type" : "string"
-        },
-        "Type" : {
-          "type" : "string",
-          "enum" : [ "METRIC_LEVEL", "RESOURCE_LEVEL" ]
-        }
-      },
-      "required" : [ "Id", "Type" ]
+    "list": {
+      "permissions": [
+        "connect:ListMetrics"
+      ]
     },
-    "MetricFilterNumberCondition" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Comparison" : {
-          "type" : "string",
-          "enum" : [ "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL" ]
-        },
-        "Values" : {
-          "type" : "array",
-          "minItems" : 1,
-          "maxItems" : 10,
-          "items" : {
-            "type" : "number"
-          }
-        }
-      },
-      "required" : [ "Comparison", "Values" ]
+    "read": {
+      "permissions": [
+        "connect:DescribeMetric"
+      ]
     },
-    "MetricFilterStringCondition" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Comparison" : {
-          "type" : "string",
-          "enum" : [ "MATCHES_ANY", "MATCHES_NONE" ]
-        },
-        "Values" : {
-          "type" : "array",
-          "minItems" : 1,
-          "maxItems" : 15,
-          "items" : {
-            "type" : "string"
-          }
-        }
-      },
-      "required" : [ "Comparison", "Values" ]
-    },
-    "MetricFilterBooleanCondition" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Comparison" : {
-          "type" : "string",
-          "enum" : [ "IS_TRUE", "IS_FALSE" ]
-        }
-      },
-      "required" : [ "Comparison" ]
-    },
-    "MetricFilter" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "MetricFilterKey" : {
-          "type" : "string"
-        },
-        "Negate" : {
-          "type" : "boolean"
-        },
-        "NumberCondition" : {
-          "$ref" : "#/definitions/MetricFilterNumberCondition"
-        },
-        "StringCondition" : {
-          "$ref" : "#/definitions/MetricFilterStringCondition"
-        },
-        "BooleanCondition" : {
-          "$ref" : "#/definitions/MetricFilterBooleanCondition"
-        }
-      },
-      "required" : [ "MetricFilterKey" ]
-    },
-    "CreatedByInfo" : {
-      "type" : "object",
-      "oneOf" : [ {
-        "properties" : {
-          "AWSIdentityArn" : {
-            "type" : "string",
-            "description" : "STS or IAM ARN representing the identity of API Caller. SDK users cannot populate this and this value is calculated automatically if ConnectUserArn is not provided."
-          }
-        },
-        "required" : [ "AWSIdentityArn" ],
-        "additionalProperties" : false
-      }, {
-        "properties" : {
-          "ConnectUserArn" : {
-            "type" : "string",
-            "description" : "An agent ARN representing a connect user."
-          }
-        },
-        "required" : [ "ConnectUserArn" ],
-        "additionalProperties" : false
-      } ]
+    "update": {
+      "permissions": [
+        "connect:UpdateMetricMetadata",
+        "connect:UpdateMetricContent",
+        "connect:TagResource",
+        "connect:UntagResource"
+      ]
     }
   },
-  "primaryIdentifier" : [ "/properties/MetricArn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "connect:TagResource", "connect:UntagResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "connect:CreateMetric", "connect:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/MetricArn"
+  ],
+  "properties": {
+    "Category": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "connect:DescribeMetric" ]
+    "CreatedTime": {
+      "type": "number"
     },
-    "update" : {
-      "permissions" : [ "connect:UpdateMetricMetadata", "connect:UpdateMetricContent", "connect:TagResource", "connect:UntagResource" ]
+    "CreatedUser": {
+      "$ref": "#/definitions/CreatedByInfo"
     },
-    "delete" : {
-      "permissions" : [ "connect:DeleteMetric", "connect:UntagResource" ]
+    "CreationMethod": {
+      "enum": [
+        "SERVICE_LEVEL_BUILDER",
+        "METRIC_BUILDER"
+      ],
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "connect:ListMetrics" ]
+    "Description": {
+      "maxLength": 500,
+      "minLength": 0,
+      "type": "string"
+    },
+    "EffectiveTime": {
+      "type": "number"
+    },
+    "Filters": {
+      "items": {
+        "$ref": "#/definitions/AvailableFilter"
+      },
+      "type": "array"
+    },
+    "Groupings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "InstanceArn": {
+      "pattern": "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*$",
+      "type": "string"
+    },
+    "LastModifiedRegion": {
+      "type": "string"
+    },
+    "LastModifiedTime": {
+      "type": "number"
+    },
+    "LastModifiedUser": {
+      "$ref": "#/definitions/CreatedByInfo"
+    },
+    "MetricArn": {
+      "pattern": "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/metric/[-a-zA-Z0-9]*$",
+      "type": "string"
+    },
+    "MetricCalculation": {
+      "additionalProperties": false,
+      "properties": {
+        "Calculation": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "type": "string"
+        },
+        "CalculationComponents": {
+          "items": {
+            "$ref": "#/definitions/CalculationComponent"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "CalculationComponents",
+        "Calculation"
+      ],
+      "type": "object"
+    },
+    "Name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "PositiveTrendIndicator": {
+      "enum": [
+        "POSITIVE",
+        "NEGATIVE",
+        "NEUTRAL"
+      ],
+      "type": "string"
+    },
+    "PrimaryEventSource": {
+      "type": "string"
+    },
+    "PrimaryEventSourceEffectiveTimestampType": {
+      "type": "string"
+    },
+    "RefreshRate": {
+      "maximum": 2147483647,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Status": {
+      "enum": [
+        "SAVED",
+        "PUBLISHED"
+      ],
+      "type": "string"
+    },
+    "SupportedStats": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "SupportsCustomCalculation": {
+      "type": "boolean"
+    },
+    "SupportsPreaggregateCalculation": {
+      "type": "boolean"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Type": {
+      "enum": [
+        "AWS_MANAGED",
+        "CUSTOMER_MANAGED"
+      ],
+      "type": "string"
+    },
+    "Unit": {
+      "enum": [
+        "INTEGER",
+        "DOUBLE",
+        "PERCENT",
+        "SECONDS"
+      ],
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/MetricArn",
+    "/properties/CreatedTime",
+    "/properties/CreatedUser",
+    "/properties/LastModifiedTime",
+    "/properties/LastModifiedRegion",
+    "/properties/LastModifiedUser",
+    "/properties/CreationMethod",
+    "/properties/Category",
+    "/properties/Type",
+    "/properties/SupportsPreaggregateCalculation",
+    "/properties/SupportsCustomCalculation",
+    "/properties/Groupings",
+    "/properties/Filters",
+    "/properties/EffectiveTime",
+    "/properties/RefreshRate",
+    "/properties/SupportedStats",
+    "/properties/PrimaryEventSource",
+    "/properties/PrimaryEventSourceEffectiveTimestampType"
+  ],
+  "required": [
+    "InstanceArn",
+    "Name",
+    "MetricCalculation",
+    "Unit",
+    "Status"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "connect:TagResource",
+      "connect:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Connect::Metric"
 }

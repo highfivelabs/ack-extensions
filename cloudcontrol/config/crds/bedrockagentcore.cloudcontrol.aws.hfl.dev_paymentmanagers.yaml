@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               authorizerConfiguration:
-                description: The authorizer configuration for the payment manager
                 properties:
                   customJWTAuthorizer:
                     properties:
@@ -127,7 +126,6 @@ spec:
                     made'
                   rule: self == oldSelf
               authorizerType:
-                description: The type of authorizer for the payment manager
                 enum:
                 - CUSTOM_JWT
                 - AWS_IAM
@@ -137,12 +135,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: A description of the payment manager
                 maxLength: 4096
                 minLength: 1
                 type: string
               name:
-                description: The name of the payment manager
                 maxLength: 48
                 minLength: 1
                 type: string
@@ -151,22 +147,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: The ARN of the IAM role for the payment manager
                 maxLength: 2048
                 minLength: 1
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -259,22 +250,16 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the payment manager was created
                 type: string
               lastUpdatedAt:
-                description: The timestamp when the payment manager was last updated
                 type: string
               paymentManagerArn:
-                description: The Amazon Resource Name (ARN) of the resource.
                 type: string
               paymentManagerId:
-                description: The unique identifier for the payment manager
                 type: string
               status:
-                description: The current status of the payment manager
                 type: string
               workloadIdentityDetails:
-                description: The workload identity details for the payment manager
                 properties:
                   workloadIdentityArn:
                     type: string

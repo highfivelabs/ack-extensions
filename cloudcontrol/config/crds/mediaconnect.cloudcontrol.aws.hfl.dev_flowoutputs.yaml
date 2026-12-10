@@ -49,93 +49,55 @@ spec:
           spec:
             properties:
               cidrAllowList:
-                description: The range of IP addresses that should be allowed to initiate
-                  output requests to this flow. These IP addresses should be in the
-                  form of a Classless Inter-Domain Routing (CIDR) block; for example,
-                  10.0.0.0/16.
                 items:
                   type: string
                 type: array
               description:
-                description: A description of the output.
                 type: string
               destination:
-                description: The address where you want to send the output.
                 type: string
               encryption:
-                description: Information about the encryption of the flow.
                 properties:
                   algorithm:
-                    description: The type of algorithm that is used for the encryption
-                      (such as aes128, aes192, or aes256).
                     enum:
                     - aes128
                     - aes192
                     - aes256
                     type: string
                   keyType:
-                    description: The type of key that is used for the encryption.
-                      If no keyType is provided, the service will use the default
-                      setting (static-key).
                     enum:
                     - static-key
                     - srt-password
                     type: string
                   roleArn:
-                    description: The ARN of the role that you created during setup
-                      (when you set up AWS Elemental MediaConnect as a trusted entity).
                     type: string
                   secretArn:
-                    description: The ARN of the secret that you created in AWS Secrets
-                      Manager to store the encryption key. This parameter is required
-                      for static key encryption and is not valid for SPEKE encryption.
                     type: string
                 required:
                 - roleArn
                 - secretArn
                 type: object
               flowArn:
-                description: The Amazon Resource Name (ARN), a unique identifier for
-                  any AWS resource, of the flow.
                 type: string
                 x-kubernetes-validations:
                 - message: 'flowArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               maxLatency:
-                description: The maximum latency in milliseconds. This parameter applies
-                  only to RIST-based and Zixi-based streams.
                 type: integer
               mediaStreamOutputConfigurations:
-                description: The definition for each media stream that is associated
-                  with the output.
                 items:
-                  description: The media stream that is associated with the output,
-                    and the parameters for that association.
                   properties:
                     destinationConfigurations:
-                      description: The media streams that you want to associate with
-                        the output.
                       items:
-                        description: The definition of a media stream that is associated
-                          with the output.
                         properties:
                           destinationIp:
-                            description: The IP address where contents of the media
-                              stream will be sent.
                             type: string
                           destinationPort:
-                            description: The port to use when the content of the media
-                              stream is distributed to the output.
                             type: integer
                           interface:
-                            description: The VPC interface that you want to use for
-                              the media stream associated with the output.
                             properties:
                               name:
-                                description: The name of the VPC interface that you
-                                  want to use for the media stream associated with
-                                  the output.
                                 type: string
                             required:
                             - name
@@ -147,13 +109,6 @@ spec:
                         type: object
                       type: array
                     encodingName:
-                      description: The format that will be used to encode the data.
-                        For ancillary data streams, set the encoding name to smpte291.
-                        For audio streams, set the encoding name to pcm. For video
-                        streams on sources or outputs that use the CDI protocol, set
-                        the encoding name to raw. For video streams on sources or
-                        outputs that use the ST 2110 JPEG XS protocol, set the encoding
-                        name to jxsv.
                       enum:
                       - jxsv
                       - raw
@@ -161,24 +116,10 @@ spec:
                       - pcm
                       type: string
                     encodingParameters:
-                      description: A collection of parameters that determine how MediaConnect
-                        will convert the content. These fields only apply to outputs
-                        on flows that have a CDI source.
                       properties:
                         compressionFactor:
-                          description: 'A value that is used to calculate compression
-                            for an output. The bitrate of the output is calculated
-                            as follows: Output bitrate = (1 / compressionFactor) *
-                            (source bitrate) This property only applies to outputs
-                            that use the ST 2110 JPEG XS protocol, with a flow source
-                            that uses the CDI protocol. Valid values are in the range
-                            of 3.0 to 10.0, inclusive.'
                           type: number
                         encoderProfile:
-                          description: A setting on the encoder that drives compression
-                            settings. This property only applies to video media streams
-                            associated with outputs that use the ST 2110 JPEG XS protocol,
-                            with a flow source that uses the CDI protocol.
                           enum:
                           - main
                           - high
@@ -187,8 +128,6 @@ spec:
                       - compressionFactor
                       type: object
                     mediaStreamName:
-                      description: A name that helps you distinguish one media stream
-                        from another.
                       type: string
                   required:
                   - encodingName
@@ -196,47 +135,34 @@ spec:
                   type: object
                 type: array
               minLatency:
-                description: The minimum latency in milliseconds.
                 type: integer
               name:
-                description: The name of the output. This value must be unique within
-                  the current flow.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               ndiAudioReferenceLevel:
-                description: The audio reference level of the NDI receiver, in dBFS.
                 maximum: 0
                 minimum: -40
                 type: integer
               ndiOutputTimecodeSource:
-                description: The timecode source for the NDI output.
                 enum:
                 - EMBEDDED_TIMECODE
                 - UTC_SYSTEM_TIME
                 type: string
               ndiProgramName:
-                description: A suffix for the names of the NDI sources that the flow
-                  creates. If a custom name isn't specified, MediaConnect uses the
-                  output name.
                 type: string
               ndiSpeedHqQuality:
-                description: A quality setting for the NDI Speed HQ encoder.
                 type: integer
               outputStatus:
-                description: An indication of whether the output should transmit data
-                  or not.
                 enum:
                 - ENABLED
                 - DISABLED
                 type: string
               port:
-                description: The port to use when content is distributed to this output.
                 type: integer
               protocol:
-                description: The protocol that is used by the source or output.
                 enum:
                 - zixi-push
                 - rtp-fec
@@ -250,7 +176,6 @@ spec:
                 - ndi-speed-hq
                 type: string
               remoteId:
-                description: The remote ID for the Zixi-pull stream.
                 type: string
               routerIntegrationState:
                 enum:
@@ -258,32 +183,17 @@ spec:
                 - DISABLED
                 type: string
               routerIntegrationTransitEncryption:
-                description: The configuration that defines how content is encrypted
-                  during transit between the MediaConnect router and a MediaConnect
-                  flow.
                 properties:
                   encryptionKeyConfiguration:
-                    description: Configuration settings for flow transit encryption
-                      keys.
                     properties:
                       automatic:
-                        description: Configuration settings for automatic encryption
-                          key management, where MediaConnect handles key creation
-                          and rotation.
                         type: object
                         x-kubernetes-preserve-unknown-fields: true
                       secretsManager:
-                        description: The configuration settings for transit encryption
-                          of a flow output using AWS Secrets Manager, including the
-                          secret ARN and role ARN.
                         properties:
                           roleArn:
-                            description: The ARN of the IAM role used for transit
-                              encryption to the router input using AWS Secrets Manager.
                             type: string
                           secretArn:
-                            description: The ARN of the AWS Secrets Manager secret
-                              used for transit encryption to the router input.
                             type: string
                         required:
                         - roleArn
@@ -299,16 +209,10 @@ spec:
                 - encryptionKeyConfiguration
                 type: object
               smoothingLatency:
-                description: The smoothing latency in milliseconds for RIST, RTP,
-                  and RTP-FEC streams.
                 type: integer
               streamId:
-                description: The stream ID that you want to use for this transport.
-                  This parameter applies only to Zixi-based streams.
                 type: string
               tags:
-                description: Key-value pairs that can be used to tag and organize
-                  this flow output.
                 items:
                   properties:
                     key:
@@ -321,10 +225,8 @@ spec:
                   type: object
                 type: array
               vpcInterfaceAttachment:
-                description: The settings for attaching a VPC interface to an output.
                 properties:
                   vpcInterfaceName:
-                    description: The name of the VPC interface to use for this output.
                     type: string
                 type: object
             required:
@@ -405,7 +307,6 @@ spec:
                   type: object
                 type: array
               outputArn:
-                description: The ARN of the output.
                 type: string
             type: object
         required:

@@ -49,33 +49,17 @@ spec:
           spec:
             properties:
               createdAt:
-                description: The date and time that the global network was created.
                 type: string
               description:
-                description: The description of the global network.
                 type: string
               state:
-                description: The state of the global network.
                 type: string
               tags:
-                description: The tags for the global network.
                 items:
-                  description: A key-value pair to associate with a global network
-                    resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       type: string
                   required:
                   - key
@@ -100,7 +84,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the global network.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -154,7 +137,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The ID of the global network.
                 type: string
             type: object
         required:

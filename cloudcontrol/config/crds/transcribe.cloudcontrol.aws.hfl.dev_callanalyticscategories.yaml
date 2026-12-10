@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               categoryName:
-                description: A unique name, chosen by you, for your Call Analytics
-                  category.
                 maxLength: 200
                 minLength: 1
                 type: string
@@ -59,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               inputType:
-                description: The input type associated with the specified category.
                 enum:
                 - REAL_TIME
                 - POST_CALL
@@ -69,7 +66,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               rules:
-                description: Rules define a Call Analytics category.
                 items:
                   properties:
                     interruptionFilter:
@@ -299,7 +295,6 @@ spec:
                 minItems: 1
                 type: array
               tags:
-                description: Tags associated with the Call Analytics category.
                 items:
                   properties:
                     key:
@@ -344,8 +339,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the Call Analytics
-                  category.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -399,11 +392,8 @@ spec:
                   type: object
                 type: array
               createTime:
-                description: The date and time the Call Analytics category was created.
                 type: string
               lastUpdateTime:
-                description: The date and time the Call Analytics category was last
-                  updated.
                 type: string
             type: object
         required:

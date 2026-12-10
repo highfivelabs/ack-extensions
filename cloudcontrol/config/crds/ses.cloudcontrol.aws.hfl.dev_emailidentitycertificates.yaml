@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               certificateArn:
-                description: The ARN of the AWS Certificate Manager certificate to
-                  associate with the sender.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -59,8 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               emailIdentity:
-                description: The email identity that owns the sender the certificate
-                  is associated with.
                 maxLength: 320
                 minLength: 1
                 type: string
@@ -69,8 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               fromAddress:
-                description: The sender the certificate signs for. For an email address
-                  identity this is the identity itself.
                 maxLength: 320
                 minLength: 1
                 type: string

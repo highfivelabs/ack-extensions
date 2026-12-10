@@ -49,10 +49,8 @@ spec:
           spec:
             properties:
               description:
-                description: Description of the entity.
                 type: string
               name:
-                description: Name of the RegexPatternSet.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
@@ -63,8 +61,6 @@ spec:
                   type: string
                 type: array
               scope:
-                description: Use CLOUDFRONT for CloudFront RegexPatternSet, use REGIONAL
-                  for Application Load Balancer and API Gateway.
                 enum:
                 - CLOUDFRONT
                 - REGIONAL
@@ -115,7 +111,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: ARN of the WAF entity.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -169,7 +164,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: Id of the RegexPatternSet
                 type: string
             type: object
         required:

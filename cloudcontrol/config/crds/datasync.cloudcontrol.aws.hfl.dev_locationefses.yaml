@@ -49,17 +49,11 @@ spec:
           spec:
             properties:
               accessPointArn:
-                description: The Amazon Resource Name (ARN) for the Amazon EFS Access
-                  point that DataSync uses when accessing the EFS file system.
                 maxLength: 128
                 type: string
               ec2Config:
-                description: The subnet and security group that DataSync uses to access
-                  target EFS file system.
                 properties:
                   securityGroupArns:
-                    description: The Amazon Resource Names (ARNs) of the security
-                      groups that are configured for the Amazon EC2 resource.
                     items:
                       maxLength: 128
                       type: string
@@ -67,8 +61,6 @@ spec:
                     minItems: 1
                     type: array
                   subnetArn:
-                    description: The ARN of the subnet that DataSync uses to access
-                      the target EFS file system.
                     maxLength: 128
                     type: string
                 required:
@@ -80,8 +72,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               efsFilesystemArn:
-                description: The Amazon Resource Name (ARN) for the Amazon EFS file
-                  system.
                 maxLength: 128
                 type: string
                 x-kubernetes-validations:
@@ -89,35 +79,24 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               fileSystemAccessRoleArn:
-                description: The Amazon Resource Name (ARN) of the AWS IAM role that
-                  the DataSync will assume when mounting the EFS file system.
                 maxLength: 128
                 type: string
               inTransitEncryption:
-                description: Protocol that is used for encrypting the traffic exchanged
-                  between the DataSync Agent and the EFS file system.
                 enum:
                 - NONE
                 - TLS1_2
                 type: string
               subdirectory:
-                description: A subdirectory in the location's path. This subdirectory
-                  in the EFS file system is used to read data from the EFS source
-                  location or write data to the EFS destination.
                 maxLength: 4096
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key for an AWS resource tag.
                       maxLength: 256
                       minLength: 1
                       type: string
                     value:
-                      description: The value for an AWS resource tag.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -205,11 +184,8 @@ spec:
                   type: object
                 type: array
               locationArn:
-                description: The Amazon Resource Name (ARN) of the Amazon EFS file
-                  system location that is created.
                 type: string
               locationUri:
-                description: The URL of the EFS location that was described.
                 type: string
             type: object
         required:

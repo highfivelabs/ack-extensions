@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               cells:
-                description: A list of the cell Amazon Resource Names (ARNs) in the
-                  recovery group.
                 items:
                   maxLength: 256
                   minLength: 1
@@ -58,7 +56,6 @@ spec:
                 maxItems: 5
                 type: array
               recoveryGroupName:
-                description: The name of the recovery group to create.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -67,7 +64,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A collection of tags associated with a resource.
                 items:
                   properties:
                     key:
@@ -152,7 +148,6 @@ spec:
                   type: object
                 type: array
               recoveryGroupArn:
-                description: A collection of tags associated with a resource.
                 type: string
             type: object
         required:

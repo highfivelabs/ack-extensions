@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               capabilities:
-                description: The capabilities that are allowed in the stack.
                 items:
                   enum:
                   - CAPABILITY_IAM
@@ -62,8 +61,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               changeSetName:
-                description: The name of the change set. Must be unique among all
-                  change sets associated with the specified stack.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -72,7 +69,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               changeSetType:
-                description: The type of change set operation.
                 enum:
                 - CREATE
                 - UPDATE
@@ -83,8 +79,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               deploymentMode:
-                description: Determines how CloudFormation handles configuration drift
-                  during deployment.
                 enum:
                 - REVERT_DRIFT
                 type: string
@@ -93,7 +87,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: A description to help you identify this change set.
                 maxLength: 1024
                 minLength: 1
                 type: string
@@ -102,8 +95,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               importExistingResources:
-                description: Indicates if the change set imports resources that already
-                  exist.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'importExistingResources is create-only (CloudFormation
@@ -111,16 +102,12 @@ spec:
                     made'
                   rule: self == oldSelf
               includeNestedStacks:
-                description: Creates a change set for all nested stacks specified
-                  in the template.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'includeNestedStacks is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               notificationARNs:
-                description: The ARNs of Amazon SNS topics that CloudFormation associates
-                  with the stack.
                 items:
                   type: string
                 maxItems: 5
@@ -130,8 +117,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               onStackFailure:
-                description: Determines what action will be taken if stack creation
-                  fails.
                 enum:
                 - DO_NOTHING
                 - ROLLBACK
@@ -142,8 +127,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleARN:
-                description: The ARN of an IAM role that CloudFormation assumes when
-                  executing the change set.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -152,8 +135,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               stackName:
-                description: The name or unique ID of the stack for which you are
-                  creating a change set.
                 minLength: 1
                 type: string
                 x-kubernetes-validations:
@@ -161,7 +142,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Key-value pairs to associate with the change set.
                 items:
                   properties:
                     key:
@@ -183,7 +163,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               templateBody:
-                description: A structure that contains the body of the revised template.
                 minLength: 1
                 type: string
                 x-kubernetes-validations:
@@ -191,7 +170,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               templateURL:
-                description: The URL of the file that contains the revised template.
                 maxLength: 5120
                 minLength: 1
                 type: string
@@ -200,8 +178,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               usePreviousTemplate:
-                description: Whether to reuse the template associated with the stack
-                  to create the change set.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'usePreviousTemplate is create-only (CloudFormation createOnlyProperties):
@@ -274,7 +250,6 @@ spec:
                 - region
                 type: object
               changeSetId:
-                description: The ARN of the change set.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -328,10 +303,8 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The time the change set was created.
                 type: string
               stackId:
-                description: The unique ID of the stack.
                 type: string
             type: object
         required:

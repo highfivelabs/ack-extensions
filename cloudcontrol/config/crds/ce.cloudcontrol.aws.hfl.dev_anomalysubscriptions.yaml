@@ -49,31 +49,23 @@ spec:
           spec:
             properties:
               frequency:
-                description: The frequency at which anomaly reports are sent over
-                  email.
                 enum:
                 - DAILY
                 - IMMEDIATE
                 - WEEKLY
                 type: string
               monitorArnList:
-                description: A list of cost anomaly monitors.
                 items:
-                  description: Subscription ARN
                   type: string
                 type: array
               resourceTags:
-                description: Tags to assign to subscription.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name for the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -89,7 +81,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               subscribers:
-                description: A list of subscriber
                 items:
                   properties:
                     address:
@@ -105,18 +96,13 @@ spec:
                   type: object
                 type: array
               subscriptionName:
-                description: The name of the subscription.
                 maxLength: 1024
                 minLength: 0
                 type: string
               threshold:
-                description: The dollar value that triggers a notification if the
-                  threshold is exceeded.
                 minimum: 0
                 type: number
               thresholdExpression:
-                description: An Expression object in JSON String format used to specify
-                  the anomalies that you want to generate alerts for.
                 type: string
             required:
             - frequency
@@ -131,7 +117,6 @@ spec:
           status:
             properties:
               accountId:
-                description: The accountId
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and
@@ -199,7 +184,6 @@ spec:
                   type: object
                 type: array
               subscriptionArn:
-                description: Subscription ARN
                 type: string
             type: object
         required:

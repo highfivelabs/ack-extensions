@@ -18,14 +18,10 @@ import (
 // does not list, so the two would undo each other: list the tag in that
 // kind's spec.tags instead.
 type ResourceTagSpec struct {
-	// The ID of the EC2 resource: a VPC, subnet, security group, route
-	// table, transit gateway attachment, instance, volume, or any other
-	// resource CreateTags takes. Immutable.
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:MinLength=1
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	ResourceID *string `json:"resourceID"`
-	// The tag's key. Immutable: another key is another tag.
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:MinLength=1
 	// +kubebuilder:validation:MaxLength=128
@@ -50,7 +46,6 @@ type ResourceTagStatus struct {
 	ResourceType *string `json:"resourceType,omitempty"`
 }
 
-// ResourceTag is the Schema for the ResourceTags API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hflresourcetag

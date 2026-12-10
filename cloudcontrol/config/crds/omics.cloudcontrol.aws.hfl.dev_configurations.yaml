@@ -49,12 +49,10 @@ spec:
           spec:
             properties:
               description:
-                description: Optional description for the configuration.
                 maxLength: 256
                 minLength: 1
                 type: string
               name:
-                description: User-friendly name for the configuration.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -77,8 +75,6 @@ spec:
                         maxItems: 16
                         type: array
                       vpcOwnerAccountId:
-                        description: The Amazon Web Services account ID of the cross-account
-                          VPC owner for RAM-shared VPC configurations.
                         maxLength: 12
                         minLength: 12
                         type: string
@@ -90,11 +86,9 @@ spec:
                   rule: self == oldSelf
               tags:
                 additionalProperties:
-                  description: Resource tag value
                   maxLength: 256
                   minLength: 0
                   type: string
-                description: A map of resource tags
                 type: object
             required:
             - name
@@ -124,7 +118,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Unique resource identifier for the configuration.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -178,13 +171,10 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: Configuration creation timestamp.
                 type: string
               status:
-                description: Current configuration status.
                 type: string
               uuid:
-                description: Unique identifier for the configuration.
                 type: string
             type: object
         required:

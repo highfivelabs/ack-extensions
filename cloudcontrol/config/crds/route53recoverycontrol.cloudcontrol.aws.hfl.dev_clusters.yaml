@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               name:
-                description: Name of a Cluster. You can use any non-white space character
-                  in the name
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -59,14 +57,11 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               networkType:
-                description: Cluster supports IPv4 endpoints and Dual-stack IPv4 and
-                  IPv6 endpoints. NetworkType can be IPV4 or DUALSTACK.
                 enum:
                 - IPV4
                 - DUALSTACK
                 type: string
               tags:
-                description: A collection of tags associated with a resource
                 items:
                   properties:
                     key:
@@ -142,10 +137,8 @@ spec:
                     type: string
                 type: object
               clusterArn:
-                description: The Amazon Resource Name (ARN) of the cluster.
                 type: string
               clusterEndpoints:
-                description: Endpoints for the cluster.
                 items:
                   properties:
                     endpoint:
@@ -176,8 +169,6 @@ spec:
                   type: object
                 type: array
               status:
-                description: 'Deployment status of a resource. Status can be one of
-                  the following: PENDING, DEPLOYED, PENDING_DELETION.'
                 type: string
             type: object
         required:

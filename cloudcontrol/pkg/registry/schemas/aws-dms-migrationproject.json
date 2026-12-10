@@ -1,174 +1,207 @@
 {
-  "typeName" : "AWS::DMS::MigrationProject",
-  "description" : "Resource schema for AWS::DMS::MigrationProject",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-csf.git",
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "dms:AddTagsToResource", "dms:RemoveTagsFromResource", "dms:ListTagsForResource" ]
-  },
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, , and -.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalIdentifiers": [
+    [
+      "/properties/MigrationProjectName"
+    ]
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "DataProviderDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "DataProviderArn": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, , and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "DataProviderIdentifier": {
+          "type": "string"
+        },
+        "DataProviderName": {
+          "type": "string"
+        },
+        "SecretsManagerAccessRoleArn": {
+          "type": "string"
+        },
+        "SecretsManagerSecretId": {
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DataProviderDescriptor" : {
-      "type" : "object",
-      "description" : "It is an object that describes Source and Target DataProviders and credentials for connecting to databases that are used in MigrationProject",
-      "additionalProperties" : false,
-      "properties" : {
-        "DataProviderIdentifier" : {
-          "type" : "string"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "DataProviderName" : {
-          "type" : "string"
-        },
-        "DataProviderArn" : {
-          "type" : "string"
-        },
-        "SecretsManagerSecretId" : {
-          "type" : "string"
-        },
-        "SecretsManagerAccessRoleArn" : {
-          "type" : "string"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
-      }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "additionalProperties" : false,
-  "properties" : {
-    "MigrationProjectName" : {
-      "description" : "The property describes a name to identify the migration project.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+  "deprecatedProperties": [
+    "/properties/MigrationProjectCreationTime",
+    "/properties/MigrationProjectIdentifier"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "dms:CreateMigrationProject",
+        "dms:ListMigrationProjects",
+        "dms:AddTagsToResource",
+        "dms:ListTagsForResource",
+        "iam:PassRole"
+      ]
     },
-    "MigrationProjectIdentifier" : {
-      "description" : "[DEPRECATED] This property is unused and will be ignored. Identity is managed via the resource ARN (primaryIdentifier) and Name (additionalIdentifier).",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+    "delete": {
+      "permissions": [
+        "dms:DeleteMigrationProject"
+      ]
     },
-    "MigrationProjectArn" : {
-      "description" : "The property describes an ARN of the migration project.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+    "list": {
+      "permissions": [
+        "dms:ListMigrationProjects",
+        "dms:ListTagsForResource"
+      ]
     },
-    "MigrationProjectCreationTime" : {
-      "description" : "The property describes a creating time of the migration project.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 40
+    "read": {
+      "permissions": [
+        "dms:ListMigrationProjects",
+        "dms:ListTagsForResource"
+      ]
     },
-    "InstanceProfileIdentifier" : {
-      "description" : "The property describes an instance profile identifier for the migration project. For create",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "InstanceProfileName" : {
-      "description" : "The property describes an instance profile name for the migration project. For read",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "InstanceProfileArn" : {
-      "description" : "The property describes an instance profile arn for the migration project. For read",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "TransformationRules" : {
-      "description" : "The property describes transformation rules for the migration project.",
-      "type" : "string"
-    },
-    "Description" : {
-      "description" : "The optional description of the migration project.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "SchemaConversionApplicationAttributes" : {
-      "description" : "The property describes schema conversion application attributes for the migration project.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "S3BucketPath" : {
-          "type" : "string"
-        },
-        "S3BucketRoleArn" : {
-          "type" : "string"
-        }
-      }
-    },
-    "SourceDataProviderDescriptors" : {
-      "description" : "The property describes source data provider descriptors for the migration project.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/DataProviderDescriptor"
-      }
-    },
-    "TargetDataProviderDescriptors" : {
-      "description" : "The property describes target data provider descriptors for the migration project.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/DataProviderDescriptor"
-      }
-    },
-    "Tags" : {
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "dms:UpdateMigrationProject",
+        "dms:ModifyMigrationProject",
+        "dms:AddTagsToResource",
+        "dms:RemoveTagsFromResource",
+        "dms:ListTagsForResource",
+        "iam:PassRole"
+      ]
     }
   },
-  "primaryIdentifier" : [ "/properties/MigrationProjectArn" ],
-  "additionalIdentifiers" : [ [ "/properties/MigrationProjectName" ] ],
-  "readOnlyProperties" : [ "/properties/MigrationProjectArn", "/properties/MigrationProjectCreationTime", "/properties/InstanceProfileArn", "/properties/InstanceProfileName", "/properties/SourceDataProviderDescriptors/*/DataProviderArn", "/properties/SourceDataProviderDescriptors/*/DataProviderName", "/properties/TargetDataProviderDescriptors/*/DataProviderArn", "/properties/TargetDataProviderDescriptors/*/DataProviderName" ],
-  "deprecatedProperties" : [ "/properties/MigrationProjectCreationTime", "/properties/MigrationProjectIdentifier" ],
-  "writeOnlyProperties" : [ "/properties/MigrationProjectIdentifier", "/properties/InstanceProfileIdentifier", "/properties/SourceDataProviderDescriptors/*/DataProviderIdentifier", "/properties/TargetDataProviderDescriptors/*/DataProviderIdentifier" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "dms:CreateMigrationProject", "dms:ListMigrationProjects", "dms:AddTagsToResource", "dms:ListTagsForResource", "iam:PassRole" ]
+  "primaryIdentifier": [
+    "/properties/MigrationProjectArn"
+  ],
+  "properties": {
+    "Description": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "dms:ListMigrationProjects", "dms:ListTagsForResource" ]
+    "InstanceProfileArn": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "dms:UpdateMigrationProject", "dms:ModifyMigrationProject", "dms:AddTagsToResource", "dms:RemoveTagsFromResource", "dms:ListTagsForResource", "iam:PassRole" ]
+    "InstanceProfileIdentifier": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "dms:DeleteMigrationProject" ]
+    "InstanceProfileName": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "dms:ListMigrationProjects", "dms:ListTagsForResource" ]
+    "MigrationProjectArn": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "MigrationProjectCreationTime": {
+      "maxLength": 40,
+      "minLength": 1,
+      "type": "string"
+    },
+    "MigrationProjectIdentifier": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "MigrationProjectName": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "SchemaConversionApplicationAttributes": {
+      "additionalProperties": false,
+      "properties": {
+        "S3BucketPath": {
+          "type": "string"
+        },
+        "S3BucketRoleArn": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "SourceDataProviderDescriptors": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/DataProviderDescriptor"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "TargetDataProviderDescriptors": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/DataProviderDescriptor"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "TransformationRules": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/MigrationProjectArn",
+    "/properties/MigrationProjectCreationTime",
+    "/properties/InstanceProfileArn",
+    "/properties/InstanceProfileName",
+    "/properties/SourceDataProviderDescriptors/*/DataProviderArn",
+    "/properties/SourceDataProviderDescriptors/*/DataProviderName",
+    "/properties/TargetDataProviderDescriptors/*/DataProviderArn",
+    "/properties/TargetDataProviderDescriptors/*/DataProviderName"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-csf.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "dms:AddTagsToResource",
+      "dms:RemoveTagsFromResource",
+      "dms:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::DMS::MigrationProject",
+  "writeOnlyProperties": [
+    "/properties/MigrationProjectIdentifier",
+    "/properties/InstanceProfileIdentifier",
+    "/properties/SourceDataProviderDescriptors/*/DataProviderIdentifier",
+    "/properties/TargetDataProviderDescriptors/*/DataProviderIdentifier"
+  ]
 }

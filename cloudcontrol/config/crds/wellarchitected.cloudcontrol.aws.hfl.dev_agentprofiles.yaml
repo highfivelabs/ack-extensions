@@ -49,25 +49,17 @@ spec:
           spec:
             properties:
               aggregationConfiguration:
-                description: The aggregation configuration entries (account, regions,
-                  access role) associated with this profile.
                 items:
-                  description: Defines an account, its in-scope regions, and the access
-                    role used to reach resources in that account.
                   properties:
                     accessRoleArn:
-                      description: The ARN of the IAM role used to access resources
-                        in this account.
                       maxLength: 2048
                       minLength: 1
                       type: string
                     accountId:
-                      description: The target AWS account ID.
                       maxLength: 12
                       minLength: 12
                       type: string
                     regions:
-                      description: The target regions in the account.
                       items:
                         maxLength: 64
                         type: string
@@ -83,33 +75,22 @@ spec:
                 minItems: 0
                 type: array
               businessOverview:
-                description: A business overview for the profile used to improve recommendation
-                  quality.
                 maxLength: 512
                 type: string
               deletionProtection:
-                description: Whether deletion protection is enabled for the profile.
-                  When enabled, the profile cannot be deleted until deletion protection
-                  is disabled.
                 type: boolean
               description:
-                description: A description of the profile.
                 maxLength: 512
                 type: string
               displayName:
-                description: The human-readable display name of the profile.
                 maxLength: 128
                 minLength: 3
                 type: string
               executionRoleArn:
-                description: The ARN of the IAM role assumed to execute recommendation
-                  actions.
                 maxLength: 2048
                 minLength: 1
                 type: string
               name:
-                description: The name of the profile. Unique within the account and
-                  used as the last component of the ARN.
                 maxLength: 128
                 minLength: 3
                 type: string
@@ -118,10 +99,7 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               pillars:
-                description: The list of Well-Architected pillars to focus on.
                 items:
-                  description: A Well-Architected pillar the Agent Profile focuses
-                    on.
                   enum:
                   - COST_OPTIMIZATION
                   - SECURITY
@@ -132,17 +110,13 @@ spec:
                 minItems: 1
                 type: array
               tags:
-                description: Key-value pairs to associate with the Agent Profile.
                 items:
-                  description: A key-value pair to associate with the Agent Profile.
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -179,7 +153,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the Agent Profile.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -233,18 +206,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the profile was created.
                 type: string
               createdBy:
-                description: The identifier of the system or user that created this
-                  profile.
                 type: string
               lastModifiedAt:
-                description: The timestamp when the profile was last modified.
                 type: string
               lastModifiedBy:
-                description: The identifier of the system or user that last modified
-                  this profile.
                 type: string
             type: object
         required:

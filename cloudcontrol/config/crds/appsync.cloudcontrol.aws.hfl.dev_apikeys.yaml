@@ -48,19 +48,14 @@ spec:
           spec:
             properties:
               apiId:
-                description: Unique AWS AppSync GraphQL API ID for this API key.
                 type: string
                 x-kubernetes-validations:
                 - message: 'apiId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: Unique description of your API key.
                 type: string
               expires:
-                description: The time after which the API key expires. The date is
-                  represented as seconds since the epoch, rounded down to the nearest
-                  hour.
                 type: number
             required:
             - apiId
@@ -86,13 +81,10 @@ spec:
                 - region
                 type: object
               apiKey:
-                description: The API key.
                 type: string
               apiKeyId:
-                description: The API key ID.
                 type: string
               arn:
-                description: The Amazon Resource Name (ARN) of the API key.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

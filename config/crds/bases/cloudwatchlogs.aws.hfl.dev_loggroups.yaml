@@ -17,7 +17,6 @@ spec:
   - name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: LogGroup is the Schema for the LogGroups API
         properties:
           apiVersion:
             description: |-
@@ -37,15 +36,8 @@ spec:
           metadata:
             type: object
           spec:
-            description: |-
-              LogGroupSpec defines the desired state of LogGroup.
-
-              Represents a log group.
             properties:
               kmsKeyID:
-                description: |-
-                  The Amazon Resource Name (ARN) of the KMS key to use when encrypting log
-                  data. For more information, see Amazon Resource Names (https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-kms).
                 type: string
               kmsKeyRef:
                 description: "AWSResourceReferenceWrapper provides a wrapper around
@@ -65,26 +57,6 @@ spec:
                     type: object
                 type: object
               logGroupClass:
-                description: |-
-                  Use this parameter to specify the log group class for this log group. There
-                  are three classes:
-
-                     * The Standard log class supports all CloudWatch Logs features.
-
-                     * The Infrequent Access log class supports a subset of CloudWatch Logs
-                     features and incurs lower costs.
-
-                     * Use the Delivery log class only for delivering Lambda logs to store
-                     in Amazon S3 or Amazon Data Firehose. Log events in log groups in the
-                     Delivery class are kept in CloudWatch Logs for only one day. This log
-                     class doesn't offer rich CloudWatch Logs capabilities such as CloudWatch
-                     Logs Insights queries.
-
-                  If you omit this parameter, the default of STANDARD is used.
-
-                  The value of logGroupClass can't be changed after a log group is created.
-
-                  For details about the features supported by each class, see Log classes (https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html)
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -100,18 +72,10 @@ spec:
                     destinationARN:
                       type: string
                     distribution:
-                      description: |-
-                        The method used to distribute log data to the destination, which can be either
-                        random or grouped by log stream.
                       type: string
                     filterName:
                       type: string
                     filterPattern:
-                      description: |-
-                        A symbolic description of how CloudWatch Logs should interpret the data in
-                        each log event. For example, a log event can contain timestamps, IP addresses,
-                        strings, and so on. You use the filter pattern to specify what to look for
-                        in the log event message.
                       type: string
                     roleARN:
                       type: string
@@ -120,29 +84,18 @@ spec:
               tags:
                 additionalProperties:
                   type: string
-                description: |-
-                  The key-value pairs to use for the tags.
-
-                  You can grant users access to certain log groups while preventing them from
-                  accessing other log groups. To do so, tag your groups and use IAM policies
-                  that refer to those tags. To assign tags when you create a log group, you
-                  must have either the logs:TagResource or logs:TagLogGroup permission. For
-                  more information about tagging, see Tagging Amazon Web Services resources
-                  (https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html). For more
-                  information about using tags to control access, see Controlling access to
-                  Amazon Web Services resources using tags (https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html).
                 type: object
             required:
             - name
             type: object
           status:
-            description: LogGroupStatus defines the observed state of LogGroup
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -172,11 +125,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service
@@ -207,25 +155,17 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: |-
-                  The creation time of the log group, expressed as the number of milliseconds
-                  after Jan 1, 1970 00:00:00 UTC.
                 format: int64
                 type: integer
               dataProtectionStatus:
-                description: |-
-                  Displays whether this log group has a protection policy, or whether it had
-                  one in the past. For more information, see PutDataProtectionPolicy (https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDataProtectionPolicy.html).
                 type: string
               metricFilterCount:
-                description: The number of metric filters.
                 format: int64
                 type: integer
               retentionInDays:
                 format: int64
                 type: integer
               storedBytes:
-                description: The number of bytes stored.
                 format: int64
                 type: integer
             type: object

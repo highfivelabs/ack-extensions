@@ -20,31 +20,19 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// PublicAccessBlockSpec defines the desired state of PublicAccessBlock.
 type PublicAccessBlockSpec struct {
 
-	// The PublicAccessBlock configuration that you want to apply to the specified
-	// Amazon Web Services account.
 	// +kubebuilder:validation:Required
 	PublicAccessBlockConfiguration *PublicAccessBlockConfiguration `json:"publicAccessBlockConfiguration"`
 }
 
-// PublicAccessBlockStatus defines the observed state of PublicAccessBlock
 type PublicAccessBlockStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
 }
 
-// PublicAccessBlock is the Schema for the PublicAccessBlocks API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:printcolumn:name="BLOCK-ACLS",type=boolean,priority=0,JSONPath=`.spec.publicAccessBlockConfiguration.blockPublicACLs`
@@ -60,7 +48,6 @@ type PublicAccessBlock struct {
 	Status            PublicAccessBlockStatus `json:"status,omitempty"`
 }
 
-// PublicAccessBlockList contains a list of PublicAccessBlock
 // +kubebuilder:object:root=true
 type PublicAccessBlockList struct {
 	metav1.TypeMeta `json:",inline"`

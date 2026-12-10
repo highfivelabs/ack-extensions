@@ -49,27 +49,19 @@ spec:
           spec:
             properties:
               attributeConfiguration:
-                description: Custom metadata associated to a Predefined attribute
-                  that controls how the attribute behaves when used by upstream services.
                 properties:
                   enableValueValidationOnAssociation:
-                    description: Enables customers to enforce strict validation on
-                      the specific values that this predefined attribute can hold.
                     type: boolean
                   isReadOnly:
-                    description: Allows the predefined attribute to show up and be
-                      managed in the Amazon Connect UI.
                     type: boolean
                 type: object
               instanceArn:
-                description: The identifier of the Amazon Connect instance.
                 type: string
                 x-kubernetes-validations:
                 - message: 'instanceArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the predefined attribute.
                 maxLength: 100
                 minLength: 1
                 type: string
@@ -78,10 +70,7 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               purposes:
-                description: The assigned purposes of the predefined attribute.
                 items:
-                  description: A label allowing customers to categorize a predefined
-                    attribute.
                   maxLength: 100
                   minLength: 1
                   type: string
@@ -89,12 +78,9 @@ spec:
                 minItems: 1
                 type: array
               values:
-                description: The values of a predefined attribute.
                 properties:
                   stringList:
-                    description: Predefined attribute values of type string list.
                     items:
-                      description: Textual or numeric value that describes an attribute.
                       maxLength: 100
                       minLength: 1
                       type: string
@@ -181,10 +167,8 @@ spec:
                   type: object
                 type: array
               lastModifiedRegion:
-                description: Last modified region.
                 type: string
               lastModifiedTime:
-                description: Last modified time.
                 type: number
             type: object
         required:

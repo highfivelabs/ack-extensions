@@ -49,24 +49,18 @@ spec:
           spec:
             properties:
               destinationCidrBlock:
-                description: The list of IP addresses of the instances receiving traffic
-                  from the transit gateway
                 type: string
                 x-kubernetes-validations:
                 - message: 'destinationCidrBlock is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               destinationPortRange:
-                description: The list of ports on destination instances receiving
-                  traffic from the transit gateway
                 type: string
                 x-kubernetes-validations:
                 - message: 'destinationPortRange is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               destinationTransitGatewayAttachmentId:
-                description: The ID of the source attachment through which traffic
-                  leaves a transit gateway
                 type: string
                 x-kubernetes-validations:
                 - message: 'destinationTransitGatewayAttachmentId is create-only (CloudFormation
@@ -99,38 +93,30 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               policyRuleNumber:
-                description: The rule number of the metering policy entry
                 type: integer
                 x-kubernetes-validations:
                 - message: 'policyRuleNumber is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               protocol:
-                description: The protocol of the traffic
                 type: string
                 x-kubernetes-validations:
                 - message: 'protocol is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceCidrBlock:
-                description: The list of IP addresses of the instances sending traffic
-                  to the transit gateway for which the metering policy entry is applicable
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourceCidrBlock is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourcePortRange:
-                description: The list of ports on source instances sending traffic
-                  to the transit gateway
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourcePortRange is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceTransitGatewayAttachmentId:
-                description: The ID of the source attachment through which traffic
-                  enters a transit gateway
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourceTransitGatewayAttachmentId is create-only (CloudFormation
@@ -153,8 +139,6 @@ spec:
                     made'
                   rule: self == oldSelf
               transitGatewayMeteringPolicyId:
-                description: The ID of the transit gateway metering policy for which
-                  the entry is being created
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayMeteringPolicyId is create-only (CloudFormation
@@ -276,11 +260,8 @@ spec:
                   type: object
                 type: array
               state:
-                description: State of the transit gateway metering policy
                 type: string
               updateEffectiveAt:
-                description: The timestamp at which the latest action performed on
-                  the metering policy entry will become effective
                 type: string
             type: object
         required:

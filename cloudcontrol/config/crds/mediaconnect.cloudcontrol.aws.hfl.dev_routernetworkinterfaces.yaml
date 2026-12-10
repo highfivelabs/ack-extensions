@@ -49,22 +49,13 @@ spec:
           spec:
             properties:
               configuration:
-                description: The configuration settings for a router network interface.
                 properties:
                   public:
-                    description: The configuration settings for a public router network
-                      interface, including the list of allowed CIDR blocks.
                     properties:
                       allowRules:
-                        description: The list of allowed CIDR blocks for the public
-                          router network interface.
                         items:
-                          description: A rule that allows a specific CIDR block to
-                            access the public router network interface.
                           properties:
                             cidr:
-                              description: The CIDR block that is allowed to access
-                                the public router network interface.
                               type: string
                           required:
                           - cidr
@@ -76,20 +67,14 @@ spec:
                     - allowRules
                     type: object
                   vpc:
-                    description: The configuration settings for a router network interface
-                      within a VPC, including the security group IDs and subnet ID.
                     properties:
                       securityGroupIds:
-                        description: The IDs of the security groups to associate with
-                          the router network interface within the VPC.
                         items:
                           type: string
                         maxItems: 5
                         minItems: 1
                         type: array
                       subnetId:
-                        description: The ID of the subnet within the VPC to associate
-                          the router network interface with.
                         type: string
                     required:
                     - securityGroupIds
@@ -97,21 +82,16 @@ spec:
                     type: object
                 type: object
               name:
-                description: The name of the router network interface.
                 maxLength: 128
                 minLength: 1
                 type: string
               regionName:
-                description: The Amazon Web Services Region for the router network
-                  interface. Defaults to the current region if not specified.
                 type: string
                 x-kubernetes-validations:
                 - message: 'regionName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Key-value pairs that can be used to tag and organize
-                  this router network interface.
                 items:
                   properties:
                     key:
@@ -150,12 +130,8 @@ spec:
               arn:
                 type: string
               associatedInputCount:
-                description: The number of router inputs associated with the network
-                  interface.
                 type: integer
               associatedOutputCount:
-                description: The number of router outputs associated with the network
-                  interface.
                 type: integer
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -209,18 +185,14 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the router network interface was created.
                 type: string
               id:
-                description: The unique identifier of the router network interface.
                 type: string
               networkInterfaceType:
                 type: string
               state:
                 type: string
               updatedAt:
-                description: The timestamp when the router network interface was last
-                  updated.
                 type: string
             type: object
         required:

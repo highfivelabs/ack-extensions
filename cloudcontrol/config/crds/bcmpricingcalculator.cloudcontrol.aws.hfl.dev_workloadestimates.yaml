@@ -49,10 +49,8 @@ spec:
           spec:
             properties:
               expiresAt:
-                description: The timestamp when the workload estimate will expire.
                 type: string
               name:
-                description: The name of the workload estimate.
                 maxLength: 64
                 type: string
               rateType:
@@ -66,7 +64,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
                   properties:
                     key:
@@ -107,7 +104,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the workload estimate.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -163,21 +159,16 @@ spec:
               costCurrency:
                 type: string
               createdAt:
-                description: The timestamp when the workload estimate was created.
                 type: string
               failureMessage:
-                description: An error message if the workload estimate failed.
                 type: string
               id:
-                description: The unique identifier of the workload estimate.
                 type: string
               rateTimestamp:
-                description: The timestamp of the pricing rates used for the estimate.
                 type: string
               status:
                 type: string
               totalCost:
-                description: The total estimated cost for the workload.
                 type: number
             type: object
         required:

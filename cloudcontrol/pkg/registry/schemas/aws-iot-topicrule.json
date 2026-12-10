@@ -1,936 +1,1102 @@
 {
-  "typeName" : "AWS::IoT::TopicRule",
-  "description" : "Resource Type definition for AWS::IoT::TopicRule",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "additionalProperties" : false,
-  "properties" : {
-    "Arn" : {
-      "type" : "string"
-    },
-    "RuleName" : {
-      "type" : "string"
-    },
-    "TopicRulePayload" : {
-      "$ref" : "#/definitions/TopicRulePayload"
-    },
-    "Tags" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    }
-  },
-  "definitions" : {
-    "TopicRulePayload" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "RuleDisabled" : {
-          "type" : "boolean"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/RuleName"
+  ],
+  "definitions": {
+    "Action": {
+      "additionalProperties": false,
+      "properties": {
+        "CloudwatchAlarm": {
+          "$ref": "#/definitions/CloudwatchAlarmAction"
         },
-        "ErrorAction" : {
-          "$ref" : "#/definitions/Action"
+        "CloudwatchLogs": {
+          "$ref": "#/definitions/CloudwatchLogsAction"
         },
-        "Description" : {
-          "type" : "string"
+        "CloudwatchMetric": {
+          "$ref": "#/definitions/CloudwatchMetricAction"
         },
-        "AwsIotSqlVersion" : {
-          "type" : "string"
+        "DynamoDB": {
+          "$ref": "#/definitions/DynamoDBAction"
         },
-        "Actions" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/Action"
-          }
+        "DynamoDBv2": {
+          "$ref": "#/definitions/DynamoDBv2Action"
         },
-        "Sql" : {
-          "type" : "string"
+        "Elasticsearch": {
+          "$ref": "#/definitions/ElasticsearchAction"
+        },
+        "Firehose": {
+          "$ref": "#/definitions/FirehoseAction"
+        },
+        "Http": {
+          "$ref": "#/definitions/HttpAction"
+        },
+        "InfluxDB": {
+          "$ref": "#/definitions/InfluxDBAction"
+        },
+        "IotAnalytics": {
+          "$ref": "#/definitions/IotAnalyticsAction"
+        },
+        "IotEvents": {
+          "$ref": "#/definitions/IotEventsAction"
+        },
+        "IotSiteWise": {
+          "$ref": "#/definitions/IotSiteWiseAction"
+        },
+        "Kafka": {
+          "$ref": "#/definitions/KafkaAction"
+        },
+        "Kinesis": {
+          "$ref": "#/definitions/KinesisAction"
+        },
+        "Lambda": {
+          "$ref": "#/definitions/LambdaAction"
+        },
+        "Location": {
+          "$ref": "#/definitions/LocationAction"
+        },
+        "OpenSearch": {
+          "$ref": "#/definitions/OpenSearchAction"
+        },
+        "Republish": {
+          "$ref": "#/definitions/RepublishAction"
+        },
+        "S3": {
+          "$ref": "#/definitions/S3Action"
+        },
+        "Sns": {
+          "$ref": "#/definitions/SnsAction"
+        },
+        "Sqs": {
+          "$ref": "#/definitions/SqsAction"
+        },
+        "StepFunctions": {
+          "$ref": "#/definitions/StepFunctionsAction"
+        },
+        "Timestream": {
+          "$ref": "#/definitions/TimestreamAction"
         }
       },
-      "required" : [ "Actions", "Sql" ]
+      "type": "object"
     },
-    "Action" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "CloudwatchAlarm" : {
-          "$ref" : "#/definitions/CloudwatchAlarmAction"
+    "AssetPropertyTimestamp": {
+      "additionalProperties": false,
+      "properties": {
+        "OffsetInNanos": {
+          "type": "string"
         },
-        "CloudwatchLogs" : {
-          "$ref" : "#/definitions/CloudwatchLogsAction"
-        },
-        "CloudwatchMetric" : {
-          "$ref" : "#/definitions/CloudwatchMetricAction"
-        },
-        "DynamoDB" : {
-          "$ref" : "#/definitions/DynamoDBAction"
-        },
-        "DynamoDBv2" : {
-          "$ref" : "#/definitions/DynamoDBv2Action"
-        },
-        "Elasticsearch" : {
-          "$ref" : "#/definitions/ElasticsearchAction"
-        },
-        "Firehose" : {
-          "$ref" : "#/definitions/FirehoseAction"
-        },
-        "Http" : {
-          "$ref" : "#/definitions/HttpAction"
-        },
-        "InfluxDB" : {
-          "$ref" : "#/definitions/InfluxDBAction"
-        },
-        "IotAnalytics" : {
-          "$ref" : "#/definitions/IotAnalyticsAction"
-        },
-        "IotEvents" : {
-          "$ref" : "#/definitions/IotEventsAction"
-        },
-        "IotSiteWise" : {
-          "$ref" : "#/definitions/IotSiteWiseAction"
-        },
-        "Kafka" : {
-          "$ref" : "#/definitions/KafkaAction"
-        },
-        "Kinesis" : {
-          "$ref" : "#/definitions/KinesisAction"
-        },
-        "Lambda" : {
-          "$ref" : "#/definitions/LambdaAction"
-        },
-        "Location" : {
-          "$ref" : "#/definitions/LocationAction"
-        },
-        "OpenSearch" : {
-          "$ref" : "#/definitions/OpenSearchAction"
-        },
-        "Republish" : {
-          "$ref" : "#/definitions/RepublishAction"
-        },
-        "S3" : {
-          "$ref" : "#/definitions/S3Action"
-        },
-        "Sns" : {
-          "$ref" : "#/definitions/SnsAction"
-        },
-        "Sqs" : {
-          "$ref" : "#/definitions/SqsAction"
-        },
-        "StepFunctions" : {
-          "$ref" : "#/definitions/StepFunctionsAction"
-        },
-        "Timestream" : {
-          "$ref" : "#/definitions/TimestreamAction"
-        }
-      }
-    },
-    "CloudwatchAlarmAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "StateValue" : {
-          "type" : "string"
-        },
-        "AlarmName" : {
-          "type" : "string"
-        },
-        "StateReason" : {
-          "type" : "string"
-        },
-        "RoleArn" : {
-          "type" : "string"
+        "TimeInSeconds": {
+          "type": "string"
         }
       },
-      "required" : [ "AlarmName", "StateReason", "StateValue", "RoleArn" ]
+      "required": [
+        "TimeInSeconds"
+      ],
+      "type": "object"
     },
-    "CloudwatchLogsAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "LogGroupName" : {
-          "type" : "string"
+    "AssetPropertyValue": {
+      "additionalProperties": false,
+      "properties": {
+        "Quality": {
+          "type": "string"
         },
-        "RoleArn" : {
-          "type" : "string"
+        "Timestamp": {
+          "$ref": "#/definitions/AssetPropertyTimestamp"
         },
-        "BatchMode" : {
-          "type" : "boolean"
+        "Value": {
+          "$ref": "#/definitions/AssetPropertyVariant"
         }
       },
-      "required" : [ "LogGroupName", "RoleArn" ]
+      "required": [
+        "Value",
+        "Timestamp"
+      ],
+      "type": "object"
     },
-    "CloudwatchMetricAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "MetricName" : {
-          "type" : "string"
+    "AssetPropertyVariant": {
+      "additionalProperties": false,
+      "properties": {
+        "BooleanValue": {
+          "type": "string"
         },
-        "MetricValue" : {
-          "type" : "string"
+        "DoubleValue": {
+          "type": "string"
         },
-        "MetricNamespace" : {
-          "type" : "string"
+        "IntegerValue": {
+          "type": "string"
         },
-        "MetricUnit" : {
-          "type" : "string"
-        },
-        "RoleArn" : {
-          "type" : "string"
-        },
-        "MetricTimestamp" : {
-          "type" : "string"
+        "StringValue": {
+          "type": "string"
         }
       },
-      "required" : [ "MetricName", "MetricValue", "MetricNamespace", "MetricUnit", "RoleArn" ]
+      "type": "object"
     },
-    "DynamoDBAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "TableName" : {
-          "type" : "string"
+    "BatchConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "BatchAcrossTopics": {
+          "type": "boolean"
         },
-        "PayloadField" : {
-          "type" : "string"
+        "MaxBatchOpenMs": {
+          "type": "integer"
         },
-        "RangeKeyField" : {
-          "type" : "string"
+        "MaxBatchSize": {
+          "type": "integer"
         },
-        "HashKeyField" : {
-          "type" : "string"
-        },
-        "RangeKeyValue" : {
-          "type" : "string"
-        },
-        "RangeKeyType" : {
-          "type" : "string"
-        },
-        "HashKeyType" : {
-          "type" : "string"
-        },
-        "HashKeyValue" : {
-          "type" : "string"
-        },
-        "RoleArn" : {
-          "type" : "string"
+        "MaxBatchSizeBytes": {
+          "type": "integer"
         }
       },
-      "required" : [ "TableName", "HashKeyField", "HashKeyValue", "RoleArn" ]
+      "type": "object"
     },
-    "DynamoDBv2Action" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "PutItem" : {
-          "$ref" : "#/definitions/PutItemInput"
-        },
-        "RoleArn" : {
-          "type" : "string"
-        }
-      }
+    "CannedAccessControlList": {
+      "enum": [
+        "private",
+        "public-read",
+        "public-read-write",
+        "aws-exec-read",
+        "authenticated-read",
+        "bucket-owner-read",
+        "bucket-owner-full-control",
+        "log-delivery-write"
+      ],
+      "type": "string"
     },
-    "PutItemInput" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "TableName" : {
-          "type" : "string"
-        }
-      },
-      "required" : [ "TableName" ]
-    },
-    "ElasticsearchAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Type" : {
-          "type" : "string"
+    "CloudwatchAlarmAction": {
+      "additionalProperties": false,
+      "properties": {
+        "AlarmName": {
+          "type": "string"
         },
-        "Index" : {
-          "type" : "string"
+        "RoleArn": {
+          "type": "string"
         },
-        "Id" : {
-          "type" : "string"
+        "StateReason": {
+          "type": "string"
         },
-        "Endpoint" : {
-          "type" : "string"
-        },
-        "RoleArn" : {
-          "type" : "string"
+        "StateValue": {
+          "type": "string"
         }
       },
-      "required" : [ "Type", "Endpoint", "Index", "Id", "RoleArn" ]
+      "required": [
+        "AlarmName",
+        "StateReason",
+        "StateValue",
+        "RoleArn"
+      ],
+      "type": "object"
     },
-    "FirehoseAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "DeliveryStreamName" : {
-          "type" : "string"
+    "CloudwatchLogsAction": {
+      "additionalProperties": false,
+      "properties": {
+        "BatchMode": {
+          "type": "boolean"
         },
-        "RoleArn" : {
-          "type" : "string"
+        "LogGroupName": {
+          "type": "string"
         },
-        "Separator" : {
-          "type" : "string"
-        },
-        "BatchMode" : {
-          "type" : "boolean"
+        "RoleArn": {
+          "type": "string"
         }
       },
-      "required" : [ "DeliveryStreamName", "RoleArn" ]
+      "required": [
+        "LogGroupName",
+        "RoleArn"
+      ],
+      "type": "object"
     },
-    "HttpAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "ConfirmationUrl" : {
-          "type" : "string"
+    "CloudwatchMetricAction": {
+      "additionalProperties": false,
+      "properties": {
+        "MetricName": {
+          "type": "string"
         },
-        "Headers" : {
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/HttpActionHeader"
-          }
+        "MetricNamespace": {
+          "type": "string"
         },
-        "Url" : {
-          "type" : "string"
+        "MetricTimestamp": {
+          "type": "string"
         },
-        "Auth" : {
-          "$ref" : "#/definitions/HttpAuthorization"
+        "MetricUnit": {
+          "type": "string"
         },
-        "EnableBatching" : {
-          "type" : "boolean"
+        "MetricValue": {
+          "type": "string"
         },
-        "BatchConfig" : {
-          "$ref" : "#/definitions/BatchConfig"
+        "RoleArn": {
+          "type": "string"
         }
       },
-      "required" : [ "Url" ]
+      "required": [
+        "MetricName",
+        "MetricValue",
+        "MetricNamespace",
+        "MetricUnit",
+        "RoleArn"
+      ],
+      "type": "object"
     },
-    "HttpActionHeader" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Value" : {
-          "type" : "string"
+    "DynamoDBAction": {
+      "additionalProperties": false,
+      "properties": {
+        "HashKeyField": {
+          "type": "string"
         },
-        "Key" : {
-          "type" : "string"
+        "HashKeyType": {
+          "type": "string"
+        },
+        "HashKeyValue": {
+          "type": "string"
+        },
+        "PayloadField": {
+          "type": "string"
+        },
+        "RangeKeyField": {
+          "type": "string"
+        },
+        "RangeKeyType": {
+          "type": "string"
+        },
+        "RangeKeyValue": {
+          "type": "string"
+        },
+        "RoleArn": {
+          "type": "string"
+        },
+        "TableName": {
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "required": [
+        "TableName",
+        "HashKeyField",
+        "HashKeyValue",
+        "RoleArn"
+      ],
+      "type": "object"
     },
-    "HttpAuthorization" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Sigv4" : {
-          "$ref" : "#/definitions/SigV4Authorization"
-        }
-      }
-    },
-    "SigV4Authorization" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "ServiceName" : {
-          "type" : "string"
+    "DynamoDBv2Action": {
+      "additionalProperties": false,
+      "properties": {
+        "PutItem": {
+          "$ref": "#/definitions/PutItemInput"
         },
-        "SigningRegion" : {
-          "type" : "string"
-        },
-        "RoleArn" : {
-          "type" : "string"
+        "RoleArn": {
+          "type": "string"
         }
       },
-      "required" : [ "ServiceName", "SigningRegion", "RoleArn" ]
+      "type": "object"
     },
-    "BatchConfig" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "MaxBatchOpenMs" : {
-          "type" : "integer"
+    "ElasticsearchAction": {
+      "additionalProperties": false,
+      "properties": {
+        "Endpoint": {
+          "type": "string"
         },
-        "MaxBatchSize" : {
-          "type" : "integer"
+        "Id": {
+          "type": "string"
         },
-        "MaxBatchSizeBytes" : {
-          "type" : "integer"
+        "Index": {
+          "type": "string"
         },
-        "BatchAcrossTopics" : {
-          "type" : "boolean"
-        }
-      }
-    },
-    "IotAnalyticsAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "RoleArn" : {
-          "type" : "string"
+        "RoleArn": {
+          "type": "string"
         },
-        "ChannelName" : {
-          "type" : "string"
-        },
-        "BatchMode" : {
-          "type" : "boolean"
+        "Type": {
+          "type": "string"
         }
       },
-      "required" : [ "ChannelName", "RoleArn" ]
+      "required": [
+        "Type",
+        "Endpoint",
+        "Index",
+        "Id",
+        "RoleArn"
+      ],
+      "type": "object"
     },
-    "IotEventsAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "InputName" : {
-          "type" : "string"
+    "FirehoseAction": {
+      "additionalProperties": false,
+      "properties": {
+        "BatchMode": {
+          "type": "boolean"
         },
-        "RoleArn" : {
-          "type" : "string"
+        "DeliveryStreamName": {
+          "type": "string"
         },
-        "MessageId" : {
-          "type" : "string"
+        "RoleArn": {
+          "type": "string"
         },
-        "BatchMode" : {
-          "type" : "boolean"
+        "Separator": {
+          "type": "string"
         }
       },
-      "required" : [ "InputName", "RoleArn" ]
+      "required": [
+        "DeliveryStreamName",
+        "RoleArn"
+      ],
+      "type": "object"
     },
-    "IotSiteWiseAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "RoleArn" : {
-          "type" : "string"
+    "HttpAction": {
+      "additionalProperties": false,
+      "properties": {
+        "Auth": {
+          "$ref": "#/definitions/HttpAuthorization"
         },
-        "PutAssetPropertyValueEntries" : {
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/PutAssetPropertyValueEntry"
-          }
+        "BatchConfig": {
+          "$ref": "#/definitions/BatchConfig"
+        },
+        "ConfirmationUrl": {
+          "type": "string"
+        },
+        "EnableBatching": {
+          "type": "boolean"
+        },
+        "Headers": {
+          "items": {
+            "$ref": "#/definitions/HttpActionHeader"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "Url": {
+          "type": "string"
         }
       },
-      "required" : [ "PutAssetPropertyValueEntries", "RoleArn" ]
+      "required": [
+        "Url"
+      ],
+      "type": "object"
     },
-    "PutAssetPropertyValueEntry" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "PropertyAlias" : {
-          "type" : "string"
+    "HttpActionHeader": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "PropertyValues" : {
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/AssetPropertyValue"
-          }
-        },
-        "AssetId" : {
-          "type" : "string"
-        },
-        "EntryId" : {
-          "type" : "string"
-        },
-        "PropertyId" : {
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "PropertyValues" ]
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     },
-    "AssetPropertyValue" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Value" : {
-          "$ref" : "#/definitions/AssetPropertyVariant"
-        },
-        "Timestamp" : {
-          "$ref" : "#/definitions/AssetPropertyTimestamp"
-        },
-        "Quality" : {
-          "type" : "string"
+    "HttpAuthorization": {
+      "additionalProperties": false,
+      "properties": {
+        "Sigv4": {
+          "$ref": "#/definitions/SigV4Authorization"
         }
       },
-      "required" : [ "Value", "Timestamp" ]
+      "type": "object"
     },
-    "AssetPropertyVariant" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "StringValue" : {
-          "type" : "string"
+    "InfluxDBAction": {
+      "additionalProperties": false,
+      "properties": {
+        "BatchConfig": {
+          "$ref": "#/definitions/InfluxDBBatchConfig"
         },
-        "DoubleValue" : {
-          "type" : "string"
+        "DatabaseName": {
+          "type": "string"
         },
-        "BooleanValue" : {
-          "type" : "string"
+        "DestinationArn": {
+          "type": "string"
         },
-        "IntegerValue" : {
-          "type" : "string"
-        }
-      }
-    },
-    "AssetPropertyTimestamp" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "TimeInSeconds" : {
-          "type" : "string"
+        "Organization": {
+          "type": "string"
         },
-        "OffsetInNanos" : {
-          "type" : "string"
-        }
-      },
-      "required" : [ "TimeInSeconds" ]
-    },
-    "InfluxDBAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "DestinationArn" : {
-          "type" : "string"
+        "RoleArn": {
+          "type": "string"
         },
-        "RoleArn" : {
-          "type" : "string"
+        "TableName": {
+          "type": "string"
         },
-        "DatabaseName" : {
-          "type" : "string"
-        },
-        "TableName" : {
-          "type" : "string"
-        },
-        "Organization" : {
-          "type" : "string"
-        },
-        "TimestampUnit" : {
-          "type" : "string"
-        },
-        "Tags" : {
-          "type" : "object",
-          "additionalProperties" : false,
-          "patternProperties" : {
-            ".*" : {
-              "type" : "string"
-            }
-          }
-        },
-        "BatchConfig" : {
-          "$ref" : "#/definitions/InfluxDBBatchConfig"
-        }
-      },
-      "required" : [ "DestinationArn", "RoleArn", "DatabaseName", "TableName" ]
-    },
-    "InfluxDBBatchConfig" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "MaxBatchSize" : {
-          "type" : "integer"
-        },
-        "MaxBatchOpenMs" : {
-          "type" : "integer"
-        },
-        "MaxBatchSizeBytes" : {
-          "type" : "integer"
-        },
-        "BatchAcrossTopics" : {
-          "type" : "boolean"
-        }
-      }
-    },
-    "KafkaAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "DestinationArn" : {
-          "type" : "string"
-        },
-        "Topic" : {
-          "type" : "string"
-        },
-        "Key" : {
-          "type" : "string"
-        },
-        "Partition" : {
-          "type" : "string"
-        },
-        "ClientProperties" : {
-          "type" : "object",
-          "additionalProperties" : false,
-          "patternProperties" : {
-            ".*" : {
-              "type" : "string"
+        "Tags": {
+          "additionalProperties": false,
+          "patternProperties": {
+            ".*": {
+              "type": "string"
             }
           },
-          "minProperties" : 1
+          "type": "object"
         },
-        "Headers" : {
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/KafkaActionHeader"
-          }
+        "TimestampUnit": {
+          "type": "string"
         }
       },
-      "required" : [ "DestinationArn", "Topic", "ClientProperties" ]
+      "required": [
+        "DestinationArn",
+        "RoleArn",
+        "DatabaseName",
+        "TableName"
+      ],
+      "type": "object"
     },
-    "KafkaActionHeader" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Value" : {
-          "type" : "string"
+    "InfluxDBBatchConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "BatchAcrossTopics": {
+          "type": "boolean"
         },
-        "Key" : {
-          "type" : "string"
+        "MaxBatchOpenMs": {
+          "type": "integer"
+        },
+        "MaxBatchSize": {
+          "type": "integer"
+        },
+        "MaxBatchSizeBytes": {
+          "type": "integer"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "type": "object"
     },
-    "KinesisAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "PartitionKey" : {
-          "type" : "string"
+    "IotAnalyticsAction": {
+      "additionalProperties": false,
+      "properties": {
+        "BatchMode": {
+          "type": "boolean"
         },
-        "StreamName" : {
-          "type" : "string"
+        "ChannelName": {
+          "type": "string"
         },
-        "RoleArn" : {
-          "type" : "string"
+        "RoleArn": {
+          "type": "string"
         }
       },
-      "required" : [ "StreamName", "RoleArn" ]
+      "required": [
+        "ChannelName",
+        "RoleArn"
+      ],
+      "type": "object"
     },
-    "LambdaAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "FunctionArn" : {
-          "type" : "string"
-        }
-      }
-    },
-    "LocationAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "RoleArn" : {
-          "type" : "string"
+    "IotEventsAction": {
+      "additionalProperties": false,
+      "properties": {
+        "BatchMode": {
+          "type": "boolean"
         },
-        "TrackerName" : {
-          "type" : "string"
+        "InputName": {
+          "type": "string"
         },
-        "DeviceId" : {
-          "type" : "string"
+        "MessageId": {
+          "type": "string"
         },
-        "Latitude" : {
-          "type" : "string"
-        },
-        "Longitude" : {
-          "type" : "string"
-        },
-        "Timestamp" : {
-          "$ref" : "#/definitions/Timestamp"
+        "RoleArn": {
+          "type": "string"
         }
       },
-      "required" : [ "RoleArn", "TrackerName", "DeviceId", "Latitude", "Longitude" ]
+      "required": [
+        "InputName",
+        "RoleArn"
+      ],
+      "type": "object"
     },
-    "Timestamp" : {
-      "type" : "object",
-      "properties" : {
-        "Value" : {
-          "type" : "string"
+    "IotSiteWiseAction": {
+      "additionalProperties": false,
+      "properties": {
+        "PutAssetPropertyValueEntries": {
+          "items": {
+            "$ref": "#/definitions/PutAssetPropertyValueEntry"
+          },
+          "type": "array",
+          "uniqueItems": true
         },
-        "Unit" : {
-          "type" : "string"
+        "RoleArn": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Value" ]
+      "required": [
+        "PutAssetPropertyValueEntries",
+        "RoleArn"
+      ],
+      "type": "object"
     },
-    "OpenSearchAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Type" : {
-          "type" : "string"
+    "KafkaAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ClientProperties": {
+          "additionalProperties": false,
+          "minProperties": 1,
+          "patternProperties": {
+            ".*": {
+              "type": "string"
+            }
+          },
+          "type": "object"
         },
-        "Index" : {
-          "type" : "string"
+        "DestinationArn": {
+          "type": "string"
         },
-        "Id" : {
-          "type" : "string"
+        "Headers": {
+          "items": {
+            "$ref": "#/definitions/KafkaActionHeader"
+          },
+          "type": "array",
+          "uniqueItems": true
         },
-        "Endpoint" : {
-          "type" : "string"
+        "Key": {
+          "type": "string"
         },
-        "RoleArn" : {
-          "type" : "string"
+        "Partition": {
+          "type": "string"
+        },
+        "Topic": {
+          "type": "string"
         }
       },
-      "required" : [ "Type", "Endpoint", "Index", "Id", "RoleArn" ]
+      "required": [
+        "DestinationArn",
+        "Topic",
+        "ClientProperties"
+      ],
+      "type": "object"
     },
-    "RepublishAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Qos" : {
-          "type" : "integer"
+    "KafkaActionHeader": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Topic" : {
-          "type" : "string"
-        },
-        "RoleArn" : {
-          "type" : "string"
-        },
-        "Headers" : {
-          "$ref" : "#/definitions/RepublishActionHeaders"
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Topic", "RoleArn" ]
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     },
-    "RepublishActionHeaders" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "PayloadFormatIndicator" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 1024
+    "KinesisAction": {
+      "additionalProperties": false,
+      "properties": {
+        "PartitionKey": {
+          "type": "string"
         },
-        "ContentType" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 1024
+        "RoleArn": {
+          "type": "string"
         },
-        "ResponseTopic" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 1024
-        },
-        "CorrelationData" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 1024
-        },
-        "MessageExpiry" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 1024
-        },
-        "UserProperties" : {
-          "$ref" : "#/definitions/UserProperties"
-        }
-      }
-    },
-    "UserProperties" : {
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 100,
-      "items" : {
-        "$ref" : "#/definitions/UserProperty"
-      }
-    },
-    "UserProperty" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "required" : [ "Key", "Value" ],
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 1024
-        },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 1024
-        }
-      }
-    },
-    "S3Action" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "BucketName" : {
-          "type" : "string"
-        },
-        "Key" : {
-          "type" : "string"
-        },
-        "RoleArn" : {
-          "type" : "string"
-        },
-        "CannedAcl" : {
-          "$ref" : "#/definitions/CannedAccessControlList"
+        "StreamName": {
+          "type": "string"
         }
       },
-      "required" : [ "BucketName", "Key", "RoleArn" ]
+      "required": [
+        "StreamName",
+        "RoleArn"
+      ],
+      "type": "object"
     },
-    "CannedAccessControlList" : {
-      "type" : "string",
-      "enum" : [ "private", "public-read", "public-read-write", "aws-exec-read", "authenticated-read", "bucket-owner-read", "bucket-owner-full-control", "log-delivery-write" ]
-    },
-    "SnsAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "TargetArn" : {
-          "type" : "string"
-        },
-        "MessageFormat" : {
-          "type" : "string"
-        },
-        "RoleArn" : {
-          "type" : "string"
+    "LambdaAction": {
+      "additionalProperties": false,
+      "properties": {
+        "FunctionArn": {
+          "type": "string"
         }
       },
-      "required" : [ "TargetArn", "RoleArn" ]
+      "type": "object"
     },
-    "StepFunctionsAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "ExecutionNamePrefix" : {
-          "type" : "string"
+    "LocationAction": {
+      "additionalProperties": false,
+      "properties": {
+        "DeviceId": {
+          "type": "string"
         },
-        "StateMachineName" : {
-          "type" : "string"
+        "Latitude": {
+          "type": "string"
         },
-        "RoleArn" : {
-          "type" : "string"
+        "Longitude": {
+          "type": "string"
+        },
+        "RoleArn": {
+          "type": "string"
+        },
+        "Timestamp": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "TrackerName": {
+          "type": "string"
         }
       },
-      "required" : [ "StateMachineName", "RoleArn" ]
+      "required": [
+        "RoleArn",
+        "TrackerName",
+        "DeviceId",
+        "Latitude",
+        "Longitude"
+      ],
+      "type": "object"
     },
-    "SqsAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "RoleArn" : {
-          "type" : "string"
+    "OpenSearchAction": {
+      "additionalProperties": false,
+      "properties": {
+        "Endpoint": {
+          "type": "string"
         },
-        "UseBase64" : {
-          "type" : "boolean"
+        "Id": {
+          "type": "string"
         },
-        "QueueUrl" : {
-          "type" : "string"
+        "Index": {
+          "type": "string"
+        },
+        "RoleArn": {
+          "type": "string"
+        },
+        "Type": {
+          "type": "string"
         }
       },
-      "required" : [ "RoleArn", "QueueUrl" ]
+      "required": [
+        "Type",
+        "Endpoint",
+        "Index",
+        "Id",
+        "RoleArn"
+      ],
+      "type": "object"
     },
-    "TimestreamAction" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "RoleArn" : {
-          "type" : "string"
+    "PutAssetPropertyValueEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "AssetId": {
+          "type": "string"
         },
-        "DatabaseName" : {
-          "type" : "string"
+        "EntryId": {
+          "type": "string"
         },
-        "TableName" : {
-          "type" : "string"
+        "PropertyAlias": {
+          "type": "string"
         },
-        "Dimensions" : {
-          "$ref" : "#/definitions/TimestreamDimensionsList"
+        "PropertyId": {
+          "type": "string"
         },
-        "Timestamp" : {
-          "$ref" : "#/definitions/TimestreamTimestamp"
+        "PropertyValues": {
+          "items": {
+            "$ref": "#/definitions/AssetPropertyValue"
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
-      "required" : [ "RoleArn", "DatabaseName", "TableName", "Dimensions" ]
+      "required": [
+        "PropertyValues"
+      ],
+      "type": "object"
     },
-    "TimestreamDimensionsList" : {
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 128,
-      "items" : {
-        "$ref" : "#/definitions/TimestreamDimension"
-      }
-    },
-    "TimestreamDimension" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string"
-        },
-        "Value" : {
-          "type" : "string"
+    "PutItemInput": {
+      "additionalProperties": false,
+      "properties": {
+        "TableName": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Name", "Value" ]
+      "required": [
+        "TableName"
+      ],
+      "type": "object"
     },
-    "TimestreamTimestamp" : {
-      "type" : "object",
-      "properties" : {
-        "Value" : {
-          "type" : "string"
+    "RepublishAction": {
+      "additionalProperties": false,
+      "properties": {
+        "Headers": {
+          "$ref": "#/definitions/RepublishActionHeaders"
         },
-        "Unit" : {
-          "type" : "string"
+        "Qos": {
+          "type": "integer"
+        },
+        "RoleArn": {
+          "type": "string"
+        },
+        "Topic": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Value", "Unit" ]
+      "required": [
+        "Topic",
+        "RoleArn"
+      ],
+      "type": "object"
     },
-    "RoleArn" : {
-      "type" : "string"
-    },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+    "RepublishActionHeaders": {
+      "additionalProperties": false,
+      "properties": {
+        "ContentType": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "CorrelationData": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "type": "string"
+        },
+        "MessageExpiry": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "type": "string"
+        },
+        "PayloadFormatIndicator": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "type": "string"
+        },
+        "ResponseTopic": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "type": "string"
+        },
+        "UserProperties": {
+          "$ref": "#/definitions/UserProperties"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Key", "Value" ]
+      "type": "object"
+    },
+    "RoleArn": {
+      "type": "string"
+    },
+    "S3Action": {
+      "additionalProperties": false,
+      "properties": {
+        "BucketName": {
+          "type": "string"
+        },
+        "CannedAcl": {
+          "$ref": "#/definitions/CannedAccessControlList"
+        },
+        "Key": {
+          "type": "string"
+        },
+        "RoleArn": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "BucketName",
+        "Key",
+        "RoleArn"
+      ],
+      "type": "object"
+    },
+    "SigV4Authorization": {
+      "additionalProperties": false,
+      "properties": {
+        "RoleArn": {
+          "type": "string"
+        },
+        "ServiceName": {
+          "type": "string"
+        },
+        "SigningRegion": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ServiceName",
+        "SigningRegion",
+        "RoleArn"
+      ],
+      "type": "object"
+    },
+    "SnsAction": {
+      "additionalProperties": false,
+      "properties": {
+        "MessageFormat": {
+          "type": "string"
+        },
+        "RoleArn": {
+          "type": "string"
+        },
+        "TargetArn": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "TargetArn",
+        "RoleArn"
+      ],
+      "type": "object"
+    },
+    "SqsAction": {
+      "additionalProperties": false,
+      "properties": {
+        "QueueUrl": {
+          "type": "string"
+        },
+        "RoleArn": {
+          "type": "string"
+        },
+        "UseBase64": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "RoleArn",
+        "QueueUrl"
+      ],
+      "type": "object"
+    },
+    "StepFunctionsAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ExecutionNamePrefix": {
+          "type": "string"
+        },
+        "RoleArn": {
+          "type": "string"
+        },
+        "StateMachineName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "StateMachineName",
+        "RoleArn"
+      ],
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "Timestamp": {
+      "additionalProperties": false,
+      "properties": {
+        "Unit": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Value"
+      ],
+      "type": "object"
+    },
+    "TimestreamAction": {
+      "additionalProperties": false,
+      "properties": {
+        "DatabaseName": {
+          "type": "string"
+        },
+        "Dimensions": {
+          "$ref": "#/definitions/TimestreamDimensionsList"
+        },
+        "RoleArn": {
+          "type": "string"
+        },
+        "TableName": {
+          "type": "string"
+        },
+        "Timestamp": {
+          "$ref": "#/definitions/TimestreamTimestamp"
+        }
+      },
+      "required": [
+        "RoleArn",
+        "DatabaseName",
+        "TableName",
+        "Dimensions"
+      ],
+      "type": "object"
+    },
+    "TimestreamDimension": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Name",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "TimestreamDimensionsList": {
+      "items": {
+        "$ref": "#/definitions/TimestreamDimension"
+      },
+      "maxItems": 128,
+      "minItems": 1,
+      "type": "array"
+    },
+    "TimestreamTimestamp": {
+      "additionalProperties": false,
+      "properties": {
+        "Unit": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Value",
+        "Unit"
+      ],
+      "type": "object"
+    },
+    "TopicRulePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "Actions": {
+          "items": {
+            "$ref": "#/definitions/Action"
+          },
+          "type": "array"
+        },
+        "AwsIotSqlVersion": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "ErrorAction": {
+          "$ref": "#/definitions/Action"
+        },
+        "RuleDisabled": {
+          "type": "boolean"
+        },
+        "Sql": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Actions",
+        "Sql"
+      ],
+      "type": "object"
+    },
+    "UserProperties": {
+      "items": {
+        "$ref": "#/definitions/UserProperty"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "type": "array"
+    },
+    "UserProperty": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iot:UntagResource", "iot:TagResource", "iot:ListTagsForResource" ]
-  },
-  "required" : [ "TopicRulePayload" ],
-  "createOnlyProperties" : [ "/properties/RuleName" ],
-  "primaryIdentifier" : [ "/properties/RuleName" ],
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "deprecatedProperties" : [ "/properties/TopicRulePayload/ErrorAction/IotAnalytics", "/properties/TopicRulePayload/Actions/*/IotAnalytics", "/properties/TopicRulePayload/ErrorAction/IotEvents", "/properties/TopicRulePayload/Actions/*/IotEvents" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iam:PassRole", "iot:CreateTopicRule", "iot:GetTopicRule", "iot:TagResource", "iot:ListTagsForResource" ]
+  "deprecatedProperties": [
+    "/properties/TopicRulePayload/ErrorAction/IotAnalytics",
+    "/properties/TopicRulePayload/Actions/*/IotAnalytics",
+    "/properties/TopicRulePayload/ErrorAction/IotEvents",
+    "/properties/TopicRulePayload/Actions/*/IotEvents"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iam:PassRole",
+        "iot:CreateTopicRule",
+        "iot:GetTopicRule",
+        "iot:TagResource",
+        "iot:ListTagsForResource"
+      ]
     },
-    "read" : {
-      "permissions" : [ "iot:GetTopicRule", "iot:ListTagsForResource" ]
+    "delete": {
+      "permissions": [
+        "iot:GetTopicRule",
+        "iot:DeleteTopicRule"
+      ]
     },
-    "update" : {
-      "permissions" : [ "iam:PassRole", "iot:GetTopicRule", "iot:ListTagsForResource", "iot:ReplaceTopicRule", "iot:TagResource", "iot:UntagResource" ]
+    "list": {
+      "permissions": [
+        "iot:ListTopicRules"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "iot:GetTopicRule", "iot:DeleteTopicRule" ]
+    "read": {
+      "permissions": [
+        "iot:GetTopicRule",
+        "iot:ListTagsForResource"
+      ]
     },
-    "list" : {
-      "permissions" : [ "iot:ListTopicRules" ]
+    "update": {
+      "permissions": [
+        "iam:PassRole",
+        "iot:GetTopicRule",
+        "iot:ListTagsForResource",
+        "iot:ReplaceTopicRule",
+        "iot:TagResource",
+        "iot:UntagResource"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/RuleName"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
+    },
+    "RuleName": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    },
+    "TopicRulePayload": {
+      "$ref": "#/definitions/TopicRulePayload"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "required": [
+    "TopicRulePayload"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "iot:UntagResource",
+      "iot:TagResource",
+      "iot:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::IoT::TopicRule"
 }

@@ -49,24 +49,18 @@ spec:
           spec:
             properties:
               description:
-                description: The description of a traffic mirror filter.
                 type: string
                 x-kubernetes-validations:
                 - message: 'description is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               networkServices:
-                description: The network service that is associated with the traffic
-                  mirror filter.
                 items:
-                  description: The network service traffic that is associated with
-                    the traffic mirror filter.
                   enum:
                   - amazon-dns
                   type: string
                 type: array
               tags:
-                description: The tags for a traffic mirror filter.
                 items:
                   properties:
                     key:
@@ -151,7 +145,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The ID of a traffic mirror filter.
                 type: string
             type: object
         required:

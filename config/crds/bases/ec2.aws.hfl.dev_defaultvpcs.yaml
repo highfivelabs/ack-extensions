@@ -35,7 +35,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: DefaultVPC is the Schema for the DefaultVPCs API.
         properties:
           apiVersion:
             description: |-
@@ -87,7 +86,6 @@ spec:
               tags:
                 description: The VPC's tags.
                 items:
-                  description: Describes a tag.
                   properties:
                     key:
                       type: string

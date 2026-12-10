@@ -62,7 +62,6 @@ spec:
                     type: object
                 type: object
               applicationSourceConfig:
-                description: Application source config
                 properties:
                   externalUrlConfig:
                     properties:
@@ -85,14 +84,12 @@ spec:
                 - externalUrlConfig
                 type: object
               applicationType:
-                description: The type of application
                 enum:
                 - STANDARD
                 - SERVICE
                 - MCP_SERVER
                 type: string
               description:
-                description: The application description.
                 maxLength: 1000
                 minLength: 1
                 type: string
@@ -108,25 +105,18 @@ spec:
                     type: array
                 type: object
               initializationTimeout:
-                description: The initialization timeout in milliseconds. Required
-                  when IsService is true.
                 type: integer
               isService:
-                description: Indicates if the application is a service
                 type: boolean
               name:
-                description: The name of the application.
                 maxLength: 255
                 minLength: 1
                 type: string
               namespace:
-                description: The namespace of the application.
                 maxLength: 255
                 minLength: 1
                 type: string
               permissions:
-                description: The configuration of events or requests that the application
-                  has access to.
                 items:
                   maxLength: 255
                   minLength: 1
@@ -135,17 +125,13 @@ spec:
                 minItems: 0
                 type: array
               tags:
-                description: The tags (keys and values) associated with the application.
                 items:
-                  description: A label for tagging Application resources
                   properties:
                     key:
-                      description: A key to identify the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Corresponding tag value for the key.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -178,7 +164,6 @@ spec:
                 - region
                 type: object
               applicationArn:
-                description: The Amazon Resource Name (ARN) of the application.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -232,7 +217,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The id of the application.
                 type: string
             type: object
         required:

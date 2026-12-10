@@ -50,27 +50,19 @@ spec:
               accessGrantsLocationConfiguration:
                 properties:
                   s3SubPrefix:
-                    description: The S3 sub prefix of a registered location in your
-                      S3 Access Grants instance
                     type: string
                 required:
                 - s3SubPrefix
                 type: object
               accessGrantsLocationId:
-                description: The custom S3 location to be accessed by the grantee
                 type: string
               applicationArn:
-                description: The ARN of the application grantees will use to access
-                  the location
                 type: string
               grantee:
                 properties:
                   granteeIdentifier:
-                    description: The unique identifier of the Grantee
                     type: string
                   granteeType:
-                    description: Configures the transfer acceleration state for an
-                      Amazon S3 bucket.
                     enum:
                     - IAM
                     - DIRECTORY_USER
@@ -81,14 +73,12 @@ spec:
                 - granteeType
                 type: object
               permission:
-                description: The level of access to be afforded to the grantee
                 enum:
                 - READ
                 - WRITE
                 - READWRITE
                 type: string
               s3PrefixType:
-                description: The type of S3SubPrefix.
                 enum:
                 - Object
                 type: string
@@ -127,11 +117,8 @@ spec:
           status:
             properties:
               accessGrantArn:
-                description: the Amazon Resource Name (ARN) of the specified access
-                  grant.
                 type: string
               accessGrantId:
-                description: The ID assigned to this access grant.
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and
@@ -199,9 +186,6 @@ spec:
                   type: object
                 type: array
               grantScope:
-                description: The S3 path of the data to which you are granting access.
-                  It is a combination of the S3 path of the registered location and
-                  the subprefix.
                 type: string
             type: object
         required:

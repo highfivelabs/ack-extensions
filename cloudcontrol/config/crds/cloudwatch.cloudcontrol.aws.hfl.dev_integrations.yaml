@@ -49,12 +49,8 @@ spec:
           spec:
             properties:
               credential:
-                description: Write-only API-key credential material for the integration.
-                  Stored encrypted and never returned on read.
                 properties:
                   apiKeyCredential:
-                    description: API-key credential material that can be rotated in
-                      place on update.
                     properties:
                       apiKeyValue:
                         maxLength: 4096
@@ -69,12 +65,8 @@ spec:
               integrationAttributes:
                 additionalProperties:
                   type: string
-                description: Type-specific configuration attributes (max 50 entries).
-                  EXTERNAL_AGENT requires 'catalogId'. On update, supplied attributes
-                  merge into the existing map; omitting a key does not remove it.
                 type: object
               integrationType:
-                description: The type of integration. Immutable after creation.
                 enum:
                 - AWS_CONFIG_SLREC
                 - AWS_INTEGRATION
@@ -85,8 +77,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The customer-supplied name of the integration. Unique
-                  per account.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -95,14 +85,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: IAM role ARN the integration assumes. Required for AWS_INTEGRATION
-                  (a valid, service-assumable IAM role ARN). Not used by AWS_CONFIG_SLREC
-                  or EXTERNAL_AGENT.
                 maxLength: 2048
                 minLength: 1
                 type: string
               tags:
-                description: Tags associated with the integration.
                 items:
                   properties:
                     key:
@@ -198,20 +184,14 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time at which the integration was created.
                 type: string
               integrationArn:
-                description: The ARN of the integration. arn:aws:cloudwatch:{region}:{account}:integration/{integrationId}.
                 type: string
               integrationId:
-                description: The service-generated unique identifier (UUID) of the
-                  integration.
                 type: string
               status:
-                description: Lifecycle status of the integration.
                 type: string
               updatedAt:
-                description: The time at which the integration was last updated.
                 type: string
             type: object
         required:

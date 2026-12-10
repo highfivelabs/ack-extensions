@@ -48,37 +48,28 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the legal hold.
                 type: string
                 x-kubernetes-validations:
                 - message: 'description is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               recoveryPointSelection:
-                description: The criteria to assign a set of resources, such as resource
-                  types or backup vaults.
                 properties:
                   dateRange:
-                    description: A date range for filtering recovery points.
                     properties:
                       fromDate:
-                        description: The beginning date, inclusive. ISO 8601 date-time.
                         type: string
                       toDate:
-                        description: The end date, inclusive. ISO 8601 date-time.
                         type: string
                     required:
                     - fromDate
                     - toDate
                     type: object
                   resourceIdentifiers:
-                    description: The resources included in the resource selection.
                     items:
                       type: string
                     type: array
                   vaultNames:
-                    description: The names of the vaults in which the selected recovery
-                      points are contained.
                     items:
                       type: string
                     type: array
@@ -89,14 +80,11 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: Optional tags to include.
                 items:
                   properties:
                     key:
-                      description: The key name of the tag.
                       type: string
                     value:
-                      description: The value for the tag.
                       type: string
                   required:
                   - key
@@ -104,7 +92,6 @@ spec:
                   type: object
                 type: array
               title:
-                description: The title of the legal hold.
                 type: string
                 x-kubernetes-validations:
                 - message: 'title is create-only (CloudFormation createOnlyProperties):
@@ -142,7 +129,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the legal hold.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -196,13 +182,10 @@ spec:
                   type: object
                 type: array
               creationDate:
-                description: The time when the legal hold was created.
                 type: string
               legalHoldId:
-                description: The ID of the legal hold.
                 type: string
               status:
-                description: The status of the legal hold.
                 type: string
             type: object
         required:

@@ -48,31 +48,24 @@ spec:
           spec:
             properties:
               clusterId:
-                description: The ID of the Cluster that the Node belongs to.
                 type: string
                 x-kubernetes-validations:
                 - message: 'clusterId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The user-specified name of the Node.
                 type: string
               nodeInterfaceMappings:
-                description: An array of interface mappings for the Node.
                 items:
-                  description: Node interface mapping.
                   properties:
                     logicalInterfaceName:
-                      description: The logical name for this interface.
                       type: string
                     networkInterfaceMode:
-                      description: The network interface mode.
                       enum:
                       - NAT
                       - BRIDGE
                       type: string
                     physicalInterfaceName:
-                      description: The physical interface name.
                       type: string
                   type: object
                 type: array
@@ -81,39 +74,27 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               role:
-                description: The role of the Node in the Cluster. ACTIVE means the
-                  Node is available for encoding. BACKUP means the Node is a redundant
-                  Node and might get used if an ACTIVE Node fails.
                 enum:
                 - BACKUP
                 - ACTIVE
                 type: string
               sdiSourceMappings:
-                description: An array of SDI source mappings.
                 items:
-                  description: SDI source mapping.
                   properties:
                     cardNumber:
-                      description: The card number.
                       type: integer
                     channelNumber:
-                      description: The channel number.
                       type: integer
                     sdiSource:
-                      description: The SDI source.
                       type: string
                   type: object
                 type: array
               tags:
-                description: A collection of key-value pairs.
                 items:
-                  description: A key-value pair to associate with the resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       type: string
                     value:
-                      description: The value for the tag.
                       type: string
                   required:
                   - key
@@ -147,12 +128,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the Node. It is automatically assigned when
-                  the Node is created.
                 type: string
               channelPlacementGroups:
-                description: An array of IDs. Each ID is one ChannelPlacementGroup
-                  that is associated with this Node.
                 items:
                   type: string
                 type: array
@@ -208,17 +185,12 @@ spec:
                   type: object
                 type: array
               connectionState:
-                description: The current connection state of the Node.
                 type: string
               id:
-                description: The unique ID of the Node. Unique in the Cluster. The
-                  ID is the resource-id portion of the ARN.
                 type: string
               instanceArn:
-                description: The ARN of the EC2 instance hosting the Node.
                 type: string
               state:
-                description: The current state of the Node.
                 type: string
             type: object
         required:

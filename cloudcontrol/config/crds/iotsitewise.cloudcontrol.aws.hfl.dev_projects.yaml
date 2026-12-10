@@ -48,30 +48,21 @@ spec:
           spec:
             properties:
               assetIds:
-                description: The IDs of the assets to be associated to the project.
                 items:
-                  description: The ID of the asset
                   type: string
                 type: array
               portalId:
-                description: The ID of the portal in which to create the project.
                 type: string
                 x-kubernetes-validations:
                 - message: 'portalId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               projectDescription:
-                description: A description for the project.
                 type: string
               projectName:
-                description: A friendly name for the project.
                 type: string
               tags:
-                description: A list of key-value pairs that contain metadata for the
-                  project.
                 items:
-                  description: To add or update tag, provide both key and value. To
-                    delete tag, provide only tag key to be deleted
                   properties:
                     key:
                       type: string
@@ -158,10 +149,8 @@ spec:
                   type: object
                 type: array
               projectArn:
-                description: The ARN of the project.
                 type: string
               projectId:
-                description: The ID of the project.
                 type: string
             type: object
         required:

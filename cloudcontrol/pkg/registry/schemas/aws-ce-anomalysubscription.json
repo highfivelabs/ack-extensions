@@ -1,140 +1,170 @@
 {
-  "typeName" : "AWS::CE::AnomalySubscription",
-  "description" : "AWS Cost Anomaly Detection leverages advanced Machine Learning technologies to identify anomalous spend and root causes, so you can quickly take action. Create subscription to be notified",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Arn" : {
-      "description" : "Subscription ARN",
-      "type" : "string",
-      "pattern" : "^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ResourceTags"
+  ],
+  "definitions": {
+    "Arn": {
+      "pattern": "^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$",
+      "type": "string"
     },
-    "Subscriber" : {
-      "type" : "object",
-      "properties" : {
-        "Address" : {
-          "type" : "string",
-          "pattern" : "(^[a-zA-Z0-9.!#$%&'*+=?^_‘{|}~-]+@[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+)+$)|(^arn:(aws[a-zA-Z-]*):sns:[a-zA-Z0-9-]+:[0-9]{12}:[a-zA-Z0-9_-]+(\\.fifo)?$)"
+    "ResourceTag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:).*$",
+          "type": "string"
         },
-        "Status" : {
-          "type" : "string",
-          "enum" : [ "CONFIRMED", "DECLINED" ]
-        },
-        "Type" : {
-          "type" : "string",
-          "enum" : [ "EMAIL", "SNS" ]
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Address", "Type" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "ResourceTag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name for the tag.",
-          "pattern" : "^(?!aws:).*$",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Subscriber": {
+      "additionalProperties": false,
+      "properties": {
+        "Address": {
+          "pattern": "(^[a-zA-Z0-9.!#$%&'*+=?^_‘{|}~-]+@[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+)+$)|(^arn:(aws[a-zA-Z-]*):sns:[a-zA-Z0-9-]+:[0-9]{12}:[a-zA-Z0-9_-]+(\\.fifo)?$)",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Status": {
+          "enum": [
+            "CONFIRMED",
+            "DECLINED"
+          ],
+          "type": "string"
+        },
+        "Type": {
+          "enum": [
+            "EMAIL",
+            "SNS"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ]
+      "required": [
+        "Address",
+        "Type"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "SubscriptionArn" : {
-      "$ref" : "#/definitions/Arn"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ce:CreateAnomalySubscription",
+        "ce:TagResource"
+      ]
     },
-    "SubscriptionName" : {
-      "description" : "The name of the subscription.",
-      "type" : "string",
-      "pattern" : "[\\S\\s]*",
-      "minLength" : 0,
-      "maxLength" : 1024
+    "delete": {
+      "permissions": [
+        "ce:DeleteAnomalySubscription"
+      ]
     },
-    "AccountId" : {
-      "description" : "The accountId",
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 1024
+    "list": {
+      "permissions": [
+        "ce:GetAnomalySubscriptions"
+      ]
     },
-    "MonitorArnList" : {
-      "description" : "A list of cost anomaly monitors.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Arn"
-      }
+    "read": {
+      "permissions": [
+        "ce:GetAnomalySubscriptions",
+        "ce:ListTagsForResource"
+      ]
     },
-    "Subscribers" : {
-      "description" : "A list of subscriber",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Subscriber"
-      }
+    "update": {
+      "permissions": [
+        "ce:UpdateAnomalySubscription"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/SubscriptionArn"
+  ],
+  "properties": {
+    "AccountId": {
+      "maxLength": 1024,
+      "minLength": 0,
+      "type": "string"
     },
-    "Threshold" : {
-      "description" : "The dollar value that triggers a notification if the threshold is exceeded. ",
-      "type" : "number",
-      "minimum" : 0
+    "Frequency": {
+      "enum": [
+        "DAILY",
+        "IMMEDIATE",
+        "WEEKLY"
+      ],
+      "type": "string"
     },
-    "ThresholdExpression" : {
-      "description" : "An Expression object in JSON String format used to specify the anomalies that you want to generate alerts for.",
-      "type" : "string"
-    },
-    "Frequency" : {
-      "description" : "The frequency at which anomaly reports are sent over email. ",
-      "type" : "string",
-      "enum" : [ "DAILY", "IMMEDIATE", "WEEKLY" ]
-    },
-    "ResourceTags" : {
-      "type" : "array",
-      "description" : "Tags to assign to subscription.",
-      "items" : {
-        "$ref" : "#/definitions/ResourceTag"
+    "MonitorArnList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Arn"
       },
-      "minItems" : 0,
-      "maxItems" : 200,
-      "insertionOrder" : false
+      "type": "array"
+    },
+    "ResourceTags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/ResourceTag"
+      },
+      "maxItems": 200,
+      "minItems": 0,
+      "type": "array"
+    },
+    "Subscribers": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Subscriber"
+      },
+      "type": "array"
+    },
+    "SubscriptionArn": {
+      "$ref": "#/definitions/Arn"
+    },
+    "SubscriptionName": {
+      "maxLength": 1024,
+      "minLength": 0,
+      "pattern": "[\\S\\s]*",
+      "type": "string"
+    },
+    "Threshold": {
+      "minimum": 0,
+      "type": "number"
+    },
+    "ThresholdExpression": {
+      "type": "string"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "MonitorArnList", "Subscribers", "Frequency", "SubscriptionName" ],
-  "createOnlyProperties" : [ "/properties/ResourceTags" ],
-  "readOnlyProperties" : [ "/properties/SubscriptionArn", "/properties/AccountId", "/properties/Subscribers/*/Status" ],
-  "primaryIdentifier" : [ "/properties/SubscriptionArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ce:CreateAnomalySubscription", "ce:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "ce:GetAnomalySubscriptions", "ce:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "ce:UpdateAnomalySubscription" ]
-    },
-    "delete" : {
-      "permissions" : [ "ce:DeleteAnomalySubscription" ]
-    },
-    "list" : {
-      "permissions" : [ "ce:GetAnomalySubscriptions" ]
-    }
+  "readOnlyProperties": [
+    "/properties/SubscriptionArn",
+    "/properties/AccountId",
+    "/properties/Subscribers/*/Status"
+  ],
+  "required": [
+    "MonitorArnList",
+    "Subscribers",
+    "Frequency",
+    "SubscriptionName"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ce:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/ResourceTags",
+    "tagUpdatable": false,
+    "taggable": true
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/ResourceTags",
-    "permissions" : [ "ce:ListTagsForResource" ]
-  }
+  "typeName": "AWS::CE::AnomalySubscription"
 }

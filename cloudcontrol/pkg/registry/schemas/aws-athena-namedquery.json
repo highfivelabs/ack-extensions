@@ -1,63 +1,77 @@
 {
-  "typeName" : "AWS::Athena::NamedQuery",
-  "description" : "Resource schema for AWS::Athena::NamedQuery",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-athena.git",
-  "properties" : {
-    "Name" : {
-      "description" : "The query name.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/Database",
+    "/properties/Description",
+    "/properties/QueryString",
+    "/properties/WorkGroup"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "athena:CreateNamedQuery"
+      ]
     },
-    "Database" : {
-      "description" : "The database to which the query belongs.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+    "delete": {
+      "permissions": [
+        "athena:DeleteNamedQuery"
+      ]
     },
-    "Description" : {
-      "description" : "The query description.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1024
+    "list": {
+      "permissions": [
+        "athena:ListNamedQueries"
+      ]
     },
-    "QueryString" : {
-      "description" : "The contents of the query with all query statements.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 262144
-    },
-    "WorkGroup" : {
-      "description" : "The name of the workgroup that contains the named query.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128
-    },
-    "NamedQueryId" : {
-      "description" : "The unique ID of the query.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "athena:GetNamedQuery"
+      ]
     }
   },
-  "required" : [ "Database", "QueryString" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "athena:CreateNamedQuery" ]
+  "primaryIdentifier": [
+    "/properties/NamedQueryId"
+  ],
+  "properties": {
+    "Database": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "athena:GetNamedQuery" ]
+    "Description": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "athena:ListNamedQueries" ]
+    "Name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "athena:DeleteNamedQuery" ]
+    "NamedQueryId": {
+      "type": "string"
+    },
+    "QueryString": {
+      "maxLength": 262144,
+      "minLength": 1,
+      "type": "string"
+    },
+    "WorkGroup": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
     }
   },
-  "readOnlyProperties" : [ "/properties/NamedQueryId" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/Database", "/properties/Description", "/properties/QueryString", "/properties/WorkGroup" ],
-  "primaryIdentifier" : [ "/properties/NamedQueryId" ],
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : false
-  }
+  "readOnlyProperties": [
+    "/properties/NamedQueryId"
+  ],
+  "required": [
+    "Database",
+    "QueryString"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-athena.git",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::Athena::NamedQuery"
 }

@@ -49,31 +49,20 @@ spec:
           spec:
             properties:
               guardrailIdentifier:
-                description: Identifier for the guardrail, could be the ID or the
-                  ARN
                 maxLength: 2048
                 minLength: 0
                 type: string
               guardrailVersion:
-                description: Numerical guardrail version (not DRAFT)
                 type: string
               modelEnforcement:
-                description: Model-specific information for the enforced guardrail
-                  configuration. If not present, the configuration is enforced on
-                  all models
                 properties:
                   excludedModels:
-                    description: Models to exclude from enforcement. If a model is
-                      in both lists, it is excluded
                     items:
-                      description: Model identifier to exclude
                       type: string
                     minItems: 0
                     type: array
                   includedModels:
-                    description: Models to enforce the guardrail on
                     items:
-                      description: Model identifier or ALL
                       type: string
                     minItems: 1
                     type: array
@@ -82,16 +71,13 @@ spec:
                 - includedModels
                 type: object
               selectiveContentGuarding:
-                description: Selective content guarding controls for enforced guardrails
                 properties:
                   messages:
-                    description: Selective guarding mode for user messages
                     enum:
                     - SELECTIVE
                     - COMPREHENSIVE
                     type: string
                   system:
-                    description: Selective guarding mode for system prompts
                     enum:
                     - SELECTIVE
                     - COMPREHENSIVE
@@ -169,28 +155,20 @@ spec:
                   type: object
                 type: array
               configId:
-                description: Unique ID for the account enforced configuration
                 type: string
               createdAt:
-                description: Timestamp when the configuration was created
                 type: string
               createdBy:
-                description: The ARN of the role used to create the configuration
                 type: string
               guardrailArn:
-                description: ARN representation for the guardrail
                 type: string
               guardrailId:
-                description: Unique ID for the guardrail
                 type: string
               owner:
-                description: Configuration owner type
                 type: string
               updatedAt:
-                description: Timestamp when the configuration was last updated
                 type: string
               updatedBy:
-                description: The ARN of the role used to update the configuration
                 type: string
             type: object
         required:

@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               resourceId:
-                description: The CloudformationProduct or Portfolio identifier.
                 type: string
                 x-kubernetes-validations:
                 - message: 'resourceId is create-only (CloudFormation createOnlyProperties):
@@ -76,7 +75,6 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               tagOptionId:
-                description: The TagOption identifier.
                 type: string
                 x-kubernetes-validations:
                 - message: 'tagOptionId is create-only (CloudFormation createOnlyProperties):

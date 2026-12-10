@@ -1,148 +1,173 @@
 {
-  "typeName" : "AWS::Personalize::Campaign",
-  "description" : "A deployment of a solution version that provides real-time recommendations.",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "description" : "A key-value pair to associate with a resource.",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalIdentifiers": [
+    [
+      "/properties/Name"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "CampaignConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "EnableMetadataWithRecommendations": {
+          "type": "boolean"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "ItemExplorationConfig": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-zA-Z0-9]+$": {
+              "maxLength": 1000,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "RankingInfluence": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^(POPULARITY|FRESHNESS)$": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "SyncWithLatestSolutionVersion": {
+          "type": "boolean"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CampaignConfig" : {
-      "type" : "object",
-      "description" : "The configuration details of a campaign.",
-      "properties" : {
-        "ItemExplorationConfig" : {
-          "type" : "object",
-          "description" : "Specifies the exploration configuration hyperparameters.",
-          "additionalProperties" : false,
-          "patternProperties" : {
-            "^[a-zA-Z0-9]+$" : {
-              "type" : "string",
-              "maxLength" : 1000
-            }
-          }
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "EnableMetadataWithRecommendations" : {
-          "type" : "boolean",
-          "description" : "Whether metadata with recommendations is enabled for the campaign."
-        },
-        "SyncWithLatestSolutionVersion" : {
-          "type" : "boolean",
-          "description" : "Whether the campaign automatically updates to use the latest solution version."
-        },
-        "RankingInfluence" : {
-          "type" : "object",
-          "description" : "A map of ranking influence values for POPULARITY and FRESHNESS.",
-          "additionalProperties" : false,
-          "patternProperties" : {
-            "^(POPULARITY|FRESHNESS)$" : {
-              "type" : "number",
-              "minimum" : 0,
-              "maximum" : 1
-            }
-          }
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the campaign.",
-      "minLength" : 1,
-      "maxLength" : 63,
-      "pattern" : "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "personalize:CreateCampaign",
+        "personalize:DescribeCampaign",
+        "personalize:TagResource",
+        "personalize:ListTagsForResource"
+      ]
     },
-    "SolutionVersionArn" : {
-      "type" : "string",
-      "description" : "The ARN of the solution version to deploy.",
-      "maxLength" : 256,
-      "pattern" : "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+    "delete": {
+      "permissions": [
+        "personalize:DeleteCampaign",
+        "personalize:DescribeCampaign"
+      ]
     },
-    "MinProvisionedTPS" : {
-      "type" : "integer",
-      "description" : "Specifies the requested minimum provisioned transactions per second.",
-      "minimum" : 1
+    "list": {
+      "permissions": [
+        "personalize:ListCampaigns"
+      ]
     },
-    "CampaignConfig" : {
-      "$ref" : "#/definitions/CampaignConfig"
+    "read": {
+      "permissions": [
+        "personalize:DescribeCampaign",
+        "personalize:ListTagsForResource"
+      ]
     },
-    "CampaignArn" : {
-      "type" : "string",
-      "description" : "The ARN of the campaign.",
-      "maxLength" : 256,
-      "pattern" : "arn:([a-z\\d-]+):personalize:.*:.*:.+"
-    },
-    "Status" : {
-      "type" : "string",
-      "description" : "The status of the campaign.",
-      "maxLength" : 256
-    },
-    "CreationDateTime" : {
-      "type" : "string",
-      "description" : "The time at which the campaign was created.",
-      "format" : "date-time"
-    },
-    "LastUpdatedDateTime" : {
-      "type" : "string",
-      "description" : "The time at which the campaign was last updated.",
-      "format" : "date-time"
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Tags to associate with the campaign.",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "personalize:UpdateCampaign",
+        "personalize:DescribeCampaign",
+        "personalize:TagResource",
+        "personalize:UntagResource",
+        "personalize:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name", "SolutionVersionArn" ],
-  "readOnlyProperties" : [ "/properties/CampaignArn", "/properties/Status", "/properties/CreationDateTime", "/properties/LastUpdatedDateTime" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "primaryIdentifier" : [ "/properties/CampaignArn" ],
-  "additionalIdentifiers" : [ [ "/properties/Name" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "personalize:TagResource", "personalize:UntagResource", "personalize:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "personalize:CreateCampaign", "personalize:DescribeCampaign", "personalize:TagResource", "personalize:ListTagsForResource" ]
+  "primaryIdentifier": [
+    "/properties/CampaignArn"
+  ],
+  "properties": {
+    "CampaignArn": {
+      "maxLength": 256,
+      "pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "personalize:DescribeCampaign", "personalize:ListTagsForResource" ]
+    "CampaignConfig": {
+      "$ref": "#/definitions/CampaignConfig"
     },
-    "update" : {
-      "permissions" : [ "personalize:UpdateCampaign", "personalize:DescribeCampaign", "personalize:TagResource", "personalize:UntagResource", "personalize:ListTagsForResource" ]
+    "CreationDateTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "personalize:DeleteCampaign", "personalize:DescribeCampaign" ]
+    "LastUpdatedDateTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "personalize:ListCampaigns" ]
+    "MinProvisionedTPS": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Name": {
+      "maxLength": 63,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*$",
+      "type": "string"
+    },
+    "SolutionVersionArn": {
+      "maxLength": 256,
+      "pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+",
+      "type": "string"
+    },
+    "Status": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/CampaignArn",
+    "/properties/Status",
+    "/properties/CreationDateTime",
+    "/properties/LastUpdatedDateTime"
+  ],
+  "required": [
+    "Name",
+    "SolutionVersionArn"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "personalize:TagResource",
+      "personalize:UntagResource",
+      "personalize:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Personalize::Campaign"
 }

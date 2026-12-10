@@ -49,14 +49,11 @@ spec:
           spec:
             properties:
               datasetArns:
-                description: An array of Amazon Resource Names (ARNs) of the datasets
-                  that you want to include in the dataset group.
                 items:
                   maxLength: 256
                   type: string
                 type: array
               datasetGroupName:
-                description: A name for the dataset group.
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -65,9 +62,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               domain:
-                description: The domain associated with the dataset group. When you
-                  add a dataset to a dataset group, this value and the value specified
-                  for the Domain parameter of the CreateDataset operation must match.
                 enum:
                 - RETAIL
                 - CUSTOM
@@ -78,25 +72,13 @@ spec:
                 - METRICS
                 type: string
               tags:
-                description: The tags of Application Insights application.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -183,8 +165,6 @@ spec:
                   type: object
                 type: array
               datasetGroupArn:
-                description: The Amazon Resource Name (ARN) of the dataset group to
-                  delete.
                 type: string
             type: object
         required:

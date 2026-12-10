@@ -49,17 +49,14 @@ spec:
           spec:
             properties:
               destinationName:
-                description: Destination Name for import task
                 maxLength: 128
                 type: string
               sidewalk:
-                description: sidewalk contain file for created device and role
                 properties:
                   deviceCreationFile:
                     maxLength: 1024
                     type: string
                   role:
-                    description: sidewalk role
                     maxLength: 2048
                     type: string
                   sidewalkManufacturingSn:
@@ -67,25 +64,13 @@ spec:
                     type: string
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -115,8 +100,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Arn for Wireless Device Import Task, Returned upon successful
-                  start.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -170,29 +153,20 @@ spec:
                   type: object
                 type: array
               creationDate:
-                description: CreationDate for import task
                 type: string
               failedImportedDevicesCount:
-                description: Failed Imported Devices Count
                 type: integer
               id:
-                description: Id for Wireless Device Import Task, Returned upon successful
-                  start.
                 type: string
               initializedImportedDevicesCount:
-                description: Initialized Imported Devices Count
                 type: integer
               onboardedImportedDevicesCount:
-                description: Onboarded Imported Devices Count
                 type: integer
               pendingImportedDevicesCount:
-                description: Pending Imported Devices Count
                 type: integer
               status:
-                description: Status for import task
                 type: string
               statusReason:
-                description: StatusReason for import task
                 type: string
             type: object
         required:

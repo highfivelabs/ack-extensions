@@ -13,9 +13,6 @@ import (
 // account has one alias: a new one replaces the old, so one object per
 // account.
 type AccountAliasSpec struct {
-	// The alias: 3 to 63 lowercase letters, digits and hyphens, not
-	// starting or ending with a hyphen. IAM also refuses two hyphens in a
-	// row, which this pattern cannot say. Immutable.
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:Pattern=`^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
@@ -30,7 +27,6 @@ type AccountAliasStatus struct {
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
 }
 
-// AccountAlias is the Schema for the AccountAliases API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hflaccountalias

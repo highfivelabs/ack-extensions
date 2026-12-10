@@ -1,120 +1,158 @@
 {
-  "typeName" : "AWS::SES::MailManagerRelay",
-  "description" : "Definition of AWS::SES::MailManagerRelay Resource Type",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ses-mailmanager",
-  "definitions" : {
-    "NoAuthentication" : {
-      "type" : "object",
-      "additionalProperties" : false
+  "additionalProperties": false,
+  "definitions": {
+    "NoAuthentication": {
+      "additionalProperties": false,
+      "type": "object"
     },
-    "RelayAuthentication" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "SecretArn",
-        "properties" : {
-          "SecretArn" : {
-            "type" : "string",
-            "pattern" : "^arn:(aws|aws-cn|aws-us-gov|aws-eusc):secretsmanager:[a-z0-9-]+:\\d{12}:secret:[a-zA-Z0-9/_+=,.@-]+$"
-          }
+    "RelayAuthentication": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "SecretArn": {
+              "pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-eusc):secretsmanager:[a-z0-9-]+:\\d{12}:secret:[a-zA-Z0-9/_+=,.@-]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "SecretArn"
+          ],
+          "type": "object"
         },
-        "required" : [ "SecretArn" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "NoAuthentication",
-        "properties" : {
-          "NoAuthentication" : {
-            "$ref" : "#/definitions/NoAuthentication"
-          }
-        },
-        "required" : [ "NoAuthentication" ],
-        "additionalProperties" : false
-      } ]
+        {
+          "additionalProperties": false,
+          "properties": {
+            "NoAuthentication": {
+              "$ref": "#/definitions/NoAuthentication"
+            }
+          },
+          "required": [
+            "NoAuthentication"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ses:TagResource", "ses:UntagResource" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ses:TagResource",
+        "ses:ListTagsForResource",
+        "ses:GetRelay",
+        "ses:CreateRelay"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "ses:GetRelay",
+        "ses:DeleteRelay"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "ses:ListRelays"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "ses:ListTagsForResource",
+        "ses:GetRelay"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "ses:TagResource",
+        "ses:UntagResource",
+        "ses:ListTagsForResource",
+        "ses:GetRelay",
+        "ses:UpdateRelay"
+      ]
+    }
   },
-  "properties" : {
-    "Authentication" : {
-      "$ref" : "#/definitions/RelayAuthentication"
+  "primaryIdentifier": [
+    "/properties/RelayId"
+  ],
+  "properties": {
+    "Authentication": {
+      "$ref": "#/definitions/RelayAuthentication"
     },
-    "RelayArn" : {
-      "type" : "string"
+    "RelayArn": {
+      "type": "string"
     },
-    "RelayId" : {
-      "type" : "string",
-      "maxLength" : 100,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9-]+$"
+    "RelayId": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9-]+$",
+      "type": "string"
     },
-    "RelayName" : {
-      "type" : "string",
-      "maxLength" : 100,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9-_]+$"
+    "RelayName": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9-_]+$",
+      "type": "string"
     },
-    "ServerName" : {
-      "type" : "string",
-      "maxLength" : 100,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9-\\.]+$"
+    "ServerName": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9-\\.]+$",
+      "type": "string"
     },
-    "ServerPort" : {
-      "type" : "number",
-      "maximum" : 65535,
-      "minimum" : 1
+    "ServerPort": {
+      "maximum": 65535,
+      "minimum": 1,
+      "type": "number"
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "maxItems" : 200,
-      "minItems" : 0
+      "maxItems": 200,
+      "minItems": 0,
+      "type": "array"
     }
   },
-  "required" : [ "Authentication", "ServerName", "ServerPort" ],
-  "readOnlyProperties" : [ "/properties/RelayArn", "/properties/RelayId" ],
-  "primaryIdentifier" : [ "/properties/RelayId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ses:TagResource", "ses:ListTagsForResource", "ses:GetRelay", "ses:CreateRelay" ]
-    },
-    "read" : {
-      "permissions" : [ "ses:ListTagsForResource", "ses:GetRelay" ]
-    },
-    "update" : {
-      "permissions" : [ "ses:TagResource", "ses:UntagResource", "ses:ListTagsForResource", "ses:GetRelay", "ses:UpdateRelay" ]
-    },
-    "delete" : {
-      "permissions" : [ "ses:GetRelay", "ses:DeleteRelay" ]
-    },
-    "list" : {
-      "permissions" : [ "ses:ListRelays" ]
-    }
+  "readOnlyProperties": [
+    "/properties/RelayArn",
+    "/properties/RelayId"
+  ],
+  "required": [
+    "Authentication",
+    "ServerName",
+    "ServerPort"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ses-mailmanager",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ses:TagResource",
+      "ses:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "additionalProperties" : false
+  "typeName": "AWS::SES::MailManagerRelay"
 }

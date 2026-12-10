@@ -48,31 +48,20 @@ spec:
           spec:
             properties:
               description:
-                description: A human-readable description of the alias.
                 maxLength: 1024
                 minLength: 1
                 type: string
               name:
-                description: A descriptive label that is associated with an alias.
-                  Alias names do not need to be unique.
                 maxLength: 1024
                 minLength: 1
                 type: string
               routingStrategy:
                 properties:
                   fleetId:
-                    description: A unique identifier for a fleet that the alias points
-                      to. If you specify SIMPLE for the Type property, you must specify
-                      this property.
                     type: string
                   message:
-                    description: The message text to be used with a terminal routing
-                      strategy. If you specify TERMINAL for the Type property, you
-                      must specify this property.
                     type: string
                   type:
-                    description: Simple routing strategy. The alias resolves to one
-                      specific fleet. Use this type when routing to active fleets.
                     enum:
                     - SIMPLE
                     - TERMINAL
@@ -81,19 +70,13 @@ spec:
                 - type
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -124,13 +107,8 @@ spec:
                 - region
                 type: object
               aliasArn:
-                description: The Amazon Resource Name (ARN) that is assigned to a
-                  Amazon GameLift Alias resource and uniquely identifies it. ARNs
-                  are unique across all Regions. In a GameLift Alias ARN, the resource
-                  ID matches the AliasId value.
                 type: string
               aliasId:
-                description: Unique alias ID
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

@@ -48,19 +48,15 @@ spec:
           spec:
             properties:
               contactListName:
-                description: The name of the contact list.
                 type: string
                 x-kubernetes-validations:
                 - message: 'contactListName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: The description of the contact list.
                 maxLength: 500
                 type: string
               tags:
-                description: The tags (keys and values) associated with the contact
-                  list.
                 items:
                   properties:
                     key:
@@ -79,23 +75,19 @@ spec:
                 minItems: 0
                 type: array
               topics:
-                description: The topics associated with the contact list.
                 items:
                   properties:
                     defaultSubscriptionStatus:
                       type: string
                     description:
-                      description: The description of the topic.
                       maxLength: 500
                       minLength: 0
                       type: string
                     displayName:
-                      description: The display name of the topic.
                       maxLength: 128
                       minLength: 0
                       type: string
                     topicName:
-                      description: The name of the topic.
                       type: string
                   required:
                   - defaultSubscriptionStatus

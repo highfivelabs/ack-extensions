@@ -49,22 +49,14 @@ spec:
           spec:
             properties:
               schema:
-                description: Identifier for the schema where the schema version will
-                  be created.
                 properties:
                   registryName:
-                    description: Name of the registry to identify where the Schema
-                      is located.
                     maxLength: 255
                     minLength: 1
                     type: string
                   schemaArn:
-                    description: Amazon Resource Name for the Schema. This attribute
-                      can be used to uniquely represent the Schema.
                     type: string
                   schemaName:
-                    description: Name of the schema. This parameter requires RegistryName
-                      to be provided.
                     maxLength: 255
                     minLength: 1
                     type: string
@@ -74,7 +66,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               schemaDefinition:
-                description: Complete definition of the schema in plain-text.
                 maxLength: 170000
                 minLength: 1
                 type: string
@@ -161,8 +152,6 @@ spec:
                   type: object
                 type: array
               versionId:
-                description: Represents the version ID associated with the schema
-                  version.
                 type: string
             type: object
         required:

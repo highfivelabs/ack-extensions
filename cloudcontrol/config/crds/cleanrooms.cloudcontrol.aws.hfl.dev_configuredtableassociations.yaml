@@ -155,8 +155,6 @@ spec:
                 minLength: 32
                 type: string
               tags:
-                description: An arbitrary set of tags (key-value pairs) for this cleanrooms
-                  collaboration.
                 items:
                   properties:
                     key:

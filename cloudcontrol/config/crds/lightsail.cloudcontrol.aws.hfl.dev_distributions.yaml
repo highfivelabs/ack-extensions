@@ -49,170 +49,94 @@ spec:
           spec:
             properties:
               bundleId:
-                description: The bundle ID to use for the distribution.
                 type: string
               cacheBehaviorSettings:
-                description: Describes the cache settings of an Amazon Lightsail content
-                  delivery network (CDN) distribution.
                 properties:
                   allowedHTTPMethods:
-                    description: The HTTP methods that are processed and forwarded
-                      to the distribution's origin.
                     type: string
                   cachedHTTPMethods:
-                    description: The HTTP method responses that are cached by your
-                      distribution.
                     type: string
                   defaultTTL:
-                    description: The default amount of time that objects stay in the
-                      distribution's cache before the distribution forwards another
-                      request to the origin to determine whether the content has been
-                      updated.
                     type: integer
                   forwardedCookies:
-                    description: Describes whether an Amazon Lightsail content delivery
-                      network (CDN) distribution forwards cookies to the origin and,
-                      if so, which ones.
                     properties:
                       cookiesAllowList:
-                        description: The specific cookies to forward to your distribution's
-                          origin.
                         items:
                           type: string
                         type: array
                       option:
-                        description: 'Specifies which cookies to forward to the distribution''s
-                          origin for a cache behavior: all, none, or allow-list to
-                          forward only the cookies specified in the cookiesAllowList
-                          parameter.'
                         type: string
                     type: object
                   forwardedHeaders:
-                    description: Describes the request headers that a Lightsail distribution
-                      bases caching on.
                     properties:
                       headersAllowList:
-                        description: The specific headers to forward to your distribution's
-                          origin.
                         items:
                           type: string
                         type: array
                       option:
-                        description: The headers that you want your distribution to
-                          forward to your origin and base caching on.
                         type: string
                     type: object
                   forwardedQueryStrings:
-                    description: Describes the query string parameters that an Amazon
-                      Lightsail content delivery network (CDN) distribution to bases
-                      caching on.
                     properties:
                       option:
-                        description: Indicates whether the distribution forwards and
-                          caches based on query strings.
                         type: boolean
                       queryStringsAllowList:
-                        description: The specific query strings that the distribution
-                          forwards to the origin.
                         items:
                           type: string
                         type: array
                     type: object
                   maximumTTL:
-                    description: The maximum amount of time that objects stay in the
-                      distribution's cache before the distribution forwards another
-                      request to the origin to determine whether the object has been
-                      updated.
                     type: integer
                   minimumTTL:
-                    description: The minimum amount of time that objects stay in the
-                      distribution's cache before the distribution forwards another
-                      request to the origin to determine whether the object has been
-                      updated.
                     type: integer
                 type: object
               cacheBehaviors:
-                description: An array of objects that describe the per-path cache
-                  behavior for the distribution.
                 items:
-                  description: Describes the per-path cache behavior of an Amazon
-                    Lightsail content delivery network (CDN) distribution.
                   properties:
                     behavior:
-                      description: The cache behavior for the specified path.
                       type: string
                     path:
-                      description: The path to a directory or file to cached, or not
-                        cache. Use an asterisk symbol to specify wildcard directories
-                        (path/to/assets/*), and file types (*.html, *jpg, *js). Directories
-                        and file paths are case-sensitive.
                       type: string
                   type: object
                 type: array
               certificateName:
-                description: The certificate attached to the Distribution.
                 type: string
               defaultCacheBehavior:
-                description: Describes the default cache behavior of an Amazon Lightsail
-                  content delivery network (CDN) distribution.
                 properties:
                   behavior:
-                    description: The cache behavior of the distribution.
                     type: string
                 type: object
               distributionName:
-                description: The name for the distribution.
                 type: string
                 x-kubernetes-validations:
                 - message: 'distributionName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               ipAddressType:
-                description: The IP address type for the distribution.
                 type: string
                 x-kubernetes-validations:
                 - message: 'ipAddressType is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               isEnabled:
-                description: Indicates whether the distribution is enabled.
                 type: boolean
               origin:
-                description: Describes the origin resource of an Amazon Lightsail
-                  content delivery network (CDN) distribution.
                 properties:
                   name:
-                    description: The name of the origin resource.
                     type: string
                   protocolPolicy:
-                    description: The protocol that your Amazon Lightsail distribution
-                      uses when establishing a connection with your origin to pull
-                      content.
                     type: string
                   regionName:
-                    description: The AWS Region name of the origin resource.
                     type: string
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -236,9 +160,6 @@ spec:
           status:
             properties:
               ableToUpdateBundle:
-                description: Indicates whether the bundle that is currently applied
-                  to your distribution, specified using the distributionName parameter,
-                  can be changed to another bundle.
                 type: boolean
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and
@@ -308,7 +229,6 @@ spec:
               distributionArn:
                 type: string
               status:
-                description: The status of the distribution.
                 type: string
             type: object
         required:

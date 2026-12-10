@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               name:
-                description: A unique identifier for the matchmaking rule set.
                 maxLength: 128
                 type: string
                 x-kubernetes-validations:
@@ -57,8 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               ruleSetBody:
-                description: A collection of matchmaking rules, formatted as a JSON
-                  string.
                 maxLength: 65535
                 minLength: 1
                 type: string
@@ -67,19 +64,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag. You can specify a value
-                        that is 1 to 256 Unicode characters in length.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -118,9 +109,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) that is assigned to a
-                  Amazon GameLift matchmaking rule set resource and uniquely identifies
-                  it.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -174,8 +162,6 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: A time stamp indicating when this data object was created.
-                  Format is a number expressed in Unix time as milliseconds.
                 type: string
             type: object
         required:

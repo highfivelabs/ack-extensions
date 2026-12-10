@@ -1,156 +1,213 @@
 {
-  "typeName" : "AWS::Route53GlobalResolver::FirewallRule",
-  "description" : "Resource schema for AWS::Route53GlobalResolver::FirewallRule",
-  "primaryIdentifier" : [ "/properties/FirewallRuleId" ],
-  "readOnlyProperties" : [ "/properties/FirewallRuleId", "/properties/CreatedAt", "/properties/UpdatedAt", "/properties/Status", "/properties/QueryType" ],
-  "createOnlyProperties" : [ "/properties/DnsViewId", "/properties/ClientToken", "/properties/FirewallDomainListId", "/properties/QType" ],
-  "writeOnlyProperties" : [ "/properties/ClientToken", "/properties/QType" ],
-  "required" : [ "Action", "Name", "DnsViewId" ],
-  "additionalProperties" : false,
-  "definitions" : {
-    "FirewallRuleAction" : {
-      "type" : "string",
-      "enum" : [ "ALLOW", "ALERT", "BLOCK" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/DnsViewId",
+    "/properties/ClientToken",
+    "/properties/FirewallDomainListId",
+    "/properties/QType"
+  ],
+  "definitions": {
+    "BlockOverrideDnsQueryType": {
+      "enum": [
+        "CNAME"
+      ],
+      "type": "string"
     },
-    "FirewallBlockResponse" : {
-      "type" : "string",
-      "enum" : [ "NODATA", "NXDOMAIN", "OVERRIDE" ]
+    "CRResourceStatus": {
+      "enum": [
+        "CREATING",
+        "OPERATIONAL",
+        "UPDATING",
+        "DELETING"
+      ],
+      "type": "string"
     },
-    "BlockOverrideDnsQueryType" : {
-      "type" : "string",
-      "enum" : [ "CNAME" ]
+    "ConfidenceThreshold": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "type": "string"
     },
-    "ConfidenceThreshold" : {
-      "type" : "string",
-      "enum" : [ "LOW", "MEDIUM", "HIGH" ]
+    "DnsAdvancedProtection": {
+      "enum": [
+        "DGA",
+        "DNS_TUNNELING",
+        "DICTIONARY_DGA"
+      ],
+      "type": "string"
     },
-    "DnsAdvancedProtection" : {
-      "type" : "string",
-      "enum" : [ "DGA", "DNS_TUNNELING", "DICTIONARY_DGA" ]
+    "Domain": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "\\*?[-a-zA-Z0-9.]+",
+      "type": "string"
     },
-    "ResourceName" : {
-      "type" : "string",
-      "maxLength" : 64,
-      "minLength" : 1,
-      "pattern" : "(?!^[0-9]+$)([a-zA-Z0-9-_' ']+)"
+    "FirewallBlockResponse": {
+      "enum": [
+        "NODATA",
+        "NXDOMAIN",
+        "OVERRIDE"
+      ],
+      "type": "string"
     },
-    "ResourceDescription" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 1
+    "FirewallRuleAction": {
+      "enum": [
+        "ALLOW",
+        "ALERT",
+        "BLOCK"
+      ],
+      "type": "string"
     },
-    "Domain" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 1,
-      "pattern" : "\\*?[-a-zA-Z0-9.]+"
+    "ResourceDescription": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
     },
-    "CRResourceStatus" : {
-      "type" : "string",
-      "enum" : [ "CREATING", "OPERATIONAL", "UPDATING", "DELETING" ]
+    "ResourceName": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "(?!^[0-9]+$)([a-zA-Z0-9-_' ']+)",
+      "type": "string"
     }
   },
-  "properties" : {
-    "FirewallRuleId" : {
-      "type" : "string",
-      "maxLength" : 64,
-      "minLength" : 1
+  "handlers": {
+    "create": {
+      "permissions": [
+        "route53globalresolver:CreateFirewallRule",
+        "route53globalresolver:GetFirewallRule"
+      ]
     },
-    "Name" : {
-      "$ref" : "#/definitions/ResourceName"
+    "delete": {
+      "permissions": [
+        "route53globalresolver:DeleteFirewallRule",
+        "route53globalresolver:GetFirewallRule"
+      ]
     },
-    "Description" : {
-      "$ref" : "#/definitions/ResourceDescription"
-    },
-    "Action" : {
-      "$ref" : "#/definitions/FirewallRuleAction"
-    },
-    "BlockResponse" : {
-      "$ref" : "#/definitions/FirewallBlockResponse"
-    },
-    "BlockOverrideDnsType" : {
-      "$ref" : "#/definitions/BlockOverrideDnsQueryType"
-    },
-    "BlockOverrideDomain" : {
-      "$ref" : "#/definitions/Domain"
-    },
-    "BlockOverrideTtl" : {
-      "type" : "integer",
-      "minimum" : 0,
-      "maximum" : 604800
-    },
-    "ConfidenceThreshold" : {
-      "$ref" : "#/definitions/ConfidenceThreshold"
-    },
-    "DnsAdvancedProtection" : {
-      "$ref" : "#/definitions/DnsAdvancedProtection"
-    },
-    "FirewallDomainListId" : {
-      "type" : "string",
-      "maxLength" : 64,
-      "minLength" : 1
-    },
-    "Priority" : {
-      "type" : "integer",
-      "minimum" : 1,
-      "maximum" : 10000
-    },
-    "DnsViewId" : {
-      "type" : "string",
-      "maxLength" : 64,
-      "minLength" : 1
-    },
-    "QType" : {
-      "type" : "string",
-      "maxLength" : 16,
-      "minLength" : 0
-    },
-    "QueryType" : {
-      "type" : "string",
-      "maxLength" : 16,
-      "minLength" : 0
-    },
-    "Status" : {
-      "$ref" : "#/definitions/CRResourceStatus"
-    },
-    "CreatedAt" : {
-      "type" : "string"
-    },
-    "UpdatedAt" : {
-      "type" : "string"
-    },
-    "ClientToken" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 1
-    }
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "route53globalresolver:CreateFirewallRule", "route53globalresolver:GetFirewallRule" ]
-    },
-    "read" : {
-      "permissions" : [ "route53globalresolver:GetFirewallRule" ]
-    },
-    "update" : {
-      "permissions" : [ "route53globalresolver:UpdateFirewallRule", "route53globalresolver:GetFirewallRule" ]
-    },
-    "delete" : {
-      "permissions" : [ "route53globalresolver:DeleteFirewallRule", "route53globalresolver:GetFirewallRule" ]
-    },
-    "list" : {
-      "permissions" : [ "route53globalresolver:ListFirewallRules" ],
-      "handlerSchema" : {
-        "properties" : {
-          "DnsViewId" : {
-            "$ref" : "resource-schema.json#/properties/DnsViewId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "DnsViewId": {
+            "$ref": "resource-schema.json#/properties/DnsViewId"
           }
         },
-        "required" : [ "DnsViewId" ]
-      }
+        "required": [
+          "DnsViewId"
+        ]
+      },
+      "permissions": [
+        "route53globalresolver:ListFirewallRules"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "route53globalresolver:GetFirewallRule"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "route53globalresolver:UpdateFirewallRule",
+        "route53globalresolver:GetFirewallRule"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : false
-  }
+  "primaryIdentifier": [
+    "/properties/FirewallRuleId"
+  ],
+  "properties": {
+    "Action": {
+      "$ref": "#/definitions/FirewallRuleAction"
+    },
+    "BlockOverrideDnsType": {
+      "$ref": "#/definitions/BlockOverrideDnsQueryType"
+    },
+    "BlockOverrideDomain": {
+      "$ref": "#/definitions/Domain"
+    },
+    "BlockOverrideTtl": {
+      "maximum": 604800,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "BlockResponse": {
+      "$ref": "#/definitions/FirewallBlockResponse"
+    },
+    "ClientToken": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ConfidenceThreshold": {
+      "$ref": "#/definitions/ConfidenceThreshold"
+    },
+    "CreatedAt": {
+      "type": "string"
+    },
+    "Description": {
+      "$ref": "#/definitions/ResourceDescription"
+    },
+    "DnsAdvancedProtection": {
+      "$ref": "#/definitions/DnsAdvancedProtection"
+    },
+    "DnsViewId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
+    },
+    "FirewallDomainListId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
+    },
+    "FirewallRuleId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Name": {
+      "$ref": "#/definitions/ResourceName"
+    },
+    "Priority": {
+      "maximum": 10000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "QType": {
+      "maxLength": 16,
+      "minLength": 0,
+      "type": "string"
+    },
+    "QueryType": {
+      "maxLength": 16,
+      "minLength": 0,
+      "type": "string"
+    },
+    "Status": {
+      "$ref": "#/definitions/CRResourceStatus"
+    },
+    "UpdatedAt": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/FirewallRuleId",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt",
+    "/properties/Status",
+    "/properties/QueryType"
+  ],
+  "required": [
+    "Action",
+    "Name",
+    "DnsViewId"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::Route53GlobalResolver::FirewallRule",
+  "writeOnlyProperties": [
+    "/properties/ClientToken",
+    "/properties/QType"
+  ]
 }

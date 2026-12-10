@@ -57,8 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: <p>Enter any descriptive text that helps you to identify
-                  the channel group.</p>
                 maxLength: 1024
                 minLength: 0
                 type: string
@@ -95,8 +93,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: <p>The Amazon Resource Name (ARN) associated with the
-                  resource.</p>
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -150,15 +146,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: <p>The date and time the channel group was created.</p>
                 type: string
               egressDomain:
-                description: <p>The output domain where the source stream should be
-                  sent. Integrate the domain with a downstream CDN (such as Amazon
-                  CloudFront) or playback device.</p>
                 type: string
               modifiedAt:
-                description: <p>The date and time the channel group was modified.</p>
                 type: string
             type: object
         required:

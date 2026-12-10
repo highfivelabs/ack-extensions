@@ -49,17 +49,14 @@ spec:
           spec:
             properties:
               acceptLanguage:
-                description: The language code.
                 type: string
               accountId:
-                description: The AWS account ID.
                 type: string
                 x-kubernetes-validations:
                 - message: 'accountId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               portfolioId:
-                description: The portfolio identifier.
                 type: string
                 x-kubernetes-validations:
                 - message: 'portfolioId is create-only (CloudFormation createOnlyProperties):
@@ -86,8 +83,6 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               shareTagOptions:
-                description: Enables or disables TagOptions sharing when creating
-                  the portfolio share.
                 type: boolean
             required:
             - accountId

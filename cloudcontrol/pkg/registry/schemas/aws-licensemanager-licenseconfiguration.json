@@ -1,172 +1,203 @@
 {
-  "typeName" : "AWS::LicenseManager::LicenseConfiguration",
-  "description" : "Resource schema for AWS::LicenseManager::LicenseConfiguration. A license configuration is an abstraction of a customer license agreement that can be consumed and enforced by License Manager.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalIdentifiers": [
+    [
+      "/properties/LicenseConfigurationId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/LicenseCountingType",
+    "/properties/LicenseRules"
+  ],
+  "definitions": {
+    "ProductInformation": {
+      "additionalProperties": false,
+      "properties": {
+        "ProductInformationFilterList": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/ProductInformationFilter"
+          },
+          "type": "array"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "ResourceType": {
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "ResourceType",
+        "ProductInformationFilterList"
+      ],
+      "type": "object"
     },
-    "ProductInformationFilter" : {
-      "description" : "Describes a product information filter.",
-      "type" : "object",
-      "properties" : {
-        "ProductInformationFilterName" : {
-          "description" : "Filter name.",
-          "type" : "string"
+    "ProductInformationFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "ProductInformationFilterComparator": {
+          "type": "string"
         },
-        "ProductInformationFilterValue" : {
-          "description" : "Filter value.",
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string"
-          }
+        "ProductInformationFilterName": {
+          "type": "string"
         },
-        "ProductInformationFilterComparator" : {
-          "description" : "Logical operator.",
-          "type" : "string"
+        "ProductInformationFilterValue": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "ProductInformationFilterName", "ProductInformationFilterComparator" ],
-      "additionalProperties" : false
+      "required": [
+        "ProductInformationFilterName",
+        "ProductInformationFilterComparator"
+      ],
+      "type": "object"
     },
-    "ProductInformation" : {
-      "description" : "Describes product information for a license configuration.",
-      "type" : "object",
-      "properties" : {
-        "ResourceType" : {
-          "description" : "Resource type. The possible values are SSM_MANAGED | RDS.",
-          "type" : "string"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "ProductInformationFilterList" : {
-          "description" : "A product information filter list.",
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/ProductInformationFilter"
-          }
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "ResourceType", "ProductInformationFilterList" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "LicenseConfigurationId" : {
-      "description" : "Unique ID of the license configuration.",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "license-manager:CreateLicenseConfiguration",
+        "license-manager:TagResource"
+      ]
     },
-    "LicenseConfigurationArn" : {
-      "description" : "Amazon Resource Name (ARN) of the license configuration.",
-      "type" : "string",
-      "maxLength" : 2048
+    "delete": {
+      "permissions": [
+        "license-manager:DeleteLicenseConfiguration",
+        "license-manager:GetLicenseConfiguration",
+        "license-manager:ListTagsForResource"
+      ]
     },
-    "Name" : {
-      "description" : "Name of the license configuration.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "license-manager:ListLicenseConfigurations"
+      ]
     },
-    "Description" : {
-      "description" : "Description of the license configuration.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "license-manager:GetLicenseConfiguration",
+        "license-manager:ListTagsForResource"
+      ]
     },
-    "LicenseCountingType" : {
-      "description" : "Dimension used to track the license inventory.",
-      "type" : "string",
-      "enum" : [ "vCPU", "Instance", "Core", "Socket" ]
-    },
-    "LicenseCount" : {
-      "description" : "Number of licenses managed by the license configuration.",
-      "type" : "integer"
-    },
-    "LicenseCountHardLimit" : {
-      "description" : "Indicates whether hard or soft license enforcement is used. Exceeding a hard limit blocks the launch of new instances.",
-      "type" : "boolean"
-    },
-    "LicenseRules" : {
-      "description" : "License rules. The syntax is #name=value (for example, #allowedTenancy=EC2-DedicatedHost).",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "LicenseExpiry" : {
-      "description" : "License configuration expiry as an epoch timestamp (seconds since 1970-01-01T00:00:00Z).",
-      "type" : "integer"
-    },
-    "DisassociateWhenNotFound" : {
-      "description" : "When true, disassociates a resource when software is uninstalled.",
-      "type" : "boolean"
-    },
-    "ProductInformationList" : {
-      "description" : "Product information.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/ProductInformation"
-      }
-    },
-    "Status" : {
-      "description" : "License configuration status.",
-      "type" : "string"
-    },
-    "OwnerAccountId" : {
-      "description" : "Account ID of the owner of the license configuration.",
-      "type" : "string"
-    },
-    "Tags" : {
-      "description" : "Tags to add to the license configuration.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "license-manager:UpdateLicenseConfiguration",
+        "license-manager:GetLicenseConfiguration",
+        "license-manager:TagResource",
+        "license-manager:UntagResource",
+        "license-manager:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name", "LicenseCountingType" ],
-  "readOnlyProperties" : [ "/properties/LicenseConfigurationId", "/properties/LicenseConfigurationArn", "/properties/Status", "/properties/OwnerAccountId" ],
-  "createOnlyProperties" : [ "/properties/LicenseCountingType", "/properties/LicenseRules" ],
-  "primaryIdentifier" : [ "/properties/LicenseConfigurationArn" ],
-  "additionalIdentifiers" : [ [ "/properties/LicenseConfigurationId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "license-manager:TagResource", "license-manager:UntagResource", "license-manager:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "license-manager:CreateLicenseConfiguration", "license-manager:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/LicenseConfigurationArn"
+  ],
+  "properties": {
+    "Description": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "license-manager:GetLicenseConfiguration", "license-manager:ListTagsForResource" ]
+    "DisassociateWhenNotFound": {
+      "type": "boolean"
     },
-    "update" : {
-      "permissions" : [ "license-manager:UpdateLicenseConfiguration", "license-manager:GetLicenseConfiguration", "license-manager:TagResource", "license-manager:UntagResource", "license-manager:ListTagsForResource" ]
+    "LicenseConfigurationArn": {
+      "maxLength": 2048,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "license-manager:DeleteLicenseConfiguration", "license-manager:GetLicenseConfiguration", "license-manager:ListTagsForResource" ]
+    "LicenseConfigurationId": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "license-manager:ListLicenseConfigurations" ]
+    "LicenseCount": {
+      "type": "integer"
+    },
+    "LicenseCountHardLimit": {
+      "type": "boolean"
+    },
+    "LicenseCountingType": {
+      "enum": [
+        "vCPU",
+        "Instance",
+        "Core",
+        "Socket"
+      ],
+      "type": "string"
+    },
+    "LicenseExpiry": {
+      "type": "integer"
+    },
+    "LicenseRules": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "OwnerAccountId": {
+      "type": "string"
+    },
+    "ProductInformationList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/ProductInformation"
+      },
+      "type": "array"
+    },
+    "Status": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/LicenseConfigurationId",
+    "/properties/LicenseConfigurationArn",
+    "/properties/Status",
+    "/properties/OwnerAccountId"
+  ],
+  "required": [
+    "Name",
+    "LicenseCountingType"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "license-manager:TagResource",
+      "license-manager:UntagResource",
+      "license-manager:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::LicenseManager::LicenseConfiguration"
 }

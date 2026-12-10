@@ -49,19 +49,13 @@ spec:
           spec:
             properties:
               dashboardAttributes:
-                description: Preferences regarding the Dashboard feature.
                 properties:
                   engagementMetrics:
-                    description: Whether emails sent from this account have engagement
-                      tracking enabled.
                     type: string
                 type: object
               guardianAttributes:
-                description: Preferences regarding the Guardian feature.
                 properties:
                   optimizedSharedDelivery:
-                    description: Whether emails sent from this account have optimized
-                      delivery algorithm enabled.
                     type: string
                 type: object
             type: object
@@ -133,7 +127,6 @@ spec:
                   type: object
                 type: array
               vdmAttributesResourceId:
-                description: Unique identifier for this resource
                 type: string
             type: object
         required:

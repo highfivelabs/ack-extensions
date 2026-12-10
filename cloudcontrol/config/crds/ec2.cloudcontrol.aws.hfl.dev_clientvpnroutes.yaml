@@ -49,37 +49,24 @@ spec:
           spec:
             properties:
               clientVpnEndpointId:
-                description: The ID of the Client VPN endpoint to which to add the
-                  route.
                 type: string
                 x-kubernetes-validations:
                 - message: 'clientVpnEndpointId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: A brief description of the route.
                 type: string
                 x-kubernetes-validations:
                 - message: 'description is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               destinationCidrBlock:
-                description: 'The IPv4 address range, in CIDR notation, of the route
-                  destination. For example: To add a route for Internet access, enter
-                  0.0.0.0/0. To add a route for a peered VPC, enter the peered VPC''s
-                  IPv4 CIDR range. To add a route for an on-premises network, enter
-                  the AWS Site-to-Site VPN connection''s IPv4 CIDR range. To add a
-                  route for the local network, enter the client CIDR range.'
                 type: string
                 x-kubernetes-validations:
                 - message: 'destinationCidrBlock is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               targetVpcSubnetId:
-                description: The ID of the subnet through which you want to route
-                  traffic. The specified subnet must be an existing target network
-                  of the Client VPN endpoint. Alternatively, if you're adding a route
-                  for the local network, specify local.
                 type: string
                 x-kubernetes-validations:
                 - message: 'targetVpcSubnetId is create-only (CloudFormation createOnlyProperties):
@@ -170,9 +157,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The CloudFormation-generated identifier for this Client
-                  VPN route, derived from the logical resource id and client request
-                  token.
                 type: string
             type: object
         required:

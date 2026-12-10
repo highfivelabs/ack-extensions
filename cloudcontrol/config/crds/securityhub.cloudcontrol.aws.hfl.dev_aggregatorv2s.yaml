@@ -49,28 +49,20 @@ spec:
           spec:
             properties:
               linkedRegions:
-                description: The list of included Regions
                 items:
                   type: string
                 maxItems: 50
                 minItems: 1
                 type: array
               regionLinkingMode:
-                description: Indicates to link a list of included Regions
                 enum:
                 - SPECIFIED_REGIONS
                 type: string
               tags:
                 additionalProperties:
-                  description: 'The value for the tag. You can specify a value that
-                    is 0 to 256 Unicode characters in length and cannot be prefixed
-                    with aws:. You can use any of the following characters: the set
-                    of Unicode letters, digits, whitespace, _, ., /, =, +, and -.'
                   maxLength: 256
                   minLength: 0
                   type: string
-                description: A key-value pair to associate with the Security Hub V2
-                  resource.
                 type: object
             required:
             - linkedRegions
@@ -95,8 +87,6 @@ spec:
               aggregationRegion:
                 type: string
               aggregatorV2Arn:
-                description: The ARN of the AggregatorV2 being created and assigned
-                  as the unique identifier
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

@@ -49,47 +49,27 @@ spec:
           spec:
             properties:
               allowedCountries:
-                description: 'A list of country codes that control geoblocking restriction.
-                  Allowed values are the officially assigned ISO 3166-1 alpha-2 codes.
-                  Default: All countries (an empty array).'
                 items:
                   type: string
                 type: array
               allowedOrigins:
-                description: A list of origin sites that control CORS restriction.
-                  Allowed values are the same as valid values of the Origin header
-                  defined at https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Origin
                 items:
                   type: string
                 type: array
               enableStrictOriginEnforcement:
-                description: Whether channel playback is constrained by origin site.
                 type: boolean
               name:
-                description: Playback-restriction-policy name.
                 maxLength: 128
                 minLength: 0
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -117,7 +97,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Playback-restriction-policy identifier.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

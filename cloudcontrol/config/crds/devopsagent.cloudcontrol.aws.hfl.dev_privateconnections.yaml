@@ -49,18 +49,14 @@ spec:
           spec:
             properties:
               certificate:
-                description: Certificate for the Private Connection.
                 maxLength: 32768
                 minLength: 1
                 type: string
               connectionConfiguration:
-                description: The connection configuration, either SelfManaged or ServiceManaged.
                 properties:
                   selfManaged:
-                    description: Configuration for a self-managed Private Connection.
                     properties:
                       resourceConfigurationId:
-                        description: The ARN of the Resource Configuration.
                         maxLength: 2048
                         minLength: 20
                         type: string
@@ -68,45 +64,33 @@ spec:
                     - resourceConfigurationId
                     type: object
                   serviceManaged:
-                    description: Configuration for a service-managed Private Connection.
                     properties:
                       dnsResolution:
-                        description: DNS resolution mode for the resource gateway.
-                          Defaults to PUBLIC when not set.
                         enum:
                         - PUBLIC
                         - IN_VPC
                         type: string
                       hostAddress:
-                        description: IP address or DNS name of the target resource.
                         maxLength: 255
                         minLength: 3
                         type: string
                       ipAddressType:
-                        description: IP address type of the service-managed Resource
-                          Gateway.
                         enum:
                         - IPV4
                         - IPV6
                         - DUAL_STACK
                         type: string
                       ipv4AddressesPerEni:
-                        description: Number of IPv4 addresses in each ENI for the
-                          service-managed Resource Gateway.
                         maximum: 62
                         minimum: 1
                         type: integer
                       portRanges:
-                        description: TCP port ranges that a consumer can use to access
-                          the resource.
                         items:
                           type: string
                         maxItems: 11
                         minItems: 1
                         type: array
                       securityGroupIds:
-                        description: Security groups to attach to the service-managed
-                          Resource Gateway.
                         items:
                           maxLength: 20
                           minLength: 11
@@ -115,8 +99,6 @@ spec:
                         minItems: 1
                         type: array
                       subnetIds:
-                        description: Subnets that the service-managed Resource Gateway
-                          will span.
                         items:
                           maxLength: 24
                           minLength: 15
@@ -125,8 +107,6 @@ spec:
                         minItems: 1
                         type: array
                       vpcId:
-                        description: VPC to create the service-managed Resource Gateway
-                          in.
                         maxLength: 50
                         minLength: 5
                         type: string
@@ -141,7 +121,6 @@ spec:
                     made'
                   rule: self == oldSelf
               name:
-                description: Unique name for this Private Connection within the account.
                 maxLength: 30
                 minLength: 3
                 type: string
@@ -150,17 +129,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -197,11 +172,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the Private Connection.
                 type: string
               certificateExpiryTime:
-                description: The expiry time of the certificate associated with the
-                  Private Connection.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -255,7 +227,6 @@ spec:
                   type: object
                 type: array
               status:
-                description: The status of the Private Connection.
                 type: string
             type: object
         required:

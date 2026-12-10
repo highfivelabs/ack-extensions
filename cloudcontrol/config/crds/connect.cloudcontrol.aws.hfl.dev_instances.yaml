@@ -50,66 +50,38 @@ spec:
               attributes:
                 properties:
                   autoMuteAgentOnHold:
-                    description: Boolean flag which enables AUTO_MUTE_AGENT_ON_HOLD
-                      on an instance.
                     type: boolean
                   autoResolveBestVoices:
-                    description: Boolean flag which enables AUTO_RESOLVE_BEST_VOICES
-                      on an instance.
                     type: boolean
                   contactLens:
-                    description: Boolean flag which enables CONTACT_LENS on an instance.
                     type: boolean
                   contactflowLogs:
-                    description: Boolean flag which enables CONTACTFLOW_LOGS on an
-                      instance.
                     type: boolean
                   earlyMedia:
-                    description: Boolean flag which enables EARLY_MEDIA on an instance.
                     type: boolean
                   enhancedChatMonitoring:
-                    description: Boolean flag which enables ENHANCED_CHAT_MONITORING
-                      on an instance.
                     type: boolean
                   enhancedContactMonitoring:
-                    description: Boolean flag which enables ENHANCED_CONTACT_MONITORING
-                      on an instance.
                     type: boolean
                   highVolumeOutBound:
-                    description: Boolean flag which enables HIGH_VOLUME_OUTBOUND on
-                      an instance.
                     type: boolean
                   inboundCalls:
-                    description: Mandatory element which enables inbound calls on
-                      new instance.
                     type: boolean
                   messageStreaming:
-                    description: Boolean flag which enables MESSAGE_STREAMING on an
-                      instance.
                     type: boolean
                   multiPartyChatConference:
-                    description: Boolean flag which enables MULTI_PARTY_CHAT_CONFERENCE
-                      on an instance.
                     type: boolean
                   multiPartyConference:
-                    description: Boolean flag which enables MULTI_PARTY_CONFERENCE
-                      on an instance.
                     type: boolean
                   outboundCalls:
-                    description: Mandatory element which enables outbound calls on
-                      new instance.
                     type: boolean
                   useCustomTTSVoices:
-                    description: Boolean flag which enables USE_CUSTOM_TTS_VOICES
-                      on an instance.
                     type: boolean
                 required:
                 - inboundCalls
                 - outboundCalls
                 type: object
               directoryId:
-                description: Existing directoryId user wants to map to the new Connect
-                  instance.
                 maxLength: 12
                 minLength: 12
                 type: string
@@ -118,7 +90,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               identityManagementType:
-                description: Specifies the type of directory integration for new instance.
                 enum:
                 - SAML
                 - CONNECT_MANAGED
@@ -130,8 +101,6 @@ spec:
                     made'
                   rule: self == oldSelf
               instanceAlias:
-                description: Alias of the new directory created as part of new instance
-                  creation.
                 maxLength: 45
                 minLength: 1
                 type: string
@@ -140,25 +109,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -198,8 +155,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: An instanceArn is automatically generated on creation
-                  based on instanceId.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -253,18 +208,12 @@ spec:
                   type: object
                 type: array
               createdTime:
-                description: Timestamp of instance creation logged as part of instance
-                  creation.
                 type: string
               id:
-                description: An instanceId is automatically generated on creation
-                  and assigned as the unique identifier.
                 type: string
               instanceStatus:
-                description: Specifies the creation status of new instance.
                 type: string
               serviceRole:
-                description: Service linked role created as part of instance creation.
                 type: string
             type: object
         required:

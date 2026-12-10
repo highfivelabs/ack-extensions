@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               databaseName:
-                description: The name for the database which the table to be created
-                  belongs to.
                 type: string
                 x-kubernetes-validations:
                 - message: 'databaseName is create-only (CloudFormation createOnlyProperties):
@@ -76,33 +74,20 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               magneticStoreWriteProperties:
-                description: The properties that determine whether magnetic store
-                  writes are enabled.
                 properties:
                   enableMagneticStoreWrites:
-                    description: Boolean flag indicating whether magnetic store writes
-                      are enabled.
                     type: boolean
                   magneticStoreRejectedDataLocation:
-                    description: Location to store information about records that
-                      were asynchronously rejected during magnetic store writes.
                     properties:
                       s3Configuration:
-                        description: S3 configuration for location to store rejections
-                          from magnetic store writes
                         properties:
                           bucketName:
-                            description: The bucket name used to store the data.
                             type: string
                           encryptionOption:
-                            description: Either SSE_KMS or SSE_S3.
                             type: string
                           kmsKeyId:
-                            description: Must be provided if SSE_KMS is specified
-                              as the encryption option
                             type: string
                           objectKeyPrefix:
-                            description: String used to prefix all data in the bucket.
                             type: string
                         required:
                         - bucketName
@@ -113,52 +98,27 @@ spec:
                 - enableMagneticStoreWrites
                 type: object
               retentionProperties:
-                description: The retention duration of the memory store and the magnetic
-                  store.
                 properties:
                   magneticStoreRetentionPeriodInDays:
-                    description: The duration for which data must be stored in the
-                      magnetic store.
                     type: string
                   memoryStoreRetentionPeriodInHours:
-                    description: The duration for which data must be stored in the
-                      memory store.
                     type: string
                 type: object
               schema:
-                description: A Schema specifies the expected data model of the table.
                 properties:
                   compositePartitionKey:
-                    description: A list of partition keys defining the attributes
-                      used to partition the table data. The order of the list determines
-                      the partition hierarchy. The name and type of each partition
-                      key as well as the partition key order cannot be changed after
-                      the table is created. However, the enforcement level of each
-                      partition key can be changed.
                     items:
-                      description: 'An attribute used in partitioning data in a table.
-                        There are two types of partition keys: dimension keys and
-                        measure keys. A dimension key partitions data on a dimension
-                        name, while a measure key partitions data on the measure name.'
                       properties:
                         enforcementInRecord:
-                          description: The level of enforcement for the specification
-                            of a dimension key in ingested records. Options are REQUIRED
-                            (dimension key must be specified) and OPTIONAL (dimension
-                            key does not have to be specified).
                           enum:
                           - REQUIRED
                           - OPTIONAL
                           type: string
                         name:
-                          description: The name of the attribute used for a dimension
-                            key.
                           maxLength: 2048
                           minLength: 1
                           type: string
                         type:
-                          description: The type of the partition key. Options are
-                            DIMENSION (dimension key) and MEASURE (measure key).
                           enum:
                           - DIMENSION
                           - MEASURE
@@ -170,20 +130,13 @@ spec:
                     type: array
                 type: object
               tableName:
-                description: The name for the table. If you don't specify a name,
-                  AWS CloudFormation generates a unique physical ID and uses that
-                  ID for the table name.
                 type: string
                 x-kubernetes-validations:
                 - message: 'tableName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: You can use the Resource Tags property to apply tags
-                    to resources, which can help you identify and categorize those
-                    resources.
                   properties:
                     key:
                       maxLength: 128
@@ -281,7 +234,6 @@ spec:
                   type: object
                 type: array
               name:
-                description: The table name exposed as a read-only attribute.
                 type: string
             type: object
         required:

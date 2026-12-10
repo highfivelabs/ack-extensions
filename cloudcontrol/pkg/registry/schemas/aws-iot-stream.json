@@ -1,152 +1,177 @@
 {
-  "typeName" : "AWS::IoT::Stream",
-  "description" : "Resource Type definition for AWS IoT Stream. A stream is a publicly addressable resource that is an abstraction for a list of files that can be transferred to an IoT device.",
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the stream."
-    },
-    "StreamId" : {
-      "type" : "string",
-      "description" : "The stream ID.",
-      "minLength" : 1,
-      "maxLength" : 128,
-      "pattern" : "^[a-zA-Z0-9_-]+$"
-    },
-    "Description" : {
-      "type" : "string",
-      "description" : "The description of the stream.",
-      "maxLength" : 2028,
-      "pattern" : "^[^\\p{C}]+$"
-    },
-    "Files" : {
-      "type" : "array",
-      "description" : "The files to stream.",
-      "items" : {
-        "$ref" : "#/definitions/StreamFile"
-      },
-      "minItems" : 1,
-      "maxItems" : 50
-    },
-    "RoleArn" : {
-      "type" : "string",
-      "description" : "An IAM role that allows the IoT service principal to access your S3 files.",
-      "minLength" : 20,
-      "maxLength" : 2048
-    },
-    "StreamVersion" : {
-      "type" : "integer",
-      "description" : "The stream version.",
-      "minimum" : 0,
-      "maximum" : 65535
-    },
-    "CreatedAt" : {
-      "type" : "string",
-      "description" : "The date when the stream was created.",
-      "format" : "date-time"
-    },
-    "LastUpdatedAt" : {
-      "type" : "string",
-      "description" : "The date when the stream was last updated.",
-      "format" : "date-time"
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Metadata which can be used to manage streams.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    }
-  },
-  "definitions" : {
-    "StreamFile" : {
-      "type" : "object",
-      "description" : "Represents a file to stream.",
-      "properties" : {
-        "FileId" : {
-          "type" : "integer",
-          "description" : "The file ID.",
-          "minimum" : 0,
-          "maximum" : 255
+  "additionalIdentifiers": [
+    [
+      "/properties/StreamId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/StreamId"
+  ],
+  "definitions": {
+    "S3Location": {
+      "additionalProperties": false,
+      "properties": {
+        "Bucket": {
+          "minLength": 1,
+          "type": "string"
         },
-        "S3Location" : {
-          "$ref" : "#/definitions/S3Location"
+        "Key": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "Version": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "S3Location" : {
-      "type" : "object",
-      "description" : "The location of the file in S3.",
-      "properties" : {
-        "Bucket" : {
-          "type" : "string",
-          "description" : "The S3 bucket.",
-          "minLength" : 1
+    "StreamFile": {
+      "additionalProperties": false,
+      "properties": {
+        "FileId": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
         },
-        "Key" : {
-          "type" : "string",
-          "description" : "The S3 key.",
-          "minLength" : 1
-        },
-        "Version" : {
-          "type" : "string",
-          "description" : "The S3 bucket version."
+        "S3Location": {
+          "$ref": "#/definitions/S3Location"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "description" : "A set of key/value pairs that are used to manage the resource.",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The tag's key.",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The tag's value.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "required" : [ "StreamId", "Files", "RoleArn" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/StreamVersion", "/properties/CreatedAt", "/properties/LastUpdatedAt" ],
-  "createOnlyProperties" : [ "/properties/StreamId" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/StreamId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iot:TagResource", "iot:UntagResource", "iot:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iot:CreateStream", "iot:DescribeStream", "iot:TagResource", "iot:ListTagsForResource", "iam:PassRole" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iot:CreateStream",
+        "iot:DescribeStream",
+        "iot:TagResource",
+        "iot:ListTagsForResource",
+        "iam:PassRole"
+      ]
     },
-    "read" : {
-      "permissions" : [ "iot:DescribeStream", "iot:ListTagsForResource" ]
+    "delete": {
+      "permissions": [
+        "iot:DeleteStream"
+      ]
     },
-    "update" : {
-      "permissions" : [ "iot:UpdateStream", "iot:DescribeStream", "iot:TagResource", "iot:UntagResource", "iot:ListTagsForResource", "iam:PassRole" ]
+    "list": {
+      "permissions": [
+        "iot:ListStreams"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "iot:DeleteStream" ]
+    "read": {
+      "permissions": [
+        "iot:DescribeStream",
+        "iot:ListTagsForResource"
+      ]
     },
-    "list" : {
-      "permissions" : [ "iot:ListStreams" ]
+    "update": {
+      "permissions": [
+        "iot:UpdateStream",
+        "iot:DescribeStream",
+        "iot:TagResource",
+        "iot:UntagResource",
+        "iot:ListTagsForResource",
+        "iam:PassRole"
+      ]
     }
   },
-  "additionalProperties" : false
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 2028,
+      "pattern": "^[^\\p{C}]+$",
+      "type": "string"
+    },
+    "Files": {
+      "items": {
+        "$ref": "#/definitions/StreamFile"
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "type": "array"
+    },
+    "LastUpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "RoleArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "type": "string"
+    },
+    "StreamId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
+    },
+    "StreamVersion": {
+      "maximum": 65535,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/StreamVersion",
+    "/properties/CreatedAt",
+    "/properties/LastUpdatedAt"
+  ],
+  "required": [
+    "StreamId",
+    "Files",
+    "RoleArn"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "iot:TagResource",
+      "iot:UntagResource",
+      "iot:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::IoT::Stream"
 }

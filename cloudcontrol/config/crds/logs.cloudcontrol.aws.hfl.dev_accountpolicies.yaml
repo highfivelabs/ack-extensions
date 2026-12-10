@@ -49,19 +49,10 @@ spec:
           spec:
             properties:
               policyDocument:
-                description: |-
-                  The body of the policy document you want to use for this topic.
-
-                  You can only add one policy per PolicyType.
-
-                  The policy must be in JSON string format.
-
-                  Length Constraints: Maximum length of 30720
                 maxLength: 30720
                 minLength: 1
                 type: string
               policyName:
-                description: The name of the account policy
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -70,7 +61,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               policyType:
-                description: Type of the policy.
                 enum:
                 - DATA_PROTECTION_POLICY
                 - SUBSCRIPTION_FILTER_POLICY
@@ -83,15 +73,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               scope:
-                description: Scope for policy application
                 enum:
                 - ALL
                 type: string
               selectionCriteria:
-                description: Log group  selection criteria to apply policy only to
-                  a subset of log groups. SelectionCriteria string can be up to 25KB
-                  and cloudwatchlogs determines the length of selectionCriteria by
-                  using its UTF-8 bytes
                 type: string
             required:
             - policyDocument
@@ -108,7 +93,6 @@ spec:
           status:
             properties:
               accountId:
-                description: User account id
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and

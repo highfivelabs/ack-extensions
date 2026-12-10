@@ -1,1520 +1,1812 @@
 {
-  "typeName" : "AWS::Kendra::DataSource",
-  "description" : "Kendra DataSource",
-  "sourceUrl" : "https://docs.aws.amazon.com/kendra/latest/dg/hiw-data-source.html",
-  "definitions" : {
-    "IndexId" : {
-      "description" : "ID of Index",
-      "type" : "string",
-      "minLength" : 36,
-      "maxLength" : 36
-    },
-    "Tag" : {
-      "description" : "A label for tagging Kendra resources",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "description" : "A string used to identify this tag",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "Value" : {
-          "description" : "A string containing the value for the tag",
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Type",
+    "/properties/IndexId"
+  ],
+  "definitions": {
+    "AccessControlListConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "KeyPath": {
+          "$ref": "#/definitions/S3ObjectKey"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TagList" : {
-      "description" : "List of tags",
-      "type" : "array",
-      "maxItems" : 200,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "DataSourceInclusionsExclusionsStrings" : {
-      "type" : "array",
-      "maxItems" : 100,
-      "items" : {
-        "type" : "string",
-        "minLength" : 1,
-        "maxLength" : 50
-      }
-    },
-    "S3Path" : {
-      "type" : "object",
-      "properties" : {
-        "Bucket" : {
-          "$ref" : "#/definitions/S3BucketName"
-        },
-        "Key" : {
-          "$ref" : "#/definitions/S3ObjectKey"
+    "AclConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AllowedGroupsColumnName": {
+          "$ref": "#/definitions/ColumnName"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Bucket", "Key" ]
+      "required": [
+        "AllowedGroupsColumnName"
+      ],
+      "type": "object"
     },
-    "S3BucketName" : {
-      "type" : "string",
-      "minLength" : 3,
-      "maxLength" : 63,
-      "pattern" : "[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]"
+    "Arn": {
+      "maxLength": 1000,
+      "type": "string"
     },
-    "S3ObjectKey" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1024
+    "ChangeDetectingColumns": {
+      "items": {
+        "$ref": "#/definitions/ColumnName"
+      },
+      "maxItems": 5,
+      "minItems": 1,
+      "type": "array"
     },
-    "DocumentsMetadataConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "S3Prefix" : {
-          "$ref" : "#/definitions/S3ObjectKey"
+    "ColumnConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ChangeDetectingColumns": {
+          "$ref": "#/definitions/ChangeDetectingColumns"
+        },
+        "DocumentDataColumnName": {
+          "$ref": "#/definitions/ColumnName"
+        },
+        "DocumentIdColumnName": {
+          "$ref": "#/definitions/ColumnName"
+        },
+        "DocumentTitleColumnName": {
+          "$ref": "#/definitions/ColumnName"
+        },
+        "FieldMappings": {
+          "$ref": "#/definitions/DataSourceToIndexFieldMappingList"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "DocumentIdColumnName",
+        "DocumentDataColumnName",
+        "ChangeDetectingColumns"
+      ],
+      "type": "object"
     },
-    "AccessControlListConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "KeyPath" : {
-          "$ref" : "#/definitions/S3ObjectKey"
+    "ColumnName": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ConditionOperator": {
+      "enum": [
+        "GreaterThan",
+        "GreaterThanOrEquals",
+        "LessThan",
+        "LessThanOrEquals",
+        "Equals",
+        "NotEquals",
+        "Contains",
+        "NotContains",
+        "Exists",
+        "NotExists",
+        "BeginsWith"
+      ],
+      "type": "string"
+    },
+    "ConfluenceAttachmentConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AttachmentFieldMappings": {
+          "$ref": "#/definitions/ConfluenceAttachmentFieldMappingsList"
+        },
+        "CrawlAttachments": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "S3DataSourceConfiguration" : {
-      "description" : "S3 data source configuration",
-      "type" : "object",
-      "properties" : {
-        "BucketName" : {
-          "$ref" : "#/definitions/S3BucketName"
+    "ConfluenceAttachmentFieldMappingsList": {
+      "items": {
+        "$ref": "#/definitions/ConfluenceAttachmentToIndexFieldMapping"
+      },
+      "maxItems": 11,
+      "minItems": 1,
+      "type": "array"
+    },
+    "ConfluenceAttachmentFieldName": {
+      "enum": [
+        "AUTHOR",
+        "CONTENT_TYPE",
+        "CREATED_DATE",
+        "DISPLAY_URL",
+        "FILE_SIZE",
+        "ITEM_TYPE",
+        "PARENT_ID",
+        "SPACE_KEY",
+        "SPACE_NAME",
+        "URL",
+        "VERSION"
+      ],
+      "type": "string"
+    },
+    "ConfluenceAttachmentToIndexFieldMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "DataSourceFieldName": {
+          "$ref": "#/definitions/ConfluenceAttachmentFieldName"
         },
-        "InclusionPrefixes" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
+        "DateFieldFormat": {
+          "$ref": "#/definitions/DateFieldFormat"
         },
-        "InclusionPatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
-        },
-        "ExclusionPatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
-        },
-        "DocumentsMetadataConfiguration" : {
-          "$ref" : "#/definitions/DocumentsMetadataConfiguration"
-        },
-        "AccessControlListConfiguration" : {
-          "$ref" : "#/definitions/AccessControlListConfiguration"
+        "IndexFieldName": {
+          "$ref": "#/definitions/IndexFieldName"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "BucketName" ]
+      "required": [
+        "DataSourceFieldName",
+        "IndexFieldName"
+      ],
+      "type": "object"
     },
-    "Url" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 2048,
-      "pattern" : "^(https?|ftp|file)://([^\\s]*)"
-    },
-    "SecretArn" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1284,
-      "pattern" : "arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}"
-    },
-    "DataSourceVpcConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "SubnetIds" : {
-          "type" : "array",
-          "maxItems" : 6,
-          "items" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 200,
-            "pattern" : "[\\-0-9a-zA-Z]+"
-          }
-        },
-        "SecurityGroupIds" : {
-          "type" : "array",
-          "maxItems" : 10,
-          "items" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 200,
-            "pattern" : "[\\-0-9a-zA-Z]+"
-          }
+    "ConfluenceBlogConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "BlogFieldMappings": {
+          "$ref": "#/definitions/ConfluenceBlogFieldMappingsList"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "SubnetIds", "SecurityGroupIds" ]
+      "type": "object"
     },
-    "DataSourceFieldName" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 100
+    "ConfluenceBlogFieldMappingsList": {
+      "items": {
+        "$ref": "#/definitions/ConfluenceBlogToIndexFieldMapping"
+      },
+      "maxItems": 9,
+      "minItems": 1,
+      "type": "array"
     },
-    "DataSourceToIndexFieldMapping" : {
-      "type" : "object",
-      "properties" : {
-        "DataSourceFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
+    "ConfluenceBlogFieldName": {
+      "enum": [
+        "AUTHOR",
+        "DISPLAY_URL",
+        "ITEM_TYPE",
+        "LABELS",
+        "PUBLISH_DATE",
+        "SPACE_KEY",
+        "SPACE_NAME",
+        "URL",
+        "VERSION"
+      ],
+      "type": "string"
+    },
+    "ConfluenceBlogToIndexFieldMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "DataSourceFieldName": {
+          "$ref": "#/definitions/ConfluenceBlogFieldName"
         },
-        "DateFieldFormat" : {
-          "$ref" : "#/definitions/DateFieldFormat"
+        "DateFieldFormat": {
+          "$ref": "#/definitions/DateFieldFormat"
         },
-        "IndexFieldName" : {
-          "$ref" : "#/definitions/IndexFieldName"
+        "IndexFieldName": {
+          "$ref": "#/definitions/IndexFieldName"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "DataSourceFieldName", "IndexFieldName" ]
+      "required": [
+        "DataSourceFieldName",
+        "IndexFieldName"
+      ],
+      "type": "object"
     },
-    "DateFieldFormat" : {
-      "type" : "string",
-      "minLength" : 4,
-      "maxLength" : 40
-    },
-    "IndexFieldName" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 30
-    },
-    "DataSourceToIndexFieldMappingList" : {
-      "type" : "array",
-      "maxItems" : 100,
-      "items" : {
-        "$ref" : "#/definitions/DataSourceToIndexFieldMapping"
-      }
-    },
-    "DisableLocalGroups" : {
-      "type" : "boolean"
-    },
-    "SharePointConfiguration" : {
-      "description" : "SharePoint configuration",
-      "type" : "object",
-      "properties" : {
-        "SharePointVersion" : {
-          "type" : "string",
-          "enum" : [ "SHAREPOINT_ONLINE", "SHAREPOINT_2013", "SHAREPOINT_2016" ]
+    "ConfluenceConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AttachmentConfiguration": {
+          "$ref": "#/definitions/ConfluenceAttachmentConfiguration"
         },
-        "Urls" : {
-          "type" : "array",
-          "maxItems" : 100,
-          "items" : {
-            "$ref" : "#/definitions/Url"
-          }
+        "BlogConfiguration": {
+          "$ref": "#/definitions/ConfluenceBlogConfiguration"
         },
-        "SecretArn" : {
-          "$ref" : "#/definitions/SecretArn"
+        "ExclusionPatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
         },
-        "CrawlAttachments" : {
-          "type" : "boolean"
+        "InclusionPatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
         },
-        "UseChangeLog" : {
-          "type" : "boolean"
+        "PageConfiguration": {
+          "$ref": "#/definitions/ConfluencePageConfiguration"
         },
-        "InclusionPatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
+        "SecretArn": {
+          "$ref": "#/definitions/SecretArn"
         },
-        "ExclusionPatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
+        "ServerUrl": {
+          "$ref": "#/definitions/Url"
         },
-        "VpcConfiguration" : {
-          "$ref" : "#/definitions/DataSourceVpcConfiguration"
+        "SpaceConfiguration": {
+          "$ref": "#/definitions/ConfluenceSpaceConfiguration"
         },
-        "FieldMappings" : {
-          "$ref" : "#/definitions/DataSourceToIndexFieldMappingList"
+        "Version": {
+          "$ref": "#/definitions/ConfluenceVersion"
         },
-        "DocumentTitleFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
-        },
-        "DisableLocalGroups" : {
-          "$ref" : "#/definitions/DisableLocalGroups"
-        },
-        "SslCertificateS3Path" : {
-          "$ref" : "#/definitions/S3Path"
+        "VpcConfiguration": {
+          "$ref": "#/definitions/DataSourceVpcConfiguration"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Urls", "SecretArn", "SharePointVersion" ]
+      "required": [
+        "ServerUrl",
+        "SecretArn",
+        "Version"
+      ],
+      "type": "object"
     },
-    "SalesforceConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "ServerUrl" : {
-          "$ref" : "#/definitions/Url"
-        },
-        "SecretArn" : {
-          "$ref" : "#/definitions/SecretArn"
-        },
-        "StandardObjectConfigurations" : {
-          "$ref" : "#/definitions/SalesforceStandardObjectConfigurationList"
-        },
-        "KnowledgeArticleConfiguration" : {
-          "$ref" : "#/definitions/SalesforceKnowledgeArticleConfiguration"
-        },
-        "ChatterFeedConfiguration" : {
-          "$ref" : "#/definitions/SalesforceChatterFeedConfiguration"
-        },
-        "CrawlAttachments" : {
-          "type" : "boolean"
-        },
-        "StandardObjectAttachmentConfiguration" : {
-          "$ref" : "#/definitions/SalesforceStandardObjectAttachmentConfiguration"
-        },
-        "IncludeAttachmentFilePatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
-        },
-        "ExcludeAttachmentFilePatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
+    "ConfluencePageConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "PageFieldMappings": {
+          "$ref": "#/definitions/ConfluencePageFieldMappingsList"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "ServerUrl", "SecretArn" ]
+      "type": "object"
     },
-    "SalesforceStandardObjectConfigurationList" : {
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 17,
-      "items" : {
-        "$ref" : "#/definitions/SalesforceStandardObjectConfiguration"
-      }
+    "ConfluencePageFieldMappingsList": {
+      "items": {
+        "$ref": "#/definitions/ConfluencePageToIndexFieldMapping"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "type": "array"
     },
-    "SalesforceStandardObjectConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "$ref" : "#/definitions/SalesforceStandardObjectName"
+    "ConfluencePageFieldName": {
+      "enum": [
+        "AUTHOR",
+        "CONTENT_STATUS",
+        "CREATED_DATE",
+        "DISPLAY_URL",
+        "ITEM_TYPE",
+        "LABELS",
+        "MODIFIED_DATE",
+        "PARENT_ID",
+        "SPACE_KEY",
+        "SPACE_NAME",
+        "URL",
+        "VERSION"
+      ],
+      "type": "string"
+    },
+    "ConfluencePageToIndexFieldMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "DataSourceFieldName": {
+          "$ref": "#/definitions/ConfluencePageFieldName"
         },
-        "DocumentDataFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
+        "DateFieldFormat": {
+          "$ref": "#/definitions/DateFieldFormat"
         },
-        "DocumentTitleFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
-        },
-        "FieldMappings" : {
-          "$ref" : "#/definitions/DataSourceToIndexFieldMappingList"
+        "IndexFieldName": {
+          "$ref": "#/definitions/IndexFieldName"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Name", "DocumentDataFieldName" ]
+      "required": [
+        "DataSourceFieldName",
+        "IndexFieldName"
+      ],
+      "type": "object"
     },
-    "SalesforceStandardObjectName" : {
-      "type" : "string",
-      "enum" : [ "ACCOUNT", "CAMPAIGN", "CASE", "CONTACT", "CONTRACT", "DOCUMENT", "GROUP", "IDEA", "LEAD", "OPPORTUNITY", "PARTNER", "PRICEBOOK", "PRODUCT", "PROFILE", "SOLUTION", "TASK", "USER" ]
-    },
-    "SalesforceKnowledgeArticleConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "IncludedStates" : {
-          "$ref" : "#/definitions/SalesforceKnowledgeArticleStateList"
+    "ConfluenceSpaceConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "CrawlArchivedSpaces": {
+          "type": "boolean"
         },
-        "StandardKnowledgeArticleTypeConfiguration" : {
-          "$ref" : "#/definitions/SalesforceStandardKnowledgeArticleTypeConfiguration"
+        "CrawlPersonalSpaces": {
+          "type": "boolean"
         },
-        "CustomKnowledgeArticleTypeConfigurations" : {
-          "$ref" : "#/definitions/SalesforceCustomKnowledgeArticleTypeConfigurationList"
+        "ExcludeSpaces": {
+          "$ref": "#/definitions/ConfluenceSpaceList"
+        },
+        "IncludeSpaces": {
+          "$ref": "#/definitions/ConfluenceSpaceList"
+        },
+        "SpaceFieldMappings": {
+          "$ref": "#/definitions/ConfluenceSpaceFieldMappingsList"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "IncludedStates" ]
+      "type": "object"
     },
-    "SalesforceKnowledgeArticleStateList" : {
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 3,
-      "items" : {
-        "$ref" : "#/definitions/SalesforceKnowledgeArticleState"
-      }
+    "ConfluenceSpaceFieldMappingsList": {
+      "items": {
+        "$ref": "#/definitions/ConfluenceSpaceToIndexFieldMapping"
+      },
+      "maxItems": 4,
+      "minItems": 1,
+      "type": "array"
     },
-    "SalesforceKnowledgeArticleState" : {
-      "type" : "string",
-      "enum" : [ "DRAFT", "PUBLISHED", "ARCHIVED" ]
+    "ConfluenceSpaceFieldName": {
+      "enum": [
+        "DISPLAY_URL",
+        "ITEM_TYPE",
+        "SPACE_KEY",
+        "URL"
+      ],
+      "type": "string"
     },
-    "SalesforceStandardKnowledgeArticleTypeConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "DocumentDataFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
+    "ConfluenceSpaceIdentifier": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ConfluenceSpaceList": {
+      "items": {
+        "$ref": "#/definitions/ConfluenceSpaceIdentifier"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "ConfluenceSpaceToIndexFieldMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "DataSourceFieldName": {
+          "$ref": "#/definitions/ConfluenceSpaceFieldName"
         },
-        "DocumentTitleFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
+        "DateFieldFormat": {
+          "$ref": "#/definitions/DateFieldFormat"
         },
-        "FieldMappings" : {
-          "$ref" : "#/definitions/DataSourceToIndexFieldMappingList"
+        "IndexFieldName": {
+          "$ref": "#/definitions/IndexFieldName"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "DocumentDataFieldName" ]
+      "required": [
+        "DataSourceFieldName",
+        "IndexFieldName"
+      ],
+      "type": "object"
     },
-    "SalesforceCustomKnowledgeArticleTypeConfigurationList" : {
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 10,
-      "items" : {
-        "$ref" : "#/definitions/SalesforceCustomKnowledgeArticleTypeConfiguration"
-      }
+    "ConfluenceVersion": {
+      "enum": [
+        "CLOUD",
+        "SERVER"
+      ],
+      "type": "string"
     },
-    "SalesforceCustomKnowledgeArticleTypeConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "$ref" : "#/definitions/SalesforceCustomKnowledgeArticleTypeName"
+    "ConnectionConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DatabaseHost": {
+          "$ref": "#/definitions/DatabaseHost"
         },
-        "DocumentDataFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
+        "DatabaseName": {
+          "$ref": "#/definitions/DatabaseName"
         },
-        "DocumentTitleFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
+        "DatabasePort": {
+          "$ref": "#/definitions/DatabasePort"
         },
-        "FieldMappings" : {
-          "$ref" : "#/definitions/DataSourceToIndexFieldMappingList"
+        "SecretArn": {
+          "$ref": "#/definitions/SecretArn"
+        },
+        "TableName": {
+          "$ref": "#/definitions/TableName"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Name", "DocumentDataFieldName" ]
+      "required": [
+        "DatabaseHost",
+        "DatabasePort",
+        "DatabaseName",
+        "TableName",
+        "SecretArn"
+      ],
+      "type": "object"
     },
-    "SalesforceCustomKnowledgeArticleTypeName" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 100
-    },
-    "SalesforceChatterFeedConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "DocumentDataFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
+    "CustomDocumentEnrichmentConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "InlineConfigurations": {
+          "$ref": "#/definitions/InlineConfigurations"
         },
-        "DocumentTitleFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
+        "PostExtractionHookConfiguration": {
+          "$ref": "#/definitions/HookConfiguration"
         },
-        "FieldMappings" : {
-          "$ref" : "#/definitions/DataSourceToIndexFieldMappingList"
+        "PreExtractionHookConfiguration": {
+          "$ref": "#/definitions/HookConfiguration"
         },
-        "IncludeFilterTypes" : {
-          "$ref" : "#/definitions/SalesforceChatterFeedIncludeFilterTypes"
+        "RoleArn": {
+          "$ref": "#/definitions/RoleArn"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "DocumentDataFieldName" ]
+      "type": "object"
     },
-    "SalesforceChatterFeedIncludeFilterTypes" : {
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 2,
-      "items" : {
-        "$ref" : "#/definitions/SalesforceChatterFeedIncludeFilterType"
-      }
-    },
-    "SalesforceChatterFeedIncludeFilterType" : {
-      "type" : "string",
-      "enum" : [ "ACTIVE_USER", "STANDARD_USER" ]
-    },
-    "SalesforceStandardObjectAttachmentConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "DocumentTitleFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
+    "DataSourceConfiguration": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "S3Configuration"
+          ]
         },
-        "FieldMappings" : {
-          "$ref" : "#/definitions/DataSourceToIndexFieldMappingList"
+        {
+          "required": [
+            "SharePointConfiguration"
+          ]
+        },
+        {
+          "required": [
+            "SalesforceConfiguration"
+          ]
+        },
+        {
+          "required": [
+            "OneDriveConfiguration"
+          ]
+        },
+        {
+          "required": [
+            "ServiceNowConfiguration"
+          ]
+        },
+        {
+          "required": [
+            "DatabaseConfiguration"
+          ]
+        },
+        {
+          "required": [
+            "ConfluenceConfiguration"
+          ]
+        },
+        {
+          "required": [
+            "GoogleDriveConfiguration"
+          ]
+        },
+        {
+          "required": [
+            "WebCrawlerConfiguration"
+          ]
+        },
+        {
+          "required": [
+            "WorkDocsConfiguration"
+          ]
+        },
+        {
+          "required": [
+            "TemplateConfiguration"
+          ]
+        }
+      ],
+      "properties": {
+        "ConfluenceConfiguration": {
+          "$ref": "#/definitions/ConfluenceConfiguration"
+        },
+        "DatabaseConfiguration": {
+          "$ref": "#/definitions/DatabaseConfiguration"
+        },
+        "GoogleDriveConfiguration": {
+          "$ref": "#/definitions/GoogleDriveConfiguration"
+        },
+        "OneDriveConfiguration": {
+          "$ref": "#/definitions/OneDriveConfiguration"
+        },
+        "S3Configuration": {
+          "$ref": "#/definitions/S3DataSourceConfiguration"
+        },
+        "SalesforceConfiguration": {
+          "$ref": "#/definitions/SalesforceConfiguration"
+        },
+        "ServiceNowConfiguration": {
+          "$ref": "#/definitions/ServiceNowConfiguration"
+        },
+        "SharePointConfiguration": {
+          "$ref": "#/definitions/SharePointConfiguration"
+        },
+        "TemplateConfiguration": {
+          "$ref": "#/definitions/TemplateConfiguration"
+        },
+        "WebCrawlerConfiguration": {
+          "$ref": "#/definitions/WebCrawlerConfiguration"
+        },
+        "WorkDocsConfiguration": {
+          "$ref": "#/definitions/WorkDocsConfiguration"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DatabaseConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "DatabaseEngineType" : {
-          "$ref" : "#/definitions/DatabaseEngineType"
+    "DataSourceFieldName": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "DataSourceInclusionsExclusionsStrings": {
+      "items": {
+        "maxLength": 50,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 100,
+      "type": "array"
+    },
+    "DataSourceToIndexFieldMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "DataSourceFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
         },
-        "ConnectionConfiguration" : {
-          "$ref" : "#/definitions/ConnectionConfiguration"
+        "DateFieldFormat": {
+          "$ref": "#/definitions/DateFieldFormat"
         },
-        "VpcConfiguration" : {
-          "$ref" : "#/definitions/DataSourceVpcConfiguration"
-        },
-        "ColumnConfiguration" : {
-          "$ref" : "#/definitions/ColumnConfiguration"
-        },
-        "AclConfiguration" : {
-          "$ref" : "#/definitions/AclConfiguration"
-        },
-        "SqlConfiguration" : {
-          "$ref" : "#/definitions/SqlConfiguration"
+        "IndexFieldName": {
+          "$ref": "#/definitions/IndexFieldName"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "ConnectionConfiguration", "ColumnConfiguration", "DatabaseEngineType" ]
+      "required": [
+        "DataSourceFieldName",
+        "IndexFieldName"
+      ],
+      "type": "object"
     },
-    "DatabaseEngineType" : {
-      "type" : "string",
-      "enum" : [ "RDS_AURORA_MYSQL", "RDS_AURORA_POSTGRESQL", "RDS_MYSQL", "RDS_POSTGRESQL" ]
+    "DataSourceToIndexFieldMappingList": {
+      "items": {
+        "$ref": "#/definitions/DataSourceToIndexFieldMapping"
+      },
+      "maxItems": 100,
+      "type": "array"
     },
-    "ConnectionConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "DatabaseHost" : {
-          "$ref" : "#/definitions/DatabaseHost"
+    "DataSourceVpcConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "SecurityGroupIds": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "[\\-0-9a-zA-Z]+",
+            "type": "string"
+          },
+          "maxItems": 10,
+          "type": "array"
         },
-        "DatabasePort" : {
-          "$ref" : "#/definitions/DatabasePort"
-        },
-        "DatabaseName" : {
-          "$ref" : "#/definitions/DatabaseName"
-        },
-        "TableName" : {
-          "$ref" : "#/definitions/TableName"
-        },
-        "SecretArn" : {
-          "$ref" : "#/definitions/SecretArn"
+        "SubnetIds": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "[\\-0-9a-zA-Z]+",
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "DatabaseHost", "DatabasePort", "DatabaseName", "TableName", "SecretArn" ]
+      "required": [
+        "SubnetIds",
+        "SecurityGroupIds"
+      ],
+      "type": "object"
     },
-    "DatabaseHost" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 253
-    },
-    "DatabasePort" : {
-      "type" : "integer",
-      "minimum" : 1,
-      "maximum" : 65535
-    },
-    "DatabaseName" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 100
-    },
-    "TableName" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 100
-    },
-    "ColumnConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "DocumentIdColumnName" : {
-          "$ref" : "#/definitions/ColumnName"
+    "DatabaseConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AclConfiguration": {
+          "$ref": "#/definitions/AclConfiguration"
         },
-        "DocumentDataColumnName" : {
-          "$ref" : "#/definitions/ColumnName"
+        "ColumnConfiguration": {
+          "$ref": "#/definitions/ColumnConfiguration"
         },
-        "DocumentTitleColumnName" : {
-          "$ref" : "#/definitions/ColumnName"
+        "ConnectionConfiguration": {
+          "$ref": "#/definitions/ConnectionConfiguration"
         },
-        "FieldMappings" : {
-          "$ref" : "#/definitions/DataSourceToIndexFieldMappingList"
+        "DatabaseEngineType": {
+          "$ref": "#/definitions/DatabaseEngineType"
         },
-        "ChangeDetectingColumns" : {
-          "$ref" : "#/definitions/ChangeDetectingColumns"
+        "SqlConfiguration": {
+          "$ref": "#/definitions/SqlConfiguration"
+        },
+        "VpcConfiguration": {
+          "$ref": "#/definitions/DataSourceVpcConfiguration"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "DocumentIdColumnName", "DocumentDataColumnName", "ChangeDetectingColumns" ]
+      "required": [
+        "ConnectionConfiguration",
+        "ColumnConfiguration",
+        "DatabaseEngineType"
+      ],
+      "type": "object"
     },
-    "ChangeDetectingColumns" : {
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 5,
-      "items" : {
-        "$ref" : "#/definitions/ColumnName"
-      }
+    "DatabaseEngineType": {
+      "enum": [
+        "RDS_AURORA_MYSQL",
+        "RDS_AURORA_POSTGRESQL",
+        "RDS_MYSQL",
+        "RDS_POSTGRESQL"
+      ],
+      "type": "string"
     },
-    "ColumnName" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 100
+    "DatabaseHost": {
+      "maxLength": 253,
+      "minLength": 1,
+      "type": "string"
     },
-    "SqlConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "QueryIdentifiersEnclosingOption" : {
-          "$ref" : "#/definitions/QueryIdentifiersEnclosingOption"
+    "DatabaseName": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "DatabasePort": {
+      "maximum": 65535,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "DateFieldFormat": {
+      "maxLength": 40,
+      "minLength": 4,
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "DisableLocalGroups": {
+      "type": "boolean"
+    },
+    "DocumentAttributeCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "ConditionDocumentAttributeKey": {
+          "$ref": "#/definitions/DocumentAttributeKey"
+        },
+        "ConditionOnValue": {
+          "$ref": "#/definitions/DocumentAttributeValue"
+        },
+        "Operator": {
+          "$ref": "#/definitions/ConditionOperator"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "ConditionDocumentAttributeKey",
+        "Operator"
+      ],
+      "type": "object"
     },
-    "QueryIdentifiersEnclosingOption" : {
-      "type" : "string",
-      "enum" : [ "DOUBLE_QUOTES", "NONE" ]
+    "DocumentAttributeKey": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "[a-zA-Z0-9_][a-zA-Z0-9_-]*",
+      "type": "string"
     },
-    "AclConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "AllowedGroupsColumnName" : {
-          "$ref" : "#/definitions/ColumnName"
+    "DocumentAttributeTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "TargetDocumentAttributeKey": {
+          "$ref": "#/definitions/DocumentAttributeKey"
+        },
+        "TargetDocumentAttributeValue": {
+          "$ref": "#/definitions/DocumentAttributeValue"
+        },
+        "TargetDocumentAttributeValueDeletion": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "AllowedGroupsColumnName" ]
+      "required": [
+        "TargetDocumentAttributeKey"
+      ],
+      "type": "object"
     },
-    "OneDriveConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "TenantDomain" : {
-          "$ref" : "#/definitions/TenantDomain"
+    "DocumentAttributeValue": {
+      "additionalProperties": false,
+      "properties": {
+        "DateValue": {
+          "$ref": "#/definitions/Timestamp"
         },
-        "SecretArn" : {
-          "$ref" : "#/definitions/SecretArn"
+        "LongValue": {
+          "$ref": "#/definitions/Long"
         },
-        "OneDriveUsers" : {
-          "$ref" : "#/definitions/OneDriveUsers"
+        "StringListValue": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "InclusionPatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
-        },
-        "ExclusionPatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
-        },
-        "FieldMappings" : {
-          "$ref" : "#/definitions/DataSourceToIndexFieldMappingList"
-        },
-        "DisableLocalGroups" : {
-          "$ref" : "#/definitions/DisableLocalGroups"
+        "StringValue": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "TenantDomain", "SecretArn", "OneDriveUsers" ]
+      "type": "object"
     },
-    "TenantDomain" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256,
-      "pattern" : "^([a-zA-Z0-9]+(-[a-zA-Z0-9]+)*\\.)+[a-z]{2,}$"
-    },
-    "OneDriveUsers" : {
-      "type" : "object",
-      "properties" : {
-        "OneDriveUserList" : {
-          "$ref" : "#/definitions/OneDriveUserList"
-        },
-        "OneDriveUserS3Path" : {
-          "$ref" : "#/definitions/S3Path"
+    "DocumentsMetadataConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "S3Prefix": {
+          "$ref": "#/definitions/S3ObjectKey"
         }
       },
-      "additionalProperties" : false,
-      "oneOf" : [ {
-        "required" : [ "OneDriveUserList" ]
-      }, {
-        "required" : [ "OneDriveUserS3Path" ]
-      } ]
+      "type": "object"
     },
-    "OneDriveUserList" : {
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 100,
-      "items" : {
-        "$ref" : "#/definitions/OneDriveUser"
-      }
+    "ExcludeMimeTypesList": {
+      "items": {
+        "$ref": "#/definitions/MimeType"
+      },
+      "maxItems": 30,
+      "minItems": 0,
+      "type": "array"
     },
-    "OneDriveUser" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256,
-      "pattern" : "^(?!\\s).+@([a-zA-Z0-9_\\-\\.]+)\\.([a-zA-Z]{2,5})$"
+    "ExcludeSharedDrivesList": {
+      "items": {
+        "$ref": "#/definitions/SharedDriveId"
+      },
+      "maxItems": 100,
+      "minItems": 0,
+      "type": "array"
     },
-    "ServiceNowConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "HostUrl" : {
-          "$ref" : "#/definitions/ServiceNowHostUrl"
+    "ExcludeUserAccountsList": {
+      "items": {
+        "$ref": "#/definitions/UserAccount"
+      },
+      "maxItems": 100,
+      "minItems": 0,
+      "type": "array"
+    },
+    "GoogleDriveConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ExcludeMimeTypes": {
+          "$ref": "#/definitions/ExcludeMimeTypesList"
         },
-        "SecretArn" : {
-          "$ref" : "#/definitions/SecretArn"
+        "ExcludeSharedDrives": {
+          "$ref": "#/definitions/ExcludeSharedDrivesList"
         },
-        "ServiceNowBuildVersion" : {
-          "$ref" : "#/definitions/ServiceNowBuildVersionType"
+        "ExcludeUserAccounts": {
+          "$ref": "#/definitions/ExcludeUserAccountsList"
         },
-        "AuthenticationType" : {
-          "$ref" : "#/definitions/ServiceNowAuthenticationType"
+        "ExclusionPatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
         },
-        "KnowledgeArticleConfiguration" : {
-          "$ref" : "#/definitions/ServiceNowKnowledgeArticleConfiguration"
+        "FieldMappings": {
+          "$ref": "#/definitions/DataSourceToIndexFieldMappingList"
         },
-        "ServiceCatalogConfiguration" : {
-          "$ref" : "#/definitions/ServiceNowServiceCatalogConfiguration"
+        "InclusionPatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
+        },
+        "SecretArn": {
+          "$ref": "#/definitions/SecretArn"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "HostUrl", "SecretArn", "ServiceNowBuildVersion" ]
+      "required": [
+        "SecretArn"
+      ],
+      "type": "object"
     },
-    "ServiceNowBuildVersionType" : {
-      "type" : "string",
-      "enum" : [ "LONDON", "OTHERS" ]
-    },
-    "ServiceNowAuthenticationType" : {
-      "type" : "string",
-      "enum" : [ "HTTP_BASIC", "OAUTH2" ]
-    },
-    "ServiceNowServiceCatalogConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "CrawlAttachments" : {
-          "type" : "boolean"
+    "HookConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "InvocationCondition": {
+          "$ref": "#/definitions/DocumentAttributeCondition"
         },
-        "IncludeAttachmentFilePatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
+        "LambdaArn": {
+          "$ref": "#/definitions/LambdaArn"
         },
-        "ExcludeAttachmentFilePatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
-        },
-        "DocumentDataFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
-        },
-        "DocumentTitleFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
-        },
-        "FieldMappings" : {
-          "$ref" : "#/definitions/DataSourceToIndexFieldMappingList"
+        "S3Bucket": {
+          "$ref": "#/definitions/S3BucketName"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "DocumentDataFieldName" ]
+      "required": [
+        "LambdaArn",
+        "S3Bucket"
+      ],
+      "type": "object"
     },
-    "ServiceNowHostUrl" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 2048,
-      "pattern" : "^(?!(^(https?|ftp|file):\\/\\/))[a-z0-9-]+(\\.service-now\\.com)$"
+    "Id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
     },
-    "ServiceNowKnowledgeArticleConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "CrawlAttachments" : {
-          "type" : "boolean"
+    "IndexFieldName": {
+      "maxLength": 30,
+      "minLength": 1,
+      "type": "string"
+    },
+    "IndexId": {
+      "maxLength": 36,
+      "minLength": 36,
+      "type": "string"
+    },
+    "InlineConfigurations": {
+      "items": {
+        "$ref": "#/definitions/InlineCustomDocumentEnrichmentConfiguration"
+      },
+      "maxItems": 100,
+      "type": "array"
+    },
+    "InlineCustomDocumentEnrichmentConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Condition": {
+          "$ref": "#/definitions/DocumentAttributeCondition"
         },
-        "IncludeAttachmentFilePatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
+        "DocumentContentDeletion": {
+          "type": "boolean"
         },
-        "ExcludeAttachmentFilePatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
-        },
-        "DocumentDataFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
-        },
-        "DocumentTitleFieldName" : {
-          "$ref" : "#/definitions/DataSourceFieldName"
-        },
-        "FieldMappings" : {
-          "$ref" : "#/definitions/DataSourceToIndexFieldMappingList"
-        },
-        "FilterQuery" : {
-          "$ref" : "#/definitions/ServiceNowKnowledgeArticleFilterQuery"
+        "Target": {
+          "$ref": "#/definitions/DocumentAttributeTarget"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "DocumentDataFieldName" ]
+      "type": "object"
     },
-    "ServiceNowKnowledgeArticleFilterQuery" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 2048
+    "LambdaArn": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "type": "string"
     },
-    "ConfluenceConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "ServerUrl" : {
-          "$ref" : "#/definitions/Url"
+    "LanguageCode": {
+      "maxLength": 10,
+      "minLength": 2,
+      "pattern": "[a-zA-Z-]*",
+      "type": "string"
+    },
+    "Long": {
+      "format": "int64",
+      "type": "integer"
+    },
+    "MimeType": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "OneDriveConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DisableLocalGroups": {
+          "$ref": "#/definitions/DisableLocalGroups"
         },
-        "SecretArn" : {
-          "$ref" : "#/definitions/SecretArn"
+        "ExclusionPatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
         },
-        "Version" : {
-          "$ref" : "#/definitions/ConfluenceVersion"
+        "FieldMappings": {
+          "$ref": "#/definitions/DataSourceToIndexFieldMappingList"
         },
-        "SpaceConfiguration" : {
-          "$ref" : "#/definitions/ConfluenceSpaceConfiguration"
+        "InclusionPatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
         },
-        "PageConfiguration" : {
-          "$ref" : "#/definitions/ConfluencePageConfiguration"
+        "OneDriveUsers": {
+          "$ref": "#/definitions/OneDriveUsers"
         },
-        "BlogConfiguration" : {
-          "$ref" : "#/definitions/ConfluenceBlogConfiguration"
+        "SecretArn": {
+          "$ref": "#/definitions/SecretArn"
         },
-        "AttachmentConfiguration" : {
-          "$ref" : "#/definitions/ConfluenceAttachmentConfiguration"
-        },
-        "VpcConfiguration" : {
-          "$ref" : "#/definitions/DataSourceVpcConfiguration"
-        },
-        "InclusionPatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
-        },
-        "ExclusionPatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
+        "TenantDomain": {
+          "$ref": "#/definitions/TenantDomain"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "ServerUrl", "SecretArn", "Version" ]
+      "required": [
+        "TenantDomain",
+        "SecretArn",
+        "OneDriveUsers"
+      ],
+      "type": "object"
     },
-    "ConfluenceVersion" : {
-      "type" : "string",
-      "enum" : [ "CLOUD", "SERVER" ]
+    "OneDriveUser": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^(?!\\s).+@([a-zA-Z0-9_\\-\\.]+)\\.([a-zA-Z]{2,5})$",
+      "type": "string"
     },
-    "ConfluenceSpaceConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "CrawlPersonalSpaces" : {
-          "type" : "boolean"
+    "OneDriveUserList": {
+      "items": {
+        "$ref": "#/definitions/OneDriveUser"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "type": "array"
+    },
+    "OneDriveUsers": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "OneDriveUserList"
+          ]
         },
-        "CrawlArchivedSpaces" : {
-          "type" : "boolean"
+        {
+          "required": [
+            "OneDriveUserS3Path"
+          ]
+        }
+      ],
+      "properties": {
+        "OneDriveUserList": {
+          "$ref": "#/definitions/OneDriveUserList"
         },
-        "IncludeSpaces" : {
-          "$ref" : "#/definitions/ConfluenceSpaceList"
-        },
-        "ExcludeSpaces" : {
-          "$ref" : "#/definitions/ConfluenceSpaceList"
-        },
-        "SpaceFieldMappings" : {
-          "$ref" : "#/definitions/ConfluenceSpaceFieldMappingsList"
+        "OneDriveUserS3Path": {
+          "$ref": "#/definitions/S3Path"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ConfluenceSpaceFieldMappingsList" : {
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 4,
-      "items" : {
-        "$ref" : "#/definitions/ConfluenceSpaceToIndexFieldMapping"
-      }
-    },
-    "ConfluenceSpaceToIndexFieldMapping" : {
-      "type" : "object",
-      "properties" : {
-        "DataSourceFieldName" : {
-          "$ref" : "#/definitions/ConfluenceSpaceFieldName"
+    "ProxyConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Credentials": {
+          "$ref": "#/definitions/SecretArn"
         },
-        "DateFieldFormat" : {
-          "$ref" : "#/definitions/DateFieldFormat"
+        "Host": {
+          "maxLength": 253,
+          "minLength": 1,
+          "pattern": "([^\\s]*)",
+          "type": "string"
         },
-        "IndexFieldName" : {
-          "$ref" : "#/definitions/IndexFieldName"
+        "Port": {
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "DataSourceFieldName", "IndexFieldName" ]
+      "required": [
+        "Host",
+        "Port"
+      ],
+      "type": "object"
     },
-    "ConfluenceSpaceFieldName" : {
-      "type" : "string",
-      "enum" : [ "DISPLAY_URL", "ITEM_TYPE", "SPACE_KEY", "URL" ]
+    "QueryIdentifiersEnclosingOption": {
+      "enum": [
+        "DOUBLE_QUOTES",
+        "NONE"
+      ],
+      "type": "string"
     },
-    "ConfluenceSpaceList" : {
-      "type" : "array",
-      "minItems" : 1,
-      "items" : {
-        "$ref" : "#/definitions/ConfluenceSpaceIdentifier"
-      }
+    "RoleArn": {
+      "maxLength": 1284,
+      "minLength": 1,
+      "pattern": "arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}",
+      "type": "string"
     },
-    "ConfluenceSpaceIdentifier" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+    "S3BucketName": {
+      "maxLength": 63,
+      "minLength": 3,
+      "pattern": "[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]",
+      "type": "string"
     },
-    "ConfluencePageConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "PageFieldMappings" : {
-          "$ref" : "#/definitions/ConfluencePageFieldMappingsList"
+    "S3DataSourceConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AccessControlListConfiguration": {
+          "$ref": "#/definitions/AccessControlListConfiguration"
+        },
+        "BucketName": {
+          "$ref": "#/definitions/S3BucketName"
+        },
+        "DocumentsMetadataConfiguration": {
+          "$ref": "#/definitions/DocumentsMetadataConfiguration"
+        },
+        "ExclusionPatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
+        },
+        "InclusionPatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
+        },
+        "InclusionPrefixes": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "BucketName"
+      ],
+      "type": "object"
     },
-    "ConfluencePageFieldMappingsList" : {
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 12,
-      "items" : {
-        "$ref" : "#/definitions/ConfluencePageToIndexFieldMapping"
-      }
+    "S3ObjectKey": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "type": "string"
     },
-    "ConfluencePageToIndexFieldMapping" : {
-      "type" : "object",
-      "properties" : {
-        "DataSourceFieldName" : {
-          "$ref" : "#/definitions/ConfluencePageFieldName"
+    "S3Path": {
+      "additionalProperties": false,
+      "properties": {
+        "Bucket": {
+          "$ref": "#/definitions/S3BucketName"
         },
-        "DateFieldFormat" : {
-          "$ref" : "#/definitions/DateFieldFormat"
-        },
-        "IndexFieldName" : {
-          "$ref" : "#/definitions/IndexFieldName"
+        "Key": {
+          "$ref": "#/definitions/S3ObjectKey"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "DataSourceFieldName", "IndexFieldName" ]
+      "required": [
+        "Bucket",
+        "Key"
+      ],
+      "type": "object"
     },
-    "ConfluencePageFieldName" : {
-      "type" : "string",
-      "enum" : [ "AUTHOR", "CONTENT_STATUS", "CREATED_DATE", "DISPLAY_URL", "ITEM_TYPE", "LABELS", "MODIFIED_DATE", "PARENT_ID", "SPACE_KEY", "SPACE_NAME", "URL", "VERSION" ]
-    },
-    "ConfluenceBlogConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "BlogFieldMappings" : {
-          "$ref" : "#/definitions/ConfluenceBlogFieldMappingsList"
+    "SalesforceChatterFeedConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DocumentDataFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
+        },
+        "DocumentTitleFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
+        },
+        "FieldMappings": {
+          "$ref": "#/definitions/DataSourceToIndexFieldMappingList"
+        },
+        "IncludeFilterTypes": {
+          "$ref": "#/definitions/SalesforceChatterFeedIncludeFilterTypes"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "DocumentDataFieldName"
+      ],
+      "type": "object"
     },
-    "ConfluenceBlogFieldMappingsList" : {
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 9,
-      "items" : {
-        "$ref" : "#/definitions/ConfluenceBlogToIndexFieldMapping"
-      }
+    "SalesforceChatterFeedIncludeFilterType": {
+      "enum": [
+        "ACTIVE_USER",
+        "STANDARD_USER"
+      ],
+      "type": "string"
     },
-    "ConfluenceBlogToIndexFieldMapping" : {
-      "type" : "object",
-      "properties" : {
-        "DataSourceFieldName" : {
-          "$ref" : "#/definitions/ConfluenceBlogFieldName"
+    "SalesforceChatterFeedIncludeFilterTypes": {
+      "items": {
+        "$ref": "#/definitions/SalesforceChatterFeedIncludeFilterType"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "type": "array"
+    },
+    "SalesforceConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ChatterFeedConfiguration": {
+          "$ref": "#/definitions/SalesforceChatterFeedConfiguration"
         },
-        "DateFieldFormat" : {
-          "$ref" : "#/definitions/DateFieldFormat"
+        "CrawlAttachments": {
+          "type": "boolean"
         },
-        "IndexFieldName" : {
-          "$ref" : "#/definitions/IndexFieldName"
+        "ExcludeAttachmentFilePatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
+        },
+        "IncludeAttachmentFilePatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
+        },
+        "KnowledgeArticleConfiguration": {
+          "$ref": "#/definitions/SalesforceKnowledgeArticleConfiguration"
+        },
+        "SecretArn": {
+          "$ref": "#/definitions/SecretArn"
+        },
+        "ServerUrl": {
+          "$ref": "#/definitions/Url"
+        },
+        "StandardObjectAttachmentConfiguration": {
+          "$ref": "#/definitions/SalesforceStandardObjectAttachmentConfiguration"
+        },
+        "StandardObjectConfigurations": {
+          "$ref": "#/definitions/SalesforceStandardObjectConfigurationList"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "DataSourceFieldName", "IndexFieldName" ]
+      "required": [
+        "ServerUrl",
+        "SecretArn"
+      ],
+      "type": "object"
     },
-    "ConfluenceBlogFieldName" : {
-      "type" : "string",
-      "enum" : [ "AUTHOR", "DISPLAY_URL", "ITEM_TYPE", "LABELS", "PUBLISH_DATE", "SPACE_KEY", "SPACE_NAME", "URL", "VERSION" ]
-    },
-    "ConfluenceAttachmentConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "CrawlAttachments" : {
-          "type" : "boolean"
+    "SalesforceCustomKnowledgeArticleTypeConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DocumentDataFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
         },
-        "AttachmentFieldMappings" : {
-          "$ref" : "#/definitions/ConfluenceAttachmentFieldMappingsList"
+        "DocumentTitleFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
+        },
+        "FieldMappings": {
+          "$ref": "#/definitions/DataSourceToIndexFieldMappingList"
+        },
+        "Name": {
+          "$ref": "#/definitions/SalesforceCustomKnowledgeArticleTypeName"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Name",
+        "DocumentDataFieldName"
+      ],
+      "type": "object"
     },
-    "ConfluenceAttachmentFieldMappingsList" : {
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 11,
-      "items" : {
-        "$ref" : "#/definitions/ConfluenceAttachmentToIndexFieldMapping"
-      }
+    "SalesforceCustomKnowledgeArticleTypeConfigurationList": {
+      "items": {
+        "$ref": "#/definitions/SalesforceCustomKnowledgeArticleTypeConfiguration"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
     },
-    "ConfluenceAttachmentToIndexFieldMapping" : {
-      "type" : "object",
-      "properties" : {
-        "DataSourceFieldName" : {
-          "$ref" : "#/definitions/ConfluenceAttachmentFieldName"
+    "SalesforceCustomKnowledgeArticleTypeName": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "SalesforceKnowledgeArticleConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "CustomKnowledgeArticleTypeConfigurations": {
+          "$ref": "#/definitions/SalesforceCustomKnowledgeArticleTypeConfigurationList"
         },
-        "DateFieldFormat" : {
-          "$ref" : "#/definitions/DateFieldFormat"
+        "IncludedStates": {
+          "$ref": "#/definitions/SalesforceKnowledgeArticleStateList"
         },
-        "IndexFieldName" : {
-          "$ref" : "#/definitions/IndexFieldName"
+        "StandardKnowledgeArticleTypeConfiguration": {
+          "$ref": "#/definitions/SalesforceStandardKnowledgeArticleTypeConfiguration"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "DataSourceFieldName", "IndexFieldName" ]
+      "required": [
+        "IncludedStates"
+      ],
+      "type": "object"
     },
-    "GoogleDriveConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "SecretArn" : {
-          "$ref" : "#/definitions/SecretArn"
+    "SalesforceKnowledgeArticleState": {
+      "enum": [
+        "DRAFT",
+        "PUBLISHED",
+        "ARCHIVED"
+      ],
+      "type": "string"
+    },
+    "SalesforceKnowledgeArticleStateList": {
+      "items": {
+        "$ref": "#/definitions/SalesforceKnowledgeArticleState"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "type": "array"
+    },
+    "SalesforceStandardKnowledgeArticleTypeConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DocumentDataFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
         },
-        "InclusionPatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
+        "DocumentTitleFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
         },
-        "ExclusionPatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
-        },
-        "FieldMappings" : {
-          "$ref" : "#/definitions/DataSourceToIndexFieldMappingList"
-        },
-        "ExcludeMimeTypes" : {
-          "$ref" : "#/definitions/ExcludeMimeTypesList"
-        },
-        "ExcludeUserAccounts" : {
-          "$ref" : "#/definitions/ExcludeUserAccountsList"
-        },
-        "ExcludeSharedDrives" : {
-          "$ref" : "#/definitions/ExcludeSharedDrivesList"
+        "FieldMappings": {
+          "$ref": "#/definitions/DataSourceToIndexFieldMappingList"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "SecretArn" ]
+      "required": [
+        "DocumentDataFieldName"
+      ],
+      "type": "object"
     },
-    "ExcludeMimeTypesList" : {
-      "type" : "array",
-      "minItems" : 0,
-      "maxItems" : 30,
-      "items" : {
-        "$ref" : "#/definitions/MimeType"
-      }
-    },
-    "MimeType" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256
-    },
-    "ExcludeUserAccountsList" : {
-      "type" : "array",
-      "minItems" : 0,
-      "maxItems" : 100,
-      "items" : {
-        "$ref" : "#/definitions/UserAccount"
-      }
-    },
-    "UserAccount" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256
-    },
-    "ExcludeSharedDrivesList" : {
-      "type" : "array",
-      "minItems" : 0,
-      "maxItems" : 100,
-      "items" : {
-        "$ref" : "#/definitions/SharedDriveId"
-      }
-    },
-    "SharedDriveId" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256
-    },
-    "ConfluenceAttachmentFieldName" : {
-      "type" : "string",
-      "enum" : [ "AUTHOR", "CONTENT_TYPE", "CREATED_DATE", "DISPLAY_URL", "FILE_SIZE", "ITEM_TYPE", "PARENT_ID", "SPACE_KEY", "SPACE_NAME", "URL", "VERSION" ]
-    },
-    "WebCrawlerSiteMap" : {
-      "type" : "string",
-      "pattern" : "^(https?):\\/\\/([^\\s]*)",
-      "minLength" : 1,
-      "maxLength" : 2048
-    },
-    "WebCrawlerSiteMaps" : {
-      "type" : "array",
-      "minItems" : 0,
-      "maxItems" : 3,
-      "items" : {
-        "$ref" : "#/definitions/WebCrawlerSiteMap"
-      }
-    },
-    "WebCrawlerSiteMapsConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "SiteMaps" : {
-          "$ref" : "#/definitions/WebCrawlerSiteMaps"
+    "SalesforceStandardObjectAttachmentConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DocumentTitleFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
+        },
+        "FieldMappings": {
+          "$ref": "#/definitions/DataSourceToIndexFieldMappingList"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "SiteMaps" ]
+      "type": "object"
     },
-    "WebCrawlerSeedUrl" : {
-      "type" : "string",
-      "pattern" : "^(https?)://([^\\s]*)",
-      "minLength" : 1,
-      "maxLength" : 2048
-    },
-    "WebCrawlerSeedUrlList" : {
-      "type" : "array",
-      "minItems" : 0,
-      "maxItems" : 100,
-      "items" : {
-        "$ref" : "#/definitions/WebCrawlerSeedUrl"
-      }
-    },
-    "WebCrawlerSeedUrlConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "SeedUrls" : {
-          "$ref" : "#/definitions/WebCrawlerSeedUrlList"
+    "SalesforceStandardObjectConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DocumentDataFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
         },
-        "WebCrawlerMode" : {
-          "type" : "string",
-          "enum" : [ "HOST_ONLY", "SUBDOMAINS", "EVERYTHING" ]
+        "DocumentTitleFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
+        },
+        "FieldMappings": {
+          "$ref": "#/definitions/DataSourceToIndexFieldMappingList"
+        },
+        "Name": {
+          "$ref": "#/definitions/SalesforceStandardObjectName"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "SeedUrls" ]
+      "required": [
+        "Name",
+        "DocumentDataFieldName"
+      ],
+      "type": "object"
     },
-    "WebCrawlerUrls" : {
-      "type" : "object",
-      "properties" : {
-        "SeedUrlConfiguration" : {
-          "$ref" : "#/definitions/WebCrawlerSeedUrlConfiguration"
+    "SalesforceStandardObjectConfigurationList": {
+      "items": {
+        "$ref": "#/definitions/SalesforceStandardObjectConfiguration"
+      },
+      "maxItems": 17,
+      "minItems": 1,
+      "type": "array"
+    },
+    "SalesforceStandardObjectName": {
+      "enum": [
+        "ACCOUNT",
+        "CAMPAIGN",
+        "CASE",
+        "CONTACT",
+        "CONTRACT",
+        "DOCUMENT",
+        "GROUP",
+        "IDEA",
+        "LEAD",
+        "OPPORTUNITY",
+        "PARTNER",
+        "PRICEBOOK",
+        "PRODUCT",
+        "PROFILE",
+        "SOLUTION",
+        "TASK",
+        "USER"
+      ],
+      "type": "string"
+    },
+    "Schedule": {
+      "maxLength": 1000,
+      "type": "string"
+    },
+    "SecretArn": {
+      "maxLength": 1284,
+      "minLength": 1,
+      "pattern": "arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}",
+      "type": "string"
+    },
+    "ServiceNowAuthenticationType": {
+      "enum": [
+        "HTTP_BASIC",
+        "OAUTH2"
+      ],
+      "type": "string"
+    },
+    "ServiceNowBuildVersionType": {
+      "enum": [
+        "LONDON",
+        "OTHERS"
+      ],
+      "type": "string"
+    },
+    "ServiceNowConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AuthenticationType": {
+          "$ref": "#/definitions/ServiceNowAuthenticationType"
         },
-        "SiteMapsConfiguration" : {
-          "$ref" : "#/definitions/WebCrawlerSiteMapsConfiguration"
+        "HostUrl": {
+          "$ref": "#/definitions/ServiceNowHostUrl"
+        },
+        "KnowledgeArticleConfiguration": {
+          "$ref": "#/definitions/ServiceNowKnowledgeArticleConfiguration"
+        },
+        "SecretArn": {
+          "$ref": "#/definitions/SecretArn"
+        },
+        "ServiceCatalogConfiguration": {
+          "$ref": "#/definitions/ServiceNowServiceCatalogConfiguration"
+        },
+        "ServiceNowBuildVersion": {
+          "$ref": "#/definitions/ServiceNowBuildVersionType"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "HostUrl",
+        "SecretArn",
+        "ServiceNowBuildVersion"
+      ],
+      "type": "object"
     },
-    "ProxyConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Host" : {
-          "type" : "string",
-          "pattern" : "([^\\s]*)",
-          "minLength" : 1,
-          "maxLength" : 253
+    "ServiceNowHostUrl": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "^(?!(^(https?|ftp|file):\\/\\/))[a-z0-9-]+(\\.service-now\\.com)$",
+      "type": "string"
+    },
+    "ServiceNowKnowledgeArticleConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "CrawlAttachments": {
+          "type": "boolean"
         },
-        "Port" : {
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 65535
+        "DocumentDataFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
         },
-        "Credentials" : {
-          "$ref" : "#/definitions/SecretArn"
+        "DocumentTitleFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
+        },
+        "ExcludeAttachmentFilePatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
+        },
+        "FieldMappings": {
+          "$ref": "#/definitions/DataSourceToIndexFieldMappingList"
+        },
+        "FilterQuery": {
+          "$ref": "#/definitions/ServiceNowKnowledgeArticleFilterQuery"
+        },
+        "IncludeAttachmentFilePatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Host", "Port" ]
+      "required": [
+        "DocumentDataFieldName"
+      ],
+      "type": "object"
     },
-    "WebCrawlerBasicAuthentication" : {
-      "type" : "object",
-      "properties" : {
-        "Host" : {
-          "type" : "string",
-          "pattern" : "([^\\s]*)",
-          "minLength" : 1,
-          "maxLength" : 253
+    "ServiceNowKnowledgeArticleFilterQuery": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ServiceNowServiceCatalogConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "CrawlAttachments": {
+          "type": "boolean"
         },
-        "Port" : {
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 65535
+        "DocumentDataFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
         },
-        "Credentials" : {
-          "$ref" : "#/definitions/SecretArn"
+        "DocumentTitleFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
+        },
+        "ExcludeAttachmentFilePatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
+        },
+        "FieldMappings": {
+          "$ref": "#/definitions/DataSourceToIndexFieldMappingList"
+        },
+        "IncludeAttachmentFilePatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Host", "Port", "Credentials" ]
+      "required": [
+        "DocumentDataFieldName"
+      ],
+      "type": "object"
     },
-    "WebCrawlerBasicAuthenticationList" : {
-      "type" : "array",
-      "maxItems" : 10,
-      "items" : {
-        "$ref" : "#/definitions/WebCrawlerBasicAuthentication"
-      }
-    },
-    "WebCrawlerAuthenticationConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "BasicAuthentication" : {
-          "$ref" : "#/definitions/WebCrawlerBasicAuthenticationList"
+    "SharePointConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "CrawlAttachments": {
+          "type": "boolean"
+        },
+        "DisableLocalGroups": {
+          "$ref": "#/definitions/DisableLocalGroups"
+        },
+        "DocumentTitleFieldName": {
+          "$ref": "#/definitions/DataSourceFieldName"
+        },
+        "ExclusionPatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
+        },
+        "FieldMappings": {
+          "$ref": "#/definitions/DataSourceToIndexFieldMappingList"
+        },
+        "InclusionPatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
+        },
+        "SecretArn": {
+          "$ref": "#/definitions/SecretArn"
+        },
+        "SharePointVersion": {
+          "enum": [
+            "SHAREPOINT_ONLINE",
+            "SHAREPOINT_2013",
+            "SHAREPOINT_2016"
+          ],
+          "type": "string"
+        },
+        "SslCertificateS3Path": {
+          "$ref": "#/definitions/S3Path"
+        },
+        "Urls": {
+          "items": {
+            "$ref": "#/definitions/Url"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "UseChangeLog": {
+          "type": "boolean"
+        },
+        "VpcConfiguration": {
+          "$ref": "#/definitions/DataSourceVpcConfiguration"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Urls",
+        "SecretArn",
+        "SharePointVersion"
+      ],
+      "type": "object"
     },
-    "WebCrawlerConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Urls" : {
-          "$ref" : "#/definitions/WebCrawlerUrls"
-        },
-        "CrawlDepth" : {
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 10
-        },
-        "MaxLinksPerPage" : {
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 1000
-        },
-        "MaxContentSizePerPageInMegaBytes" : {
-          "type" : "number",
-          "minimum" : 0,
-          "maximum" : 50
-        },
-        "MaxUrlsPerMinuteCrawlRate" : {
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 300
-        },
-        "UrlInclusionPatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
-        },
-        "UrlExclusionPatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
-        },
-        "ProxyConfiguration" : {
-          "$ref" : "#/definitions/ProxyConfiguration"
-        },
-        "AuthenticationConfiguration" : {
-          "$ref" : "#/definitions/WebCrawlerAuthenticationConfiguration"
+    "SharedDriveId": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "SqlConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "QueryIdentifiersEnclosingOption": {
+          "$ref": "#/definitions/QueryIdentifiersEnclosingOption"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Urls" ]
+      "type": "object"
     },
-    "WorkDocsConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "OrganizationId" : {
-          "type" : "string",
-          "minLength" : 12,
-          "maxLength" : 12,
-          "pattern" : "d-[0-9a-fA-F]{10}"
+    "TableName": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "CrawlComments" : {
-          "type" : "boolean"
-        },
-        "UseChangeLog" : {
-          "type" : "boolean"
-        },
-        "InclusionPatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
-        },
-        "ExclusionPatterns" : {
-          "$ref" : "#/definitions/DataSourceInclusionsExclusionsStrings"
-        },
-        "FieldMappings" : {
-          "$ref" : "#/definitions/DataSourceToIndexFieldMappingList"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "OrganizationId" ]
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "TemplateConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Template" : {
-          "type" : "object"
+    "TagList": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array"
+    },
+    "TemplateConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Template": {
+          "type": "object"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Template" ]
+      "required": [
+        "Template"
+      ],
+      "type": "object"
     },
-    "DataSourceConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "S3Configuration" : {
-          "$ref" : "#/definitions/S3DataSourceConfiguration"
-        },
-        "SharePointConfiguration" : {
-          "$ref" : "#/definitions/SharePointConfiguration"
-        },
-        "SalesforceConfiguration" : {
-          "$ref" : "#/definitions/SalesforceConfiguration"
-        },
-        "OneDriveConfiguration" : {
-          "$ref" : "#/definitions/OneDriveConfiguration"
-        },
-        "ServiceNowConfiguration" : {
-          "$ref" : "#/definitions/ServiceNowConfiguration"
-        },
-        "DatabaseConfiguration" : {
-          "$ref" : "#/definitions/DatabaseConfiguration"
-        },
-        "ConfluenceConfiguration" : {
-          "$ref" : "#/definitions/ConfluenceConfiguration"
-        },
-        "GoogleDriveConfiguration" : {
-          "$ref" : "#/definitions/GoogleDriveConfiguration"
-        },
-        "WebCrawlerConfiguration" : {
-          "$ref" : "#/definitions/WebCrawlerConfiguration"
-        },
-        "WorkDocsConfiguration" : {
-          "$ref" : "#/definitions/WorkDocsConfiguration"
-        },
-        "TemplateConfiguration" : {
-          "$ref" : "#/definitions/TemplateConfiguration"
+    "TenantDomain": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^([a-zA-Z0-9]+(-[a-zA-Z0-9]+)*\\.)+[a-z]{2,}$",
+      "type": "string"
+    },
+    "Timestamp": {
+      "type": "string"
+    },
+    "Type": {
+      "enum": [
+        "S3",
+        "SHAREPOINT",
+        "SALESFORCE",
+        "ONEDRIVE",
+        "SERVICENOW",
+        "DATABASE",
+        "CUSTOM",
+        "CONFLUENCE",
+        "GOOGLEDRIVE",
+        "WEBCRAWLER",
+        "WORKDOCS",
+        "TEMPLATE"
+      ],
+      "type": "string"
+    },
+    "Url": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "^(https?|ftp|file)://([^\\s]*)",
+      "type": "string"
+    },
+    "UserAccount": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "WebCrawlerAuthenticationConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "BasicAuthentication": {
+          "$ref": "#/definitions/WebCrawlerBasicAuthenticationList"
         }
       },
-      "additionalProperties" : false,
-      "oneOf" : [ {
-        "required" : [ "S3Configuration" ]
-      }, {
-        "required" : [ "SharePointConfiguration" ]
-      }, {
-        "required" : [ "SalesforceConfiguration" ]
-      }, {
-        "required" : [ "OneDriveConfiguration" ]
-      }, {
-        "required" : [ "ServiceNowConfiguration" ]
-      }, {
-        "required" : [ "DatabaseConfiguration" ]
-      }, {
-        "required" : [ "ConfluenceConfiguration" ]
-      }, {
-        "required" : [ "GoogleDriveConfiguration" ]
-      }, {
-        "required" : [ "WebCrawlerConfiguration" ]
-      }, {
-        "required" : [ "WorkDocsConfiguration" ]
-      }, {
-        "required" : [ "TemplateConfiguration" ]
-      } ]
+      "type": "object"
     },
-    "Name" : {
-      "description" : "Name of data source",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1000
-    },
-    "Type" : {
-      "description" : "Data source type",
-      "type" : "string",
-      "enum" : [ "S3", "SHAREPOINT", "SALESFORCE", "ONEDRIVE", "SERVICENOW", "DATABASE", "CUSTOM", "CONFLUENCE", "GOOGLEDRIVE", "WEBCRAWLER", "WORKDOCS", "TEMPLATE" ]
-    },
-    "Description" : {
-      "description" : "Description of data source",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1000
-    },
-    "LanguageCode" : {
-      "description" : "The code for a language.",
-      "type" : "string",
-      "minLength" : 2,
-      "maxLength" : 10,
-      "pattern" : "[a-zA-Z-]*"
-    },
-    "RoleArn" : {
-      "description" : "Role ARN",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1284,
-      "pattern" : "arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}"
-    },
-    "Schedule" : {
-      "description" : "Schedule",
-      "type" : "string",
-      "maxLength" : 1000
-    },
-    "Id" : {
-      "description" : "ID of data source",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 100
-    },
-    "Arn" : {
-      "type" : "string",
-      "maxLength" : 1000
-    },
-    "CustomDocumentEnrichmentConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "InlineConfigurations" : {
-          "$ref" : "#/definitions/InlineConfigurations"
+    "WebCrawlerBasicAuthentication": {
+      "additionalProperties": false,
+      "properties": {
+        "Credentials": {
+          "$ref": "#/definitions/SecretArn"
         },
-        "PreExtractionHookConfiguration" : {
-          "$ref" : "#/definitions/HookConfiguration"
+        "Host": {
+          "maxLength": 253,
+          "minLength": 1,
+          "pattern": "([^\\s]*)",
+          "type": "string"
         },
-        "PostExtractionHookConfiguration" : {
-          "$ref" : "#/definitions/HookConfiguration"
-        },
-        "RoleArn" : {
-          "$ref" : "#/definitions/RoleArn"
+        "Port": {
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Host",
+        "Port",
+        "Credentials"
+      ],
+      "type": "object"
     },
-    "InlineConfigurations" : {
-      "description" : "List of InlineCustomDocumentEnrichmentConfigurations",
-      "type" : "array",
-      "maxItems" : 100,
-      "items" : {
-        "$ref" : "#/definitions/InlineCustomDocumentEnrichmentConfiguration"
-      }
+    "WebCrawlerBasicAuthenticationList": {
+      "items": {
+        "$ref": "#/definitions/WebCrawlerBasicAuthentication"
+      },
+      "maxItems": 10,
+      "type": "array"
     },
-    "InlineCustomDocumentEnrichmentConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Condition" : {
-          "$ref" : "#/definitions/DocumentAttributeCondition"
+    "WebCrawlerConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AuthenticationConfiguration": {
+          "$ref": "#/definitions/WebCrawlerAuthenticationConfiguration"
         },
-        "Target" : {
-          "$ref" : "#/definitions/DocumentAttributeTarget"
+        "CrawlDepth": {
+          "maximum": 10,
+          "minimum": 1,
+          "type": "integer"
         },
-        "DocumentContentDeletion" : {
-          "type" : "boolean"
+        "MaxContentSizePerPageInMegaBytes": {
+          "maximum": 50,
+          "minimum": 0,
+          "type": "number"
+        },
+        "MaxLinksPerPage": {
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "MaxUrlsPerMinuteCrawlRate": {
+          "maximum": 300,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "ProxyConfiguration": {
+          "$ref": "#/definitions/ProxyConfiguration"
+        },
+        "UrlExclusionPatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
+        },
+        "UrlInclusionPatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
+        },
+        "Urls": {
+          "$ref": "#/definitions/WebCrawlerUrls"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Urls"
+      ],
+      "type": "object"
     },
-    "DocumentAttributeCondition" : {
-      "type" : "object",
-      "properties" : {
-        "ConditionDocumentAttributeKey" : {
-          "$ref" : "#/definitions/DocumentAttributeKey"
+    "WebCrawlerSeedUrl": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "^(https?)://([^\\s]*)",
+      "type": "string"
+    },
+    "WebCrawlerSeedUrlConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "SeedUrls": {
+          "$ref": "#/definitions/WebCrawlerSeedUrlList"
         },
-        "Operator" : {
-          "$ref" : "#/definitions/ConditionOperator"
-        },
-        "ConditionOnValue" : {
-          "$ref" : "#/definitions/DocumentAttributeValue"
+        "WebCrawlerMode": {
+          "enum": [
+            "HOST_ONLY",
+            "SUBDOMAINS",
+            "EVERYTHING"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "ConditionDocumentAttributeKey", "Operator" ],
-      "additionalProperties" : false
+      "required": [
+        "SeedUrls"
+      ],
+      "type": "object"
     },
-    "DocumentAttributeTarget" : {
-      "type" : "object",
-      "properties" : {
-        "TargetDocumentAttributeKey" : {
-          "$ref" : "#/definitions/DocumentAttributeKey"
-        },
-        "TargetDocumentAttributeValueDeletion" : {
-          "type" : "boolean"
-        },
-        "TargetDocumentAttributeValue" : {
-          "$ref" : "#/definitions/DocumentAttributeValue"
+    "WebCrawlerSeedUrlList": {
+      "items": {
+        "$ref": "#/definitions/WebCrawlerSeedUrl"
+      },
+      "maxItems": 100,
+      "minItems": 0,
+      "type": "array"
+    },
+    "WebCrawlerSiteMap": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "^(https?):\\/\\/([^\\s]*)",
+      "type": "string"
+    },
+    "WebCrawlerSiteMaps": {
+      "items": {
+        "$ref": "#/definitions/WebCrawlerSiteMap"
+      },
+      "maxItems": 3,
+      "minItems": 0,
+      "type": "array"
+    },
+    "WebCrawlerSiteMapsConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "SiteMaps": {
+          "$ref": "#/definitions/WebCrawlerSiteMaps"
         }
       },
-      "required" : [ "TargetDocumentAttributeKey" ],
-      "additionalProperties" : false
+      "required": [
+        "SiteMaps"
+      ],
+      "type": "object"
     },
-    "ConditionOperator" : {
-      "type" : "string",
-      "enum" : [ "GreaterThan", "GreaterThanOrEquals", "LessThan", "LessThanOrEquals", "Equals", "NotEquals", "Contains", "NotContains", "Exists", "NotExists", "BeginsWith" ]
-    },
-    "DocumentAttributeKey" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 200,
-      "pattern" : "[a-zA-Z0-9_][a-zA-Z0-9_-]*"
-    },
-    "DocumentAttributeValue" : {
-      "type" : "object",
-      "properties" : {
-        "StringValue" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 2048
+    "WebCrawlerUrls": {
+      "additionalProperties": false,
+      "properties": {
+        "SeedUrlConfiguration": {
+          "$ref": "#/definitions/WebCrawlerSeedUrlConfiguration"
         },
-        "StringListValue" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "LongValue" : {
-          "$ref" : "#/definitions/Long"
-        },
-        "DateValue" : {
-          "$ref" : "#/definitions/Timestamp"
+        "SiteMapsConfiguration": {
+          "$ref": "#/definitions/WebCrawlerSiteMapsConfiguration"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Long" : {
-      "type" : "integer",
-      "format" : "int64"
-    },
-    "Timestamp" : {
-      "type" : "string"
-    },
-    "HookConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "InvocationCondition" : {
-          "$ref" : "#/definitions/DocumentAttributeCondition"
+    "WorkDocsConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "CrawlComments": {
+          "type": "boolean"
         },
-        "LambdaArn" : {
-          "$ref" : "#/definitions/LambdaArn"
+        "ExclusionPatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
         },
-        "S3Bucket" : {
-          "$ref" : "#/definitions/S3BucketName"
+        "FieldMappings": {
+          "$ref": "#/definitions/DataSourceToIndexFieldMappingList"
+        },
+        "InclusionPatterns": {
+          "$ref": "#/definitions/DataSourceInclusionsExclusionsStrings"
+        },
+        "OrganizationId": {
+          "maxLength": 12,
+          "minLength": 12,
+          "pattern": "d-[0-9a-fA-F]{10}",
+          "type": "string"
+        },
+        "UseChangeLog": {
+          "type": "boolean"
         }
       },
-      "required" : [ "LambdaArn", "S3Bucket" ],
-      "additionalProperties" : false
-    },
-    "LambdaArn" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 2048
+      "required": [
+        "OrganizationId"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Id" : {
-      "$ref" : "#/definitions/Id"
+  "deprecatedProperties": [
+    "/properties/DataSourceConfiguration/S3Configuration",
+    "/properties/DataSourceConfiguration/SharePointConfiguration",
+    "/properties/DataSourceConfiguration/SalesforceConfiguration",
+    "/properties/DataSourceConfiguration/OneDriveConfiguration",
+    "/properties/DataSourceConfiguration/ServiceNowConfiguration",
+    "/properties/DataSourceConfiguration/DatabaseConfiguration",
+    "/properties/DataSourceConfiguration/ConfluenceConfiguration",
+    "/properties/DataSourceConfiguration/GoogleDriveConfiguration",
+    "/properties/DataSourceConfiguration/WebCrawlerConfiguration",
+    "/properties/DataSourceConfiguration/WorkDocsConfiguration"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "kendra:CreateDataSource",
+        "kendra:DescribeDataSource",
+        "kendra:ListTagsForResource",
+        "iam:PassRole",
+        "kendra:TagResource"
+      ]
     },
-    "Arn" : {
-      "$ref" : "#/definitions/Arn"
+    "delete": {
+      "permissions": [
+        "kendra:DescribeDataSource",
+        "kendra:DeleteDataSource"
+      ],
+      "timeoutInMinutes": 720
     },
-    "Name" : {
-      "$ref" : "#/definitions/Name"
+    "list": {
+      "permissions": [
+        "kendra:ListDataSources"
+      ]
     },
-    "IndexId" : {
-      "$ref" : "#/definitions/IndexId"
+    "read": {
+      "permissions": [
+        "kendra:DescribeDataSource",
+        "kendra:ListTagsForResource"
+      ]
     },
-    "Type" : {
-      "$ref" : "#/definitions/Type"
-    },
-    "DataSourceConfiguration" : {
-      "$ref" : "#/definitions/DataSourceConfiguration"
-    },
-    "Description" : {
-      "$ref" : "#/definitions/Description"
-    },
-    "Schedule" : {
-      "$ref" : "#/definitions/Schedule"
-    },
-    "RoleArn" : {
-      "$ref" : "#/definitions/RoleArn"
-    },
-    "Tags" : {
-      "description" : "Tags for labeling the data source",
-      "$ref" : "#/definitions/TagList"
-    },
-    "CustomDocumentEnrichmentConfiguration" : {
-      "$ref" : "#/definitions/CustomDocumentEnrichmentConfiguration"
-    },
-    "LanguageCode" : {
-      "$ref" : "#/definitions/LanguageCode"
+    "update": {
+      "permissions": [
+        "kendra:DescribeDataSource",
+        "kendra:UpdateDataSource",
+        "kendra:ListTagsForResource",
+        "kendra:TagResource",
+        "kendra:UntagResource",
+        "iam:PassRole"
+      ]
     }
   },
-  "required" : [ "Name", "IndexId", "Type" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "kendra:CreateDataSource", "kendra:DescribeDataSource", "kendra:ListTagsForResource", "iam:PassRole", "kendra:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Id",
+    "/properties/IndexId"
+  ],
+  "properties": {
+    "Arn": {
+      "$ref": "#/definitions/Arn"
     },
-    "read" : {
-      "permissions" : [ "kendra:DescribeDataSource", "kendra:ListTagsForResource" ]
+    "CustomDocumentEnrichmentConfiguration": {
+      "$ref": "#/definitions/CustomDocumentEnrichmentConfiguration"
     },
-    "delete" : {
-      "permissions" : [ "kendra:DescribeDataSource", "kendra:DeleteDataSource" ],
-      "timeoutInMinutes" : 720
+    "DataSourceConfiguration": {
+      "$ref": "#/definitions/DataSourceConfiguration"
     },
-    "list" : {
-      "permissions" : [ "kendra:ListDataSources" ]
+    "Description": {
+      "$ref": "#/definitions/Description"
     },
-    "update" : {
-      "permissions" : [ "kendra:DescribeDataSource", "kendra:UpdateDataSource", "kendra:ListTagsForResource", "kendra:TagResource", "kendra:UntagResource", "iam:PassRole" ]
+    "Id": {
+      "$ref": "#/definitions/Id"
+    },
+    "IndexId": {
+      "$ref": "#/definitions/IndexId"
+    },
+    "LanguageCode": {
+      "$ref": "#/definitions/LanguageCode"
+    },
+    "Name": {
+      "$ref": "#/definitions/Name"
+    },
+    "RoleArn": {
+      "$ref": "#/definitions/RoleArn"
+    },
+    "Schedule": {
+      "$ref": "#/definitions/Schedule"
+    },
+    "Tags": {
+      "$ref": "#/definitions/TagList"
+    },
+    "Type": {
+      "$ref": "#/definitions/Type"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagUpdatable" : true,
-    "tagOnCreate" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "kendra:UntagResource", "kendra:TagResource", "kendra:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/Id",
+    "/properties/Arn"
+  ],
+  "required": [
+    "Name",
+    "IndexId",
+    "Type"
+  ],
+  "sourceUrl": "https://docs.aws.amazon.com/kendra/latest/dg/hiw-data-source.html",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "kendra:UntagResource",
+      "kendra:TagResource",
+      "kendra:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "additionalProperties" : false,
-  "primaryIdentifier" : [ "/properties/Id", "/properties/IndexId" ],
-  "readOnlyProperties" : [ "/properties/Id", "/properties/Arn" ],
-  "createOnlyProperties" : [ "/properties/Type", "/properties/IndexId" ],
-  "deprecatedProperties" : [ "/properties/DataSourceConfiguration/S3Configuration", "/properties/DataSourceConfiguration/SharePointConfiguration", "/properties/DataSourceConfiguration/SalesforceConfiguration", "/properties/DataSourceConfiguration/OneDriveConfiguration", "/properties/DataSourceConfiguration/ServiceNowConfiguration", "/properties/DataSourceConfiguration/DatabaseConfiguration", "/properties/DataSourceConfiguration/ConfluenceConfiguration", "/properties/DataSourceConfiguration/GoogleDriveConfiguration", "/properties/DataSourceConfiguration/WebCrawlerConfiguration", "/properties/DataSourceConfiguration/WorkDocsConfiguration" ]
+  "typeName": "AWS::Kendra::DataSource"
 }

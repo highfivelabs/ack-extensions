@@ -1,74 +1,102 @@
 {
-  "typeName" : "AWS::AppStream::DirectoryConfig",
-  "description" : "Resource Type definition for AWS::AppStream::DirectoryConfig",
-  "additionalProperties" : false,
-  "definitions" : {
-    "ServiceAccountCredentials" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "AccountName" : {
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/DirectoryName"
+  ],
+  "definitions": {
+    "CertificateBasedAuthProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "CertificateAuthorityArn": {
+          "type": "string"
         },
-        "AccountPassword" : {
-          "type" : "string"
+        "Status": {
+          "type": "string"
         }
       },
-      "required" : [ "AccountName", "AccountPassword" ]
+      "type": "object"
     },
-    "CertificateBasedAuthProperties" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Status" : {
-          "type" : "string"
+    "ServiceAccountCredentials": {
+      "additionalProperties": false,
+      "properties": {
+        "AccountName": {
+          "type": "string"
         },
-        "CertificateAuthorityArn" : {
-          "type" : "string"
+        "AccountPassword": {
+          "type": "string"
         }
-      }
+      },
+      "required": [
+        "AccountName",
+        "AccountPassword"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "OrganizationalUnitDistinguishedNames" : {
-      "type" : "array",
-      "uniqueItems" : false,
-      "items" : {
-        "type" : "string"
-      }
+  "handlers": {
+    "create": {
+      "permissions": [
+        "appstream:CreateDirectoryConfig",
+        "appstream:DescribeDirectoryConfigs",
+        "iam:CreateServiceLinkedRole"
+      ]
     },
-    "ServiceAccountCredentials" : {
-      "$ref" : "#/definitions/ServiceAccountCredentials"
+    "delete": {
+      "permissions": [
+        "appstream:DeleteDirectoryConfig",
+        "appstream:DescribeDirectoryConfigs",
+        "iam:DeleteServiceLinkedRole",
+        "iam:GetServiceLinkedRoleDeletionStatus"
+      ]
     },
-    "DirectoryName" : {
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "appstream:DescribeDirectoryConfigs"
+      ]
     },
-    "CertificateBasedAuthProperties" : {
-      "$ref" : "#/definitions/CertificateBasedAuthProperties"
+    "read": {
+      "permissions": [
+        "appstream:DescribeDirectoryConfigs"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "appstream:UpdateDirectoryConfig",
+        "appstream:DescribeDirectoryConfigs"
+      ]
     }
   },
-  "required" : [ "DirectoryName", "OrganizationalUnitDistinguishedNames", "ServiceAccountCredentials" ],
-  "writeOnlyProperties" : [ "/properties/ServiceAccountCredentials/AccountPassword" ],
-  "createOnlyProperties" : [ "/properties/DirectoryName" ],
-  "primaryIdentifier" : [ "/properties/DirectoryName" ],
-  "tagging" : {
-    "taggable" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "appstream:CreateDirectoryConfig", "appstream:DescribeDirectoryConfigs", "iam:CreateServiceLinkedRole" ]
+  "primaryIdentifier": [
+    "/properties/DirectoryName"
+  ],
+  "properties": {
+    "CertificateBasedAuthProperties": {
+      "$ref": "#/definitions/CertificateBasedAuthProperties"
     },
-    "update" : {
-      "permissions" : [ "appstream:UpdateDirectoryConfig", "appstream:DescribeDirectoryConfigs" ]
+    "DirectoryName": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "appstream:DescribeDirectoryConfigs" ]
+    "OrganizationalUnitDistinguishedNames": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
     },
-    "delete" : {
-      "permissions" : [ "appstream:DeleteDirectoryConfig", "appstream:DescribeDirectoryConfigs", "iam:DeleteServiceLinkedRole", "iam:GetServiceLinkedRoleDeletionStatus" ]
-    },
-    "list" : {
-      "permissions" : [ "appstream:DescribeDirectoryConfigs" ]
+    "ServiceAccountCredentials": {
+      "$ref": "#/definitions/ServiceAccountCredentials"
     }
-  }
+  },
+  "required": [
+    "DirectoryName",
+    "OrganizationalUnitDistinguishedNames",
+    "ServiceAccountCredentials"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::AppStream::DirectoryConfig",
+  "writeOnlyProperties": [
+    "/properties/ServiceAccountCredentials/AccountPassword"
+  ]
 }

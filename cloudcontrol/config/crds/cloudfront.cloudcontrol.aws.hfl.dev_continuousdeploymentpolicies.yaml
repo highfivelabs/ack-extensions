@@ -49,21 +49,10 @@ spec:
           spec:
             properties:
               continuousDeploymentPolicyConfig:
-                description: Contains the configuration for a continuous deployment
-                  policy.
                 properties:
                   enabled:
-                    description: A Boolean that indicates whether this continuous
-                      deployment policy is enabled (in effect). When this value is
-                      ``true``, this policy is enabled and in effect. When this value
-                      is ``false``, this policy is not enabled and has no effect.
                     type: boolean
                   singleHeaderPolicyConfig:
-                    description: This configuration determines which HTTP requests
-                      are sent to the staging distribution. If the HTTP request contains
-                      a header and value that matches what you specify here, the request
-                      is sent to the staging distribution. Otherwise the request is
-                      sent to the primary distribution.
                     properties:
                       header:
                         maxLength: 256
@@ -78,28 +67,14 @@ spec:
                     - value
                     type: object
                   singleWeightPolicyConfig:
-                    description: This configuration determines the percentage of HTTP
-                      requests that are sent to the staging distribution.
                     properties:
                       sessionStickinessConfig:
-                        description: Session stickiness provides the ability to define
-                          multiple requests from a single viewer as a single session.
-                          This prevents the potentially inconsistent experience of
-                          sending some of a given user's requests to your staging
-                          distribution, while others are sent to your primary distribution.
-                          Define the session duration using TTL values.
                         properties:
                           idleTTL:
-                            description: The amount of time after which you want sessions
-                              to cease if no requests are received. Allowed values
-                              are 300–3600 seconds (5–60 minutes).
                             maximum: 3600
                             minimum: 300
                             type: integer
                           maximumTTL:
-                            description: The maximum amount of time to consider requests
-                              from the viewer as being part of the same session. Allowed
-                              values are 300–3600 seconds (5–60 minutes).
                             maximum: 3600
                             minimum: 300
                             type: integer
@@ -115,28 +90,19 @@ spec:
                     - weight
                     type: object
                   stagingDistributionDnsNames:
-                    description: 'The CloudFront domain name of the staging distribution.
-                      For example: ``d111111abcdef8.cloudfront.net``.'
                     items:
                       type: string
                     minItems: 1
                     type: array
                   trafficConfig:
-                    description: The traffic configuration of your continuous deployment.
                     properties:
                       singleHeaderConfig:
-                        description: Determines which HTTP requests are sent to the
-                          staging distribution.
                         properties:
                           header:
-                            description: The request header name that you want CloudFront
-                              to send to your staging distribution. The header must
-                              contain the prefix ``aws-cf-cd-``.
                             maxLength: 256
                             minLength: 1
                             type: string
                           value:
-                            description: The request header value.
                             maxLength: 1783
                             minLength: 1
                             type: string
@@ -145,30 +111,14 @@ spec:
                         - value
                         type: object
                       singleWeightConfig:
-                        description: This configuration determines the percentage
-                          of HTTP requests that are sent to the staging distribution.
                         properties:
                           sessionStickinessConfig:
-                            description: Session stickiness provides the ability to
-                              define multiple requests from a single viewer as a single
-                              session. This prevents the potentially inconsistent
-                              experience of sending some of a given user's requests
-                              to your staging distribution, while others are sent
-                              to your primary distribution. Define the session duration
-                              using TTL values.
                             properties:
                               idleTTL:
-                                description: The amount of time after which you want
-                                  sessions to cease if no requests are received. Allowed
-                                  values are 300–3600 seconds (5–60 minutes).
                                 maximum: 3600
                                 minimum: 300
                                 type: integer
                               maximumTTL:
-                                description: The maximum amount of time to consider
-                                  requests from the viewer as being part of the same
-                                  session. Allowed values are 300–3600 seconds (5–60
-                                  minutes).
                                 maximum: 3600
                                 minimum: 300
                                 type: integer
@@ -177,10 +127,6 @@ spec:
                             - maximumTTL
                             type: object
                           weight:
-                            description: The percentage of traffic to send to a staging
-                              distribution, expressed as a decimal number between
-                              0 and 0.15. For example, a value of 0.10 means 10% of
-                              traffic is sent to the staging distribution.
                             maximum: 1
                             minimum: 0
                             type: number
@@ -188,7 +134,6 @@ spec:
                         - weight
                         type: object
                       type:
-                        description: The type of traffic configuration.
                         enum:
                         - SingleWeight
                         - SingleHeader
@@ -197,7 +142,6 @@ spec:
                     - type
                     type: object
                   type:
-                    description: The type of traffic configuration.
                     enum:
                     - SingleWeight
                     - SingleHeader

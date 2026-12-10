@@ -49,26 +49,16 @@ spec:
           spec:
             properties:
               components:
-                description: Components for build and test that are included in the
-                  container recipe.
                 items:
-                  description: Configuration details of the component.
                   properties:
                     componentArn:
-                      description: The Amazon Resource Name (ARN) of the component.
                       type: string
                     parameters:
-                      description: A group of parameter settings that are used to
-                        configure the component for a specific recipe.
                       items:
-                        description: Contains a key/value pair that sets the named
-                          component parameter.
                         properties:
                           name:
-                            description: The name of the component parameter to set.
                             type: string
                           value:
-                            description: Sets the value for the named component parameter.
                             items:
                               type: string
                             type: array
@@ -84,7 +74,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               containerType:
-                description: Specifies the type of container, such as Docker.
                 enum:
                 - DOCKER
                 type: string
@@ -93,18 +82,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: The description of the container recipe.
                 type: string
                 x-kubernetes-validations:
                 - message: 'description is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               dockerfileTemplateData:
-                description: Dockerfiles are text documents that are used to build
-                  Docker containers, and ensure that they contain all of the elements
-                  required by the application running inside. The template data consists
-                  of contextual variables where Image Builder places build information
-                  or scripts, based on your container image recipe.
                 type: string
                 x-kubernetes-validations:
                 - message: 'dockerfileTemplateData is create-only (CloudFormation
@@ -112,16 +95,12 @@ spec:
                     made'
                   rule: self == oldSelf
               dockerfileTemplateUri:
-                description: The S3 URI for the Dockerfile that will be used to build
-                  your container image.
                 type: string
                 x-kubernetes-validations:
                 - message: 'dockerfileTemplateUri is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               imageOsVersionOverride:
-                description: Specifies the operating system version for the source
-                  image.
                 type: string
                 x-kubernetes-validations:
                 - message: 'imageOsVersionOverride is create-only (CloudFormation
@@ -129,48 +108,29 @@ spec:
                     made'
                   rule: self == oldSelf
               instanceConfiguration:
-                description: A group of options that can be used to configure an instance
-                  for building and testing container images.
                 properties:
                   blockDeviceMappings:
-                    description: Defines the block devices to attach for building
-                      an instance from this Image Builder AMI.
                     items:
-                      description: Defines block device mappings for the instance
-                        used to configure your image.
                       properties:
                         deviceName:
-                          description: The device to which these mappings apply.
                           type: string
                         ebs:
-                          description: Amazon EBS-specific block device mapping specifications.
                           properties:
                             deleteOnTermination:
-                              description: Use to configure delete on termination
-                                of the associated device.
                               type: boolean
                             encrypted:
-                              description: Use to configure device encryption.
                               type: boolean
                             iops:
-                              description: Use to configure device IOPS.
                               type: integer
                             kmsKeyId:
-                              description: Use to configure the KMS key to use when
-                                encrypting the device.
                               type: string
                             snapshotId:
-                              description: The snapshot that defines the device contents.
                               type: string
                             throughput:
-                              description: For GP3 volumes only - The throughput in
-                                MiB/s that the volume supports.
                               type: integer
                             volumeSize:
-                              description: Use to override the device's volume size.
                               type: integer
                             volumeType:
-                              description: Use to override the device's volume type.
                               enum:
                               - standard
                               - io1
@@ -184,17 +144,12 @@ spec:
                               type: string
                           type: object
                         noDevice:
-                          description: Use to remove a mapping from the parent image.
                           type: string
                         virtualName:
-                          description: Use to manage instance ephemeral devices.
                           type: string
                       type: object
                     type: array
                   image:
-                    description: The AMI ID to use as the base image for a container
-                      build and test instance. If not specified, Image Builder will
-                      use the appropriate ECS-optimized AMI as a base image.
                     type: string
                 type: object
                 x-kubernetes-validations:
@@ -202,8 +157,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kmsKeyId:
-                description: Identifies which KMS key is used to encrypt the container
-                  image.
                 type: string
                 x-kubernetes-validations:
                 - message: 'kmsKeyId is create-only (CloudFormation createOnlyProperties):
@@ -230,22 +183,18 @@ spec:
                     after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the container recipe.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               parentImage:
-                description: The source image for the container recipe.
                 type: string
                 x-kubernetes-validations:
                 - message: 'parentImage is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               platformOverride:
-                description: Specifies the operating system platform when you use
-                  a custom source image.
                 enum:
                 - Windows
                 - Linux
@@ -257,19 +206,12 @@ spec:
               tags:
                 additionalProperties:
                   type: string
-                description: Tags that are attached to the container recipe.
                 type: object
               targetRepository:
-                description: The container repository where the output container image
-                  is stored.
                 properties:
                   repositoryName:
-                    description: The name of the container repository where the output
-                      container image is stored. This name is prefixed by the repository
-                      location.
                     type: string
                   service:
-                    description: Specifies the service in which this image was registered.
                     enum:
                     - ECR
                     type: string
@@ -279,15 +221,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               version:
-                description: The semantic version of the container recipe (<major>.<minor>.<patch>).
                 type: string
                 x-kubernetes-validations:
                 - message: 'version is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               workingDirectory:
-                description: The working directory to be used during build and test
-                  workflows.
                 type: string
                 x-kubernetes-validations:
                 - message: 'workingDirectory is create-only (CloudFormation createOnlyProperties):
@@ -359,7 +298,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the container recipe.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -413,22 +351,14 @@ spec:
                   type: object
                 type: array
               latestVersion:
-                description: The latest version references of the container recipe.
                 properties:
                   arn:
-                    description: The latest version ARN of the created container recipe.
                     type: string
                   major:
-                    description: The latest version ARN of the created container recipe,
-                      with the same major version.
                     type: string
                   minor:
-                    description: The latest version ARN of the created container recipe,
-                      with the same minor version.
                     type: string
                   patch:
-                    description: The latest version ARN of the created container recipe,
-                      with the same patch version.
                     type: string
                 type: object
             type: object

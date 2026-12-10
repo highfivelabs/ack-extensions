@@ -1,104 +1,135 @@
 {
-  "typeName" : "AWS::Connect::TrafficDistributionGroup",
-  "description" : "Resource Type definition for AWS::Connect::TrafficDistributionGroup",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-connect",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Description",
+    "/properties/Name"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 1 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "InstanceArn" : {
-      "description" : "The identifier of the Amazon Connect instance that has been replicated.",
-      "type" : "string",
-      "pattern" : "^arn:(aws|aws-us-gov):connect:[a-z]{2}-[a-z]+-[0-9]{1}:[0-9]{1,20}:instance/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
-      "minLength" : 1,
-      "maxLength" : 250
+  "handlers": {
+    "create": {
+      "permissions": [
+        "connect:CreateTrafficDistributionGroup",
+        "connect:DescribeTrafficDistributionGroup",
+        "connect:TagResource"
+      ]
     },
-    "TrafficDistributionGroupArn" : {
-      "description" : "The identifier of the traffic distribution group.",
-      "type" : "string",
-      "pattern" : "^arn:(aws|aws-us-gov):connect:[a-z]{2}-[a-z]+-[0-9]{1}:[0-9]{1,20}:traffic-distribution-group/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+    "delete": {
+      "permissions": [
+        "connect:DeleteTrafficDistributionGroup",
+        "connect:DescribeTrafficDistributionGroup",
+        "connect:UntagResource"
+      ]
     },
-    "Description" : {
-      "description" : "A description for the traffic distribution group.",
-      "type" : "string",
-      "pattern" : "(^[\\S].*[\\S]$)|(^[\\S]$)",
-      "minLength" : 1,
-      "maxLength" : 250
+    "list": {
+      "permissions": [
+        "connect:ListTrafficDistributionGroups"
+      ]
     },
-    "Name" : {
-      "description" : "The name for the traffic distribution group.",
-      "type" : "string",
-      "pattern" : "(^[\\S].*[\\S]$)|(^[\\S]$)",
-      "minLength" : 1,
-      "maxLength" : 128
+    "read": {
+      "permissions": [
+        "connect:DescribeTrafficDistributionGroup"
+      ]
     },
-    "Status" : {
-      "description" : "The status of the traffic distribution group.",
-      "type" : "string",
-      "enum" : [ "CREATION_IN_PROGRESS", "ACTIVE", "CREATION_FAILED", "PENDING_DELETION", "DELETION_FAILED", "UPDATE_IN_PROGRESS" ]
-    },
-    "Tags" : {
-      "type" : "array",
-      "maxItems" : 50,
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "description" : "One or more tags.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "IsDefault" : {
-      "description" : "If this is the default traffic distribution group.",
-      "type" : "boolean"
+    "update": {
+      "permissions": [
+        "connect:DescribeTrafficDistributionGroup",
+        "connect:TagResource",
+        "connect:UntagResource"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "connect:TagResource", "connect:UntagResource", "connect:DescribeTrafficDistributionGroup" ]
-  },
-  "additionalProperties" : false,
-  "required" : [ "InstanceArn", "Name" ],
-  "readOnlyProperties" : [ "/properties/TrafficDistributionGroupArn", "/properties/Status", "/properties/IsDefault" ],
-  "createOnlyProperties" : [ "/properties/Description", "/properties/Name" ],
-  "primaryIdentifier" : [ "/properties/TrafficDistributionGroupArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "connect:CreateTrafficDistributionGroup", "connect:DescribeTrafficDistributionGroup", "connect:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/TrafficDistributionGroupArn"
+  ],
+  "properties": {
+    "Description": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "(^[\\S].*[\\S]$)|(^[\\S]$)",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "connect:DescribeTrafficDistributionGroup" ]
+    "InstanceArn": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "^arn:(aws|aws-us-gov):connect:[a-z]{2}-[a-z]+-[0-9]{1}:[0-9]{1,20}:instance/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "connect:DescribeTrafficDistributionGroup", "connect:TagResource", "connect:UntagResource" ]
+    "IsDefault": {
+      "type": "boolean"
     },
-    "delete" : {
-      "permissions" : [ "connect:DeleteTrafficDistributionGroup", "connect:DescribeTrafficDistributionGroup", "connect:UntagResource" ]
+    "Name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "(^[\\S].*[\\S]$)|(^[\\S]$)",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "connect:ListTrafficDistributionGroups" ]
+    "Status": {
+      "enum": [
+        "CREATION_IN_PROGRESS",
+        "ACTIVE",
+        "CREATION_FAILED",
+        "PENDING_DELETION",
+        "DELETION_FAILED",
+        "UPDATE_IN_PROGRESS"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "TrafficDistributionGroupArn": {
+      "pattern": "^arn:(aws|aws-us-gov):connect:[a-z]{2}-[a-z]+-[0-9]{1}:[0-9]{1,20}:traffic-distribution-group/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/TrafficDistributionGroupArn",
+    "/properties/Status",
+    "/properties/IsDefault"
+  ],
+  "required": [
+    "InstanceArn",
+    "Name"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-connect",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "connect:TagResource",
+      "connect:UntagResource",
+      "connect:DescribeTrafficDistributionGroup"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Connect::TrafficDistributionGroup"
 }

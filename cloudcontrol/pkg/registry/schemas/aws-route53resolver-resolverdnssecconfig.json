@@ -1,50 +1,74 @@
 {
-  "typeName" : "AWS::Route53Resolver::ResolverDNSSECConfig",
-  "description" : "Resource schema for AWS::Route53Resolver::ResolverDNSSECConfig.",
-  "properties" : {
-    "Id" : {
-      "description" : "Id",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 64
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ResourceId"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "resolverdnssec:CreateConfig",
+        "route53resolver:UpdateResolverDnssecConfig",
+        "route53resolver:GetResolverDnssecConfig",
+        "ec2:DescribeVpcs"
+      ]
     },
-    "OwnerId" : {
-      "description" : "AccountId",
-      "type" : "string",
-      "minLength" : 12,
-      "maxLength" : 32
+    "delete": {
+      "permissions": [
+        "resolverdnssec:DeleteConfig",
+        "route53resolver:UpdateResolverDnssecConfig",
+        "route53resolver:ListResolverDnssecConfigs",
+        "ec2:DescribeVpcs"
+      ]
     },
-    "ResourceId" : {
-      "description" : "ResourceId",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 64
+    "list": {
+      "permissions": [
+        "resolverdnssec:ListConfig",
+        "route53resolver:ListResolverDnssecConfigs"
+      ]
     },
-    "ValidationStatus" : {
-      "description" : "ResolverDNSSECValidationStatus, possible values are ENABLING, ENABLED, DISABLING AND DISABLED.",
-      "type" : "string",
-      "enum" : [ "ENABLING", "ENABLED", "DISABLING", "DISABLED" ]
+    "read": {
+      "permissions": [
+        "resolverdnssec:GetConfig",
+        "route53resolver:ListResolverDnssecConfigs"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : false
-  },
-  "readOnlyProperties" : [ "/properties/OwnerId", "/properties/Id", "/properties/ValidationStatus" ],
-  "createOnlyProperties" : [ "/properties/ResourceId" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "additionalProperties" : false,
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "resolverdnssec:CreateConfig", "route53resolver:UpdateResolverDnssecConfig", "route53resolver:GetResolverDnssecConfig", "ec2:DescribeVpcs" ]
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "resolverdnssec:GetConfig", "route53resolver:ListResolverDnssecConfigs" ]
+    "OwnerId": {
+      "maxLength": 32,
+      "minLength": 12,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "resolverdnssec:DeleteConfig", "route53resolver:UpdateResolverDnssecConfig", "route53resolver:ListResolverDnssecConfigs", "ec2:DescribeVpcs" ]
+    "ResourceId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "resolverdnssec:ListConfig", "route53resolver:ListResolverDnssecConfigs" ]
+    "ValidationStatus": {
+      "enum": [
+        "ENABLING",
+        "ENABLED",
+        "DISABLING",
+        "DISABLED"
+      ],
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/OwnerId",
+    "/properties/Id",
+    "/properties/ValidationStatus"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::Route53Resolver::ResolverDNSSECConfig"
 }

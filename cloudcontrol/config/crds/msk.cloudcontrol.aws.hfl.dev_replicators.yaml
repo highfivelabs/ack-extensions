@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               description:
-                description: A summary description of the replicator.
                 maxLength: 1024
                 type: string
                 x-kubernetes-validations:
@@ -56,153 +55,97 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kafkaClusters:
-                description: Specifies a list of Kafka clusters which are targets
-                  of the replicator.
                 items:
-                  description: Details of a Kafka cluster for replication.
                   properties:
                     amazonMskCluster:
-                      description: Details of an Amazon MSK cluster.
                       properties:
                         mskClusterArn:
-                          description: The ARN of an Amazon MSK cluster.
                           type: string
                       required:
                       - mskClusterArn
                       type: object
                     apacheKafkaCluster:
-                      description: Details of an Apache Kafka cluster.
                       properties:
                         apacheKafkaClusterId:
-                          description: The ID of the Apache Kafka cluster.
                           type: string
                         bootstrapBrokerString:
-                          description: The bootstrap broker string of the Apache Kafka
-                            cluster.
                           type: string
                       required:
                       - apacheKafkaClusterId
                       - bootstrapBrokerString
                       type: object
                     clientAuthentication:
-                      description: Details of the client authentication used by the
-                        Apache Kafka cluster.
                       properties:
                         mtls:
-                          description: Details for mTLS client authentication.
                           properties:
                             secretArn:
-                              description: The Amazon Resource Name (ARN) of the Secrets
-                                Manager secret.
                               type: string
                           required:
                           - secretArn
                           type: object
                         saslOAuthBearer:
-                          description: Details for client authentication using SASL/OAUTHBEARER.
                           properties:
                             clientCredentials:
-                              description: Details for SASL/OAUTHBEARER using the
-                                standard client_credentials grant. The referenced
-                                secret must contain client_id and client_secret.
                               properties:
                                 tokenRequestSecretArn:
-                                  description: Secrets Manager ARN of the secret containing
-                                    the client_id and client_secret used to obtain
-                                    an OAuth Bearer token via the client_credentials
-                                    grant.
                                   type: string
                               required:
                               - tokenRequestSecretArn
                               type: object
                             clientCredentialsAssertion:
-                              description: Details for SASL/OAUTHBEARER using the
-                                client credentials grant with a JWT client assertion
-                                (RFC 7521/7523 Section 2.2). An STS-vended JWT is
-                                used as the client_assertion.
                               properties:
                                 audience:
-                                  description: The audience (aud claim) set in the
-                                    STS JWT client assertion.
                                   type: string
                                 signingAlgorithm:
-                                  description: The algorithm used to sign the STS
-                                    JWT assertion.
                                   enum:
                                   - RS256
                                   - ES384
                                   type: string
                                 tokenRequestSecretArn:
-                                  description: Optional Secrets Manager ARN for identity
-                                    providers that require client_id as a form parameter
-                                    alongside the JWT client assertion.
                                   type: string
                               required:
                               - audience
                               - signingAlgorithm
                               type: object
                             iamJwtBearer:
-                              description: Details for SASL/OAUTHBEARER using the
-                                JWT Bearer assertion grant (RFC 7523). An STS-vended
-                                JWT is used as the assertion.
                               properties:
                                 audience:
-                                  description: The audience (aud claim) set in the
-                                    STS JWT assertion.
                                   type: string
                                 signingAlgorithm:
-                                  description: The algorithm used to sign the STS
-                                    JWT assertion.
                                   enum:
                                   - RS256
                                   - ES384
                                   type: string
                                 tokenRequestSecretArn:
-                                  description: Optional Secrets Manager ARN for identity
-                                    providers that require client authentication alongside
-                                    the JWT Bearer assertion.
                                   type: string
                               required:
                               - audience
                               - signingAlgorithm
                               type: object
                             scope:
-                              description: OAuth scope to request. Included in the
-                                token request if provided.
                               type: string
                             tokenEndpointAuthenticationMethod:
-                              description: How client credentials are sent to the
-                                identity provider's token endpoint.
                               enum:
                               - POST
                               - BASIC
                               - NONE
                               type: string
                             tokenEndpointTlsCertificateArn:
-                              description: Secrets Manager ARN containing a custom
-                                CA certificate for the identity provider. Required
-                                only if the identity provider uses a private CA.
                               type: string
                             tokenEndpointUrl:
-                              description: The HTTPS URL of the OAuth token endpoint
-                                that vends OAuth Bearer tokens per RFC 6749.
                               type: string
                           required:
                           - tokenEndpointAuthenticationMethod
                           - tokenEndpointUrl
                           type: object
                         saslScram:
-                          description: Details for SASL/SCRAM client authentication.
                           properties:
                             mechanism:
-                              description: The SASL/SCRAM authentication mechanism.
                               enum:
                               - SHA256
                               - SHA512
                               type: string
                             secretArn:
-                              description: The Amazon Resource Name (ARN) of the Secrets
-                                Manager secret.
                               type: string
                           required:
                           - mechanism
@@ -210,40 +153,25 @@ spec:
                           type: object
                       type: object
                     encryptionInTransit:
-                      description: Details of encryption in transit to the Apache
-                        Kafka cluster.
                       properties:
                         encryptionType:
-                          description: The type of encryption in transit to the Apache
-                            Kafka cluster.
                           enum:
                           - TLS
                           type: string
                         rootCaCertificate:
-                          description: The root CA certificate.
                           type: string
                       required:
                       - encryptionType
                       type: object
                     vpcConfig:
-                      description: Details of an Amazon VPC which has network connectivity
-                        to the Kafka cluster.
                       properties:
                         securityGroupIds:
-                          description: The AWS security groups to associate with the
-                            elastic network interfaces in order to specify what the
-                            replicator has access to. If a security group is not specified,
-                            the default security group associated with the VPC is
-                            used.
                           items:
                             type: string
                           maxItems: 16
                           minItems: 1
                           type: array
                         subnetIds:
-                          description: The list of subnets to connect to in the virtual
-                            private cloud (VPC). AWS creates elastic network interfaces
-                            inside these subnets.
                           items:
                             type: string
                           maxItems: 3
@@ -261,51 +189,34 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               logDelivery:
-                description: Configuration for log delivery for the replicator.
                 properties:
                   replicatorLogDelivery:
-                    description: Details of the log delivery for the replicator.
                     properties:
                       cloudWatchLogs:
-                        description: Details about delivering logs to CloudWatch Logs.
                         properties:
                           enabled:
-                            description: Whether log delivery to CloudWatch Logs is
-                              enabled.
                             type: boolean
                           logGroup:
-                            description: The CloudWatch log group that is the destination
-                              for log delivery.
                             type: string
                         required:
                         - enabled
                         type: object
                       firehose:
-                        description: Details about delivering logs to Firehose.
                         properties:
                           deliveryStream:
-                            description: The Firehose delivery stream that is the
-                              destination for log delivery.
                             type: string
                           enabled:
-                            description: Whether log delivery to Firehose is enabled.
                             type: boolean
                         required:
                         - enabled
                         type: object
                       s3:
-                        description: Details about delivering logs to S3.
                         properties:
                           bucket:
-                            description: The S3 bucket that is the destination for
-                              log delivery.
                             type: string
                           enabled:
-                            description: Whether log delivery to S3 is enabled.
                             type: boolean
                           prefix:
-                            description: The S3 prefix that is the destination for
-                              log delivery.
                             type: string
                         required:
                         - enabled
@@ -313,24 +224,16 @@ spec:
                     type: object
                 type: object
               replicationInfoList:
-                description: A list of replication configurations, where each configuration
-                  targets a given source cluster to target cluster replication flow.
                 items:
-                  description: Specifies configuration for replication between a source
-                    and target Kafka cluster.
                   properties:
                     consumerGroupReplication:
-                      description: Configuration relating to consumer group replication.
                       properties:
                         consumerGroupOffsetSyncMode:
-                          description: The consumer group offset synchronization mode.
                           enum:
                           - LEGACY
                           - ENHANCED
                           type: string
                         consumerGroupsToExclude:
-                          description: List of regular expression patterns indicating
-                            the consumer groups that should not be replicated.
                           items:
                             maxLength: 256
                             type: string
@@ -338,8 +241,6 @@ spec:
                           minItems: 1
                           type: array
                         consumerGroupsToReplicate:
-                          description: List of regular expression patterns indicating
-                            the consumer groups to copy.
                           items:
                             maxLength: 256
                             type: string
@@ -347,25 +248,17 @@ spec:
                           minItems: 0
                           type: array
                         detectAndCopyNewConsumerGroups:
-                          description: Whether to periodically check for new consumer
-                            groups.
                           type: boolean
                         synchroniseConsumerGroupOffsets:
-                          description: Whether to periodically write the translated
-                            offsets to __consumer_offsets topic in target cluster.
                           type: boolean
                       required:
                       - consumerGroupsToReplicate
                       type: object
                     sourceKafkaClusterArn:
-                      description: Amazon Resource Name of the source Kafka cluster.
                       type: string
                     sourceKafkaClusterId:
-                      description: The ID of the source Kafka cluster.
                       type: string
                     targetCompressionType:
-                      description: The type of compression to use writing records
-                        to target Kafka cluster.
                       enum:
                       - NONE
                       - GZIP
@@ -374,51 +267,34 @@ spec:
                       - ZSTD
                       type: string
                     targetKafkaClusterArn:
-                      description: Amazon Resource Name of the target Kafka cluster.
                       type: string
                     targetKafkaClusterId:
-                      description: The ID of the target Kafka cluster.
                       type: string
                     topicReplication:
                       properties:
                         copyAccessControlListsForTopics:
-                          description: Whether to periodically configure remote topic
-                            ACLs to match their corresponding upstream topics.
                           type: boolean
                         copyTopicConfigurations:
-                          description: Whether to periodically configure remote topics
-                            to match their corresponding upstream topics.
                           type: boolean
                         detectAndCopyNewTopics:
-                          description: Whether to periodically check for new topics
-                            and partitions.
                           type: boolean
                         startingPosition:
-                          description: Configuration for specifying the position in
-                            the topics to start replicating from.
                           properties:
                             type:
-                              description: The type of replication starting position.
                               enum:
                               - LATEST
                               - EARLIEST
                               type: string
                           type: object
                         topicNameConfiguration:
-                          description: Configuration for specifying replicated topic
-                            names should be the same as their corresponding upstream
-                            topics or prefixed with source cluster alias.
                           properties:
                             type:
-                              description: The type of replicated topic name.
                               enum:
                               - PREFIXED_WITH_SOURCE_CLUSTER_ALIAS
                               - IDENTICAL
                               type: string
                           type: object
                         topicsToExclude:
-                          description: List of regular expression patterns indicating
-                            the topics that should not be replicated.
                           items:
                             maxLength: 249
                             type: string
@@ -426,8 +302,6 @@ spec:
                           minItems: 1
                           type: array
                         topicsToReplicate:
-                          description: List of regular expression patterns indicating
-                            the topics to copy.
                           items:
                             maxLength: 249
                             type: string
@@ -446,7 +320,6 @@ spec:
                 minItems: 1
                 type: array
               replicatorName:
-                description: The name of the replicator.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -455,8 +328,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               serviceExecutionRoleArn:
-                description: The Amazon Resource Name (ARN) of the IAM role used by
-                  the replicator to access external resources.
                 type: string
                 x-kubernetes-validations:
                 - message: 'serviceExecutionRoleArn is create-only (CloudFormation
@@ -484,7 +355,6 @@ spec:
                     is: it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A collection of tags associated with a resource
                 items:
                   properties:
                     key:
@@ -594,10 +464,8 @@ spec:
                   type: object
                 type: array
               currentVersion:
-                description: The current version of the MSK replicator.
                 type: string
               replicatorArn:
-                description: Amazon Resource Name for the created replicator.
                 type: string
             type: object
         required:

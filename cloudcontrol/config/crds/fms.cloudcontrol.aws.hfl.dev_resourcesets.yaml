@@ -56,21 +56,18 @@ spec:
                 type: string
               resourceTypeList:
                 items:
-                  description: An AWS resource type
                   maxLength: 128
                   minLength: 1
                   type: string
                 type: array
               resources:
                 items:
-                  description: A resource ARN or URI.
                   maxLength: 1024
                   minLength: 1
                   type: string
                 type: array
               tags:
                 items:
-                  description: A tag.
                   properties:
                     key:
                       maxLength: 128
@@ -156,7 +153,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: A Base62 ID
                 type: string
             type: object
         required:

@@ -49,12 +49,10 @@ spec:
           spec:
             properties:
               description:
-                description: A description of the network migration definition.
                 maxLength: 600
                 minLength: 0
                 type: string
               name:
-                description: The name of the network migration definition.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -62,15 +60,11 @@ spec:
                 additionalProperties:
                   maxLength: 256
                   type: string
-                description: Scope tags map for the network migration definition.
                 type: object
               sourceConfigurations:
-                description: A list of source configurations for the network migration.
                 items:
-                  description: Configuration for a migration source environment.
                   properties:
                     sourceEnvironment:
-                      description: The source environment type.
                       enum:
                       - NSX
                       - VSPHERE
@@ -81,19 +75,14 @@ spec:
                       - MODELIZE_IT
                       type: string
                     sourceS3Configuration:
-                      description: S3 configuration for source network data.
                       properties:
                         s3Bucket:
-                          description: The name of the S3 bucket containing source
-                            data.
                           type: string
                         s3BucketOwner:
-                          description: The AWS account ID of the S3 bucket owner.
                           maxLength: 12
                           minLength: 12
                           type: string
                         s3Key:
-                          description: The S3 key (path) for the source data.
                           type: string
                       required:
                       - s3Bucket
@@ -108,17 +97,13 @@ spec:
                 minItems: 0
                 type: array
               tags:
-                description: Tags to assign to the network migration definition.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -128,35 +113,25 @@ spec:
                   type: object
                 type: array
               targetDeployment:
-                description: The target deployment configuration for the migrated
-                  network.
                 enum:
                 - SINGLE_ACCOUNT
                 - MULTI_ACCOUNT
                 type: string
               targetNetwork:
-                description: Configuration for the target network topology and addressing.
                 properties:
                   inboundCidr:
-                    description: The CIDR block for inbound traffic in the target
-                      network.
                     maxLength: 18
                     minLength: 9
                     type: string
                   inspectionCidr:
-                    description: The CIDR block for inspection traffic in the target
-                      network.
                     maxLength: 18
                     minLength: 9
                     type: string
                   outboundCidr:
-                    description: The CIDR block for outbound traffic in the target
-                      network.
                     maxLength: 18
                     minLength: 9
                     type: string
                   topology:
-                    description: The network topology type for the target environment.
                     enum:
                     - ISOLATED_VPC
                     - HUB_AND_SPOKE
@@ -165,13 +140,10 @@ spec:
                 - topology
                 type: object
               targetS3Configuration:
-                description: S3 configuration for storing target network artifacts.
                 properties:
                   s3Bucket:
-                    description: The name of the S3 bucket for target artifacts.
                     type: string
                   s3BucketOwner:
-                    description: The AWS account ID of the S3 bucket owner.
                     maxLength: 12
                     minLength: 12
                     type: string
@@ -202,8 +174,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the network migration
-                  definition.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -257,15 +227,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the network migration definition was
-                  created.
                 type: string
               networkMigrationDefinitionID:
-                description: The unique identifier of the network migration definition.
                 type: string
               updatedAt:
-                description: The timestamp when the network migration definition was
-                  last updated.
                 type: string
             type: object
         required:

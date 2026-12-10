@@ -1,158 +1,194 @@
 {
-  "documentationUrl" : "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html",
-  "tagging" : {
-    "permissions" : [ "config:TagResource", "config:UntagResource", "config:ListTagsForResource" ],
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "tagProperty" : "/properties/Tags",
-    "cloudFormationSystemTags" : true
-  },
-  "typeName" : "AWS::Config::ConformancePack",
-  "readOnlyProperties" : [ "/properties/ConformancePackArn" ],
-  "description" : "A conformance pack is a collection of AWS Config rules and remediation actions that can be easily deployed as a single entity in an account and a region or across an entire AWS Organization.",
-  "createOnlyProperties" : [ "/properties/ConformancePackName" ],
-  "primaryIdentifier" : [ "/properties/ConformancePackName" ],
-  "required" : [ "ConformancePackName" ],
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-config.git",
-  "handlers" : {
-    "read" : {
-      "permissions" : [ "config:DescribeConformancePacks", "config:ListTagsForResource" ]
-    },
-    "create" : {
-      "permissions" : [ "config:PutConformancePack", "config:DescribeConformancePackStatus", "config:DescribeConformancePacks", "config:TagResource", "config:ListTagsForResource", "s3:GetObject", "s3:GetBucketAcl", "iam:CreateServiceLinkedRole", "iam:PassRole" ]
-    },
-    "update" : {
-      "permissions" : [ "config:PutConformancePack", "config:DescribeConformancePackStatus", "config:DescribeConformancePacks", "config:TagResource", "config:UntagResource", "config:ListTagsForResource", "s3:GetObject", "s3:GetBucketAcl", "iam:CreateServiceLinkedRole", "iam:PassRole" ]
-    },
-    "list" : {
-      "permissions" : [ "config:DescribeConformancePacks" ]
-    },
-    "delete" : {
-      "permissions" : [ "config:DeleteConformancePack", "config:DescribeConformancePackStatus", "config:UntagResource" ]
-    }
-  },
-  "writeOnlyProperties" : [ "/properties/TemplateBody", "/properties/TemplateS3Uri", "/properties/TemplateSSMDocumentDetails" ],
-  "additionalProperties" : false,
-  "definitions" : {
-    "ConformancePackInputParameter" : {
-      "description" : "Input parameters in the form of key-value pairs for the conformance pack.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "ParameterValue" : {
-          "$ref" : "#/definitions/ParameterValue"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ConformancePackName"
+  ],
+  "definitions": {
+    "ConformancePackInputParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "ParameterName": {
+          "$ref": "#/definitions/ParameterName"
         },
-        "ParameterName" : {
-          "$ref" : "#/definitions/ParameterName"
+        "ParameterValue": {
+          "$ref": "#/definitions/ParameterValue"
         }
       },
-      "required" : [ "ParameterName", "ParameterValue" ]
+      "required": [
+        "ParameterName",
+        "ParameterValue"
+      ],
+      "type": "object"
     },
-    "ParameterValue" : {
-      "minLength" : 0,
-      "description" : "Value part of key-value pair with key being parameter Name",
-      "type" : "string",
-      "maxLength" : 4096
+    "ParameterName": {
+      "maxLength": 255,
+      "minLength": 0,
+      "type": "string"
     },
-    "ParameterName" : {
-      "minLength" : 0,
-      "description" : "Key part of key-value pair with value being parameter value",
-      "type" : "string",
-      "maxLength" : 255
+    "ParameterValue": {
+      "maxLength": 4096,
+      "minLength": 0,
+      "type": "string"
     },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "Value" : {
-          "minLength" : 0,
-          "description" : "The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
-          "type" : "string",
-          "maxLength" : 256
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Key" : {
-          "minLength" : 1,
-          "description" : "The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
-          "type" : "string",
-          "maxLength" : 128
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "ConformancePackInputParameters" : {
-      "minItems" : 0,
-      "maxItems" : 60,
-      "description" : "A list of ConformancePackInputParameter objects.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ConformancePackInputParameter"
-      }
+  "documentationUrl": "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html",
+  "handlers": {
+    "create": {
+      "permissions": [
+        "config:PutConformancePack",
+        "config:DescribeConformancePackStatus",
+        "config:DescribeConformancePacks",
+        "config:TagResource",
+        "config:ListTagsForResource",
+        "s3:GetObject",
+        "s3:GetBucketAcl",
+        "iam:CreateServiceLinkedRole",
+        "iam:PassRole"
+      ]
     },
-    "TemplateSSMDocumentDetails" : {
-      "description" : "The TemplateSSMDocumentDetails object contains the name of the SSM document and the version of the SSM document.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "DocumentVersion" : {
-          "minLength" : 1,
-          "type" : "string",
-          "maxLength" : 128
-        },
-        "DocumentName" : {
-          "minLength" : 3,
-          "type" : "string",
-          "maxLength" : 128
-        }
-      }
+    "delete": {
+      "permissions": [
+        "config:DeleteConformancePack",
+        "config:DescribeConformancePackStatus",
+        "config:UntagResource"
+      ]
     },
-    "DeliveryS3Bucket" : {
-      "minLength" : 0,
-      "description" : "AWS Config stores intermediate files while processing conformance pack template.",
-      "type" : "string",
-      "maxLength" : 63
+    "list": {
+      "permissions": [
+        "config:DescribeConformancePacks"
+      ]
     },
-    "ConformancePackArn" : {
-      "description" : "Amazon Resource Name (ARN) of the conformance pack.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "config:DescribeConformancePacks",
+        "config:ListTagsForResource"
+      ]
     },
-    "ConformancePackName" : {
-      "minLength" : 1,
-      "pattern" : "[a-zA-Z][-a-zA-Z0-9]*",
-      "description" : "Name of the conformance pack which will be assigned as the unique identifier.",
-      "type" : "string",
-      "maxLength" : 256
-    },
-    "DeliveryS3KeyPrefix" : {
-      "minLength" : 0,
-      "description" : "The prefix for delivery S3 bucket.",
-      "type" : "string",
-      "maxLength" : 1024
-    },
-    "TemplateBody" : {
-      "minLength" : 1,
-      "description" : "A string containing full conformance pack template body. You can only specify one of the template body or template S3Uri fields.",
-      "type" : "string",
-      "maxLength" : 51200
-    },
-    "Tags" : {
-      "maxItems" : 50,
-      "uniqueItems" : true,
-      "description" : "The tags for the conformance pack.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "TemplateS3Uri" : {
-      "minLength" : 1,
-      "pattern" : "s3://.*",
-      "description" : "Location of file containing the template body which points to the conformance pack template that is located in an Amazon S3 bucket. You can only specify one of the template body or template S3Uri fields.",
-      "type" : "string",
-      "maxLength" : 1024
+    "update": {
+      "permissions": [
+        "config:PutConformancePack",
+        "config:DescribeConformancePackStatus",
+        "config:DescribeConformancePacks",
+        "config:TagResource",
+        "config:UntagResource",
+        "config:ListTagsForResource",
+        "s3:GetObject",
+        "s3:GetBucketAcl",
+        "iam:CreateServiceLinkedRole",
+        "iam:PassRole"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/ConformancePackName"
+  ],
+  "properties": {
+    "ConformancePackArn": {
+      "type": "string"
+    },
+    "ConformancePackInputParameters": {
+      "items": {
+        "$ref": "#/definitions/ConformancePackInputParameter"
+      },
+      "maxItems": 60,
+      "minItems": 0,
+      "type": "array"
+    },
+    "ConformancePackName": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "[a-zA-Z][-a-zA-Z0-9]*",
+      "type": "string"
+    },
+    "DeliveryS3Bucket": {
+      "maxLength": 63,
+      "minLength": 0,
+      "type": "string"
+    },
+    "DeliveryS3KeyPrefix": {
+      "maxLength": 1024,
+      "minLength": 0,
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "TemplateBody": {
+      "maxLength": 51200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "TemplateS3Uri": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "pattern": "s3://.*",
+      "type": "string"
+    },
+    "TemplateSSMDocumentDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "DocumentName": {
+          "maxLength": 128,
+          "minLength": 3,
+          "type": "string"
+        },
+        "DocumentVersion": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/ConformancePackArn"
+  ],
+  "required": [
+    "ConformancePackName"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-config.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "config:TagResource",
+      "config:UntagResource",
+      "config:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Config::ConformancePack",
+  "writeOnlyProperties": [
+    "/properties/TemplateBody",
+    "/properties/TemplateS3Uri",
+    "/properties/TemplateSSMDocumentDetails"
+  ]
 }

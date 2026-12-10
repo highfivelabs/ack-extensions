@@ -49,33 +49,17 @@ spec:
           spec:
             properties:
               cmkSecretConfig:
-                description: Specifies configuration information for a DataSync-managed
-                  secret, such as an authentication token or set of credentials that
-                  DataSync uses to access a specific transfer location, and a customer-managed
-                  AWS KMS key.
                 properties:
                   kmsKeyArn:
-                    description: Specifies the ARN for the customer-managed AWS KMS
-                      key used to encrypt the secret specified for SecretArn. DataSync
-                      provides this key to AWS Secrets Manager.
                     maxLength: 2048
                     type: string
                 type: object
               customSecretConfig:
-                description: Specifies configuration information for a customer-managed
-                  secret, such as an authentication token or set of credentials that
-                  DataSync uses to access a specific transfer location, and an IAM
-                  role that DataSync can assume and access the customer-managed secret.
                 properties:
                   secretAccessRoleArn:
-                    description: Specifies the ARN for the AWS Identity and Access
-                      Management role that DataSync uses to access the secret specified
-                      for SecretArn.
                     maxLength: 2048
                     type: string
                   secretArn:
-                    description: Specifies the ARN for a customer created AWS Secrets
-                      Manager secret.
                     maxLength: 2048
                     type: string
                 required:
@@ -83,13 +67,9 @@ spec:
                 - secretArn
                 type: object
               domain:
-                description: The name of the Windows domain that the FSx for Windows
-                  server belongs to.
                 maxLength: 253
                 type: string
               fsxFilesystemArn:
-                description: The Amazon Resource Name (ARN) for the FSx for Windows
-                  file system.
                 maxLength: 128
                 type: string
                 x-kubernetes-validations:
@@ -97,13 +77,9 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               password:
-                description: The password of the user who has the permissions to access
-                  files and folders in the FSx for Windows file system.
                 maxLength: 104
                 type: string
               securityGroupArns:
-                description: The ARNs of the security groups that are to use to configure
-                  the FSx for Windows file system.
                 items:
                   maxLength: 128
                   type: string
@@ -113,21 +89,16 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               subdirectory:
-                description: A subdirectory in the location's path.
                 maxLength: 4096
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key for an AWS resource tag.
                       maxLength: 256
                       minLength: 1
                       type: string
                     value:
-                      description: The value for an AWS resource tag.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -138,8 +109,6 @@ spec:
                 maxItems: 50
                 type: array
               user:
-                description: The user who has the permissions to access files and
-                  folders in the FSx for Windows file system.
                 maxLength: 104
                 type: string
             required:
@@ -221,21 +190,12 @@ spec:
                   type: object
                 type: array
               locationArn:
-                description: The Amazon Resource Name (ARN) of the Amazon FSx for
-                  Windows file system location that is created.
                 type: string
               locationUri:
-                description: The URL of the FSx for Windows location that was described.
                 type: string
               managedSecretConfig:
-                description: Specifies configuration information for a DataSync-managed
-                  secret, such as an authentication token or set of credentials that
-                  DataSync uses to access a specific transfer location. DataSync uses
-                  the default AWS-managed KMS key to encrypt this secret in AWS Secrets
-                  Manager.
                 properties:
                   secretArn:
-                    description: Specifies the ARN for an AWS Secrets Manager secret.
                     type: string
                 type: object
             type: object

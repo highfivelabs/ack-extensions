@@ -1,63 +1,89 @@
 {
-  "typeName" : "AWS::Notifications::NotificationHub",
-  "description" : "Resource Type definition for AWS::Notifications::NotificationHub",
-  "definitions" : {
-    "NotificationHubStatus" : {
-      "type" : "string",
-      "enum" : [ "ACTIVE", "REGISTERING", "DEREGISTERING", "INACTIVE" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Region"
+  ],
+  "definitions": {
+    "NotificationHubStatus": {
+      "enum": [
+        "ACTIVE",
+        "REGISTERING",
+        "DEREGISTERING",
+        "INACTIVE"
+      ],
+      "type": "string"
     },
-    "NotificationHubStatusSummary" : {
-      "type" : "object",
-      "properties" : {
-        "NotificationHubStatus" : {
-          "$ref" : "#/definitions/NotificationHubStatus"
+    "NotificationHubStatusSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "NotificationHubStatus": {
+          "$ref": "#/definitions/NotificationHubStatus"
         },
-        "NotificationHubStatusReason" : {
-          "type" : "string"
+        "NotificationHubStatusReason": {
+          "type": "string"
         }
       },
-      "required" : [ "NotificationHubStatus", "NotificationHubStatusReason" ],
-      "additionalProperties" : false
+      "required": [
+        "NotificationHubStatus",
+        "NotificationHubStatusReason"
+      ],
+      "type": "object"
     },
-    "Region" : {
-      "type" : "string",
-      "maxLength" : 25,
-      "minLength" : 2,
-      "description" : "Region that NotificationHub is present in."
+    "Region": {
+      "maxLength": 25,
+      "minLength": 2,
+      "type": "string"
     }
   },
-  "properties" : {
-    "Region" : {
-      "$ref" : "#/definitions/Region"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "notifications:RegisterNotificationHub",
+        "notifications:ListNotificationHubs",
+        "iam:CreateServiceLinkedRole"
+      ]
     },
-    "NotificationHubStatusSummary" : {
-      "$ref" : "#/definitions/NotificationHubStatusSummary"
+    "delete": {
+      "permissions": [
+        "notifications:DeregisterNotificationHub",
+        "notifications:ListNotificationHubs"
+      ]
     },
-    "CreationTime" : {
-      "type" : "string",
-      "format" : "date-time"
+    "list": {
+      "permissions": [
+        "notifications:ListNotificationHubs"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "notifications:ListNotificationHubs"
+      ]
     }
   },
-  "required" : [ "Region" ],
-  "primaryIdentifier" : [ "/properties/Region" ],
-  "readOnlyProperties" : [ "/properties/CreationTime", "/properties/NotificationHubStatusSummary" ],
-  "createOnlyProperties" : [ "/properties/Region" ],
-  "handlers" : {
-    "read" : {
-      "permissions" : [ "notifications:ListNotificationHubs" ]
+  "primaryIdentifier": [
+    "/properties/Region"
+  ],
+  "properties": {
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "create" : {
-      "permissions" : [ "notifications:RegisterNotificationHub", "notifications:ListNotificationHubs", "iam:CreateServiceLinkedRole" ]
+    "NotificationHubStatusSummary": {
+      "$ref": "#/definitions/NotificationHubStatusSummary"
     },
-    "delete" : {
-      "permissions" : [ "notifications:DeregisterNotificationHub", "notifications:ListNotificationHubs" ]
-    },
-    "list" : {
-      "permissions" : [ "notifications:ListNotificationHubs" ]
+    "Region": {
+      "$ref": "#/definitions/Region"
     }
   },
-  "tagging" : {
-    "taggable" : false
+  "readOnlyProperties": [
+    "/properties/CreationTime",
+    "/properties/NotificationHubStatusSummary"
+  ],
+  "required": [
+    "Region"
+  ],
+  "tagging": {
+    "taggable": false
   },
-  "additionalProperties" : false
+  "typeName": "AWS::Notifications::NotificationHub"
 }

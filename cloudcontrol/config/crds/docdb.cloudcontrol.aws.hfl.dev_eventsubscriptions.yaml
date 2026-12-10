@@ -49,19 +49,12 @@ spec:
           spec:
             properties:
               enabled:
-                description: A Boolean value; set to true to activate the subscription,
-                  set to false to create the subscription but not active it.
                 type: boolean
               eventCategories:
-                description: A list of event categories for a SourceType that you
-                  want to subscribe to.
                 items:
                   type: string
                 type: array
               snsTopicArn:
-                description: The Amazon Resource Name (ARN) of the SNS topic created
-                  for event notification. Amazon SNS creates the ARN when you create
-                  a topic and subscribe to it.
                 type: string
                 x-kubernetes-validations:
                 - message: 'snsTopicArn is create-only (CloudFormation createOnlyProperties):
@@ -88,13 +81,10 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               sourceIds:
-                description: The list of identifiers of the event sources for which
-                  events are returned
                 items:
                   type: string
                 type: array
               sourceType:
-                description: The type of source that is generating the events.
                 enum:
                 - db-instance
                 - db-cluster
@@ -103,7 +93,6 @@ spec:
                 - db-cluster-snapshot
                 type: string
               subscriptionName:
-                description: The name of the subscription.
                 maxLength: 255
                 type: string
                 x-kubernetes-validations:

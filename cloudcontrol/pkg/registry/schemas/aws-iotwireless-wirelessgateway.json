@@ -1,114 +1,136 @@
 {
-  "typeName" : "AWS::IoTWireless::WirelessGateway",
-  "description" : "Create and manage wireless gateways, including LoRa gateways.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "LoRaWANGateway" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "GatewayEui" : {
-          "type" : "string",
-          "pattern" : "^(([0-9A-Fa-f]{2}-){7}|([0-9A-Fa-f]{2}:){7}|([0-9A-Fa-f]{2}\\s){7}|([0-9A-Fa-f]{2}){7})([0-9A-Fa-f]{2})$"
+  "additionalProperties": false,
+  "definitions": {
+    "LoRaWANGateway": {
+      "additionalProperties": false,
+      "properties": {
+        "GatewayEui": {
+          "pattern": "^(([0-9A-Fa-f]{2}-){7}|([0-9A-Fa-f]{2}:){7}|([0-9A-Fa-f]{2}\\s){7}|([0-9A-Fa-f]{2}){7})([0-9A-Fa-f]{2})$",
+          "type": "string"
         },
-        "RfRegion" : {
-          "type" : "string",
-          "maxLength" : 64
+        "RfRegion": {
+          "maxLength": 64,
+          "type": "string"
         }
       },
-      "required" : [ "GatewayEui", "RfRegion" ]
+      "required": [
+        "GatewayEui",
+        "RfRegion"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "Name of Wireless Gateway.",
-      "type" : "string",
-      "maxLength" : 256
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iotwireless:CreateWirelessGateway",
+        "iotwireless:TagResource"
+      ]
     },
-    "Description" : {
-      "description" : "Description of Wireless Gateway.",
-      "type" : "string",
-      "maxLength" : 2048
+    "delete": {
+      "permissions": [
+        "iotwireless:DeleteWirelessGateway",
+        "iotwireless:DisassociateWirelessGatewayFromThing"
+      ]
     },
-    "Tags" : {
-      "description" : "A list of key-value pairs that contain metadata for the gateway.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "maxItems" : 200,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "list": {
+      "permissions": [
+        "iotwireless:ListWirelessGateways",
+        "iotwireless:ListTagsForResource"
+      ]
     },
-    "LoRaWAN" : {
-      "description" : "The combination of Package, Station and Model which represents the version of the LoRaWAN Wireless Gateway.",
-      "$ref" : "#/definitions/LoRaWANGateway"
+    "read": {
+      "permissions": [
+        "iotwireless:GetWirelessGateway",
+        "iotwireless:ListTagsForResource"
+      ]
     },
-    "Arn" : {
-      "description" : "Arn for Wireless Gateway. Returned upon successful create.",
-      "type" : "string"
-    },
-    "Id" : {
-      "description" : "Id for Wireless Gateway. Returned upon successful create.",
-      "type" : "string",
-      "maxLength" : 256
-    },
-    "ThingArn" : {
-      "description" : "Thing Arn. Passed into Update to associate a Thing with the Wireless Gateway.",
-      "type" : "string"
-    },
-    "ThingName" : {
-      "description" : "Thing Name. If there is a Thing created, this can be returned with a Get call.",
-      "type" : "string"
-    },
-    "LastUplinkReceivedAt" : {
-      "description" : "The date and time when the most recent uplink was received.",
-      "type" : "string"
+    "update": {
+      "permissions": [
+        "iotwireless:GetWirelessGateway",
+        "iotwireless:UpdateWirelessGateway",
+        "iotwireless:AssociateWirelessGatewayWithThing",
+        "iotwireless:TagResource",
+        "iotwireless:UntagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "LoRaWAN" ],
-  "readOnlyProperties" : [ "/properties/Id", "/properties/Arn" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iotwireless:TagResource", "iotwireless:UntagResource", "iotwireless:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iotwireless:CreateWirelessGateway", "iotwireless:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "iotwireless:GetWirelessGateway", "iotwireless:ListTagsForResource" ]
+    "Description": {
+      "maxLength": 2048,
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "iotwireless:GetWirelessGateway", "iotwireless:UpdateWirelessGateway", "iotwireless:AssociateWirelessGatewayWithThing", "iotwireless:TagResource", "iotwireless:UntagResource" ]
+    "Id": {
+      "maxLength": 256,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "iotwireless:DeleteWirelessGateway", "iotwireless:DisassociateWirelessGatewayFromThing" ]
+    "LastUplinkReceivedAt": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "iotwireless:ListWirelessGateways", "iotwireless:ListTagsForResource" ]
+    "LoRaWAN": {
+      "$ref": "#/definitions/LoRaWANGateway"
+    },
+    "Name": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "ThingArn": {
+      "type": "string"
+    },
+    "ThingName": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Id",
+    "/properties/Arn"
+  ],
+  "required": [
+    "LoRaWAN"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "iotwireless:TagResource",
+      "iotwireless:UntagResource",
+      "iotwireless:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::IoTWireless::WirelessGateway"
 }

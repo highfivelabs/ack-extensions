@@ -35,18 +35,10 @@ import (
 //
 // +kubebuilder:validation:XValidation:rule="[has(self.keyID), has(self.keyRef)].filter(x, x).size() == 1",message="exactly one of keyID and keyRef must be set"
 type ReplicaKeySpec struct {
-	// Skips ("bypasses") the key policy lockout safety check. The default value
-	// is false. Setting it to true increases the risk that the KMS key becomes
-	// unmanageable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	BypassPolicyLockoutSafetyCheck *bool `json:"bypassPolicyLockoutSafetyCheck,omitempty"`
-	// A description of the replica key. The description is not a shared
-	// property of multi-Region keys; KMS does not synchronize it.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	Description *string `json:"description,omitempty"`
-	// The key ID or key ARN of the multi-Region primary key to replicate,
-	// for example mrk-1234abcd12ab34cd56ef1234567890ab. The primary key is in
-	// the Region this object's manager acts in.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	KeyID *string `json:"keyID,omitempty"`
 	// An ACK kms.services.k8s.aws Key whose status.keyID is the primary key.
@@ -56,8 +48,6 @@ type ReplicaKeySpec struct {
 	//
 	// Regex Pattern: `^[\u0009\u000A\u000D -ÿ]+$`
 	Policy *string `json:"policy,omitempty"`
-	// The Region of the replica key, such as us-east-1. It must differ from
-	// the primary key's Region and from its other replicas'.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	// +kubebuilder:validation:Required
 	ReplicaRegion *string `json:"replicaRegion"`
@@ -68,25 +58,14 @@ type ReplicaKeySpec struct {
 
 // ReplicaKeyStatus defines the observed state of ReplicaKey
 type ReplicaKeyStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
-	// Displays details about the new replica key, read in its own Region,
-	// including its Amazon Resource Name (key ARN) and Key states of KMS keys
-	// (https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html).
 	// +kubebuilder:validation:Optional
 	ReplicaKeyMetadata *ackkmsapitypes.KeyMetadata `json:"replicaKeyMetadata,omitempty"`
 }
 
-// ReplicaKey is the Schema for the ReplicaKeys API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hflreplicakey

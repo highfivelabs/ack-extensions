@@ -49,12 +49,10 @@ spec:
           spec:
             properties:
               description:
-                description: A description for the block list.
                 maxLength: 1000
                 minLength: 0
                 type: string
               indexId:
-                description: The identifier of the index for the block list.
                 maxLength: 36
                 minLength: 36
                 type: string
@@ -83,13 +81,10 @@ spec:
                     after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the block list.
                 maxLength: 100
                 minLength: 1
                 type: string
               roleArn:
-                description: The Amazon Resource Name (ARN) of an IAM role with permission
-                  to access the S3 bucket that contains the block list text file.
                 maxLength: 1284
                 minLength: 0
                 type: string
@@ -109,16 +104,12 @@ spec:
                     type: object
                 type: object
               sourceS3Path:
-                description: Information required to find a specific file in an Amazon
-                  S3 bucket.
                 properties:
                   bucket:
-                    description: The name of the S3 bucket that contains the file.
                     maxLength: 63
                     minLength: 3
                     type: string
                   key:
-                    description: The name of the file.
                     maxLength: 1024
                     minLength: 1
                     type: string
@@ -127,18 +118,13 @@ spec:
                 - key
                 type: object
               tags:
-                description: A list of key-value pairs that identify or categorize
-                  the block list.
                 items:
-                  description: A key-value pair that identifies or categorizes a resource.
                   properties:
                     key:
-                      description: The key for the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value associated with the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -185,8 +171,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the query suggestions
-                  block list.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -240,7 +224,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The identifier of the block list.
                 type: string
             type: object
         required:

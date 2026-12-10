@@ -49,19 +49,14 @@ spec:
           spec:
             properties:
               description:
-                description: <p>A description of the service template.</p>
                 maxLength: 500
                 minLength: 0
                 type: string
               displayName:
-                description: <p>The name of the service template as displayed in the
-                  developer interface.</p>
                 maxLength: 100
                 minLength: 1
                 type: string
               encryptionKey:
-                description: <p>A customer provided encryption key that's used to
-                  encrypt data.</p>
                 maxLength: 200
                 minLength: 1
                 type: string
@@ -86,20 +81,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: |-
-                  <p>An optional list of metadata items that you can associate with the Proton service template. A tag is a key-value pair.</p>
-                           <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the
-                          <i>Proton User Guide</i>.</p>
                 items:
-                  description: <p>A description of a resource tag.</p>
                   properties:
                     key:
-                      description: <p>The key of the resource tag.</p>
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: <p>The value of the resource tag.</p>
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -138,7 +126,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: <p>The Amazon Resource Name (ARN) of the service template.</p>
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

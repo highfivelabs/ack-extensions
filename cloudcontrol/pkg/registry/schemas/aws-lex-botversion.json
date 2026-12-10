@@ -1,108 +1,133 @@
 {
-  "typeName" : "AWS::Lex::BotVersion",
-  "description" : "Resource Type definition for bot versions, a numbered snapshot of your work that you can publish for use in different parts of your workflow, such as development, beta deployment, and production.",
-  "sourceUrl" : "https://docs.aws.amazon.com/lexv2/latest/dg/API_CreateBotVersion.html",
-  "definitions" : {
-    "Id" : {
-      "description" : "Unique ID of resource",
-      "type" : "string",
-      "minLength" : 10,
-      "maxLength" : 10,
-      "pattern" : "^[0-9a-zA-Z]+$"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/BotId"
+  ],
+  "definitions": {
+    "BotVersion": {
+      "maxLength": 5,
+      "minLength": 1,
+      "pattern": "^(DRAFT|[0-9]+)$",
+      "type": "string"
     },
-    "Description" : {
-      "description" : "A description of the version. Use the description to help identify the version in lists.",
-      "type" : "string",
-      "maxLength" : 200
-    },
-    "LocaleId" : {
-      "description" : "The identifier of the language and locale that the bot will be used in.",
-      "type" : "string"
-    },
-    "BotVersion" : {
-      "description" : "The version of a bot.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 5,
-      "pattern" : "^(DRAFT|[0-9]+)$"
-    },
-    "BotVersionLocaleDetails" : {
-      "description" : "The version of a bot used for a bot locale.",
-      "type" : "object",
-      "properties" : {
-        "SourceBotVersion" : {
-          "$ref" : "#/definitions/BotVersion"
+    "BotVersionLocaleDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "SourceBotVersion": {
+          "$ref": "#/definitions/BotVersion"
         }
       },
-      "required" : [ "SourceBotVersion" ],
-      "additionalProperties" : false
+      "required": [
+        "SourceBotVersion"
+      ],
+      "type": "object"
     },
-    "BotVersionLocaleSpecification" : {
-      "type" : "object",
-      "properties" : {
-        "LocaleId" : {
-          "$ref" : "#/definitions/LocaleId"
+    "BotVersionLocaleSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "BotVersionLocaleDetails": {
+          "$ref": "#/definitions/BotVersionLocaleDetails"
         },
-        "BotVersionLocaleDetails" : {
-          "$ref" : "#/definitions/BotVersionLocaleDetails"
+        "LocaleId": {
+          "$ref": "#/definitions/LocaleId"
         }
       },
-      "required" : [ "LocaleId", "BotVersionLocaleDetails" ],
-      "additionalProperties" : false
+      "required": [
+        "LocaleId",
+        "BotVersionLocaleDetails"
+      ],
+      "type": "object"
     },
-    "BotVersionLocaleSpecificationList" : {
-      "description" : "Specifies the locales that Amazon Lex adds to this version. You can choose the Draft version or any other previously published version for each locale.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "minItems" : 1,
-      "items" : {
-        "$ref" : "#/definitions/BotVersionLocaleSpecification"
-      }
+    "BotVersionLocaleSpecificationList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/BotVersionLocaleSpecification"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "Description": {
+      "maxLength": 200,
+      "type": "string"
+    },
+    "Id": {
+      "maxLength": 10,
+      "minLength": 10,
+      "pattern": "^[0-9a-zA-Z]+$",
+      "type": "string"
+    },
+    "LocaleId": {
+      "type": "string"
     }
   },
-  "properties" : {
-    "BotId" : {
-      "$ref" : "#/definitions/Id"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "lex:CreateBotVersion",
+        "lex:DescribeBotVersion",
+        "lex:DescribeBot",
+        "lex:DescribeBotLocale",
+        "lex:BuildBotLocale"
+      ]
     },
-    "BotVersion" : {
-      "$ref" : "#/definitions/BotVersion"
+    "delete": {
+      "permissions": [
+        "lex:DeleteBotVersion",
+        "lex:DescribeBotVersion"
+      ]
     },
-    "Description" : {
-      "$ref" : "#/definitions/Description"
-    },
-    "BotVersionLocaleSpecification" : {
-      "$ref" : "#/definitions/BotVersionLocaleSpecificationList"
-    }
-  },
-  "tagging" : {
-    "taggable" : false
-  },
-  "additionalProperties" : false,
-  "required" : [ "BotId", "BotVersionLocaleSpecification" ],
-  "readOnlyProperties" : [ "/properties/BotVersion" ],
-  "createOnlyProperties" : [ "/properties/BotId" ],
-  "writeOnlyProperties" : [ "/properties/BotVersionLocaleSpecification" ],
-  "primaryIdentifier" : [ "/properties/BotId", "/properties/BotVersion" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "lex:CreateBotVersion", "lex:DescribeBotVersion", "lex:DescribeBot", "lex:DescribeBotLocale", "lex:BuildBotLocale" ]
-    },
-    "read" : {
-      "permissions" : [ "lex:DescribeBotVersion" ]
-    },
-    "delete" : {
-      "permissions" : [ "lex:DeleteBotVersion", "lex:DescribeBotVersion" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "BotId" : {
-            "$ref" : "resource-schema.json#/properties/BotId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "BotId": {
+            "$ref": "resource-schema.json#/properties/BotId"
           }
         },
-        "required" : [ "BotId" ]
+        "required": [
+          "BotId"
+        ]
       },
-      "permissions" : [ "lex:ListBotVersions" ]
+      "permissions": [
+        "lex:ListBotVersions"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "lex:DescribeBotVersion"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/BotId",
+    "/properties/BotVersion"
+  ],
+  "properties": {
+    "BotId": {
+      "$ref": "#/definitions/Id"
+    },
+    "BotVersion": {
+      "$ref": "#/definitions/BotVersion"
+    },
+    "BotVersionLocaleSpecification": {
+      "$ref": "#/definitions/BotVersionLocaleSpecificationList"
+    },
+    "Description": {
+      "$ref": "#/definitions/Description"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/BotVersion"
+  ],
+  "required": [
+    "BotId",
+    "BotVersionLocaleSpecification"
+  ],
+  "sourceUrl": "https://docs.aws.amazon.com/lexv2/latest/dg/API_CreateBotVersion.html",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::Lex::BotVersion",
+  "writeOnlyProperties": [
+    "/properties/BotVersionLocaleSpecification"
+  ]
 }

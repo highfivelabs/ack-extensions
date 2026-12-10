@@ -1,49 +1,68 @@
 {
-  "typeName" : "AWS::EC2::TransitGatewayPolicyTableAssociation",
-  "description" : "AWS::EC2::TransitGatewayPolicyTableAssociation Resource Definition",
-  "properties" : {
-    "TransitGatewayPolicyTableId" : {
-      "description" : "The ID of transit gateway policy table.",
-      "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/TransitGatewayAttachmentId",
+    "/properties/TransitGatewayPolicyTableId"
+  ],
+  "definitions": {},
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ec2:GetTransitGatewayPolicyTableAssociations",
+        "ec2:AssociateTransitGatewayPolicyTable"
+      ]
     },
-    "TransitGatewayAttachmentId" : {
-      "description" : "The ID of transit gateway attachment.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "ec2:GetTransitGatewayPolicyTableAssociations",
+        "ec2:DisassociateTransitGatewayPolicyTable"
+      ]
     },
-    "State" : {
-      "description" : "The state of the transit gateway policy table association.",
-      "type" : "string"
-    }
-  },
-  "tagging" : {
-    "taggable" : false
-  },
-  "definitions" : { },
-  "additionalProperties" : false,
-  "required" : [ "TransitGatewayPolicyTableId", "TransitGatewayAttachmentId" ],
-  "createOnlyProperties" : [ "/properties/TransitGatewayAttachmentId", "/properties/TransitGatewayPolicyTableId" ],
-  "readOnlyProperties" : [ "/properties/State" ],
-  "primaryIdentifier" : [ "/properties/TransitGatewayPolicyTableId", "/properties/TransitGatewayAttachmentId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ec2:GetTransitGatewayPolicyTableAssociations", "ec2:AssociateTransitGatewayPolicyTable" ]
-    },
-    "read" : {
-      "permissions" : [ "ec2:GetTransitGatewayPolicyTableAssociations" ]
-    },
-    "delete" : {
-      "permissions" : [ "ec2:GetTransitGatewayPolicyTableAssociations", "ec2:DisassociateTransitGatewayPolicyTable" ]
-    },
-    "list" : {
-      "permissions" : [ "ec2:GetTransitGatewayPolicyTableAssociations" ],
-      "handlerSchema" : {
-        "properties" : {
-          "TransitGatewayPolicyTableId" : {
-            "$ref" : "resource-schema.json#/properties/TransitGatewayPolicyTableId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "TransitGatewayPolicyTableId": {
+            "$ref": "resource-schema.json#/properties/TransitGatewayPolicyTableId"
           }
         },
-        "required" : [ "TransitGatewayPolicyTableId" ]
-      }
+        "required": [
+          "TransitGatewayPolicyTableId"
+        ]
+      },
+      "permissions": [
+        "ec2:GetTransitGatewayPolicyTableAssociations"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "ec2:GetTransitGatewayPolicyTableAssociations"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/TransitGatewayPolicyTableId",
+    "/properties/TransitGatewayAttachmentId"
+  ],
+  "properties": {
+    "State": {
+      "type": "string"
+    },
+    "TransitGatewayAttachmentId": {
+      "type": "string"
+    },
+    "TransitGatewayPolicyTableId": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/State"
+  ],
+  "required": [
+    "TransitGatewayPolicyTableId",
+    "TransitGatewayAttachmentId"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::EC2::TransitGatewayPolicyTableAssociation"
 }

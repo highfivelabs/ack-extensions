@@ -49,19 +49,15 @@ spec:
           spec:
             properties:
               associatedModels:
-                description: The models to associate with this detector.
                 items:
-                  description: A model to associate with a detector.
                   type: object
                 maxItems: 10
                 type: array
               description:
-                description: The description of the detector.
                 maxLength: 128
                 minLength: 1
                 type: string
               detectorId:
-                description: The ID of the detector
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -70,7 +66,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               detectorVersionStatus:
-                description: The desired detector version status for the detector
                 enum:
                 - DRAFT
                 - ACTIVE
@@ -78,7 +73,6 @@ spec:
               eventType:
                 properties:
                   description:
-                    description: The description of the event type.
                     maxLength: 128
                     minLength: 1
                     type: string
@@ -86,7 +80,6 @@ spec:
                     items:
                       properties:
                         description:
-                          description: The description.
                           maxLength: 256
                           minLength: 1
                           type: string
@@ -95,7 +88,6 @@ spec:
                         name:
                           type: string
                         tags:
-                          description: Tags associated with this entity type.
                           items:
                             properties:
                               key:
@@ -132,7 +124,6 @@ spec:
                         defaultValue:
                           type: string
                         description:
-                          description: The description.
                           maxLength: 256
                           minLength: 1
                           type: string
@@ -141,7 +132,6 @@ spec:
                         name:
                           type: string
                         tags:
-                          description: Tags associated with this event variable.
                           items:
                             properties:
                               key:
@@ -203,7 +193,6 @@ spec:
                     items:
                       properties:
                         description:
-                          description: The description.
                           maxLength: 256
                           minLength: 1
                           type: string
@@ -212,7 +201,6 @@ spec:
                         name:
                           type: string
                         tags:
-                          description: Tags associated with this label.
                           items:
                             properties:
                               key:
@@ -233,12 +221,10 @@ spec:
                     minItems: 2
                     type: array
                   name:
-                    description: The name for the event type
                     maxLength: 64
                     minLength: 1
                     type: string
                   tags:
-                    description: Tags associated with this event type.
                     items:
                       properties:
                         key:
@@ -265,7 +251,6 @@ spec:
                 items:
                   properties:
                     description:
-                      description: The description.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -281,7 +266,6 @@ spec:
                       items:
                         properties:
                           description:
-                            description: The description.
                             maxLength: 256
                             minLength: 1
                             type: string
@@ -290,7 +274,6 @@ spec:
                           name:
                             type: string
                           tags:
-                            description: Tags associated with this outcome.
                             items:
                               properties:
                                 key:
@@ -313,7 +296,6 @@ spec:
                     ruleId:
                       type: string
                     tags:
-                      description: Tags associated with this event type.
                       items:
                         properties:
                           key:
@@ -334,7 +316,6 @@ spec:
                 minItems: 1
                 type: array
               tags:
-                description: Tags associated with this detector.
                 items:
                   properties:
                     key:
@@ -377,7 +358,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the detector.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -431,13 +411,10 @@ spec:
                   type: object
                 type: array
               createdTime:
-                description: The time when the detector was created.
                 type: string
               detectorVersionId:
-                description: The active version ID of the detector
                 type: string
               lastUpdatedTime:
-                description: The time when the detector was last updated.
                 type: string
             type: object
         required:

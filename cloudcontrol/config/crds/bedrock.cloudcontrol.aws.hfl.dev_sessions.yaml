@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               encryptionKeyArn:
-                description: The Amazon Resource Name (ARN) of the KMS key to use
-                  to encrypt the session data.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -61,21 +59,15 @@ spec:
                 additionalProperties:
                   maxLength: 5000
                   type: string
-                description: A map of key-value pairs containing attributes to be
-                  persisted across the session.
                 type: object
               tags:
-                description: A list of tags associated with the session.
                 items:
-                  description: A tag associated with a resource.
                   properties:
                     key:
-                      description: The key of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -158,19 +150,14 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp for when the session was created.
                 type: string
               lastUpdatedAt:
-                description: The timestamp for when the session was last modified.
                 type: string
               sessionArn:
-                description: The Amazon Resource Name (ARN) of the session.
                 type: string
               sessionId:
-                description: The unique identifier of the session in UUID format.
                 type: string
               sessionStatus:
-                description: The current status of the session.
                 type: string
             type: object
         required:

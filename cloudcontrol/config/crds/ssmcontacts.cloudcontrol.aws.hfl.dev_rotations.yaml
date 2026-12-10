@@ -48,39 +48,25 @@ spec:
           spec:
             properties:
               contactIds:
-                description: Members of the rotation
                 items:
                   type: string
                 type: array
               name:
-                description: Name of the Rotation
                 type: string
               recurrence:
-                description: Information about when an on-call rotation is in effect
-                  and how long the rotation period lasts.
                 properties:
                   dailySettings:
-                    description: Information about on-call rotations that recur daily.
                     items:
-                      description: Details about when an on-call rotation shift begins
-                        or ends. Time of the day in format HH:MM
                       type: string
                     type: array
                   monthlySettings:
-                    description: Information about on-call rotations that recur monthly.
                     items:
-                      description: DayOfWeek for Month and HandOff Time for Monthly
-                        Recurring Rotation.
                       properties:
                         dayOfMonth:
-                          description: The day of the month when monthly recurring
-                            on-call rotations begin.
                           maximum: 31
                           minimum: 1
                           type: integer
                         handOffTime:
-                          description: Details about when an on-call rotation shift
-                            begins or ends. Time of the day in format HH:MM
                           type: string
                       required:
                       - dayOfMonth
@@ -88,37 +74,21 @@ spec:
                       type: object
                     type: array
                   numberOfOnCalls:
-                    description: Number of Oncalls per shift.
                     minimum: 1
                     type: integer
                   recurrenceMultiplier:
-                    description: The number of days, weeks, or months a single rotation
-                      lasts.
                     maximum: 100
                     minimum: 1
                     type: integer
                   shiftCoverages:
-                    description: Information about the days of the week included in
-                      on-call rotation coverage.
                     items:
-                      description: Information about the days of the week included
-                        in on-call rotation coverage.
                       properties:
                         coverageTimes:
-                          description: Information about when an on-call shift begins
-                            and ends.
                           items:
-                            description: StartTime and EndTime for the Shift
                             properties:
                               endTime:
-                                description: Details about when an on-call rotation
-                                  shift begins or ends. Time of the day in format
-                                  HH:MM
                                 type: string
                               startTime:
-                                description: Details about when an on-call rotation
-                                  shift begins or ends. Time of the day in format
-                                  HH:MM
                                 type: string
                             required:
                             - endTime
@@ -126,8 +96,6 @@ spec:
                             type: object
                           type: array
                         dayOfWeek:
-                          description: The day of the week when weekly recurring on-call
-                            shift rotations begin.
                           enum:
                           - MON
                           - TUE
@@ -143,14 +111,9 @@ spec:
                       type: object
                     type: array
                   weeklySettings:
-                    description: Information about on-call rotations that recur weekly.
                     items:
-                      description: DayOfWeek for Rotation and HandOff Time for Weekly
-                        Recurring Rotation.
                       properties:
                         dayOfWeek:
-                          description: The day of the week when weekly recurring on-call
-                            shift rotations begin.
                           enum:
                           - MON
                           - TUE
@@ -161,8 +124,6 @@ spec:
                           - SUN
                           type: string
                         handOffTime:
-                          description: Details about when an on-call rotation shift
-                            begins or ends. Time of the day in format HH:MM
                           type: string
                       required:
                       - dayOfWeek
@@ -171,19 +132,15 @@ spec:
                     type: array
                 type: object
               startTime:
-                description: Start time of the first shift of Oncall Schedule
                 type: string
               tags:
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -193,7 +150,6 @@ spec:
                   type: object
                 type: array
               timeZoneId:
-                description: TimeZone Identifier for the Oncall Schedule
                 type: string
             required:
             - contactIds
@@ -219,7 +175,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the rotation.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

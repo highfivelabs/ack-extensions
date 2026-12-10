@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               bucketName:
-                description: A name for the bucket.
                 maxLength: 63
                 minLength: 3
                 type: string
@@ -59,52 +58,29 @@ spec:
               lifecycleConfiguration:
                 properties:
                   rules:
-                    description: A list of lifecycle rules for individual objects
-                      in an Amazon S3Outposts bucket.
                     items:
-                      description: 'Specifies lifecycle rules for an Amazon S3Outposts
-                        bucket. You must specify at least one of the following: AbortIncompleteMultipartUpload,
-                        ExpirationDate, ExpirationInDays.'
                       properties:
                         abortIncompleteMultipartUpload:
-                          description: Specifies the days since the initiation of
-                            an incomplete multipart upload that Amazon S3Outposts
-                            will wait before permanently removing all parts of the
-                            upload.
                           properties:
                             daysAfterInitiation:
-                              description: Specifies the number of days after which
-                                Amazon S3Outposts aborts an incomplete multipart upload.
                               minimum: 0
                               type: integer
                           required:
                           - daysAfterInitiation
                           type: object
                         expirationDate:
-                          description: The date value in ISO 8601 format. The timezone
-                            is always UTC. (YYYY-MM-DDThh:mm:ssZ)
                           type: string
                         expirationInDays:
-                          description: Indicates the number of days after creation
-                            when objects are deleted from Amazon S3Outposts.
                           minimum: 1
                           type: integer
                         filter:
-                          description: The container for the filter of the lifecycle
-                            rule.
                           properties:
                             andOperator:
                               properties:
                                 prefix:
-                                  description: Prefix identifies one or more objects
-                                    to which the rule applies.
                                   type: string
                                 tags:
-                                  description: All of these tags must exist in the
-                                    object's tag set in order for the rule to apply.
                                   items:
-                                    description: Tag used to identify a subset of
-                                      objects for an Amazon S3Outposts bucket.
                                     properties:
                                       key:
                                         maxLength: 1024
@@ -122,12 +98,8 @@ spec:
                                   type: array
                               type: object
                             prefix:
-                              description: Prefix identifies one or more objects to
-                                which the rule applies.
                               type: string
                             tag:
-                              description: Tag used to identify a subset of objects
-                                for an Amazon S3Outposts bucket.
                               properties:
                                 key:
                                   maxLength: 1024
@@ -143,8 +115,6 @@ spec:
                               type: object
                           type: object
                         id:
-                          description: Unique identifier for the lifecycle rule. The
-                            value can't be longer than 255 characters.
                           maxLength: 255
                           type: string
                         status:
@@ -158,15 +128,12 @@ spec:
                 - rules
                 type: object
               outpostId:
-                description: The id of the customer outpost on which the bucket resides.
                 type: string
                 x-kubernetes-validations:
                 - message: 'outpostId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An arbitrary set of tags (key-value pairs) for this S3Outposts
-                  bucket.
                 items:
                   properties:
                     key:
@@ -210,7 +177,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the specified bucket.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

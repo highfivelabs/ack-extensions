@@ -49,39 +49,24 @@ spec:
           spec:
             properties:
               agentAvailabilityTimer:
-                description: Whether agents with this routing profile will have their
-                  routing order calculated based on longest idle time or time since
-                  their last inbound contact.
                 enum:
                 - TIME_SINCE_LAST_ACTIVITY
                 - TIME_SINCE_LAST_INBOUND
                 type: string
               defaultOutboundQueueArn:
-                description: The identifier of the default outbound queue for this
-                  routing profile.
                 type: string
               description:
-                description: The description of the routing profile.
                 maxLength: 250
                 minLength: 1
                 type: string
               instanceArn:
-                description: The identifier of the Amazon Connect instance.
                 type: string
               manualAssignmentQueueConfigs:
-                description: The manual assignment queues to associate with this routing
-                  profile.
                 items:
-                  description: Contains information about the manual assignment queue
-                    and channel
                   properties:
                     queueReference:
-                      description: Contains the channel and queue identifier for a
-                        routing profile.
                       properties:
                         channel:
-                          description: The channels that agents can handle in the
-                            Contact Control Panel (CCP).
                           enum:
                           - VOICE
                           - CHAT
@@ -89,7 +74,6 @@ spec:
                           - EMAIL
                           type: string
                         queueArn:
-                          description: The Amazon Resource Name (ARN) for the queue.
                           type: string
                       required:
                       - channel
@@ -102,15 +86,9 @@ spec:
                 minItems: 1
                 type: array
               mediaConcurrencies:
-                description: The channels agents can handle in the Contact Control
-                  Panel (CCP) for this routing profile.
                 items:
-                  description: Contains information about which channels are supported,
-                    and how many contacts an agent can have on a channel simultaneously.
                   properties:
                     channel:
-                      description: The channels that agents can handle in the Contact
-                        Control Panel (CCP).
                       enum:
                       - VOICE
                       - CHAT
@@ -118,19 +96,12 @@ spec:
                       - EMAIL
                       type: string
                     concurrency:
-                      description: The number of contacts an agent can have on a channel
-                        simultaneously.
                       maximum: 10
                       minimum: 1
                       type: integer
                     crossChannelBehavior:
-                      description: Defines the cross-channel routing behavior that
-                        allows an agent working on a contact in one channel to be
-                        offered a contact from a different channel.
                       properties:
                         behaviorType:
-                          description: Specifies the other channels that can be routed
-                            to an agent handling their current channel.
                           enum:
                           - ROUTE_CURRENT_CHANNEL_ONLY
                           - ROUTE_ANY_CHANNEL
@@ -144,35 +115,23 @@ spec:
                   type: object
                 type: array
               name:
-                description: The name of the routing profile.
                 maxLength: 127
                 minLength: 1
                 type: string
               queueConfigs:
-                description: The queues to associate with this routing profile.
                 items:
-                  description: Contains information about the queue and channel for
-                    which priority and delay can be set.
                   properties:
                     delay:
-                      description: The delay, in seconds, a contact should wait in
-                        the queue before they are routed to an available agent.
                       maximum: 9999
                       minimum: 0
                       type: integer
                     priority:
-                      description: The order in which contacts are to be handled for
-                        the queue.
                       maximum: 99
                       minimum: 1
                       type: integer
                     queueReference:
-                      description: Contains the channel and queue identifier for a
-                        routing profile.
                       properties:
                         channel:
-                          description: The channels that agents can handle in the
-                            Contact Control Panel (CCP).
                           enum:
                           - VOICE
                           - CHAT
@@ -180,7 +139,6 @@ spec:
                           - EMAIL
                           type: string
                         queueArn:
-                          description: The Amazon Resource Name (ARN) for the queue.
                           type: string
                       required:
                       - channel
@@ -194,25 +152,13 @@ spec:
                 minItems: 1
                 type: array
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       type: string
                   required:
@@ -296,7 +242,6 @@ spec:
                   type: object
                 type: array
               routingProfileArn:
-                description: The Amazon Resource Name (ARN) of the routing profile.
                 type: string
             type: object
         required:

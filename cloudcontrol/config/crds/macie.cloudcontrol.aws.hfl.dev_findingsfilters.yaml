@@ -54,7 +54,6 @@ spec:
                 - NOOP
                 type: string
               description:
-                description: Findings filter description
                 type: string
               findingCriteria:
                 properties:
@@ -78,25 +77,18 @@ spec:
                             type: string
                           type: array
                       type: object
-                    description: Map of filter criteria.
                     type: object
                 type: object
               name:
-                description: Findings filter name
                 type: string
               position:
-                description: Findings filter position.
                 type: integer
               tags:
-                description: A collection of tags associated with a resource
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The tag's key.
                       type: string
                     value:
-                      description: The tag's value.
                       type: string
                   required:
                   - key
@@ -124,7 +116,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Findings filter ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -178,7 +169,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: Findings filter ID.
                 type: string
             type: object
         required:

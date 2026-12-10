@@ -47,7 +47,6 @@ spec:
           spec:
             properties:
               resourceId:
-                description: ResourceId
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -128,14 +127,10 @@ spec:
                   type: object
                 type: array
               id:
-                description: Id
                 type: string
               ownerId:
-                description: AccountId
                 type: string
               validationStatus:
-                description: ResolverDNSSECValidationStatus, possible values are ENABLING,
-                  ENABLED, DISABLING AND DISABLED.
                 type: string
             type: object
         required:

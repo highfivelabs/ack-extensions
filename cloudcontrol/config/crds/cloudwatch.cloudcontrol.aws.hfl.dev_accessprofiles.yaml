@@ -49,34 +49,26 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the access profile.
                 maxLength: 1024
                 type: string
               name:
-                description: The name of the access profile.
                 maxLength: 256
                 minLength: 1
                 type: string
               spaceId:
-                description: The unique identifier of the space the access profile
-                  belongs to.
                 type: string
                 x-kubernetes-validations:
                 - message: 'spaceId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -111,11 +103,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the access profile.
                 type: string
               assumeStatus:
-                description: Whether the calling principal is authorized to assume
-                  the access profile.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -169,17 +158,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time the access profile was created.
                 type: string
               profileId:
-                description: The unique identifier of the access profile.
                 type: string
               profileType:
-                description: Whether the access profile is managed by the service
-                  or by the customer.
                 type: string
               updatedAt:
-                description: The time the access profile was last updated.
                 type: string
             type: object
         required:

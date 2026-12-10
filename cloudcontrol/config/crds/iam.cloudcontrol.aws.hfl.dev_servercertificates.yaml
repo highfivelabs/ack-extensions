@@ -97,23 +97,12 @@ spec:
                   rule: self == oldSelf
               tags:
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -153,7 +142,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Amazon Resource Name (ARN) of the server certificate
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

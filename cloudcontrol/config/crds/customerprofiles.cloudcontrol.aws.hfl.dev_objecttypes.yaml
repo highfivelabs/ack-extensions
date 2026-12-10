@@ -49,16 +49,12 @@ spec:
           spec:
             properties:
               allowProfileCreation:
-                description: Indicates whether a profile should be created when data
-                  is received.
                 type: boolean
               description:
-                description: Description of the profile object type.
                 maxLength: 10000
                 minLength: 1
                 type: string
               domainName:
-                description: The unique name of the domain.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -67,18 +63,14 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               encryptionKey:
-                description: The default encryption key
                 maxLength: 255
                 minLength: 0
                 type: string
               expirationDays:
-                description: The default number of days until the data within the
-                  domain expires.
                 maximum: 1098
                 minimum: 1
                 type: integer
               fields:
-                description: A list of the name and ObjectType field.
                 items:
                   properties:
                     name:
@@ -86,11 +78,8 @@ spec:
                       minLength: 1
                       type: string
                     objectTypeField:
-                      description: Represents a field in a ProfileObjectType.
                       properties:
                         contentType:
-                          description: The content type of the field. Used for determining
-                            equality when searching.
                           enum:
                           - STRING
                           - NUMBER
@@ -99,15 +88,10 @@ spec:
                           - NAME
                           type: string
                         source:
-                          description: 'A field of a ProfileObject. For example: _source.FirstName,
-                            where "_source" is a ProfileObjectType of a Zendesk user
-                            and "FirstName" is a field in that ObjectType.'
                           maxLength: 1000
                           minLength: 1
                           type: string
                         target:
-                          description: 'The location of the data in the standard ProfileObject
-                            model. For example: _profile.Address.PostalCode.'
                           maxLength: 1000
                           minLength: 1
                           type: string
@@ -115,8 +99,6 @@ spec:
                   type: object
                 type: array
               keys:
-                description: A list of unique keys that can be used to map data to
-                  the profile.
                 items:
                   properties:
                     name:
@@ -125,31 +107,14 @@ spec:
                       type: string
                     objectTypeKeyList:
                       items:
-                        description: An object that defines the Key element of a ProfileObject.
-                          A Key is a special element that can be used to search for
-                          a customer profile.
                         properties:
                           fieldNames:
-                            description: The reference for the key name of the fields
-                              map.
                             items:
                               maxLength: 64
                               minLength: 1
                               type: string
                             type: array
                           standardIdentifiers:
-                            description: The types of keys that a ProfileObject can
-                              have. Each ProfileObject can have only 1 UNIQUE key
-                              but multiple PROFILE keys. PROFILE means that this key
-                              can be used to tie an object to a PROFILE. UNIQUE means
-                              that it can be used to uniquely identify an object.
-                              If a key a is marked as SECONDARY, it will be used to
-                              search for profiles after all other PROFILE keys have
-                              been searched. A LOOKUP_ONLY key is only used to match
-                              a profile but is not persisted to be used for searching
-                              of the profile. A NEW_ONLY key is only used if the profile
-                              does not already exist before the object is ingested,
-                              otherwise it is only used for matching objects to profiles.
                             items:
                               enum:
                               - PROFILE
@@ -179,12 +144,9 @@ spec:
                   type: object
                 type: array
               maxProfileObjectCount:
-                description: The maximum number of profile objects for this object
-                  type
                 minimum: 1
                 type: integer
               objectTypeName:
-                description: The name of the profile object type.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -193,18 +155,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceLastUpdatedTimestampFormat:
-                description: The format of your sourceLastUpdatedTimestamp that was
-                  previously set up.
                 maxLength: 255
                 minLength: 1
                 type: string
               sourcePriority:
-                description: Defines the priority order of object types. Lower value
-                  indicates higher priority.
                 minimum: 1
                 type: integer
               tags:
-                description: The tags (keys and values) associated with the integration.
                 items:
                   properties:
                     key:
@@ -223,7 +180,6 @@ spec:
                 minItems: 0
                 type: array
               templateId:
-                description: A unique identifier for the object template.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -307,13 +263,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time of this integration got created.
                 type: string
               lastUpdatedAt:
-                description: The time of this integration got last updated at.
                 type: string
               maxAvailableProfileObjectCount:
-                description: The maximum available number of profile objects
                 type: integer
             type: object
         required:

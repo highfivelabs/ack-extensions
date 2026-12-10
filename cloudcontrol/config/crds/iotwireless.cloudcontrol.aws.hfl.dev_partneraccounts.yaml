@@ -49,10 +49,8 @@ spec:
           spec:
             properties:
               accountLinked:
-                description: Whether the partner account is linked to the AWS account.
                 type: boolean
               partnerAccountId:
-                description: The partner account ID to disassociate from the AWS account
                 maxLength: 256
                 type: string
                 x-kubernetes-validations:
@@ -60,7 +58,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               partnerType:
-                description: The partner type
                 enum:
                 - Sidewalk
                 type: string
@@ -93,8 +90,6 @@ spec:
                     type: string
                 type: object
               tags:
-                description: A list of key-value pairs that contain metadata for the
-                  destination.
                 items:
                   properties:
                     key:
@@ -130,7 +125,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: PartnerAccount arn. Returned after successful create.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -184,8 +178,6 @@ spec:
                   type: object
                 type: array
               fingerprint:
-                description: The fingerprint of the Sidewalk application server private
-                  key.
                 type: string
             type: object
         required:

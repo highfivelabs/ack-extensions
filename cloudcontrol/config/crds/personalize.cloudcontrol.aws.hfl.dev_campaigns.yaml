@@ -48,38 +48,27 @@ spec:
           spec:
             properties:
               campaignConfig:
-                description: The configuration details of a campaign.
                 properties:
                   enableMetadataWithRecommendations:
-                    description: Whether metadata with recommendations is enabled
-                      for the campaign.
                     type: boolean
                   itemExplorationConfig:
                     additionalProperties:
                       maxLength: 1000
                       type: string
-                    description: Specifies the exploration configuration hyperparameters.
                     type: object
                   rankingInfluence:
                     additionalProperties:
                       maximum: 1
                       minimum: 0
                       type: number
-                    description: A map of ranking influence values for POPULARITY
-                      and FRESHNESS.
                     type: object
                   syncWithLatestSolutionVersion:
-                    description: Whether the campaign automatically updates to use
-                      the latest solution version.
                     type: boolean
                 type: object
               minProvisionedTPS:
-                description: Specifies the requested minimum provisioned transactions
-                  per second.
                 minimum: 1
                 type: integer
               name:
-                description: The name of the campaign.
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -88,21 +77,16 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               solutionVersionArn:
-                description: The ARN of the solution version to deploy.
                 maxLength: 256
                 type: string
               tags:
-                description: Tags to associate with the campaign.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -136,7 +120,6 @@ spec:
                 - region
                 type: object
               campaignArn:
-                description: The ARN of the campaign.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -190,13 +173,10 @@ spec:
                   type: object
                 type: array
               creationDateTime:
-                description: The time at which the campaign was created.
                 type: string
               lastUpdatedDateTime:
-                description: The time at which the campaign was last updated.
                 type: string
               status:
-                description: The status of the campaign.
                 type: string
             type: object
         required:

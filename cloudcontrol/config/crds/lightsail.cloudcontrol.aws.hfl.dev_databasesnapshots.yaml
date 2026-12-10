@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               relationalDatabaseName:
-                description: The name of the database on which to base your new snapshot.
                 type: string
                 x-kubernetes-validations:
                 - message: 'relationalDatabaseName is create-only (CloudFormation
@@ -57,7 +56,6 @@ spec:
                     made'
                   rule: self == oldSelf
               relationalDatabaseSnapshotName:
-                description: The name for your new database snapshot.
                 maxLength: 255
                 minLength: 2
                 type: string
@@ -67,25 +65,13 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -123,7 +109,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the database snapshot.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -177,62 +162,35 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the database snapshot was created.
                 type: string
               engine:
-                description: The software of the database snapshot (for example, MySQL).
                 type: string
               engineVersion:
-                description: The database engine version for the database snapshot
-                  (for example, 5.7.23).
                 type: string
               fromRelationalDatabaseArn:
-                description: The Amazon Resource Name (ARN) of the database from which
-                  the database snapshot was created.
                 type: string
               fromRelationalDatabaseBlueprintId:
-                description: The blueprint ID of the database from which the database
-                  snapshot was created. A blueprint describes the major engine version
-                  of a database.
                 type: string
               fromRelationalDatabaseBundleId:
-                description: The bundle ID of the database from which the database
-                  snapshot was created.
                 type: string
               fromRelationalDatabaseName:
-                description: The name of the source database from which the database
-                  snapshot was created.
                 type: string
               location:
-                description: The Region name and Availability Zone where the database
-                  snapshot is located.
                 properties:
                   availabilityZone:
-                    description: The Availability Zone where the database snapshot
-                      was created.
                     type: string
                   regionName:
-                    description: The AWS Region where the database snapshot was created.
                     type: string
                 type: object
               name:
-                description: The name of the database snapshot.
                 type: string
               resourceType:
-                description: The Lightsail resource type.
                 type: string
               sizeInGb:
-                description: The size of the disk in GB (for example, 32) for the
-                  database snapshot.
                 type: integer
               state:
-                description: The state of the database snapshot.
                 type: string
               supportCode:
-                description: The support code for the database snapshot. Include this
-                  code in your email to support when you have questions about a database
-                  snapshot in Lightsail. This code enables our support team to look
-                  up your Lightsail information more easily.
                 type: string
             type: object
         required:

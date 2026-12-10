@@ -48,14 +48,12 @@ spec:
           spec:
             properties:
               cidr:
-                description: Represents a single IPv4 or IPv6 CIDR
                 type: string
                 x-kubernetes-validations:
                 - message: 'cidr is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               ipamPoolId:
-                description: Id of the IPAM Pool.
                 type: string
                 x-kubernetes-validations:
                 - message: 'ipamPoolId is create-only (CloudFormation createOnlyProperties):
@@ -82,9 +80,6 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               netmaskLength:
-                description: The desired netmask length of the provision. If set,
-                  IPAM will choose a block of free space with this size and return
-                  the CIDR representing it.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'netmaskLength is create-only (CloudFormation createOnlyProperties):
@@ -176,10 +171,8 @@ spec:
                   type: object
                 type: array
               ipamPoolCidrId:
-                description: Id of the IPAM Pool Cidr.
                 type: string
               state:
-                description: Provisioned state of the cidr.
                 type: string
             type: object
         required:

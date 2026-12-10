@@ -1,110 +1,134 @@
 {
-  "typeName" : "AWS::CloudFormation::GeneratedTemplate",
-  "description" : "Creates a generated template from existing resources using the CloudFormation IaC Generator.",
-  "properties" : {
-    "GeneratedTemplateId" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the generated template.",
-      "minLength" : 1,
-      "maxLength" : 256
-    },
-    "GeneratedTemplateName" : {
-      "type" : "string",
-      "description" : "The name assigned to the generated template.",
-      "minLength" : 1,
-      "maxLength" : 128
-    },
-    "TemplateConfiguration" : {
-      "$ref" : "#/definitions/TemplateConfiguration"
-    },
-    "Status" : {
-      "type" : "string",
-      "description" : "The status of the template generation.",
-      "enum" : [ "CREATE_PENDING", "UPDATE_PENDING", "DELETE_PENDING", "CREATE_IN_PROGRESS", "UPDATE_IN_PROGRESS", "DELETE_IN_PROGRESS", "FAILED", "COMPLETE" ]
-    },
-    "CreationTime" : {
-      "type" : "string",
-      "description" : "The time the generated template was created.",
-      "format" : "date-time"
-    },
-    "LastUpdatedTime" : {
-      "type" : "string",
-      "description" : "The time the generated template was last updated.",
-      "format" : "date-time"
-    },
-    "Progress" : {
-      "$ref" : "#/definitions/TemplateProgress"
-    },
-    "TotalWarnings" : {
-      "type" : "integer",
-      "description" : "The number of warnings generated for this template.",
-      "minimum" : 0
-    }
-  },
-  "definitions" : {
-    "TemplateConfiguration" : {
-      "type" : "object",
-      "description" : "The configuration details of the generated template.",
-      "properties" : {
-        "DeletionPolicy" : {
-          "type" : "string",
-          "description" : "The DeletionPolicy assigned to resources in the generated template.",
-          "enum" : [ "DELETE", "RETAIN" ]
+  "additionalProperties": false,
+  "definitions": {
+    "TemplateConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DeletionPolicy": {
+          "enum": [
+            "DELETE",
+            "RETAIN"
+          ],
+          "type": "string"
         },
-        "UpdateReplacePolicy" : {
-          "type" : "string",
-          "description" : "The UpdateReplacePolicy assigned to resources in the generated template.",
-          "enum" : [ "DELETE", "RETAIN" ]
+        "UpdateReplacePolicy": {
+          "enum": [
+            "DELETE",
+            "RETAIN"
+          ],
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TemplateProgress" : {
-      "type" : "object",
-      "description" : "A summary of the progress of the template generation.",
-      "properties" : {
-        "ResourcesSucceeded" : {
-          "type" : "integer",
-          "description" : "The number of resources that succeeded the template generation."
+    "TemplateProgress": {
+      "additionalProperties": false,
+      "properties": {
+        "ResourcesFailed": {
+          "type": "integer"
         },
-        "ResourcesFailed" : {
-          "type" : "integer",
-          "description" : "The number of resources that failed the template generation."
+        "ResourcesPending": {
+          "type": "integer"
         },
-        "ResourcesProcessing" : {
-          "type" : "integer",
-          "description" : "The number of resources that are in-process for the template generation."
+        "ResourcesProcessing": {
+          "type": "integer"
         },
-        "ResourcesPending" : {
-          "type" : "integer",
-          "description" : "The number of resources that are still pending the template generation."
+        "ResourcesSucceeded": {
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "required" : [ "GeneratedTemplateName" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/GeneratedTemplateId", "/properties/Status", "/properties/CreationTime", "/properties/LastUpdatedTime", "/properties/Progress", "/properties/TotalWarnings" ],
-  "primaryIdentifier" : [ "/properties/GeneratedTemplateId" ],
-  "tagging" : {
-    "taggable" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "cloudformation:CreateGeneratedTemplate", "cloudformation:DescribeGeneratedTemplate" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cloudformation:CreateGeneratedTemplate",
+        "cloudformation:DescribeGeneratedTemplate"
+      ]
     },
-    "read" : {
-      "permissions" : [ "cloudformation:DescribeGeneratedTemplate" ]
+    "delete": {
+      "permissions": [
+        "cloudformation:DeleteGeneratedTemplate",
+        "cloudformation:DescribeGeneratedTemplate"
+      ]
     },
-    "update" : {
-      "permissions" : [ "cloudformation:UpdateGeneratedTemplate", "cloudformation:DescribeGeneratedTemplate" ]
+    "list": {
+      "permissions": [
+        "cloudformation:ListGeneratedTemplates"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "cloudformation:DeleteGeneratedTemplate", "cloudformation:DescribeGeneratedTemplate" ]
+    "read": {
+      "permissions": [
+        "cloudformation:DescribeGeneratedTemplate"
+      ]
     },
-    "list" : {
-      "permissions" : [ "cloudformation:ListGeneratedTemplates" ]
+    "update": {
+      "permissions": [
+        "cloudformation:UpdateGeneratedTemplate",
+        "cloudformation:DescribeGeneratedTemplate"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/GeneratedTemplateId"
+  ],
+  "properties": {
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "GeneratedTemplateId": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "GeneratedTemplateName": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "LastUpdatedTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Progress": {
+      "$ref": "#/definitions/TemplateProgress"
+    },
+    "Status": {
+      "enum": [
+        "CREATE_PENDING",
+        "UPDATE_PENDING",
+        "DELETE_PENDING",
+        "CREATE_IN_PROGRESS",
+        "UPDATE_IN_PROGRESS",
+        "DELETE_IN_PROGRESS",
+        "FAILED",
+        "COMPLETE"
+      ],
+      "type": "string"
+    },
+    "TemplateConfiguration": {
+      "$ref": "#/definitions/TemplateConfiguration"
+    },
+    "TotalWarnings": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/GeneratedTemplateId",
+    "/properties/Status",
+    "/properties/CreationTime",
+    "/properties/LastUpdatedTime",
+    "/properties/Progress",
+    "/properties/TotalWarnings"
+  ],
+  "required": [
+    "GeneratedTemplateName"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::CloudFormation::GeneratedTemplate"
 }

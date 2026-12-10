@@ -1,220 +1,296 @@
 {
-  "typeName" : "AWS::InternetMonitor::Monitor",
-  "description" : "Represents a monitor, which defines the monitoring boundaries for measurements that Internet Monitor publishes information about for an application",
-  "definitions" : {
-    "MonitorConfigState" : {
-      "type" : "string",
-      "enum" : [ "PENDING", "ACTIVE", "INACTIVE", "ERROR" ]
-    },
-    "MonitorProcessingStatusCode" : {
-      "type" : "string",
-      "enum" : [ "OK", "INACTIVE", "COLLECTING_DATA", "INSUFFICIENT_DATA", "FAULT_SERVICE", "FAULT_ACCESS_CLOUDWATCH" ]
-    },
-    "Tag" : {
-      "description" : "The metadata that you apply to the cluster to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/MonitorName"
+  ],
+  "definitions": {
+    "HealthEventsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "AvailabilityLocalHealthEventsConfig": {
+          "$ref": "#/definitions/LocalHealthEventsConfig"
         },
-        "Value" : {
-          "type" : "string"
+        "AvailabilityScoreThreshold": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "PerformanceLocalHealthEventsConfig": {
+          "$ref": "#/definitions/LocalHealthEventsConfig"
+        },
+        "PerformanceScoreThreshold": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "type": "number"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "iso8601UTC" : {
-      "description" : "The date value in ISO 8601 format. The timezone is always UTC. (YYYY-MM-DDThh:mm:ssZ)",
-      "type" : "string",
-      "pattern" : "^([0-2]\\d{3})-(0[0-9]|1[0-2])-([0-2]\\d|3[01])T([01]\\d|2[0-4]):([0-5]\\d):([0-6]\\d)((\\.\\d{3})?)Z$"
-    },
-    "InternetMeasurementsLogDelivery" : {
-      "type" : "object",
-      "properties" : {
-        "S3Config" : {
-          "$ref" : "#/definitions/S3Config"
+    "InternetMeasurementsLogDelivery": {
+      "additionalProperties": false,
+      "properties": {
+        "S3Config": {
+          "$ref": "#/definitions/S3Config"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "S3Config" : {
-      "type" : "object",
-      "properties" : {
-        "BucketName" : {
-          "type" : "string",
-          "minLength" : 3
+    "LocalHealthEventsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "HealthScoreThreshold": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "type": "number"
         },
-        "BucketPrefix" : {
-          "type" : "string"
+        "MinTrafficImpact": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "type": "number"
         },
-        "LogDeliveryStatus" : {
-          "type" : "string",
-          "enum" : [ "ENABLED", "DISABLED" ]
+        "Status": {
+          "enum": [
+            "ENABLED",
+            "DISABLED"
+          ],
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "HealthEventsConfig" : {
-      "type" : "object",
-      "properties" : {
-        "AvailabilityScoreThreshold" : {
-          "type" : "number",
-          "minimum" : 0.0,
-          "maximum" : 100.0
+    "MonitorConfigState": {
+      "enum": [
+        "PENDING",
+        "ACTIVE",
+        "INACTIVE",
+        "ERROR"
+      ],
+      "type": "string"
+    },
+    "MonitorProcessingStatusCode": {
+      "enum": [
+        "OK",
+        "INACTIVE",
+        "COLLECTING_DATA",
+        "INSUFFICIENT_DATA",
+        "FAULT_SERVICE",
+        "FAULT_ACCESS_CLOUDWATCH"
+      ],
+      "type": "string"
+    },
+    "S3Config": {
+      "additionalProperties": false,
+      "properties": {
+        "BucketName": {
+          "minLength": 3,
+          "type": "string"
         },
-        "PerformanceScoreThreshold" : {
-          "type" : "number",
-          "minimum" : 0.0,
-          "maximum" : 100.0
+        "BucketPrefix": {
+          "type": "string"
         },
-        "AvailabilityLocalHealthEventsConfig" : {
-          "$ref" : "#/definitions/LocalHealthEventsConfig"
-        },
-        "PerformanceLocalHealthEventsConfig" : {
-          "$ref" : "#/definitions/LocalHealthEventsConfig"
+        "LogDeliveryStatus": {
+          "enum": [
+            "ENABLED",
+            "DISABLED"
+          ],
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "LocalHealthEventsConfig" : {
-      "type" : "object",
-      "properties" : {
-        "Status" : {
-          "type" : "string",
-          "enum" : [ "ENABLED", "DISABLED" ]
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "HealthScoreThreshold" : {
-          "type" : "number",
-          "minimum" : 0.0,
-          "maximum" : 100.0
-        },
-        "MinTrafficImpact" : {
-          "type" : "number",
-          "minimum" : 0.0,
-          "maximum" : 100.0
+        "Value": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "iso8601UTC": {
+      "pattern": "^([0-2]\\d{3})-(0[0-9]|1[0-2])-([0-2]\\d|3[01])T([01]\\d|2[0-4]):([0-5]\\d):([0-6]\\d)((\\.\\d{3})?)Z$",
+      "type": "string"
     }
   },
-  "properties" : {
-    "CreatedAt" : {
-      "$ref" : "#/definitions/iso8601UTC"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "internetmonitor:CreateMonitor",
+        "internetmonitor:GetMonitor",
+        "internetmonitor:TagResource",
+        "internetmonitor:UntagResource",
+        "logs:CreateLogDelivery",
+        "logs:GetLogDelivery",
+        "s3:GetBucketPolicy",
+        "s3:PutBucketPolicy",
+        "s3:ListBucket",
+        "iam:PassRole"
+      ]
     },
-    "ModifiedAt" : {
-      "$ref" : "#/definitions/iso8601UTC"
+    "delete": {
+      "permissions": [
+        "internetmonitor:UpdateMonitor",
+        "internetmonitor:DeleteMonitor",
+        "internetmonitor:GetMonitor",
+        "logs:DeleteLogDelivery"
+      ]
     },
-    "MonitorArn" : {
-      "type" : "string",
-      "maxLength" : 512,
-      "minLength" : 20,
-      "pattern" : "^arn:.*"
+    "list": {
+      "permissions": [
+        "internetmonitor:ListMonitors",
+        "internetmonitor:GetMonitor",
+        "internetmonitor:ListTagsForResource",
+        "logs:GetLogDelivery"
+      ]
     },
-    "MonitorName" : {
-      "type" : "string",
-      "maxLength" : 255,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9_.-]+$"
+    "read": {
+      "permissions": [
+        "internetmonitor:GetMonitor",
+        "internetmonitor:ListTagsForResource",
+        "logs:GetLogDelivery"
+      ]
     },
-    "LinkedAccountId" : {
-      "type" : "string",
-      "maxLength" : 12,
-      "minLength" : 12,
-      "pattern" : "^(\\d{12})$"
-    },
-    "IncludeLinkedAccounts" : {
-      "type" : "boolean"
-    },
-    "ProcessingStatus" : {
-      "$ref" : "#/definitions/MonitorProcessingStatusCode"
-    },
-    "ProcessingStatusInfo" : {
-      "type" : "string"
-    },
-    "Resources" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string",
-        "maxLength" : 2048,
-        "minLength" : 20,
-        "pattern" : "^arn:.*"
-      }
-    },
-    "ResourcesToAdd" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string",
-        "maxLength" : 2048,
-        "minLength" : 20
-      }
-    },
-    "ResourcesToRemove" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string",
-        "maxLength" : 2048,
-        "minLength" : 20
-      }
-    },
-    "Status" : {
-      "$ref" : "#/definitions/MonitorConfigState"
-    },
-    "Tags" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "MaxCityNetworksToMonitor" : {
-      "type" : "integer",
-      "minimum" : 1,
-      "maximum" : 500000
-    },
-    "TrafficPercentageToMonitor" : {
-      "type" : "integer",
-      "minimum" : 1,
-      "maximum" : 100
-    },
-    "InternetMeasurementsLogDelivery" : {
-      "$ref" : "#/definitions/InternetMeasurementsLogDelivery"
-    },
-    "HealthEventsConfig" : {
-      "$ref" : "#/definitions/HealthEventsConfig"
+    "update": {
+      "permissions": [
+        "internetmonitor:CreateMonitor",
+        "internetmonitor:GetMonitor",
+        "internetmonitor:UpdateMonitor",
+        "internetmonitor:TagResource",
+        "internetmonitor:UntagResource",
+        "logs:CreateLogDelivery",
+        "logs:GetLogDelivery",
+        "logs:UpdateLogDelivery",
+        "logs:DeleteLogDelivery",
+        "logs:ListLogDeliveries",
+        "s3:GetBucketPolicy",
+        "s3:PutBucketPolicy",
+        "s3:ListBucket",
+        "iam:PassRole"
+      ]
     }
   },
-  "readOnlyProperties" : [ "/properties/CreatedAt", "/properties/ModifiedAt", "/properties/MonitorArn", "/properties/ProcessingStatus", "/properties/ProcessingStatusInfo" ],
-  "writeOnlyProperties" : [ "/properties/ResourcesToAdd", "/properties/ResourcesToRemove", "/properties/LinkedAccountId", "/properties/IncludeLinkedAccounts" ],
-  "createOnlyProperties" : [ "/properties/MonitorName" ],
-  "primaryIdentifier" : [ "/properties/MonitorName" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "internetmonitor:TagResource", "internetmonitor:UntagResource", "internetmonitor:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "internetmonitor:CreateMonitor", "internetmonitor:GetMonitor", "internetmonitor:TagResource", "internetmonitor:UntagResource", "logs:CreateLogDelivery", "logs:GetLogDelivery", "s3:GetBucketPolicy", "s3:PutBucketPolicy", "s3:ListBucket", "iam:PassRole" ]
+  "primaryIdentifier": [
+    "/properties/MonitorName"
+  ],
+  "properties": {
+    "CreatedAt": {
+      "$ref": "#/definitions/iso8601UTC"
     },
-    "read" : {
-      "permissions" : [ "internetmonitor:GetMonitor", "internetmonitor:ListTagsForResource", "logs:GetLogDelivery" ]
+    "HealthEventsConfig": {
+      "$ref": "#/definitions/HealthEventsConfig"
     },
-    "update" : {
-      "permissions" : [ "internetmonitor:CreateMonitor", "internetmonitor:GetMonitor", "internetmonitor:UpdateMonitor", "internetmonitor:TagResource", "internetmonitor:UntagResource", "logs:CreateLogDelivery", "logs:GetLogDelivery", "logs:UpdateLogDelivery", "logs:DeleteLogDelivery", "logs:ListLogDeliveries", "s3:GetBucketPolicy", "s3:PutBucketPolicy", "s3:ListBucket", "iam:PassRole" ]
+    "IncludeLinkedAccounts": {
+      "type": "boolean"
     },
-    "delete" : {
-      "permissions" : [ "internetmonitor:UpdateMonitor", "internetmonitor:DeleteMonitor", "internetmonitor:GetMonitor", "logs:DeleteLogDelivery" ]
+    "InternetMeasurementsLogDelivery": {
+      "$ref": "#/definitions/InternetMeasurementsLogDelivery"
     },
-    "list" : {
-      "permissions" : [ "internetmonitor:ListMonitors", "internetmonitor:GetMonitor", "internetmonitor:ListTagsForResource", "logs:GetLogDelivery" ]
+    "LinkedAccountId": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "^(\\d{12})$",
+      "type": "string"
+    },
+    "MaxCityNetworksToMonitor": {
+      "maximum": 500000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "ModifiedAt": {
+      "$ref": "#/definitions/iso8601UTC"
+    },
+    "MonitorArn": {
+      "maxLength": 512,
+      "minLength": 20,
+      "pattern": "^arn:.*",
+      "type": "string"
+    },
+    "MonitorName": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_.-]+$",
+      "type": "string"
+    },
+    "ProcessingStatus": {
+      "$ref": "#/definitions/MonitorProcessingStatusCode"
+    },
+    "ProcessingStatusInfo": {
+      "type": "string"
+    },
+    "Resources": {
+      "insertionOrder": false,
+      "items": {
+        "maxLength": 2048,
+        "minLength": 20,
+        "pattern": "^arn:.*",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "ResourcesToAdd": {
+      "insertionOrder": false,
+      "items": {
+        "maxLength": 2048,
+        "minLength": 20,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "ResourcesToRemove": {
+      "insertionOrder": false,
+      "items": {
+        "maxLength": 2048,
+        "minLength": 20,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "Status": {
+      "$ref": "#/definitions/MonitorConfigState"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    },
+    "TrafficPercentageToMonitor": {
+      "maximum": 100,
+      "minimum": 1,
+      "type": "integer"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "MonitorName" ]
+  "readOnlyProperties": [
+    "/properties/CreatedAt",
+    "/properties/ModifiedAt",
+    "/properties/MonitorArn",
+    "/properties/ProcessingStatus",
+    "/properties/ProcessingStatusInfo"
+  ],
+  "required": [
+    "MonitorName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "internetmonitor:TagResource",
+      "internetmonitor:UntagResource",
+      "internetmonitor:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::InternetMonitor::Monitor",
+  "writeOnlyProperties": [
+    "/properties/ResourcesToAdd",
+    "/properties/ResourcesToRemove",
+    "/properties/LinkedAccountId",
+    "/properties/IncludeLinkedAccounts"
+  ]
 }

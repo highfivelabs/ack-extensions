@@ -49,23 +49,19 @@ spec:
           spec:
             properties:
               customOutputConfiguration:
-                description: Custom output configuration
                 properties:
                   blueprints:
                     items:
                       properties:
                         blueprintArn:
-                          description: ARN of a Blueprint
                           maxLength: 128
                           type: string
                         blueprintStage:
-                          description: Stage of the Blueprint
                           enum:
                           - DEVELOPMENT
                           - LIVE
                           type: string
                         blueprintVersion:
-                          description: Blueprint Version
                           maxLength: 128
                           minLength: 1
                           type: string
@@ -77,15 +73,12 @@ spec:
               kmsEncryptionContext:
                 additionalProperties:
                   type: string
-                description: KMS encryption context
                 type: object
               kmsKeyId:
-                description: KMS key identifier
                 maxLength: 2048
                 minLength: 1
                 type: string
               overrideConfiguration:
-                description: Override configuration
                 properties:
                   audio:
                     properties:
@@ -335,7 +328,6 @@ spec:
                         type: object
                     type: object
                   modalityRouting:
-                    description: Modality routing configuration
                     properties:
                       jpeg:
                         enum:
@@ -439,10 +431,8 @@ spec:
                     type: object
                 type: object
               projectDescription:
-                description: Description of the DataAutomationProject
                 type: string
               projectName:
-                description: Name of the DataAutomationProject
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -451,7 +441,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               projectType:
-                description: Type of the DataAutomationProject - Sync or Async
                 enum:
                 - ASYNC
                 - SYNC
@@ -461,7 +450,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               standardOutputConfiguration:
-                description: Standard output configuration
                 properties:
                   audio:
                     properties:
@@ -715,17 +703,13 @@ spec:
                     type: object
                 type: object
               tags:
-                description: List of Tags
                 items:
-                  description: Definition of the key/value pair for a tag
                   properties:
                     key:
-                      description: Key for the tag
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Value for the tag
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -814,16 +798,12 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: Time Stamp
                 type: string
               lastModifiedTime:
-                description: Time Stamp
                 type: string
               projectArn:
-                description: ARN of a DataAutomationProject
                 type: string
               projectStage:
-                description: Stage of the Project
                 type: string
               status:
                 type: string

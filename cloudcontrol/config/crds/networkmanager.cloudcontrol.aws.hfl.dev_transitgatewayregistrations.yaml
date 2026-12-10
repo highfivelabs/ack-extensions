@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               globalNetworkId:
-                description: The ID of the global network.
                 type: string
                 x-kubernetes-validations:
                 - message: 'globalNetworkId is create-only (CloudFormation createOnlyProperties):
@@ -76,7 +75,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               transitGatewayArn:
-                description: The Amazon Resource Name (ARN) of the transit gateway.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayArn is create-only (CloudFormation createOnlyProperties):

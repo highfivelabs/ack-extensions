@@ -49,20 +49,11 @@ spec:
           spec:
             properties:
               httpPackageConfigurations:
-                description: <p>A list of HTTP package configuration parameters for
-                  this VOD source.</p>
                 items:
-                  description: <p>The HTTP package configuration properties for the
-                    requested VOD source.</p>
                   properties:
                     path:
-                      description: <p>The relative path to the URL for this VOD source.
-                        This is combined with <code>SourceLocation::HttpConfiguration::BaseUrl</code>
-                        to form a valid URL.</p>
                       type: string
                     sourceGroup:
-                      description: <p>The name of the source group. This has to match
-                        one of the <code>Channel::Outputs::SourceGroup</code>.</p>
                       type: string
                     type:
                       enum:
@@ -82,7 +73,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags to assign to the VOD source.
                 items:
                   properties:
                     key:
@@ -129,7 +119,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: <p>The ARN of the VOD source.</p>
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

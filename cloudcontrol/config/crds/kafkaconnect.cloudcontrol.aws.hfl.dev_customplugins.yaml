@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               contentType:
-                description: The type of the plugin file.
                 enum:
                 - JAR
                 - ZIP
@@ -59,7 +58,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: A summary description of the custom plugin.
                 maxLength: 1024
                 type: string
                 x-kubernetes-validations:
@@ -67,20 +65,14 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               location:
-                description: Information about the location of a custom plugin.
                 properties:
                   s3Location:
-                    description: The S3 bucket Amazon Resource Name (ARN), file key,
-                      and object version of the plugin file stored in Amazon S3.
                     properties:
                       bucketArn:
-                        description: The Amazon Resource Name (ARN) of an S3 bucket.
                         type: string
                       fileKey:
-                        description: The file key for an object in an S3 bucket.
                         type: string
                       objectVersion:
-                        description: The version of an object in an S3 bucket.
                         type: string
                     required:
                     - bucketArn
@@ -94,7 +86,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the custom plugin.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -103,25 +94,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -216,23 +195,15 @@ spec:
                   type: object
                 type: array
               customPluginArn:
-                description: The Amazon Resource Name (ARN) of the custom plugin to
-                  use.
                 type: string
               fileDescription:
-                description: Details about the custom plugin file.
                 properties:
                   fileMd5:
-                    description: The hex-encoded MD5 checksum of the custom plugin
-                      file. You can use it to validate the file.
                     type: string
                   fileSize:
-                    description: The size in bytes of the custom plugin file. You
-                      can use it to validate the file.
                     type: integer
                 type: object
               revision:
-                description: The revision of the custom plugin.
                 type: integer
             type: object
         required:

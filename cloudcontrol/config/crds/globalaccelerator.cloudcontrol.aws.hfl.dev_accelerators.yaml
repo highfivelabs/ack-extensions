@@ -49,49 +49,36 @@ spec:
           spec:
             properties:
               enabled:
-                description: Indicates whether an accelerator is enabled. The value
-                  is true or false.
                 type: boolean
               flowLogsEnabled:
-                description: Indicates whether flow logs are enabled for the accelerator.
                 type: boolean
               flowLogsS3Bucket:
-                description: The name of the Amazon S3 bucket for the flow logs.
                 maxLength: 255
                 type: string
               flowLogsS3Prefix:
-                description: The prefix for the location in the Amazon S3 bucket for
-                  the flow logs.
                 maxLength: 255
                 type: string
               ipAddressType:
-                description: IP Address type.
                 enum:
                 - IPV4
                 - DUAL_STACK
                 type: string
               ipAddresses:
-                description: The IP addresses from BYOIP Prefix pool.
                 items:
-                  description: An IPV4 address
                   type: string
                 type: array
               name:
-                description: Name of accelerator.
                 maxLength: 64
                 minLength: 1
                 type: string
               tags:
                 items:
-                  description: Tag is a key-value pair associated with accelerator.
                   properties:
                     key:
-                      description: Key of the tag. Value can be 1 to 127 characters.
                       maxLength: 127
                       minLength: 1
                       type: string
                     value:
-                      description: Value for the tag. Value can be 1 to 255 characters.
                       maxLength: 255
                       minLength: 1
                       type: string
@@ -106,7 +93,6 @@ spec:
           status:
             properties:
               acceleratorArn:
-                description: The Amazon Resource Name (ARN) of the accelerator.
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and
@@ -174,20 +160,14 @@ spec:
                   type: object
                 type: array
               dnsName:
-                description: The Domain Name System (DNS) name that Global Accelerator
-                  creates that points to your accelerator's static IPv4 addresses.
                 type: string
               dualStackDnsName:
-                description: The Domain Name System (DNS) name that Global Accelerator
-                  creates that points to your accelerator's static IPv4 and IPv6 addresses.
                 type: string
               ipv4Addresses:
-                description: The IPv4 addresses assigned to the accelerator.
                 items:
                   type: string
                 type: array
               ipv6Addresses:
-                description: The IPv6 addresses assigned if the accelerator is dualstack
                 items:
                   type: string
                 type: array

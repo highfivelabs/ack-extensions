@@ -1,94 +1,118 @@
 {
-  "typeName" : "AWS::Chime::AppInstance",
-  "description" : "Resource Type definition for AWS::Chime::AppInstance",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A tag object containing a key-value pair.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "description" : "The key in a tag.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "description" : "The value in a tag.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "AppInstanceArn" : {
-      "description" : "The Amazon Resource Number (ARN) of the AppInstance.",
-      "type" : "string",
-      "minLength" : 5,
-      "maxLength" : 1600
+  "handlers": {
+    "create": {
+      "permissions": [
+        "chime:CreateAppInstance",
+        "chime:DescribeAppInstance",
+        "chime:TagResource",
+        "chime:ListTagsForResource"
+      ]
     },
-    "Name" : {
-      "description" : "The name of the AppInstance.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256
+    "delete": {
+      "permissions": [
+        "chime:DeleteAppInstance",
+        "chime:DescribeAppInstance"
+      ]
     },
-    "Metadata" : {
-      "description" : "The metadata of the AppInstance. Limited to a 1KB string in UTF-8.",
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 1024
+    "list": {
+      "permissions": [
+        "chime:ListAppInstances"
+      ]
     },
-    "CreatedTimestamp" : {
-      "description" : "The time at which an AppInstance was created, as an ISO 8601 timestamp.",
-      "type" : "string",
-      "format" : "date-time"
+    "read": {
+      "permissions": [
+        "chime:DescribeAppInstance",
+        "chime:ListTagsForResource"
+      ]
     },
-    "LastUpdatedTimestamp" : {
-      "description" : "The time an AppInstance was last updated, as an ISO 8601 timestamp.",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "Tags" : {
-      "description" : "Tags assigned to the AppInstance.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "chime:UpdateAppInstance",
+        "chime:DescribeAppInstance",
+        "chime:TagResource",
+        "chime:UntagResource",
+        "chime:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name" ],
-  "readOnlyProperties" : [ "/properties/AppInstanceArn", "/properties/CreatedTimestamp", "/properties/LastUpdatedTimestamp" ],
-  "primaryIdentifier" : [ "/properties/AppInstanceArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "chime:CreateAppInstance", "chime:DescribeAppInstance", "chime:TagResource", "chime:ListTagsForResource" ]
+  "primaryIdentifier": [
+    "/properties/AppInstanceArn"
+  ],
+  "properties": {
+    "AppInstanceArn": {
+      "maxLength": 1600,
+      "minLength": 5,
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "chime:DescribeAppInstance", "chime:ListTagsForResource" ]
+    "CreatedTimestamp": {
+      "format": "date-time",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "chime:UpdateAppInstance", "chime:DescribeAppInstance", "chime:TagResource", "chime:UntagResource", "chime:ListTagsForResource" ]
+    "LastUpdatedTimestamp": {
+      "format": "date-time",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "chime:DeleteAppInstance", "chime:DescribeAppInstance" ]
+    "Metadata": {
+      "maxLength": 1024,
+      "minLength": 0,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "chime:ListAppInstances" ]
+    "Name": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "chime:TagResource", "chime:UntagResource", "chime:ListTagsForResource" ]
-  }
+  "readOnlyProperties": [
+    "/properties/AppInstanceArn",
+    "/properties/CreatedTimestamp",
+    "/properties/LastUpdatedTimestamp"
+  ],
+  "required": [
+    "Name"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "chime:TagResource",
+      "chime:UntagResource",
+      "chime:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Chime::AppInstance"
 }

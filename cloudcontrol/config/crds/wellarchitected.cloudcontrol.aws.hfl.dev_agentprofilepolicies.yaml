@@ -49,17 +49,10 @@ spec:
           spec:
             properties:
               policy:
-                description: The IAM resource-based policy document as a JSON string.
-                  Allow-only statements, no negation condition operators, maximum
-                  51200 characters.
                 maxLength: 51200
                 minLength: 1
                 type: string
               profileArn:
-                description: The Amazon Resource Name (ARN) of the parent Agent Profile
-                  the policy is attached to. Pass `!GetAtt` (or `!Ref`) of the parent
-                  AWS::WellArchitected::AgentProfile to flow its ARN here. Also serves
-                  as the primary identifier of this policy attachment.
                 maxLength: 2048
                 minLength: 1
                 type: string

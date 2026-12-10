@@ -48,21 +48,14 @@ spec:
           spec:
             properties:
               accessEndpoint:
-                description: The AccessEndpoint is the URL that you provide to your
-                  users for them to interact with the Transfer Family web app. You
-                  can specify a custom URL or use the default value.
                 maxLength: 1024
                 minLength: 1
                 type: string
               endpointDetails:
                 properties:
                   vpc:
-                    description: You can provide a structure that contains the details
-                      for the VPC endpoint to use with your web app.
                     properties:
                       ipAddressType:
-                        description: The IP address type for the VPC endpoint used
-                          by the web app.
                         enum:
                         - IPV4
                         - DUALSTACK
@@ -107,12 +100,8 @@ spec:
                       rule: has(self.vpcId) == has(oldSelf.vpcId)
                 type: object
               identityProviderDetails:
-                description: You can provide a structure that contains the details
-                  for the identity provider to use with your web app.
                 properties:
                   instanceArn:
-                    description: The Amazon Resource Name (ARN) for the IAM Identity
-                      Center used for the web app.
                     maxLength: 1224
                     minLength: 10
                     type: string
@@ -122,8 +111,6 @@ spec:
                         the resource is made'
                       rule: self == oldSelf
                   role:
-                    description: The IAM role in IAM Identity Center used for the
-                      web app.
                     maxLength: 2048
                     minLength: 20
                     type: string
@@ -134,11 +121,7 @@ spec:
                     resource is made'
                   rule: has(self.instanceArn) == has(oldSelf.instanceArn)
               tags:
-                description: Key-value pairs that can be used to group and search
-                  for web apps.
                 items:
-                  description: Key-value pair that can be used to group and search
-                    for web apps.
                   properties:
                     key:
                       maxLength: 128
@@ -157,17 +140,14 @@ spec:
               webAppCustomization:
                 properties:
                   faviconFile:
-                    description: Specifies a favicon to display in the browser tab.
                     maxLength: 20960
                     minLength: 1
                     type: string
                   logoFile:
-                    description: Specifies a logo to display on the web app.
                     maxLength: 51200
                     minLength: 1
                     type: string
                   title:
-                    description: Specifies a title to display on the web app.
                     maxLength: 100
                     minLength: 0
                     type: string
@@ -211,8 +191,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Specifies the unique Amazon Resource Name (ARN) for the
-                  web app.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -268,7 +246,6 @@ spec:
               vpcEndpointId:
                 type: string
               webAppId:
-                description: A unique identifier for the web app.
                 type: string
             type: object
         required:

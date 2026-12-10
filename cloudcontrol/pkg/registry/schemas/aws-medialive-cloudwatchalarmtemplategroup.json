@@ -1,87 +1,112 @@
 {
-  "typeName" : "AWS::MediaLive::CloudWatchAlarmTemplateGroup",
-  "description" : "Definition of AWS::MediaLive::CloudWatchAlarmTemplateGroup Resource Type",
-  "definitions" : {
-    "TagMap" : {
-      "type" : "object",
-      "description" : "Represents the tags associated with a resource.",
-      "patternProperties" : {
-        ".+" : {
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "TagMap": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "pattern" : "^arn:.+:medialive:.+:cloudwatch-alarm-template-group:.+$",
-      "description" : "A cloudwatch alarm template group's ARN (Amazon Resource Name)"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "medialive:CreateCloudWatchAlarmTemplateGroup",
+        "medialive:GetCloudWatchAlarmTemplateGroup",
+        "medialive:CreateTags"
+      ]
     },
-    "CreatedAt" : {
-      "type" : "string",
-      "format" : "date-time"
+    "delete": {
+      "permissions": [
+        "medialive:DeleteCloudWatchAlarmTemplateGroup"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 1024,
-      "minLength" : 0,
-      "description" : "A resource's optional description."
+    "list": {
+      "permissions": [
+        "medialive:ListCloudWatchAlarmTemplateGroups"
+      ]
     },
-    "Id" : {
-      "type" : "string",
-      "maxLength" : 11,
-      "minLength" : 7,
-      "pattern" : "^(aws-)?[0-9]{7}$",
-      "description" : "A cloudwatch alarm template group's id. AWS provided template groups have ids that start with `aws-`"
+    "read": {
+      "permissions": [
+        "medialive:GetCloudWatchAlarmTemplateGroup"
+      ]
     },
-    "Identifier" : {
-      "type" : "string"
-    },
-    "ModifiedAt" : {
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 255,
-      "minLength" : 1,
-      "pattern" : "^[^\\s]+$",
-      "description" : "A resource's name. Names must be unique within the scope of a resource type in a specific region."
-    },
-    "Tags" : {
-      "$ref" : "#/definitions/TagMap"
+    "update": {
+      "permissions": [
+        "medialive:UpdateCloudWatchAlarmTemplateGroup",
+        "medialive:GetCloudWatchAlarmTemplateGroup",
+        "medialive:CreateTags",
+        "medialive:DeleteTags"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "medialive:CreateTags", "medialive:DeleteTags" ]
-  },
-  "required" : [ "Name" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CreatedAt", "/properties/Id", "/properties/Identifier", "/properties/ModifiedAt" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/Tags" ],
-  "primaryIdentifier" : [ "/properties/Identifier" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "medialive:CreateCloudWatchAlarmTemplateGroup", "medialive:GetCloudWatchAlarmTemplateGroup", "medialive:CreateTags" ]
+  "primaryIdentifier": [
+    "/properties/Identifier"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "^arn:.+:medialive:.+:cloudwatch-alarm-template-group:.+$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "medialive:GetCloudWatchAlarmTemplateGroup" ]
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "medialive:UpdateCloudWatchAlarmTemplateGroup", "medialive:GetCloudWatchAlarmTemplateGroup", "medialive:CreateTags", "medialive:DeleteTags" ]
+    "Description": {
+      "maxLength": 1024,
+      "minLength": 0,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "medialive:DeleteCloudWatchAlarmTemplateGroup" ]
+    "Id": {
+      "maxLength": 11,
+      "minLength": 7,
+      "pattern": "^(aws-)?[0-9]{7}$",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "medialive:ListCloudWatchAlarmTemplateGroups" ]
+    "Identifier": {
+      "type": "string"
+    },
+    "ModifiedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^[^\\s]+$",
+      "type": "string"
+    },
+    "Tags": {
+      "$ref": "#/definitions/TagMap"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CreatedAt",
+    "/properties/Id",
+    "/properties/Identifier",
+    "/properties/ModifiedAt"
+  ],
+  "required": [
+    "Name"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "medialive:CreateTags",
+      "medialive:DeleteTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::MediaLive::CloudWatchAlarmTemplateGroup"
 }

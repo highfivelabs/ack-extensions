@@ -1,84 +1,109 @@
 {
-  "typeName" : "AWS::Glue::DataQualityRuleset",
-  "description" : "Resource Type definition for AWS::Glue::DataQualityRuleset",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-glue.git",
-  "definitions" : {
-    "DataQualityTargetTable" : {
-      "type" : "object",
-      "description" : "An object representing an AWS Glue table.",
-      "additionalProperties" : false,
-      "properties" : {
-        "DatabaseName" : {
-          "type" : "string",
-          "description" : "The name of the database where the AWS Glue table exists."
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "DataQualityTargetTable": {
+      "additionalProperties": false,
+      "properties": {
+        "DatabaseName": {
+          "type": "string"
         },
-        "TableName" : {
-          "type" : "string",
-          "description" : "The name of the AWS Glue table."
+        "TableName": {
+          "type": "string"
         }
       },
-      "required" : [ "DatabaseName", "TableName" ]
+      "required": [
+        "DatabaseName",
+        "TableName"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "type" : "string",
-      "description" : "A unique name for the data quality ruleset."
+  "handlers": {
+    "create": {
+      "permissions": [
+        "glue:CreateDataQualityRuleset",
+        "glue:GetDataQualityRuleset",
+        "glue:GetTable",
+        "glue:TagResource"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "description" : "A description of the data quality ruleset."
+    "delete": {
+      "permissions": [
+        "glue:DeleteDataQualityRuleset",
+        "glue:GetDataQualityRuleset"
+      ]
     },
-    "Ruleset" : {
-      "type" : "string",
-      "description" : "A Data Quality Definition Language (DQDL) ruleset."
+    "list": {
+      "permissions": [
+        "glue:ListDataQualityRulesets"
+      ]
     },
-    "TargetTable" : {
-      "$ref" : "#/definitions/DataQualityTargetTable",
-      "description" : "An object representing an AWS Glue table."
+    "read": {
+      "permissions": [
+        "glue:GetDataQualityRuleset",
+        "glue:GetTags"
+      ]
     },
-    "ClientToken" : {
-      "type" : "string",
-      "description" : "A unique token for idempotency."
+    "update": {
+      "permissions": [
+        "glue:UpdateDataQualityRuleset",
+        "glue:GetDataQualityRuleset",
+        "glue:GetTable",
+        "glue:TagResource",
+        "glue:UntagResource",
+        "glue:GetTags"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Name"
+  ],
+  "properties": {
+    "ClientToken": {
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "object",
-      "description" : "A map of key-value pairs to apply to this resource.",
-      "patternProperties" : {
-        ".*" : {
-          "type" : "string"
+    "Description": {
+      "type": "string"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "Ruleset": {
+      "type": "string"
+    },
+    "Tags": {
+      "patternProperties": {
+        ".*": {
+          "type": "string"
         }
-      }
+      },
+      "type": "object"
+    },
+    "TargetTable": {
+      "$ref": "#/definitions/DataQualityTargetTable"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name" ],
-  "primaryIdentifier" : [ "/properties/Name" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "writeOnlyProperties" : [ "/properties/ClientToken" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "glue:TagResource", "glue:UntagResource", "glue:GetTags" ]
+  "required": [
+    "Name"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-glue.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "glue:TagResource",
+      "glue:UntagResource",
+      "glue:GetTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "glue:CreateDataQualityRuleset", "glue:GetDataQualityRuleset", "glue:GetTable", "glue:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "glue:GetDataQualityRuleset", "glue:GetTags" ]
-    },
-    "update" : {
-      "permissions" : [ "glue:UpdateDataQualityRuleset", "glue:GetDataQualityRuleset", "glue:GetTable", "glue:TagResource", "glue:UntagResource", "glue:GetTags" ]
-    },
-    "delete" : {
-      "permissions" : [ "glue:DeleteDataQualityRuleset", "glue:GetDataQualityRuleset" ]
-    },
-    "list" : {
-      "permissions" : [ "glue:ListDataQualityRulesets" ]
-    }
-  }
+  "typeName": "AWS::Glue::DataQualityRuleset",
+  "writeOnlyProperties": [
+    "/properties/ClientToken"
+  ]
 }

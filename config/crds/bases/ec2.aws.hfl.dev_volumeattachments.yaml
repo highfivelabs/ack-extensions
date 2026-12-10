@@ -41,7 +41,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: VolumeAttachment is the Schema for the VolumeAttachments API.
         properties:
           apiVersion:
             description: |-
@@ -71,17 +70,11 @@ spec:
               identified by its volume, instance and device.
             properties:
               deviceName:
-                description: |-
-                  The device name the instance sees, for example /dev/sdf or
-                  /dev/xvdf. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               instanceID:
-                description: |-
-                  The ID of the EC2 instance, in the volume's Availability Zone.
-                  Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -103,7 +96,6 @@ spec:
                     type: object
                 type: object
               volumeID:
-                description: The ID of the EBS volume. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set

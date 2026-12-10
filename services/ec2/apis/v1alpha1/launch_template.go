@@ -20,59 +20,33 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// LaunchTemplateSpec defines the desired state of LaunchTemplate.
-//
-// Describes a launch template.
 type LaunchTemplateSpec struct {
 
-	// The information for the launch template.
 	// +kubebuilder:validation:Required
-	Data *RequestLaunchTemplateData `json:"data"`
-	// The version number of the default version of the launch template.
-	DefaultVersion *int64 `json:"defaultVersion,omitempty"`
-	// A name for the launch template.
-	//
-	// Regex Pattern: `^[a-zA-Z0-9\(\)\.\-/_]+$`
+	Data           *RequestLaunchTemplateData `json:"data"`
+	DefaultVersion *int64                     `json:"defaultVersion,omitempty"`
 	// +kubebuilder:validation:Required
-	Name *string `json:"name"`
-	// Reserved for internal use.
-	Operator *OperatorRequest `json:"operator,omitempty"`
-	// The tags. The value parameter is required, but if you don't want the tag
-	// to have a value, specify the parameter with no value, and we set the value
-	// to an empty string.
-	Tags []*Tag `json:"tags,omitempty"`
-	// A description for the first version of the launch template.
-	VersionDescription *string `json:"versionDescription,omitempty"`
+	Name               *string          `json:"name"`
+	Operator           *OperatorRequest `json:"operator,omitempty"`
+	Tags               []*Tag           `json:"tags,omitempty"`
+	VersionDescription *string          `json:"versionDescription,omitempty"`
 }
 
-// LaunchTemplateStatus defines the observed state of LaunchTemplate
 type LaunchTemplateStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
-	// The time launch template was created.
 	// +kubebuilder:validation:Optional
 	CreateTime *metav1.Time `json:"createTime,omitempty"`
-	// The principal that created the launch template.
 	// +kubebuilder:validation:Optional
 	CreatedBy *string `json:"createdBy,omitempty"`
-	// The ID of the launch template.
 	// +kubebuilder:validation:Optional
 	ID *string `json:"id,omitempty"`
-	// The version number of the latest version of the launch template.
 	// +kubebuilder:validation:Optional
 	LatestVersion *int64 `json:"latestVersion,omitempty"`
 }
 
-// LaunchTemplate is the Schema for the LaunchTemplates API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:printcolumn:name="ID",type=string,priority=0,JSONPath=`.status.id`
@@ -83,7 +57,6 @@ type LaunchTemplate struct {
 	Status            LaunchTemplateStatus `json:"status,omitempty"`
 }
 
-// LaunchTemplateList contains a list of LaunchTemplate
 // +kubebuilder:object:root=true
 type LaunchTemplateList struct {
 	metav1.TypeMeta `json:",inline"`

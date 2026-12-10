@@ -1,41 +1,63 @@
 {
-  "typeName" : "AWS::VpcLattice::AuthPolicy",
-  "description" : "Creates or updates the auth policy.",
-  "additionalProperties" : false,
-  "properties" : {
-    "ResourceIdentifier" : {
-      "type" : "string",
-      "pattern" : "^((((sn)|(svc))-[0-9a-z]{17})|(arn(:[a-z0-9]+([.-][a-z0-9]+)*){2}(:([a-z0-9]+([.-][a-z0-9]+)*)?){2}:((servicenetwork/sn)|(service/svc))-[0-9a-z]{17}))$",
-      "maxLength" : 200,
-      "minLength" : 17
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ResourceIdentifier"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "vpc-lattice:GetAuthPolicy",
+        "vpc-lattice:PutAuthPolicy"
+      ]
     },
-    "Policy" : {
-      "type" : "object"
+    "delete": {
+      "permissions": [
+        "vpc-lattice:GetAuthPolicy",
+        "vpc-lattice:DeleteAuthPolicy"
+      ]
     },
-    "State" : {
-      "type" : "string",
-      "enum" : [ "Active", "Inactive" ]
+    "read": {
+      "permissions": [
+        "vpc-lattice:GetAuthPolicy"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "vpc-lattice:GetAuthPolicy",
+        "vpc-lattice:PutAuthPolicy"
+      ]
     }
   },
-  "required" : [ "ResourceIdentifier", "Policy" ],
-  "readOnlyProperties" : [ "/properties/State" ],
-  "createOnlyProperties" : [ "/properties/ResourceIdentifier" ],
-  "primaryIdentifier" : [ "/properties/ResourceIdentifier" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "vpc-lattice:GetAuthPolicy", "vpc-lattice:PutAuthPolicy" ]
+  "primaryIdentifier": [
+    "/properties/ResourceIdentifier"
+  ],
+  "properties": {
+    "Policy": {
+      "type": "object"
     },
-    "read" : {
-      "permissions" : [ "vpc-lattice:GetAuthPolicy" ]
+    "ResourceIdentifier": {
+      "maxLength": 200,
+      "minLength": 17,
+      "pattern": "^((((sn)|(svc))-[0-9a-z]{17})|(arn(:[a-z0-9]+([.-][a-z0-9]+)*){2}(:([a-z0-9]+([.-][a-z0-9]+)*)?){2}:((servicenetwork/sn)|(service/svc))-[0-9a-z]{17}))$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "vpc-lattice:GetAuthPolicy", "vpc-lattice:PutAuthPolicy" ]
-    },
-    "delete" : {
-      "permissions" : [ "vpc-lattice:GetAuthPolicy", "vpc-lattice:DeleteAuthPolicy" ]
+    "State": {
+      "enum": [
+        "Active",
+        "Inactive"
+      ],
+      "type": "string"
     }
   },
-  "tagging" : {
-    "taggable" : false
-  }
+  "readOnlyProperties": [
+    "/properties/State"
+  ],
+  "required": [
+    "ResourceIdentifier",
+    "Policy"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::VpcLattice::AuthPolicy"
 }

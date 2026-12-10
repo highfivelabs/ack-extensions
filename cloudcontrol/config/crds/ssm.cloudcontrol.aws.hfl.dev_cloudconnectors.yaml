@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               configConnectorArn:
-                description: The ARN of the AWS Config connector.
                 maxLength: 512
                 minLength: 1
                 type: string
@@ -58,37 +57,25 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               configuration:
-                description: The configuration for the cloud connector. Currently
-                  supports Azure.
                 properties:
                   azureConfiguration:
-                    description: Configuration for connecting to Azure.
                     properties:
                       applicationDisplayName:
-                        description: The display name of the Azure AD application.
                         maxLength: 256
                         minLength: 0
                         type: string
                       applicationId:
-                        description: The Azure AD application ID.
                         type: string
                       targets:
-                        description: The targets for the cloud connector. If omitted,
-                          the entire tenant is targeted.
                         properties:
                           subscriptions:
-                            description: List of Azure subscriptions.
                             items:
-                              description: An Azure subscription with its ID and optional
-                                display name.
                               properties:
                                 displayName:
-                                  description: The display name of the Azure subscription.
                                   maxLength: 128
                                   minLength: 0
                                   type: string
                                 id:
-                                  description: The Azure subscription ID.
                                   maxLength: 256
                                   minLength: 1
                                   type: string
@@ -102,13 +89,10 @@ spec:
                         - subscriptions
                         type: object
                       tenantDisplayName:
-                        description: The display name of the Azure AD tenant.
                         maxLength: 256
                         minLength: 0
                         type: string
                       tenantId:
-                        description: The Azure AD tenant ID. Cannot be changed after
-                          creation.
                         type: string
                         x-kubernetes-validations:
                         - message: 'configuration.azureConfiguration.tenantId is create-only
@@ -128,17 +112,14 @@ spec:
                 - azureConfiguration
                 type: object
               description:
-                description: The description of the cloud connector.
                 maxLength: 1024
                 minLength: 1
                 type: string
               displayName:
-                description: The display name of the cloud connector.
                 maxLength: 256
                 minLength: 1
                 type: string
               roleArn:
-                description: The IAM role ARN used by the cloud connector.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -147,7 +128,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Tags to apply to the cloud connector.
                 items:
                   properties:
                     key:
@@ -194,10 +174,8 @@ spec:
                 - region
                 type: object
               cloudConnectorArn:
-                description: The ARN of the cloud connector.
                 type: string
               cloudConnectorId:
-                description: The unique identifier of the cloud connector.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -251,10 +229,8 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the cloud connector was created.
                 type: string
               updatedAt:
-                description: The timestamp when the cloud connector was last updated.
                 type: string
             type: object
         required:

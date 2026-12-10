@@ -1,220 +1,315 @@
 {
-  "typeName" : "AWS::ResilienceHub::App",
-  "description" : "Resource Type Definition for AWS::ResilienceHub::App.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-resiliencehub",
-  "definitions" : {
-    "TagValue" : {
-      "type" : "string",
-      "maxLength" : 256
-    },
-    "TagMap" : {
-      "type" : "object",
-      "patternProperties" : {
-        ".{1,128}" : {
-          "$ref" : "#/definitions/TagValue"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "EventSubscription": {
+      "additionalProperties": false,
+      "properties": {
+        "EventType": {
+          "enum": [
+            "ScheduledAssessmentFailure",
+            "DriftDetected"
+          ],
+          "type": "string"
+        },
+        "Name": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "SnsTopicArn": {
+          "pattern": "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Name",
+        "EventType"
+      ],
+      "type": "object"
     },
-    "PhysicalResourceId" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "AwsAccountId" : {
-          "type" : "string",
-          "pattern" : "^[0-9]{12}$"
+    "IamRoleArn": {
+      "pattern": "arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):iam::[0-9]{12}:role\\/(([\\u0021-\\u007E]+\\u002F){1,511})?[A-Za-z0-9+=,.@_/-]{1,64}$",
+      "type": "string"
+    },
+    "PermissionModel": {
+      "additionalProperties": false,
+      "properties": {
+        "CrossAccountRoleArns": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/IamRoleArn"
+          },
+          "type": "array",
+          "uniqueItems": false
         },
-        "AwsRegion" : {
-          "type" : "string",
-          "pattern" : "^[a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]$"
+        "InvokerRoleName": {
+          "pattern": "((\\u002F[\\u0021-\\u007E]+\\u002F){1,511})?[A-Za-z0-9+=,.@_/-]{1,64}",
+          "type": "string"
         },
-        "Identifier" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 255
-        },
-        "Type" : {
-          "type" : "string",
-          "pattern" : "Arn|Native"
+        "Type": {
+          "enum": [
+            "LegacyIAMUser",
+            "RoleBased"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "Identifier", "Type" ]
+      "required": [
+        "Type"
+      ],
+      "type": "object"
     },
-    "ResourceMapping" : {
-      "description" : "Resource mapping is used to map logical resources from template to physical resource",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "LogicalStackName" : {
-          "type" : "string"
+    "PhysicalResourceId": {
+      "additionalProperties": false,
+      "properties": {
+        "AwsAccountId": {
+          "pattern": "^[0-9]{12}$",
+          "type": "string"
         },
-        "MappingType" : {
-          "type" : "string",
-          "pattern" : "CfnStack|Resource|Terraform|EKS"
+        "AwsRegion": {
+          "pattern": "^[a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]$",
+          "type": "string"
         },
-        "ResourceName" : {
-          "type" : "string",
-          "pattern" : "^[A-Za-z0-9][A-Za-z0-9_\\-]{1,59}$"
+        "Identifier": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
         },
-        "TerraformSourceName" : {
-          "type" : "string"
-        },
-        "EksSourceName" : {
-          "type" : "string"
-        },
-        "PhysicalResourceId" : {
-          "$ref" : "#/definitions/PhysicalResourceId"
+        "Type": {
+          "pattern": "Arn|Native",
+          "type": "string"
         }
       },
-      "required" : [ "MappingType", "PhysicalResourceId" ]
+      "required": [
+        "Identifier",
+        "Type"
+      ],
+      "type": "object"
     },
-    "IamRoleArn" : {
-      "type" : "string",
-      "pattern" : "arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):iam::[0-9]{12}:role\\/(([\\u0021-\\u007E]+\\u002F){1,511})?[A-Za-z0-9+=,.@_/-]{1,64}$"
-    },
-    "PermissionModel" : {
-      "description" : "Defines the roles and credentials that AWS Resilience Hub would use while creating the application, importing its resources, and running an assessment.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Type" : {
-          "description" : "Defines how AWS Resilience Hub scans your resources. It can scan for the resources by using a pre-existing role in your AWS account, or by using the credentials of the current IAM user.",
-          "type" : "string",
-          "enum" : [ "LegacyIAMUser", "RoleBased" ]
+    "ResourceMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "EksSourceName": {
+          "type": "string"
         },
-        "InvokerRoleName" : {
-          "description" : "Existing AWS IAM role name in the primary AWS account that will be assumed by AWS Resilience Hub Service Principle to obtain a read-only access to your application resources while running an assessment.",
-          "type" : "string",
-          "pattern" : "((\\u002F[\\u0021-\\u007E]+\\u002F){1,511})?[A-Za-z0-9+=,.@_/-]{1,64}"
+        "LogicalStackName": {
+          "type": "string"
         },
-        "CrossAccountRoleArns" : {
-          "description" : "Defines a list of role Amazon Resource Names (ARNs) to be used in other accounts. These ARNs are used for querying purposes while importing resources and assessing your application.",
-          "type" : "array",
-          "uniqueItems" : false,
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/IamRoleArn"
-          }
+        "MappingType": {
+          "pattern": "CfnStack|Resource|Terraform|EKS",
+          "type": "string"
+        },
+        "PhysicalResourceId": {
+          "$ref": "#/definitions/PhysicalResourceId"
+        },
+        "ResourceName": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_\\-]{1,59}$",
+          "type": "string"
+        },
+        "TerraformSourceName": {
+          "type": "string"
         }
       },
-      "required" : [ "Type" ]
+      "required": [
+        "MappingType",
+        "PhysicalResourceId"
+      ],
+      "type": "object"
     },
-    "EventSubscription" : {
-      "description" : "Indicates an event you would like to subscribe and get notification for.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Name" : {
-          "description" : "Unique name to identify an event subscription.",
-          "type" : "string",
-          "maxLength" : 256
-        },
-        "EventType" : {
-          "description" : "The type of event you would like to subscribe and get notification for.",
-          "type" : "string",
-          "enum" : [ "ScheduledAssessmentFailure", "DriftDetected" ]
-        },
-        "SnsTopicArn" : {
-          "description" : "Amazon Resource Name (ARN) of the Amazon Simple Notification Service topic.",
-          "type" : "string",
-          "pattern" : "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$"
+    "TagMap": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".{1,128}": {
+          "$ref": "#/definitions/TagValue"
         }
       },
-      "required" : [ "Name", "EventType" ]
+      "type": "object"
+    },
+    "TagValue": {
+      "maxLength": 256,
+      "type": "string"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "Name of the app.",
-      "type" : "string",
-      "pattern" : "^[A-Za-z0-9][A-Za-z0-9_\\-]{1,59}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cloudformation:DescribeStacks",
+        "cloudformation:ListStackResources",
+        "s3:GetBucketLocation",
+        "s3:GetObject",
+        "s3:ListAllMyBuckets",
+        "autoscaling:DescribeAutoScalingGroups",
+        "apigateway:GET",
+        "ec2:Describe*",
+        "ecs:DescribeServices",
+        "eks:DescribeCluster",
+        "elasticfilesystem:DescribeFileSystems",
+        "elasticloadbalancing:DescribeLoadBalancers",
+        "lambda:GetFunction*",
+        "rds:Describe*",
+        "dynamodb:Describe*",
+        "sqs:GetQueueAttributes",
+        "sns:GetTopicAttributes",
+        "route53:List*",
+        "iam:PassRole",
+        "resiliencehub:CreateApp",
+        "resiliencehub:DescribeApp",
+        "resiliencehub:DescribeAppVersionTemplate",
+        "resiliencehub:PutDraftAppVersionTemplate",
+        "resiliencehub:AddDraftAppVersionResourceMappings",
+        "resiliencehub:ListAppVersionResourceMappings",
+        "resiliencehub:ListAppVersions",
+        "resiliencehub:PublishAppVersion",
+        "resiliencehub:ListTagsForResource",
+        "resiliencehub:TagResource",
+        "resiliencehub:UntagResource"
+      ]
     },
-    "Description" : {
-      "description" : "App description.",
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 500
+    "delete": {
+      "permissions": [
+        "resiliencehub:DeleteApp",
+        "resiliencehub:UntagResource",
+        "resiliencehub:ListApps"
+      ]
     },
-    "AppArn" : {
-      "type" : "string",
-      "description" : "Amazon Resource Name (ARN) of the App.",
-      "pattern" : "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$"
+    "list": {
+      "permissions": [
+        "resiliencehub:ListApps"
+      ]
     },
-    "ResiliencyPolicyArn" : {
-      "type" : "string",
-      "description" : "Amazon Resource Name (ARN) of the Resiliency Policy.",
-      "pattern" : "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$"
+    "read": {
+      "permissions": [
+        "resiliencehub:DescribeApp",
+        "resiliencehub:DescribeAppVersionTemplate",
+        "resiliencehub:ListAppVersionResourceMappings",
+        "resiliencehub:ListTagsForResource",
+        "resiliencehub:ListAppVersions"
+      ]
     },
-    "Tags" : {
-      "$ref" : "#/definitions/TagMap"
-    },
-    "AppTemplateBody" : {
-      "description" : "A string containing full ResilienceHub app template body.",
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 409600,
-      "pattern" : "^[\\w\\s:,-\\.'\\/{}\\[\\]:\"]+$"
-    },
-    "ResourceMappings" : {
-      "description" : "An array of ResourceMapping objects.",
-      "type" : "array",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/ResourceMapping"
-      }
-    },
-    "AppAssessmentSchedule" : {
-      "description" : "Assessment execution schedule.",
-      "type" : "string",
-      "enum" : [ "Disabled", "Daily" ]
-    },
-    "PermissionModel" : {
-      "$ref" : "#/definitions/PermissionModel"
-    },
-    "EventSubscriptions" : {
-      "description" : "The list of events you would like to subscribe and get notification for.",
-      "type" : "array",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/EventSubscription"
-      }
-    },
-    "DriftStatus" : {
-      "description" : "Indicates if compliance drifts (deviations) were detected while running an assessment for your application.",
-      "type" : "string",
-      "enum" : [ "NotChecked", "NotDetected", "Detected" ]
+    "update": {
+      "permissions": [
+        "cloudformation:DescribeStacks",
+        "cloudformation:ListStackResources",
+        "s3:GetBucketLocation",
+        "s3:GetObject",
+        "s3:ListAllMyBuckets",
+        "autoscaling:DescribeAutoScalingGroups",
+        "apigateway:GET",
+        "ec2:Describe*",
+        "ecs:DescribeServices",
+        "eks:DescribeCluster",
+        "elasticfilesystem:DescribeFileSystems",
+        "elasticloadbalancing:DescribeLoadBalancers",
+        "lambda:GetFunction*",
+        "rds:Describe*",
+        "dynamodb:Describe*",
+        "sqs:GetQueueAttributes",
+        "sns:GetTopicAttributes",
+        "route53:List*",
+        "iam:PassRole",
+        "resiliencehub:UpdateApp",
+        "resiliencehub:DescribeApp",
+        "resiliencehub:DescribeAppVersionTemplate",
+        "resiliencehub:PutDraftAppVersionTemplate",
+        "resiliencehub:AddDraftAppVersionResourceMappings",
+        "resiliencehub:RemoveDraftAppVersionResourceMappings",
+        "resiliencehub:ListAppVersionResourceMappings",
+        "resiliencehub:ListAppVersions",
+        "resiliencehub:PublishAppVersion",
+        "resiliencehub:ListTagsForResource",
+        "resiliencehub:TagResource",
+        "resiliencehub:UntagResource"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "resiliencehub:TagResource", "resiliencehub:ListTagsForResource", "resiliencehub:UntagResource" ]
-  },
-  "additionalProperties" : false,
-  "required" : [ "Name", "AppTemplateBody", "ResourceMappings" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "readOnlyProperties" : [ "/properties/AppArn", "/properties/DriftStatus" ],
-  "primaryIdentifier" : [ "/properties/AppArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "cloudformation:DescribeStacks", "cloudformation:ListStackResources", "s3:GetBucketLocation", "s3:GetObject", "s3:ListAllMyBuckets", "autoscaling:DescribeAutoScalingGroups", "apigateway:GET", "ec2:Describe*", "ecs:DescribeServices", "eks:DescribeCluster", "elasticfilesystem:DescribeFileSystems", "elasticloadbalancing:DescribeLoadBalancers", "lambda:GetFunction*", "rds:Describe*", "dynamodb:Describe*", "sqs:GetQueueAttributes", "sns:GetTopicAttributes", "route53:List*", "iam:PassRole", "resiliencehub:CreateApp", "resiliencehub:DescribeApp", "resiliencehub:DescribeAppVersionTemplate", "resiliencehub:PutDraftAppVersionTemplate", "resiliencehub:AddDraftAppVersionResourceMappings", "resiliencehub:ListAppVersionResourceMappings", "resiliencehub:ListAppVersions", "resiliencehub:PublishAppVersion", "resiliencehub:ListTagsForResource", "resiliencehub:TagResource", "resiliencehub:UntagResource" ]
+  "primaryIdentifier": [
+    "/properties/AppArn"
+  ],
+  "properties": {
+    "AppArn": {
+      "pattern": "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "resiliencehub:DescribeApp", "resiliencehub:DescribeAppVersionTemplate", "resiliencehub:ListAppVersionResourceMappings", "resiliencehub:ListTagsForResource", "resiliencehub:ListAppVersions" ]
+    "AppAssessmentSchedule": {
+      "enum": [
+        "Disabled",
+        "Daily"
+      ],
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "cloudformation:DescribeStacks", "cloudformation:ListStackResources", "s3:GetBucketLocation", "s3:GetObject", "s3:ListAllMyBuckets", "autoscaling:DescribeAutoScalingGroups", "apigateway:GET", "ec2:Describe*", "ecs:DescribeServices", "eks:DescribeCluster", "elasticfilesystem:DescribeFileSystems", "elasticloadbalancing:DescribeLoadBalancers", "lambda:GetFunction*", "rds:Describe*", "dynamodb:Describe*", "sqs:GetQueueAttributes", "sns:GetTopicAttributes", "route53:List*", "iam:PassRole", "resiliencehub:UpdateApp", "resiliencehub:DescribeApp", "resiliencehub:DescribeAppVersionTemplate", "resiliencehub:PutDraftAppVersionTemplate", "resiliencehub:AddDraftAppVersionResourceMappings", "resiliencehub:RemoveDraftAppVersionResourceMappings", "resiliencehub:ListAppVersionResourceMappings", "resiliencehub:ListAppVersions", "resiliencehub:PublishAppVersion", "resiliencehub:ListTagsForResource", "resiliencehub:TagResource", "resiliencehub:UntagResource" ]
+    "AppTemplateBody": {
+      "maxLength": 409600,
+      "minLength": 0,
+      "pattern": "^[\\w\\s:,-\\.'\\/{}\\[\\]:\"]+$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "resiliencehub:DeleteApp", "resiliencehub:UntagResource", "resiliencehub:ListApps" ]
+    "Description": {
+      "maxLength": 500,
+      "minLength": 0,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "resiliencehub:ListApps" ]
+    "DriftStatus": {
+      "enum": [
+        "NotChecked",
+        "NotDetected",
+        "Detected"
+      ],
+      "type": "string"
+    },
+    "EventSubscriptions": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/EventSubscription"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Name": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_\\-]{1,59}$",
+      "type": "string"
+    },
+    "PermissionModel": {
+      "$ref": "#/definitions/PermissionModel"
+    },
+    "ResiliencyPolicyArn": {
+      "pattern": "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$",
+      "type": "string"
+    },
+    "ResourceMappings": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/ResourceMapping"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Tags": {
+      "$ref": "#/definitions/TagMap"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/AppArn",
+    "/properties/DriftStatus"
+  ],
+  "required": [
+    "Name",
+    "AppTemplateBody",
+    "ResourceMappings"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-resiliencehub",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "resiliencehub:TagResource",
+      "resiliencehub:ListTagsForResource",
+      "resiliencehub:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::ResilienceHub::App"
 }

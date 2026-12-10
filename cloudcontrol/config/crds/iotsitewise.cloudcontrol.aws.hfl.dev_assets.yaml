@@ -48,28 +48,21 @@ spec:
           spec:
             properties:
               assetDescription:
-                description: A description for the asset
                 type: string
               assetExternalId:
-                description: The External ID of the asset
                 maxLength: 128
                 minLength: 2
                 type: string
               assetHierarchies:
                 items:
-                  description: A hierarchy specifies allowed parent/child asset relationships.
                   properties:
                     childAssetId:
-                      description: The ID of the child asset to be associated.
                       type: string
                     externalId:
-                      description: String-friendly customer provided external ID
                       maxLength: 128
                       minLength: 2
                       type: string
                     logicalId:
-                      description: The LogicalID of a hierarchy in the parent asset's
-                        model.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -78,47 +71,32 @@ spec:
                   type: object
                 type: array
               assetModelId:
-                description: The ID of the asset model from which to create the asset.
                 type: string
               assetName:
-                description: A unique, friendly name for the asset.
                 type: string
               assetProperties:
                 items:
-                  description: The asset property's definition, alias, unit, and notification
-                    state.
                   properties:
                     alias:
-                      description: The property alias that identifies the property.
                       type: string
                     externalId:
-                      description: String-friendly customer provided external ID
                       maxLength: 128
                       minLength: 2
                       type: string
                     logicalId:
-                      description: Customer provided ID for property.
                       maxLength: 256
                       minLength: 1
                       type: string
                     notificationState:
-                      description: The MQTT notification state (ENABLED or DISABLED)
-                        for this asset property.
                       enum:
                       - ENABLED
                       - DISABLED
                       type: string
                     unit:
-                      description: The unit of measure (such as Newtons or RPM) of
-                        the asset property. If you don't specify a value for this
-                        parameter, the service uses the value of the assetModelProperty
-                        in the asset model.
                       type: string
                   type: object
                 type: array
               tags:
-                description: A list of key-value pairs that contain metadata for the
-                  asset.
                 items:
                   properties:
                     key:
@@ -151,10 +129,8 @@ spec:
                 - region
                 type: object
               assetArn:
-                description: The ARN of the asset
                 type: string
               assetId:
-                description: The ID of the asset
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               destinationPhoneNumber:
-                description: The verified destination phone number, in E.164 format.
                 maxLength: 20
                 minLength: 1
                 type: string
@@ -59,17 +58,13 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag.
                       maxLength: 256
                       type: string
                   required:
@@ -152,21 +147,12 @@ spec:
                   type: object
                 type: array
               createdTimestamp:
-                description: The time when the verified destination phone number was
-                  created.
                 type: string
               status:
-                description: The status of the verified destination phone number.
-                  PENDING means the phone number has not been verified yet; VERIFIED
-                  means it is verified and can receive messages.
                 type: string
               verifiedDestinationNumberArn:
-                description: The Amazon Resource Name (ARN) for the verified destination
-                  phone number.
                 type: string
               verifiedDestinationNumberId:
-                description: The unique identifier for the verified destination phone
-                  number.
                 type: string
             type: object
         required:

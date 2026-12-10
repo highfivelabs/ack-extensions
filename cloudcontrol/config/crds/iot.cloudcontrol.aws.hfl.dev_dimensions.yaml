@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               name:
-                description: A unique identifier for the dimension.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -57,7 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               stringValues:
-                description: Specifies the value or list of values for the dimension.
                 items:
                   maxLength: 256
                   minLength: 1
@@ -66,17 +64,13 @@ spec:
                 minItems: 1
                 type: array
               tags:
-                description: Metadata that can be used to manage the dimension.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The tag's key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag's value.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -87,7 +81,6 @@ spec:
                 maxItems: 50
                 type: array
               type:
-                description: Specifies the type of the dimension.
                 enum:
                 - TOPIC_FILTER
                 type: string
@@ -123,7 +116,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN (Amazon resource name) of the created dimension.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

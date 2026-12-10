@@ -50,21 +50,10 @@ spec:
               artifacts:
                 properties:
                   artifactIdentifier:
-                    description: An identifier for this artifact definition.
                     type: string
                   encryptionDisabled:
-                    description: Set to true if you do not want your output artifacts
-                      encrypted. This option is valid only if your artifacts type
-                      is Amazon Simple Storage Service (Amazon S3). If this is set
-                      with another artifacts type, an `invalidInputException` is thrown.
                     type: boolean
                   location:
-                    description: |-
-                      Information about the build output artifact location:
-                      * If `type` is set to `CODEPIPELINE`, AWS CodePipeline ignores this value if specified. This is because CodePipeline manages its build output locations instead of CodeBuild.
-                      * If `type` is set to `NO_ARTIFACTS`, this value is ignored if specified, because no build output is produced.
-                      * If `type` is set to `S3`, this is the name of the output bucket.
-                      If you specify `CODEPIPELINE` or `NO_ARTIFACTS` for the `Type` property, don't specify this property. For all of the other types, you must specify this property.
                     type: string
                   name:
                     type: string
@@ -77,12 +66,6 @@ spec:
                   path:
                     type: string
                   type:
-                    description: |-
-                      The type of build output artifact. Valid values include:
-                      * `CODEPIPELINE`: The build project has build output generated through CodePipeline.
-                        The `CODEPIPELINE` type is not supported for `secondaryArtifacts`.
-                      * `NO_ARTIFACTS`: The build project does not produce any build output.
-                      * `S3`: The build project stores build output in Amazon S3.
                     type: string
                 required:
                 - type
@@ -90,8 +73,6 @@ spec:
               autoRetryLimit:
                 type: integer
               badgeEnabled:
-                description: Indicates whether AWS CodeBuild generates a publicly
-                  accessible URL for your project's build badge.
                 type: boolean
               buildBatchConfig:
                 properties:
@@ -120,8 +101,6 @@ spec:
               cache:
                 properties:
                   cacheNamespace:
-                    description: Defines the scope of the cache. You can use this
-                      namespace to share a cache across multiple projects.
                     type: string
                   location:
                     type: string
@@ -130,18 +109,13 @@ spec:
                       type: string
                     type: array
                   type:
-                    description: 'The type of cache used by the build project. Allowed
-                      values: NO_CACHE | S3 | LOCAL.'
                     type: string
                 required:
                 - type
                 type: object
               concurrentBuildLimit:
-                description: The maximum number of concurrent builds that are allowed
-                  for this project.
                 type: integer
               description:
-                description: A description that makes the build project easy to identify.
                 type: string
               encryptionKey:
                 type: string
@@ -154,15 +128,8 @@ spec:
                   dockerServer:
                     properties:
                       computeType:
-                        description: 'Information about the compute resources the
-                          docker server uses. Valid Values: BUILD_GENERAL1_SMALL |
-                          BUILD_GENERAL1_MEDIUM | BUILD_GENERAL1_LARGE | BUILD_GENERAL1_XLARGE
-                          | BUILD_GENERAL1_2XLARGE | BUILD_LAMBDA_1GB | BUILD_LAMBDA_2GB
-                          | BUILD_LAMBDA_4GB | BUILD_LAMBDA_8GB | BUILD_LAMBDA_10GB
-                          | ATTRIBUTE_BASED_COMPUTE | CUSTOM_INSTANCE_TYPE'
                         type: string
                       securityGroupIds:
-                        description: A list of one or more security groups IDs.
                         items:
                           type: string
                         type: array
@@ -189,9 +156,6 @@ spec:
                         type: string
                     type: object
                   hostKernel:
-                    description: 'The kernel version of the host operating system
-                      for the build environment. Allowed values: LINUX_KERNEL_4 |
-                      LINUX_KERNEL_6 | LINUX_KERNEL_LATEST'
                     type: string
                   image:
                     type: string
@@ -275,22 +239,10 @@ spec:
                 items:
                   properties:
                     artifactIdentifier:
-                      description: An identifier for this artifact definition.
                       type: string
                     encryptionDisabled:
-                      description: Set to true if you do not want your output artifacts
-                        encrypted. This option is valid only if your artifacts type
-                        is Amazon Simple Storage Service (Amazon S3). If this is set
-                        with another artifacts type, an `invalidInputException` is
-                        thrown.
                       type: boolean
                     location:
-                      description: |-
-                        Information about the build output artifact location:
-                        * If `type` is set to `CODEPIPELINE`, AWS CodePipeline ignores this value if specified. This is because CodePipeline manages its build output locations instead of CodeBuild.
-                        * If `type` is set to `NO_ARTIFACTS`, this value is ignored if specified, because no build output is produced.
-                        * If `type` is set to `S3`, this is the name of the output bucket.
-                        If you specify `CODEPIPELINE` or `NO_ARTIFACTS` for the `Type` property, don't specify this property. For all of the other types, you must specify this property.
                       type: string
                     name:
                       type: string
@@ -303,12 +255,6 @@ spec:
                     path:
                       type: string
                     type:
-                      description: |-
-                        The type of build output artifact. Valid values include:
-                        * `CODEPIPELINE`: The build project has build output generated through CodePipeline.
-                          The `CODEPIPELINE` type is not supported for `secondaryArtifacts`.
-                        * `NO_ARTIFACTS`: The build project does not produce any build output.
-                        * `S3`: The build project stores build output in Amazon S3.
                       type: string
                   required:
                   - type
@@ -479,20 +425,10 @@ spec:
                   scopeConfiguration:
                     properties:
                       domain:
-                        description: The domain of the GitHub Enterprise organization
-                          or the GitLab Self Managed group. Note that this parameter
-                          is only required if your project's source type is GITHUB_ENTERPRISE
-                          or GITLAB_SELF_MANAGED.
                         type: string
                       name:
-                        description: The name of either the enterprise or organization
-                          that will send webhook events to CodeBuild, depending on
-                          if the webhook is a global or organization webhook respectively.
                         type: string
                       scope:
-                        description: 'The type of scope for a GitHub or GitLab webhook.
-                          The scope default is GITHUB_ORGANIZATION. Allowed values:
-                          GITHUB_ORGANIZATION | GITHUB_GLOBAL | GITLAB_GROUP'
                         type: string
                     required:
                     - name

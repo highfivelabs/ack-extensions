@@ -1,127 +1,169 @@
 {
-  "typeName" : "AWS::ARCZonalShift::ZonalAutoshiftConfiguration",
-  "description" : "Definition of AWS::ARCZonalShift::ZonalAutoshiftConfiguration Resource Type",
-  "definitions" : {
-    "ZonalAutoshiftStatus" : {
-      "type" : "string",
-      "enum" : [ "ENABLED" ]
-    },
-    "ControlCondition" : {
-      "type" : "object",
-      "properties" : {
-        "Type" : {
-          "$ref" : "#/definitions/ControlConditionType"
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "allOf": [
+        {
+          "required": [
+            "ResourceIdentifier"
+          ]
+        }
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "ZonalAutoshiftStatus"
+          ]
         },
-        "AlarmIdentifier" : {
-          "type" : "string",
-          "maxLength" : 1024,
-          "minLength" : 8,
-          "pattern" : "^.*$"
+        {
+          "required": [
+            "PracticeRunConfiguration"
+          ]
+        }
+      ]
+    }
+  ],
+  "createOnlyProperties": [
+    "/properties/ResourceIdentifier"
+  ],
+  "definitions": {
+    "ControlCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "AlarmIdentifier": {
+          "maxLength": 1024,
+          "minLength": 8,
+          "pattern": "^.*$",
+          "type": "string"
+        },
+        "Type": {
+          "$ref": "#/definitions/ControlConditionType"
         }
       },
-      "required" : [ "AlarmIdentifier", "Type" ],
-      "additionalProperties" : false
+      "required": [
+        "AlarmIdentifier",
+        "Type"
+      ],
+      "type": "object"
     },
-    "ControlConditionType" : {
-      "type" : "string",
-      "minLength" : 8,
-      "maxLength" : 10,
-      "pattern" : "^[a-zA-Z]*$"
+    "ControlConditionType": {
+      "maxLength": 10,
+      "minLength": 8,
+      "pattern": "^[a-zA-Z]*$",
+      "type": "string"
     },
-    "PracticeRunConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "BlockingAlarms" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/ControlCondition"
+    "PracticeRunConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "BlockedDates": {
+          "insertionOrder": false,
+          "items": {
+            "maxLength": 10,
+            "minLength": 10,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "type": "string"
           },
-          "maxItems" : 1,
-          "minItems" : 1
+          "maxItems": 15,
+          "minItems": 0,
+          "type": "array"
         },
-        "OutcomeAlarms" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/ControlCondition"
+        "BlockedWindows": {
+          "insertionOrder": false,
+          "items": {
+            "maxLength": 19,
+            "minLength": 19,
+            "pattern": "^(Mon|Tue|Wed|Thu|Fri|Sat|Sun):[0-9]{2}:[0-9]{2}-(Mon|Tue|Wed|Thu|Fri|Sat|Sun):[0-9]{2}:[0-9]{2}$",
+            "type": "string"
           },
-          "maxItems" : 1,
-          "minItems" : 1
+          "maxItems": 15,
+          "minItems": 0,
+          "type": "array"
         },
-        "BlockedDates" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string",
-            "maxLength" : 10,
-            "minLength" : 10,
-            "pattern" : "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        "BlockingAlarms": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/ControlCondition"
           },
-          "maxItems" : 15,
-          "minItems" : 0
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
         },
-        "BlockedWindows" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string",
-            "maxLength" : 19,
-            "minLength" : 19,
-            "pattern" : "^(Mon|Tue|Wed|Thu|Fri|Sat|Sun):[0-9]{2}:[0-9]{2}-(Mon|Tue|Wed|Thu|Fri|Sat|Sun):[0-9]{2}:[0-9]{2}$"
+        "OutcomeAlarms": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/ControlCondition"
           },
-          "maxItems" : 15,
-          "minItems" : 0
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "OutcomeAlarms" ],
-      "additionalProperties" : false
+      "required": [
+        "OutcomeAlarms"
+      ],
+      "type": "object"
+    },
+    "ZonalAutoshiftStatus": {
+      "enum": [
+        "ENABLED"
+      ],
+      "type": "string"
     }
   },
-  "properties" : {
-    "ZonalAutoshiftStatus" : {
-      "$ref" : "#/definitions/ZonalAutoshiftStatus"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "arc-zonal-shift:CreatePracticeRunConfiguration",
+        "arc-zonal-shift:GetManagedResource",
+        "arc-zonal-shift:UpdateZonalAutoshiftConfiguration",
+        "cloudwatch:DescribeAlarms",
+        "iam:CreateServiceLinkedRole"
+      ]
     },
-    "PracticeRunConfiguration" : {
-      "$ref" : "#/definitions/PracticeRunConfiguration"
+    "delete": {
+      "permissions": [
+        "arc-zonal-shift:DeletePracticeRunConfiguration",
+        "arc-zonal-shift:GetManagedResource",
+        "arc-zonal-shift:UpdateZonalAutoshiftConfiguration"
+      ]
     },
-    "ResourceIdentifier" : {
-      "type" : "string",
-      "maxLength" : 1024,
-      "minLength" : 8
+    "list": {
+      "permissions": [
+        "arc-zonal-shift:ListManagedResources"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "arc-zonal-shift:GetManagedResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "arc-zonal-shift:GetManagedResource",
+        "arc-zonal-shift:UpdatePracticeRunConfiguration",
+        "arc-zonal-shift:UpdateZonalAutoshiftConfiguration",
+        "cloudwatch:DescribeAlarms"
+      ]
     }
   },
-  "createOnlyProperties" : [ "/properties/ResourceIdentifier" ],
-  "primaryIdentifier" : [ "/properties/ResourceIdentifier" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "arc-zonal-shift:CreatePracticeRunConfiguration", "arc-zonal-shift:GetManagedResource", "arc-zonal-shift:UpdateZonalAutoshiftConfiguration", "cloudwatch:DescribeAlarms", "iam:CreateServiceLinkedRole" ]
+  "primaryIdentifier": [
+    "/properties/ResourceIdentifier"
+  ],
+  "properties": {
+    "PracticeRunConfiguration": {
+      "$ref": "#/definitions/PracticeRunConfiguration"
     },
-    "read" : {
-      "permissions" : [ "arc-zonal-shift:GetManagedResource" ]
+    "ResourceIdentifier": {
+      "maxLength": 1024,
+      "minLength": 8,
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "arc-zonal-shift:GetManagedResource", "arc-zonal-shift:UpdatePracticeRunConfiguration", "arc-zonal-shift:UpdateZonalAutoshiftConfiguration", "cloudwatch:DescribeAlarms" ]
-    },
-    "delete" : {
-      "permissions" : [ "arc-zonal-shift:DeletePracticeRunConfiguration", "arc-zonal-shift:GetManagedResource", "arc-zonal-shift:UpdateZonalAutoshiftConfiguration" ]
-    },
-    "list" : {
-      "permissions" : [ "arc-zonal-shift:ListManagedResources" ]
+    "ZonalAutoshiftStatus": {
+      "$ref": "#/definitions/ZonalAutoshiftStatus"
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : false
+  "tagging": {
+    "taggable": false
   },
-  "allOf" : [ {
-    "anyOf" : [ {
-      "required" : [ "ZonalAutoshiftStatus" ]
-    }, {
-      "required" : [ "PracticeRunConfiguration" ]
-    } ],
-    "allOf" : [ {
-      "required" : [ "ResourceIdentifier" ]
-    } ]
-  } ]
+  "typeName": "AWS::ARCZonalShift::ZonalAutoshiftConfiguration"
 }

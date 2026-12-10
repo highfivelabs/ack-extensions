@@ -70,8 +70,6 @@ spec:
                       minLength: 0
                       type: string
                     subType:
-                      description: The subtype of the Attribute. Would be required
-                        only when type is PROVIDER_ID
                       type: string
                     type:
                       enum:
@@ -113,23 +111,12 @@ spec:
                   rule: self == oldSelf
               tags:
                 items:
-                  description: A key-value pair to associate with a resource
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -216,17 +203,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time of this SchemaMapping got created
                 type: string
               hasWorkflows:
-                description: The boolean value that indicates whether or not a SchemaMapping
-                  has MatchingWorkflows that are associated with
                 type: boolean
               schemaArn:
-                description: The SchemaMapping arn associated with the Schema
                 type: string
               updatedAt:
-                description: The time of this SchemaMapping got last updated at
                 type: string
             type: object
         required:

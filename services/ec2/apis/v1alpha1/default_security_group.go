@@ -29,7 +29,6 @@ import (
 //
 // +kubebuilder:validation:XValidation:rule="[has(self.vpcID), has(self.vpcRef)].filter(x, x).size() == 1",message="exactly one of vpcID and vpcRef must be set"
 type DefaultSecurityGroupSpec struct {
-	// The ID of the VPC whose default security group this is. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	VPCID *string `json:"vpcID,omitempty"`
 	// An ACK VPC (ec2.services.k8s.aws) whose status.vpcID is the VPC.
@@ -58,7 +57,6 @@ type DefaultSecurityGroupStatus struct {
 	GroupName *string `json:"groupName,omitempty"`
 }
 
-// DefaultSecurityGroup is the Schema for the DefaultSecurityGroups API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hfldefaultsecuritygroup

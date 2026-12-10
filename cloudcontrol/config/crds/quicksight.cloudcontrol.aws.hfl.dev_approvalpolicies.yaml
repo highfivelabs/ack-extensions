@@ -49,9 +49,7 @@ spec:
           spec:
             properties:
               actions:
-                description: List of governed actions a policy applies to.
                 items:
-                  description: Actions that can be governed by approval policies.
                   enum:
                   - SHARE
                   type: string
@@ -59,10 +57,8 @@ spec:
                 minItems: 1
                 type: array
               applicableTo:
-                description: 'Scoping: who the policy applies to.'
                 properties:
                   groupArns:
-                    description: Required when type = GROUP. One or more group ARNs.
                     items:
                       type: string
                     minItems: 1
@@ -75,19 +71,12 @@ spec:
                 - type
                 type: object
               approvalGroups:
-                description: |-
-                  List of approval group ARNs (e.g. QuickSight group ARNs).
-                  At least one approval group is required.
                 items:
                   type: string
                 minItems: 1
                 type: array
               assetTypes:
-                description: |-
-                  List of asset types a policy applies to.
-                  At least one asset type is required.
                 items:
-                  description: Asset types that can be governed by approval policies.
                   enum:
                   - AGENT
                   - SPACE

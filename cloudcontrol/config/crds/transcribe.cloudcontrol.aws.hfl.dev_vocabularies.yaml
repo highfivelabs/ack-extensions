@@ -49,43 +49,29 @@ spec:
           spec:
             properties:
               dataAccessRoleArn:
-                description: The Amazon Resource Name (ARN) of an IAM role that has
-                  permissions to access the Amazon S3 bucket that contains your input
-                  file.
                 maxLength: 2048
                 minLength: 20
                 type: string
               languageCode:
-                description: The language code that represents the language of the
-                  entries in your custom vocabulary. Each custom vocabulary must contain
-                  terms in only one language.
                 type: string
                 x-kubernetes-validations:
                 - message: 'languageCode is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               phrases:
-                description: Use this parameter if you want to create your custom
-                  vocabulary by including all desired terms, as comma-separated values,
-                  within your request. You cannot use this parameter together with
-                  VocabularyFileUri.
                 items:
                   maxLength: 256
                   minLength: 0
                   type: string
                 type: array
               tags:
-                description: Adds one or more custom tags, each in the form of a key:value
-                  pair, to the custom vocabulary.
                 items:
                   properties:
                     key:
-                      description: The key of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -96,16 +82,10 @@ spec:
                 maxItems: 200
                 type: array
               vocabularyFileUri:
-                description: The Amazon S3 location of the text file that contains
-                  your custom vocabulary. You cannot use this parameter together with
-                  Phrases.
                 maxLength: 2000
                 minLength: 1
                 type: string
               vocabularyName:
-                description: A unique name, chosen by you, for your custom vocabulary.
-                  This name is case sensitive, cannot contain spaces, and must be
-                  unique within an AWS account.
                 maxLength: 200
                 minLength: 1
                 type: string
@@ -141,7 +121,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the custom vocabulary.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -195,13 +174,8 @@ spec:
                   type: object
                 type: array
               lastModifiedTime:
-                description: The date and time the specified custom vocabulary was
-                  last modified.
                 type: string
               vocabularyState:
-                description: The processing state of your custom vocabulary. If the
-                  state is READY, you can use the custom vocabulary in a StartTranscriptionJob
-                  request.
                 type: string
             type: object
         required:

@@ -48,25 +48,21 @@ spec:
           spec:
             properties:
               associations:
-                description: The resource ARNs associated with the workspace
                 items:
                   maxLength: 2048
                   type: string
                 type: array
               description:
-                description: The description of the workspace
                 maxLength: 500
                 minLength: 0
                 type: string
               instanceArn:
-                description: The identifier of the Amazon Connect instance.
                 type: string
                 x-kubernetes-validations:
                 - message: 'instanceArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               media:
-                description: The media items for the workspace
                 items:
                   properties:
                     source:
@@ -74,7 +70,6 @@ spec:
                       minLength: 1
                       type: string
                     type:
-                      description: The type of media
                       enum:
                       - IMAGE_LOGO_LIGHT_FAVICON
                       - IMAGE_LOGO_DARK_FAVICON
@@ -87,31 +82,24 @@ spec:
                 maxItems: 4
                 type: array
               name:
-                description: The name of the workspace.
                 maxLength: 127
                 minLength: 1
                 type: string
               pages:
-                description: The pages associated with the workspace
                 items:
                   properties:
                     inputData:
-                      description: The input data for the page.
                       maxLength: 4096
                       minLength: 0
                       type: string
                     page:
-                      description: The page identifier.
                       maxLength: 25
                       minLength: 1
                       type: string
                     resourceArn:
-                      description: The Amazon Resource Name (ARN) of the resource
-                        associated with the page.
                       maxLength: 2048
                       type: string
                     slug:
-                      description: The slug for the page.
                       maxLength: 63
                       minLength: 0
                       type: string
@@ -121,25 +109,13 @@ spec:
                   type: object
                 type: array
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -150,7 +126,6 @@ spec:
                 maxItems: 50
                 type: array
               theme:
-                description: The theme configuration for the Connect workspace
                 properties:
                   dark:
                     properties:
@@ -348,12 +323,10 @@ spec:
                     type: object
                 type: object
               title:
-                description: The title of the workspace
                 maxLength: 127
                 minLength: 0
                 type: string
               visibility:
-                description: The visibility of the Connect workspace
                 enum:
                 - ALL
                 - ASSIGNED
@@ -384,7 +357,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) for the workspace.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -438,7 +410,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The identifier of the workspace.
                 type: string
             type: object
         required:

@@ -48,12 +48,10 @@ spec:
           spec:
             properties:
               description:
-                description: The label description.
                 maxLength: 128
                 minLength: 1
                 type: string
               name:
-                description: The name of the label.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -62,7 +60,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Tags associated with this label.
                 items:
                   properties:
                     key:
@@ -103,7 +100,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The label ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -157,10 +153,8 @@ spec:
                   type: object
                 type: array
               createdTime:
-                description: The timestamp when the label was created.
                 type: string
               lastUpdatedTime:
-                description: The timestamp when the label was last updated.
                 type: string
             type: object
         required:

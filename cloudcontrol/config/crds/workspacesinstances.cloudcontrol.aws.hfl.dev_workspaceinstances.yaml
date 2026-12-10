@@ -396,10 +396,8 @@ spec:
                     type: string
                 type: object
               provisionState:
-                description: The current state of the workspace instance
                 type: string
               workspaceInstanceId:
-                description: Unique identifier for the workspace instance
                 type: string
             type: object
         required:

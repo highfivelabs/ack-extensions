@@ -47,46 +47,32 @@ spec:
           spec:
             properties:
               cidrIp:
-                description: The IPv4 ranges
                 type: string
                 x-kubernetes-validations:
                 - message: 'cidrIp is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               cidrIpv6:
-                description: '[VPC only] The IPv6 ranges'
                 type: string
                 x-kubernetes-validations:
                 - message: 'cidrIpv6 is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: Updates the description of an ingress (inbound) security
-                  group rule. You can replace an existing description, or add a description
-                  to a rule that did not have one previously
                 type: string
               fromPort:
-                description: |-
-                  The start of port range for the TCP and UDP protocols, or an ICMP/ICMPv6 type number. A value of -1 indicates all ICMP/ICMPv6 types. If you specify all ICMP/ICMPv6 types, you must specify all codes.
-
-                  Use this for ICMP and any protocol that uses ports.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'fromPort is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               groupId:
-                description: |-
-                  The ID of the security group. You must specify either the security group ID or the security group name in the request. For security groups in a nondefault VPC, you must specify the security group ID.
-
-                  You must specify the GroupName property or the GroupId property. For security groups that are in a VPC, you must use the GroupId property.
                 type: string
                 x-kubernetes-validations:
                 - message: 'groupId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               groupName:
-                description: The name of the security group.
                 type: string
                 x-kubernetes-validations:
                 - message: 'groupName is create-only (CloudFormation createOnlyProperties):
@@ -114,17 +100,12 @@ spec:
                     after the resource is made'
                   rule: self == oldSelf
               ipProtocol:
-                description: |-
-                  The IP protocol name (tcp, udp, icmp, icmpv6) or number (see Protocol Numbers).
-
-                  [VPC only] Use -1 to specify all protocols. When authorizing security group rules, specifying -1 or a protocol number other than tcp, udp, icmp, or icmpv6 allows traffic on all ports, regardless of any port range you specify. For tcp, udp, and icmp, you must specify a port range. For icmpv6, the port range is optional; if you omit the port range, traffic for all types and codes is allowed.
                 type: string
                 x-kubernetes-validations:
                 - message: 'ipProtocol is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourcePrefixListId:
-                description: '[EC2-VPC only] The ID of a prefix list.'
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourcePrefixListId is create-only (CloudFormation createOnlyProperties):
@@ -151,19 +132,12 @@ spec:
                     is: it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceSecurityGroupId:
-                description: The ID of the security group. You must specify either
-                  the security group ID or the security group name. For security groups
-                  in a nondefault VPC, you must specify the security group ID.
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourceSecurityGroupId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceSecurityGroupName:
-                description: |-
-                  [EC2-Classic, default VPC] The name of the source security group.
-
-                  You must specify the GroupName property or the GroupId property. For security groups that are in a VPC, you must use the GroupId property.
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourceSecurityGroupName is create-only (CloudFormation
@@ -171,10 +145,6 @@ spec:
                     made'
                   rule: self == oldSelf
               sourceSecurityGroupOwnerId:
-                description: |-
-                  [nondefault VPC] The AWS account ID that owns the source security group. You can't specify this property with an IP address range.
-
-                  If you specify SourceSecurityGroupName or SourceSecurityGroupId and that security group is owned by a different account than the account creating the stack, you must specify the SourceSecurityGroupOwnerId; otherwise, this property is optional.
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourceSecurityGroupOwnerId is create-only (CloudFormation
@@ -202,10 +172,6 @@ spec:
                     is: it cannot change after the resource is made'
                   rule: self == oldSelf
               toPort:
-                description: |-
-                  The end of port range for the TCP and UDP protocols, or an ICMP/ICMPv6 code. A value of -1 indicates all ICMP/ICMPv6 codes for the specified ICMP type. If you specify all ICMP/ICMPv6 types, you must specify all codes.
-
-                  Use this for ICMP and any protocol that uses ports.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'toPort is create-only (CloudFormation createOnlyProperties):
@@ -333,7 +299,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The Security Group Rule Id
                 type: string
             type: object
         required:

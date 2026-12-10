@@ -1,110 +1,162 @@
 {
-  "typeName" : "AWS::ResilienceHubV2::System",
-  "description" : "Creates a system that represents a logical grouping of services.",
-  "additionalProperties" : false,
-  "properties" : {
-    "SystemArn" : {
-      "type" : "string",
-      "description" : "The ARN of the system.",
-      "pattern" : "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$"
-    },
-    "SystemId" : {
-      "type" : "string",
-      "description" : "The system ID.",
-      "pattern" : "^\\S{1,255}$"
-    },
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the system.",
-      "pattern" : "^[A-Za-z0-9][A-Za-z0-9_\\-]{1,59}$"
-    },
-    "Description" : {
-      "type" : "string",
-      "description" : "The description of the system.",
-      "maxLength" : 500
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Tags assigned to the system.",
-      "maxItems" : 50,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "insertionOrder" : false
-    },
-    "CreatedAt" : {
-      "type" : "string",
-      "description" : "The timestamp when the system was created.",
-      "format" : "date-time"
-    },
-    "UpdatedAt" : {
-      "type" : "string",
-      "description" : "The timestamp when the system was last updated.",
-      "format" : "date-time"
-    },
-    "KmsKeyId" : {
-      "type" : "string",
-      "description" : "The KMS key ID for encrypting system data.",
-      "minLength" : 1,
-      "maxLength" : 2048,
-      "pattern" : "^((arn:aws(-[^:]+)?:kms:[a-zA-Z0-9-]*:[0-9]{12}:((key/[a-zA-Z0-9-]{36})|(alias/[a-zA-Z0-9-_/]+)))|([a-zA-Z0-9-]{36})|(alias/[a-zA-Z0-9-_/]+))$"
-    },
-    "SharingEnabled" : {
-      "type" : "boolean",
-      "description" : "Whether the system is enabled to be shared with other members of the Organization. Only applicable if the system owner is a management account or delegated admin.",
-      "default" : false
-    }
-  },
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The tag key.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalIdentifiers": [
+    [
+      "/properties/SystemId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/KmsKeyId"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The tag value.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ]
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "required" : [ "Name" ],
-  "primaryIdentifier" : [ "/properties/SystemArn" ],
-  "additionalIdentifiers" : [ [ "/properties/SystemId" ] ],
-  "readOnlyProperties" : [ "/properties/SystemArn", "/properties/SystemId", "/properties/CreatedAt", "/properties/UpdatedAt" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/KmsKeyId" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "resiliencehub:TagResource", "resiliencehub:UntagResource", "resiliencehub:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "resiliencehub:CreateSystem", "resiliencehub:GetSystem", "resiliencehub:TagResource", "resiliencehub:ListTagsForResource", "kms:DescribeKey", "kms:GenerateDataKey", "kms:Decrypt", "kms:Encrypt", "kms:CreateGrant", "kms:RetireGrant" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "resiliencehub:CreateSystem",
+        "resiliencehub:GetSystem",
+        "resiliencehub:TagResource",
+        "resiliencehub:ListTagsForResource",
+        "kms:DescribeKey",
+        "kms:GenerateDataKey",
+        "kms:Decrypt",
+        "kms:Encrypt",
+        "kms:CreateGrant",
+        "kms:RetireGrant"
+      ]
     },
-    "read" : {
-      "permissions" : [ "resiliencehub:GetSystem", "resiliencehub:ListTagsForResource", "kms:DescribeKey", "kms:Decrypt" ]
+    "delete": {
+      "permissions": [
+        "resiliencehub:DeleteSystem",
+        "resiliencehub:GetSystem",
+        "kms:DescribeKey",
+        "kms:Decrypt",
+        "kms:RetireGrant",
+        "kms:GenerateDataKey",
+        "kms:Encrypt",
+        "kms:CreateGrant"
+      ]
     },
-    "update" : {
-      "permissions" : [ "resiliencehub:UpdateSystem", "resiliencehub:GetSystem", "resiliencehub:TagResource", "resiliencehub:UntagResource", "resiliencehub:ListTagsForResource", "kms:DescribeKey", "kms:Decrypt", "kms:GenerateDataKey", "kms:Encrypt", "kms:CreateGrant", "kms:RetireGrant" ]
+    "list": {
+      "permissions": [
+        "resiliencehub:ListSystems"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "resiliencehub:DeleteSystem", "resiliencehub:GetSystem", "kms:DescribeKey", "kms:Decrypt", "kms:RetireGrant", "kms:GenerateDataKey", "kms:Encrypt", "kms:CreateGrant" ]
+    "read": {
+      "permissions": [
+        "resiliencehub:GetSystem",
+        "resiliencehub:ListTagsForResource",
+        "kms:DescribeKey",
+        "kms:Decrypt"
+      ]
     },
-    "list" : {
-      "permissions" : [ "resiliencehub:ListSystems" ]
+    "update": {
+      "permissions": [
+        "resiliencehub:UpdateSystem",
+        "resiliencehub:GetSystem",
+        "resiliencehub:TagResource",
+        "resiliencehub:UntagResource",
+        "resiliencehub:ListTagsForResource",
+        "kms:DescribeKey",
+        "kms:Decrypt",
+        "kms:GenerateDataKey",
+        "kms:Encrypt",
+        "kms:CreateGrant",
+        "kms:RetireGrant"
+      ]
     }
   },
-  "writeOnlyProperties" : [ "/properties/KmsKeyId" ]
+  "primaryIdentifier": [
+    "/properties/SystemArn"
+  ],
+  "properties": {
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 500,
+      "type": "string"
+    },
+    "KmsKeyId": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "^((arn:aws(-[^:]+)?:kms:[a-zA-Z0-9-]*:[0-9]{12}:((key/[a-zA-Z0-9-]{36})|(alias/[a-zA-Z0-9-_/]+)))|([a-zA-Z0-9-]{36})|(alias/[a-zA-Z0-9-_/]+))$",
+      "type": "string"
+    },
+    "Name": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_\\-]{1,59}$",
+      "type": "string"
+    },
+    "SharingEnabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "SystemArn": {
+      "pattern": "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$",
+      "type": "string"
+    },
+    "SystemId": {
+      "pattern": "^\\S{1,255}$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array"
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/SystemArn",
+    "/properties/SystemId",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "Name"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "resiliencehub:TagResource",
+      "resiliencehub:UntagResource",
+      "resiliencehub:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::ResilienceHubV2::System",
+  "writeOnlyProperties": [
+    "/properties/KmsKeyId"
+  ]
 }

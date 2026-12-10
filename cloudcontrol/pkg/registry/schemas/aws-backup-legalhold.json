@@ -1,124 +1,159 @@
 {
-  "typeName" : "AWS::Backup::LegalHold",
-  "description" : "Creates a legal hold on recovery points (backups). A legal hold prevents backups from being deleted while under hold.",
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the legal hold."
+  "additionalIdentifiers": [
+    [
+      "/properties/LegalHoldId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Title",
+    "/properties/Description",
+    "/properties/RecoveryPointSelection"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "backup:CreateLegalHold",
+        "backup:GetLegalHold",
+        "backup:TagResource"
+      ]
     },
-    "LegalHoldId" : {
-      "type" : "string",
-      "description" : "The ID of the legal hold."
+    "delete": {
+      "permissions": [
+        "backup:CancelLegalHold",
+        "backup:GetLegalHold"
+      ]
     },
-    "Title" : {
-      "type" : "string",
-      "description" : "The title of the legal hold."
+    "list": {
+      "permissions": [
+        "backup:ListLegalHolds"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "description" : "The description of the legal hold."
+    "read": {
+      "permissions": [
+        "backup:GetLegalHold",
+        "backup:ListTags"
+      ]
     },
-    "Status" : {
-      "type" : "string",
-      "description" : "The status of the legal hold.",
-      "enum" : [ "CREATING", "ACTIVE", "CANCELING", "CANCELED" ]
+    "update": {
+      "permissions": [
+        "backup:GetLegalHold",
+        "backup:TagResource",
+        "backup:UntagResource",
+        "backup:ListTags"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "CreationDate" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The time when the legal hold was created."
+    "CreationDate": {
+      "format": "date-time",
+      "type": "string"
     },
-    "RecoveryPointSelection" : {
-      "type" : "object",
-      "description" : "The criteria to assign a set of resources, such as resource types or backup vaults.",
-      "properties" : {
-        "VaultNames" : {
-          "type" : "array",
-          "description" : "The names of the vaults in which the selected recovery points are contained.",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "ResourceIdentifiers" : {
-          "type" : "array",
-          "description" : "The resources included in the resource selection.",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "DateRange" : {
-          "type" : "object",
-          "description" : "A date range for filtering recovery points.",
-          "properties" : {
-            "FromDate" : {
-              "type" : "string",
-              "format" : "date-time",
-              "description" : "The beginning date, inclusive. ISO 8601 date-time."
+    "Description": {
+      "type": "string"
+    },
+    "LegalHoldId": {
+      "type": "string"
+    },
+    "RecoveryPointSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "DateRange": {
+          "additionalProperties": false,
+          "properties": {
+            "FromDate": {
+              "format": "date-time",
+              "type": "string"
             },
-            "ToDate" : {
-              "type" : "string",
-              "format" : "date-time",
-              "description" : "The end date, inclusive. ISO 8601 date-time."
+            "ToDate": {
+              "format": "date-time",
+              "type": "string"
             }
           },
-          "required" : [ "FromDate", "ToDate" ],
-          "additionalProperties" : false
+          "required": [
+            "FromDate",
+            "ToDate"
+          ],
+          "type": "object"
+        },
+        "ResourceIdentifiers": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "VaultNames": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Optional tags to include.",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "object",
-        "properties" : {
-          "Key" : {
-            "type" : "string",
-            "description" : "The key name of the tag."
+    "Status": {
+      "enum": [
+        "CREATING",
+        "ACTIVE",
+        "CANCELING",
+        "CANCELED"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "Key": {
+            "type": "string"
           },
-          "Value" : {
-            "type" : "string",
-            "description" : "The value for the tag."
+          "Value": {
+            "type": "string"
           }
         },
-        "required" : [ "Key", "Value" ],
-        "additionalProperties" : false
-      }
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "Title": {
+      "type": "string"
     }
   },
-  "required" : [ "Title", "Description", "RecoveryPointSelection" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/LegalHoldId", "/properties/Status", "/properties/CreationDate" ],
-  "createOnlyProperties" : [ "/properties/Title", "/properties/Description", "/properties/RecoveryPointSelection" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/LegalHoldId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "backup:TagResource", "backup:UntagResource", "backup:ListTags" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/LegalHoldId",
+    "/properties/Status",
+    "/properties/CreationDate"
+  ],
+  "required": [
+    "Title",
+    "Description",
+    "RecoveryPointSelection"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "backup:TagResource",
+      "backup:UntagResource",
+      "backup:ListTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "backup:CreateLegalHold", "backup:GetLegalHold", "backup:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "backup:GetLegalHold", "backup:ListTags" ]
-    },
-    "update" : {
-      "permissions" : [ "backup:GetLegalHold", "backup:TagResource", "backup:UntagResource", "backup:ListTags" ]
-    },
-    "delete" : {
-      "permissions" : [ "backup:CancelLegalHold", "backup:GetLegalHold" ]
-    },
-    "list" : {
-      "permissions" : [ "backup:ListLegalHolds" ]
-    }
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::Backup::LegalHold"
 }

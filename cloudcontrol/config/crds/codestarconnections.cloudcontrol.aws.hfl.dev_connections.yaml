@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               connectionName:
-                description: The name of the connection. Connection names must be
-                  unique in an AWS user account.
                 maxLength: 32
                 minLength: 1
                 type: string
@@ -59,9 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               hostArn:
-                description: The host arn configured to represent the infrastructure
-                  where your third-party provider is installed. You must specify either
-                  a ProviderType or a HostArn.
                 maxLength: 256
                 minLength: 0
                 type: string
@@ -70,34 +65,19 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               providerType:
-                description: The name of the external provider where your third-party
-                  code repository is configured. You must specify either a ProviderType
-                  or a HostArn.
                 type: string
                 x-kubernetes-validations:
                 - message: 'providerType is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Specifies the tags applied to a connection.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -187,17 +167,10 @@ spec:
                   type: object
                 type: array
               connectionArn:
-                description: The Amazon Resource Name (ARN) of the  connection. The
-                  ARN is used as the connection reference when the connection is shared
-                  between AWS services.
                 type: string
               connectionStatus:
-                description: The current status of the connection.
                 type: string
               ownerAccountId:
-                description: The name of the external provider where your third-party
-                  code repository is configured. For Bitbucket, this is the account
-                  ID of the owner of the Bitbucket repository.
                 type: string
             type: object
         required:

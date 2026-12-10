@@ -60,22 +60,14 @@ spec:
               influxDBProperties:
                 properties:
                   endpoint:
-                    description: The endpoint URL of the InfluxDB database.
                     type: string
                   influxDBVersion:
-                    description: The version of the InfluxDB database (for example,
-                      V2 or V3).
                     type: string
                   secretId:
-                    description: The ARN or name of the Secrets Manager secret containing
-                      the InfluxDB API token.
                     type: string
                   secretKey:
-                    description: The key name within the secret that contains the
-                      InfluxDB token.
                     type: string
                   secretType:
-                    description: The type of the secret value (SecretString or SecretBinary).
                     type: string
                 required:
                 - endpoint
@@ -139,7 +131,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Amazon Resource Name (ARN).
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -193,7 +184,6 @@ spec:
                   type: object
                 type: array
               statusReason:
-                description: The reasoning for the current status of the TopicRuleDestination.
                 type: string
             type: object
         required:

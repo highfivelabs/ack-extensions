@@ -1,561 +1,700 @@
 {
-  "typeName" : "AWS::AppTest::TestCase",
-  "description" : "Represents a Test Case that can be captured and executed",
-  "definitions" : {
-    "Batch" : {
-      "type" : "object",
-      "properties" : {
-        "BatchJobName" : {
-          "type" : "string",
-          "pattern" : "^\\S{1,1000}$"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "Batch": {
+      "additionalProperties": false,
+      "properties": {
+        "BatchJobName": {
+          "pattern": "^\\S{1,1000}$",
+          "type": "string"
         },
-        "BatchJobParameters" : {
-          "$ref" : "#/definitions/BatchJobParameters"
+        "BatchJobParameters": {
+          "$ref": "#/definitions/BatchJobParameters"
         },
-        "ExportDataSetNames" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "pattern" : "^\\S{1,100}$"
-          }
+        "ExportDataSetNames": {
+          "items": {
+            "pattern": "^\\S{1,100}$",
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "BatchJobName" ],
-      "additionalProperties" : false
+      "required": [
+        "BatchJobName"
+      ],
+      "type": "object"
     },
-    "BatchJobParameters" : {
-      "type" : "object",
-      "patternProperties" : {
-        ".+" : {
-          "type" : "string"
+    "BatchJobParameters": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CaptureTool" : {
-      "type" : "string",
-      "enum" : [ "Precisely", "AWS DMS" ]
+    "CaptureTool": {
+      "enum": [
+        "Precisely",
+        "AWS DMS"
+      ],
+      "type": "string"
     },
-    "CloudFormationAction" : {
-      "type" : "object",
-      "properties" : {
-        "Resource" : {
-          "type" : "string",
-          "pattern" : "^\\S{1,1000}$"
+    "CloudFormationAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ActionType": {
+          "$ref": "#/definitions/CloudFormationActionType"
         },
-        "ActionType" : {
-          "$ref" : "#/definitions/CloudFormationActionType"
+        "Resource": {
+          "pattern": "^\\S{1,1000}$",
+          "type": "string"
         }
       },
-      "required" : [ "Resource" ],
-      "additionalProperties" : false
+      "required": [
+        "Resource"
+      ],
+      "type": "object"
     },
-    "CloudFormationActionType" : {
-      "type" : "string",
-      "enum" : [ "Create", "Delete" ]
+    "CloudFormationActionType": {
+      "enum": [
+        "Create",
+        "Delete"
+      ],
+      "type": "string"
     },
-    "CompareAction" : {
-      "type" : "object",
-      "properties" : {
-        "Input" : {
-          "$ref" : "#/definitions/Input"
+    "CompareAction": {
+      "additionalProperties": false,
+      "properties": {
+        "Input": {
+          "$ref": "#/definitions/Input"
         },
-        "Output" : {
-          "$ref" : "#/definitions/Output"
+        "Output": {
+          "$ref": "#/definitions/Output"
         }
       },
-      "required" : [ "Input" ],
-      "additionalProperties" : false
+      "required": [
+        "Input"
+      ],
+      "type": "object"
     },
-    "DataSet" : {
-      "type" : "object",
-      "properties" : {
-        "Type" : {
-          "$ref" : "#/definitions/DataSetType"
+    "DataSet": {
+      "additionalProperties": false,
+      "properties": {
+        "Ccsid": {
+          "pattern": "^\\S{1,50}$",
+          "type": "string"
         },
-        "Name" : {
-          "type" : "string",
-          "pattern" : "^\\S{1,100}$"
+        "Format": {
+          "$ref": "#/definitions/Format"
         },
-        "Ccsid" : {
-          "type" : "string",
-          "pattern" : "^\\S{1,50}$"
+        "Length": {
+          "type": "number"
         },
-        "Format" : {
-          "$ref" : "#/definitions/Format"
+        "Name": {
+          "pattern": "^\\S{1,100}$",
+          "type": "string"
         },
-        "Length" : {
-          "type" : "number"
+        "Type": {
+          "$ref": "#/definitions/DataSetType"
         }
       },
-      "required" : [ "Ccsid", "Format", "Length", "Name", "Type" ],
-      "additionalProperties" : false
+      "required": [
+        "Ccsid",
+        "Format",
+        "Length",
+        "Name",
+        "Type"
+      ],
+      "type": "object"
     },
-    "DataSetType" : {
-      "type" : "string",
-      "enum" : [ "PS" ]
+    "DataSetType": {
+      "enum": [
+        "PS"
+      ],
+      "type": "string"
     },
-    "DatabaseCDC" : {
-      "type" : "object",
-      "properties" : {
-        "SourceMetadata" : {
-          "$ref" : "#/definitions/SourceDatabaseMetadata"
+    "DatabaseCDC": {
+      "additionalProperties": false,
+      "properties": {
+        "SourceMetadata": {
+          "$ref": "#/definitions/SourceDatabaseMetadata"
         },
-        "TargetMetadata" : {
-          "$ref" : "#/definitions/TargetDatabaseMetadata"
+        "TargetMetadata": {
+          "$ref": "#/definitions/TargetDatabaseMetadata"
         }
       },
-      "required" : [ "SourceMetadata", "TargetMetadata" ],
-      "additionalProperties" : false
+      "required": [
+        "SourceMetadata",
+        "TargetMetadata"
+      ],
+      "type": "object"
     },
-    "FileMetadata" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "DataSets",
-        "properties" : {
-          "DataSets" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/definitions/DataSet"
+    "FileMetadata": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "DataSets": {
+              "items": {
+                "$ref": "#/definitions/DataSet"
+              },
+              "type": "array"
             }
-          }
+          },
+          "required": [
+            "DataSets"
+          ],
+          "type": "object"
         },
-        "required" : [ "DataSets" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "DatabaseCDC",
-        "properties" : {
-          "DatabaseCDC" : {
-            "$ref" : "#/definitions/DatabaseCDC"
-          }
-        },
-        "required" : [ "DatabaseCDC" ],
-        "additionalProperties" : false
-      } ]
+        {
+          "additionalProperties": false,
+          "properties": {
+            "DatabaseCDC": {
+              "$ref": "#/definitions/DatabaseCDC"
+            }
+          },
+          "required": [
+            "DatabaseCDC"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "Format" : {
-      "type" : "string",
-      "enum" : [ "FIXED", "VARIABLE", "LINE_SEQUENTIAL" ]
+    "Format": {
+      "enum": [
+        "FIXED",
+        "VARIABLE",
+        "LINE_SEQUENTIAL"
+      ],
+      "type": "string"
     },
-    "Input" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "File",
-        "properties" : {
-          "File" : {
-            "$ref" : "#/definitions/InputFile"
-          }
-        },
-        "required" : [ "File" ],
-        "additionalProperties" : false
-      } ]
+    "Input": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "File": {
+              "$ref": "#/definitions/InputFile"
+            }
+          },
+          "required": [
+            "File"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "InputFile" : {
-      "type" : "object",
-      "properties" : {
-        "SourceLocation" : {
-          "type" : "string",
-          "pattern" : "^\\S{1,1000}$"
+    "InputFile": {
+      "additionalProperties": false,
+      "properties": {
+        "FileMetadata": {
+          "$ref": "#/definitions/FileMetadata"
         },
-        "TargetLocation" : {
-          "type" : "string",
-          "pattern" : "^\\S{1,1000}$"
+        "SourceLocation": {
+          "pattern": "^\\S{1,1000}$",
+          "type": "string"
         },
-        "FileMetadata" : {
-          "$ref" : "#/definitions/FileMetadata"
+        "TargetLocation": {
+          "pattern": "^\\S{1,1000}$",
+          "type": "string"
         }
       },
-      "required" : [ "FileMetadata", "SourceLocation", "TargetLocation" ],
-      "additionalProperties" : false
+      "required": [
+        "FileMetadata",
+        "SourceLocation",
+        "TargetLocation"
+      ],
+      "type": "object"
     },
-    "M2ManagedActionProperties" : {
-      "type" : "object",
-      "properties" : {
-        "ForceStop" : {
-          "type" : "boolean"
+    "M2ManagedActionProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "ForceStop": {
+          "type": "boolean"
         },
-        "ImportDataSetLocation" : {
-          "type" : "string",
-          "pattern" : "^\\S{1,1000}$"
+        "ImportDataSetLocation": {
+          "pattern": "^\\S{1,1000}$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "M2ManagedActionType" : {
-      "type" : "string",
-      "enum" : [ "Configure", "Deconfigure" ]
+    "M2ManagedActionType": {
+      "enum": [
+        "Configure",
+        "Deconfigure"
+      ],
+      "type": "string"
     },
-    "M2ManagedApplicationAction" : {
-      "type" : "object",
-      "properties" : {
-        "Resource" : {
-          "type" : "string",
-          "pattern" : "^\\S{1,1000}$"
+    "M2ManagedApplicationAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ActionType": {
+          "$ref": "#/definitions/M2ManagedActionType"
         },
-        "ActionType" : {
-          "$ref" : "#/definitions/M2ManagedActionType"
+        "Properties": {
+          "$ref": "#/definitions/M2ManagedActionProperties"
         },
-        "Properties" : {
-          "$ref" : "#/definitions/M2ManagedActionProperties"
+        "Resource": {
+          "pattern": "^\\S{1,1000}$",
+          "type": "string"
         }
       },
-      "required" : [ "ActionType", "Resource" ],
-      "additionalProperties" : false
+      "required": [
+        "ActionType",
+        "Resource"
+      ],
+      "type": "object"
     },
-    "M2NonManagedActionType" : {
-      "type" : "string",
-      "enum" : [ "Configure", "Deconfigure" ]
+    "M2NonManagedActionType": {
+      "enum": [
+        "Configure",
+        "Deconfigure"
+      ],
+      "type": "string"
     },
-    "M2NonManagedApplicationAction" : {
-      "type" : "object",
-      "properties" : {
-        "Resource" : {
-          "type" : "string",
-          "pattern" : "^\\S{1,1000}$"
+    "M2NonManagedApplicationAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ActionType": {
+          "$ref": "#/definitions/M2NonManagedActionType"
         },
-        "ActionType" : {
-          "$ref" : "#/definitions/M2NonManagedActionType"
+        "Resource": {
+          "pattern": "^\\S{1,1000}$",
+          "type": "string"
         }
       },
-      "required" : [ "ActionType", "Resource" ],
-      "additionalProperties" : false
+      "required": [
+        "ActionType",
+        "Resource"
+      ],
+      "type": "object"
     },
-    "MainframeAction" : {
-      "type" : "object",
-      "properties" : {
-        "Resource" : {
-          "type" : "string",
-          "pattern" : "^\\S{1,1000}$"
+    "MainframeAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ActionType": {
+          "$ref": "#/definitions/MainframeActionType"
         },
-        "ActionType" : {
-          "$ref" : "#/definitions/MainframeActionType"
+        "Properties": {
+          "$ref": "#/definitions/MainframeActionProperties"
         },
-        "Properties" : {
-          "$ref" : "#/definitions/MainframeActionProperties"
+        "Resource": {
+          "pattern": "^\\S{1,1000}$",
+          "type": "string"
         }
       },
-      "required" : [ "ActionType", "Resource" ],
-      "additionalProperties" : false
+      "required": [
+        "ActionType",
+        "Resource"
+      ],
+      "type": "object"
     },
-    "MainframeActionProperties" : {
-      "type" : "object",
-      "properties" : {
-        "DmsTaskArn" : {
-          "type" : "string",
-          "pattern" : "^\\S{1,1000}$"
+    "MainframeActionProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "DmsTaskArn": {
+          "pattern": "^\\S{1,1000}$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "MainframeActionType" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Batch",
-        "properties" : {
-          "Batch" : {
-            "$ref" : "#/definitions/Batch"
-          }
+    "MainframeActionType": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Batch": {
+              "$ref": "#/definitions/Batch"
+            }
+          },
+          "required": [
+            "Batch"
+          ],
+          "type": "object"
         },
-        "required" : [ "Batch" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Tn3270",
-        "properties" : {
-          "Tn3270" : {
-            "$ref" : "#/definitions/TN3270"
-          }
-        },
-        "required" : [ "Tn3270" ],
-        "additionalProperties" : false
-      } ]
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Tn3270": {
+              "$ref": "#/definitions/TN3270"
+            }
+          },
+          "required": [
+            "Tn3270"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "Output" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "File",
-        "properties" : {
-          "File" : {
-            "$ref" : "#/definitions/OutputFile"
-          }
-        },
-        "required" : [ "File" ],
-        "additionalProperties" : false
-      } ]
+    "Output": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "File": {
+              "$ref": "#/definitions/OutputFile"
+            }
+          },
+          "required": [
+            "File"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "OutputFile" : {
-      "type" : "object",
-      "properties" : {
-        "FileLocation" : {
-          "type" : "string",
-          "maxLength" : 1024,
-          "minLength" : 0
+    "OutputFile": {
+      "additionalProperties": false,
+      "properties": {
+        "FileLocation": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ResourceAction" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "M2ManagedApplicationAction",
-        "properties" : {
-          "M2ManagedApplicationAction" : {
-            "$ref" : "#/definitions/M2ManagedApplicationAction"
-          }
+    "ResourceAction": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "M2ManagedApplicationAction": {
+              "$ref": "#/definitions/M2ManagedApplicationAction"
+            }
+          },
+          "required": [
+            "M2ManagedApplicationAction"
+          ],
+          "type": "object"
         },
-        "required" : [ "M2ManagedApplicationAction" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "M2NonManagedApplicationAction",
-        "properties" : {
-          "M2NonManagedApplicationAction" : {
-            "$ref" : "#/definitions/M2NonManagedApplicationAction"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "M2NonManagedApplicationAction": {
+              "$ref": "#/definitions/M2NonManagedApplicationAction"
+            }
+          },
+          "required": [
+            "M2NonManagedApplicationAction"
+          ],
+          "type": "object"
         },
-        "required" : [ "M2NonManagedApplicationAction" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "CloudFormationAction",
-        "properties" : {
-          "CloudFormationAction" : {
-            "$ref" : "#/definitions/CloudFormationAction"
-          }
-        },
-        "required" : [ "CloudFormationAction" ],
-        "additionalProperties" : false
-      } ]
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CloudFormationAction": {
+              "$ref": "#/definitions/CloudFormationAction"
+            }
+          },
+          "required": [
+            "CloudFormationAction"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "Script" : {
-      "type" : "object",
-      "properties" : {
-        "ScriptLocation" : {
-          "type" : "string",
-          "maxLength" : 1024,
-          "minLength" : 0
+    "Script": {
+      "additionalProperties": false,
+      "properties": {
+        "ScriptLocation": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "type": "string"
         },
-        "Type" : {
-          "$ref" : "#/definitions/ScriptType"
+        "Type": {
+          "$ref": "#/definitions/ScriptType"
         }
       },
-      "required" : [ "ScriptLocation", "Type" ],
-      "additionalProperties" : false
+      "required": [
+        "ScriptLocation",
+        "Type"
+      ],
+      "type": "object"
     },
-    "ScriptType" : {
-      "type" : "string",
-      "enum" : [ "Selenium" ]
+    "ScriptType": {
+      "enum": [
+        "Selenium"
+      ],
+      "type": "string"
     },
-    "SourceDatabase" : {
-      "type" : "string",
-      "enum" : [ "z/OS-DB2" ]
+    "SourceDatabase": {
+      "enum": [
+        "z/OS-DB2"
+      ],
+      "type": "string"
     },
-    "SourceDatabaseMetadata" : {
-      "type" : "object",
-      "properties" : {
-        "Type" : {
-          "$ref" : "#/definitions/SourceDatabase"
+    "SourceDatabaseMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "CaptureTool": {
+          "$ref": "#/definitions/CaptureTool"
         },
-        "CaptureTool" : {
-          "$ref" : "#/definitions/CaptureTool"
+        "Type": {
+          "$ref": "#/definitions/SourceDatabase"
         }
       },
-      "required" : [ "CaptureTool", "Type" ],
-      "additionalProperties" : false
+      "required": [
+        "CaptureTool",
+        "Type"
+      ],
+      "type": "object"
     },
-    "Step" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "pattern" : "^[A-Za-z][A-Za-z0-9_\\-]{1,59}$"
+    "Step": {
+      "additionalProperties": false,
+      "properties": {
+        "Action": {
+          "$ref": "#/definitions/StepAction"
         },
-        "Description" : {
-          "type" : "string",
-          "maxLength" : 1000,
-          "minLength" : 0
+        "Description": {
+          "maxLength": 1000,
+          "minLength": 0,
+          "type": "string"
         },
-        "Action" : {
-          "$ref" : "#/definitions/StepAction"
+        "Name": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_\\-]{1,59}$",
+          "type": "string"
         }
       },
-      "required" : [ "Action", "Name" ],
-      "additionalProperties" : false
+      "required": [
+        "Action",
+        "Name"
+      ],
+      "type": "object"
     },
-    "StepAction" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "ResourceAction",
-        "properties" : {
-          "ResourceAction" : {
-            "$ref" : "#/definitions/ResourceAction"
-          }
+    "StepAction": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ResourceAction": {
+              "$ref": "#/definitions/ResourceAction"
+            }
+          },
+          "required": [
+            "ResourceAction"
+          ],
+          "type": "object"
         },
-        "required" : [ "ResourceAction" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "MainframeAction",
-        "properties" : {
-          "MainframeAction" : {
-            "$ref" : "#/definitions/MainframeAction"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "MainframeAction": {
+              "$ref": "#/definitions/MainframeAction"
+            }
+          },
+          "required": [
+            "MainframeAction"
+          ],
+          "type": "object"
         },
-        "required" : [ "MainframeAction" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "CompareAction",
-        "properties" : {
-          "CompareAction" : {
-            "$ref" : "#/definitions/CompareAction"
-          }
-        },
-        "required" : [ "CompareAction" ],
-        "additionalProperties" : false
-      } ]
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CompareAction": {
+              "$ref": "#/definitions/CompareAction"
+            }
+          },
+          "required": [
+            "CompareAction"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "TN3270" : {
-      "type" : "object",
-      "properties" : {
-        "Script" : {
-          "$ref" : "#/definitions/Script"
+    "TN3270": {
+      "additionalProperties": false,
+      "properties": {
+        "ExportDataSetNames": {
+          "items": {
+            "pattern": "^\\S{1,100}$",
+            "type": "string"
+          },
+          "type": "array"
         },
-        "ExportDataSetNames" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "pattern" : "^\\S{1,100}$"
-          }
+        "Script": {
+          "$ref": "#/definitions/Script"
         }
       },
-      "required" : [ "Script" ],
-      "additionalProperties" : false
+      "required": [
+        "Script"
+      ],
+      "type": "object"
     },
-    "TagMap" : {
-      "type" : "object",
-      "maxProperties" : 200,
-      "minProperties" : 0,
-      "patternProperties" : {
-        "^(?!aws:).+$" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+    "TagMap": {
+      "additionalProperties": false,
+      "maxProperties": 200,
+      "minProperties": 0,
+      "patternProperties": {
+        "^(?!aws:).+$": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TargetDatabase" : {
-      "type" : "string",
-      "enum" : [ "PostgreSQL" ]
+    "TargetDatabase": {
+      "enum": [
+        "PostgreSQL"
+      ],
+      "type": "string"
     },
-    "TargetDatabaseMetadata" : {
-      "type" : "object",
-      "properties" : {
-        "Type" : {
-          "$ref" : "#/definitions/TargetDatabase"
+    "TargetDatabaseMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "CaptureTool": {
+          "$ref": "#/definitions/CaptureTool"
         },
-        "CaptureTool" : {
-          "$ref" : "#/definitions/CaptureTool"
+        "Type": {
+          "$ref": "#/definitions/TargetDatabase"
         }
       },
-      "required" : [ "CaptureTool", "Type" ],
-      "additionalProperties" : false
+      "required": [
+        "CaptureTool",
+        "Type"
+      ],
+      "type": "object"
     },
-    "TestCaseLatestVersion" : {
-      "type" : "object",
-      "properties" : {
-        "Version" : {
-          "type" : "number"
+    "TestCaseLatestVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "Status": {
+          "$ref": "#/definitions/TestCaseLifecycle"
         },
-        "Status" : {
-          "$ref" : "#/definitions/TestCaseLifecycle"
+        "Version": {
+          "type": "number"
         }
       },
-      "required" : [ "Status", "Version" ],
-      "additionalProperties" : false
+      "required": [
+        "Status",
+        "Version"
+      ],
+      "type": "object"
     },
-    "TestCaseLifecycle" : {
-      "type" : "string",
-      "enum" : [ "Active", "Deleting" ]
+    "TestCaseLifecycle": {
+      "enum": [
+        "Active",
+        "Deleting"
+      ],
+      "type": "string"
     }
   },
-  "properties" : {
-    "CreationTime" : {
-      "type" : "string",
-      "format" : "date-time"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "apptest:CreateTestCase",
+        "apptest:GetTestCase",
+        "apptest:ListTagsForResource"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 1000,
-      "minLength" : 0
+    "delete": {
+      "permissions": [
+        "apptest:GetTestCase",
+        "apptest:ListTagsForResource",
+        "apptest:DeleteTestCase"
+      ]
     },
-    "LastUpdateTime" : {
-      "type" : "string",
-      "format" : "date-time"
+    "list": {
+      "permissions": [
+        "apptest:ListTestCases"
+      ]
     },
-    "LatestVersion" : {
-      "$ref" : "#/definitions/TestCaseLatestVersion"
+    "read": {
+      "permissions": [
+        "apptest:GetTestCase",
+        "apptest:ListTagsForResource"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "pattern" : "^[A-Za-z][A-Za-z0-9_\\-]{1,59}$"
+    "update": {
+      "permissions": [
+        "apptest:UpdateTestCase",
+        "apptest:GetTestCase",
+        "apptest:TagResource",
+        "apptest:UnTagResource",
+        "apptest:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/TestCaseId"
+  ],
+  "properties": {
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "Status" : {
-      "$ref" : "#/definitions/TestCaseLifecycle"
+    "Description": {
+      "maxLength": 1000,
+      "minLength": 0,
+      "type": "string"
     },
-    "Steps" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Step"
+    "LastUpdateTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "LatestVersion": {
+      "$ref": "#/definitions/TestCaseLatestVersion"
+    },
+    "Name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_\\-]{1,59}$",
+      "type": "string"
+    },
+    "Status": {
+      "$ref": "#/definitions/TestCaseLifecycle"
+    },
+    "Steps": {
+      "items": {
+        "$ref": "#/definitions/Step"
       },
-      "maxItems" : 20,
-      "minItems" : 1
+      "maxItems": 20,
+      "minItems": 1,
+      "type": "array"
     },
-    "Tags" : {
-      "$ref" : "#/definitions/TagMap"
+    "Tags": {
+      "$ref": "#/definitions/TagMap"
     },
-    "TestCaseArn" : {
-      "type" : "string",
-      "pattern" : "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+=,@.-]{0,1023}$"
+    "TestCaseArn": {
+      "pattern": "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+=,@.-]{0,1023}$",
+      "type": "string"
     },
-    "TestCaseId" : {
-      "type" : "string",
-      "pattern" : "^[A-Za-z0-9:/\\-]{1,100}$"
+    "TestCaseId": {
+      "pattern": "^[A-Za-z0-9:/\\-]{1,100}$",
+      "type": "string"
     },
-    "TestCaseVersion" : {
-      "type" : "number"
+    "TestCaseVersion": {
+      "type": "number"
     }
   },
-  "required" : [ "Name", "Steps" ],
-  "readOnlyProperties" : [ "/properties/CreationTime", "/properties/LastUpdateTime", "/properties/LatestVersion", "/properties/Status", "/properties/TestCaseArn", "/properties/TestCaseId", "/properties/TestCaseVersion" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "primaryIdentifier" : [ "/properties/TestCaseId" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "apptest:TagResource", "apptest:UntagResource", "apptest:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/CreationTime",
+    "/properties/LastUpdateTime",
+    "/properties/LatestVersion",
+    "/properties/Status",
+    "/properties/TestCaseArn",
+    "/properties/TestCaseId",
+    "/properties/TestCaseVersion"
+  ],
+  "required": [
+    "Name",
+    "Steps"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "apptest:TagResource",
+      "apptest:UntagResource",
+      "apptest:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "apptest:CreateTestCase", "apptest:GetTestCase", "apptest:ListTagsForResource" ]
-    },
-    "read" : {
-      "permissions" : [ "apptest:GetTestCase", "apptest:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "apptest:UpdateTestCase", "apptest:GetTestCase", "apptest:TagResource", "apptest:UnTagResource", "apptest:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "apptest:GetTestCase", "apptest:ListTagsForResource", "apptest:DeleteTestCase" ]
-    },
-    "list" : {
-      "permissions" : [ "apptest:ListTestCases" ]
-    }
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::AppTest::TestCase"
 }

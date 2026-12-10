@@ -49,10 +49,8 @@ spec:
           spec:
             properties:
               destinationConfiguration:
-                description: Recording Destination Configuration.
                 properties:
                   s3:
-                    description: Recording S3 Destination Configuration.
                     properties:
                       bucketName:
                         maxLength: 63
@@ -86,7 +84,6 @@ spec:
                     resource is made'
                   rule: has(self.s3) == has(oldSelf.s3)
               name:
-                description: Recording Configuration Name.
                 maxLength: 128
                 minLength: 0
                 type: string
@@ -95,7 +92,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               recordingReconnectWindowSeconds:
-                description: Recording Reconnect Window Seconds. (0 means disabled)
                 maximum: 300
                 minimum: 0
                 type: integer
@@ -105,12 +101,8 @@ spec:
                     made'
                   rule: self == oldSelf
               renditionConfiguration:
-                description: Rendition Configuration describes which renditions should
-                  be recorded for a stream.
                 properties:
                   renditionSelection:
-                    description: Resolution Selection indicates which set of renditions
-                      are recorded for a stream.
                     enum:
                     - ALL
                     - NONE
@@ -122,8 +114,6 @@ spec:
                         the resource is made'
                       rule: self == oldSelf
                   renditions:
-                    description: Renditions indicates which renditions are recorded
-                      for a stream.
                     items:
                       enum:
                       - FULL_HD
@@ -154,25 +144,13 @@ spec:
                     resource is made'
                   rule: has(self.renditions) == has(oldSelf.renditions)
               tags:
-                description: A list of key-value pairs that contain metadata for the
-                  asset model.
                 items:
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -183,11 +161,8 @@ spec:
                 maxItems: 50
                 type: array
               thumbnailConfiguration:
-                description: Recording Thumbnail Configuration.
                 properties:
                   recordingMode:
-                    description: Thumbnail Recording Mode, which determines whether
-                      thumbnails are recorded at an interval or are disabled.
                     enum:
                     - INTERVAL
                     - DISABLED
@@ -198,8 +173,6 @@ spec:
                         the resource is made'
                       rule: self == oldSelf
                   resolution:
-                    description: Resolution indicates the desired resolution of recorded
-                      thumbnails.
                     enum:
                     - FULL_HD
                     - HD
@@ -212,8 +185,6 @@ spec:
                         is made'
                       rule: self == oldSelf
                   storage:
-                    description: Storage indicates the format in which thumbnails
-                      are recorded.
                     items:
                       enum:
                       - SEQUENTIAL
@@ -228,9 +199,6 @@ spec:
                         is made'
                       rule: self == oldSelf
                   targetIntervalSeconds:
-                    description: Target Interval Seconds defines the interval at which
-                      thumbnails are recorded. This field is required if RecordingMode
-                      is INTERVAL.
                     maximum: 60
                     minimum: 1
                     type: integer
@@ -298,8 +266,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Recording Configuration ARN is automatically generated
-                  on creation and assigned as the unique identifier.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -353,7 +319,6 @@ spec:
                   type: object
                 type: array
               state:
-                description: Recording Configuration State.
                 type: string
             type: object
         required:

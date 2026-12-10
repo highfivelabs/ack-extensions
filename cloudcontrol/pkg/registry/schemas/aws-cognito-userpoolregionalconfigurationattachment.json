@@ -1,229 +1,297 @@
 {
-  "typeName" : "AWS::Cognito::UserPoolRegionalConfigurationAttachment",
-  "description" : "Resource Type definition for AWS::Cognito::UserPoolRegionalConfigurationAttachment",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "EmailConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "ReplyToEmailAddress" : {
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/UserPoolId"
+  ],
+  "definitions": {
+    "CustomEmailSender": {
+      "additionalProperties": false,
+      "properties": {
+        "LambdaArn": {
+          "type": "string"
         },
-        "SourceArn" : {
-          "type" : "string"
-        },
-        "From" : {
-          "type" : "string"
-        },
-        "ConfigurationSet" : {
-          "type" : "string"
-        },
-        "EmailSendingAccount" : {
-          "type" : "string"
+        "LambdaVersion": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CustomEmailSender" : {
-      "type" : "object",
-      "properties" : {
-        "LambdaVersion" : {
-          "type" : "string"
+    "CustomSMSSender": {
+      "additionalProperties": false,
+      "properties": {
+        "LambdaArn": {
+          "type": "string"
         },
-        "LambdaArn" : {
-          "type" : "string"
+        "LambdaVersion": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CustomSMSSender" : {
-      "type" : "object",
-      "properties" : {
-        "LambdaVersion" : {
-          "type" : "string"
+    "EmailConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ConfigurationSet": {
+          "type": "string"
         },
-        "LambdaArn" : {
-          "type" : "string"
+        "EmailSendingAccount": {
+          "type": "string"
+        },
+        "From": {
+          "type": "string"
+        },
+        "ReplyToEmailAddress": {
+          "type": "string"
+        },
+        "SourceArn": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "PreTokenGenerationConfig" : {
-      "type" : "object",
-      "properties" : {
-        "LambdaVersion" : {
-          "type" : "string"
+    "EumsSmsConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "CallerArn": {
+          "type": "string"
         },
-        "LambdaArn" : {
-          "type" : "string"
+        "ConfigurationSetName": {
+          "type": "string"
+        },
+        "ExternalId": {
+          "type": "string"
+        },
+        "InEntityId": {
+          "type": "string"
+        },
+        "InTemplateId": {
+          "type": "string"
+        },
+        "OriginationIdentity": {
+          "type": "string"
+        },
+        "Region": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "CallerArn"
+      ],
+      "type": "object"
     },
-    "InboundFederation" : {
-      "type" : "object",
-      "properties" : {
-        "LambdaVersion" : {
-          "type" : "string"
+    "InboundFederation": {
+      "additionalProperties": false,
+      "properties": {
+        "LambdaArn": {
+          "type": "string"
         },
-        "LambdaArn" : {
-          "type" : "string"
+        "LambdaVersion": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "LambdaConfig" : {
-      "type" : "object",
-      "properties" : {
-        "CreateAuthChallenge" : {
-          "type" : "string"
+    "LambdaConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "CreateAuthChallenge": {
+          "type": "string"
         },
-        "CustomMessage" : {
-          "type" : "string"
+        "CustomEmailSender": {
+          "$ref": "#/definitions/CustomEmailSender"
         },
-        "DefineAuthChallenge" : {
-          "type" : "string"
+        "CustomMessage": {
+          "type": "string"
         },
-        "PostAuthentication" : {
-          "type" : "string"
+        "CustomSMSSender": {
+          "$ref": "#/definitions/CustomSMSSender"
         },
-        "PostConfirmation" : {
-          "type" : "string"
+        "DefineAuthChallenge": {
+          "type": "string"
         },
-        "PreAuthentication" : {
-          "type" : "string"
+        "InboundFederation": {
+          "$ref": "#/definitions/InboundFederation"
         },
-        "PreSignUp" : {
-          "type" : "string"
+        "KMSKeyID": {
+          "type": "string"
         },
-        "VerifyAuthChallengeResponse" : {
-          "type" : "string"
+        "PostAuthentication": {
+          "type": "string"
         },
-        "UserMigration" : {
-          "type" : "string"
+        "PostConfirmation": {
+          "type": "string"
         },
-        "PreTokenGeneration" : {
-          "type" : "string"
+        "PreAuthentication": {
+          "type": "string"
         },
-        "CustomEmailSender" : {
-          "$ref" : "#/definitions/CustomEmailSender"
+        "PreSignUp": {
+          "type": "string"
         },
-        "CustomSMSSender" : {
-          "$ref" : "#/definitions/CustomSMSSender"
+        "PreTokenGeneration": {
+          "type": "string"
         },
-        "PreTokenGenerationConfig" : {
-          "$ref" : "#/definitions/PreTokenGenerationConfig"
+        "PreTokenGenerationConfig": {
+          "$ref": "#/definitions/PreTokenGenerationConfig"
         },
-        "InboundFederation" : {
-          "$ref" : "#/definitions/InboundFederation"
+        "UserMigration": {
+          "type": "string"
         },
-        "KMSKeyID" : {
-          "type" : "string"
+        "VerifyAuthChallengeResponse": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SmsConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "ExternalId" : {
-          "type" : "string"
+    "PreTokenGenerationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "LambdaArn": {
+          "type": "string"
         },
-        "SnsCallerArn" : {
-          "type" : "string"
-        },
-        "SnsRegion" : {
-          "type" : "string"
-        },
-        "EumsSms" : {
-          "$ref" : "#/definitions/EumsSmsConfiguration"
+        "LambdaVersion": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "EumsSmsConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "CallerArn" : {
-          "type" : "string"
+    "SmsConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EumsSms": {
+          "$ref": "#/definitions/EumsSmsConfiguration"
         },
-        "ExternalId" : {
-          "type" : "string"
+        "ExternalId": {
+          "type": "string"
         },
-        "OriginationIdentity" : {
-          "type" : "string"
+        "SnsCallerArn": {
+          "type": "string"
         },
-        "ConfigurationSetName" : {
-          "type" : "string"
-        },
-        "InEntityId" : {
-          "type" : "string"
-        },
-        "InTemplateId" : {
-          "type" : "string"
-        },
-        "Region" : {
-          "type" : "string"
+        "SnsRegion": {
+          "type": "string"
         }
       },
-      "required" : [ "CallerArn" ],
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "UserPoolId" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cognito-idp:DescribeUserPool",
+        "cognito-idp:ListTagsForResource",
+        "cognito-idp:ListUserPoolReplicas",
+        "cognito-idp:TagResource",
+        "cognito-idp:UntagResource",
+        "cognito-idp:UpdateUserPool",
+        "cognito-idp:UpdateUserPoolReplica",
+        "iam:PassRole",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:Decrypt",
+        "kms:Encrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ],
+      "timeoutInMinutes": 2
     },
-    "Status" : {
-      "type" : "string",
-      "description" : "The status of the replica. Set to ACTIVE or INACTIVE."
+    "delete": {
+      "permissions": [
+        "cognito-idp:DescribeUserPool",
+        "cognito-idp:ListTagsForResource",
+        "cognito-idp:ListUserPoolReplicas",
+        "cognito-idp:UntagResource",
+        "cognito-idp:UpdateUserPool",
+        "cognito-idp:UpdateUserPoolReplica",
+        "iam:PassRole",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:Decrypt",
+        "kms:Encrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ],
+      "timeoutInMinutes": 2
     },
-    "EmailConfiguration" : {
-      "$ref" : "#/definitions/EmailConfiguration"
+    "read": {
+      "permissions": [
+        "cognito-idp:DescribeUserPool",
+        "cognito-idp:ListTagsForResource",
+        "cognito-idp:ListUserPoolReplicas",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:Decrypt",
+        "kms:Encrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ]
     },
-    "LambdaConfig" : {
-      "$ref" : "#/definitions/LambdaConfig"
+    "update": {
+      "permissions": [
+        "cognito-idp:DescribeUserPool",
+        "cognito-idp:ListTagsForResource",
+        "cognito-idp:ListUserPoolReplicas",
+        "cognito-idp:TagResource",
+        "cognito-idp:UntagResource",
+        "cognito-idp:UpdateUserPool",
+        "cognito-idp:UpdateUserPoolReplica",
+        "iam:PassRole",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:Decrypt",
+        "kms:Encrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ],
+      "timeoutInMinutes": 2
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/UserPoolId"
+  ],
+  "properties": {
+    "EmailConfiguration": {
+      "$ref": "#/definitions/EmailConfiguration"
     },
-    "SmsConfiguration" : {
-      "$ref" : "#/definitions/SmsConfiguration"
+    "LambdaConfig": {
+      "$ref": "#/definitions/LambdaConfig"
     },
-    "UserPoolTags" : {
-      "type" : "object",
-      "patternProperties" : {
-        "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$" : {
-          "type" : "string"
+    "SmsConfiguration": {
+      "$ref": "#/definitions/SmsConfiguration"
+    },
+    "Status": {
+      "type": "string"
+    },
+    "UserPoolId": {
+      "type": "string"
+    },
+    "UserPoolTags": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/UserPoolTags",
-    "permissions" : [ "cognito-idp:ListTagsForResource", "cognito-idp:UntagResource", "cognito-idp:TagResource" ]
+  "required": [
+    "UserPoolId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "cognito-idp:ListTagsForResource",
+      "cognito-idp:UntagResource",
+      "cognito-idp:TagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/UserPoolTags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "additionalProperties" : false,
-  "required" : [ "UserPoolId" ],
-  "createOnlyProperties" : [ "/properties/UserPoolId" ],
-  "primaryIdentifier" : [ "/properties/UserPoolId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "cognito-idp:DescribeUserPool", "cognito-idp:ListTagsForResource", "cognito-idp:ListUserPoolReplicas", "cognito-idp:TagResource", "cognito-idp:UntagResource", "cognito-idp:UpdateUserPool", "cognito-idp:UpdateUserPoolReplica", "iam:PassRole", "kms:CreateGrant", "kms:DescribeKey", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo" ],
-      "timeoutInMinutes" : 2
-    },
-    "read" : {
-      "permissions" : [ "cognito-idp:DescribeUserPool", "cognito-idp:ListTagsForResource", "cognito-idp:ListUserPoolReplicas", "kms:CreateGrant", "kms:DescribeKey", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo" ]
-    },
-    "update" : {
-      "permissions" : [ "cognito-idp:DescribeUserPool", "cognito-idp:ListTagsForResource", "cognito-idp:ListUserPoolReplicas", "cognito-idp:TagResource", "cognito-idp:UntagResource", "cognito-idp:UpdateUserPool", "cognito-idp:UpdateUserPoolReplica", "iam:PassRole", "kms:CreateGrant", "kms:DescribeKey", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo" ],
-      "timeoutInMinutes" : 2
-    },
-    "delete" : {
-      "permissions" : [ "cognito-idp:DescribeUserPool", "cognito-idp:ListTagsForResource", "cognito-idp:ListUserPoolReplicas", "cognito-idp:UntagResource", "cognito-idp:UpdateUserPool", "cognito-idp:UpdateUserPoolReplica", "iam:PassRole", "kms:CreateGrant", "kms:DescribeKey", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo" ],
-      "timeoutInMinutes" : 2
-    }
-  }
+  "typeName": "AWS::Cognito::UserPoolRegionalConfigurationAttachment"
 }

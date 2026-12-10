@@ -90,17 +90,12 @@ spec:
                 type: array
               tags:
                 items:
-                  description: |-
-                    <p>The key or keys of the key-value pairs for the resource tag or tags assigned to the
-                                resource.</p>
                   properties:
                     key:
-                      description: <p>Tag key.</p>
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: <p>Tag value.</p>
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -144,7 +139,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: <p>The Amazon Resource Name (ARN) of the VPC connection.</p>
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -198,38 +192,27 @@ spec:
                   type: object
                 type: array
               createdTime:
-                description: <p>The time that the VPC connection was created.</p>
                 type: string
               lastUpdatedTime:
-                description: <p>The time that the VPC connection was last updated.</p>
                 type: string
               networkInterfaces:
-                description: <p>A list of network interfaces.</p>
                 items:
-                  description: <p>The structure that contains information about a
-                    network interface.</p>
                   properties:
                     availabilityZone:
-                      description: <p>The availability zone that the network interface
-                        resides in.</p>
                       type: string
                     errorMessage:
-                      description: <p>An error message.</p>
                       type: string
                     networkInterfaceId:
-                      description: <p>The network interface ID.</p>
                       type: string
                     status:
                       type: string
                     subnetId:
-                      description: <p>The subnet ID associated with the network interface.</p>
                       type: string
                   type: object
                 type: array
               status:
                 type: string
               vpcId:
-                description: <p>The Amazon EC2 VPC ID associated with the VPC connection.</p>
                 type: string
             type: object
         required:

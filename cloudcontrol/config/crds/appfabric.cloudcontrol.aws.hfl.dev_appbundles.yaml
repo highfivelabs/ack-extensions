@@ -48,9 +48,6 @@ spec:
           spec:
             properties:
               customerManagedKeyIdentifier:
-                description: The Amazon Resource Name (ARN) of the AWS Key Management
-                  Service (AWS KMS) key to use to encrypt the application data. If
-                  this is not specified, an AWS owned key is used for encryption.
                 maxLength: 1011
                 minLength: 1
                 type: string
@@ -60,17 +57,13 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: A map of the key-value pairs of the tag or tags to assign
-                  to the resource.
                 items:
                   properties:
                     key:
-                      description: Tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -104,7 +97,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the app bundle.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

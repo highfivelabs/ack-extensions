@@ -49,22 +49,16 @@ spec:
           spec:
             properties:
               caCertificatesBundleSource:
-                description: A CA certificates bundle source.
                 properties:
                   caCertificatesBundleS3Location:
-                    description: The CA certificates bundle location in Amazon S3.
                     properties:
                       bucket:
-                        description: The S3 bucket.
                         type: string
                       key:
-                        description: The location's key.
                         type: string
                       region:
-                        description: The location's Region.
                         type: string
                       version:
-                        description: The location's version.
                         type: string
                     required:
                     - bucket
@@ -75,29 +69,19 @@ spec:
                 - caCertificatesBundleS3Location
                 type: object
               name:
-                description: The trust store's name.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A complex type that contains zero or more ``Tag`` elements.
                 items:
-                  description: A complex type that contains ``Tag`` key and ``Tag``
-                    value.
                   properties:
                     key:
-                      description: |-
-                        A string that contains ``Tag`` key.
-                         The string length should be between 1 and 128 characters. Valid characters include ``a-z``, ``A-Z``, ``0-9``, space, and the special characters ``_ - . : / = + @``.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: |-
-                        A string that contains an optional ``Tag`` value.
-                         The string length should be between 0 and 256 characters. Valid characters include ``a-z``, ``A-Z``, ``0-9``, space, and the special characters ``_ - . : / = + @``.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -107,9 +91,6 @@ spec:
                   type: object
                 type: array
               useClientCertificateOCSPEndpoint:
-                description: A boolean. When true, performs real-time certificate
-                  revocation checks by querying the OCSP endpoint specified within
-                  the client certificate.
                 type: boolean
             required:
             - name

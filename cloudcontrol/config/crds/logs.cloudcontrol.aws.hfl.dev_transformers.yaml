@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               logGroupIdentifier:
-                description: Existing log group that you want to associate with this
-                  transformer.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -58,9 +56,7 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               transformerConfig:
-                description: List of processors in a transformer
                 items:
-                  description: Individual processor configuration
                   properties:
                     addKeys:
                       properties:

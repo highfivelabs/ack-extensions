@@ -51,12 +51,8 @@ spec:
               authorization:
                 properties:
                   cdnIdentifierSecret:
-                    description: The Amazon Resource Name (ARN) for the secret in
-                      AWS Secrets Manager that is used for CDN authorization.
                     type: string
                   secretsRoleArn:
-                    description: The Amazon Resource Name (ARN) for the IAM role that
-                      allows MediaPackage to communicate with AWS Secrets Manager.
                     type: string
                 required:
                 - cdnIdentifierSecret
@@ -65,15 +61,11 @@ spec:
               egressAccessLogs:
                 properties:
                   logGroupName:
-                    description: 'Sets a custom AWS CloudWatch log group name for
-                      egress logs. If a log group name isn''t specified, the default
-                      name is used: /aws/MediaPackage/VodEgressAccessLogs.'
                     maxLength: 512
                     minLength: 1
                     type: string
                 type: object
               id:
-                description: The ID of the PackagingGroup.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -82,7 +74,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A collection of tags associated with a resource
                 items:
                   properties:
                     key:
@@ -125,7 +116,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the PackagingGroup.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -179,7 +169,6 @@ spec:
                   type: object
                 type: array
               domainName:
-                description: The fully qualified domain name for Assets in the PackagingGroup.
                 type: string
             type: object
         required:

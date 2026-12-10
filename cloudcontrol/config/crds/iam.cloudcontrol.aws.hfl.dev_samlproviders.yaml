@@ -46,9 +46,8 @@ spec:
           spec:
             properties:
               addPrivateKey:
-                description: The private key from your external identity provider
-                  A reference to a key of a Kubernetes Secret holding this write-only
-                  value.
+                description: A reference to a key of a Kubernetes Secret holding this
+                  write-only value.
                 properties:
                   key:
                     description: The key in the Secret's data.
@@ -68,7 +67,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               assertionEncryptionMode:
-                description: The encryption setting for the SAML provider
                 enum:
                 - Allowed
                 - Required
@@ -83,16 +81,12 @@ spec:
                   rule: self == oldSelf
               privateKeyList:
                 items:
-                  description: The private key metadata for the SAML provider
                   properties:
                     keyId:
-                      description: The unique identifier for the SAML private key.
                       maxLength: 64
                       minLength: 22
                       type: string
                     timestamp:
-                      description: The date and time, in <a href=\"http://www.iso.org/iso/iso8601\">ISO
-                        8601 date-time </a> format, when the private key was uploaded.
                       type: string
                   required:
                   - keyId
@@ -101,7 +95,6 @@ spec:
                 maxItems: 2
                 type: array
               removePrivateKey:
-                description: The Key ID of the private key to remove
                 maxLength: 64
                 minLength: 22
                 type: string
@@ -115,23 +108,12 @@ spec:
                 type: string
               tags:
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -168,7 +150,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Amazon Resource Name (ARN) of the SAML provider
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -222,7 +203,6 @@ spec:
                   type: object
                 type: array
               samlProviderUUID:
-                description: The unique identifier assigned to the SAML provider
                 type: string
             type: object
         required:

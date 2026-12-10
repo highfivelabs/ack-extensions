@@ -48,17 +48,14 @@ spec:
           spec:
             properties:
               applicationId:
-                description: The application ID.
                 type: string
                 x-kubernetes-validations:
                 - message: 'applicationId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               applicationVersion:
-                description: The version number of the application to deploy
                 type: integer
               environmentId:
-                description: The environment ID.
                 type: string
                 x-kubernetes-validations:
                 - message: 'environmentId is create-only (CloudFormation createOnlyProperties):
@@ -144,10 +141,8 @@ spec:
                   type: object
                 type: array
               deploymentId:
-                description: The deployment ID.
                 type: string
               status:
-                description: The status of the deployment.
                 type: string
             type: object
         required:

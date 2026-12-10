@@ -1,105 +1,124 @@
 {
-  "typeName" : "AWS::IVS::PlaybackRestrictionPolicy",
-  "description" : "Resource Type definition for AWS::IVS::PlaybackRestrictionPolicy.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "description" : "Playback-restriction-policy identifier.",
-      "type" : "string",
-      "pattern" : "^arn:aws:ivs:[a-z0-9-]+:[0-9]+:playback-restriction-policy/[a-zA-Z0-9-]+$",
-      "minLength" : 1,
-      "maxLength" : 128
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ivs:CreatePlaybackRestrictionPolicy",
+        "ivs:TagResource"
+      ]
     },
-    "AllowedCountries" : {
-      "description" : "A list of country codes that control geoblocking restriction. Allowed values are the officially assigned ISO 3166-1 alpha-2 codes. Default: All countries (an empty array).",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
+    "delete": {
+      "permissions": [
+        "ivs:DeletePlaybackRestrictionPolicy",
+        "ivs:UntagResource"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "ivs:ListPlaybackRestrictionPolicies",
+        "ivs:ListTagsForResource"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "ivs:GetPlaybackRestrictionPolicy",
+        "ivs:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "ivs:GetPlaybackRestrictionPolicy",
+        "ivs:UpdatePlaybackRestrictionPolicy",
+        "ivs:ListTagsForResource",
+        "ivs:UntagResource",
+        "ivs:TagResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "AllowedCountries": {
+      "default": [],
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
       },
-      "default" : [ ]
+      "type": "array",
+      "uniqueItems": true
     },
-    "AllowedOrigins" : {
-      "description" : "A list of origin sites that control CORS restriction. Allowed values are the same as valid values of the Origin header defined at https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Origin",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
+    "AllowedOrigins": {
+      "default": [],
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
       },
-      "default" : [ ]
+      "type": "array"
     },
-    "EnableStrictOriginEnforcement" : {
-      "description" : "Whether channel playback is constrained by origin site.",
-      "default" : false,
-      "type" : "boolean"
+    "Arn": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^arn:aws:ivs:[a-z0-9-]+:[0-9]+:playback-restriction-policy/[a-zA-Z0-9-]+$",
+      "type": "string"
     },
-    "Name" : {
-      "description" : "Playback-restriction-policy name.",
-      "type" : "string",
-      "maxLength" : 128,
-      "minLength" : 0,
-      "pattern" : "^[a-zA-Z0-9-_]*$"
+    "EnableStrictOriginEnforcement": {
+      "default": false,
+      "type": "boolean"
     },
-    "Tags" : {
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "maxItems" : 50,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "Name": {
+      "maxLength": 128,
+      "minLength": 0,
+      "pattern": "^[a-zA-Z0-9-_]*$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ivs:TagResource", "ivs:UntagResource", "ivs:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ivs:TagResource",
+      "ivs:UntagResource",
+      "ivs:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ivs:CreatePlaybackRestrictionPolicy", "ivs:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "ivs:GetPlaybackRestrictionPolicy", "ivs:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "ivs:GetPlaybackRestrictionPolicy", "ivs:UpdatePlaybackRestrictionPolicy", "ivs:ListTagsForResource", "ivs:UntagResource", "ivs:TagResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "ivs:DeletePlaybackRestrictionPolicy", "ivs:UntagResource" ]
-    },
-    "list" : {
-      "permissions" : [ "ivs:ListPlaybackRestrictionPolicies", "ivs:ListTagsForResource" ]
-    }
-  }
+  "typeName": "AWS::IVS::PlaybackRestrictionPolicy"
 }

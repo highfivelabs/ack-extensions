@@ -73,7 +73,6 @@ spec:
               globalParameters:
                 additionalProperties:
                   type: string
-                description: Region-agnostic environment blueprint parameters.
                 type: object
               manageAccessRoleArn:
                 type: string

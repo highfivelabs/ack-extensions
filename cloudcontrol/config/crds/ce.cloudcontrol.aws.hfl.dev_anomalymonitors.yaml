@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               monitorDimension:
-                description: The dimensions to evaluate
                 enum:
                 - SERVICE
                 - LINKED_ACCOUNT
@@ -61,7 +60,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               monitorName:
-                description: The name of the monitor.
                 maxLength: 1024
                 minLength: 0
                 type: string
@@ -81,17 +79,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               resourceTags:
-                description: Tags to assign to monitor.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name for the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -191,19 +185,14 @@ spec:
                   type: object
                 type: array
               creationDate:
-                description: The date when the monitor was created.
                 type: string
               dimensionalValueCount:
-                description: The value for evaluated dimensions.
                 type: integer
               lastEvaluatedDate:
-                description: The date when the monitor last evaluated for anomalies.
                 type: string
               lastUpdatedDate:
-                description: The date when the monitor was last updated.
                 type: string
               monitorArn:
-                description: Monitor ARN
                 type: string
             type: object
         required:

@@ -17,7 +17,6 @@ spec:
   - name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: Connection is the Schema for the Connections API
         properties:
           apiVersion:
             description: |-
@@ -37,20 +36,10 @@ spec:
           metadata:
             type: object
           spec:
-            description: |-
-              ConnectionSpec defines the desired state of Connection.
-
-              Contains information about a connection.
             properties:
               authParameters:
-                description: |-
-                  The authorization parameters to use to authorize with the endpoint.
-
-                  You must include only authorization parameters for the AuthorizationType
-                  you specify.
                 properties:
                   apiKeyAuthParameters:
-                    description: The API key authorization parameters for the connection.
                     properties:
                       apiKeyName:
                         type: string
@@ -76,8 +65,6 @@ spec:
                         x-kubernetes-map-type: atomic
                     type: object
                   basicAuthParameters:
-                    description: Contains the Basic authorization parameters to use
-                      for the connection.
                     properties:
                       password:
                         description: |-
@@ -103,26 +90,17 @@ spec:
                         type: string
                     type: object
                   connectivityParameters:
-                    description: The parameters for EventBridge to use when invoking
-                      the resource endpoint.
                     properties:
                       resourceParameters:
-                        description: |-
-                          The Amazon Resource Name (ARN) of the resource configuration for the resource
-                          endpoint.
                         properties:
                           resourceConfigurationARN:
                             type: string
                         type: object
                     type: object
                   invocationHTTPParameters:
-                    description: Any additional parameters for the connection.
                     properties:
                       bodyParameters:
                         items:
-                          description: |-
-                            Additional parameter included in the body. You can include up to 100 additional
-                            body parameters per request. An event payload cannot exceed 64 KB.
                           properties:
                             isValueSecret:
                               type: boolean
@@ -134,9 +112,6 @@ spec:
                         type: array
                       headerParameters:
                         items:
-                          description: |-
-                            Additional parameter included in the header. You can include up to 100 additional
-                            header parameters per request. An event payload cannot exceed 64 KB.
                           properties:
                             isValueSecret:
                               type: boolean
@@ -148,10 +123,6 @@ spec:
                         type: array
                       queryStringParameters:
                         items:
-                          description: |-
-                            Any additional query string parameter for the connection. You can include
-                            up to 100 additional query string parameters per request. Each additional
-                            parameter counts towards the event payload size, which cannot exceed 64 KB.
                           properties:
                             isValueSecret:
                               type: boolean
@@ -163,14 +134,10 @@ spec:
                         type: array
                     type: object
                   oAuthParameters:
-                    description: Contains the OAuth authorization parameters to use
-                      for the connection.
                     properties:
                       authorizationEndpoint:
                         type: string
                       clientParameters:
-                        description: The Basic authorization parameters to use for
-                          the connection.
                         properties:
                           clientID:
                             type: string
@@ -198,13 +165,9 @@ spec:
                       httpMethod:
                         type: string
                       oAuthHTTPParameters:
-                        description: Any additional parameters for the connection.
                         properties:
                           bodyParameters:
                             items:
-                              description: |-
-                                Additional parameter included in the body. You can include up to 100 additional
-                                body parameters per request. An event payload cannot exceed 64 KB.
                               properties:
                                 isValueSecret:
                                   type: boolean
@@ -216,9 +179,6 @@ spec:
                             type: array
                           headerParameters:
                             items:
-                              description: |-
-                                Additional parameter included in the header. You can include up to 100 additional
-                                header parameters per request. An event payload cannot exceed 64 KB.
                               properties:
                                 isValueSecret:
                                   type: boolean
@@ -230,10 +190,6 @@ spec:
                             type: array
                           queryStringParameters:
                             items:
-                              description: |-
-                                Any additional query string parameter for the connection. You can include
-                                up to 100 additional query string parameters per request. Each additional
-                                parameter counts towards the event payload size, which cannot exceed 64 KB.
                               properties:
                                 isValueSecret:
                                   type: boolean
@@ -247,39 +203,18 @@ spec:
                     type: object
                 type: object
               authorizationType:
-                description: |-
-                  The type of authorization to use for the connection.
-
-                  OAUTH tokens are refreshed when a 401 or 407 response is returned.
                 type: string
               description:
-                description: |-
-                  A description for the connection to create.
-
-                  Regex Pattern: `.*`
                 type: string
               invocationConnectivityParameters:
-                description: |-
-                  For connections to private resource endpoints, the parameters to use for
-                  invoking the resource endpoint.
-
-                  For more information, see Connecting to private resources (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-target-connection-private.html)
-                  in the Amazon EventBridge User Guide .
                 properties:
                   resourceParameters:
-                    description: |-
-                      The Amazon Resource Name (ARN) of the resource configuration for the resource
-                      endpoint.
                     properties:
                       resourceConfigurationARN:
                         type: string
                     type: object
                 type: object
               name:
-                description: |-
-                  The name for the connection to create.
-
-                  Regex Pattern: `^[\.\-_A-Za-z0-9]+$`
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -290,13 +225,13 @@ spec:
             - name
             type: object
           status:
-            description: ConnectionStatus defines the observed state of Connection
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -326,11 +261,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service
@@ -361,15 +291,11 @@ spec:
                   type: object
                 type: array
               connectionState:
-                description: The state of the connection that was created by the request.
                 type: string
               creationTime:
-                description: A time stamp for the time that the connection was created.
                 format: date-time
                 type: string
               lastModifiedTime:
-                description: A time stamp for the time that the connection was last
-                  updated.
                 format: date-time
                 type: string
             type: object

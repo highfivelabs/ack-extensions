@@ -49,69 +49,47 @@ spec:
           spec:
             properties:
               attachMissingPermission:
-                description: If set to true, the managed policies for SSM and CW will
-                  be attached to the instance roles if they are missing
                 type: boolean
               autoConfigurationEnabled:
-                description: If set to true, application will be configured with recommended
-                  monitoring configuration.
                 type: boolean
               componentMonitoringSettings:
-                description: The monitoring settings of the components.
                 items:
-                  description: The monitoring setting of the component.
                   properties:
                     componentARN:
-                      description: The ARN of the compnonent.
                       maxLength: 300
                       minLength: 20
                       type: string
                     componentConfigurationMode:
-                      description: The component monitoring configuration mode.
                       enum:
                       - DEFAULT
                       - DEFAULT_WITH_OVERWRITE
                       - CUSTOM
                       type: string
                     componentName:
-                      description: The name of the component.
                       maxLength: 128
                       minLength: 1
                       type: string
                     customComponentConfiguration:
-                      description: The configuration settings of the component.
                       properties:
                         configurationDetails:
-                          description: The configuration settings.
                           properties:
                             alarmMetrics:
-                              description: A list of metrics to monitor for the component.
                               items:
-                                description: A metric to be monitored for the component.
                                 properties:
                                   alarmMetricName:
-                                    description: The name of the metric to be monitored
-                                      for the component.
                                     type: string
                                 required:
                                 - alarmMetricName
                                 type: object
                               type: array
                             alarms:
-                              description: A list of alarms to monitor for the component.
                               items:
-                                description: A CloudWatch alarm to be monitored for
-                                  the component.
                                 properties:
                                   alarmName:
-                                    description: The name of the CloudWatch alarm
-                                      to be monitored for the component.
                                     maxLength: 255
                                     minLength: 1
                                     type: string
                                   severity:
-                                    description: Indicates the degree of outage when
-                                      the alarm goes off.
                                     enum:
                                     - HIGH
                                     - MEDIUM
@@ -122,34 +100,21 @@ spec:
                                 type: object
                               type: array
                             haClusterPrometheusExporter:
-                              description: The HA cluster Prometheus Exporter settings.
                               properties:
                                 prometheusPort:
-                                  description: Prometheus exporter port.
                                   type: string
                               type: object
                             hanaPrometheusExporter:
-                              description: The HANA DB Prometheus Exporter settings.
                               properties:
                                 agreeToInstallHANADBClient:
-                                  description: A flag which indicates agreeing to
-                                    install SAP HANA DB client.
                                   type: boolean
                                 hanaPort:
-                                  description: The HANA DB port.
                                   type: string
                                 hanaSecretName:
-                                  description: |-
-                                    The secret name which manages the HANA DB credentials e.g. {
-                                      "username": "<>",
-                                      "password": "<>"
-                                    }.
                                   type: string
                                 hanasid:
-                                  description: HANA DB SID.
                                   type: string
                                 prometheusPort:
-                                  description: Prometheus exporter port.
                                   type: string
                               required:
                               - agreeToInstallHANADBClient
@@ -158,49 +123,34 @@ spec:
                               - hanasid
                               type: object
                             jmxPrometheusExporter:
-                              description: The JMX Prometheus Exporter settings.
                               properties:
                                 hostPort:
-                                  description: Java agent host port
                                   type: string
                                 jmxurl:
-                                  description: JMX service URL.
                                   type: string
                                 prometheusPort:
-                                  description: Prometheus exporter port.
                                   type: string
                               type: object
                             logs:
-                              description: A list of logs to monitor for the component.
                               items:
-                                description: A log to be monitored for the component.
                                 properties:
                                   encoding:
-                                    description: The type of encoding of the logs
-                                      to be monitored.
                                     enum:
                                     - utf-8
                                     - utf-16
                                     - ascii
                                     type: string
                                   logGroupName:
-                                    description: The CloudWatch log group name to
-                                      be associated to the monitored log.
                                     maxLength: 512
                                     minLength: 1
                                     type: string
                                   logPath:
-                                    description: The path of the logs to be monitored.
                                     maxLength: 260
                                     minLength: 1
                                     type: string
                                   logType:
-                                    description: The log type decides the log patterns
-                                      against which Application Insights analyzes
-                                      the log.
                                     type: string
                                   patternSet:
-                                    description: The name of the log pattern set.
                                     maxLength: 30
                                     minLength: 1
                                     type: string
@@ -209,51 +159,34 @@ spec:
                                 type: object
                               type: array
                             netWeaverPrometheusExporter:
-                              description: The NetWeaver Prometheus Exporter Settings.
                               properties:
                                 instanceNumbers:
-                                  description: SAP instance numbers for ASCS, ERS,
-                                    and App Servers.
                                   items:
                                     maxLength: 2
                                     minLength: 1
                                     type: string
                                   type: array
                                 prometheusPort:
-                                  description: Prometheus exporter port.
                                   type: string
                                 sapsid:
-                                  description: SAP NetWeaver SID.
                                   type: string
                               required:
                               - instanceNumbers
                               - sapsid
                               type: object
                             processes:
-                              description: A list of processes to monitor for the
-                                component. Only Windows EC2 instances can have a processes
-                                section.
                               items:
-                                description: A process to be monitored for the component.
                                 properties:
                                   alarmMetrics:
-                                    description: A list of metrics to monitor for
-                                      the component.
                                     items:
-                                      description: A metric to be monitored for the
-                                        component.
                                       properties:
                                         alarmMetricName:
-                                          description: The name of the metric to be
-                                            monitored for the component.
                                           type: string
                                       required:
                                       - alarmMetricName
                                       type: object
                                     type: array
                                   processName:
-                                    description: The name of the process to be monitored
-                                      for the component.
                                     maxLength: 256
                                     minLength: 1
                                     type: string
@@ -263,29 +196,20 @@ spec:
                                 type: object
                               type: array
                             sqlServerPrometheusExporter:
-                              description: The SQL prometheus exporter settings.
                               properties:
                                 prometheusPort:
-                                  description: Prometheus exporter port.
                                   type: string
                                 sqlSecretName:
-                                  description: 'Secret name which managers SQL exporter
-                                    connection. e.g. {"data_source_name": "sqlserver://<USERNAME>:<PASSWORD>@localhost:1433"}'
                                   type: string
                               required:
                               - prometheusPort
                               - sqlSecretName
                               type: object
                             windowsEvents:
-                              description: A list of Windows Events to log.
                               items:
-                                description: A Windows Event to be monitored for the
-                                  component.
                                 properties:
                                   eventLevels:
-                                    description: The levels of event to log.
                                     items:
-                                      description: The level of event to log.
                                       enum:
                                       - INFORMATION
                                       - WARNING
@@ -296,18 +220,14 @@ spec:
                                     minItems: 1
                                     type: array
                                   eventName:
-                                    description: The type of Windows Events to log.
                                     maxLength: 260
                                     minLength: 1
                                     type: string
                                   logGroupName:
-                                    description: The CloudWatch log group name to
-                                      be associated to the monitored log.
                                     maxLength: 512
                                     minLength: 1
                                     type: string
                                   patternSet:
-                                    description: The name of the log pattern set.
                                     maxLength: 30
                                     minLength: 1
                                     type: string
@@ -319,63 +239,39 @@ spec:
                               type: array
                           type: object
                         subComponentTypeConfigurations:
-                          description: Sub component configurations of the component.
                           items:
-                            description: One type sub component configurations for
-                              the component.
                             properties:
                               subComponentConfigurationDetails:
-                                description: The configuration settings of sub components.
                                 properties:
                                   alarmMetrics:
-                                    description: A list of metrics to monitor for
-                                      the component.
                                     items:
-                                      description: A metric to be monitored for the
-                                        component.
                                       properties:
                                         alarmMetricName:
-                                          description: The name of the metric to be
-                                            monitored for the component.
                                           type: string
                                       required:
                                       - alarmMetricName
                                       type: object
                                     type: array
                                   logs:
-                                    description: A list of logs to monitor for the
-                                      component.
                                     items:
-                                      description: A log to be monitored for the component.
                                       properties:
                                         encoding:
-                                          description: The type of encoding of the
-                                            logs to be monitored.
                                           enum:
                                           - utf-8
                                           - utf-16
                                           - ascii
                                           type: string
                                         logGroupName:
-                                          description: The CloudWatch log group name
-                                            to be associated to the monitored log.
                                           maxLength: 512
                                           minLength: 1
                                           type: string
                                         logPath:
-                                          description: The path of the logs to be
-                                            monitored.
                                           maxLength: 260
                                           minLength: 1
                                           type: string
                                         logType:
-                                          description: The log type decides the log
-                                            patterns against which Application Insights
-                                            analyzes the log.
                                           type: string
                                         patternSet:
-                                          description: The name of the log pattern
-                                            set.
                                           maxLength: 30
                                           minLength: 1
                                           type: string
@@ -384,31 +280,18 @@ spec:
                                       type: object
                                     type: array
                                   processes:
-                                    description: A list of processes to monitor for
-                                      the component. Only Windows EC2 instances can
-                                      have a processes section.
                                     items:
-                                      description: A process to be monitored for the
-                                        component.
                                       properties:
                                         alarmMetrics:
-                                          description: A list of metrics to monitor
-                                            for the component.
                                           items:
-                                            description: A metric to be monitored
-                                              for the component.
                                             properties:
                                               alarmMetricName:
-                                                description: The name of the metric
-                                                  to be monitored for the component.
                                                 type: string
                                             required:
                                             - alarmMetricName
                                             type: object
                                           type: array
                                         processName:
-                                          description: The name of the process to
-                                            be monitored for the component.
                                           maxLength: 256
                                           minLength: 1
                                           type: string
@@ -418,15 +301,10 @@ spec:
                                       type: object
                                     type: array
                                   windowsEvents:
-                                    description: A list of Windows Events to log.
                                     items:
-                                      description: A Windows Event to be monitored
-                                        for the component.
                                       properties:
                                         eventLevels:
-                                          description: The levels of event to log.
                                           items:
-                                            description: The level of event to log.
                                             enum:
                                             - INFORMATION
                                             - WARNING
@@ -437,20 +315,14 @@ spec:
                                           minItems: 1
                                           type: array
                                         eventName:
-                                          description: The type of Windows Events
-                                            to log.
                                           maxLength: 260
                                           minLength: 1
                                           type: string
                                         logGroupName:
-                                          description: The CloudWatch log group name
-                                            to be associated to the monitored log.
                                           maxLength: 512
                                           minLength: 1
                                           type: string
                                         patternSet:
-                                          description: The name of the log pattern
-                                            set.
                                           maxLength: 30
                                           minLength: 1
                                           type: string
@@ -462,7 +334,6 @@ spec:
                                     type: array
                                 type: object
                               subComponentType:
-                                description: The sub component type.
                                 enum:
                                 - AWS::EC2::Instance
                                 - AWS::EC2::Volume
@@ -475,39 +346,26 @@ spec:
                           type: array
                       type: object
                     defaultOverwriteComponentConfiguration:
-                      description: The configuration settings of the component.
                       properties:
                         configurationDetails:
-                          description: The configuration settings.
                           properties:
                             alarmMetrics:
-                              description: A list of metrics to monitor for the component.
                               items:
-                                description: A metric to be monitored for the component.
                                 properties:
                                   alarmMetricName:
-                                    description: The name of the metric to be monitored
-                                      for the component.
                                     type: string
                                 required:
                                 - alarmMetricName
                                 type: object
                               type: array
                             alarms:
-                              description: A list of alarms to monitor for the component.
                               items:
-                                description: A CloudWatch alarm to be monitored for
-                                  the component.
                                 properties:
                                   alarmName:
-                                    description: The name of the CloudWatch alarm
-                                      to be monitored for the component.
                                     maxLength: 255
                                     minLength: 1
                                     type: string
                                   severity:
-                                    description: Indicates the degree of outage when
-                                      the alarm goes off.
                                     enum:
                                     - HIGH
                                     - MEDIUM
@@ -518,34 +376,21 @@ spec:
                                 type: object
                               type: array
                             haClusterPrometheusExporter:
-                              description: The HA cluster Prometheus Exporter settings.
                               properties:
                                 prometheusPort:
-                                  description: Prometheus exporter port.
                                   type: string
                               type: object
                             hanaPrometheusExporter:
-                              description: The HANA DB Prometheus Exporter settings.
                               properties:
                                 agreeToInstallHANADBClient:
-                                  description: A flag which indicates agreeing to
-                                    install SAP HANA DB client.
                                   type: boolean
                                 hanaPort:
-                                  description: The HANA DB port.
                                   type: string
                                 hanaSecretName:
-                                  description: |-
-                                    The secret name which manages the HANA DB credentials e.g. {
-                                      "username": "<>",
-                                      "password": "<>"
-                                    }.
                                   type: string
                                 hanasid:
-                                  description: HANA DB SID.
                                   type: string
                                 prometheusPort:
-                                  description: Prometheus exporter port.
                                   type: string
                               required:
                               - agreeToInstallHANADBClient
@@ -554,49 +399,34 @@ spec:
                               - hanasid
                               type: object
                             jmxPrometheusExporter:
-                              description: The JMX Prometheus Exporter settings.
                               properties:
                                 hostPort:
-                                  description: Java agent host port
                                   type: string
                                 jmxurl:
-                                  description: JMX service URL.
                                   type: string
                                 prometheusPort:
-                                  description: Prometheus exporter port.
                                   type: string
                               type: object
                             logs:
-                              description: A list of logs to monitor for the component.
                               items:
-                                description: A log to be monitored for the component.
                                 properties:
                                   encoding:
-                                    description: The type of encoding of the logs
-                                      to be monitored.
                                     enum:
                                     - utf-8
                                     - utf-16
                                     - ascii
                                     type: string
                                   logGroupName:
-                                    description: The CloudWatch log group name to
-                                      be associated to the monitored log.
                                     maxLength: 512
                                     minLength: 1
                                     type: string
                                   logPath:
-                                    description: The path of the logs to be monitored.
                                     maxLength: 260
                                     minLength: 1
                                     type: string
                                   logType:
-                                    description: The log type decides the log patterns
-                                      against which Application Insights analyzes
-                                      the log.
                                     type: string
                                   patternSet:
-                                    description: The name of the log pattern set.
                                     maxLength: 30
                                     minLength: 1
                                     type: string
@@ -605,51 +435,34 @@ spec:
                                 type: object
                               type: array
                             netWeaverPrometheusExporter:
-                              description: The NetWeaver Prometheus Exporter Settings.
                               properties:
                                 instanceNumbers:
-                                  description: SAP instance numbers for ASCS, ERS,
-                                    and App Servers.
                                   items:
                                     maxLength: 2
                                     minLength: 1
                                     type: string
                                   type: array
                                 prometheusPort:
-                                  description: Prometheus exporter port.
                                   type: string
                                 sapsid:
-                                  description: SAP NetWeaver SID.
                                   type: string
                               required:
                               - instanceNumbers
                               - sapsid
                               type: object
                             processes:
-                              description: A list of processes to monitor for the
-                                component. Only Windows EC2 instances can have a processes
-                                section.
                               items:
-                                description: A process to be monitored for the component.
                                 properties:
                                   alarmMetrics:
-                                    description: A list of metrics to monitor for
-                                      the component.
                                     items:
-                                      description: A metric to be monitored for the
-                                        component.
                                       properties:
                                         alarmMetricName:
-                                          description: The name of the metric to be
-                                            monitored for the component.
                                           type: string
                                       required:
                                       - alarmMetricName
                                       type: object
                                     type: array
                                   processName:
-                                    description: The name of the process to be monitored
-                                      for the component.
                                     maxLength: 256
                                     minLength: 1
                                     type: string
@@ -659,29 +472,20 @@ spec:
                                 type: object
                               type: array
                             sqlServerPrometheusExporter:
-                              description: The SQL prometheus exporter settings.
                               properties:
                                 prometheusPort:
-                                  description: Prometheus exporter port.
                                   type: string
                                 sqlSecretName:
-                                  description: 'Secret name which managers SQL exporter
-                                    connection. e.g. {"data_source_name": "sqlserver://<USERNAME>:<PASSWORD>@localhost:1433"}'
                                   type: string
                               required:
                               - prometheusPort
                               - sqlSecretName
                               type: object
                             windowsEvents:
-                              description: A list of Windows Events to log.
                               items:
-                                description: A Windows Event to be monitored for the
-                                  component.
                                 properties:
                                   eventLevels:
-                                    description: The levels of event to log.
                                     items:
-                                      description: The level of event to log.
                                       enum:
                                       - INFORMATION
                                       - WARNING
@@ -692,18 +496,14 @@ spec:
                                     minItems: 1
                                     type: array
                                   eventName:
-                                    description: The type of Windows Events to log.
                                     maxLength: 260
                                     minLength: 1
                                     type: string
                                   logGroupName:
-                                    description: The CloudWatch log group name to
-                                      be associated to the monitored log.
                                     maxLength: 512
                                     minLength: 1
                                     type: string
                                   patternSet:
-                                    description: The name of the log pattern set.
                                     maxLength: 30
                                     minLength: 1
                                     type: string
@@ -715,63 +515,39 @@ spec:
                               type: array
                           type: object
                         subComponentTypeConfigurations:
-                          description: Sub component configurations of the component.
                           items:
-                            description: One type sub component configurations for
-                              the component.
                             properties:
                               subComponentConfigurationDetails:
-                                description: The configuration settings of sub components.
                                 properties:
                                   alarmMetrics:
-                                    description: A list of metrics to monitor for
-                                      the component.
                                     items:
-                                      description: A metric to be monitored for the
-                                        component.
                                       properties:
                                         alarmMetricName:
-                                          description: The name of the metric to be
-                                            monitored for the component.
                                           type: string
                                       required:
                                       - alarmMetricName
                                       type: object
                                     type: array
                                   logs:
-                                    description: A list of logs to monitor for the
-                                      component.
                                     items:
-                                      description: A log to be monitored for the component.
                                       properties:
                                         encoding:
-                                          description: The type of encoding of the
-                                            logs to be monitored.
                                           enum:
                                           - utf-8
                                           - utf-16
                                           - ascii
                                           type: string
                                         logGroupName:
-                                          description: The CloudWatch log group name
-                                            to be associated to the monitored log.
                                           maxLength: 512
                                           minLength: 1
                                           type: string
                                         logPath:
-                                          description: The path of the logs to be
-                                            monitored.
                                           maxLength: 260
                                           minLength: 1
                                           type: string
                                         logType:
-                                          description: The log type decides the log
-                                            patterns against which Application Insights
-                                            analyzes the log.
                                           type: string
                                         patternSet:
-                                          description: The name of the log pattern
-                                            set.
                                           maxLength: 30
                                           minLength: 1
                                           type: string
@@ -780,31 +556,18 @@ spec:
                                       type: object
                                     type: array
                                   processes:
-                                    description: A list of processes to monitor for
-                                      the component. Only Windows EC2 instances can
-                                      have a processes section.
                                     items:
-                                      description: A process to be monitored for the
-                                        component.
                                       properties:
                                         alarmMetrics:
-                                          description: A list of metrics to monitor
-                                            for the component.
                                           items:
-                                            description: A metric to be monitored
-                                              for the component.
                                             properties:
                                               alarmMetricName:
-                                                description: The name of the metric
-                                                  to be monitored for the component.
                                                 type: string
                                             required:
                                             - alarmMetricName
                                             type: object
                                           type: array
                                         processName:
-                                          description: The name of the process to
-                                            be monitored for the component.
                                           maxLength: 256
                                           minLength: 1
                                           type: string
@@ -814,15 +577,10 @@ spec:
                                       type: object
                                     type: array
                                   windowsEvents:
-                                    description: A list of Windows Events to log.
                                     items:
-                                      description: A Windows Event to be monitored
-                                        for the component.
                                       properties:
                                         eventLevels:
-                                          description: The levels of event to log.
                                           items:
-                                            description: The level of event to log.
                                             enum:
                                             - INFORMATION
                                             - WARNING
@@ -833,20 +591,14 @@ spec:
                                           minItems: 1
                                           type: array
                                         eventName:
-                                          description: The type of Windows Events
-                                            to log.
                                           maxLength: 260
                                           minLength: 1
                                           type: string
                                         logGroupName:
-                                          description: The CloudWatch log group name
-                                            to be associated to the monitored log.
                                           maxLength: 512
                                           minLength: 1
                                           type: string
                                         patternSet:
-                                          description: The name of the log pattern
-                                            set.
                                           maxLength: 30
                                           minLength: 1
                                           type: string
@@ -858,7 +610,6 @@ spec:
                                     type: array
                                 type: object
                               subComponentType:
-                                description: The sub component type.
                                 enum:
                                 - AWS::EC2::Instance
                                 - AWS::EC2::Volume
@@ -871,7 +622,6 @@ spec:
                           type: array
                       type: object
                     tier:
-                      description: The tier of the application component.
                       type: string
                   required:
                   - componentConfigurationMode
@@ -880,17 +630,13 @@ spec:
                 minItems: 1
                 type: array
               customComponents:
-                description: The custom grouped components.
                 items:
-                  description: The custom grouped component.
                   properties:
                     componentName:
-                      description: The name of the component.
                       maxLength: 128
                       minLength: 1
                       type: string
                     resourceList:
-                      description: The list of resource ARNs that belong to the component.
                       items:
                         maxLength: 300
                         minLength: 20
@@ -904,11 +650,8 @@ spec:
                 minItems: 1
                 type: array
               cweMonitorEnabled:
-                description: Indicates whether Application Insights can listen to
-                  CloudWatch events for the application resources.
                 type: boolean
               groupingType:
-                description: The grouping type of the application
                 enum:
                 - ACCOUNT_BASED
                 type: string
@@ -917,27 +660,20 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               logPatternSets:
-                description: The log pattern sets.
                 items:
-                  description: The log pattern set.
                   properties:
                     logPatterns:
-                      description: The log patterns of a set.
                       items:
-                        description: The log pattern.
                         properties:
                           pattern:
-                            description: The log pattern.
                             maxLength: 50
                             minLength: 1
                             type: string
                           patternName:
-                            description: The name of the log pattern.
                             maxLength: 50
                             minLength: 1
                             type: string
                           rank:
-                            description: Rank of the log pattern.
                             type: integer
                         required:
                         - pattern
@@ -947,7 +683,6 @@ spec:
                       minItems: 1
                       type: array
                     patternSetName:
-                      description: The name of the log pattern set.
                       maxLength: 30
                       minLength: 1
                       type: string
@@ -958,17 +693,12 @@ spec:
                 minItems: 1
                 type: array
               opsCenterEnabled:
-                description: When set to true, creates opsItems for any problems detected
-                  on an application.
                 type: boolean
               opsItemSNSTopicArn:
-                description: The SNS topic provided to Application Insights that is
-                  associated to the created opsItem.
                 maxLength: 300
                 minLength: 20
                 type: string
               resourceGroupName:
-                description: The name of the resource group.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -977,31 +707,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               snsNotificationArn:
-                description: Application Insights sends notifications to this SNS
-                  topic whenever there is a problem update in the associated application.
                 maxLength: 300
                 minLength: 20
                 type: string
               tags:
-                description: The tags of Application Insights application.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 127 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 1 to 255 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -1038,7 +754,6 @@ spec:
                 - region
                 type: object
               applicationARN:
-                description: The ARN of the ApplicationInsights application.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

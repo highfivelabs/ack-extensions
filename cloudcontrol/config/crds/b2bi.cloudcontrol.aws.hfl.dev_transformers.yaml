@@ -868,8 +868,6 @@ spec:
                 - templateLanguage
                 type: object
               mappingTemplate:
-                description: 'This shape is deprecated: This is a legacy trait. Please
-                  use input-conversion or output-conversion.'
                 maxLength: 350000
                 minLength: 0
                 type: string
@@ -1318,8 +1316,6 @@ spec:
                 - toFormat
                 type: object
               sampleDocument:
-                description: 'This shape is deprecated: This is a legacy trait. Please
-                  use input-conversion or output-conversion.'
                 maxLength: 1024
                 minLength: 0
                 type: string

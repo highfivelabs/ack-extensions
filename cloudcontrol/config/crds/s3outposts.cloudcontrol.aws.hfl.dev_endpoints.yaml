@@ -48,10 +48,6 @@ spec:
           spec:
             properties:
               accessType:
-                description: The type of access for the on-premise network connectivity
-                  for the Outpost endpoint. To access endpoint from an on-premises
-                  network, you must specify the access type and provide the customer
-                  owned Ipv4 pool.
                 enum:
                 - CustomerOwnedIp
                 - Private
@@ -61,8 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               customerOwnedIpv4Pool:
-                description: The ID of the customer-owned IPv4 pool for the Endpoint.
-                  IP addresses will be allocated from this pool for the endpoint.
                 type: string
                 x-kubernetes-validations:
                 - message: 'customerOwnedIpv4Pool is create-only (CloudFormation createOnlyProperties):
@@ -71,23 +65,17 @@ spec:
               failedReason:
                 properties:
                   errorCode:
-                    description: The failure code, if any, for a create or delete
-                      endpoint operation.
                     type: string
                   message:
-                    description: Additional error details describing the endpoint
-                      failure and recommended action.
                     type: string
                 type: object
               outpostId:
-                description: The id of the customer outpost on which the bucket resides.
                 type: string
                 x-kubernetes-validations:
                 - message: 'outpostId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               securityGroupId:
-                description: The ID of the security group to use with the endpoint.
                 maxLength: 100
                 minLength: 1
                 type: string
@@ -96,8 +84,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               subnetId:
-                description: The ID of the subnet in the selected VPC. The subnet
-                  must belong to the Outpost.
                 maxLength: 100
                 minLength: 1
                 type: string
@@ -143,10 +129,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the endpoint.
                 type: string
               cidrBlock:
-                description: The VPC CIDR committed by this endpoint.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -200,16 +184,11 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The date value in ISO 8601 format. The timezone is always
-                  UTC. (YYYY-MM-DDThh:mm:ssZ)
                 type: string
               id:
-                description: The ID of the endpoint.
                 type: string
               networkInterfaces:
-                description: The network interfaces of the endpoint.
                 items:
-                  description: The container for the network interface.
                   properties:
                     networkInterfaceId:
                       type: string

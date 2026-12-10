@@ -48,29 +48,18 @@ spec:
           spec:
             properties:
               configuration:
-                description: The configuration for the gateway. Currently only supports
-                  hostSharedAlb.
                 properties:
                   hostSharedAlb:
-                    description: The host shared ALB configuration for the gateway.
                     properties:
                       accessLogs:
-                        description: The access log configuration for the gateway
-                          ALB. Access logging is enabled by the presence of a destination.
                         properties:
                           destination:
-                            description: The destination for gateway ALB access logs.
-                              Exactly one destination type must be specified.
                             properties:
                               s3:
-                                description: The S3 destination for gateway ALB access
-                                  logs.
                                 properties:
                                   bucket:
-                                    description: The S3 bucket for access logs.
                                     type: string
                                   prefix:
-                                    description: The S3 prefix for access logs.
                                     type: string
                                 required:
                                 - bucket
@@ -78,24 +67,18 @@ spec:
                             type: object
                         type: object
                       httpDesync:
-                        description: The HTTP desync mitigation mode for the ALB.
                         enum:
                         - monitor
                         - defensive
                         - strictest
                         type: string
                       maxAlbCount:
-                        description: The maximum number of ALBs to provision for the
-                          gateway.
                         type: integer
                       networkConfiguration:
-                        description: The network configuration for the gateway ALB.
                         properties:
                           inboundSecurityGroup:
-                            description: The inbound security group for the ALB.
                             type: string
                           ipAddressType:
-                            description: The IP address type for the ALB.
                             enum:
                             - ipv4
                             - dualstack
@@ -107,7 +90,6 @@ spec:
                                 it cannot change after the resource is made'
                               rule: self == oldSelf
                           subnets:
-                            description: The subnets for the ALB.
                             items:
                               type: string
                             minItems: 2
@@ -128,7 +110,6 @@ spec:
                             it cannot be added or removed after the resource is made'
                           rule: has(self.subnets) == has(oldSelf.subnets)
                       port:
-                        description: The port on which the ALB listens.
                         maximum: 65535
                         minimum: 1
                         type: integer
@@ -138,7 +119,6 @@ spec:
                             after the resource is made'
                           rule: self == oldSelf
                       protocol:
-                        description: The protocol for the ALB listener.
                         enum:
                         - HTTP
                         - HTTPS
@@ -149,7 +129,6 @@ spec:
                             after the resource is made'
                           rule: self == oldSelf
                       scheme:
-                        description: The scheme for the ALB.
                         enum:
                         - internet-facing
                         - internal
@@ -160,17 +139,12 @@ spec:
                             after the resource is made'
                           rule: self == oldSelf
                       testTrafficRules:
-                        description: The test traffic rules for the gateway ALB.
                         properties:
                           header:
-                            description: The header configuration for test traffic
-                              routing.
                             properties:
                               name:
-                                description: The name of the header.
                                 type: string
                               values:
-                                description: The values for the header.
                                 items:
                                   type: string
                                 type: array
@@ -180,8 +154,6 @@ spec:
                             type: object
                         type: object
                       webACLArn:
-                        description: The ARN of the WAFv2 web ACL to associate with
-                          the ALB.
                         type: string
                     type: object
                     x-kubernetes-validations:
@@ -201,11 +173,8 @@ spec:
                 - hostSharedAlb
                 type: object
               deletionProtection:
-                description: Whether deletion protection is enabled for the gateway.
                 type: boolean
               gatewayName:
-                description: The name of the gateway. Up to 255 letters (uppercase
-                  and lowercase), numbers, and hyphens are allowed.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -214,19 +183,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               infrastructureRoleArn:
-                description: The ARN of the IAM role that ECS uses to manage infrastructure
-                  for the gateway.
                 type: string
               propagateTags:
-                description: Specifies whether to propagate the tags from the gateway
-                  to other resources.
                 enum:
                 - NONE
                 - GATEWAY
                 type: string
               tags:
-                description: The metadata that you apply to the gateway to help you
-                  categorize and organize them.
                 items:
                   properties:
                     key:
@@ -253,7 +216,6 @@ spec:
           status:
             properties:
               accessType:
-                description: The access type for the gateway.
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and
@@ -270,7 +232,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the gateway.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -324,13 +285,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the gateway was created.
                 type: string
               status:
-                description: The status of the gateway.
                 type: string
               updatedAt:
-                description: The timestamp when the gateway was last updated.
                 type: string
             type: object
         required:

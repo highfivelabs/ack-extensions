@@ -49,19 +49,9 @@ spec:
           spec:
             properties:
               excludeFilters:
-                description: Removes metrics from the include set. Absent or empty
-                  means nothing is removed. Evaluated after IncludeFilters, so ExcludeFilters
-                  always wins.
                 items:
-                  description: Selects metrics within one namespace. The same shape
-                    serves both the include and the exclude direction. Namespaces
-                    are compared byte-for-byte and case-sensitively; no wildcards,
-                    prefixes or normalization.
                   properties:
                     metricNames:
-                      description: Absent or empty means every metric in this namespace,
-                        in whichever direction this selector appears. Present means
-                        only these metric names.
                       items:
                         maxLength: 255
                         minLength: 1
@@ -69,8 +59,6 @@ spec:
                       maxItems: 100
                       type: array
                     namespace:
-                      description: The CloudWatch namespace this selector applies
-                        to.
                       maxLength: 255
                       minLength: 1
                       type: string
@@ -80,21 +68,9 @@ spec:
                 maxItems: 100
                 type: array
               includeFilters:
-                description: Scopes enrichment to a subset of the account's telemetry.
-                  Absent or empty means all namespaces are in scope. Present means
-                  only these are. The service enforces a combined cap of 100 selectors
-                  across IncludeFilters and ExcludeFilters, and rejects more than
-                  one selector for the same namespace within a direction.
                 items:
-                  description: Selects metrics within one namespace. The same shape
-                    serves both the include and the exclude direction. Namespaces
-                    are compared byte-for-byte and case-sensitively; no wildcards,
-                    prefixes or normalization.
                   properties:
                     metricNames:
-                      description: Absent or empty means every metric in this namespace,
-                        in whichever direction this selector appears. Present means
-                        only these metric names.
                       items:
                         maxLength: 255
                         minLength: 1
@@ -102,8 +78,6 @@ spec:
                       maxItems: 100
                       type: array
                     namespace:
-                      description: The CloudWatch namespace this selector applies
-                        to.
                       maxLength: 255
                       minLength: 1
                       type: string
@@ -116,8 +90,6 @@ spec:
           status:
             properties:
               accountId:
-                description: The AWS account ID. This is the primary identifier for
-                  this singleton resource.
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and
@@ -185,7 +157,6 @@ spec:
                   type: object
                 type: array
               status:
-                description: Current status of OTel enrichment (RUNNING or STOPPED).
                 type: string
             type: object
         required:

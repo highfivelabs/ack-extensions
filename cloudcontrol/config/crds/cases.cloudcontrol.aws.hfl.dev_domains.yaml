@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               name:
-                description: The name for your Cases domain. It must be unique for
-                  your AWS account.
                 maxLength: 100
                 minLength: 1
                 type: string
@@ -58,24 +56,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags that you attach to this domain.
                 items:
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -159,17 +146,12 @@ spec:
                   type: object
                 type: array
               createdTime:
-                description: The time at which the domain was created.
                 type: string
               domainArn:
-                description: The Amazon Resource Name (ARN) for the Cases domain.
                 type: string
               domainId:
-                description: The unique identifier of the Cases domain.
                 type: string
               domainStatus:
-                description: The current status of the Cases domain. Indicates whether
-                  the domain is Active, CreationInProgress, or CreationFailed.
                 type: string
             type: object
         required:

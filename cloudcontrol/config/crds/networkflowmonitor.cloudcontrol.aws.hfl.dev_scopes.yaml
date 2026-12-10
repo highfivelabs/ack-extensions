@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               tags:
-                description: The tags for the scope.
                 items:
                   properties:
                     key:
@@ -67,24 +66,15 @@ spec:
                 maxItems: 200
                 type: array
               targets:
-                description: The targets for the scope.
                 items:
-                  description: A target resource in a scope, identified by a Region
-                    and target identifier.
                   properties:
                     region:
-                      description: The AWS Region for the target resource.
                       type: string
                     targetIdentifier:
-                      description: A target identifier is a pair of identifying information
-                        for a scope target.
                       properties:
                         targetId:
-                          description: A target ID is an internally-generated identifier
-                            for a target.
                           properties:
                             accountId:
-                              description: The account ID for the target.
                               maxLength: 12
                               minLength: 1
                               type: string
@@ -92,7 +82,6 @@ spec:
                           - accountId
                           type: object
                         targetType:
-                          description: The type of the target. Currently always ACCOUNT.
                           enum:
                           - ACCOUNT
                           type: string
@@ -186,13 +175,10 @@ spec:
                   type: object
                 type: array
               scopeArn:
-                description: The Amazon Resource Name (ARN) of the scope.
                 type: string
               scopeId:
-                description: The identifier for the scope.
                 type: string
               status:
-                description: The status of the scope.
                 type: string
             type: object
         required:

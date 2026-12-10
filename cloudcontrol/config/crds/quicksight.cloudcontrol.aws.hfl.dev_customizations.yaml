@@ -49,15 +49,8 @@ spec:
           spec:
             properties:
               defaultTheme:
-                description: The ARN of the theme applied by default in the QuickSight
-                  console for this namespace. May be an AWS-managed starter theme
-                  such as arn:{Partition}:quicksight::aws:theme/MIDNIGHT or a theme
-                  owned by this account.
                 type: string
               namespace:
-                description: 'The QuickSight namespace the customization applies to.
-                  One customization exists per (account, region, namespace), so this
-                  is create-only: changing it addresses a different resource.'
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -66,18 +59,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: 'Tags applied to the customization. QuickSight rejects
-                  any key prefixed aws: or quicksight:, so CloudFormation system tags
-                  are not propagated.'
                 items:
                   properties:
                     key:
-                      description: Tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Tag value.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -113,14 +101,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name of the namespace-scoped account
-                  customization, arn:{Partition}:quicksight:{Region}:{AccountId}:customization/namespace/{Namespace}.
-                  Returned by the service and used as the primary identifier.
                 type: string
               awsAccountId:
-                description: The AWS account that owns the customization. Supplied
-                  by CloudFormation from the invoking account rather than by the template,
-                  so it is read-only.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

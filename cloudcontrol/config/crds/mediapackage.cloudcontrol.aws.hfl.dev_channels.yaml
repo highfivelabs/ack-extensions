@@ -48,34 +48,22 @@ spec:
           spec:
             properties:
               description:
-                description: A short text description of the Channel.
                 type: string
               egressAccessLogs:
                 properties:
                   logGroupName:
-                    description: 'Sets a custom AWS CloudWatch log group name for
-                      access logs. If a log group name isn''t specified, the defaults
-                      are used: /aws/MediaPackage/EgressAccessLogs for egress access
-                      logs and /aws/MediaPackage/IngressAccessLogs for ingress access
-                      logs.'
                     maxLength: 256
                     minLength: 1
                     type: string
                 type: object
               hlsIngest:
-                description: An HTTP Live Streaming (HLS) ingest resource configuration.
                 properties:
                   ingestEndpoints:
-                    description: A list of endpoints to which the source stream should
-                      be sent.
                     items:
-                      description: An endpoint for ingesting source content for a
-                        Channel.
                       type: object
                     type: array
                 type: object
               id:
-                description: The ID of the Channel.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -86,17 +74,11 @@ spec:
               ingressAccessLogs:
                 properties:
                   logGroupName:
-                    description: 'Sets a custom AWS CloudWatch log group name for
-                      access logs. If a log group name isn''t specified, the defaults
-                      are used: /aws/MediaPackage/EgressAccessLogs for egress access
-                      logs and /aws/MediaPackage/IngressAccessLogs for ingress access
-                      logs.'
                     maxLength: 256
                     minLength: 1
                     type: string
                 type: object
               tags:
-                description: A collection of tags associated with a resource
                 items:
                   properties:
                     key:
@@ -139,7 +121,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) assigned to the Channel.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

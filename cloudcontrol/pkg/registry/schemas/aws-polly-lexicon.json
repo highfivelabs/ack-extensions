@@ -1,67 +1,89 @@
 {
-  "typeName" : "AWS::Polly::Lexicon",
-  "description" : "Resource Type definition for AWS::Polly::Lexicon. A pronunciation lexicon that stores custom pronunciations for speech synthesis.",
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the lexicon.",
-      "pattern" : "^arn:aws[a-zA-Z-]*:polly:[a-z0-9-]+:[0-9]{12}:lexicon/[0-9A-Za-z]{1,20}$"
+  "additionalIdentifiers": [
+    [
+      "/properties/Name"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "polly:PutLexicon",
+        "polly:GetLexicon"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the lexicon. Must be an alphanumeric string up to 20 characters long.",
-      "pattern" : "^[0-9A-Za-z]{1,20}$"
+    "delete": {
+      "permissions": [
+        "polly:DeleteLexicon",
+        "polly:GetLexicon"
+      ]
     },
-    "Content" : {
-      "type" : "string",
-      "description" : "The content of the PLS lexicon in string format."
+    "list": {
+      "permissions": [
+        "polly:ListLexicons"
+      ]
     },
-    "Alphabet" : {
-      "type" : "string",
-      "description" : "The phonetic alphabet used in the lexicon. Valid values are ipa and x-sampa."
+    "read": {
+      "permissions": [
+        "polly:GetLexicon"
+      ]
     },
-    "LanguageCode" : {
-      "type" : "string",
-      "description" : "The language code that the lexicon applies to."
-    },
-    "LastModified" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The date the lexicon was last modified (ISO 8601 timestamp)."
-    },
-    "LexemesCount" : {
-      "type" : "integer",
-      "description" : "The number of lexemes in the lexicon."
-    },
-    "Size" : {
-      "type" : "integer",
-      "description" : "The total size of the lexicon, in characters."
+    "update": {
+      "permissions": [
+        "polly:PutLexicon",
+        "polly:GetLexicon"
+      ]
     }
   },
-  "required" : [ "Name", "Content" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Alphabet", "/properties/LanguageCode", "/properties/LastModified", "/properties/LexemesCount", "/properties/Size" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/Name" ] ],
-  "tagging" : {
-    "taggable" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "polly:PutLexicon", "polly:GetLexicon" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Alphabet": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "polly:GetLexicon" ]
+    "Arn": {
+      "pattern": "^arn:aws[a-zA-Z-]*:polly:[a-z0-9-]+:[0-9]{12}:lexicon/[0-9A-Za-z]{1,20}$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "polly:PutLexicon", "polly:GetLexicon" ]
+    "Content": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "polly:DeleteLexicon", "polly:GetLexicon" ]
+    "LanguageCode": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "polly:ListLexicons" ]
+    "LastModified": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "LexemesCount": {
+      "type": "integer"
+    },
+    "Name": {
+      "pattern": "^[0-9A-Za-z]{1,20}$",
+      "type": "string"
+    },
+    "Size": {
+      "type": "integer"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Alphabet",
+    "/properties/LanguageCode",
+    "/properties/LastModified",
+    "/properties/LexemesCount",
+    "/properties/Size"
+  ],
+  "required": [
+    "Name",
+    "Content"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::Polly::Lexicon"
 }

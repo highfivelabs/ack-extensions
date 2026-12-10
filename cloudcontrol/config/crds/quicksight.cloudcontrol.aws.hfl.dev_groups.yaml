@@ -48,12 +48,10 @@ spec:
           spec:
             properties:
               description:
-                description: A description for the group.
                 maxLength: 512
                 minLength: 1
                 type: string
               groupName:
-                description: A name for the group.
                 minLength: 1
                 type: string
                 x-kubernetes-validations:
@@ -61,7 +59,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               namespace:
-                description: The namespace that you want the group to be a part of.
                 maxLength: 64
                 minLength: 0
                 type: string
@@ -97,7 +94,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) for the group.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -151,7 +147,6 @@ spec:
                   type: object
                 type: array
               principalId:
-                description: The principal ID of the group.
                 type: string
             type: object
         required:

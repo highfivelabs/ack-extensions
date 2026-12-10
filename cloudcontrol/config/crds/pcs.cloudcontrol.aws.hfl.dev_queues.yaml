@@ -48,47 +48,32 @@ spec:
           spec:
             properties:
               clusterId:
-                description: The ID of the cluster of the queue.
                 type: string
                 x-kubernetes-validations:
                 - message: 'clusterId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               computeNodeGroupConfigurations:
-                description: The list of compute node group configurations associated
-                  with the queue. Queues assign jobs to associated compute node groups.
                 items:
-                  description: The compute node group configuration for a queue.
                   properties:
                     computeNodeGroupId:
-                      description: The compute node group ID for the compute node
-                        group configuration.
                       type: string
                   type: object
                 type: array
               name:
-                description: The name that identifies the queue.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               slurmConfiguration:
-                description: The Slurm configuration for the queue.
                 properties:
                   slurmCustomSettings:
-                    description: Custom Slurm parameters that directly map to Slurm
-                      configuration settings.
                     items:
-                      description: Additional settings that directly map to Slurm
-                        settings.
                       properties:
                         parameterName:
-                          description: AWS PCS supports configuration of the Slurm
-                            parameters for queues:.
                           type: string
                         parameterValue:
-                          description: The value for the configured Slurm setting.
                           type: string
                       required:
                       - parameterName
@@ -99,9 +84,6 @@ spec:
               tags:
                 additionalProperties:
                   type: string
-                description: 1 or more tags added to the resource. Each tag consists
-                  of a tag key and tag value. The tag value is optional and can be
-                  an empty string.
                 type: object
             required:
             - clusterId
@@ -130,7 +112,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The unique Amazon Resource Name (ARN) of the queue.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -184,24 +165,17 @@ spec:
                   type: object
                 type: array
               errorInfo:
-                description: The list of errors that occurred during queue provisioning.
                 items:
-                  description: An error that occurred during resource provisioning.
                   properties:
                     code:
-                      description: The short-form error code.
                       type: string
                     message:
-                      description: The detailed error information.
                       type: string
                   type: object
                 type: array
               id:
-                description: The generated unique ID of the queue.
                 type: string
               status:
-                description: The provisioning status of the queue. The provisioning
-                  status doesn't indicate the overall health of the queue.
                 type: string
             type: object
         required:

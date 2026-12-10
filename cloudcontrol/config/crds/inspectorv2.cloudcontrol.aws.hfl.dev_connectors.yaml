@@ -49,12 +49,10 @@ spec:
           spec:
             properties:
               description:
-                description: Optional description of the connector.
                 maxLength: 200
                 minLength: 0
                 type: string
               name:
-                description: Display name for the connector.
                 maxLength: 50
                 minLength: 1
                 type: string
@@ -75,12 +73,8 @@ spec:
                   azure:
                     properties:
                       autoInstallVMScanner:
-                        description: Whether to automatically install the VM scanner.
-                          Defaults to true.
                         type: boolean
                       awsConfigConnectorArn:
-                        description: The ARN of the AWS Config connector used for
-                          Azure resource discovery.
                         maxLength: 512
                         minLength: 1
                         type: string
@@ -90,18 +84,13 @@ spec:
                             it cannot change after the resource is made'
                           rule: self == oldSelf
                       azureRegions:
-                        description: List of Azure regions to scan.
                         items:
                           type: string
                         minItems: 1
                         type: array
                       scopeConfiguration:
-                        description: Defines which resource types to scan and at what
-                          scope level.
                         properties:
                           containerImageScanning:
-                            description: Defines the scope of Azure resources to monitor
-                              for a specific resource type.
                             properties:
                               scopeType:
                                 enum:
@@ -109,8 +98,6 @@ spec:
                                 - SUBSCRIPTION
                                 type: string
                               scopeValues:
-                                description: List of subscription IDs. Empty for TENANT
-                                  scope.
                                 items:
                                   type: string
                                 maxItems: 100
@@ -119,8 +106,6 @@ spec:
                             - scopeType
                             type: object
                           serverlessScanning:
-                            description: Defines the scope of Azure resources to monitor
-                              for a specific resource type.
                             properties:
                               scopeType:
                                 enum:
@@ -128,8 +113,6 @@ spec:
                                 - SUBSCRIPTION
                                 type: string
                               scopeValues:
-                                description: List of subscription IDs. Empty for TENANT
-                                  scope.
                                 items:
                                   type: string
                                 maxItems: 100
@@ -138,8 +121,6 @@ spec:
                             - scopeType
                             type: object
                           vmScanning:
-                            description: Defines the scope of Azure resources to monitor
-                              for a specific resource type.
                             properties:
                               scopeType:
                                 enum:
@@ -147,8 +128,6 @@ spec:
                                 - SUBSCRIPTION
                                 type: string
                               scopeValues:
-                                description: List of subscription IDs. Empty for TENANT
-                                  scope.
                                 items:
                                   type: string
                                 maxItems: 100
@@ -171,7 +150,6 @@ spec:
                 - azure
                 type: object
               tags:
-                description: Tags to apply to the connector.
                 items:
                   properties:
                     key:
@@ -268,15 +246,12 @@ spec:
                   type: object
                 type: array
               connectorArn:
-                description: The Amazon Resource Name (ARN) of the connector.
                 type: string
               createdAt:
-                description: Timestamp when the connector was created.
                 type: string
               enablementStatus:
                 type: string
               enablementStatusReason:
-                description: Reason for the current enablement status, if applicable.
                 type: string
               health:
                 properties:
@@ -288,7 +263,6 @@ spec:
                     type: string
                 type: object
               lastUpdatedAt:
-                description: Timestamp when the connector was last updated.
                 type: string
             type: object
         required:

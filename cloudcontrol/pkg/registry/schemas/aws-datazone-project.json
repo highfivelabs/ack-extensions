@@ -1,321 +1,368 @@
 {
-  "typeName" : "AWS::DataZone::Project",
-  "description" : "Amazon DataZone projects are business use case–based groupings of people, assets (data), and tools used to simplify access to the AWS analytics.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-datazone",
-  "definitions" : {
-    "Member" : {
-      "type" : "object",
-      "description" : "The member of the project.",
-      "properties" : {
-        "UserIdentifier" : {
-          "type" : "string"
+  "additionalIdentifiers": [
+    [
+      "/properties/DomainIdentifier"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ProjectProfileId",
+    "/properties/DomainIdentifier",
+    "/properties/MembershipAssignments",
+    "/properties/ProjectCategory",
+    "/properties/ProjectExecutionRole"
+  ],
+  "definitions": {
+    "EnvironmentConfigurationUserParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "EnvironmentConfigurationName": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w -]+$",
+          "type": "string"
         },
-        "GroupIdentifier" : {
-          "type" : "string"
+        "EnvironmentId": {
+          "pattern": "^[a-zA-Z0-9_-]{1,36}$",
+          "type": "string"
+        },
+        "EnvironmentParameters": {
+          "items": {
+            "$ref": "#/definitions/EnvironmentParameter"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "UserDesignation" : {
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9_-]{1,36}$"
-    },
-    "ProjectMembershipAssignment" : {
-      "type" : "object",
-      "description" : "The project membership assignment.",
-      "properties" : {
-        "Member" : {
-          "$ref" : "#/definitions/Member"
+    "EnvironmentDeploymentDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "EnvironmentFailureReasons": {
+          "$ref": "#/definitions/EnvironmentFailureReasons"
         },
-        "Designation" : {
-          "$ref" : "#/definitions/UserDesignation"
+        "OverallDeploymentStatus": {
+          "$ref": "#/definitions/OverallDeploymentStatus"
         }
       },
-      "required" : [ "Member", "Designation" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "EnvironmentConfigurationUserParameter" : {
-      "type" : "object",
-      "properties" : {
-        "EnvironmentId" : {
-          "type" : "string",
-          "pattern" : "^[a-zA-Z0-9_-]{1,36}$"
+    "EnvironmentError": {
+      "additionalProperties": false,
+      "properties": {
+        "Code": {
+          "type": "string"
         },
-        "EnvironmentConfigurationName" : {
-          "type" : "string",
-          "maxLength" : 64,
-          "minLength" : 1,
-          "pattern" : "^[\\w -]+$"
-        },
-        "EnvironmentParameters" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/EnvironmentParameter"
-          }
+        "Message": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Message"
+      ],
+      "type": "object"
     },
-    "EnvironmentDeploymentDetails" : {
-      "type" : "object",
-      "properties" : {
-        "OverallDeploymentStatus" : {
-          "$ref" : "#/definitions/OverallDeploymentStatus"
+    "EnvironmentFailureReasons": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "items": {
+            "$ref": "#/definitions/EnvironmentError"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "EnvironmentParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "type": "string"
         },
-        "EnvironmentFailureReasons" : {
-          "$ref" : "#/definitions/EnvironmentFailureReasons"
+        "Value": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "EnvironmentError" : {
-      "type" : "object",
-      "properties" : {
-        "Code" : {
-          "type" : "string"
+    "EnvironmentResolvedAccount": {
+      "additionalProperties": false,
+      "properties": {
+        "AwsAccountId": {
+          "pattern": "^\\d{12}$",
+          "type": "string"
         },
-        "Message" : {
-          "type" : "string"
-        }
-      },
-      "required" : [ "Message" ],
-      "additionalProperties" : false
-    },
-    "EnvironmentFailureReasons" : {
-      "type" : "object",
-      "patternProperties" : {
-        ".+" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/EnvironmentError"
-          }
-        }
-      },
-      "additionalProperties" : false
-    },
-    "EnvironmentParameter" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string"
+        "RegionName": {
+          "pattern": "^[a-z]{2}-[a-z]{4,10}-\\d$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "SourceAccountPoolId": {
+          "pattern": "^[a-zA-Z0-9_-]{1,36}$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "AwsAccountId",
+        "RegionName",
+        "SourceAccountPoolId"
+      ],
+      "type": "object"
     },
-    "EnvironmentResolvedAccount" : {
-      "type" : "object",
-      "properties" : {
-        "AwsAccountId" : {
-          "type" : "string",
-          "pattern" : "^\\d{12}$"
+    "Member": {
+      "additionalProperties": false,
+      "properties": {
+        "GroupIdentifier": {
+          "type": "string"
         },
-        "RegionName" : {
-          "type" : "string",
-          "pattern" : "^[a-z]{2}-[a-z]{4,10}-\\d$"
+        "UserIdentifier": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "OverallDeploymentStatus": {
+      "enum": [
+        "PENDING_DEPLOYMENT",
+        "IN_PROGRESS",
+        "SUCCESSFUL",
+        "FAILED_VALIDATION",
+        "FAILED_DEPLOYMENT"
+      ],
+      "type": "string"
+    },
+    "ProjectDeletionError": {
+      "additionalProperties": false,
+      "properties": {
+        "Code": {
+          "type": "string"
         },
-        "SourceAccountPoolId" : {
-          "type" : "string",
-          "pattern" : "^[a-zA-Z0-9_-]{1,36}$"
+        "Message": {
+          "type": "string"
         }
       },
-      "required" : [ "AwsAccountId", "RegionName", "SourceAccountPoolId" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "OverallDeploymentStatus" : {
-      "type" : "string",
-      "enum" : [ "PENDING_DEPLOYMENT", "IN_PROGRESS", "SUCCESSFUL", "FAILED_VALIDATION", "FAILED_DEPLOYMENT" ]
-    },
-    "ProjectDeletionError" : {
-      "type" : "object",
-      "description" : "Error that occurred during project deletion",
-      "properties" : {
-        "Code" : {
-          "type" : "string",
-          "description" : "Project Deletion Error Code"
+    "ProjectMembershipAssignment": {
+      "additionalProperties": false,
+      "properties": {
+        "Designation": {
+          "$ref": "#/definitions/UserDesignation"
         },
-        "Message" : {
-          "type" : "string",
-          "description" : "Project Deletion Error Message"
+        "Member": {
+          "$ref": "#/definitions/Member"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Member",
+        "Designation"
+      ],
+      "type": "object"
     },
-    "ProjectStatus" : {
-      "type" : "string",
-      "enum" : [ "ACTIVE", "MOVING", "DELETING", "DELETE_FAILED", "UPDATING", "UPDATE_FAILED" ]
+    "ProjectStatus": {
+      "enum": [
+        "ACTIVE",
+        "MOVING",
+        "DELETING",
+        "DELETE_FAILED",
+        "UPDATING",
+        "UPDATE_FAILED"
+      ],
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "object",
-      "patternProperties" : {
-        "^[\\w \\.:/=+@-]+$" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "pattern" : "^[\\w \\.:/=+@-]*$"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "ResourceTag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "pattern" : "^[\\w \\.:/=+@-]+$",
-          "maxLength" : 128,
-          "minLength" : 1
+    "ResourceTag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[\\w \\.:/=+@-]+$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "pattern" : "^[\\w \\.:/=+@-]*$",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^[\\w \\.:/=+@-]*$",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "Tags": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[\\w \\.:/=+@-]+$": {
+          "maxLength": 256,
+          "pattern": "^[\\w \\.:/=+@-]*$",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UserDesignation": {
+      "pattern": "^[a-zA-Z0-9_-]{1,36}$",
+      "type": "string"
     }
   },
-  "properties" : {
-    "CreatedAt" : {
-      "description" : "The timestamp of when the project was created.",
-      "type" : "string",
-      "format" : "date-time"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "datazone:CreateProject",
+        "datazone:GetProject",
+        "iam:PassRole"
+      ]
     },
-    "CreatedBy" : {
-      "description" : "The Amazon DataZone user who created the project.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "datazone:DeleteProject",
+        "datazone:GetProject"
+      ]
     },
-    "Description" : {
-      "description" : "The description of the Amazon DataZone project.",
-      "type" : "string",
-      "maxLength" : 2048
-    },
-    "DomainId" : {
-      "description" : "The identifier of the Amazon DataZone domain in which the project was created.",
-      "type" : "string",
-      "pattern" : "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
-    },
-    "DomainIdentifier" : {
-      "description" : "The ID of the Amazon DataZone domain in which this project is created.",
-      "type" : "string",
-      "pattern" : "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
-    },
-    "DomainUnitId" : {
-      "description" : "The ID of the domain unit.",
-      "type" : "string",
-      "pattern" : "^[a-z0-9_\\-]+$"
-    },
-    "GlossaryTerms" : {
-      "description" : "The glossary terms that can be used in this Amazon DataZone project.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string",
-        "pattern" : "^[a-zA-Z0-9_-]{1,36}$"
-      },
-      "maxItems" : 20,
-      "minItems" : 0
-    },
-    "Id" : {
-      "description" : "The ID of the Amazon DataZone project.",
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9_-]{1,36}$"
-    },
-    "LastUpdatedAt" : {
-      "description" : "The timestamp of when the project was last updated.",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "Name" : {
-      "description" : "The name of the Amazon DataZone project.",
-      "type" : "string",
-      "maxLength" : 64,
-      "minLength" : 1,
-      "pattern" : "^[\\w -]+$"
-    },
-    "ProjectProfileId" : {
-      "description" : "The project profile ID.",
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9_-]{1,36}$"
-    },
-    "ProjectProfileVersion" : {
-      "description" : "The project profile version to which the project should be updated. You can only specify the following string for this parameter: latest.",
-      "type" : "string"
-    },
-    "ProjectStatus" : {
-      "description" : "The status of the project.",
-      "$ref" : "#/definitions/ProjectStatus"
-    },
-    "UserParameters" : {
-      "description" : "The user parameters of the project.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/EnvironmentConfigurationUserParameter"
-      }
-    },
-    "ResourceTags" : {
-      "description" : "The resource tags of the project.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ResourceTag"
-      }
-    },
-    "MembershipAssignments" : {
-      "description" : "The project membership assignments.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ProjectMembershipAssignment"
-      }
-    },
-    "ProjectCategory" : {
-      "description" : "The project category.",
-      "type" : "string"
-    },
-    "ProjectExecutionRole" : {
-      "description" : "The project execution role ARN.",
-      "type" : "string",
-      "pattern" : "^arn:aws[^:]*:iam::\\d{12}:role/[\\w+=,.@/-]+$"
-    }
-  },
-  "required" : [ "DomainIdentifier", "Name" ],
-  "readOnlyProperties" : [ "/properties/Id", "/properties/CreatedAt", "/properties/CreatedBy", "/properties/DomainId", "/properties/LastUpdatedAt", "/properties/ProjectStatus" ],
-  "writeOnlyProperties" : [ "/properties/DomainIdentifier", "/properties/ProjectProfileVersion", "/properties/ProjectProfileId", "/properties/UserParameters", "/properties/MembershipAssignments", "/properties/ProjectExecutionRole" ],
-  "primaryIdentifier" : [ "/properties/DomainId", "/properties/Id" ],
-  "createOnlyProperties" : [ "/properties/ProjectProfileId", "/properties/DomainIdentifier", "/properties/MembershipAssignments", "/properties/ProjectCategory", "/properties/ProjectExecutionRole" ],
-  "additionalIdentifiers" : [ [ "/properties/DomainIdentifier" ] ],
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "datazone:CreateProject", "datazone:GetProject", "iam:PassRole" ]
-    },
-    "read" : {
-      "permissions" : [ "datazone:GetProject" ]
-    },
-    "update" : {
-      "permissions" : [ "datazone:UpdateProject", "datazone:GetProject" ]
-    },
-    "delete" : {
-      "permissions" : [ "datazone:DeleteProject", "datazone:GetProject" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "DomainIdentifier" : {
-            "$ref" : "resource-schema.json#/properties/DomainIdentifier"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "DomainIdentifier": {
+            "$ref": "resource-schema.json#/properties/DomainIdentifier"
           }
         },
-        "required" : [ "DomainIdentifier" ]
+        "required": [
+          "DomainIdentifier"
+        ]
       },
-      "permissions" : [ "datazone:ListProjects" ]
+      "permissions": [
+        "datazone:ListProjects"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "datazone:GetProject"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "datazone:UpdateProject",
+        "datazone:GetProject"
+      ]
     }
   },
-  "additionalProperties" : false
+  "primaryIdentifier": [
+    "/properties/DomainId",
+    "/properties/Id"
+  ],
+  "properties": {
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "CreatedBy": {
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 2048,
+      "type": "string"
+    },
+    "DomainId": {
+      "pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$",
+      "type": "string"
+    },
+    "DomainIdentifier": {
+      "pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$",
+      "type": "string"
+    },
+    "DomainUnitId": {
+      "pattern": "^[a-z0-9_\\-]+$",
+      "type": "string"
+    },
+    "GlossaryTerms": {
+      "insertionOrder": false,
+      "items": {
+        "pattern": "^[a-zA-Z0-9_-]{1,36}$",
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 0,
+      "type": "array"
+    },
+    "Id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,36}$",
+      "type": "string"
+    },
+    "LastUpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "MembershipAssignments": {
+      "items": {
+        "$ref": "#/definitions/ProjectMembershipAssignment"
+      },
+      "type": "array"
+    },
+    "Name": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[\\w -]+$",
+      "type": "string"
+    },
+    "ProjectCategory": {
+      "type": "string"
+    },
+    "ProjectExecutionRole": {
+      "pattern": "^arn:aws[^:]*:iam::\\d{12}:role/[\\w+=,.@/-]+$",
+      "type": "string"
+    },
+    "ProjectProfileId": {
+      "pattern": "^[a-zA-Z0-9_-]{1,36}$",
+      "type": "string"
+    },
+    "ProjectProfileVersion": {
+      "type": "string"
+    },
+    "ProjectStatus": {
+      "$ref": "#/definitions/ProjectStatus"
+    },
+    "ResourceTags": {
+      "items": {
+        "$ref": "#/definitions/ResourceTag"
+      },
+      "type": "array"
+    },
+    "UserParameters": {
+      "items": {
+        "$ref": "#/definitions/EnvironmentConfigurationUserParameter"
+      },
+      "type": "array"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Id",
+    "/properties/CreatedAt",
+    "/properties/CreatedBy",
+    "/properties/DomainId",
+    "/properties/LastUpdatedAt",
+    "/properties/ProjectStatus"
+  ],
+  "required": [
+    "DomainIdentifier",
+    "Name"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-datazone",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::DataZone::Project",
+  "writeOnlyProperties": [
+    "/properties/DomainIdentifier",
+    "/properties/ProjectProfileVersion",
+    "/properties/ProjectProfileId",
+    "/properties/UserParameters",
+    "/properties/MembershipAssignments",
+    "/properties/ProjectExecutionRole"
+  ]
 }

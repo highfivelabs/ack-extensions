@@ -20,46 +20,19 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// Hack to avoid import errors during build...
 var (
 	_ = &metav1.Time{}
 	_ = ackv1alpha1.AWSAccountID("")
 )
 
-// A container for the information associated with a CreateMultiRegionAccessPoint
-// (https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateMultiRegionAccessPoint.html)
-// request.
 type CreateMultiRegionAccessPointInput struct {
-	// The PublicAccessBlock configuration that you want to apply to this Amazon
-	// S3 account. You can enable the configuration options in any combination.
-	// For more information about when Amazon S3 considers a bucket or object public,
-	// see The Meaning of "Public" (https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
-	// in the Amazon S3 User Guide.
-	//
-	// This data type is not supported for Amazon S3 on Outposts.
 	PublicAccessBlock *PublicAccessBlockConfiguration `json:"publicAccessBlock,omitempty"`
 }
 
-// A collection of statuses for a Multi-Region Access Point in the various Regions
-// it supports.
 type MultiRegionAccessPointReport struct {
-	// The PublicAccessBlock configuration that you want to apply to this Amazon
-	// S3 account. You can enable the configuration options in any combination.
-	// For more information about when Amazon S3 considers a bucket or object public,
-	// see The Meaning of "Public" (https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
-	// in the Amazon S3 User Guide.
-	//
-	// This data type is not supported for Amazon S3 on Outposts.
 	PublicAccessBlock *PublicAccessBlockConfiguration `json:"publicAccessBlock,omitempty"`
 }
 
-// The PublicAccessBlock configuration that you want to apply to this Amazon
-// S3 account. You can enable the configuration options in any combination.
-// For more information about when Amazon S3 considers a bucket or object public,
-// see The Meaning of "Public" (https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
-// in the Amazon S3 User Guide.
-//
-// This data type is not supported for Amazon S3 on Outposts.
 type PublicAccessBlockConfiguration struct {
 	BlockPublicACLs       *bool `json:"blockPublicACLs,omitempty"`
 	BlockPublicPolicy     *bool `json:"blockPublicPolicy,omitempty"`

@@ -49,23 +49,18 @@ spec:
           spec:
             properties:
               agentSpaceId:
-                description: The unique identifier of the agent space to add the artifact
-                  to.
                 type: string
                 x-kubernetes-validations:
                 - message: 'agentSpaceId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               artifactContent:
-                description: The binary content of the artifact to upload, encoded
-                  as a Base64 string.
                 type: string
                 x-kubernetes-validations:
                 - message: 'artifactContent is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               artifactType:
-                description: The file type of the artifact.
                 enum:
                 - TXT
                 - PNG
@@ -82,7 +77,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               fileName:
-                description: The file name of the artifact.
                 type: string
                 x-kubernetes-validations:
                 - message: 'fileName is create-only (CloudFormation createOnlyProperties):
@@ -123,10 +117,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the artifact.
                 type: string
               artifactId:
-                description: The unique identifier assigned to the uploaded artifact.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -180,8 +172,6 @@ spec:
                   type: object
                 type: array
               updatedAt:
-                description: The date and time the artifact was last updated, in ISO
-                  8601 format.
                 type: string
             type: object
         required:

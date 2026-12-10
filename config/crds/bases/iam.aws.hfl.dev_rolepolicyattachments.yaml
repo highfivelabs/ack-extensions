@@ -17,8 +17,6 @@ spec:
   - name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: RolePolicyAttachment is the Schema for the RolePolicyAttachments
-          API.
         properties:
           apiVersion:
             description: |-

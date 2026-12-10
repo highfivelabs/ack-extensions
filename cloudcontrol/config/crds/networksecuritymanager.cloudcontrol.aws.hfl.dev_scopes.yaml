@@ -49,22 +49,17 @@ spec:
           spec:
             properties:
               scopeConfiguration:
-                description: The scope configuration as a JSON string.
                 type: string
               scopeDescription:
-                description: A description of the scope.
                 type: string
               scopeName:
-                description: The name of the scope.
                 type: string
                 x-kubernetes-validations:
                 - message: 'scopeName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags associated with the scope.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       maxLength: 128
@@ -154,20 +149,14 @@ spec:
                   type: object
                 type: array
               scopeArn:
-                description: The Amazon Resource Name (ARN) of the scope.
                 type: string
               scopeId:
-                description: The unique identifier of the scope.
                 type: string
               status:
-                description: The status of the scope.
                 type: string
               updatedAt:
-                description: An ISO 8601 timestamp indicating when the scope was last
-                  modified.
                 type: string
               version:
-                description: The version number of the scope.
                 type: string
             type: object
         required:

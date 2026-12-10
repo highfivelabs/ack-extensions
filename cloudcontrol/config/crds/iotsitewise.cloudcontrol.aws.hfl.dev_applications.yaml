@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               description:
-                description: A description of the application.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -58,8 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               idcInstanceArn:
-                description: The ARN of the IAM Identity Center instance used to create
-                  the application.
                 maxLength: 1600
                 minLength: 1
                 type: string
@@ -68,7 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the application.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -77,17 +73,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -98,8 +90,6 @@ spec:
                 maxItems: 50
                 type: array
               workspaceName:
-                description: The name of the workspace that the application belongs
-                  to.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -141,10 +131,8 @@ spec:
                 - region
                 type: object
               applicationId:
-                description: The unique identifier of the application.
                 type: string
               arn:
-                description: The ARN of the application.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -198,20 +186,14 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time the application was created.
                 type: string
               dnsSubdomain:
-                description: The DNS-compliant subdomain label assigned to the application.
                 type: string
               idcApplicationArn:
-                description: The ARN of the IAM Identity Center application created
-                  for the application.
                 type: string
               status:
-                description: The current status of the application.
                 type: string
               updatedAt:
-                description: The time the application was last updated.
                 type: string
             type: object
         required:

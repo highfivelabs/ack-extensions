@@ -49,18 +49,12 @@ spec:
           spec:
             properties:
               protocol:
-                description: Configuration settings for NFS or SMB protocol.
                 properties:
                   nfs:
-                    description: NFS protocol configuration for FSx ONTAP file system.
                     properties:
                       mountOptions:
-                        description: The NFS mount options that DataSync can use to
-                          mount your NFS share.
                         properties:
                           version:
-                            description: The specific NFS version that you want DataSync
-                              to use to mount your NFS share.
                             enum:
                             - AUTOMATIC
                             - NFS3
@@ -72,38 +66,19 @@ spec:
                     - mountOptions
                     type: object
                   smb:
-                    description: SMB protocol configuration for FSx ONTAP file system.
                     properties:
                       cmkSecretConfig:
-                        description: Specifies configuration information for a DataSync-managed
-                          secret, such as an authentication token or set of credentials
-                          that DataSync uses to access a specific transfer location,
-                          and a customer-managed AWS KMS key.
                         properties:
                           kmsKeyArn:
-                            description: Specifies the ARN for the customer-managed
-                              AWS KMS key used to encrypt the secret specified for
-                              SecretArn. DataSync provides this key to AWS Secrets
-                              Manager.
                             maxLength: 2048
                             type: string
                         type: object
                       customSecretConfig:
-                        description: Specifies configuration information for a customer-managed
-                          secret, such as an authentication token or set of credentials
-                          that DataSync uses to access a specific transfer location,
-                          and an IAM role that DataSync can assume and access the
-                          customer-managed secret.
                         properties:
                           secretAccessRoleArn:
-                            description: Specifies the ARN for the AWS Identity and
-                              Access Management role that DataSync uses to access
-                              the secret specified for SecretArn.
                             maxLength: 2048
                             type: string
                           secretArn:
-                            description: Specifies the ARN for a customer created
-                              AWS Secrets Manager secret.
                             maxLength: 2048
                             type: string
                         required:
@@ -111,17 +86,11 @@ spec:
                         - secretArn
                         type: object
                       domain:
-                        description: The name of the Windows domain that the SMB server
-                          belongs to.
                         maxLength: 253
                         type: string
                       mountOptions:
-                        description: The mount options used by DataSync to access
-                          the SMB server.
                         properties:
                           version:
-                            description: The specific SMB version that you want DataSync
-                              to use to mount your SMB share.
                             enum:
                             - AUTOMATIC
                             - SMB2
@@ -129,14 +98,9 @@ spec:
                             type: string
                         type: object
                       password:
-                        description: The password of the user who can mount the share
-                          and has the permissions to access files and folders in the
-                          SMB share.
                         maxLength: 104
                         type: string
                       user:
-                        description: The user who can mount the share, has the permissions
-                          to access files and folders in the SMB share.
                         maxLength: 104
                         type: string
                     required:
@@ -145,8 +109,6 @@ spec:
                     type: object
                 type: object
               securityGroupArns:
-                description: The ARNs of the security groups that are to use to configure
-                  the FSx ONTAP file system.
                 items:
                   maxLength: 128
                   type: string
@@ -158,7 +120,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               storageVirtualMachineArn:
-                description: The Amazon Resource Name (ARN) for the FSx ONTAP SVM.
                 maxLength: 162
                 type: string
                 x-kubernetes-validations:
@@ -167,21 +128,16 @@ spec:
                     made'
                   rule: self == oldSelf
               subdirectory:
-                description: A subdirectory in the location's path.
                 maxLength: 4096
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key for an AWS resource tag.
                       maxLength: 256
                       minLength: 1
                       type: string
                     value:
-                      description: The value for an AWS resource tag.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -271,15 +227,10 @@ spec:
                   type: object
                 type: array
               fsxFilesystemArn:
-                description: The Amazon Resource Name (ARN) for the FSx ONAP file
-                  system.
                 type: string
               locationArn:
-                description: The Amazon Resource Name (ARN) of the Amazon FSx ONTAP
-                  file system location that is created.
                 type: string
               locationUri:
-                description: The URL of the FSx ONTAP file system that was described.
                 type: string
             type: object
         required:

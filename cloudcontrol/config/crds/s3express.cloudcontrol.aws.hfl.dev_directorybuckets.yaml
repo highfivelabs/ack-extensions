@@ -49,37 +49,15 @@ spec:
           spec:
             properties:
               bucketEncryption:
-                description: Specifies default encryption for a bucket using server-side
-                  encryption with Amazon S3 managed keys (SSE-S3) or AWS KMS keys
-                  (SSE-KMS).
                 properties:
                   serverSideEncryptionConfiguration:
-                    description: Specifies the default server-side-encryption configuration.
                     items:
-                      description: Specifies the default server-side encryption configuration.
                       properties:
                         bucketKeyEnabled:
-                          description: Specifies whether Amazon S3 should use an S3
-                            Bucket Key with server-side encryption using KMS (SSE-KMS)
-                            for new objects in the bucket. Existing objects are not
-                            affected. Amazon S3 Express One Zone uses an S3 Bucket
-                            Key with SSE-KMS and S3 Bucket Key cannot be disabled.
-                            It's only allowed to set the BucketKeyEnabled element
-                            to true.
                           type: boolean
                         serverSideEncryptionByDefault:
-                          description: Specifies the default server-side encryption
-                            to apply to new objects in the bucket. If a PUT Object
-                            request doesn't specify any server-side encryption, this
-                            default encryption will be applied.
                           properties:
                             kmsMasterKeyID:
-                              description: AWS Key Management Service (KMS) customer
-                                managed key ID to use for the default encryption.
-                                This parameter is allowed only if SSEAlgorithm is
-                                set to aws:kms. You can specify this parameter with
-                                the key ID or the Amazon Resource Name (ARN) of the
-                                KMS key
                               type: string
                             sseAlgorithm:
                               enum:
@@ -95,13 +73,6 @@ spec:
                 - serverSideEncryptionConfiguration
                 type: object
               bucketName:
-                description: Specifies a name for the bucket. The bucket name must
-                  contain only lowercase letters, numbers, and hyphens (-). A directory
-                  bucket name must be unique in the chosen Availability Zone or Local
-                  Zone. The bucket name must also follow the format 'bucket_base_name--zone_id--x-s3'.
-                  The zone_id can be the ID of an Availability Zone or a Local Zone.
-                  If you don't specify a name, AWS CloudFormation generates a unique
-                  physical ID and uses that ID for the bucket name.
                 maxLength: 63
                 type: string
                 x-kubernetes-validations:
@@ -109,8 +80,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               dataRedundancy:
-                description: Specifies the number of Availability Zone or Local Zone
-                  that's used for redundancy for the bucket.
                 enum:
                 - SingleAvailabilityZone
                 - SingleLocalZone
@@ -120,55 +89,36 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               inventoryConfigurations:
-                description: The inventory configuration for an Amazon S3 Express
-                  bucket.
                 items:
-                  description: Specifies an inventory configuration for an Amazon
-                    S3 Express bucket
                   properties:
                     destination:
-                      description: Specifies information about where to publish inventory
-                        reports for an Amazon S3 Express bucket.
                       properties:
                         bucketAccountId:
-                          description: The account ID that owns the destination S3
-                            bucket.
                           type: string
                         bucketArn:
-                          description: The Amazon Resource Name (ARN) of the destination
-                            Amazon S3 bucket to which data is exported.
                           type: string
                         format:
-                          description: Specifies the file format used when exporting
-                            data to Amazon S3.
                           enum:
                           - CSV
                           - ORC
                           - Parquet
                           type: string
                         prefix:
-                          description: The prefix to use when exporting data. The
-                            prefix is prepended to all results.
                           type: string
                       required:
                       - bucketArn
                       - format
                       type: object
                     enabled:
-                      description: Specifies whether the inventory is enabled or disabled.
                       type: boolean
                     id:
-                      description: The ID used to identify the inventory configuration.
                       type: string
                     includedObjectVersions:
-                      description: Object versions to include in the inventory list.
                       enum:
                       - All
                       - Current
                       type: string
                     optionalFields:
-                      description: Contains the optional fields that are included
-                        in the inventory results.
                       items:
                         enum:
                         - Size
@@ -183,11 +133,8 @@ spec:
                         type: string
                       type: array
                     prefix:
-                      description: The prefix that is prepended to all inventory results.
                       type: string
                     scheduleFrequency:
-                      description: Specifies the schedule for generating inventory
-                        results.
                       enum:
                       - Daily
                       - Weekly
@@ -203,20 +150,11 @@ spec:
               lifecycleConfiguration:
                 properties:
                   rules:
-                    description: A lifecycle rule for individual objects in an Amazon
-                      S3 Express bucket.
                     items:
-                      description: 'You must specify at least one of the following
-                        properties: AbortIncompleteMultipartUpload, or ExpirationInDays.'
                       properties:
                         abortIncompleteMultipartUpload:
-                          description: Specifies the days since the initiation of
-                            an incomplete multipart upload that Amazon S3 will wait
-                            before permanently removing all parts of the upload.
                           properties:
                             daysAfterInitiation:
-                              description: Specifies the number of days after which
-                                Amazon S3 aborts an incomplete multipart upload.
                               minimum: 0
                               type: integer
                           required:
@@ -248,30 +186,19 @@ spec:
                 - rules
                 type: object
               locationName:
-                description: Specifies the Zone ID of the Availability Zone or Local
-                  Zone where the directory bucket will be created. An example Availability
-                  Zone ID value is 'use1-az5'.
                 type: string
                 x-kubernetes-validations:
                 - message: 'locationName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               metricsConfigurations:
-                description: Specifies the metrics configurations for the Amazon S3
-                  Express bucket.
                 items:
-                  description: Specifies a metrics configuration for the CloudWatch
-                    request metrics from an Amazon S3 Express bucket.
                   properties:
                     accessPointArn:
-                      description: The access point ARN used when evaluating a metrics
-                        filter.
                       type: string
                     id:
-                      description: The ID used to identify the metrics configuration.
                       type: string
                     prefix:
-                      description: The prefix used when evaluating a metrics filter.
                       type: string
                   required:
                   - id
@@ -324,12 +251,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the specified bucket.
                 type: string
               availabilityZoneName:
-                description: Returns the code for the Availability Zone or Local Zone
-                  where the directory bucket was created. An example for the code
-                  of an Availability Zone is 'us-east-1f'.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

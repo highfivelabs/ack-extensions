@@ -49,16 +49,11 @@ spec:
           spec:
             properties:
               customEventData:
-                description: Information that is added to all events that are related
-                  to this game session queue.
                 maxLength: 256
                 minLength: 1
                 type: string
               destinations:
-                description: A list of fleets and/or fleet aliases that can be used
-                  to fulfill game session placement requests in the queue.
                 items:
-                  description: A fleet or alias designated in a game session queue.
                   properties:
                     destinationArn:
                       maxLength: 256
@@ -69,8 +64,6 @@ spec:
               filterConfiguration:
                 properties:
                   allowedLocations:
-                    description: A list of locations to allow game session placement
-                      in, in the form of AWS Region codes such as us-west-2.
                     items:
                       maxLength: 64
                       minLength: 1
@@ -80,31 +73,15 @@ spec:
                     type: array
                 type: object
               logConfiguration:
-                description: A policy that determines where a game session queue's
-                  placement logs are delivered.
                 properties:
                   deliveryDestinations:
-                    description: The set of destinations that receive the game session
-                      queue's placement logs. A queue can deliver logs to between
-                      1 and 3 destinations.
                     items:
-                      description: The destination to deliver a game session queue's
-                        placement logs to. Omit DestinationArn for a CLOUDWATCH or
-                        S3 destination to have GameLift create one; FIREHOSE requires
-                        DestinationArn.
                       properties:
                         destinationArn:
-                          description: The Amazon Resource Name (ARN) of the resource
-                            that receives the placement logs. The resource type must
-                            match LogDestination (a CloudWatch Logs log group, S3
-                            bucket, or Firehose delivery stream). Required for FIREHOSE;
-                            optional for CLOUDWATCH and S3.
                           maxLength: 512
                           minLength: 1
                           type: string
                         logDestination:
-                          description: The type of service that receives the game
-                            session queue's placement logs.
                           enum:
                           - CLOUDWATCH
                           - S3
@@ -120,8 +97,6 @@ spec:
                 - deliveryDestinations
                 type: object
               name:
-                description: A descriptive label that is associated with game session
-                  queue. Queue names must be unique within each Region.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -130,8 +105,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               notificationTarget:
-                description: An SNS topic ARN that is set up to receive game session
-                  placement notifications.
                 maxLength: 300
                 minLength: 1
                 type: string
@@ -152,21 +125,12 @@ spec:
                     type: object
                 type: object
               playerLatencyPolicies:
-                description: A set of policies that act as a sliding cap on player
-                  latency.
                 items:
-                  description: Sets a latency cap for individual players when placing
-                    a game session.
                   properties:
                     maximumIndividualPlayerLatencyMilliseconds:
-                      description: The maximum latency value that is allowed for any
-                        player, in milliseconds. All policies must have a value set
-                        for this property.
                       minimum: 0
                       type: integer
                     policyDurationSeconds:
-                      description: The length of time, in seconds, that the policy
-                        is enforced while placing a new game session.
                       minimum: 0
                       type: integer
                   type: object
@@ -174,8 +138,6 @@ spec:
               priorityConfiguration:
                 properties:
                   locationOrder:
-                    description: The prioritization order to use for fleet locations,
-                      when the PriorityOrder property includes LOCATION.
                     items:
                       maxLength: 64
                       minLength: 1
@@ -184,8 +146,6 @@ spec:
                     minItems: 1
                     type: array
                   priorityOrder:
-                    description: The recommended sequence to use when prioritizing
-                      where to place new game sessions.
                     items:
                       enum:
                       - LATENCY
@@ -198,19 +158,13 @@ spec:
                     type: array
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag. You can specify a value
-                        that is 1 to 256 Unicode characters in length.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -221,8 +175,6 @@ spec:
                 maxItems: 200
                 type: array
               timeoutInSeconds:
-                description: The maximum time, in seconds, that a new game session
-                  placement request remains in the queue.
                 minimum: 0
                 type: integer
             required:
@@ -252,9 +204,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) that is assigned to a
-                  Amazon GameLift game session queue resource and uniquely identifies
-                  it.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

@@ -49,14 +49,11 @@ spec:
           spec:
             properties:
               description:
-                description: A description of the Agent Goal.
                 maxLength: 4000
                 minLength: 1
                 type: string
               pillars:
-                description: The list of Well-Architected pillars this goal targets.
                 items:
-                  description: A Well-Architected pillar the Agent Goal targets.
                   enum:
                   - COST_OPTIMIZATION
                   - SECURITY
@@ -68,9 +65,6 @@ spec:
                 minItems: 1
                 type: array
               profileArn:
-                description: The Amazon Resource Name (ARN) of the parent Agent Profile
-                  that owns this goal. Pass `!Ref` of the parent AWS::WellArchitected::AgentProfile
-                  to flow its ARN here.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -79,7 +73,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               title:
-                description: The title of the Agent Goal.
                 maxLength: 1000
                 minLength: 1
                 type: string
@@ -109,8 +102,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The synthetic Amazon Resource Name (ARN) of the Agent
-                  Goal, composed of the parent profile ARN and the goal id.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -164,22 +155,14 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the goal was created.
                 type: string
               createdBy:
-                description: The identifier of the system or user that created this
-                  goal.
                 type: string
               id:
-                description: The service-generated unique identifier of the Agent
-                  Goal.
                 type: string
               lastModifiedAt:
-                description: The timestamp when the goal was last modified.
                 type: string
               lastModifiedBy:
-                description: The identifier of the system or user that last modified
-                  this goal.
                 type: string
             type: object
         required:

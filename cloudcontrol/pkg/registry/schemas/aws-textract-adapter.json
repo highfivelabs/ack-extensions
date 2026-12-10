@@ -1,127 +1,157 @@
 {
-  "typeName" : "AWS::Textract::Adapter",
-  "description" : "The AWS::Textract::Adapter resource creates an Amazon Textract adapter, which can be fine-tuned for enhanced performance on user-provided documents.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-textract",
-  "additionalProperties" : false,
-  "definitions" : {
-    "AdapterName" : {
-      "type" : "string",
-      "description" : "The name to be assigned to the adapter being created.",
-      "minLength" : 1,
-      "maxLength" : 128,
-      "pattern" : "^[a-zA-Z0-9-_]+$"
+  "additionalIdentifiers": [
+    [
+      "/properties/AdapterId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/FeatureTypes"
+  ],
+  "definitions": {
+    "AdapterDescription": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\s!\"\\#\\$%'&\\(\\)\\*\\+\\,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><]+$",
+      "type": "string"
     },
-    "AdapterDescription" : {
-      "type" : "string",
-      "description" : "The description to be assigned to the adapter being created.",
-      "minLength" : 1,
-      "maxLength" : 256,
-      "pattern" : "^[a-zA-Z0-9\\s!\"\\#\\$%'&\\(\\)\\*\\+\\,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><]+$"
+    "AdapterName": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9-_]+$",
+      "type": "string"
     },
-    "FeatureType" : {
-      "type" : "string",
-      "description" : "The type of feature that the adapter is being trained on.",
-      "enum" : [ "QUERIES" ]
+    "AutoUpdate": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
     },
-    "AutoUpdate" : {
-      "type" : "string",
-      "description" : "Controls whether or not the adapter should automatically update.",
-      "enum" : [ "ENABLED", "DISABLED" ]
+    "FeatureType": {
+      "enum": [
+        "QUERIES"
+      ],
+      "type": "string"
     },
-    "Tag" : {
-      "type" : "object",
-      "description" : "A key-value pair to associate with the adapter.",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag.",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the adapter."
+  "handlers": {
+    "create": {
+      "permissions": [
+        "textract:CreateAdapter",
+        "textract:GetAdapter",
+        "textract:TagResource"
+      ]
     },
-    "AdapterId" : {
-      "type" : "string",
-      "description" : "A unique identifier for the adapter resource.",
-      "minLength" : 12,
-      "maxLength" : 1011
+    "delete": {
+      "permissions": [
+        "textract:DeleteAdapter",
+        "textract:GetAdapter"
+      ]
     },
-    "AdapterName" : {
-      "$ref" : "#/definitions/AdapterName"
+    "list": {
+      "permissions": [
+        "textract:ListAdapters"
+      ]
     },
-    "Description" : {
-      "$ref" : "#/definitions/AdapterDescription"
+    "read": {
+      "permissions": [
+        "textract:GetAdapter"
+      ]
     },
-    "FeatureTypes" : {
-      "type" : "array",
-      "description" : "The type of feature that the adapter is being trained on. Currently, supported feature types are: QUERIES",
-      "items" : {
-        "$ref" : "#/definitions/FeatureType"
+    "update": {
+      "permissions": [
+        "textract:UpdateAdapter",
+        "textract:GetAdapter",
+        "textract:TagResource",
+        "textract:UntagResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "AdapterId": {
+      "maxLength": 1011,
+      "minLength": 12,
+      "type": "string"
+    },
+    "AdapterName": {
+      "$ref": "#/definitions/AdapterName"
+    },
+    "Arn": {
+      "type": "string"
+    },
+    "AutoUpdate": {
+      "$ref": "#/definitions/AutoUpdate"
+    },
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Description": {
+      "$ref": "#/definitions/AdapterDescription"
+    },
+    "FeatureTypes": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/FeatureType"
       },
-      "minItems" : 1,
-      "insertionOrder" : false
+      "minItems": 1,
+      "type": "array"
     },
-    "AutoUpdate" : {
-      "$ref" : "#/definitions/AutoUpdate"
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "A list of tags to be added to the adapter.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "minItems" : 0,
-      "maxItems" : 200,
-      "insertionOrder" : false
-    },
-    "CreationTime" : {
-      "type" : "string",
-      "description" : "The date and time that the adapter was created.",
-      "format" : "date-time"
+      "maxItems": 200,
+      "minItems": 0,
+      "type": "array"
     }
   },
-  "required" : [ "AdapterName", "FeatureTypes" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/AdapterId", "/properties/CreationTime" ],
-  "createOnlyProperties" : [ "/properties/FeatureTypes" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/AdapterId" ] ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "textract:CreateAdapter", "textract:GetAdapter", "textract:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "textract:GetAdapter" ]
-    },
-    "update" : {
-      "permissions" : [ "textract:UpdateAdapter", "textract:GetAdapter", "textract:TagResource", "textract:UntagResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "textract:DeleteAdapter", "textract:GetAdapter" ]
-    },
-    "list" : {
-      "permissions" : [ "textract:ListAdapters" ]
-    }
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/AdapterId",
+    "/properties/CreationTime"
+  ],
+  "required": [
+    "AdapterName",
+    "FeatureTypes"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-textract",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "textract:TagResource",
+      "textract:UntagResource",
+      "textract:GetAdapter"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "textract:TagResource", "textract:UntagResource", "textract:GetAdapter" ]
-  }
+  "typeName": "AWS::Textract::Adapter"
 }

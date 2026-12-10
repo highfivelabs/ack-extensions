@@ -49,18 +49,12 @@ spec:
           spec:
             properties:
               bypassPolicyLockoutCheck:
-                description: A flag to indicate whether to bypass the resource policy
-                  lockout safety check
                 type: boolean
               policyDocument:
-                description: The resource policy document, which can be up to 5kb
-                  in size.
                 maxLength: 5120
                 minLength: 1
                 type: string
               policyName:
-                description: The name of the resource policy. Must be unique within
-                  a specific AWS account.
                 maxLength: 128
                 minLength: 1
                 type: string

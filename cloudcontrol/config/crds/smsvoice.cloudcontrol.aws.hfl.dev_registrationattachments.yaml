@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               attachmentBody:
-                description: The registration file to upload. The maximum file size
-                  is 1500KB and valid file extensions are PDF, JPEG and PNG.
                 minLength: 1
                 type: string
                 x-kubernetes-validations:
@@ -58,8 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               attachmentUrl:
-                description: A URL to the required registration file. For example,
-                  the URL to an MMS/shortcode form.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -68,18 +64,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of tags (key and value pairs) to associate with
-                  the registration attachment.
                 items:
                   properties:
                     key:
-                      description: The key identifier, or name, of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The string value associated with the key of the
-                        tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -114,7 +105,6 @@ spec:
                 - region
                 type: object
               attachmentStatus:
-                description: The status of the registration attachment.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -168,18 +158,12 @@ spec:
                   type: object
                 type: array
               createdTimestamp:
-                description: The time when the registration attachment was created,
-                  in UNIX epoch time format.
                 type: string
               registrationAttachmentArn:
-                description: The Amazon Resource Name (ARN) for the registration attachment.
                 type: string
               registrationAttachmentId:
-                description: The unique identifier for the registration attachment.
                 type: string
               uploadedAttachmentUrl:
-                description: The URL to the document that was uploaded as the registration
-                  attachment, as returned by the service.
                 type: string
             type: object
         required:

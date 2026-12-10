@@ -1,212 +1,242 @@
 {
-  "typeName" : "AWS::NetworkManager::CoreNetwork",
-  "description" : "AWS::NetworkManager::CoreNetwork Resource Type Definition.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-networkmanager/aws-networkmanager-corenetwork",
-  "properties" : {
-    "GlobalNetworkId" : {
-      "description" : "The ID of the global network that your core network is a part of.",
-      "type" : "string"
-    },
-    "CoreNetworkId" : {
-      "description" : "The Id of core network",
-      "type" : "string"
-    },
-    "CoreNetworkArn" : {
-      "description" : "The ARN (Amazon resource name) of core network",
-      "type" : "string"
-    },
-    "PolicyDocument" : {
-      "description" : "Live policy document for the core network, you must provide PolicyDocument in Json Format",
-      "type" : "object"
-    },
-    "Description" : {
-      "description" : "The description of core network",
-      "type" : "string"
-    },
-    "CreatedAt" : {
-      "description" : "The creation time of core network",
-      "type" : "string"
-    },
-    "State" : {
-      "description" : "The state of core network",
-      "type" : "string"
-    },
-    "Segments" : {
-      "description" : "The segments within a core network.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/CoreNetworkSegment"
-      }
-    },
-    "NetworkFunctionGroups" : {
-      "description" : "The network function groups within a core network.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/CoreNetworkNetworkFunctionGroup"
-      }
-    },
-    "Edges" : {
-      "description" : "The edges within a core network.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/CoreNetworkEdge"
-      }
-    },
-    "OwnerAccount" : {
-      "description" : "Owner of the core network",
-      "type" : "string"
-    },
-    "Tags" : {
-      "description" : "The tags for the global network.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    }
-  },
-  "definitions" : {
-    "CoreNetworkSegment" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "description" : "Name of segment"
+  "additionalIdentifiers": [
+    [
+      "/properties/CoreNetworkArn"
+    ],
+    [
+      "/properties/GlobalNetworkId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/GlobalNetworkId"
+  ],
+  "definitions": {
+    "CoreNetworkEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "Asn": {
+          "type": "number"
         },
-        "EdgeLocations" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string",
-            "description" : "The Regions where the edges are located."
-          }
+        "EdgeLocation": {
+          "type": "string"
         },
-        "SharedSegments" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string",
-            "description" : "The shared segments of a core network."
-          }
+        "InsideCidrBlocks": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CoreNetworkNetworkFunctionGroup" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "description" : "Name of network function group"
+    "CoreNetworkNetworkFunctionGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "EdgeLocations": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "EdgeLocations" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string",
-            "description" : "The Regions where the edges are located."
-          }
+        "Name": {
+          "type": "string"
         },
-        "Segments" : {
-          "type" : "object",
-          "properties" : {
-            "SendTo" : {
-              "type" : "array",
-              "insertionOrder" : false,
-              "items" : {
-                "type" : "string",
-                "description" : "The send-to segments."
-              }
+        "Segments": {
+          "additionalProperties": false,
+          "properties": {
+            "SendTo": {
+              "insertionOrder": false,
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             },
-            "SendVia" : {
-              "type" : "array",
-              "insertionOrder" : false,
-              "items" : {
-                "type" : "string",
-                "description" : "The send-via segments."
-              }
+            "SendVia": {
+              "insertionOrder": false,
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           },
-          "additionalProperties" : false
+          "type": "object"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CoreNetworkEdge" : {
-      "type" : "object",
-      "properties" : {
-        "EdgeLocation" : {
-          "type" : "string",
-          "description" : "The Region where a core network edge is located."
+    "CoreNetworkSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "EdgeLocations": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "Asn" : {
-          "type" : "number",
-          "description" : "The ASN of a core network edge."
+        "Name": {
+          "type": "string"
         },
-        "InsideCidrBlocks" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string",
-            "description" : "The inside IP addresses used for core network edges."
-          }
+        "SharedSegments": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "networkmanager:TagResource", "networkmanager:UntagResource", "networkmanager:ListTagsForResource" ]
-  },
-  "additionalProperties" : false,
-  "required" : [ "GlobalNetworkId" ],
-  "readOnlyProperties" : [ "/properties/OwnerAccount", "/properties/CoreNetworkId", "/properties/CoreNetworkArn", "/properties/CreatedAt", "/properties/State", "/properties/Segments", "/properties/NetworkFunctionGroups", "/properties/Edges" ],
-  "createOnlyProperties" : [ "/properties/GlobalNetworkId" ],
-  "primaryIdentifier" : [ "/properties/CoreNetworkId" ],
-  "additionalIdentifiers" : [ [ "/properties/CoreNetworkArn" ], [ "/properties/GlobalNetworkId" ] ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "networkmanager:CreateCoreNetwork", "networkmanager:GetCoreNetwork", "networkmanager:GetCoreNetworkPolicy", "networkmanager:TagResource", "ec2:DescribeRegions" ],
-      "timeoutInMinutes" : 720
+  "handlers": {
+    "create": {
+      "permissions": [
+        "networkmanager:CreateCoreNetwork",
+        "networkmanager:GetCoreNetwork",
+        "networkmanager:GetCoreNetworkPolicy",
+        "networkmanager:TagResource",
+        "ec2:DescribeRegions"
+      ],
+      "timeoutInMinutes": 720
     },
-    "read" : {
-      "permissions" : [ "networkmanager:GetCoreNetwork", "networkmanager:GetCoreNetworkPolicy" ]
+    "delete": {
+      "permissions": [
+        "networkmanager:DeleteCoreNetwork",
+        "networkmanager:UntagResource",
+        "networkmanager:GetCoreNetwork",
+        "networkmanager:GetCoreNetworkPolicy",
+        "ec2:DescribeRegions"
+      ],
+      "timeoutInMinutes": 720
     },
-    "update" : {
-      "permissions" : [ "networkmanager:UpdateCoreNetwork", "networkmanager:GetCoreNetwork", "networkmanager:ListTagsForResource", "networkmanager:PutCoreNetworkPolicy", "networkmanager:GetCoreNetworkPolicy", "networkmanager:ExecuteCoreNetworkChangeSet", "networkmanager:TagResource", "networkmanager:UntagResource", "ec2:DescribeRegions" ],
-      "timeoutInMinutes" : 720
+    "list": {
+      "permissions": [
+        "networkmanager:ListCoreNetworks"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "networkmanager:DeleteCoreNetwork", "networkmanager:UntagResource", "networkmanager:GetCoreNetwork", "networkmanager:GetCoreNetworkPolicy", "ec2:DescribeRegions" ],
-      "timeoutInMinutes" : 720
+    "read": {
+      "permissions": [
+        "networkmanager:GetCoreNetwork",
+        "networkmanager:GetCoreNetworkPolicy"
+      ]
     },
-    "list" : {
-      "permissions" : [ "networkmanager:ListCoreNetworks" ]
+    "update": {
+      "permissions": [
+        "networkmanager:UpdateCoreNetwork",
+        "networkmanager:GetCoreNetwork",
+        "networkmanager:ListTagsForResource",
+        "networkmanager:PutCoreNetworkPolicy",
+        "networkmanager:GetCoreNetworkPolicy",
+        "networkmanager:ExecuteCoreNetworkChangeSet",
+        "networkmanager:TagResource",
+        "networkmanager:UntagResource",
+        "ec2:DescribeRegions"
+      ],
+      "timeoutInMinutes": 720
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/CoreNetworkId"
+  ],
+  "properties": {
+    "CoreNetworkArn": {
+      "type": "string"
+    },
+    "CoreNetworkId": {
+      "type": "string"
+    },
+    "CreatedAt": {
+      "type": "string"
+    },
+    "Description": {
+      "type": "string"
+    },
+    "Edges": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/CoreNetworkEdge"
+      },
+      "type": "array"
+    },
+    "GlobalNetworkId": {
+      "type": "string"
+    },
+    "NetworkFunctionGroups": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/CoreNetworkNetworkFunctionGroup"
+      },
+      "type": "array"
+    },
+    "OwnerAccount": {
+      "type": "string"
+    },
+    "PolicyDocument": {
+      "type": "object"
+    },
+    "Segments": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/CoreNetworkSegment"
+      },
+      "type": "array"
+    },
+    "State": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/OwnerAccount",
+    "/properties/CoreNetworkId",
+    "/properties/CoreNetworkArn",
+    "/properties/CreatedAt",
+    "/properties/State",
+    "/properties/Segments",
+    "/properties/NetworkFunctionGroups",
+    "/properties/Edges"
+  ],
+  "required": [
+    "GlobalNetworkId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-networkmanager/aws-networkmanager-corenetwork",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "networkmanager:TagResource",
+      "networkmanager:UntagResource",
+      "networkmanager:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::NetworkManager::CoreNetwork"
 }

@@ -1,90 +1,146 @@
 {
-  "typeName" : "AWS::Cognito::UserPoolDomain",
-  "description" : "Resource Type definition for AWS::Cognito::UserPoolDomain",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  },
-  "definitions" : {
-    "CustomDomainConfigType" : {
-      "type" : "object",
-      "properties" : {
-        "CertificateArn" : {
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/UserPoolId",
+    "/properties/Domain"
+  ],
+  "definitions": {
+    "CustomDomainConfigType": {
+      "additionalProperties": false,
+      "properties": {
+        "CertificateArn": {
+          "type": "string"
         },
-        "SecurityPolicy" : {
-          "type" : "string"
+        "SecurityPolicy": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "FailoverType" : {
-      "type" : "object",
-      "properties" : {
-        "SecondaryRegion" : {
-          "type" : "string"
+    "FailoverType": {
+      "additionalProperties": false,
+      "properties": {
+        "PrimaryRoute53HealthCheckId": {
+          "type": "string"
         },
-        "PrimaryRoute53HealthCheckId" : {
-          "type" : "string"
+        "SecondaryRegion": {
+          "type": "string"
         }
       },
-      "required" : [ "SecondaryRegion", "PrimaryRoute53HealthCheckId" ],
-      "additionalProperties" : false
+      "required": [
+        "SecondaryRegion",
+        "PrimaryRoute53HealthCheckId"
+      ],
+      "type": "object"
     },
-    "RoutingType" : {
-      "type" : "object",
-      "properties" : {
-        "Failover" : {
-          "$ref" : "#/definitions/FailoverType"
+    "RoutingType": {
+      "additionalProperties": false,
+      "properties": {
+        "Failover": {
+          "$ref": "#/definitions/FailoverType"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "UserPoolId" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cognito-idp:CreateUserPoolDomain",
+        "cognito-idp:DescribeUserPoolDomain",
+        "cloudfront:updateDistribution",
+        "kms:CreateGrant",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:Encrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ],
+      "timeoutInMinutes": 20
     },
-    "Domain" : {
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "cognito-idp:DeleteUserPoolDomain",
+        "cognito-idp:DescribeUserPoolDomain",
+        "kms:CreateGrant",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:Encrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ],
+      "timeoutInMinutes": 25
     },
-    "CustomDomainConfig" : {
-      "$ref" : "#/definitions/CustomDomainConfigType"
+    "read": {
+      "permissions": [
+        "cognito-idp:DescribeUserPoolDomain",
+        "kms:CreateGrant",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:Encrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ]
     },
-    "CloudFrontDistribution" : {
-      "type" : "string"
-    },
-    "ManagedLoginVersion" : {
-      "type" : "integer"
-    },
-    "Routing" : {
-      "$ref" : "#/definitions/RoutingType"
+    "update": {
+      "permissions": [
+        "cognito-idp:UpdateUserPoolDomain",
+        "cognito-idp:DescribeUserPoolDomain",
+        "cloudfront:updateDistribution",
+        "kms:CreateGrant",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:Encrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ],
+      "timeoutInMinutes": 20
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "UserPoolId", "Domain" ],
-  "readOnlyProperties" : [ "/properties/CloudFrontDistribution" ],
-  "primaryIdentifier" : [ "/properties/UserPoolId", "/properties/Domain" ],
-  "createOnlyProperties" : [ "/properties/UserPoolId", "/properties/Domain" ],
-  "writeOnlyProperties" : [ "/properties/ManagedLoginVersion" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "cognito-idp:CreateUserPoolDomain", "cognito-idp:DescribeUserPoolDomain", "cloudfront:updateDistribution", "kms:CreateGrant", "kms:Decrypt", "kms:DescribeKey", "kms:Encrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo" ],
-      "timeoutInMinutes" : 20
+  "primaryIdentifier": [
+    "/properties/UserPoolId",
+    "/properties/Domain"
+  ],
+  "properties": {
+    "CloudFrontDistribution": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "cognito-idp:DescribeUserPoolDomain", "kms:CreateGrant", "kms:Decrypt", "kms:DescribeKey", "kms:Encrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo" ]
+    "CustomDomainConfig": {
+      "$ref": "#/definitions/CustomDomainConfigType"
     },
-    "update" : {
-      "permissions" : [ "cognito-idp:UpdateUserPoolDomain", "cognito-idp:DescribeUserPoolDomain", "cloudfront:updateDistribution", "kms:CreateGrant", "kms:Decrypt", "kms:DescribeKey", "kms:Encrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo" ],
-      "timeoutInMinutes" : 20
+    "Domain": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "cognito-idp:DeleteUserPoolDomain", "cognito-idp:DescribeUserPoolDomain", "kms:CreateGrant", "kms:Decrypt", "kms:DescribeKey", "kms:Encrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo" ],
-      "timeoutInMinutes" : 25
+    "ManagedLoginVersion": {
+      "type": "integer"
+    },
+    "Routing": {
+      "$ref": "#/definitions/RoutingType"
+    },
+    "UserPoolId": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/CloudFrontDistribution"
+  ],
+  "required": [
+    "UserPoolId",
+    "Domain"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::Cognito::UserPoolDomain",
+  "writeOnlyProperties": [
+    "/properties/ManagedLoginVersion"
+  ]
 }

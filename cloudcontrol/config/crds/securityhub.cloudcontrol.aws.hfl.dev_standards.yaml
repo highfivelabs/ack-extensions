@@ -48,20 +48,11 @@ spec:
           spec:
             properties:
               disabledStandardsControls:
-                description: "Specifies which controls are to be disabled in a standard.
-                  \n *Maximum*: ``100``"
                 items:
-                  description: Provides details about an individual security control.
-                    For a list of ASH controls, see [controls reference](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html)
-                    in the *User Guide*.
                   properties:
                     reason:
-                      description: A user-defined reason for changing a control's
-                        enablement status in a specified standard. If you are disabling
-                        a control, then this property is required.
                       type: string
                     standardsControlArn:
-                      description: The Amazon Resource Name (ARN) of the control.
                       type: string
                   required:
                   - standardsControlArn
@@ -70,9 +61,6 @@ spec:
                 minItems: 0
                 type: array
               standardsArn:
-                description: The ARN of the standard that you want to enable. To view
-                  a list of available ASH standards and their ARNs, use the [DescribeStandards](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_DescribeStandards.html)
-                  API operation.
                 type: string
                 x-kubernetes-validations:
                 - message: 'standardsArn is create-only (CloudFormation createOnlyProperties):

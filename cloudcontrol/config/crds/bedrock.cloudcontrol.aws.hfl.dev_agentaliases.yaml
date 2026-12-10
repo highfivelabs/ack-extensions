@@ -48,28 +48,21 @@ spec:
           spec:
             properties:
               agentAliasName:
-                description: Name for a resource.
                 type: string
               agentId:
-                description: Identifier for a resource.
                 type: string
                 x-kubernetes-validations:
                 - message: 'agentId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: Description of the Resource.
                 maxLength: 200
                 minLength: 1
                 type: string
               routingConfiguration:
-                description: Routing configuration for an Agent alias.
                 items:
-                  description: Details about the routing configuration for an Agent
-                    alias.
                   properties:
                     agentVersion:
-                      description: Agent Version.
                       maxLength: 5
                       minLength: 1
                       type: string
@@ -80,11 +73,9 @@ spec:
                 type: array
               tags:
                 additionalProperties:
-                  description: Value of a tag
                   maxLength: 256
                   minLength: 0
                   type: string
-                description: A map of tag keys and values
                 type: object
             required:
             - agentAliasName
@@ -111,37 +102,26 @@ spec:
                 - region
                 type: object
               agentAliasArn:
-                description: Arn representation of the Agent Alias.
                 type: string
               agentAliasHistoryEvents:
-                description: The list of history events for an alias for an Agent.
                 items:
-                  description: History event for an alias for an Agent.
                   properties:
                     endDate:
-                      description: Time Stamp.
                       type: string
                     routingConfiguration:
-                      description: Routing configuration for an Agent alias.
                       items:
-                        description: Details about the routing configuration for an
-                          Agent alias.
                         properties:
                           agentVersion:
-                            description: Agent Version.
                             type: string
                         type: object
                       type: array
                     startDate:
-                      description: Time Stamp.
                       type: string
                   type: object
                 type: array
               agentAliasId:
-                description: Id for an Agent Alias generated at the server side.
                 type: string
               agentAliasStatus:
-                description: The statuses an Agent Alias can be in.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -195,10 +175,8 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: Time Stamp.
                 type: string
               updatedAt:
-                description: Time Stamp.
                 type: string
             type: object
         required:

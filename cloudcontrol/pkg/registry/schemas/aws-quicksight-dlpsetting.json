@@ -1,187 +1,249 @@
 {
-  "typeName" : "AWS::QuickSight::DLPSetting",
-  "description" : "Definition of the AWS::QuickSight::DLPSetting Resource Type.",
-  "definitions" : {
-    "DlpAction" : {
-      "type" : "string",
-      "enum" : [ "ALLOW", "WARN", "BLOCK" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AwsAccountId",
+    "/properties/DlpSettingId"
+  ],
+  "definitions": {
+    "DlpAction": {
+      "enum": [
+        "ALLOW",
+        "WARN",
+        "BLOCK"
+      ],
+      "type": "string"
     },
-    "DlpProviderType" : {
-      "type" : "string",
-      "enum" : [ "MICROSOFT_PURVIEW" ]
+    "DlpProviderType": {
+      "enum": [
+        "MICROSOFT_PURVIEW"
+      ],
+      "type": "string"
     },
-    "DlpSettingStatus" : {
-      "type" : "string",
-      "enum" : [ "ACTIVE", "INACTIVE" ]
+    "DlpSettingStatus": {
+      "enum": [
+        "ACTIVE",
+        "INACTIVE"
+      ],
+      "type": "string"
     },
-    "LabelActionMapping" : {
-      "type" : "object",
-      "properties" : {
-        "LabelId" : {
-          "type" : "string",
-          "maxLength" : 512,
-          "minLength" : 1
+    "LabelActionMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "Action": {
+          "$ref": "#/definitions/DlpAction"
         },
-        "LabelName" : {
-          "type" : "string",
-          "maxLength" : 512,
-          "minLength" : 1
+        "LabelId": {
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
         },
-        "Action" : {
-          "$ref" : "#/definitions/DlpAction"
+        "LabelName": {
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Action", "LabelId", "LabelName" ],
-      "additionalProperties" : false
+      "required": [
+        "Action",
+        "LabelId",
+        "LabelName"
+      ],
+      "type": "object"
     },
-    "MicrosoftPurviewCredentials" : {
-      "type" : "object",
-      "properties" : {
-        "SecretArn" : {
-          "type" : "string",
-          "pattern" : "^arn:aws(-[\\w]+)*:secretsmanager:[a-z0-9\\-]+:\\d{12}:secret:.+$"
+    "MicrosoftPurviewCredentials": {
+      "additionalProperties": false,
+      "properties": {
+        "SecretArn": {
+          "pattern": "^arn:aws(-[\\w]+)*:secretsmanager:[a-z0-9\\-]+:\\d{12}:secret:.+$",
+          "type": "string"
         }
       },
-      "required" : [ "SecretArn" ],
-      "additionalProperties" : false
+      "required": [
+        "SecretArn"
+      ],
+      "type": "object"
     },
-    "MicrosoftPurviewProviderConfig" : {
-      "type" : "object",
-      "properties" : {
-        "Credentials" : {
-          "$ref" : "#/definitions/MicrosoftPurviewCredentials"
+    "MicrosoftPurviewProviderConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "Credentials": {
+          "$ref": "#/definitions/MicrosoftPurviewCredentials"
         },
-        "LabelActionMappings" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/LabelActionMapping"
+        "LabelActionMappings": {
+          "items": {
+            "$ref": "#/definitions/LabelActionMapping"
           },
-          "maxItems" : 100
+          "maxItems": 100,
+          "type": "array"
         },
-        "UnmappedAction" : {
-          "$ref" : "#/definitions/DlpAction"
+        "UnmappedAction": {
+          "$ref": "#/definitions/DlpAction"
         }
       },
-      "required" : [ "Credentials", "LabelActionMappings", "UnmappedAction" ],
-      "additionalProperties" : false
+      "required": [
+        "Credentials",
+        "LabelActionMappings",
+        "UnmappedAction"
+      ],
+      "type": "object"
     },
-    "ProviderConfig" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "MicrosoftPurview",
-        "properties" : {
-          "MicrosoftPurview" : {
-            "$ref" : "#/definitions/MicrosoftPurviewProviderConfig"
-          }
-        },
-        "required" : [ "MicrosoftPurview" ],
-        "additionalProperties" : false
-      } ]
+    "ProviderConfig": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "MicrosoftPurview": {
+              "$ref": "#/definitions/MicrosoftPurviewProviderConfig"
+            }
+          },
+          "required": [
+            "MicrosoftPurview"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "Tag" : {
-      "type" : "object",
-      "description" : "<p>The key or keys of the key-value pairs for the resource tag or tags assigned to the\n            resource.</p>",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1,
-          "description" : "<p>Tag key.</p>"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1,
-          "description" : "<p>Tag value.</p>"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "quicksight:CreateDlpSetting",
+        "quicksight:DescribeDlpSetting",
+        "quicksight:TagResource",
+        "quicksight:ListTagsForResource"
+      ]
     },
-    "AwsAccountId" : {
-      "type" : "string",
-      "maxLength" : 12,
-      "minLength" : 12,
-      "pattern" : "^[0-9]{12}$"
+    "delete": {
+      "permissions": [
+        "quicksight:DeleteDlpSetting",
+        "quicksight:DescribeDlpSetting"
+      ]
     },
-    "CreatedAt" : {
-      "type" : "string",
-      "format" : "date-time"
+    "list": {
+      "permissions": [
+        "quicksight:ListDlpSettings"
+      ]
     },
-    "DlpSettingId" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9\\-_]+$"
+    "read": {
+      "permissions": [
+        "quicksight:DescribeDlpSetting",
+        "quicksight:ListTagsForResource"
+      ]
     },
-    "Enabled" : {
-      "type" : "boolean",
-      "default" : false
+    "update": {
+      "permissions": [
+        "quicksight:UpdateDlpSetting",
+        "quicksight:DescribeDlpSetting",
+        "quicksight:TagResource",
+        "quicksight:UntagResource",
+        "quicksight:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/AwsAccountId",
+    "/properties/DlpSettingId"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 255,
-      "minLength" : 1,
-      "pattern" : "^[A-Za-z0-9](?:[\\w- &]*[A-Za-z0-9])?$"
+    "AwsAccountId": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "^[0-9]{12}$",
+      "type": "string"
     },
-    "ProviderConfig" : {
-      "$ref" : "#/definitions/ProviderConfig"
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
     },
-    "ProviderOutageAction" : {
-      "$ref" : "#/definitions/DlpAction"
+    "DlpSettingId": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-_]+$",
+      "type": "string"
     },
-    "ProviderType" : {
-      "$ref" : "#/definitions/DlpProviderType"
+    "Enabled": {
+      "default": false,
+      "type": "boolean"
     },
-    "Status" : {
-      "$ref" : "#/definitions/DlpSettingStatus"
+    "Name": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9](?:[\\w- &]*[A-Za-z0-9])?$",
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "ProviderConfig": {
+      "$ref": "#/definitions/ProviderConfig"
+    },
+    "ProviderOutageAction": {
+      "$ref": "#/definitions/DlpAction"
+    },
+    "ProviderType": {
+      "$ref": "#/definitions/DlpProviderType"
+    },
+    "Status": {
+      "$ref": "#/definitions/DlpSettingStatus"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "maxItems" : 200,
-      "minItems" : 1
+      "maxItems": 200,
+      "minItems": 1,
+      "type": "array"
     },
-    "UpdatedAt" : {
-      "type" : "string",
-      "format" : "date-time"
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
     }
   },
-  "required" : [ "DlpSettingId", "Name", "ProviderType", "ProviderConfig", "ProviderOutageAction", "Enabled" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CreatedAt", "/properties/Status", "/properties/UpdatedAt" ],
-  "createOnlyProperties" : [ "/properties/AwsAccountId", "/properties/DlpSettingId" ],
-  "primaryIdentifier" : [ "/properties/AwsAccountId", "/properties/DlpSettingId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "quicksight:CreateDlpSetting", "quicksight:DescribeDlpSetting", "quicksight:TagResource", "quicksight:ListTagsForResource" ]
-    },
-    "read" : {
-      "permissions" : [ "quicksight:DescribeDlpSetting", "quicksight:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "quicksight:UpdateDlpSetting", "quicksight:DescribeDlpSetting", "quicksight:TagResource", "quicksight:UntagResource", "quicksight:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "quicksight:DeleteDlpSetting", "quicksight:DescribeDlpSetting" ]
-    },
-    "list" : {
-      "permissions" : [ "quicksight:ListDlpSettings" ]
-    }
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CreatedAt",
+    "/properties/Status",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "DlpSettingId",
+    "Name",
+    "ProviderType",
+    "ProviderConfig",
+    "ProviderOutageAction",
+    "Enabled"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "quicksight:TagResource",
+      "quicksight:UntagResource",
+      "quicksight:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "quicksight:TagResource", "quicksight:UntagResource", "quicksight:ListTagsForResource" ]
-  }
+  "typeName": "AWS::QuickSight::DLPSetting"
 }

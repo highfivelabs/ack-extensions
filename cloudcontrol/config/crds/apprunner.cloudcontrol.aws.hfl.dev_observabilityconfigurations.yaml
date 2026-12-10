@@ -49,10 +49,6 @@ spec:
           spec:
             properties:
               observabilityConfigurationName:
-                description: A name for the observability configuration. When you
-                  use it for the first time in an AWS Region, App Runner creates revision
-                  number 1 of this name. When you use the same name in subsequent
-                  calls, App Runner creates incremental revisions of the configuration.
                 maxLength: 32
                 minLength: 4
                 type: string
@@ -62,9 +58,6 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: A list of metadata items that you can associate with
-                  your observability configuration resource. A tag is a key-value
-                  pair.
                 items:
                   properties:
                     key:
@@ -78,12 +71,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               traceConfiguration:
-                description: Describes the configuration of the tracing feature within
-                  an AWS App Runner observability configuration.
                 properties:
                   vendor:
-                    description: The implementation provider chosen for tracing App
-                      Runner services.
                     enum:
                     - AWSXRAY
                     type: string
@@ -174,17 +163,10 @@ spec:
                   type: object
                 type: array
               latest:
-                description: It's set to true for the configuration with the highest
-                  Revision among all configurations that share the same Name. It's
-                  set to false otherwise.
                 type: boolean
               observabilityConfigurationArn:
-                description: The Amazon Resource Name (ARN) of this ObservabilityConfiguration
                 type: string
               observabilityConfigurationRevision:
-                description: 'The revision of this observability configuration. It''s
-                  unique among all the active configurations (''Status'': ''ACTIVE'')
-                  that share the same ObservabilityConfigurationName.'
                 type: integer
             type: object
         required:

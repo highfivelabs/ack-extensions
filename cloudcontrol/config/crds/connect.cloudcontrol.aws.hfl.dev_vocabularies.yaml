@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               content:
-                description: The content of the custom vocabulary in plain-text format
-                  with a table of values.
                 maxLength: 60000
                 minLength: 1
                 type: string
@@ -58,7 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               instanceId:
-                description: The identifier of the Amazon Connect instance.
                 maxLength: 100
                 minLength: 1
                 type: string
@@ -67,7 +64,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               languageCode:
-                description: The language code of the vocabulary entries.
                 enum:
                 - ar-AE
                 - de-CH
@@ -108,17 +104,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags used to organize, track, or control access for
-                  this resource.
                 items:
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -129,7 +121,6 @@ spec:
                 maxItems: 50
                 type: array
               vocabularyName:
-                description: A unique name of the custom vocabulary.
                 maxLength: 140
                 minLength: 1
                 type: string
@@ -173,7 +164,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the custom vocabulary.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -227,13 +217,10 @@ spec:
                   type: object
                 type: array
               lastModifiedTime:
-                description: The timestamp when the custom vocabulary was last modified.
                 type: string
               state:
-                description: The current state of the custom vocabulary.
                 type: string
               vocabularyId:
-                description: The identifier of the custom vocabulary.
                 type: string
             type: object
         required:

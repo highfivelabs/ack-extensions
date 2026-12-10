@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               contactIdentifier:
-                description: This unique identifier for Contact
                 enum:
                 - ACCOUNT_PRIMARY
                 - ACCOUNT_ALTERNATE_SECURITY
@@ -61,13 +60,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               isSensitiveEventsSubscribed:
-                description: Whether the account contact association is subscribed
-                  to sensitive events. Access to sensitive events is gated by the
-                  SubscribeSensitiveEvents virtual IAM action.
                 type: boolean
               managedNotificationConfigurationArn:
-                description: The managed notification configuration ARN, against which
-                  the account contact association will be created
                 type: string
                 x-kubernetes-validations:
                 - message: 'managedNotificationConfigurationArn is create-only (CloudFormation

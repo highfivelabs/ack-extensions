@@ -1,245 +1,312 @@
 {
-  "typeName" : "AWS::ElementalInference::Feed",
-  "description" : "Represents a feed that receives media for inference processing",
-  "definitions" : {
-    "AspectRatio" : {
-      "type" : "object",
-      "properties" : {
-        "Width" : {
-          "type" : "integer"
+  "additionalProperties": false,
+  "definitions": {
+    "AspectRatio": {
+      "additionalProperties": false,
+      "properties": {
+        "Height": {
+          "type": "integer"
         },
-        "Height" : {
-          "type" : "integer"
+        "Width": {
+          "type": "integer"
         }
       },
-      "required" : [ "Height", "Width" ],
-      "additionalProperties" : false
+      "required": [
+        "Height",
+        "Width"
+      ],
+      "type": "object"
     },
-    "ClippingConfig" : {
-      "type" : "object",
-      "properties" : {
-        "CallbackMetadata" : {
-          "type" : "string",
-          "maxLength" : 1024,
-          "pattern" : "^[\\w \\-\\.',@:;]*$"
+    "ClippingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "CallbackMetadata": {
+          "maxLength": 1024,
+          "pattern": "^[\\w \\-\\.',@:;]*$",
+          "type": "string"
         },
-        "DataSourceConfiguration" : {
-          "$ref" : "#/definitions/DataSourceConfiguration"
+        "DataSourceConfiguration": {
+          "$ref": "#/definitions/DataSourceConfiguration"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CroppingConfig" : {
-      "type" : "object",
-      "properties" : {
-        "TemplateGroups" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/TemplateGroup"
+    "CroppingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "TemplateGroups": {
+          "items": {
+            "$ref": "#/definitions/TemplateGroup"
           },
-          "maxItems" : 4,
-          "minItems" : 1
+          "maxItems": 4,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DataSourceConfiguration" : {
-      "type" : "object",
-      "description" : "Identifies the fixture whose event data Elemental Inference maps onto the clipping metadata for an output.",
-      "properties" : {
-        "FixtureId" : {
-          "type" : "string",
-          "description" : "The ID of the fixture whose event data you want Elemental Inference to map onto this clipping output. To obtain this ID, use the SearchFixtures operation.",
-          "maxLength" : 128,
-          "minLength" : 1
+    "DataSourceConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "FixtureId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "FixtureId" ],
-      "additionalProperties" : false
+      "required": [
+        "FixtureId"
+      ],
+      "type": "object"
     },
-    "GetOutput" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "pattern" : "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$"
+    "GetOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "Description": {
+          "maxLength": 1024,
+          "pattern": "^[\\w \\-\\.',@:;]*$",
+          "type": "string"
         },
-        "OutputConfig" : {
-          "$ref" : "#/definitions/OutputConfig"
+        "Name": {
+          "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$",
+          "type": "string"
         },
-        "Status" : {
-          "$ref" : "#/definitions/OutputStatus"
+        "OutputConfig": {
+          "$ref": "#/definitions/OutputConfig"
         },
-        "Description" : {
-          "type" : "string",
-          "maxLength" : 1024,
-          "pattern" : "^[\\w \\-\\.',@:;]*$"
+        "Status": {
+          "$ref": "#/definitions/OutputStatus"
         }
       },
-      "required" : [ "Name", "OutputConfig", "Status" ],
-      "additionalProperties" : false
+      "required": [
+        "Name",
+        "OutputConfig",
+        "Status"
+      ],
+      "type": "object"
     },
-    "OutputConfig" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Cropping",
-        "properties" : {
-          "Cropping" : {
-            "$ref" : "#/definitions/CroppingConfig"
-          }
-        },
-        "required" : [ "Cropping" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Clipping",
-        "properties" : {
-          "Clipping" : {
-            "$ref" : "#/definitions/ClippingConfig"
-          }
-        },
-        "required" : [ "Clipping" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Subtitling",
-        "properties" : {
-          "Subtitling" : {
-            "$ref" : "#/definitions/SubtitlingConfig"
-          }
-        },
-        "required" : [ "Subtitling" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "OutputStatus" : {
-      "type" : "string",
-      "enum" : [ "ENABLED", "DISABLED" ]
-    },
-    "ProfanityFilterMode" : {
-      "type" : "string",
-      "enum" : [ "DISABLED", "CENSOR", "DROP" ]
-    },
-    "SubtitlingConfig" : {
-      "type" : "object",
-      "properties" : {
-        "Language" : {
-          "$ref" : "#/definitions/TranscriptionLanguage"
-        },
-        "AspectRatio" : {
-          "$ref" : "#/definitions/AspectRatio"
-        },
-        "Dictionary" : {
-          "type" : "string",
-          "maxLength" : 19,
-          "minLength" : 1,
-          "pattern" : "^[a-zA-Z0-9]+$"
-        },
-        "ProfanityFilter" : {
-          "$ref" : "#/definitions/ProfanityFilterMode"
-        }
-      },
-      "required" : [ "Language" ],
-      "additionalProperties" : false
-    },
-    "TagMap" : {
-      "type" : "object",
-      "patternProperties" : {
-        ".+" : {
-          "type" : "string",
-          "maxLength" : 256
-        }
-      },
-      "additionalProperties" : false
-    },
-    "TemplateGroup" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "pattern" : "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$"
-        },
-        "TemplateUris" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 255,
-            "minLength" : 10,
-            "pattern" : "^s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/.+$"
+    "OutputConfig": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Cropping": {
+              "$ref": "#/definitions/CroppingConfig"
+            }
           },
-          "maxItems" : 2,
-          "minItems" : 1
+          "required": [
+            "Cropping"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Clipping": {
+              "$ref": "#/definitions/ClippingConfig"
+            }
+          },
+          "required": [
+            "Clipping"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Subtitling": {
+              "$ref": "#/definitions/SubtitlingConfig"
+            }
+          },
+          "required": [
+            "Subtitling"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "OutputStatus": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
+    },
+    "ProfanityFilterMode": {
+      "enum": [
+        "DISABLED",
+        "CENSOR",
+        "DROP"
+      ],
+      "type": "string"
+    },
+    "SubtitlingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "AspectRatio": {
+          "$ref": "#/definitions/AspectRatio"
+        },
+        "Dictionary": {
+          "maxLength": 19,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9]+$",
+          "type": "string"
+        },
+        "Language": {
+          "$ref": "#/definitions/TranscriptionLanguage"
+        },
+        "ProfanityFilter": {
+          "$ref": "#/definitions/ProfanityFilterMode"
         }
       },
-      "required" : [ "Name", "TemplateUris" ],
-      "additionalProperties" : false
+      "required": [
+        "Language"
+      ],
+      "type": "object"
     },
-    "TranscriptionLanguage" : {
-      "type" : "string",
-      "enum" : [ "eng", "eng-au", "eng-gb", "eng-us", "fra", "ita", "deu", "spa", "por" ]
+    "TagMap": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "maxLength": 256,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TemplateGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$",
+          "type": "string"
+        },
+        "TemplateUris": {
+          "items": {
+            "maxLength": 255,
+            "minLength": 10,
+            "pattern": "^s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/.+$",
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "Name",
+        "TemplateUris"
+      ],
+      "type": "object"
+    },
+    "TranscriptionLanguage": {
+      "enum": [
+        "eng",
+        "eng-au",
+        "eng-gb",
+        "eng-us",
+        "fra",
+        "ita",
+        "deu",
+        "spa",
+        "por"
+      ],
+      "type": "string"
     }
   },
-  "properties" : {
-    "AccessRoleArn" : {
-      "type" : "string",
-      "maxLength" : 255,
-      "minLength" : 32,
-      "pattern" : "^arn:aws[a-z\\-]*:iam::[0-9]{12}:role/.+$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "elemental-inference:CreateFeed",
+        "elemental-inference:TagResource",
+        "iam:PassRole"
+      ]
     },
-    "Arn" : {
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "elemental-inference:DeleteFeed",
+        "elemental-inference:GetFeed"
+      ]
     },
-    "DataEndpoints" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string"
-      }
+    "list": {
+      "permissions": [
+        "elemental-inference:ListFeeds"
+      ]
     },
-    "Id" : {
-      "type" : "string",
-      "pattern" : "^[a-z0-9]{19}$"
+    "read": {
+      "permissions": [
+        "elemental-inference:GetFeed",
+        "elemental-inference:ListTagsForResource"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$"
-    },
-    "Outputs" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/GetOutput"
-      }
-    },
-    "Tags" : {
-      "$ref" : "#/definitions/TagMap"
+    "update": {
+      "permissions": [
+        "elemental-inference:UpdateFeed",
+        "elemental-inference:GetFeed",
+        "elemental-inference:TagResource",
+        "elemental-inference:UntagResource",
+        "elemental-inference:ListTagsForResource",
+        "iam:PassRole"
+      ]
     }
   },
-  "required" : [ "Name", "Outputs" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/DataEndpoints", "/properties/Id" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "tagging" : {
-    "cloudFormationSystemTags" : true,
-    "permissions" : [ "elemental-inference:ListTagsForResource", "elemental-inference:TagResource", "elemental-inference:UntagResource" ],
-    "tagOnCreate" : true,
-    "tagProperty" : "/properties/Tags",
-    "tagUpdatable" : true,
-    "taggable" : true
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "elemental-inference:CreateFeed", "elemental-inference:TagResource", "iam:PassRole" ]
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "AccessRoleArn": {
+      "maxLength": 255,
+      "minLength": 32,
+      "pattern": "^arn:aws[a-z\\-]*:iam::[0-9]{12}:role/.+$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "elemental-inference:GetFeed", "elemental-inference:ListTagsForResource" ]
+    "Arn": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "elemental-inference:UpdateFeed", "elemental-inference:GetFeed", "elemental-inference:TagResource", "elemental-inference:UntagResource", "elemental-inference:ListTagsForResource", "iam:PassRole" ]
+    "DataEndpoints": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
-    "delete" : {
-      "permissions" : [ "elemental-inference:DeleteFeed", "elemental-inference:GetFeed" ]
+    "Id": {
+      "pattern": "^[a-z0-9]{19}$",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "elemental-inference:ListFeeds" ]
+    "Name": {
+      "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$",
+      "type": "string"
+    },
+    "Outputs": {
+      "items": {
+        "$ref": "#/definitions/GetOutput"
+      },
+      "type": "array"
+    },
+    "Tags": {
+      "$ref": "#/definitions/TagMap"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/DataEndpoints",
+    "/properties/Id"
+  ],
+  "required": [
+    "Name",
+    "Outputs"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "elemental-inference:ListTagsForResource",
+      "elemental-inference:TagResource",
+      "elemental-inference:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::ElementalInference::Feed"
 }

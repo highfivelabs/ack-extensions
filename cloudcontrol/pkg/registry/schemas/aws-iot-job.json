@@ -1,388 +1,431 @@
 {
-  "typeName" : "AWS::IoT::Job",
-  "description" : "Use the AWS::IoT::Job resource to declare an AWS IoT job. A job can be used to define a set of remote operations that are sent to and run on one or more devices (things or thing groups) connected to AWS IoT.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "PresignedUrlConfig" : {
-      "description" : "Configuration for pre-signed S3 URLs.",
-      "type" : "object",
-      "properties" : {
-        "RoleArn" : {
-          "description" : "The ARN of an IAM role that grants permission to download files from the S3 bucket where the job data/updates are stored.",
-          "type" : "string",
-          "minLength" : 20,
-          "maxLength" : 2048
-        },
-        "ExpiresInSec" : {
-          "description" : "How long (in seconds) pre-signed URLs are valid. Valid values are 60 - 3600, the default value is 3600 seconds.",
-          "type" : "integer",
-          "minimum" : 60,
-          "maximum" : 3600
+  "additionalIdentifiers": [
+    [
+      "/properties/JobId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/JobId",
+    "/properties/Targets",
+    "/properties/Document",
+    "/properties/DocumentSource",
+    "/properties/TargetSelection",
+    "/properties/JobTemplateArn",
+    "/properties/DocumentParameters",
+    "/properties/SchedulingConfig",
+    "/properties/DestinationPackageVersions",
+    "/properties/JobExecutionsRetryConfig"
+  ],
+  "definitions": {
+    "AbortConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "CriteriaList": {
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/AbortCriteria"
+          },
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "CriteriaList"
+      ],
+      "type": "object"
     },
-    "RateIncreaseCriteria" : {
-      "description" : "Allows you to define a criteria to initiate the increase in rate of rollout for a job.",
-      "type" : "object",
-      "properties" : {
-        "NumberOfNotifiedThings" : {
-          "description" : "The threshold for number of notified things that will initiate the increase in rate of rollout.",
-          "type" : "integer",
-          "minimum" : 1
+    "AbortCriteria": {
+      "additionalProperties": false,
+      "properties": {
+        "Action": {
+          "enum": [
+            "CANCEL"
+          ],
+          "type": "string"
         },
-        "NumberOfSucceededThings" : {
-          "description" : "The threshold for number of succeeded things that will initiate the increase in rate of rollout.",
-          "type" : "integer",
-          "minimum" : 1
+        "FailureType": {
+          "enum": [
+            "FAILED",
+            "REJECTED",
+            "TIMED_OUT",
+            "ALL"
+          ],
+          "type": "string"
+        },
+        "MinNumberOfExecutedThings": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "ThresholdPercentage": {
+          "maximum": 100,
+          "type": "number"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "FailureType",
+        "Action",
+        "ThresholdPercentage",
+        "MinNumberOfExecutedThings"
+      ],
+      "type": "object"
     },
-    "ExponentialRolloutRate" : {
-      "description" : "Allows you to create an exponential rate of rollout for a job.",
-      "type" : "object",
-      "properties" : {
-        "BaseRatePerMinute" : {
-          "description" : "The minimum number of things that will be notified of a pending job, per minute at the start of job rollout.",
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 1000
+    "ExponentialRolloutRate": {
+      "additionalProperties": false,
+      "properties": {
+        "BaseRatePerMinute": {
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
         },
-        "IncrementFactor" : {
-          "description" : "The exponential factor to increase the rate of rollout for a job.",
-          "type" : "number",
-          "minimum" : 1.1,
-          "maximum" : 5
+        "IncrementFactor": {
+          "maximum": 5,
+          "minimum": 1.1,
+          "type": "number"
         },
-        "RateIncreaseCriteria" : {
-          "$ref" : "#/definitions/RateIncreaseCriteria"
+        "RateIncreaseCriteria": {
+          "$ref": "#/definitions/RateIncreaseCriteria"
         }
       },
-      "required" : [ "BaseRatePerMinute", "IncrementFactor", "RateIncreaseCriteria" ],
-      "additionalProperties" : false
+      "required": [
+        "BaseRatePerMinute",
+        "IncrementFactor",
+        "RateIncreaseCriteria"
+      ],
+      "type": "object"
     },
-    "JobExecutionsRolloutConfig" : {
-      "description" : "Allows you to create a staged rollout of a job.",
-      "type" : "object",
-      "properties" : {
-        "MaximumPerMinute" : {
-          "description" : "The maximum number of things that will be notified of a pending job, per minute. This parameter allows you to create a staged rollout.",
-          "type" : "integer",
-          "minimum" : 1
-        },
-        "ExponentialRate" : {
-          "$ref" : "#/definitions/ExponentialRolloutRate"
+    "JobExecutionsRetryConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "CriteriaList": {
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/RetryCriteria"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "CriteriaList"
+      ],
+      "type": "object"
     },
-    "AbortCriteria" : {
-      "description" : "The criteria that determine when and how a job abort takes place.",
-      "type" : "object",
-      "properties" : {
-        "FailureType" : {
-          "description" : "The type of job execution failures that can initiate a job abort.",
-          "type" : "string",
-          "enum" : [ "FAILED", "REJECTED", "TIMED_OUT", "ALL" ]
+    "JobExecutionsRolloutConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "ExponentialRate": {
+          "$ref": "#/definitions/ExponentialRolloutRate"
         },
-        "Action" : {
-          "description" : "The type of job action to take to initiate the job abort.",
-          "type" : "string",
-          "enum" : [ "CANCEL" ]
-        },
-        "ThresholdPercentage" : {
-          "description" : "The minimum percentage of job execution failures that must occur to initiate the job abort.",
-          "type" : "number",
-          "maximum" : 100
-        },
-        "MinNumberOfExecutedThings" : {
-          "description" : "The minimum number of things which must receive job execution notifications before the job can be aborted.",
-          "type" : "integer",
-          "minimum" : 1
+        "MaximumPerMinute": {
+          "minimum": 1,
+          "type": "integer"
         }
       },
-      "required" : [ "FailureType", "Action", "ThresholdPercentage", "MinNumberOfExecutedThings" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "AbortConfig" : {
-      "description" : "The criteria that determine when and how a job abort takes place.",
-      "type" : "object",
-      "properties" : {
-        "CriteriaList" : {
-          "description" : "The list of criteria that determine when and how to abort the job.",
-          "type" : "array",
-          "minItems" : 1,
-          "insertionOrder" : true,
-          "items" : {
-            "$ref" : "#/definitions/AbortCriteria"
-          }
-        }
-      },
-      "required" : [ "CriteriaList" ],
-      "additionalProperties" : false
-    },
-    "TimeoutConfig" : {
-      "description" : "Specifies the amount of time each device has to finish its execution of the job.",
-      "type" : "object",
-      "properties" : {
-        "InProgressTimeoutInMinutes" : {
-          "description" : "Specifies the amount of time, in minutes, this device has to finish execution of this job. The timeout interval can be anywhere between 1 minute and 7 days (1 to 10080 minutes).",
-          "type" : "integer"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "RetryCriteria" : {
-      "description" : "The criteria that determines how many retries are allowed for each failure type for a job.",
-      "type" : "object",
-      "properties" : {
-        "FailureType" : {
-          "description" : "The type of job execution failures that can initiate a job retry.",
-          "type" : "string",
-          "enum" : [ "FAILED", "TIMED_OUT", "ALL" ]
+    "MaintenanceWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "DurationInMinutes": {
+          "maximum": 1430,
+          "minimum": 1,
+          "type": "integer"
         },
-        "NumberOfRetries" : {
-          "description" : "The number of retries allowed for a failure type for the job.",
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 10
+        "StartTime": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "FailureType", "NumberOfRetries" ],
-      "additionalProperties" : false
+      "required": [
+        "StartTime",
+        "DurationInMinutes"
+      ],
+      "type": "object"
     },
-    "JobExecutionsRetryConfig" : {
-      "description" : "The configuration that determines how many retries are allowed for each failure type for a job.",
-      "type" : "object",
-      "properties" : {
-        "CriteriaList" : {
-          "description" : "The list of criteria that determines how many retries are allowed for each failure type for a job.",
-          "type" : "array",
-          "minItems" : 1,
-          "maxItems" : 2,
-          "insertionOrder" : true,
-          "items" : {
-            "$ref" : "#/definitions/RetryCriteria"
-          }
+    "PresignedUrlConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "ExpiresInSec": {
+          "maximum": 3600,
+          "minimum": 60,
+          "type": "integer"
+        },
+        "RoleArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "type": "string"
         }
       },
-      "required" : [ "CriteriaList" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "MaintenanceWindow" : {
-      "description" : "An optional configuration within the SchedulingConfig to setup a recurring maintenance window with a predetermined start time and duration for the rollout of a job document to all devices in a target group for a job.",
-      "type" : "object",
-      "properties" : {
-        "StartTime" : {
-          "description" : "Displays the start time of the next maintenance window.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 256
+    "RateIncreaseCriteria": {
+      "additionalProperties": false,
+      "properties": {
+        "NumberOfNotifiedThings": {
+          "minimum": 1,
+          "type": "integer"
         },
-        "DurationInMinutes" : {
-          "description" : "Displays the duration of the next maintenance window.",
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 1430
+        "NumberOfSucceededThings": {
+          "minimum": 1,
+          "type": "integer"
         }
       },
-      "required" : [ "StartTime", "DurationInMinutes" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SchedulingConfig" : {
-      "description" : "Specifies the date and time that a job will begin the rollout of the job document to all devices in the target group.",
-      "type" : "object",
-      "properties" : {
-        "StartTime" : {
-          "description" : "The time a job will begin rollout of the job document to all devices in the target group for a job.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 64
+    "RetryCriteria": {
+      "additionalProperties": false,
+      "properties": {
+        "FailureType": {
+          "enum": [
+            "FAILED",
+            "TIMED_OUT",
+            "ALL"
+          ],
+          "type": "string"
         },
-        "EndTime" : {
-          "description" : "The time a job will stop rollout of the job document to all devices in the target group for a job.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 64
-        },
-        "EndBehavior" : {
-          "description" : "Specifies the end behavior for all job executions after a job reaches the selected endTime.",
-          "type" : "string",
-          "enum" : [ "STOP_ROLLOUT", "CANCEL", "FORCE_CANCEL" ]
-        },
-        "MaintenanceWindows" : {
-          "description" : "An optional configuration within the SchedulingConfig to setup a recurring maintenance window.",
-          "type" : "array",
-          "insertionOrder" : true,
-          "items" : {
-            "$ref" : "#/definitions/MaintenanceWindow"
-          }
+        "NumberOfRetries": {
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "FailureType",
+        "NumberOfRetries"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "description" : "The tag's key.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+    "SchedulingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "EndBehavior": {
+          "enum": [
+            "STOP_ROLLOUT",
+            "CANCEL",
+            "FORCE_CANCEL"
+          ],
+          "type": "string"
         },
-        "Value" : {
-          "description" : "The tag's value.",
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "EndTime": {
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        "MaintenanceWindows": {
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/MaintenanceWindow"
+          },
+          "type": "array"
+        },
+        "StartTime": {
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "TimeoutConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "InProgressTimeoutInMinutes": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "description" : "The Amazon Resource Name (ARN) of the job.",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iot:CreateJob",
+        "iot:DescribeJob",
+        "iot:TagResource",
+        "iot:ListTagsForResource",
+        "iot:GetPackageVersion",
+        "iam:PassRole",
+        "s3:GetObject"
+      ]
     },
-    "JobId" : {
-      "description" : "A job identifier which must be unique for your AWS account. We recommend using a UUID. Alpha-numeric characters, '-' and '_' are valid for use here.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 64,
-      "pattern" : "^[a-zA-Z0-9_-]+$"
+    "delete": {
+      "permissions": [
+        "iot:DeleteJob",
+        "iot:DescribeJob"
+      ]
     },
-    "Targets" : {
-      "description" : "A list of things and thing groups to which the job should be sent.",
-      "type" : "array",
-      "minItems" : 1,
-      "insertionOrder" : true,
-      "items" : {
-        "type" : "string",
-        "minLength" : 0,
-        "maxLength" : 2048
-      }
+    "list": {
+      "permissions": [
+        "iot:ListJobs"
+      ]
     },
-    "DocumentSource" : {
-      "description" : "An S3 link, or S3 object URL, to the job document. The link is an Amazon S3 object URL and is required if you don't specify a value for document.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1350
+    "read": {
+      "permissions": [
+        "iot:DescribeJob",
+        "iot:ListTagsForResource"
+      ]
     },
-    "Document" : {
-      "description" : "The job document. Required if you don't specify a value for documentSource.",
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 32768
+    "update": {
+      "permissions": [
+        "iot:UpdateJob",
+        "iot:DescribeJob",
+        "iot:TagResource",
+        "iot:UntagResource",
+        "iot:ListTagsForResource",
+        "iam:PassRole"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "AbortConfig": {
+      "$ref": "#/definitions/AbortConfig"
     },
-    "Description" : {
-      "description" : "A short text description of the job.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 2028,
-      "pattern" : "^[^\\p{C}]+$"
+    "Arn": {
+      "type": "string"
     },
-    "PresignedUrlConfig" : {
-      "$ref" : "#/definitions/PresignedUrlConfig"
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
     },
-    "TargetSelection" : {
-      "description" : "Specifies whether the job will continue to run (CONTINUOUS), or will be complete after all those things specified as targets have completed the job (SNAPSHOT).",
-      "type" : "string",
-      "enum" : [ "CONTINUOUS", "SNAPSHOT" ]
+    "Description": {
+      "maxLength": 2028,
+      "minLength": 1,
+      "pattern": "^[^\\p{C}]+$",
+      "type": "string"
     },
-    "JobExecutionsRolloutConfig" : {
-      "$ref" : "#/definitions/JobExecutionsRolloutConfig"
+    "DestinationPackageVersions": {
+      "insertionOrder": true,
+      "items": {
+        "maxLength": 1600,
+        "minLength": 1,
+        "pattern": "^arn:[!-~]+$",
+        "type": "string"
+      },
+      "type": "array"
     },
-    "AbortConfig" : {
-      "$ref" : "#/definitions/AbortConfig"
+    "Document": {
+      "maxLength": 32768,
+      "minLength": 0,
+      "type": "string"
     },
-    "TimeoutConfig" : {
-      "$ref" : "#/definitions/TimeoutConfig"
-    },
-    "JobTemplateArn" : {
-      "description" : "The ARN of the job template used to create the job.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1600,
-      "pattern" : "^arn:[!-~]+$"
-    },
-    "JobExecutionsRetryConfig" : {
-      "$ref" : "#/definitions/JobExecutionsRetryConfig"
-    },
-    "DocumentParameters" : {
-      "description" : "Parameters of an Amazon Web Services managed template that you can specify to create the job document.",
-      "type" : "object",
-      "patternProperties" : {
-        "^[a-zA-Z0-9_-]+$" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 30720
+    "DocumentParameters": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-zA-Z0-9_-]+$": {
+          "maxLength": 30720,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SchedulingConfig" : {
-      "$ref" : "#/definitions/SchedulingConfig"
+    "DocumentSource": {
+      "maxLength": 1350,
+      "minLength": 1,
+      "type": "string"
     },
-    "DestinationPackageVersions" : {
-      "description" : "The package version Amazon Resource Names (ARNs) that are installed on the device when the job successfully completes.",
-      "type" : "array",
-      "insertionOrder" : true,
-      "items" : {
-        "type" : "string",
-        "minLength" : 1,
-        "maxLength" : 1600,
-        "pattern" : "^arn:[!-~]+$"
-      }
+    "JobExecutionsRetryConfig": {
+      "$ref": "#/definitions/JobExecutionsRetryConfig"
     },
-    "CreatedAt" : {
-      "description" : "The time when the job was created, in ISO 8601 date-time format.",
-      "type" : "string",
-      "format" : "date-time"
+    "JobExecutionsRolloutConfig": {
+      "$ref": "#/definitions/JobExecutionsRolloutConfig"
     },
-    "Tags" : {
-      "description" : "Metadata which can be used to manage the job.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "JobId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
+    },
+    "JobTemplateArn": {
+      "maxLength": 1600,
+      "minLength": 1,
+      "pattern": "^arn:[!-~]+$",
+      "type": "string"
+    },
+    "PresignedUrlConfig": {
+      "$ref": "#/definitions/PresignedUrlConfig"
+    },
+    "SchedulingConfig": {
+      "$ref": "#/definitions/SchedulingConfig"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "TargetSelection": {
+      "enum": [
+        "CONTINUOUS",
+        "SNAPSHOT"
+      ],
+      "type": "string"
+    },
+    "Targets": {
+      "insertionOrder": true,
+      "items": {
+        "maxLength": 2048,
+        "minLength": 0,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "TimeoutConfig": {
+      "$ref": "#/definitions/TimeoutConfig"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "JobId", "Targets" ],
-  "writeOnlyProperties" : [ "/properties/Document" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CreatedAt" ],
-  "createOnlyProperties" : [ "/properties/JobId", "/properties/Targets", "/properties/Document", "/properties/DocumentSource", "/properties/TargetSelection", "/properties/JobTemplateArn", "/properties/DocumentParameters", "/properties/SchedulingConfig", "/properties/DestinationPackageVersions", "/properties/JobExecutionsRetryConfig" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/JobId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iot:TagResource", "iot:UntagResource", "iot:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CreatedAt"
+  ],
+  "required": [
+    "JobId",
+    "Targets"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "iot:TagResource",
+      "iot:UntagResource",
+      "iot:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iot:CreateJob", "iot:DescribeJob", "iot:TagResource", "iot:ListTagsForResource", "iot:GetPackageVersion", "iam:PassRole", "s3:GetObject" ]
-    },
-    "read" : {
-      "permissions" : [ "iot:DescribeJob", "iot:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "iot:UpdateJob", "iot:DescribeJob", "iot:TagResource", "iot:UntagResource", "iot:ListTagsForResource", "iam:PassRole" ]
-    },
-    "delete" : {
-      "permissions" : [ "iot:DeleteJob", "iot:DescribeJob" ]
-    },
-    "list" : {
-      "permissions" : [ "iot:ListJobs" ]
-    }
-  }
+  "typeName": "AWS::IoT::Job",
+  "writeOnlyProperties": [
+    "/properties/Document"
+  ]
 }

@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               caseId:
-                description: A unique identifier of the case.
                 maxLength: 500
                 minLength: 1
                 type: string
@@ -57,18 +56,14 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               content:
-                description: Represents the content of a related item.
                 properties:
                   comment:
-                    description: Represents a comment.
                     properties:
                       body:
-                        description: Text in the body of a comment.
                         maxLength: 15000
                         minLength: 1
                         type: string
                       contentType:
-                        description: Type of the text in the comment.
                         enum:
                         - Text/Plain
                         type: string
@@ -82,7 +77,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               domainId:
-                description: The unique identifier of the Cases domain.
                 maxLength: 500
                 minLength: 1
                 type: string
@@ -91,17 +85,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A list of tags on the related item.
                 items:
-                  description: A tag associated with the resource.
                   properties:
                     key:
-                      description: The key of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -112,7 +102,6 @@ spec:
                 maxItems: 50
                 type: array
               type:
-                description: The type of a related item.
                 enum:
                 - Contact
                 - Comment
@@ -212,10 +201,8 @@ spec:
                   type: object
                 type: array
               relatedItemArn:
-                description: The Amazon Resource Name (ARN) of the related item.
                 type: string
               relatedItemId:
-                description: The unique identifier of the related item.
                 type: string
             type: object
         required:

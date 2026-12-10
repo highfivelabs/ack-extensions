@@ -49,19 +49,12 @@ spec:
           spec:
             properties:
               firewallFailOpen:
-                description: Determines how DNS Firewall operates during failures.
-                  By default, fail open is disabled, which means the failure mode
-                  is closed. If you enable this option, the failure mode is open.
-                  This behavior is only enforced for VPCs that have at least one DNS
-                  Firewall rule group association.
                 enum:
                 - ENABLED
                 - DISABLED
                 - USE_LOCAL_RESOURCE_SETTING
                 type: string
               resourceId:
-                description: The ID of the VPC that this firewall configuration applies
-                  to.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -94,7 +87,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the firewall configuration.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -148,11 +140,8 @@ spec:
                   type: object
                 type: array
               id:
-                description: The ID of the firewall configuration.
                 type: string
               ownerId:
-                description: The Amazon Web Services account ID of the owner of the
-                  VPC that this firewall configuration applies to.
                 type: string
             type: object
         required:

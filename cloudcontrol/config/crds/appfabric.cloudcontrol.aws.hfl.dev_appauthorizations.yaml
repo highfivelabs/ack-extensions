@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               app:
-                description: The name of the application.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -58,8 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               appBundleIdentifier:
-                description: The Amazon Resource Name (ARN) or Universal Unique Identifier
-                  (UUID) of the app bundle to use for the request.
                 maxLength: 1011
                 minLength: 1
                 type: string
@@ -68,7 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               authType:
-                description: The authorization type.
                 enum:
                 - oauth2
                 - apiKey
@@ -78,13 +74,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               credential:
-                description: Contains credential information for the application.
                 properties:
                   apiKeyCredential:
-                    description: Contains API key credential information.
                     properties:
                       apiKey:
-                        description: An API key for an application.
                         maxLength: 2048
                         minLength: 1
                         type: string
@@ -92,15 +85,12 @@ spec:
                     - apiKey
                     type: object
                   oauth2Credential:
-                    description: Contains OAuth2 client credential information.
                     properties:
                       clientId:
-                        description: The client ID of the client application.
                         maxLength: 2048
                         minLength: 1
                         type: string
                       clientSecret:
-                        description: The client secret of the client application.
                         maxLength: 2048
                         minLength: 1
                         type: string
@@ -110,17 +100,13 @@ spec:
                     type: object
                 type: object
               tags:
-                description: Tags to apply to the app authorization.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -130,15 +116,12 @@ spec:
                   type: object
                 type: array
               tenant:
-                description: Contains information about an application tenant.
                 properties:
                   tenantDisplayName:
-                    description: The display name of the tenant.
                     maxLength: 2048
                     minLength: 1
                     type: string
                   tenantIdentifier:
-                    description: The ID of the application tenant.
                     maxLength: 1024
                     minLength: 1
                     type: string
@@ -179,14 +162,10 @@ spec:
                 - region
                 type: object
               appAuthorizationArn:
-                description: The Amazon Resource Name (ARN) of the app authorization.
                 type: string
               appAuthorizationIdentifier:
-                description: The unique identifier of the app authorization.
                 type: string
               appBundleArn:
-                description: The Amazon Resource Name (ARN) of the app bundle for
-                  the app authorization.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -240,17 +219,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp of when the app authorization was created.
                 type: string
               persona:
-                description: The user persona of the app authorization.
                 type: string
               status:
-                description: The state of the app authorization.
                 type: string
               updatedAt:
-                description: The timestamp of when the app authorization was last
-                  updated.
                 type: string
             type: object
         required:

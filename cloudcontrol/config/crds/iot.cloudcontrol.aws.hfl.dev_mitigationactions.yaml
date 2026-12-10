@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               actionName:
-                description: A unique identifier for the mitigation action.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -58,23 +57,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               actionParams:
-                description: The set of parameters for this mitigation action. You
-                  can specify only one type of parameter (in other words, you can
-                  apply only one action for each defined mitigation action).
                 properties:
                   addThingsToThingGroupParams:
-                    description: Parameters to define a mitigation action that moves
-                      devices associated with a certificate to one or more specified
-                      thing groups, typically for quarantine.
                     properties:
                       overrideDynamicGroups:
-                        description: Specifies if this mitigation action can move
-                          the things that triggered the mitigation action out of one
-                          or more dynamic thing groups.
                         type: boolean
                       thingGroupNames:
-                        description: The list of groups to which you want to add the
-                          things that triggered the mitigation action.
                         items:
                           maxLength: 128
                           minLength: 1
@@ -86,11 +74,8 @@ spec:
                     - thingGroupNames
                     type: object
                   enableIoTLoggingParams:
-                    description: Parameters to define a mitigation action that enables
-                      AWS IoT logging at a specified level of detail.
                     properties:
                       logLevel:
-                        description: Specifies which types of information are logged.
                         enum:
                         - DEBUG
                         - INFO
@@ -99,7 +84,6 @@ spec:
                         - UNSET_VALUE
                         type: string
                       roleArnForLogging:
-                        description: The ARN of the IAM role used for logging.
                         maxLength: 2048
                         minLength: 11
                         type: string
@@ -108,13 +92,8 @@ spec:
                     - roleArnForLogging
                     type: object
                   publishFindingToSnsParams:
-                    description: Parameters, to define a mitigation action that publishes
-                      findings to Amazon SNS. You can implement your own custom actions
-                      in response to the Amazon SNS messages.
                     properties:
                       topicArn:
-                        description: The ARN of the topic to which you want to publish
-                          the findings.
                         maxLength: 2048
                         minLength: 11
                         type: string
@@ -122,8 +101,6 @@ spec:
                     - topicArn
                     type: object
                   replaceDefaultPolicyVersionParams:
-                    description: Parameters to define a mitigation action that adds
-                      a blank policy to restrict permissions.
                     properties:
                       templateName:
                         enum:
@@ -134,8 +111,6 @@ spec:
                     - templateName
                     type: object
                   updateCACertificateParams:
-                    description: Parameters to define a mitigation action that changes
-                      the state of the CA certificate to inactive.
                     properties:
                       action:
                         enum:
@@ -146,8 +121,6 @@ spec:
                     - action
                     type: object
                   updateDeviceCertificateParams:
-                    description: Parameters to define a mitigation action that changes
-                      the state of the device certificate to inactive.
                     properties:
                       action:
                         enum:
@@ -161,17 +134,13 @@ spec:
               roleArn:
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The tag's key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag's value.
                       maxLength: 256
                       minLength: 1
                       type: string

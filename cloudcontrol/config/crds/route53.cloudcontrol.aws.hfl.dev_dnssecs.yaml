@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               hostedZoneId:
-                description: The unique string (ID) used to identify a hosted zone.
                 type: string
                 x-kubernetes-validations:
                 - message: 'hostedZoneId is create-only (CloudFormation createOnlyProperties):

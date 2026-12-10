@@ -51,21 +51,13 @@ spec:
               content:
                 x-kubernetes-preserve-unknown-fields: true
               tags:
-                description: A list of tags that you want to attach to the resource
-                  policy
                 items:
-                  description: A custom key-value pair associated with a resource
-                    within your organization.
                   properties:
                     key:
-                      description: The key identifier, or name, of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The string value that's associated with the key
-                        of the tag. You can set the value of a tag to an empty string,
-                        but you can't set the value of a tag to null.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -94,7 +86,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the resource policy.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -148,8 +139,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The unique identifier (ID) associated with this resource
-                  policy.
                 type: string
             type: object
         required:

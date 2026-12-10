@@ -49,44 +49,27 @@ spec:
           spec:
             properties:
               resourceArn:
-                description: The connection ARN of the source, or the database ARN
-                  of the target.
                 type: string
                 x-kubernetes-validations:
                 - message: 'resourceArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceProcessingProperties:
-                description: The resource properties associated with the integration
-                  source.
                 properties:
                   roleArn:
-                    description: The IAM role to access the Glue connection.
                     maxLength: 128
                     type: string
                 required:
                 - roleArn
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -96,25 +79,17 @@ spec:
                 maxItems: 50
                 type: array
               targetProcessingProperties:
-                description: The resource properties associated with the integration
-                  target.
                 properties:
                   connectionName:
-                    description: The Glue network connection to configure the Glue
-                      job running in the customer VPC.
                     maxLength: 128
                     type: string
                   eventBusArn:
-                    description: The ARN of an Eventbridge event bus to receive the
-                      integration status notification.
                     maxLength: 128
                     type: string
                   kmsArn:
-                    description: The ARN of the KMS key used for encryption.
                     maxLength: 128
                     type: string
                   roleArn:
-                    description: The IAM role to access the Glue database.
                     maxLength: 128
                     type: string
                 required:
@@ -195,7 +170,6 @@ spec:
                   type: object
                 type: array
               resourcePropertyArn:
-                description: The integration resource property ARN.
                 type: string
             type: object
         required:

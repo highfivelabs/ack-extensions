@@ -21,7 +21,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: KeyPair is the Schema for the KeyPairs API
         properties:
           apiVersion:
             description: |-
@@ -41,10 +40,8 @@ spec:
           metadata:
             type: object
           spec:
-            description: KeyPairSpec defines the desired state of KeyPair.
             properties:
               keyName:
-                description: A unique name for the key pair.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -55,12 +52,7 @@ spec:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               tags:
-                description: |-
-                  The tags. The value parameter is required, but if you don't want the tag
-                  to have a value, specify the parameter with no value, and we set the value
-                  to an empty string.
                 items:
-                  description: Describes a tag.
                   properties:
                     key:
                       type: string
@@ -72,13 +64,13 @@ spec:
             - keyName
             type: object
           status:
-            description: KeyPairStatus defines the observed state of KeyPair
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -108,11 +100,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service
@@ -143,15 +130,8 @@ spec:
                   type: object
                 type: array
               keyFingerprint:
-                description: |2-
-                     * For RSA key pairs, the key fingerprint is the MD5 public key fingerprint
-                     as specified in section 4 of RFC 4716.
-
-                     * For ED25519 key pairs, the key fingerprint is the base64-encoded SHA-256
-                     digest, which is the default for OpenSSH, starting with OpenSSH 6.8 (http://www.openssh.com/txt/release-6.8).
                 type: string
               keyPairID:
-                description: The ID of the resulting key pair.
                 type: string
             type: object
         type: object

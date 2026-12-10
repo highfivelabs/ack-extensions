@@ -1,169 +1,212 @@
 {
-  "typeName" : "AWS::ResourceGroups::Group",
-  "description" : "Schema for ResourceGroups::Group",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "ResourceQuery" : {
-      "type" : "object",
-      "properties" : {
-        "Type" : {
-          "type" : "string",
-          "enum" : [ "TAG_FILTERS_1_0", "CLOUDFORMATION_STACK_1_0" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "Configuration": {
+      "items": {
+        "$ref": "#/definitions/ConfigurationItem"
+      },
+      "type": "array"
+    },
+    "ConfigurationItem": {
+      "additionalProperties": false,
+      "properties": {
+        "Parameters": {
+          "items": {
+            "$ref": "#/definitions/ConfigurationParameter"
+          },
+          "type": "array"
         },
-        "Query" : {
-          "$ref" : "#/definitions/Query"
+        "Type": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Query" : {
-      "type" : "object",
-      "properties" : {
-        "ResourceTypeFilters" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+    "ConfigurationParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "type": "string"
         },
-        "StackIdentifier" : {
-          "type" : "string"
-        },
-        "TagFilters" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/TagFilter"
-          }
+        "Values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TagFilter" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+    "Query": {
+      "additionalProperties": false,
+      "properties": {
+        "ResourceTypeFilters": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "Values" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+        "StackIdentifier": {
+          "type": "string"
+        },
+        "TagFilters": {
+          "items": {
+            "$ref": "#/definitions/TagFilter"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "pattern" : "^(?!aws:).+"
+    "ResourceQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "Query": {
+          "$ref": "#/definitions/Query"
         },
-        "Value" : {
-          "type" : "string"
+        "Type": {
+          "enum": [
+            "TAG_FILTERS_1_0",
+            "CLOUDFORMATION_STACK_1_0"
+          ],
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Configuration" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ConfigurationItem"
-      }
-    },
-    "ConfigurationItem" : {
-      "type" : "object",
-      "properties" : {
-        "Type" : {
-          "type" : "string"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "pattern": "^(?!aws:).+",
+          "type": "string"
         },
-        "Parameters" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/ConfigurationParameter"
-          }
+        "Value": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ConfigurationParameter" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string"
+    "TagFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Values" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+        "Values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "The name of the resource group",
-      "type" : "string",
-      "maxLength" : 128
+  "handlers": {
+    "create": {
+      "permissions": [
+        "resource-groups:CreateGroup",
+        "resource-groups:Tag",
+        "cloudformation:DescribeStacks",
+        "cloudformation:ListStackResources",
+        "resource-groups:ListGroupResources",
+        "resource-groups:GroupResources"
+      ]
     },
-    "Description" : {
-      "description" : "The description of the resource group",
-      "type" : "string",
-      "maxLength" : 512
+    "delete": {
+      "permissions": [
+        "resource-groups:DeleteGroup",
+        "resource-groups:UnGroupResources"
+      ]
     },
-    "ResourceQuery" : {
-      "$ref" : "#/definitions/ResourceQuery"
+    "list": {
+      "permissions": [
+        "resource-groups:ListGroups"
+      ]
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "read": {
+      "permissions": [
+        "resource-groups:GetGroup",
+        "resource-groups:GetGroupQuery",
+        "resource-groups:GetTags",
+        "resource-groups:GetGroupConfiguration",
+        "resource-groups:ListGroupResources"
+      ]
     },
-    "Arn" : {
-      "description" : "The Resource Group ARN.",
-      "type" : "string"
-    },
-    "Configuration" : {
-      "$ref" : "#/definitions/Configuration"
-    },
-    "Resources" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string"
-      }
+    "update": {
+      "permissions": [
+        "resource-groups:UpdateGroup",
+        "resource-groups:GetTags",
+        "resource-groups:GetGroupQuery",
+        "resource-groups:UpdateGroupQuery",
+        "resource-groups:Tag",
+        "resource-groups:Untag",
+        "resource-groups:PutGroupConfiguration",
+        "resource-groups:GetGroupConfiguration",
+        "resource-groups:ListGroupResources",
+        "resource-groups:GroupResources",
+        "resource-groups:UnGroupResources",
+        "cloudformation:DescribeStacks",
+        "cloudformation:ListStackResources"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "primaryIdentifier" : [ "/properties/Name" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "resource-groups:Tag", "resource-groups:Untag", "resource-groups:GetTags" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "resource-groups:CreateGroup", "resource-groups:Tag", "cloudformation:DescribeStacks", "cloudformation:ListStackResources", "resource-groups:ListGroupResources", "resource-groups:GroupResources" ]
+  "primaryIdentifier": [
+    "/properties/Name"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "resource-groups:GetGroup", "resource-groups:GetGroupQuery", "resource-groups:GetTags", "resource-groups:GetGroupConfiguration", "resource-groups:ListGroupResources" ]
+    "Configuration": {
+      "$ref": "#/definitions/Configuration"
     },
-    "update" : {
-      "permissions" : [ "resource-groups:UpdateGroup", "resource-groups:GetTags", "resource-groups:GetGroupQuery", "resource-groups:UpdateGroupQuery", "resource-groups:Tag", "resource-groups:Untag", "resource-groups:PutGroupConfiguration", "resource-groups:GetGroupConfiguration", "resource-groups:ListGroupResources", "resource-groups:GroupResources", "resource-groups:UnGroupResources", "cloudformation:DescribeStacks", "cloudformation:ListStackResources" ]
+    "Description": {
+      "maxLength": 512,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "resource-groups:DeleteGroup", "resource-groups:UnGroupResources" ]
+    "Name": {
+      "maxLength": 128,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "resource-groups:ListGroups" ]
+    "ResourceQuery": {
+      "$ref": "#/definitions/ResourceQuery"
+    },
+    "Resources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "required": [
+    "Name"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "resource-groups:Tag",
+      "resource-groups:Untag",
+      "resource-groups:GetTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::ResourceGroups::Group"
 }

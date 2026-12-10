@@ -49,12 +49,6 @@ spec:
           spec:
             properties:
               lastUpdateReason:
-                description: The most recent reason for updating the customizable
-                  properties of a security control. This differs from the UpdateReason
-                  field of the BatchUpdateStandardsControlAssociations API, which
-                  tracks the reason for updating the enablement status of a control.
-                  This field accepts alphanumeric characters in addition to white
-                  spaces, dashes, and underscores.
                 type: string
               parameters:
                 additionalProperties:
@@ -62,10 +56,8 @@ spec:
                     value:
                       properties:
                         boolean:
-                          description: A control parameter that is a boolean.
                           type: boolean
                         double:
-                          description: A control parameter that is a double.
                           type: number
                         enum:
                           type: string
@@ -74,7 +66,6 @@ spec:
                             type: string
                           type: array
                         integer:
-                          description: A control parameter that is a integer.
                           type: integer
                         integerList:
                           items:

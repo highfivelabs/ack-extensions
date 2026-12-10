@@ -49,24 +49,14 @@ spec:
           spec:
             properties:
               dataResidency:
-                description: Data residency configuration for the workspace. WorkspaceGeo
-                  is immutable after creation.
                 properties:
                   allowedInferenceGeos:
-                    description: Permitted inference geo values. Omit to allow all
-                      geos (the service default of 'unrestricted'); otherwise list
-                      specific geos.
                     items:
                       type: string
                     type: array
                   defaultInferenceGeo:
-                    description: Default inference geo applied when requests omit
-                      the parameter. Defaults to 'global' if omitted. Must be a member
-                      of AllowedInferenceGeos unless AllowedInferenceGeos is omitted.
                     type: string
                   workspaceGeo:
-                    description: Geographic region for workspace data storage. Immutable
-                      after creation. Defaults to 'us' if omitted.
                     type: string
                 type: object
                 x-kubernetes-validations:
@@ -74,22 +64,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the workspace.
                 maxLength: 40
                 minLength: 1
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -124,7 +109,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the workspace.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -178,10 +162,8 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the workspace was created.
                 type: string
               id:
-                description: The unique identifier of the workspace.
                 type: string
             type: object
         required:

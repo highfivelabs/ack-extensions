@@ -49,12 +49,8 @@ spec:
           spec:
             properties:
               mountOptions:
-                description: The NFS mount options that DataSync can use to mount
-                  your NFS share.
                 properties:
                   version:
-                    description: The specific NFS version that you want DataSync to
-                      use to mount your NFS share.
                     enum:
                     - AUTOMATIC
                     - NFS3
@@ -64,11 +60,8 @@ spec:
                     type: string
                 type: object
               onPremConfig:
-                description: Contains a list of Amazon Resource Names (ARNs) of agents
-                  that are used to connect an NFS server.
                 properties:
                   agentArns:
-                    description: ARN(s) of the agent(s) to use for an NFS location.
                     items:
                       maxLength: 128
                       type: string
@@ -79,28 +72,19 @@ spec:
                 - agentArns
                 type: object
               serverHostname:
-                description: The name of the NFS server. This value is the IP address
-                  or DNS name of the NFS server.
                 maxLength: 255
                 type: string
               subdirectory:
-                description: The subdirectory in the NFS file system that is used
-                  to read data from the NFS source location or write data to the NFS
-                  destination.
                 maxLength: 4096
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key for an AWS resource tag.
                       maxLength: 256
                       minLength: 1
                       type: string
                     value:
-                      description: The value for an AWS resource tag.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -181,10 +165,8 @@ spec:
                   type: object
                 type: array
               locationArn:
-                description: The Amazon Resource Name (ARN) of the NFS location.
                 type: string
               locationUri:
-                description: The URL of the NFS location that was described.
                 type: string
             type: object
         required:

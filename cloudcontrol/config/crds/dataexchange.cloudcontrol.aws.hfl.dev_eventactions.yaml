@@ -49,21 +49,14 @@ spec:
           spec:
             properties:
               action:
-                description: What occurs after a certain event.
                 properties:
                   exportRevisionToS3:
-                    description: Details of the operation to be performed by the job.
                     properties:
                       encryption:
-                        description: Encryption configuration of the export job.
                         properties:
                           kmsKeyArn:
-                            description: The Amazon Resource Name (ARN) of the AWS
-                              KMS key you want to use to encrypt the Amazon S3 objects.
                             type: string
                           type:
-                            description: The type of server side encryption used for
-                              encrypting the objects in Amazon S3.
                             enum:
                             - aws:kms
                             - AES256
@@ -72,16 +65,10 @@ spec:
                         - type
                         type: object
                       revisionDestination:
-                        description: A revision destination is the Amazon S3 bucket
-                          folder destination to where the export will be sent.
                         properties:
                           bucket:
-                            description: The Amazon S3 bucket that is the destination
-                              for the event action.
                             type: string
                           keyPattern:
-                            description: A string representing the pattern for generated
-                              names of the individual assets in the revision.
                             type: string
                         required:
                         - bucket
@@ -91,13 +78,10 @@ spec:
                     type: object
                 type: object
               event:
-                description: What occurs to start an action.
                 properties:
                   revisionPublished:
-                    description: Information about the published revision.
                     properties:
                       dataSetId:
-                        description: The data set ID of the published revision.
                         type: string
                     required:
                     - dataSetId
@@ -108,15 +92,11 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags for the event action.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       type: string
                     value:
-                      description: The value for the tag.
                       type: string
                   required:
                   - key
@@ -148,7 +128,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN for the event action.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -202,15 +181,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The date and time that the event action was created,
-                  in ISO 8601 format.
                 type: string
               eventActionId:
-                description: The unique identifier for the event action.
                 type: string
               updatedAt:
-                description: The date and time that the event action was last updated,
-                  in ISO 8601 format.
                 type: string
             type: object
         required:

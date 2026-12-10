@@ -49,103 +49,63 @@ spec:
           spec:
             properties:
               dataMigrationIdentifier:
-                description: '[DEPRECATED] This property is unused and will be ignored.
-                  Identity is managed via the resource ARN (primaryIdentifier) and
-                  Name (additionalIdentifier).'
                 maxLength: 300
                 minLength: 1
                 type: string
               dataMigrationName:
-                description: The property describes a name to identify the data migration.
                 maxLength: 300
                 minLength: 1
                 type: string
               dataMigrationSettings:
                 properties:
                   cloudwatchLogsEnabled:
-                    description: The property specifies whether to enable the CloudWatch
-                      log.
                     type: boolean
                   numberOfJobs:
-                    description: The number of parallel jobs that trigger parallel
-                      threads to unload the tables from the source, and then load
-                      them to the target.
                     maximum: 50
                     minimum: 1
                     type: integer
                   selectionRules:
-                    description: The property specifies the rules of selecting objects
-                      for data migration.
                     type: string
                 type: object
               dataMigrationType:
-                description: The property describes the type of migration.
                 enum:
                 - full-load
                 - cdc
                 - full-load-and-cdc
                 type: string
               migrationProjectIdentifier:
-                description: The property describes an identifier for the migration
-                  project. It is used for describing/deleting/modifying can be name/arn
                 maxLength: 255
                 minLength: 1
                 type: string
               serviceAccessRoleArn:
-                description: The property describes Amazon Resource Name (ARN) of
-                  the service access role.
                 maxLength: 300
                 minLength: 1
                 type: string
               sourceDataSettings:
-                description: The property describes the settings for the data migration.
                 items:
                   properties:
                     cdcStartPosition:
-                      description: The property is a point in the database engine's
-                        log that defines a time where you can begin CDC.
                       maxLength: 40
                       type: string
                     cdcStartTime:
-                      description: The property indicates the start time for a change
-                        data capture (CDC) operation. The value is server time in
-                        UTC format.
                       maxLength: 40
                       type: string
                     cdcStopTime:
-                      description: The property indicates the stop time for a change
-                        data capture (CDC) operation. The value is server time in
-                        UTC format.
                       maxLength: 40
                       type: string
                     slotName:
-                      description: The property sets the name of a previously created
-                        logical replication slot for a change data capture (CDC) load
-                        of the source instance.
                       maxLength: 255
                       type: string
                   type: object
                 type: array
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -227,10 +187,8 @@ spec:
                   type: object
                 type: array
               dataMigrationArn:
-                description: The property describes an ARN of the data migration.
                 type: string
               dataMigrationCreateTime:
-                description: The property describes the create time of the data migration.
                 type: string
             type: object
         required:

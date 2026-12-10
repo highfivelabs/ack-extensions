@@ -49,59 +49,41 @@ spec:
           spec:
             properties:
               bridgeArn:
-                description: The Amazon Resource Number (ARN) of the bridge.
                 type: string
                 x-kubernetes-validations:
                 - message: 'bridgeArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               flowSource:
-                description: The source of the bridge. A flow source originates in
-                  MediaConnect as an existing cloud flow.
                 properties:
                   flowArn:
-                    description: The ARN of the cloud flow used as a source of this
-                      bridge.
                     type: string
                   flowVpcInterfaceAttachment:
-                    description: The settings for attaching a VPC interface to an
-                      resource.
                     properties:
                       vpcInterfaceName:
-                        description: The name of the VPC interface to use for this
-                          resource.
                         type: string
                     type: object
                 required:
                 - flowArn
                 type: object
               name:
-                description: The name of the source.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               networkSource:
-                description: The source of the bridge. A network source originates
-                  at your premises.
                 properties:
                   multicastIp:
-                    description: The network source multicast IP.
                     type: string
                   multicastSourceSettings:
-                    description: The settings related to the multicast source.
                     properties:
                       multicastSourceIp:
-                        description: The IP address of the source for source-specific
-                          multicast (SSM).
                         type: string
                     type: object
                   networkName:
-                    description: The network source's gateway network name.
                     type: string
                   port:
-                    description: The network source port.
                     type: integer
                   protocol:
                     enum:

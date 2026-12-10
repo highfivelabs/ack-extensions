@@ -49,9 +49,6 @@ spec:
           spec:
             properties:
               eventBusArn:
-                description: The Amazon Resource Name (ARN) of the event bus whose
-                  resource policy this is. The bus must already exist. This resource
-                  does not create it.
                 maxLength: 1011
                 minLength: 1
                 type: string
@@ -60,22 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               policyDocument:
-                description: The resource policy document, as a JSON object. The document
-                  can be up to 20 KB. This quota is adjustable. An empty object is
-                  not a valid policy. To remove the policy, delete this resource.
-                  The principals in the document must exist and be visible to the
-                  service when the policy is written. When you create a new IAM role
-                  or user, that principal might not be immediately visible to the
-                  service. You might need to enforce a delay before you include it
-                  in the document. For more information, see "Changes that I make
-                  are not always immediately visible" in the IAM User Guide. Declare
-                  Version. Write AWS account and role principals as ARNs rather than
-                  as account IDs. Write a single Action, Resource, or principal value
-                  as a scalar rather than as a one-element list. The service returns
-                  these forms as you wrote them. It normalizes other forms, and a
-                  normalized value can appear as drift. A stack update replaces the
-                  whole policy with this document, including any change made outside
-                  CloudFormation. For ...
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
             required:
@@ -154,8 +135,6 @@ spec:
                   type: object
                 type: array
               revisionId:
-                description: The revision identifier the service assigned to the stored
-                  policy. The identifier changes on every successful write.
                 type: string
             type: object
         required:
