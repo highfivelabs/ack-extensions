@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               loggingConfigurationIdentifiers:
-                description: Array of logging configuration identifiers attached to
-                  the room.
                 items:
                   maxLength: 128
                   minLength: 1
@@ -58,57 +56,37 @@ spec:
                 minItems: 0
                 type: array
               maximumMessageLength:
-                description: The maximum number of characters in a single message.
                 maximum: 500
                 minimum: 1
                 type: integer
               maximumMessageRatePerSecond:
-                description: The maximum number of messages per second that can be
-                  sent to the room.
                 maximum: 10
                 minimum: 1
                 type: integer
               messageReviewHandler:
-                description: Configuration information for optional review of messages.
                 properties:
                   fallbackResult:
-                    description: Specifies the fallback behavior if the handler does
-                      not return a valid response, encounters an error, or times out.
                     enum:
                     - ALLOW
                     - DENY
                     type: string
                   uri:
-                    description: Identifier of the message review handler.
                     maxLength: 170
                     minLength: 0
                     type: string
                 type: object
               name:
-                description: The name of the room. The value does not need to be unique.
                 maxLength: 128
                 minLength: 0
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -135,8 +113,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Room ARN is automatically generated on creation and assigned
-                  as the unique identifier.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -190,7 +166,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The system-generated ID of the room.
                 type: string
             type: object
         required:

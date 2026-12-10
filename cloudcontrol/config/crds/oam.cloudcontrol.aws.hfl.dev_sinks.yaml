@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               name:
-                description: The name of the ObservabilityAccessManager Sink.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -57,18 +56,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               policy:
-                description: The policy of this ObservabilityAccessManager Sink.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               tags:
                 additionalProperties:
-                  description: The value for the tag. You can specify a value that
-                    is 0 to 256 Unicode characters in length and cannot be prefixed
-                    with aws:.
                   maxLength: 256
                   minLength: 0
                   type: string
-                description: Tags to apply to the sink
                 type: object
             required:
             - name
@@ -94,8 +88,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon resource name (ARN) of the ObservabilityAccessManager
-                  Sink
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

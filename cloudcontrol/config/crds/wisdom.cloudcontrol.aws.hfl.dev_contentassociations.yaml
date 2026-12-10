@@ -65,7 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               associationType:
-                description: The type of association.
                 enum:
                 - AMAZON_CONNECT_GUIDE
                 type: string
@@ -74,22 +73,18 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               contentId:
-                description: The identifier of the content.
                 type: string
                 x-kubernetes-validations:
                 - message: 'contentId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               knowledgeBaseId:
-                description: The identifier of the knowledge base.
                 type: string
                 x-kubernetes-validations:
                 - message: 'knowledgeBaseId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags used to organize, track, or control access for
-                  this resource.
                 items:
                   properties:
                     key:
@@ -199,16 +194,12 @@ spec:
                   type: object
                 type: array
               contentArn:
-                description: The Amazon Resource Name (ARN) of the content.
                 type: string
               contentAssociationArn:
-                description: The Amazon Resource Name (ARN) of the content association.
                 type: string
               contentAssociationId:
-                description: The identifier of the content association.
                 type: string
               knowledgeBaseArn:
-                description: The Amazon Resource Name (ARN) of the knowledge base.
                 type: string
             type: object
         required:

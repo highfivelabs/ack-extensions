@@ -1,35 +1,50 @@
 {
-  "typeName" : "AWS::ResourceExplorer2::DefaultViewAssociation",
-  "description" : "Definition of AWS::ResourceExplorer2::DefaultViewAssociation Resource Type",
-  "properties" : {
-    "ViewArn" : {
-      "type" : "string"
+  "additionalProperties": false,
+  "handlers": {
+    "create": {
+      "permissions": [
+        "resource-explorer-2:GetDefaultView",
+        "resource-explorer-2:AssociateDefaultView"
+      ]
     },
-    "AssociatedAwsPrincipal" : {
-      "description" : "The AWS principal that the default view is associated with, used as the unique identifier for this resource.",
-      "type" : "string",
-      "pattern" : "^[0-9]{12}$"
+    "delete": {
+      "permissions": [
+        "resource-explorer-2:GetDefaultView",
+        "resource-explorer-2:DisassociateDefaultView"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "resource-explorer-2:GetDefaultView"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "resource-explorer-2:GetDefaultView",
+        "resource-explorer-2:AssociateDefaultView"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : false
-  },
-  "required" : [ "ViewArn" ],
-  "primaryIdentifier" : [ "/properties/AssociatedAwsPrincipal" ],
-  "readOnlyProperties" : [ "/properties/AssociatedAwsPrincipal" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "resource-explorer-2:GetDefaultView", "resource-explorer-2:AssociateDefaultView" ]
+  "primaryIdentifier": [
+    "/properties/AssociatedAwsPrincipal"
+  ],
+  "properties": {
+    "AssociatedAwsPrincipal": {
+      "pattern": "^[0-9]{12}$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "resource-explorer-2:GetDefaultView", "resource-explorer-2:AssociateDefaultView" ]
-    },
-    "read" : {
-      "permissions" : [ "resource-explorer-2:GetDefaultView" ]
-    },
-    "delete" : {
-      "permissions" : [ "resource-explorer-2:GetDefaultView", "resource-explorer-2:DisassociateDefaultView" ]
+    "ViewArn": {
+      "type": "string"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/AssociatedAwsPrincipal"
+  ],
+  "required": [
+    "ViewArn"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::ResourceExplorer2::DefaultViewAssociation"
 }

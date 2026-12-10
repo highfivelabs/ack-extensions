@@ -141,7 +141,6 @@ spec:
               tags:
                 additionalProperties:
                   type: string
-                description: A key-value pair to associate with a resource.
                 type: object
             required:
             - priority

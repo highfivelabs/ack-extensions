@@ -49,16 +49,12 @@ spec:
           spec:
             properties:
               resourceArn:
-                description: Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
-                  of the resource to associate with the resource share.
                 type: string
                 x-kubernetes-validations:
                 - message: 'resourceArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               resourceShareArn:
-                description: Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
-                  of the resource share.
                 type: string
                 x-kubernetes-validations:
                 - message: 'resourceShareArn is create-only (CloudFormation createOnlyProperties):
@@ -118,7 +114,6 @@ spec:
                 - region
                 type: object
               associationType:
-                description: The type of entity included in this association.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -172,17 +167,12 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The date and time when the association was created.
                 type: string
               external:
-                description: Indicates whether the principal belongs to the same organization
-                  in AWS Organizations as the AWS account that owns the resource share.
                 type: boolean
               lastUpdatedTime:
-                description: The date and time when the association was last updated.
                 type: string
               status:
-                description: The current status of the association.
                 type: string
             type: object
         required:

@@ -1,159 +1,215 @@
 {
-  "typeName" : "AWS::RolesAnywhere::TrustAnchor",
-  "description" : "Definition of AWS::RolesAnywhere::TrustAnchor Resource Type.",
-  "definitions" : {
-    "NotificationChannel" : {
-      "type" : "string",
-      "enum" : [ "ALL" ]
+  "additionalProperties": false,
+  "definitions": {
+    "NotificationChannel": {
+      "enum": [
+        "ALL"
+      ],
+      "type": "string"
     },
-    "NotificationEvent" : {
-      "type" : "string",
-      "enum" : [ "CA_CERTIFICATE_EXPIRY", "END_ENTITY_CERTIFICATE_EXPIRY" ]
+    "NotificationEvent": {
+      "enum": [
+        "CA_CERTIFICATE_EXPIRY",
+        "END_ENTITY_CERTIFICATE_EXPIRY"
+      ],
+      "type": "string"
     },
-    "NotificationSetting" : {
-      "type" : "object",
-      "properties" : {
-        "Enabled" : {
-          "type" : "boolean"
+    "NotificationSetting": {
+      "additionalProperties": false,
+      "properties": {
+        "Channel": {
+          "$ref": "#/definitions/NotificationChannel"
         },
-        "Event" : {
-          "$ref" : "#/definitions/NotificationEvent"
+        "Enabled": {
+          "type": "boolean"
         },
-        "Threshold" : {
-          "type" : "number",
-          "maximum" : 360,
-          "minimum" : 1
+        "Event": {
+          "$ref": "#/definitions/NotificationEvent"
         },
-        "Channel" : {
-          "$ref" : "#/definitions/NotificationChannel"
+        "Threshold": {
+          "maximum": 360,
+          "minimum": 1,
+          "type": "number"
         }
       },
-      "required" : [ "Enabled", "Event" ],
-      "additionalProperties" : false
+      "required": [
+        "Enabled",
+        "Event"
+      ],
+      "type": "object"
     },
-    "Source" : {
-      "type" : "object",
-      "properties" : {
-        "SourceType" : {
-          "$ref" : "#/definitions/TrustAnchorType"
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "SourceData": {
+          "$ref": "#/definitions/SourceData"
         },
-        "SourceData" : {
-          "$ref" : "#/definitions/SourceData"
+        "SourceType": {
+          "$ref": "#/definitions/TrustAnchorType"
         }
       },
-      "required" : [ "SourceType", "SourceData" ],
-      "additionalProperties" : false
+      "required": [
+        "SourceType",
+        "SourceData"
+      ],
+      "type": "object"
     },
-    "SourceData" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "X509CertificateData",
-        "properties" : {
-          "X509CertificateData" : {
-            "type" : "string"
-          }
+    "SourceData": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "X509CertificateData": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "X509CertificateData"
+          ],
+          "type": "object"
         },
-        "required" : [ "X509CertificateData" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "AcmPcaArn",
-        "properties" : {
-          "AcmPcaArn" : {
-            "type" : "string"
-          }
-        },
-        "required" : [ "AcmPcaArn" ],
-        "additionalProperties" : false
-      } ]
+        {
+          "additionalProperties": false,
+          "properties": {
+            "AcmPcaArn": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "AcmPcaArn"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "TrustAnchorType" : {
-      "type" : "string",
-      "enum" : [ "AWS_ACM_PCA", "CERTIFICATE_BUNDLE" ]
+    "TrustAnchorType": {
+      "enum": [
+        "AWS_ACM_PCA",
+        "CERTIFICATE_BUNDLE"
+      ],
+      "type": "string"
     }
   },
-  "properties" : {
-    "Enabled" : {
-      "type" : "boolean"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iam:CreateServiceLinkedRole",
+        "rolesanywhere:CreateTrustAnchor",
+        "rolesanywhere:TagResource"
+      ]
     },
-    "Name" : {
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "rolesanywhere:DeleteTrustAnchor"
+      ]
     },
-    "NotificationSettings" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/NotificationSetting"
+    "list": {
+      "permissions": [
+        "rolesanywhere:ListTrustAnchors",
+        "rolesanywhere:ListTagsForResource"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "rolesanywhere:GetTrustAnchor",
+        "rolesanywhere:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "acm-pca:GetCertificateAuthorityCertificate",
+        "rolesanywhere:ListTagsForResource",
+        "rolesanywhere:TagResource",
+        "rolesanywhere:UntagResource",
+        "rolesanywhere:EnableTrustAnchor",
+        "rolesanywhere:DisableTrustAnchor",
+        "rolesanywhere:UpdateTrustAnchor",
+        "rolesanywhere:GetTrustAnchor",
+        "rolesanywhere:PutNotificationSettings",
+        "rolesanywhere:ResetNotificationSettings"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/TrustAnchorId"
+  ],
+  "properties": {
+    "Enabled": {
+      "type": "boolean"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "NotificationSettings": {
+      "items": {
+        "$ref": "#/definitions/NotificationSetting"
       },
-      "maxItems" : 50,
-      "minItems" : 0
+      "maxItems": 50,
+      "minItems": 0,
+      "type": "array"
     },
-    "Source" : {
-      "$ref" : "#/definitions/Source"
+    "Source": {
+      "$ref": "#/definitions/Source"
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "maxItems" : 200,
-      "minItems" : 0
+      "maxItems": 200,
+      "minItems": 0,
+      "type": "array"
     },
-    "TrustAnchorId" : {
-      "type" : "string",
-      "pattern" : "[a-f0-9]{8}-([a-z0-9]{4}-){3}[a-z0-9]{12}"
+    "TrustAnchorArn": {
+      "pattern": "[a-f0-9]{8}-([a-z0-9]{4}-){3}[a-z0-9]{12}",
+      "type": "string"
     },
-    "TrustAnchorArn" : {
-      "type" : "string",
-      "pattern" : "[a-f0-9]{8}-([a-z0-9]{4}-){3}[a-z0-9]{12}"
+    "TrustAnchorId": {
+      "pattern": "[a-f0-9]{8}-([a-z0-9]{4}-){3}[a-z0-9]{12}",
+      "type": "string"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "rolesanywhere:UntagResource", "rolesanywhere:TagResource", "rolesanywhere:ListTagsForResource" ]
+  "propertyTransform": {
+    "/properties/Source/SourceData/X509CertificateData": "$replace(X509CertificateData, /\\s+$/, '')"
   },
-  "required" : [ "Name", "Source" ],
-  "readOnlyProperties" : [ "/properties/TrustAnchorId", "/properties/TrustAnchorArn" ],
-  "primaryIdentifier" : [ "/properties/TrustAnchorId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iam:CreateServiceLinkedRole", "rolesanywhere:CreateTrustAnchor", "rolesanywhere:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "rolesanywhere:GetTrustAnchor", "rolesanywhere:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "acm-pca:GetCertificateAuthorityCertificate", "rolesanywhere:ListTagsForResource", "rolesanywhere:TagResource", "rolesanywhere:UntagResource", "rolesanywhere:EnableTrustAnchor", "rolesanywhere:DisableTrustAnchor", "rolesanywhere:UpdateTrustAnchor", "rolesanywhere:GetTrustAnchor", "rolesanywhere:PutNotificationSettings", "rolesanywhere:ResetNotificationSettings" ]
-    },
-    "delete" : {
-      "permissions" : [ "rolesanywhere:DeleteTrustAnchor" ]
-    },
-    "list" : {
-      "permissions" : [ "rolesanywhere:ListTrustAnchors", "rolesanywhere:ListTagsForResource" ]
-    }
+  "readOnlyProperties": [
+    "/properties/TrustAnchorId",
+    "/properties/TrustAnchorArn"
+  ],
+  "required": [
+    "Name",
+    "Source"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "rolesanywhere:UntagResource",
+      "rolesanywhere:TagResource",
+      "rolesanywhere:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "additionalProperties" : false,
-  "propertyTransform" : {
-    "/properties/Source/SourceData/X509CertificateData" : "$replace(X509CertificateData, /\\s+$/, '')"
-  }
+  "typeName": "AWS::RolesAnywhere::TrustAnchor"
 }

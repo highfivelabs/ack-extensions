@@ -48,17 +48,14 @@ spec:
           spec:
             properties:
               hubDescription:
-                description: A description of the hub.
                 maxLength: 1023
                 minLength: 0
                 type: string
               hubDisplayName:
-                description: The display name of the hub.
                 maxLength: 255
                 minLength: 0
                 type: string
               hubName:
-                description: The name of the hub.
                 maxLength: 63
                 minLength: 0
                 type: string
@@ -67,7 +64,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               hubSearchKeywords:
-                description: The searchable keywords for the hub.
                 items:
                   maxLength: 255
                   minLength: 0
@@ -76,10 +72,8 @@ spec:
                 minItems: 0
                 type: array
               s3StorageConfig:
-                description: The Amazon S3 storage configuration for the hub.
                 properties:
                   s3OutputPath:
-                    description: The Amazon S3 bucket prefix for hosting hub content.
                     maxLength: 1024
                     minLength: 0
                     type: string
@@ -89,7 +83,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Tags to associate with the hub.
                 items:
                   properties:
                     key:
@@ -186,16 +179,12 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The date and time that the hub was created.
                 type: string
               hubArn:
-                description: The Amazon Resource Name (ARN) of the hub.
                 type: string
               hubStatus:
-                description: The status of the hub.
                 type: string
               lastModifiedTime:
-                description: The date and time that the hub was last modified.
                 type: string
             type: object
         required:

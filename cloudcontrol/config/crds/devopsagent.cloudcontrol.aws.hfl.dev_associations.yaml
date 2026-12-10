@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               agentSpaceId:
-                description: The unique identifier of the AgentSpace
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -58,48 +57,28 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               configuration:
-                description: The configuration that directs how AgentSpace interacts
-                  with the given service
                 properties:
                   aws:
-                    description: AWS association for 'monitor' account
                     properties:
                       accountId:
-                        description: AWS Account Id corresponding to provided resources
                         type: string
                       accountType:
-                        description: Account Type 'monitor' for DevOpsAgent monitoring
                         enum:
                         - monitor
                         type: string
                       agentElevatedRoleArn:
-                        description: The IAM role that AWS DevOps Agent assumes to
-                          perform elevated directed actions in this AWS account. Elevated
-                          actions also require ElevatedActionsEnabled to be set in
-                          the Preferences of the AgentSpace. When not provided, only
-                          non-elevated directed actions are available. Removing this
-                          property from the template clears the role on update. Setting
-                          this role is subject to the same iam:PassRole requirement
-                          as AssumableRoleArn.
                         type: string
                       assumableRoleArn:
-                        description: Role ARN to be assumed by DevOpsAgent to operate
-                          on behalf of customer
                         type: string
                       resources:
-                        description: List of AWS resources
                         items:
-                          description: AWS resource definition
                           properties:
                             resourceArn:
-                              description: The Amazon Resource Name (ARN) of the resource
                               type: string
                             resourceMetadata:
-                              description: Additional metadata for the resource
                               type: object
                               x-kubernetes-preserve-unknown-fields: true
                             resourceType:
-                              description: Resource type
                               enum:
                               - AWS::CloudFormation::Stack
                               - AWS::ECR::Repository
@@ -111,9 +90,7 @@ spec:
                           type: object
                         type: array
                       tags:
-                        description: List of AWS tags as key-value pairs
                         items:
-                          description: A key-value pair for tags
                           properties:
                             key:
                               maxLength: 512
@@ -134,28 +111,19 @@ spec:
                     - assumableRoleArn
                     type: object
                   azure:
-                    description: Azure subscription integration configuration
                     properties:
                       subscriptionId:
-                        description: Azure subscription ID corresponding to provided
-                          resources
                         type: string
                     required:
                     - subscriptionId
                     type: object
                   dynatrace:
-                    description: Dynatrace monitoring configuration
                     properties:
                       enableWebhookUpdates:
-                        description: When set to true, enables the Agent Space to
-                          create and update webhooks for receiving notifications and
-                          events from the service
                         type: boolean
                       envId:
-                        description: Dynatrace environment id
                         type: string
                       resources:
-                        description: List of Dynatrace resources to monitor
                         items:
                           type: string
                         type: array
@@ -163,31 +131,22 @@ spec:
                     - envId
                     type: object
                   eventChannel:
-                    description: EventChannelconfiguration
                     properties:
                       enableWebhookUpdates:
-                        description: When set to true, enables the Agent Space to
-                          create and update webhooks for receiving notifications and
-                          events from the service
                         type: boolean
                     type: object
                   gitHub:
-                    description: GitHub repository integration configuration
                     properties:
                       owner:
-                        description: Repository owner
                         type: string
                       ownerType:
-                        description: Type of repository owner
                         enum:
                         - organization
                         - user
                         type: string
                       repoId:
-                        description: Associated Github repo ID
                         type: string
                       repoName:
-                        description: Associated Github repo name
                         type: string
                     required:
                     - owner
@@ -196,45 +155,30 @@ spec:
                     - repoName
                     type: object
                   gitLab:
-                    description: GitLab project integration configuration
                     properties:
                       enableWebhookUpdates:
-                        description: When set to true, enables the Agent Space to
-                          create and update webhooks for receiving notifications and
-                          events from the service
                         type: boolean
                       instanceIdentifier:
-                        description: GitLab instance identifier
                         type: string
                       projectId:
-                        description: GitLab numeric project ID
                         type: string
                       projectPath:
-                        description: Full GitLab project path (e.g., namespace/project-name)
                         type: string
                     required:
                     - projectId
                     - projectPath
                     type: object
                   mcpServer:
-                    description: MCP server configuration
                     properties:
                       description:
-                        description: The description of the MCP server
                         type: string
                       enableWebhookUpdates:
-                        description: When set to true, enables the Agent Space to
-                          create and update webhooks for receiving notifications and
-                          events from the service
                         type: boolean
                       endpoint:
-                        description: MCP server endpoint URL
                         type: string
                       name:
-                        description: The name of the MCP server
                         type: string
                       tools:
-                        description: List of MCP tools that can be used with the association
                         items:
                           type: string
                         type: array
@@ -242,64 +186,35 @@ spec:
                     - tools
                     type: object
                   mcpServerDatadog:
-                    description: Datadog MCP server configuration
                     properties:
                       description:
-                        description: The description of the MCP server
                         type: string
                       enableWebhookUpdates:
-                        description: When set to true, enables the Agent Space to
-                          create and update webhooks for receiving notifications and
-                          events from the service
                         type: boolean
                       enabledElevatedTools:
-                        description: 'The mutative MCP tools enabled for this integration,
-                          by tool name. Only tools the service classifies as MUTATIVE
-                          may be listed; other names are rejected. Tool names can
-                          be found in the console or from the association''s current
-                          configuration. The list fully replaces the stored value
-                          on update: removing a name disables that tool, and removing
-                          the property disables all elevated tools.'
                         items:
                           maxLength: 128
                           minLength: 1
                           type: string
                         type: array
                       endpoint:
-                        description: MCP server endpoint URL
                         type: string
                       name:
-                        description: The name of the MCP server
                         type: string
                     type: object
                   mcpServerGrafana:
-                    description: Grafana MCP server configuration
                     properties:
                       enableWebhookUpdates:
-                        description: When set to true, enables the Agent Space to
-                          create and update webhooks for receiving notifications and
-                          events from the service
                         type: boolean
                       enabledElevatedTools:
-                        description: 'The mutative MCP tools enabled for this integration,
-                          by tool name. Only tools the service classifies as MUTATIVE
-                          may be listed; other names are rejected. Tool names can
-                          be found in the console or from the association''s current
-                          configuration. The list fully replaces the stored value
-                          on update: removing a name disables that tool, and removing
-                          the property disables all elevated tools. Independent of
-                          Tools, which selects the toolsets available to the agent.'
                         items:
                           maxLength: 128
                           minLength: 1
                           type: string
                         type: array
                       endpoint:
-                        description: MCP server endpoint URL
                         type: string
                       tools:
-                        description: List of tool categories to enable for the Grafana
-                          MCP server
                         items:
                           enum:
                           - alerting
@@ -327,24 +242,19 @@ spec:
                     - endpoint
                     type: object
                   mcpServerNewRelic:
-                    description: NewRelic MCP server configuration
                     properties:
                       accountId:
-                        description: New Relic Account ID
                         minLength: 6
                         type: string
                       endpoint:
-                        description: MCP server endpoint URL (e.g., https://mcp.newrelic.com/mcp/)
                         type: string
                     required:
                     - accountId
                     - endpoint
                     type: object
                   mcpServerSigV4:
-                    description: SigV4-authenticated MCP server configuration
                     properties:
                       tools:
-                        description: List of MCP tools available for the association
                         items:
                           type: string
                         type: array
@@ -352,37 +262,23 @@ spec:
                     - tools
                     type: object
                   mcpServerSplunk:
-                    description: Splunk MCP server configuration
                     properties:
                       description:
-                        description: The description of the MCP server
                         type: string
                       enableWebhookUpdates:
-                        description: When set to true, enables the Agent Space to
-                          create and update webhooks for receiving notifications and
-                          events from the service
                         type: boolean
                       endpoint:
-                        description: MCP server endpoint URL
                         type: string
                       name:
-                        description: The name of the MCP server
                         type: string
                     type: object
                   pagerDuty:
-                    description: PagerDuty integration configuration
                     properties:
                       customerEmail:
-                        description: Email to be used in PagerDuty API header
                         type: string
                       enableWebhookUpdates:
-                        description: When set to true, enables the Agent Space to
-                          create and update webhooks for receiving notifications and
-                          events from the service
                         type: boolean
                       services:
-                        description: List of PagerDuty service IDs available for the
-                          association
                         items:
                           type: string
                         type: array
@@ -391,36 +287,19 @@ spec:
                     - services
                     type: object
                   serviceNow:
-                    description: ServiceNow integration configuration
                     properties:
                       enableWebhookUpdates:
-                        description: When set to true, enables the Agent Space to
-                          create and update webhooks for receiving notifications and
-                          events from the service
                         type: boolean
                       instanceId:
-                        description: ServiceNow instance ID
                         type: string
                     type: object
                   slack:
-                    description: Slack workspace integration configuration
                     properties:
                       bidirectional:
-                        description: Optional bidirectional communication configuration.
-                          Supply this configuration and set Enabled to true so you
-                          can interact with the agent directly from Slack
                         properties:
                           enabled:
-                            description: Whether bidirectional communication is enabled
-                              for this association. When set to true, you can mention
-                              the agent in a configured Slack channel and it responds
-                              in that channel. When omitted or set to false, the agent
-                              ignores mentions and only sends notifications
                             type: boolean
                           roleArn:
-                            description: IAM role ARN that AWS DevOps Agent assumes
-                              to exchange messages with your Slack workspace on behalf
-                              of this association
                             maxLength: 255
                             minLength: 1
                             type: string
@@ -428,18 +307,14 @@ spec:
                         - roleArn
                         type: object
                       transmissionTarget:
-                        description: Transmission targets for agent notifications
                         properties:
                           incidentResponseTarget:
-                            description: Slack channel configuration
                             properties:
                               channelId:
-                                description: Slack channel ID
                                 maxLength: 16
                                 minLength: 8
                                 type: string
                               channelName:
-                                description: Slack channel name
                                 type: string
                             required:
                             - channelId
@@ -448,10 +323,8 @@ spec:
                         - incidentResponseTarget
                         type: object
                       workspaceId:
-                        description: Associated Slack workspace ID
                         type: string
                       workspaceName:
-                        description: Associated Slack workspace name
                         type: string
                     required:
                     - transmissionTarget
@@ -459,44 +332,26 @@ spec:
                     - workspaceName
                     type: object
                   sourceAws:
-                    description: AWS association for 'source' account
                     properties:
                       accountId:
-                        description: AWS Account Id corresponding to provided resources
                         type: string
                       accountType:
-                        description: Account Type 'source' for DevOpsAgent monitoring
                         enum:
                         - source
                         type: string
                       agentElevatedRoleArn:
-                        description: The IAM role that AWS DevOps Agent assumes to
-                          perform elevated directed actions in this AWS account. Elevated
-                          actions also require ElevatedActionsEnabled to be set in
-                          the Preferences of the AgentSpace. When not provided, only
-                          non-elevated directed actions are available. Removing this
-                          property from the template clears the role on update. Setting
-                          this role is subject to the same iam:PassRole requirement
-                          as AssumableRoleArn.
                         type: string
                       assumableRoleArn:
-                        description: Role ARN to be assumed by DevOpsAgent to operate
-                          on behalf of customer
                         type: string
                       resources:
-                        description: List of AWS resources
                         items:
-                          description: AWS resource definition
                           properties:
                             resourceArn:
-                              description: The Amazon Resource Name (ARN) of the resource
                               type: string
                             resourceMetadata:
-                              description: Additional metadata for the resource
                               type: object
                               x-kubernetes-preserve-unknown-fields: true
                             resourceType:
-                              description: Resource type
                               enum:
                               - AWS::CloudFormation::Stack
                               - AWS::ECR::Repository
@@ -508,9 +363,7 @@ spec:
                           type: object
                         type: array
                       tags:
-                        description: List of AWS tags as key-value pairs
                         items:
-                          description: A key-value pair for tags
                           properties:
                             key:
                               maxLength: 512
@@ -532,17 +385,12 @@ spec:
                     type: object
                 type: object
               linkedAssociationIds:
-                description: Set of linked association IDs for parent-child relationships
                 items:
-                  description: The unique identifier of the association
                   maxLength: 255
                   minLength: 1
                   type: string
                 type: array
               serviceId:
-                description: The identifier for the associated service. For SourceAws
-                  and Aws configurations, this must be 'aws'. For all other service
-                  types, this is a UUID generated from the RegisterService command
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -572,7 +420,6 @@ spec:
                 - region
                 type: object
               associationId:
-                description: The unique identifier of the association
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -626,10 +473,8 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the association was created
                 type: string
               updatedAt:
-                description: The timestamp when the association was last updated
                 type: string
             type: object
         required:

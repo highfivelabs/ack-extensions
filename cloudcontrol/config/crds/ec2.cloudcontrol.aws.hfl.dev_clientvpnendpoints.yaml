@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               authenticationOptions:
-                description: Information about the authentication method to be used
-                  to authenticate clients.
                 items:
                   properties:
                     activeDirectory:
@@ -89,26 +87,15 @@ spec:
               authorizationPolicy:
                 properties:
                   description:
-                    description: A brief description of the authorization policy.
                     type: string
                   policyDocument:
-                    description: The Cedar policy document.
                     type: string
                   shadowMode:
-                    description: Whether the authorization policy runs in shadow (observe-only)
-                      mode.
                     type: string
                 required:
                 - policyDocument
                 type: object
               clientCidrBlock:
-                description: The IPv4 address range, in CIDR notation, from which
-                  to assign client IP addresses. The address range cannot overlap
-                  with the local CIDR of the VPC in which the associated subnet is
-                  located, or the routes that you add manually. The address range
-                  cannot be changed after the Client VPN endpoint has been created.
-                  Client CIDR range must have a size of at least /22 and must not
-                  be greater than /12.
                 type: string
                 x-kubernetes-validations:
                 - message: 'clientCidrBlock is create-only (CloudFormation createOnlyProperties):
@@ -146,36 +133,24 @@ spec:
                   enabled:
                     type: boolean
                   includeAuthorizationPolicyContext:
-                    description: Indicates whether authorization-policy evaluation
-                      context is included in the connection logs.
                     type: boolean
                 required:
                 - enabled
                 type: object
               description:
-                description: A brief description of the Client VPN endpoint.
                 type: string
               devicePostureOptions:
                 properties:
                   enabled:
-                    description: Whether device posture is enabled for the Client
-                      VPN endpoint.
                     type: boolean
                   trustProviders:
-                    description: The device-posture trust providers.
                     items:
                       properties:
                         publicSigningKeyUrl:
-                          description: The URL of the public signing key. Conditionally
-                            required by the provider type and enforced server-side
-                            (crowdstrike/jumpcloud require it, jamf rejects it).
                           type: string
                         tenantId:
-                          description: The tenant identifier registered with the trust
-                            provider.
                           type: string
                         trustProviderType:
-                          description: The device-posture trust provider type.
                           type: string
                       required:
                       - tenantId
@@ -187,50 +162,30 @@ spec:
                 - trustProviders
                 type: object
               disconnectOnSessionTimeout:
-                description: Indicates whether the client VPN session is disconnected
-                  after the maximum sessionTimeoutHours is reached. If true, users
-                  are prompted to reconnect client VPN. If false, client VPN attempts
-                  to reconnect automatically.
                 type: boolean
               dnsServers:
-                description: Information about the DNS servers to be used for DNS
-                  resolution. A Client VPN endpoint can have up to two DNS servers.
-                  If no DNS server is specified, the DNS address configured on the
-                  device is used for the DNS server.
                 items:
                   type: string
                 type: array
               endpointIpAddressType:
-                description: The IP address type of the Client VPN endpoint.
                 type: string
                 x-kubernetes-validations:
                 - message: 'endpointIpAddressType is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               securityGroupIds:
-                description: The IDs of one or more security groups to apply to the
-                  target network. You must also specify the ID of the VPC that contains
-                  the security groups.
                 items:
                   type: string
                 type: array
               selfServicePortal:
-                description: Specify whether to enable the self-service portal for
-                  the Client VPN endpoint
                 type: string
               serverCertificateArn:
-                description: The ARN of the server certificate. For more information,
-                  see the AWS Certificate Manager User Guide.
                 type: string
               sessionTimeoutHours:
-                description: The maximum VPN session duration time in hours.
                 type: integer
               splitTunnel:
-                description: Indicates whether split-tunnel is enabled on the AWS
-                  Client VPN endpoint.
                 type: boolean
               tagSpecifications:
-                description: The tags to apply to the Client VPN endpoint during creation.
                 items:
                   properties:
                     resourceType:
@@ -257,7 +212,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               trafficIpAddressType:
-                description: The IP address type of the Client VPN endpoint.
                 type: string
                 x-kubernetes-validations:
                 - message: 'trafficIpAddressType is create-only (CloudFormation createOnlyProperties):
@@ -284,20 +238,14 @@ spec:
                     made'
                   rule: self == oldSelf
               transportProtocol:
-                description: The transport protocol to be used by the VPN session.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transportProtocol is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               vpcId:
-                description: The ID of the VPC to associate with the Client VPN endpoint.
-                  If no security group IDs are specified in the request, the default
-                  security group for the VPC is applied.
                 type: string
               vpnPort:
-                description: The port number to assign to the Client VPN endpoint
-                  for TCP and UDP traffic.
                 type: integer
             required:
             - authenticationOptions

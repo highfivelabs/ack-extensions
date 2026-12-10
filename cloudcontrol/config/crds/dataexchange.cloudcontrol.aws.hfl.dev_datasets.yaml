@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               assetType:
-                description: The type of asset that is added to a data set.
                 enum:
                 - S3_SNAPSHOT
                 - REDSHIFT_DATA_SHARE
@@ -61,13 +60,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: A description for the data set.
                 type: string
               name:
-                description: The name of the data set.
                 type: string
               tags:
-                description: Tags for the data set.
                 items:
                   properties:
                     key:
@@ -105,7 +101,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN for the data set.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -159,19 +154,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The date and time that the data set was created, in ISO
-                  8601 format.
                 type: string
               id:
-                description: The unique identifier for the data set.
                 type: string
               origin:
-                description: A property that defines the data set as OWNED by the
-                  account (for providers) or ENTITLED to the account (for subscribers).
                 type: string
               updatedAt:
-                description: The date and time that the data set was last updated,
-                  in ISO 8601 format.
                 type: string
             type: object
         required:

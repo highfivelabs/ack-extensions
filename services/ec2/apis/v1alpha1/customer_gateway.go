@@ -20,74 +20,35 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// CustomerGatewaySpec defines the desired state of CustomerGateway.
-//
-// Describes a customer gateway.
 type CustomerGatewaySpec struct {
 
-	// For customer gateway devices that support BGP, specify the device's ASN.
-	// You must specify either BgpAsn or BgpAsnExtended when creating the customer
-	// gateway. If the ASN is larger than 2,147,483,647, you must use BgpAsnExtended.
-	//
-	// Default: 65000
-	//
-	// Valid values: 1 to 2,147,483,647
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	BGPASN *int64 `json:"bgpASN,omitempty"`
-	// For customer gateway devices that support BGP, specify the device's ASN.
-	// You must specify either BgpAsn or BgpAsnExtended when creating the customer
-	// gateway. If the ASN is larger than 2,147,483,647, you must use BgpAsnExtended.
-	//
-	// Valid values: 2,147,483,648 to 4,294,967,295
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	BGPASNExtended *int64 `json:"bgpASNExtended,omitempty"`
-	// The Amazon Resource Name (ARN) for the customer gateway certificate.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	CertificateARN *string `json:"certificateARN,omitempty"`
-	// A name for the customer gateway device.
-	//
-	// Length Constraints: Up to 255 characters.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	DeviceName *string `json:"deviceName,omitempty"`
-	// The IP address for the customer gateway device's outside interface. The address
-	// must be static. If OutsideIpAddressType in your VPN connection options is
-	// set to PrivateIpv4, you can use an RFC6598 or RFC1918 private IPv4 address.
-	// If OutsideIpAddressType is set to Ipv6, you can use an IPv6 address.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	IPAddress *string `json:"ipAddress,omitempty"`
-	// The tags. The value parameter is required, but if you don't want the tag
-	// to have a value, specify the parameter with no value, and we set the value
-	// to an empty string.
-	Tags []*Tag `json:"tags,omitempty"`
-	// The type of VPN connection that this customer gateway supports (ipsec.1).
+	Tags      []*Tag  `json:"tags,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	// +kubebuilder:validation:Required
 	Type *string `json:"type_"`
 }
 
-// CustomerGatewayStatus defines the observed state of CustomerGateway
 type CustomerGatewayStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
-	// The ID of the customer gateway.
 	// +kubebuilder:validation:Optional
 	CustomerGatewayID *string `json:"customerGatewayID,omitempty"`
-	// The current state of the customer gateway (pending | available | deleting
-	// | deleted).
 	// +kubebuilder:validation:Optional
 	State *string `json:"state,omitempty"`
 }
 
-// CustomerGateway is the Schema for the CustomerGateways API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:printcolumn:name="ID",type=string,priority=0,JSONPath=`.status.customerGatewayID`
@@ -98,7 +59,6 @@ type CustomerGateway struct {
 	Status            CustomerGatewayStatus `json:"status,omitempty"`
 }
 
-// CustomerGatewayList contains a list of CustomerGateway
 // +kubebuilder:object:root=true
 type CustomerGatewayList struct {
 	metav1.TypeMeta `json:",inline"`

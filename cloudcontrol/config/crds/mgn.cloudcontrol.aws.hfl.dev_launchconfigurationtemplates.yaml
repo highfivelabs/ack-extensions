@@ -49,45 +49,32 @@ spec:
           spec:
             properties:
               associatePublicIpAddress:
-                description: Whether to associate a public IP address with the launched
-                  instance.
                 type: boolean
               bootMode:
-                description: Launch configuration template boot mode.
                 enum:
                 - LEGACY_BIOS
                 - UEFI
                 - USE_SOURCE
                 type: string
               copyPrivateIp:
-                description: Whether to copy the private IP of the source server.
                 type: boolean
               copyTags:
-                description: Whether to copy the tags of the source server.
                 type: boolean
               enableMapAutoTagging:
-                description: Whether to enable map auto tagging.
                 type: boolean
               enableParametersEncryption:
-                description: Whether to enable encryption of the AWS Systems Manager
-                  parameters used by post launch actions.
                 type: boolean
               largeVolumeConf:
-                description: Launch template disk configuration.
                 properties:
                   iops:
-                    description: Launch template disk IOPS configuration.
                     maximum: 64000
                     minimum: 100
                     type: integer
                   throughput:
-                    description: Launch template disk throughput configuration, in
-                      MiB/s.
                     maximum: 1000
                     minimum: 125
                     type: integer
                   volumeType:
-                    description: Launch template disk volume type configuration.
                     enum:
                     - io1
                     - io2
@@ -99,105 +86,72 @@ spec:
                     type: string
                 type: object
               launchDisposition:
-                description: Launch disposition.
                 enum:
                 - STOPPED
                 - STARTED
                 type: string
               licensing:
-                description: Configuration of a machine's license.
                 properties:
                   osByol:
-                    description: Whether to configure BYOL OS licensing.
                     type: boolean
                 type: object
               mapAutoTaggingMpeID:
-                description: Launch configuration template map auto tagging MPE ID.
                 maxLength: 256
                 minLength: 0
                 type: string
               parametersEncryptionKey:
-                description: ARN of the KMS key used to encrypt the AWS Systems Manager
-                  parameters used by post launch actions.
                 maxLength: 276
                 minLength: 20
                 type: string
               postLaunchActions:
-                description: Post launch actions to execute on the Test or Cutover
-                  instance.
                 properties:
                   cloudWatchLogGroupName:
-                    description: AWS Systems Manager Command's CloudWatch log group
-                      name.
                     maxLength: 512
                     minLength: 1
                     type: string
                   deployment:
-                    description: Deployment type in which AWS Systems Manager Documents
-                      will be executed.
                     enum:
                     - TEST_AND_CUTOVER
                     - CUTOVER_ONLY
                     - TEST_ONLY
                     type: string
                   s3LogBucket:
-                    description: AWS Systems Manager Command's logs S3 log bucket.
                     maxLength: 63
                     minLength: 3
                     type: string
                   s3OutputKeyPrefix:
-                    description: AWS Systems Manager Command's logs S3 output key
-                      prefix.
                     maxLength: 256
                     minLength: 0
                     type: string
                   ssmDocuments:
-                    description: AWS Systems Manager Documents to execute, in order.
                     items:
-                      description: An AWS Systems Manager Document to execute as a
-                        post launch action.
                       properties:
                         actionName:
-                          description: User-friendly name for the AWS Systems Manager
-                            Document.
                           maxLength: 256
                           minLength: 0
                           type: string
                         externalParameters:
                           additionalProperties:
-                            description: An AWS Systems Manager Document external
-                              parameter.
                             properties:
                               dynamicPath:
-                                description: AWS Systems Manager Document external
-                                  parameter dynamic path.
                                 maxLength: 1011
                                 minLength: 1
                                 type: string
                             required:
                             - dynamicPath
                             type: object
-                          description: AWS Systems Manager Document external parameters.
                           type: object
                         mustSucceedForCutover:
-                          description: Whether Cutover is blocked when the document
-                            has failed.
                           type: boolean
                         parameters:
                           additionalProperties:
                             items:
-                              description: An AWS Systems Manager Parameter Store
-                                parameter.
                               properties:
                                 parameterName:
-                                  description: AWS Systems Manager Parameter Store
-                                    parameter name.
                                   maxLength: 1011
                                   minLength: 1
                                   type: string
                                 parameterType:
-                                  description: AWS Systems Manager Parameter Store
-                                    parameter type.
                                   enum:
                                   - STRING
                                   - SECURE_STRING
@@ -209,16 +163,12 @@ spec:
                             maxItems: 10
                             minItems: 1
                             type: array
-                          description: AWS Systems Manager Document parameters, each
-                            resolved from AWS Systems Manager Parameter Store.
                           type: object
                         ssmDocumentName:
-                          description: AWS Systems Manager Document name or full ARN.
                           maxLength: 172
                           minLength: 3
                           type: string
                         timeoutSeconds:
-                          description: AWS Systems Manager Document timeout, in seconds.
                           minimum: 1
                           type: integer
                       required:
@@ -230,21 +180,16 @@ spec:
                     type: array
                 type: object
               smallVolumeConf:
-                description: Launch template disk configuration.
                 properties:
                   iops:
-                    description: Launch template disk IOPS configuration.
                     maximum: 64000
                     minimum: 100
                     type: integer
                   throughput:
-                    description: Launch template disk throughput configuration, in
-                      MiB/s.
                     maximum: 1000
                     minimum: 125
                     type: integer
                   volumeType:
-                    description: Launch template disk volume type configuration.
                     enum:
                     - io1
                     - io2
@@ -256,23 +201,16 @@ spec:
                     type: string
                 type: object
               smallVolumeMaxSize:
-                description: Small volume maximum size, in GiB.
                 minimum: 0
                 type: integer
               tags:
-                description: A set of tags to be associated with the Launch Configuration
-                  Template.
                 items:
-                  description: A key-value pair to associate with the Launch Configuration
-                    Template.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -287,7 +225,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               targetInstanceTypeRightSizingMethod:
-                description: Target instance type right-sizing method.
                 enum:
                 - NONE
                 - BASIC
@@ -314,7 +251,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: ARN of the Launch Configuration Template.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -368,11 +304,8 @@ spec:
                   type: object
                 type: array
               ec2LaunchTemplateID:
-                description: ID of the EC2 launch template backing the Launch Configuration
-                  Template.
                 type: string
               launchConfigurationTemplateID:
-                description: ID of the Launch Configuration Template.
                 type: string
             type: object
         required:

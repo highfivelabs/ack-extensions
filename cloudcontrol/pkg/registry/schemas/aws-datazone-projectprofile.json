@@ -1,275 +1,334 @@
 {
-  "typeName" : "AWS::DataZone::ProjectProfile",
-  "description" : "Definition of AWS::DataZone::ProjectProfile Resource Type",
-  "definitions" : {
-    "AwsAccount" : {
-      "type" : "object",
-      "properties" : {
-        "AwsAccountId" : {
-          "type" : "string",
-          "pattern" : "^\\d{12}$"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/DomainIdentifier",
+    "/properties/UseDefaultConfigurations"
+  ],
+  "definitions": {
+    "AwsAccount": {
+      "additionalProperties": false,
+      "properties": {
+        "AwsAccountId": {
+          "pattern": "^\\d{12}$",
+          "type": "string"
         }
       },
-      "required" : [ "AwsAccountId" ],
-      "additionalProperties" : false
+      "required": [
+        "AwsAccountId"
+      ],
+      "type": "object"
     },
-    "DeploymentMode" : {
-      "type" : "string",
-      "enum" : [ "ON_CREATE", "ON_DEMAND" ]
+    "DeploymentMode": {
+      "enum": [
+        "ON_CREATE",
+        "ON_DEMAND"
+      ],
+      "type": "string"
     },
-    "DesignationConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "DesignationId" : {
-          "type" : "string",
-          "maxLength" : 36,
-          "minLength" : 1,
-          "pattern" : "^[a-zA-Z0-9_-]+$"
+    "DesignationConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DesignationId": {
+          "maxLength": 36,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "type": "string"
         }
       },
-      "required" : [ "DesignationId" ],
-      "additionalProperties" : false
+      "required": [
+        "DesignationId"
+      ],
+      "type": "object"
     },
-    "EnvironmentConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "maxLength" : 64,
-          "minLength" : 1,
-          "pattern" : "^[\\w -]+$"
+    "EnvironmentConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AwsAccount": {
+          "$ref": "#/definitions/AwsAccount"
         },
-        "EnvironmentConfigurationId" : {
-          "type" : "string",
-          "pattern" : "^[a-zA-Z0-9_-]{1,36}$"
+        "AwsRegion": {
+          "$ref": "#/definitions/Region"
         },
-        "EnvironmentBlueprintId" : {
-          "type" : "string",
-          "pattern" : "^[a-zA-Z0-9_-]{1,36}$"
+        "ConfigurationParameters": {
+          "$ref": "#/definitions/EnvironmentConfigurationParametersDetails"
         },
-        "Description" : {
-          "type" : "string",
-          "maxLength" : 2048
+        "DeploymentMode": {
+          "$ref": "#/definitions/DeploymentMode"
         },
-        "DeploymentMode" : {
-          "$ref" : "#/definitions/DeploymentMode"
+        "DeploymentOrder": {
+          "maximum": 16,
+          "minimum": 0,
+          "type": "number"
         },
-        "ConfigurationParameters" : {
-          "$ref" : "#/definitions/EnvironmentConfigurationParametersDetails"
+        "Description": {
+          "maxLength": 2048,
+          "type": "string"
         },
-        "AwsAccount" : {
-          "$ref" : "#/definitions/AwsAccount"
+        "EnvironmentBlueprintId": {
+          "pattern": "^[a-zA-Z0-9_-]{1,36}$",
+          "type": "string"
         },
-        "AwsRegion" : {
-          "$ref" : "#/definitions/Region"
+        "EnvironmentConfigurationId": {
+          "pattern": "^[a-zA-Z0-9_-]{1,36}$",
+          "type": "string"
         },
-        "DeploymentOrder" : {
-          "type" : "number",
-          "maximum" : 16,
-          "minimum" : 0
+        "Name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w -]+$",
+          "type": "string"
         }
       },
-      "required" : [ "AwsRegion", "EnvironmentBlueprintId", "Name" ],
-      "additionalProperties" : false
+      "required": [
+        "AwsRegion",
+        "EnvironmentBlueprintId",
+        "Name"
+      ],
+      "type": "object"
     },
-    "EnvironmentConfigurationParameter" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "pattern" : "^[a-zA-Z_][a-zA-Z0-9_]*$"
+    "EnvironmentConfigurationParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "IsEditable": {
+          "type": "boolean"
         },
-        "Value" : {
-          "type" : "string"
+        "Name": {
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$",
+          "type": "string"
         },
-        "IsEditable" : {
-          "type" : "boolean"
+        "Value": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "EnvironmentConfigurationParametersDetails" : {
-      "type" : "object",
-      "properties" : {
-        "SsmPath" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 1
+    "EnvironmentConfigurationParametersDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "ParameterOverrides": {
+          "items": {
+            "$ref": "#/definitions/EnvironmentConfigurationParameter"
+          },
+          "type": "array"
         },
-        "ParameterOverrides" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/EnvironmentConfigurationParameter"
-          }
+        "ResolvedParameters": {
+          "items": {
+            "$ref": "#/definitions/EnvironmentConfigurationParameter"
+          },
+          "type": "array"
         },
-        "ResolvedParameters" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/EnvironmentConfigurationParameter"
-          }
+        "SsmPath": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ProjectScope" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "maxLength" : 64,
-          "minLength" : 1,
-          "pattern" : "^[\\w -]+$"
+    "ProjectScope": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w -]+$",
+          "type": "string"
         },
-        "Policy" : {
-          "type" : "string"
+        "Policy": {
+          "type": "string"
         }
       },
-      "required" : [ "Name" ],
-      "additionalProperties" : false
+      "required": [
+        "Name"
+      ],
+      "type": "object"
     },
-    "Region" : {
-      "type" : "object",
-      "properties" : {
-        "RegionName" : {
-          "type" : "string",
-          "maxLength" : 16,
-          "minLength" : 4,
-          "pattern" : "^[a-z]{2}-?(iso|gov)?-{1}[a-z]*-{1}[0-9]$"
+    "Region": {
+      "additionalProperties": false,
+      "properties": {
+        "RegionName": {
+          "maxLength": 16,
+          "minLength": 4,
+          "pattern": "^[a-z]{2}-?(iso|gov)?-{1}[a-z]*-{1}[0-9]$",
+          "type": "string"
         }
       },
-      "required" : [ "RegionName" ],
-      "additionalProperties" : false
+      "required": [
+        "RegionName"
+      ],
+      "type": "object"
     },
-    "Status" : {
-      "type" : "string",
-      "enum" : [ "ENABLED", "DISABLED" ]
-    },
-    "ResourceTagParameter" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "pattern" : "^[\\w \\.:/=+@-]+$",
-          "maxLength" : 128,
-          "minLength" : 1
+    "ResourceTagParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "IsValueEditable": {
+          "type": "boolean"
         },
-        "Value" : {
-          "type" : "string",
-          "pattern" : "^[\\w \\.:/=+@-]*$",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[\\w \\.:/=+@-]+$",
+          "type": "string"
         },
-        "IsValueEditable" : {
-          "type" : "boolean"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^[\\w \\.:/=+@-]*$",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value", "IsValueEditable" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value",
+        "IsValueEditable"
+      ],
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
     }
   },
-  "properties" : {
-    "CreatedAt" : {
-      "type" : "string",
-      "format" : "date-time"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "datazone:CreateProjectProfile",
+        "datazone:GetProjectProfile",
+        "datazone:ListEnvironmentBlueprints",
+        "ssm:GetParameter"
+      ]
     },
-    "CreatedBy" : {
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "datazone:DeleteProjectProfile",
+        "datazone:GetProjectProfile"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 2048
+    "list": {
+      "permissions": [
+        "datazone:ListProjectProfiles"
+      ]
     },
-    "DomainId" : {
-      "type" : "string",
-      "pattern" : "^dzd[_-][a-zA-Z0-9_-]{1,36}$"
+    "read": {
+      "permissions": [
+        "datazone:GetProjectProfile",
+        "ssm:GetParameter"
+      ]
     },
-    "DomainIdentifier" : {
-      "type" : "string",
-      "pattern" : "^dzd[_-][a-zA-Z0-9_-]{1,36}$"
-    },
-    "DomainUnitId" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 1,
-      "pattern" : "^[a-z0-9_\\-]+$"
-    },
-    "DomainUnitIdentifier" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 1,
-      "pattern" : "^[a-z0-9_\\-]+$"
-    },
-    "EnvironmentConfigurations" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/EnvironmentConfiguration"
-      }
-    },
-    "Id" : {
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9_-]{1,36}$"
-    },
-    "Identifier" : {
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9_-]{1,36}$"
-    },
-    "LastUpdatedAt" : {
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 64,
-      "minLength" : 1,
-      "pattern" : "^[\\w -]+$"
-    },
-    "Status" : {
-      "$ref" : "#/definitions/Status"
-    },
-    "UseDefaultConfigurations" : {
-      "type" : "boolean"
-    },
-    "ProjectResourceTags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ResourceTagParameter"
-      }
-    },
-    "AllowCustomProjectResourceTags" : {
-      "type" : "boolean"
-    },
-    "ProjectResourceTagsDescription" : {
-      "type" : "string",
-      "maxLength" : 2048
+    "update": {
+      "permissions": [
+        "datazone:UpdateProjectProfile",
+        "datazone:GetProjectProfile",
+        "ssm:GetParameter"
+      ]
     }
   },
-  "required" : [ "Name" ],
-  "readOnlyProperties" : [ "/properties/CreatedAt", "/properties/CreatedBy", "/properties/DomainId", "/properties/DomainUnitId", "/properties/Id", "/properties/Identifier", "/properties/LastUpdatedAt", "/properties/EnvironmentConfigurations/*/EnvironmentConfigurationId", "/properties/EnvironmentConfigurations/*/ConfigurationParameters/ResolvedParameters" ],
-  "writeOnlyProperties" : [ "/properties/DomainUnitIdentifier", "/properties/UseDefaultConfigurations" ],
-  "createOnlyProperties" : [ "/properties/DomainIdentifier", "/properties/UseDefaultConfigurations" ],
-  "primaryIdentifier" : [ "/properties/DomainIdentifier", "/properties/Identifier" ],
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "datazone:CreateProjectProfile", "datazone:GetProjectProfile", "datazone:ListEnvironmentBlueprints", "ssm:GetParameter" ]
+  "primaryIdentifier": [
+    "/properties/DomainIdentifier",
+    "/properties/Identifier"
+  ],
+  "properties": {
+    "AllowCustomProjectResourceTags": {
+      "type": "boolean"
     },
-    "read" : {
-      "permissions" : [ "datazone:GetProjectProfile", "ssm:GetParameter" ]
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "datazone:UpdateProjectProfile", "datazone:GetProjectProfile", "ssm:GetParameter" ]
+    "CreatedBy": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "datazone:DeleteProjectProfile", "datazone:GetProjectProfile" ]
+    "Description": {
+      "maxLength": 2048,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "datazone:ListProjectProfiles" ]
+    "DomainId": {
+      "pattern": "^dzd[_-][a-zA-Z0-9_-]{1,36}$",
+      "type": "string"
+    },
+    "DomainIdentifier": {
+      "pattern": "^dzd[_-][a-zA-Z0-9_-]{1,36}$",
+      "type": "string"
+    },
+    "DomainUnitId": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[a-z0-9_\\-]+$",
+      "type": "string"
+    },
+    "DomainUnitIdentifier": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[a-z0-9_\\-]+$",
+      "type": "string"
+    },
+    "EnvironmentConfigurations": {
+      "items": {
+        "$ref": "#/definitions/EnvironmentConfiguration"
+      },
+      "type": "array"
+    },
+    "Id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,36}$",
+      "type": "string"
+    },
+    "Identifier": {
+      "pattern": "^[a-zA-Z0-9_-]{1,36}$",
+      "type": "string"
+    },
+    "LastUpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[\\w -]+$",
+      "type": "string"
+    },
+    "ProjectResourceTags": {
+      "items": {
+        "$ref": "#/definitions/ResourceTagParameter"
+      },
+      "type": "array"
+    },
+    "ProjectResourceTagsDescription": {
+      "maxLength": 2048,
+      "type": "string"
+    },
+    "Status": {
+      "$ref": "#/definitions/Status"
+    },
+    "UseDefaultConfigurations": {
+      "type": "boolean"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/CreatedAt",
+    "/properties/CreatedBy",
+    "/properties/DomainId",
+    "/properties/DomainUnitId",
+    "/properties/Id",
+    "/properties/Identifier",
+    "/properties/LastUpdatedAt",
+    "/properties/EnvironmentConfigurations/*/EnvironmentConfigurationId",
+    "/properties/EnvironmentConfigurations/*/ConfigurationParameters/ResolvedParameters"
+  ],
+  "required": [
+    "Name"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::DataZone::ProjectProfile",
+  "writeOnlyProperties": [
+    "/properties/DomainUnitIdentifier",
+    "/properties/UseDefaultConfigurations"
+  ]
 }

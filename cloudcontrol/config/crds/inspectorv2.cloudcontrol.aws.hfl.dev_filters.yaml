@@ -46,7 +46,6 @@ spec:
           spec:
             properties:
               description:
-                description: Findings filter description.
                 maxLength: 512
                 minLength: 1
                 type: string
@@ -949,7 +948,6 @@ spec:
                     type: array
                 type: object
               name:
-                description: Findings filter name.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -979,7 +977,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Findings filter ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

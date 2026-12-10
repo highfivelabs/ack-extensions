@@ -48,15 +48,11 @@ spec:
           spec:
             properties:
               eventConfig:
-                description: The configuration for an Event Api
                 properties:
                   authProviders:
-                    description: A list of auth providers for the AppSync API.
                     items:
-                      description: An auth provider for the AppSync API.
                       properties:
                         authType:
-                          description: Security configuration for your AppSync API.
                           enum:
                           - AMAZON_COGNITO_USER_POOLS
                           - AWS_IAM
@@ -65,8 +61,6 @@ spec:
                           - AWS_LAMBDA
                           type: string
                         cognitoConfig:
-                          description: Optional authorization configuration for using
-                            Amazon Cognito user pools with your API endpoint.
                           properties:
                             appIdClientRegex:
                               type: string
@@ -79,11 +73,6 @@ spec:
                           - userPoolId
                           type: object
                         lambdaAuthorizerConfig:
-                          description: A LambdaAuthorizerConfig holds configuration
-                            on how to authorize AWS AppSync API access when using
-                            the AWS_LAMBDA authorizer mode. Be aware that an AWS AppSync
-                            API may have only one Lambda authorizer configured at
-                            a time.
                           properties:
                             authorizerResultTtlInSeconds:
                               maximum: 3600
@@ -97,7 +86,6 @@ spec:
                           - authorizerUri
                           type: object
                         openIDConnectConfig:
-                          description: The OpenID Connect configuration.
                           properties:
                             authTTL:
                               type: number
@@ -115,12 +103,9 @@ spec:
                       type: object
                     type: array
                   connectionAuthModes:
-                    description: A list of auth modes for the AppSync API.
                     items:
-                      description: An auth mode.
                       properties:
                         authType:
-                          description: Security configuration for your AppSync API.
                           enum:
                           - AMAZON_COGNITO_USER_POOLS
                           - AWS_IAM
@@ -131,12 +116,9 @@ spec:
                       type: object
                     type: array
                   defaultPublishAuthModes:
-                    description: A list of auth modes for the AppSync API.
                     items:
-                      description: An auth mode.
                       properties:
                         authType:
-                          description: Security configuration for your AppSync API.
                           enum:
                           - AMAZON_COGNITO_USER_POOLS
                           - AWS_IAM
@@ -147,12 +129,9 @@ spec:
                       type: object
                     type: array
                   defaultSubscribeAuthModes:
-                    description: A list of auth modes for the AppSync API.
                     items:
-                      description: An auth mode.
                       properties:
                         authType:
-                          description: Security configuration for your AppSync API.
                           enum:
                           - AMAZON_COGNITO_USER_POOLS
                           - AWS_IAM
@@ -163,12 +142,10 @@ spec:
                       type: object
                     type: array
                   logConfig:
-                    description: The log config for the AppSync API.
                     properties:
                       cloudWatchLogsRoleArn:
                         type: string
                       logLevel:
-                        description: Logging level for the AppSync API.
                         enum:
                         - NONE
                         - ERROR
@@ -187,31 +164,21 @@ spec:
                 - defaultSubscribeAuthModes
                 type: object
               name:
-                description: The name of the AppSync API.
                 maxLength: 50
                 minLength: 1
                 type: string
               ownerContact:
-                description: The owner contact information for an API resource.
                 maxLength: 250
                 minLength: 1
                 type: string
               tags:
-                description: An arbitrary set of tags (key-value pairs) for this AppSync
-                  API.
                 items:
-                  description: An arbitrary set of tags (key-value pairs) for this
-                    AppSync API.
                   properties:
                     key:
-                      description: A string used to identify this tag. You can specify
-                        a maximum of 128 characters for a tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: A string containing the value for this tag. You
-                        can specify a maximum of 256 characters for a tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -240,11 +207,8 @@ spec:
                 - region
                 type: object
               apiArn:
-                description: The Amazon Resource Name (ARN) of the AppSync Api
                 type: string
               apiId:
-                description: The unique identifier for the AppSync Api generated by
-                  the service
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -298,7 +262,6 @@ spec:
                   type: object
                 type: array
               dns:
-                description: A map of DNS names for the AppSync API.
                 properties:
                   http:
                     type: string

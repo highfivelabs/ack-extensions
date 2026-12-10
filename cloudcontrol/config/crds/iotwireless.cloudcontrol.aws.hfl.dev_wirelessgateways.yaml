@@ -49,11 +49,9 @@ spec:
           spec:
             properties:
               description:
-                description: Description of Wireless Gateway.
                 maxLength: 2048
                 type: string
               lastUplinkReceivedAt:
-                description: The date and time when the most recent uplink was received.
                 type: string
               loRaWAN:
                 properties:
@@ -67,12 +65,9 @@ spec:
                 - rfRegion
                 type: object
               name:
-                description: Name of Wireless Gateway.
                 maxLength: 256
                 type: string
               tags:
-                description: A list of key-value pairs that contain metadata for the
-                  gateway.
                 items:
                   properties:
                     key:
@@ -87,12 +82,8 @@ spec:
                 maxItems: 200
                 type: array
               thingArn:
-                description: Thing Arn. Passed into Update to associate a Thing with
-                  the Wireless Gateway.
                 type: string
               thingName:
-                description: Thing Name. If there is a Thing created, this can be
-                  returned with a Get call.
                 type: string
             required:
             - loRaWAN
@@ -114,7 +105,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Arn for Wireless Gateway. Returned upon successful create.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -168,7 +158,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: Id for Wireless Gateway. Returned upon successful create.
                 type: string
             type: object
         required:

@@ -49,52 +49,35 @@ spec:
           spec:
             properties:
               copyPrivateIp:
-                description: Copy private IP.
                 type: boolean
               copyTags:
-                description: Copy tags.
                 type: boolean
               exportBucketArn:
-                description: S3 bucket ARN to export Source Network templates.
                 maxLength: 2048
                 minLength: 20
                 type: string
               launchDisposition:
-                description: Launch disposition.
                 enum:
                 - STOPPED
                 - STARTED
                 type: string
               launchIntoSourceInstance:
-                description: DRS will set the 'launch into instance ID' of any source
-                  server when performing a drill, recovery or failback to the previous
-                  region or availability zone, using the instance ID of the source
-                  instance.
                 type: boolean
               licensing:
-                description: Configuration of a machine's license.
                 properties:
                   osByol:
-                    description: Whether to enable Bring your own license or not.
                     type: boolean
                 type: object
               postLaunchEnabled:
-                description: Whether we want to activate post-launch actions.
                 type: boolean
               tags:
-                description: A set of tags associated with the Launch Configuration
-                  Template.
                 items:
-                  description: A key-value pair to associate with the Launch Configuration
-                    Template.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -108,7 +91,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               targetInstanceTypeRightSizingMethod:
-                description: Target instance type right-sizing method.
                 enum:
                 - NONE
                 - BASIC
@@ -136,7 +118,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: ARN of the Launch Configuration Template.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -190,7 +171,6 @@ spec:
                   type: object
                 type: array
               launchConfigurationTemplateID:
-                description: ID of the Launch Configuration Template.
                 type: string
             type: object
         required:

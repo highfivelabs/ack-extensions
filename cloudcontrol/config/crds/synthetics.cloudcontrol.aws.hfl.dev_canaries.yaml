@@ -52,21 +52,14 @@ spec:
                   s3Encryption:
                     properties:
                       encryptionMode:
-                        description: 'Encryption mode for encrypting artifacts when
-                          uploading to S3. Valid values: SSE_S3 and SSE_KMS.'
                         type: string
                       kmsKeyArn:
-                        description: KMS key Arn for encrypting artifacts when uploading
-                          to S3. You must specify KMS key Arn for SSE_KMS encryption
-                          mode only.
                         type: string
                     type: object
                 type: object
               artifactS3Location:
-                description: Provide the s3 bucket output location for test results
                 type: string
               browserConfigs:
-                description: List of browser configurations for the canary
                 items:
                   properties:
                     browserType:
@@ -88,16 +81,13 @@ spec:
                     maxItems: 1
                     type: array
                   dependencies:
-                    description: List of Lambda layers to attach to the canary
                     items:
                       properties:
                         reference:
-                          description: ARN of the Lambda layer
                           maxLength: 140
                           minLength: 1
                           type: string
                         type:
-                          description: Type of dependency
                           enum:
                           - LambdaLayer
                           type: string
@@ -118,84 +108,47 @@ spec:
                     type: string
                 type: object
               deleteLambdaResourcesOnCanaryDeletion:
-                description: Deletes associated lambda resources created by Synthetics
-                  if set to True. Default is False
                 type: boolean
               dryRunAndUpdate:
-                description: Setting to control if UpdateCanary will perform a DryRun
-                  and validate it is PASSING before performing the Update. Default
-                  is FALSE.
                 type: boolean
               executionRoleArn:
-                description: Lambda Execution role used to run your canaries
                 type: string
               failureRetentionPeriod:
-                description: Retention period of failed canary runs represented in
-                  number of days
                 type: integer
               kmsKeyArn:
-                description: KMS key ARN for encrypting the canary's Lambda function
-                  environment variables at rest. If omitted, Lambda uses an AWS-managed
-                  key.
                 type: string
               name:
-                description: Name of the canary.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               provisionedResourceCleanup:
-                description: Setting to control if provisioned resources created by
-                  Synthetics are deleted alongside the canary. Default is AUTOMATIC.
                 enum:
                 - AUTOMATIC
                 - "OFF"
                 type: string
               replicas:
-                description: List of replica locations for multi-location canary execution
                 items:
-                  description: Configuration and status for a replica location in
-                    a multi-location canary
                   properties:
                     kmsKeyArn:
-                      description: ARN of the KMS key used to encrypt the replica
-                        canary's Lambda function environment variables
                       type: string
                     location:
-                      description: AWS region for the replica (e.g., us-east-1)
                       type: string
                     resourcesToReplicateTags:
-                      description: Resources to replicate tags to for this replica
-                        (e.g., lambda-function)
                       items:
-                        description: Specifies which resources canary tags should
-                          be replicated to.
                         enum:
                         - lambda-function
                         type: string
                       type: array
                     tags:
-                      description: Tags to apply to this replica canary and optionally
-                        its Lambda function
                       items:
-                        description: A key-value pair to associate with a resource.
                         properties:
                           key:
-                            description: 'The key name of the tag. You can specify
-                              a value that is 1 to 127 Unicode characters in length
-                              and cannot be prefixed with aws:. You can use any of
-                              the following characters: the set of Unicode letters,
-                              digits, whitespace, _, ., /, =, +, and -.'
                             maxLength: 128
                             minLength: 1
                             type: string
                           value:
-                            description: 'The value for the tag. You can specify a
-                              value that is 1 to 255 Unicode characters in length
-                              and cannot be prefixed with aws:. You can use any of
-                              the following characters: the set of Unicode letters,
-                              digits, whitespace, _, ., /, =, +, and -.'
                             maxLength: 256
                             minLength: 0
                             type: string
@@ -207,8 +160,6 @@ spec:
                     vpcConfig:
                       properties:
                         ipv6AllowedForDualStack:
-                          description: Allow outbound IPv6 traffic on VPC canaries
-                            that are connected to dual-stack subnets if set to true
                           type: boolean
                         securityGroupIds:
                           items:
@@ -229,11 +180,7 @@ spec:
                 minItems: 1
                 type: array
               resourcesToReplicateTags:
-                description: List of resources which canary tags should be replicated
-                  to.
                 items:
-                  description: Specifies which resources canary tags should be replicated
-                    to.
                   enum:
                   - lambda-function
                   type: string
@@ -241,26 +188,19 @@ spec:
               runConfig:
                 properties:
                   activeTracing:
-                    description: Enable active tracing if set to true
                     type: boolean
                   environmentVariables:
                     additionalProperties:
                       type: string
-                    description: Environment variable key-value pairs.
                     type: object
                   ephemeralStorage:
-                    description: Provide ephemeralStorage available for canary in
-                      MB
                     type: integer
                   memoryInMB:
-                    description: Provide maximum memory available for canary in MB
                     type: integer
                   timeoutInSeconds:
-                    description: Provide maximum canary timeout per run in seconds
                     type: integer
                 type: object
               runtimeVersion:
-                description: Runtime version of Synthetics Library
                 type: string
               schedule:
                 properties:
@@ -271,8 +211,6 @@ spec:
                   retryConfig:
                     properties:
                       maxRetries:
-                        description: maximum times the canary will be retried upon
-                          the scheduled run failure
                         type: integer
                     required:
                     - maxRetries
@@ -281,31 +219,17 @@ spec:
                 - expression
                 type: object
               startCanaryAfterCreation:
-                description: Runs canary if set to True. Default is False
                 type: boolean
               successRetentionPeriod:
-                description: Retention period of successful canary runs represented
-                  in number of days
                 type: integer
               tags:
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 127 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 1 to 255 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -317,25 +241,15 @@ spec:
               visualReference:
                 properties:
                   baseCanaryRunId:
-                    description: Canary run id to be used as base reference for visual
-                      testing
                     type: string
                   baseScreenshots:
-                    description: List of screenshots used as base reference for visual
-                      testing
                     items:
                       properties:
                         ignoreCoordinates:
-                          description: List of coordinates of rectangles to be ignored
-                            during visual testing
                           items:
-                            description: Coordinates of a rectangle to be ignored
-                              during visual testing
                             type: string
                           type: array
                         screenshotName:
-                          description: Name of the screenshot to be used as base reference
-                            for visual testing
                           type: string
                       required:
                       - screenshotName
@@ -350,29 +264,18 @@ spec:
                 - baseCanaryRunId
                 type: object
               visualReferences:
-                description: List of visual references for the canary
                 items:
                   properties:
                     baseCanaryRunId:
-                      description: Canary run id to be used as base reference for
-                        visual testing
                       type: string
                     baseScreenshots:
-                      description: List of screenshots used as base reference for
-                        visual testing
                       items:
                         properties:
                           ignoreCoordinates:
-                            description: List of coordinates of rectangles to be ignored
-                              during visual testing
                             items:
-                              description: Coordinates of a rectangle to be ignored
-                                during visual testing
                               type: string
                             type: array
                           screenshotName:
-                            description: Name of the screenshot to be used as base
-                              reference for visual testing
                             type: string
                         required:
                         - screenshotName
@@ -392,8 +295,6 @@ spec:
               vpcConfig:
                 properties:
                   ipv6AllowedForDualStack:
-                    description: Allow outbound IPv6 traffic on VPC canaries that
-                      are connected to dual-stack subnets if set to true
                     type: boolean
                   securityGroupIds:
                     items:
@@ -489,10 +390,8 @@ spec:
                   type: object
                 type: array
               id:
-                description: Id of the canary
                 type: string
               state:
-                description: State of the canary
                 type: string
             type: object
         required:

@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               clusterName:
-                description: The name of the EKS cluster that the certificate authority
-                  belongs to.
                 maxLength: 100
                 minLength: 1
                 type: string
@@ -82,10 +80,8 @@ spec:
                 - region
                 type: object
               activatedAt:
-                description: The timestamp when the certificate authority was activated.
                 type: string
               activatedBy:
-                description: The entity that activated the certificate authority.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -139,50 +135,31 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the certificate authority was created.
                 type: string
               createdBy:
-                description: The entity that created the certificate authority.
                 type: string
               data:
-                description: The Base64 encoded certificate authority data.
                 type: string
               distributionStatus:
-                description: The distribution status of the certificate authority.
                 type: string
               id:
-                description: The unique identifier of the certificate authority.
                 type: string
               rollbackAvailable:
-                description: Whether activation of this certificate authority can
-                  still be rolled back.
                 type: boolean
               scheduledEvents:
-                description: The scheduled auto-activation events for the certificate
-                  authority, computed from its validity window.
                 properties:
                   finalAutoActivation:
-                    description: The deadline by which EKS will auto-activate this
-                      certificate authority (notAfter minus 45 days).
                     type: string
                   firstAutoActivation:
-                    description: The earliest date EKS may auto-activate this certificate
-                      authority (notAfter minus 6 months).
                     type: string
                 type: object
               signingStatus:
-                description: The signing status of the certificate authority.
                 type: string
               validity:
-                description: The validity period of the certificate authority.
                 properties:
                   notAfter:
-                    description: The end of the validity period for the certificate
-                      authority.
                     type: string
                   notBefore:
-                    description: The start of the validity period for the certificate
-                      authority.
                     type: string
                 type: object
             type: object

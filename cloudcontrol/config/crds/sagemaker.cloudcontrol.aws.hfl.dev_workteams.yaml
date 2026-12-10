@@ -48,36 +48,23 @@ spec:
           spec:
             properties:
               description:
-                description: A description of the work team.
                 maxLength: 200
                 minLength: 1
                 type: string
               memberDefinitions:
-                description: A list of MemberDefinition objects that contains objects
-                  that identify the workers that make up the work team.
                 items:
-                  description: Defines an Amazon Cognito or your own OIDC IdP user
-                    group that is part of a work team.
                   properties:
                     cognitoMemberDefinition:
-                      description: The Amazon Cognito user group that is part of the
-                        work team.
                       properties:
                         cognitoClientId:
-                          description: An identifier for an application client. You
-                            must create the app client ID using Amazon Cognito.
                           maxLength: 128
                           minLength: 1
                           type: string
                         cognitoUserGroup:
-                          description: An identifier for a user group.
                           maxLength: 128
                           minLength: 1
                           type: string
                         cognitoUserPool:
-                          description: An identifier for a user pool. The user pool
-                            must be in the same region as the service that you are
-                            calling.
                           maxLength: 55
                           minLength: 1
                           type: string
@@ -87,12 +74,8 @@ spec:
                       - cognitoUserPool
                       type: object
                     oidcMemberDefinition:
-                      description: A list of user groups that exist in your OIDC Identity
-                        Provider (IdP).
                       properties:
                         oidcGroups:
-                          description: A list of OIDC group names whose members will
-                            be part of this workteam
                           items:
                             maxLength: 63
                             minLength: 1
@@ -106,26 +89,18 @@ spec:
                   type: object
                 type: array
               notificationConfiguration:
-                description: Configures SNS notifications of available or expiring
-                  work items for work teams.
                 properties:
                   notificationTopicArn:
-                    description: The Amazon Resource Name (ARN) of the Amazon SNS
-                      topic to which notifications should be published.
                     type: string
                 required:
                 - notificationTopicArn
                 type: object
               tags:
-                description: An array of key-value pairs.
                 items:
-                  description: An array of key-value pairs.
                   properties:
                     key:
-                      description: The key of the tag.
                       type: string
                     value:
-                      description: The value of the tag.
                       type: string
                   required:
                   - key
@@ -133,7 +108,6 @@ spec:
                   type: object
                 type: array
               workforceName:
-                description: The name of the Workforce
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -142,7 +116,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               workteamName:
-                description: The name of the work team.
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -229,8 +202,6 @@ spec:
                   type: object
                 type: array
               workteamArn:
-                description: The Amazon Resource Name (ARN) that identifies the work
-                  team.
                 type: string
             type: object
         required:

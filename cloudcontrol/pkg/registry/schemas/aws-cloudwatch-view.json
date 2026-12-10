@@ -1,106 +1,137 @@
 {
-  "typeName" : "AWS::CloudWatch::View",
-  "description" : "Resource Type definition for AWS::CloudWatch::View. A view is a named, reusable SQL query that can be referenced from CloudWatch telemetry queries. View names must be unique within the account and region.",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "description" : "A key-value pair to associate with the view.",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key of the tag.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalIdentifiers": [
+    [
+      "/properties/Arn"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value of the tag.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the view. Must begin with the \"view.\" prefix followed by lowercase alphanumeric characters, hyphens, and underscores. View names must be unique within the account and region. If not specified, a name is generated.",
-      "pattern" : "^view\\.[a-z0-9][a-z0-9_-]{0,250}$",
-      "minLength" : 6,
-      "maxLength" : 256
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cloudwatch:CreateView",
+        "cloudwatch:TagResource"
+      ]
     },
-    "Definition" : {
-      "type" : "string",
-      "description" : "The SQL query that defines the view.",
-      "minLength" : 1,
-      "maxLength" : 10000
+    "delete": {
+      "permissions": [
+        "cloudwatch:DeleteView",
+        "cloudwatch:GetView",
+        "cloudwatch:ListTagsForResource"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "description" : "A description of the view.",
-      "maxLength" : 1024
+    "list": {
+      "permissions": [
+        "cloudwatch:ListViews"
+      ]
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "An array of key-value pairs to apply to the view.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "read": {
+      "permissions": [
+        "cloudwatch:GetView",
+        "cloudwatch:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "cloudwatch:UpdateView",
+        "cloudwatch:GetView",
+        "cloudwatch:TagResource",
+        "cloudwatch:UntagResource",
+        "cloudwatch:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Name"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Definition": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 1024,
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 256,
+      "minLength": 6,
+      "pattern": "^view\\.[a-z0-9][a-z0-9_-]{0,250}$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "maxItems" : 50,
-      "insertionOrder" : false,
-      "uniqueItems" : true
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
     },
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the view."
+    "Type": {
+      "enum": [
+        "USER",
+        "MANAGED"
+      ],
+      "type": "string"
     },
-    "Type" : {
-      "type" : "string",
-      "description" : "The ownership category of the view. Views created through CloudFormation are always USER views; MANAGED views are provisioned by AWS.",
-      "enum" : [ "USER", "MANAGED" ]
-    },
-    "CreatedAt" : {
-      "type" : "string",
-      "description" : "The timestamp when the view was created.",
-      "format" : "date-time"
-    },
-    "UpdatedAt" : {
-      "type" : "string",
-      "description" : "The timestamp when the view was last updated.",
-      "format" : "date-time"
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
     }
   },
-  "required" : [ "Definition" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Type", "/properties/CreatedAt", "/properties/UpdatedAt" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "primaryIdentifier" : [ "/properties/Name" ],
-  "additionalIdentifiers" : [ [ "/properties/Arn" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "cloudwatch:TagResource", "cloudwatch:UntagResource", "cloudwatch:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Type",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "Definition"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "cloudwatch:TagResource",
+      "cloudwatch:UntagResource",
+      "cloudwatch:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "cloudwatch:CreateView", "cloudwatch:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "cloudwatch:GetView", "cloudwatch:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "cloudwatch:UpdateView", "cloudwatch:GetView", "cloudwatch:TagResource", "cloudwatch:UntagResource", "cloudwatch:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "cloudwatch:DeleteView", "cloudwatch:GetView", "cloudwatch:ListTagsForResource" ]
-    },
-    "list" : {
-      "permissions" : [ "cloudwatch:ListViews" ]
-    }
-  }
+  "typeName": "AWS::CloudWatch::View"
 }

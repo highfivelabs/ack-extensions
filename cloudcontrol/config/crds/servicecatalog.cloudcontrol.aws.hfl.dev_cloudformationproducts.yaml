@@ -49,22 +49,16 @@ spec:
           spec:
             properties:
               acceptLanguage:
-                description: The language code.
                 type: string
               description:
-                description: The description of the product.
                 type: string
               distributor:
-                description: The distributor of the product.
                 type: string
               name:
-                description: The name of the product.
                 type: string
               owner:
-                description: The owner of the product.
                 type: string
               productType:
-                description: The type of product.
                 enum:
                 - CLOUD_FORMATION_TEMPLATE
                 - MARKETPLACE_AMI
@@ -74,44 +68,22 @@ spec:
                 - EXTERNAL
                 type: string
               provisioningArtifactParameters:
-                description: The configuration of the provisioning artifact (also
-                  known as a version).
                 items:
                   properties:
                     description:
-                      description: The description of the provisioning artifact, including
-                        how it differs from the previous provisioning artifact.
                       type: string
                     disableTemplateValidation:
-                      description: If set to true, AWS Service Catalog stops validating
-                        the specified provisioning artifact even if it is invalid.
                       type: boolean
                     info:
-                      description: |-
-                        Specify the template source with one of the following options, but not both. Keys accepted: [ LoadTemplateFromURL, ImportFromPhysicalId ] The URL of the AWS CloudFormation template in Amazon S3 in JSON format. Specify the URL in JSON format as follows:
-
-                        "LoadTemplateFromURL": "https://s3.amazonaws.com/cf-templates-ozkq9d3hgiq2-us-east-1/..."
-
-                        ImportFromPhysicalId: The physical id of the resource that contains the template. Currently only supports AWS CloudFormation stack arn. Specify the physical id in JSON format as follows: ImportFromPhysicalId: "arn:aws:cloudformation:[us-east-1]:[accountId]:stack/[StackName]/[resourceId]
                       properties:
                         importFromPhysicalId:
-                          description: The physical id of the resource that contains
-                            the template. Currently only supports AWS CloudFormation
-                            stack arn
                           type: string
                         loadTemplateFromURL:
-                          description: The URL of the AWS CloudFormation template
-                            in Amazon S3 in JSON format.
                           type: string
                       type: object
                     name:
-                      description: The name of the provisioning artifact (for example,
-                        v1 v2beta). No spaces are allowed.
                       type: string
                     type:
-                      description: The type of provisioning artifact. Valid values
-                        are CLOUD_FORMATION_TEMPLATE, TERRAFORM_OPEN_SOURCE, TERRAFORM_CLOUD,
-                        EXTERNAL
                       enum:
                       - CLOUD_FORMATION_TEMPLATE
                       - MARKETPLACE_AMI
@@ -125,36 +97,20 @@ spec:
                   type: object
                 type: array
               replaceProvisioningArtifacts:
-                description: This property is turned off by default. If turned off,
-                  you can update provisioning artifacts or product attributes (such
-                  as description, distributor, name, owner, and more) and the associated
-                  provisioning artifacts will retain the same unique identifier. Provisioning
-                  artifacts are matched within the CloudFormationProduct resource,
-                  and only those that have been updated will be changed. Provisioning
-                  artifacts are matched by a combinaton of provisioning artifact template
-                  URL and name.
                 type: boolean
               sourceConnection:
                 properties:
                   connectionParameters:
-                    description: The connection details based on the connection Type.
                     properties:
                       codeStar:
                         properties:
                           artifactPath:
-                            description: The absolute path where the artifact resides
-                              within the repo and branch, formatted as "folder/file.json".
                             type: string
                           branch:
-                            description: The specific branch where the artifact resides.
                             type: string
                           connectionArn:
-                            description: The CodeStar ARN, which is the connection
-                              between AWS Service Catalog and the external repository.
                             type: string
                           repository:
-                            description: The specific repository where the product's
-                              artifact-to-be-synced resides, formatted as "Account/Repo."
                             type: string
                         required:
                         - artifactPath
@@ -164,30 +120,23 @@ spec:
                         type: object
                     type: object
                   type:
-                    description: The only supported SourceConnection type is Codestar.
                     type: string
                 required:
                 - connectionParameters
                 - type
                 type: object
               supportDescription:
-                description: The support information about the product.
                 type: string
               supportEmail:
-                description: The contact email for product support.
                 type: string
               supportUrl:
-                description: The contact URL for product support.
                 type: string
               tags:
-                description: One or more tags.
                 items:
                   properties:
                     key:
-                      description: The tag key.
                       type: string
                     value:
-                      description: The tag value
                       type: string
                   required:
                   - key
@@ -266,16 +215,12 @@ spec:
                   type: object
                 type: array
               id:
-                description: The ID of the product, such as prod-tsjbmal34qvek
                 type: string
               productName:
-                description: The name of the product.
                 type: string
               provisioningArtifactIds:
-                description: The IDs of the provisioning artifacts
                 type: string
               provisioningArtifactNames:
-                description: The names of the provisioning artifacts
                 type: string
             type: object
         required:

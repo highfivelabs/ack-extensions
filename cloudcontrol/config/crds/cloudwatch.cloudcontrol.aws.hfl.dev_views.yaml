@@ -48,19 +48,13 @@ spec:
           spec:
             properties:
               definition:
-                description: The SQL query that defines the view.
                 maxLength: 10000
                 minLength: 1
                 type: string
               description:
-                description: A description of the view.
                 maxLength: 1024
                 type: string
               name:
-                description: The name of the view. Must begin with the "view." prefix
-                  followed by lowercase alphanumeric characters, hyphens, and underscores.
-                  View names must be unique within the account and region. If not
-                  specified, a name is generated.
                 maxLength: 256
                 minLength: 6
                 type: string
@@ -69,17 +63,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to the view.
                 items:
-                  description: A key-value pair to associate with the view.
                   properties:
                     key:
-                      description: The key of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -113,7 +103,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the view.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -167,15 +156,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the view was created.
                 type: string
               type:
-                description: The ownership category of the view. Views created through
-                  CloudFormation are always USER views; MANAGED views are provisioned
-                  by AWS.
                 type: string
               updatedAt:
-                description: The timestamp when the view was last updated.
                 type: string
             type: object
         required:

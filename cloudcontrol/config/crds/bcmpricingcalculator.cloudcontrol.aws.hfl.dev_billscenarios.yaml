@@ -49,10 +49,8 @@ spec:
           spec:
             properties:
               costCategoryGroupSharingPreferenceArn:
-                description: The ARN of the cost category group sharing preference
                 type: string
               expiresAt:
-                description: The timestamp when the bill scenario expires
                 type: string
               groupSharingPreference:
                 enum:
@@ -61,12 +59,10 @@ spec:
                 - RESTRICTED
                 type: string
               name:
-                description: The name of the bill scenario
                 maxLength: 64
                 minLength: 1
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource
                 items:
                   properties:
                     key:
@@ -101,7 +97,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the bill scenario.
                 type: string
               billInterval:
                 properties:
@@ -162,13 +157,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the bill scenario was created
                 type: string
               failureMessage:
-                description: The failure message if the bill scenario failed
                 type: string
               id:
-                description: The unique identifier of the bill scenario
                 type: string
               status:
                 type: string

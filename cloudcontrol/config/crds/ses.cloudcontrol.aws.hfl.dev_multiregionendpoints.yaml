@@ -49,17 +49,11 @@ spec:
           spec:
             properties:
               details:
-                description: Contains details of a multi-region endpoint (global-endpoint)
-                  being created.
                 properties:
                   routeDetails:
-                    description: A list of route configuration details. Must contain
-                      exactly one route configuration
                     items:
                       properties:
                         region:
-                          description: The name of an AWS-Region to be a secondary
-                            region for the multi-region endpoint (global-endpoint)
                           type: string
                       required:
                       - region
@@ -75,7 +69,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               endpointName:
-                description: The name of the multi-region endpoint (global-endpoint).
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -84,20 +77,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An Array of objects that define the tags (keys and values)
-                  to associate with the multi-region endpoint (global-endpoint).
                 items:
-                  description: An object that defines the tags that are associated
-                    with a resource.
                   properties:
                     key:
-                      description: One part of a key-value pair that defines a tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The optional part of a key-value pair that defines
-                        a tag.
                       maxLength: 256
                       minLength: 0
                       type: string

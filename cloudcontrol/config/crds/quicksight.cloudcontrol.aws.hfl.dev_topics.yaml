@@ -61,12 +61,8 @@ spec:
                     type: boolean
                 type: object
               customInstructions:
-                description: <p>Instructions that provide additional guidance and
-                  context for response generation.</p>
                 properties:
                   customInstructionsString:
-                    description: <p>A text field for providing additional guidance
-                      or context for response generation.</p>
                     maxLength: 10000
                     minLength: 0
                     type: string
@@ -883,17 +879,12 @@ spec:
                 type: string
               tags:
                 items:
-                  description: |-
-                    <p>The key or keys of the key-value pairs for the resource tag or tags assigned to the
-                                resource.</p>
                   properties:
                     key:
-                      description: <p>Tag key.</p>
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: <p>Tag value.</p>
                       maxLength: 256
                       minLength: 1
                       type: string

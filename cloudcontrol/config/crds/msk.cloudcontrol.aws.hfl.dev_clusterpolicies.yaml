@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               clusterArn:
-                description: The arn of the cluster for the resource policy.
                 type: string
                 x-kubernetes-validations:
                 - message: 'clusterArn is create-only (CloudFormation createOnlyProperties):
@@ -76,8 +75,6 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               policy:
-                description: A policy document containing permissions to add to the
-                  specified cluster.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
             required:
@@ -162,8 +159,6 @@ spec:
                   type: object
                 type: array
               currentVersion:
-                description: The current version of the policy attached to the specified
-                  cluster
                 type: string
             type: object
         required:

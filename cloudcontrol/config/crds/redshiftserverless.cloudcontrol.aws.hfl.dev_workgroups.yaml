@@ -49,13 +49,8 @@ spec:
           spec:
             properties:
               baseCapacity:
-                description: The base compute capacity of the workgroup in Redshift
-                  Processing Units (RPUs).
                 type: integer
               configParameters:
-                description: A list of parameters to set for finer control over a
-                  database. Available options are datestyle, enable_user_activity_logging,
-                  query_group, search_path, max_query_execution_time, and require_ssl.
                 items:
                   properties:
                     parameterKey:
@@ -70,16 +65,10 @@ spec:
                 minItems: 1
                 type: array
               enhancedVpcRouting:
-                description: The value that specifies whether to enable enhanced virtual
-                  private cloud (VPC) routing, which forces Amazon Redshift Serverless
-                  to route traffic through your VPC.
                 type: boolean
               maxCapacity:
-                description: The max compute capacity of the workgroup in Redshift
-                  Processing Units (RPUs).
                 type: integer
               namespaceName:
-                description: The namespace the workgroup is associated with.
                 maxLength: 64
                 minLength: 3
                 type: string
@@ -88,8 +77,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               port:
-                description: The custom port to use when connecting to a workgroup.
-                  Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.
                 type: integer
               pricePerformanceTarget:
                 properties:
@@ -104,19 +91,10 @@ spec:
                     type: string
                 type: object
               publiclyAccessible:
-                description: A value that specifies whether the workgroup can be accessible
-                  from a public network.
                 type: boolean
               recoveryPointId:
-                description: The identifier of the recovery point to restore the namespace
-                  from. When this resource is first created, the namespace is restored
-                  from this recovery point. On subsequent updates, a restore occurs
-                  only when RecoveryPointId changes from its previous value. If the
-                  value is unchanged or removed, no restore takes place and existing
-                  data is preserved.
                 type: string
               securityGroupIds:
-                description: A list of security group IDs to associate with the workgroup.
                 items:
                   maxLength: 255
                   minLength: 0
@@ -125,35 +103,12 @@ spec:
                 minItems: 1
                 type: array
               snapshotArn:
-                description: The Amazon Resource Name (ARN) of the snapshot to restore
-                  the namespace from. Specify either SnapshotArn or SnapshotName,
-                  but not both. When this resource is first created, the namespace
-                  is restored from this snapshot. On subsequent updates, a restore
-                  occurs only when SnapshotArn changes from its previous value. If
-                  the value is unchanged or removed, no restore takes place and existing
-                  data is preserved.
                 type: string
               snapshotName:
-                description: The name of the snapshot to restore the namespace from.
-                  Because snapshot names are unique only within an account, also specify
-                  SnapshotOwnerAccount when restoring from a snapshot owned by a different
-                  account. Specify either SnapshotName or SnapshotArn, but not both.
-                  When this resource is first created, the namespace is restored from
-                  this snapshot. On subsequent updates, a restore occurs only when
-                  SnapshotName or SnapshotOwnerAccount changes from its previous value.
-                  If both values are unchanged or SnapshotName is removed, no restore
-                  takes place and existing data is preserved.
                 type: string
               snapshotOwnerAccount:
-                description: The AWS account ID that owns the snapshot. Required when
-                  restoring from a snapshot shared by another account. Used in combination
-                  with SnapshotName. On updates, changing this value while SnapshotName
-                  is set triggers a restore from the newly referenced snapshot. If
-                  the value is unchanged, no restore takes place and existing data
-                  is preserved.
                 type: string
               subnetIds:
-                description: A list of subnet IDs the workgroup is associated with.
                 items:
                   maxLength: 255
                   minLength: 0
@@ -162,7 +117,6 @@ spec:
                 minItems: 1
                 type: array
               tags:
-                description: The map of the key-value pairs used to tag the workgroup.
                 items:
                   properties:
                     key:
@@ -212,7 +166,6 @@ spec:
                     type: object
                 type: object
               workgroupName:
-                description: The name of the workgroup.
                 maxLength: 64
                 minLength: 3
                 type: string

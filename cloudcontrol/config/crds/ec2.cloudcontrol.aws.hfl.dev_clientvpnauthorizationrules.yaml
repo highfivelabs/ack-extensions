@@ -49,41 +49,30 @@ spec:
           spec:
             properties:
               accessGroupId:
-                description: The ID of the group to grant access to, for example,
-                  the Active Directory group or identity provider (IdP) group. Required
-                  if `AuthorizeAllGroups` is `false` or not specified.
                 type: string
                 x-kubernetes-validations:
                 - message: 'accessGroupId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               authorizeAllGroups:
-                description: Indicates whether to grant access to all clients. Specify
-                  `true` to grant all clients who successfully establish a VPN connection
-                  access to the network. Must be set to `true` if `AccessGroupId`
-                  is not specified.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'authorizeAllGroups is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               clientVpnEndpointId:
-                description: The ID of the Client VPN endpoint.
                 type: string
                 x-kubernetes-validations:
                 - message: 'clientVpnEndpointId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: A brief description of the authorization rule.
                 type: string
                 x-kubernetes-validations:
                 - message: 'description is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               targetNetworkCidr:
-                description: The IPv4 address range, in CIDR notation, of the network
-                  for which access is being authorized.
                 type: string
                 x-kubernetes-validations:
                 - message: 'targetNetworkCidr is create-only (CloudFormation createOnlyProperties):
@@ -177,7 +166,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The ID of the Client VPN Authorization Rule.
                 type: string
             type: object
         required:

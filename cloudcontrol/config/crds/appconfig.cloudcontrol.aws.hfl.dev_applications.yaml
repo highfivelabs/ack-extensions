@@ -49,29 +49,17 @@ spec:
           spec:
             properties:
               description:
-                description: A description of the application.
                 type: string
               name:
-                description: A name for the application.
                 type: string
               tags:
-                description: Metadata to assign to the application. Tags help organize
-                  and categorize your AWS AppConfig resources. Each tag consists of
-                  a key and an optional value, both of which you define.
                 items:
-                  description: Metadata to assign to the application. Tags help organize
-                    and categorize your AWS AppConfig resources. Each tag consists
-                    of a key and an optional value, both of which you define.
                   properties:
                     key:
-                      description: The key-value string map. The valid character set
-                        is [a-zA-Z1-9 +-=._:/-]. The tag key can be up to 128 characters
-                        and must not start with aws:.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value can be up to 256 characters.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -100,7 +88,6 @@ spec:
                 - region
                 type: object
               applicationId:
-                description: The application Id
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

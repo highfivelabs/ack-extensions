@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               automationDocument:
-                description: The name of the Automation document to execute
                 maxLength: 500
                 minLength: 1
                 type: string
@@ -58,11 +57,8 @@ spec:
                   items:
                     type: string
                   type: array
-                description: Parameters to be passed to the Automation Document
                 type: object
               resourceKey:
-                description: A unique identifier used for generating a unique logical
-                  ID for the custom resource
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -102,8 +98,6 @@ spec:
                 - region
                 type: object
               associationId:
-                description: The id from the association that is returned when creating
-                  the association
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

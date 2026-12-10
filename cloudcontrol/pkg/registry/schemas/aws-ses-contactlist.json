@@ -1,111 +1,136 @@
 {
-  "typeName" : "AWS::SES::ContactList",
-  "description" : "Resource schema for AWS::SES::ContactList.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ses.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ContactListName"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "Topic" : {
-      "type" : "object",
-      "properties" : {
-        "TopicName" : {
-          "description" : "The name of the topic.",
-          "type" : "string",
-          "pattern" : "^[a-zA-Z0-9_-]{1,64}$"
+    "Topic": {
+      "additionalProperties": false,
+      "properties": {
+        "DefaultSubscriptionStatus": {
+          "type": "string"
         },
-        "DisplayName" : {
-          "description" : "The display name of the topic.",
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 128
+        "Description": {
+          "maxLength": 500,
+          "minLength": 0,
+          "type": "string"
         },
-        "Description" : {
-          "description" : "The description of the topic.",
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 500
+        "DisplayName": {
+          "maxLength": 128,
+          "minLength": 0,
+          "type": "string"
         },
-        "DefaultSubscriptionStatus" : {
-          "type" : "string"
+        "TopicName": {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
         }
       },
-      "required" : [ "TopicName", "DisplayName", "DefaultSubscriptionStatus" ],
-      "additionalProperties" : false
+      "required": [
+        "TopicName",
+        "DisplayName",
+        "DefaultSubscriptionStatus"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "ContactListName" : {
-      "description" : "The name of the contact list.",
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9_-]{1,64}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ses:CreateContactList",
+        "ses:UntagResource",
+        "ses:TagResource",
+        "ses:GetContactList"
+      ]
     },
-    "Description" : {
-      "description" : "The description of the contact list.",
-      "type" : "string",
-      "maxLength" : 500
+    "delete": {
+      "permissions": [
+        "ses:DeleteContactList",
+        "ses:GetContactList"
+      ]
     },
-    "Topics" : {
-      "description" : "The topics associated with the contact list.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Topic"
+    "list": {
+      "permissions": [
+        "ses:ListContactLists"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "ses:GetContactList",
+        "ses:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "ses:UpdateContactList",
+        "ses:UntagResource",
+        "ses:TagResource",
+        "ses:GetContactList"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ContactListName"
+  ],
+  "properties": {
+    "ContactListName": {
+      "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 500,
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "minItems" : 0,
-      "maxItems" : 20
+      "maxItems": 50,
+      "minItems": 0,
+      "type": "array"
     },
-    "Tags" : {
-      "description" : "The tags (keys and values) associated with the contact list.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "Topics": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Topic"
       },
-      "minItems" : 0,
-      "maxItems" : 50
+      "maxItems": 20,
+      "minItems": 0,
+      "type": "array"
     }
   },
-  "additionalProperties" : false,
-  "createOnlyProperties" : [ "/properties/ContactListName" ],
-  "primaryIdentifier" : [ "/properties/ContactListName" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ses:TagResource", "ses:UntagResource", "ses:ListTagsForResource" ]
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ses.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ses:TagResource",
+      "ses:UntagResource",
+      "ses:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ses:CreateContactList", "ses:UntagResource", "ses:TagResource", "ses:GetContactList" ]
-    },
-    "read" : {
-      "permissions" : [ "ses:GetContactList", "ses:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "ses:UpdateContactList", "ses:UntagResource", "ses:TagResource", "ses:GetContactList" ]
-    },
-    "delete" : {
-      "permissions" : [ "ses:DeleteContactList", "ses:GetContactList" ]
-    },
-    "list" : {
-      "permissions" : [ "ses:ListContactLists" ]
-    }
-  }
+  "typeName": "AWS::SES::ContactList"
 }

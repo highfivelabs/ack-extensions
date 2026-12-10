@@ -49,24 +49,17 @@ spec:
           spec:
             properties:
               cronExpression:
-                description: The cron expression defined for the event window. Exactly
-                  one of TimeRanges or CronExpression must be specified.
                 type: string
               name:
-                description: The name of the event window.
                 type: string
               tags:
-                description: The tags applied to the event window.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -76,19 +69,13 @@ spec:
                   type: object
                 type: array
               timeRanges:
-                description: The time ranges of the event window. Exactly one of TimeRanges
-                  or CronExpression must be specified.
                 items:
-                  description: A time range during which an AWS-initiated maintenance
-                    event may occur.
                   properties:
                     endHour:
-                      description: The hour when the time range ends.
                       maximum: 23
                       minimum: 0
                       type: integer
                     endWeekDay:
-                      description: The day on which the time range ends.
                       enum:
                       - sunday
                       - monday
@@ -99,12 +86,10 @@ spec:
                       - saturday
                       type: string
                     startHour:
-                      description: The hour when the time range begins.
                       maximum: 23
                       minimum: 0
                       type: integer
                     startWeekDay:
-                      description: The day on which the time range begins.
                       enum:
                       - sunday
                       - monday
@@ -134,7 +119,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the event window.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -188,11 +172,8 @@ spec:
                   type: object
                 type: array
               instanceEventWindowId:
-                description: The ID of the event window.
                 type: string
               state:
-                description: The current state of the event window. Observed values
-                  include creating, active, modifying, deleting and deleted.
                 type: string
             type: object
         required:

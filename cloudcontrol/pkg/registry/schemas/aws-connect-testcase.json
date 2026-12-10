@@ -1,181 +1,196 @@
 {
-  "typeName" : "AWS::Connect::TestCase",
-  "description" : "Resource Type definition for AWS::Connect::TestCase",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-connect",
-  "definitions" : {
-    "Timestamp" : {
-      "description" : "A epoch time stamp field used for test case operations.",
-      "type" : "number"
-    },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "definitions": {
+    "EntryPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "ChatEntryPointParameters": {
+          "additionalProperties": false,
+          "properties": {
+            "FlowId": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is maximum of 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "maxLength" : 256
+        "Type": {
+          "enum": [
+            "VOICE_CALL",
+            "CHAT"
+          ],
+          "type": "string"
+        },
+        "VoiceCallEntryPointParameters": {
+          "additionalProperties": false,
+          "properties": {
+            "DestinationPhoneNumber": {
+              "type": "string"
+            },
+            "FlowId": {
+              "type": "string"
+            },
+            "SourcePhoneNumber": {
+              "type": "string"
+            }
+          },
+          "type": "object"
         }
       },
-      "required" : [ "Key", "Value" ]
+      "type": "object"
     },
-    "EntryPoint" : {
-      "description" : "The Entry Point associated with the test case",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Type" : {
-          "description" : "The type of the Entry Point",
-          "type" : "string",
-          "enum" : [ "VOICE_CALL", "CHAT" ]
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
         },
-        "VoiceCallEntryPointParameters" : {
-          "description" : "The voice call entry point parameters for the test case",
-          "type" : "object",
-          "additionalProperties" : false,
-          "properties" : {
-            "DestinationPhoneNumber" : {
-              "description" : "The destination phonenumber of the EntryPoint",
-              "type" : "string"
-            },
-            "FlowId" : {
-              "description" : "The flow id used for the TestCase",
-              "type" : "string"
-            },
-            "SourcePhoneNumber" : {
-              "description" : "The source phonenumber of the EntryPoint",
-              "type" : "string"
-            }
-          }
-        },
-        "ChatEntryPointParameters" : {
-          "description" : "The chat entry point parameters for the test case",
-          "type" : "object",
-          "additionalProperties" : false,
-          "properties" : {
-            "FlowId" : {
-              "description" : "The flow id used for the TestCase",
-              "type" : "string",
-              "minLength" : 1,
-              "maxLength" : 256
-            }
-          }
+        "Value": {
+          "maxLength": 256,
+          "type": "string"
         }
-      }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "Timestamp": {
+      "type": "number"
     }
   },
-  "properties" : {
-    "InstanceArn" : {
-      "description" : "The identifier of the Amazon Connect instance.",
-      "type" : "string",
-      "pattern" : "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*$",
-      "minLength" : 1,
-      "maxLength" : 256
+  "handlers": {
+    "create": {
+      "permissions": [
+        "connect:CreateTestCase",
+        "connect:TagResource"
+      ]
     },
-    "TestCaseArn" : {
-      "description" : "The identifier of the test case.",
-      "type" : "string",
-      "pattern" : "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/test-case/[-a-zA-Z0-9]*$",
-      "minLength" : 1,
-      "maxLength" : 500
+    "delete": {
+      "permissions": [
+        "connect:DeleteTestCase",
+        "connect:UntagResource"
+      ]
     },
-    "Name" : {
-      "description" : "The name of the test case.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 127,
-      "pattern" : ".*\\S.*"
-    },
-    "Content" : {
-      "description" : "The content of the test case.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256000
-    },
-    "Description" : {
-      "description" : "The description of the test case.",
-      "type" : "string",
-      "maxLength" : 500,
-      "pattern" : ".*\\S.*"
-    },
-    "Status" : {
-      "description" : "The status of the test case.",
-      "type" : "string",
-      "enum" : [ "SAVED", "PUBLISHED" ]
-    },
-    "InitializationData" : {
-      "description" : "The initialization data of the test case.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256000
-    },
-    "LastModifiedTime" : {
-      "description" : "Last modified time.",
-      "$ref" : "#/definitions/Timestamp"
-    },
-    "LastModifiedRegion" : {
-      "description" : "Last modified region.",
-      "type" : "string",
-      "pattern" : "[a-z]{2}(-[a-z]+){1,2}(-[0-9])?"
-    },
-    "Tags" : {
-      "description" : "One or more tags.",
-      "type" : "array",
-      "maxItems" : 50,
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "EntryPoint" : {
-      "description" : "Entry point for Testcase.",
-      "$ref" : "#/definitions/EntryPoint"
-    }
-  },
-  "required" : [ "InstanceArn", "Name", "Content" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "connect:ListTagsForResource", "connect:UntagResource", "connect:TagResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "connect:CreateTestCase", "connect:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "connect:DescribeTestCase" ]
-    },
-    "delete" : {
-      "permissions" : [ "connect:DeleteTestCase", "connect:UntagResource" ]
-    },
-    "update" : {
-      "permissions" : [ "connect:UpdateTestCase", "connect:TagResource", "connect:UntagResource" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "InstanceArn" : {
-            "$ref" : "resource-schema.json#/properties/InstanceArn"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "InstanceArn": {
+            "$ref": "resource-schema.json#/properties/InstanceArn"
           }
         },
-        "required" : [ "InstanceArn" ]
+        "required": [
+          "InstanceArn"
+        ]
       },
-      "permissions" : [ "connect:ListTestCases" ]
+      "permissions": [
+        "connect:ListTestCases"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "connect:DescribeTestCase"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "connect:UpdateTestCase",
+        "connect:TagResource",
+        "connect:UntagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "primaryIdentifier" : [ "/properties/TestCaseArn" ],
-  "readOnlyProperties" : [ "/properties/TestCaseArn", "/properties/LastModifiedRegion", "/properties/LastModifiedTime" ]
+  "primaryIdentifier": [
+    "/properties/TestCaseArn"
+  ],
+  "properties": {
+    "Content": {
+      "maxLength": 256000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 500,
+      "pattern": ".*\\S.*",
+      "type": "string"
+    },
+    "EntryPoint": {
+      "$ref": "#/definitions/EntryPoint"
+    },
+    "InitializationData": {
+      "maxLength": 256000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "InstanceArn": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*$",
+      "type": "string"
+    },
+    "LastModifiedRegion": {
+      "pattern": "[a-z]{2}(-[a-z]+){1,2}(-[0-9])?",
+      "type": "string"
+    },
+    "LastModifiedTime": {
+      "$ref": "#/definitions/Timestamp"
+    },
+    "Name": {
+      "maxLength": 127,
+      "minLength": 1,
+      "pattern": ".*\\S.*",
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "SAVED",
+        "PUBLISHED"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "TestCaseArn": {
+      "maxLength": 500,
+      "minLength": 1,
+      "pattern": "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/test-case/[-a-zA-Z0-9]*$",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/TestCaseArn",
+    "/properties/LastModifiedRegion",
+    "/properties/LastModifiedTime"
+  ],
+  "required": [
+    "InstanceArn",
+    "Name",
+    "Content"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-connect",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "connect:ListTagsForResource",
+      "connect:UntagResource",
+      "connect:TagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Connect::TestCase"
 }

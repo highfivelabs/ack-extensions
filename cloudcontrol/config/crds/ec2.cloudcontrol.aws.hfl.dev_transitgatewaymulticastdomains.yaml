@@ -49,41 +49,24 @@ spec:
           spec:
             properties:
               options:
-                description: The options for the transit gateway multicast domain.
                 properties:
                   autoAcceptSharedAssociations:
-                    description: 'Indicates whether to automatically cross-account
-                      subnet associations that are associated with the transit gateway
-                      multicast domain. Valid Values: enable | disable'
                     type: string
                   igmpv2Support:
-                    description: 'Indicates whether Internet Group Management Protocol
-                      (IGMP) version 2 is turned on for the transit gateway multicast
-                      domain. Valid Values: enable | disable'
                     type: string
                   staticSourcesSupport:
-                    description: 'Indicates whether support for statically configuring
-                      transit gateway multicast group sources is turned on. Valid
-                      Values: enable | disable'
                     type: string
                 type: object
               tags:
-                description: The tags for the transit gateway multicast domain.
                 items:
                   properties:
                     key:
-                      description: 'The key of the tag. Constraints: Tag keys are
-                        case-sensitive and accept a maximum of 127 Unicode characters.
-                        May not begin with aws:.'
                       type: string
                     value:
-                      description: 'The value of the tag. Constraints: Tag values
-                        are case-sensitive and accept a maximum of 255 Unicode characters.'
                       type: string
                   type: object
                 type: array
               transitGatewayId:
-                description: The ID of the transit gateway.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayId is create-only (CloudFormation createOnlyProperties):
@@ -189,17 +172,12 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The time the transit gateway multicast domain was created.
                 type: string
               state:
-                description: The state of the transit gateway multicast domain.
                 type: string
               transitGatewayMulticastDomainArn:
-                description: The Amazon Resource Name (ARN) of the transit gateway
-                  multicast domain.
                 type: string
               transitGatewayMulticastDomainId:
-                description: The ID of the transit gateway multicast domain.
                 type: string
             type: object
         required:

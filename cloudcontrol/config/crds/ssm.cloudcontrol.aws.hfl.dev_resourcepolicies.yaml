@@ -51,7 +51,6 @@ spec:
               policy:
                 x-kubernetes-preserve-unknown-fields: true
               resourceArn:
-                description: Arn of OpsItemGroup etc.
                 type: string
                 x-kubernetes-validations:
                 - message: 'resourceArn is create-only (CloudFormation createOnlyProperties):
@@ -133,10 +132,8 @@ spec:
                   type: object
                 type: array
               policyHash:
-                description: A snapshot identifier for the policy over time.
                 type: string
               policyId:
-                description: An unique identifier within the policies of a resource.
                 type: string
             type: object
         required:

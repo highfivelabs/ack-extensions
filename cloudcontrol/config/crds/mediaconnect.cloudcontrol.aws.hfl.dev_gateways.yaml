@@ -48,10 +48,6 @@ spec:
           spec:
             properties:
               egressCidrBlocks:
-                description: The range of IP addresses that contribute content or
-                  initiate output requests for flows communicating with this gateway.
-                  These IP addresses should be in the form of a Classless Inter-Domain
-                  Routing (CIDR) block; for example, 10.0.0.0/16.
                 items:
                   type: string
                 type: array
@@ -60,26 +56,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the gateway. This name can not be modified
-                  after the gateway is created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               networks:
-                description: The list of networks in the gateway.
                 items:
-                  description: The network settings for a gateway.
                   properties:
                     cidrBlock:
-                      description: A unique IP address range to use for this network.
-                        These IP addresses should be in the form of a Classless Inter-Domain
-                        Routing (CIDR) block; for example, 10.0.0.0/16.
                       type: string
                     name:
-                      description: The name of the network. This name is used to reference
-                        the network and must be unique among networks in this gateway.
                       type: string
                   required:
                   - cidrBlock
@@ -175,10 +162,8 @@ spec:
                   type: object
                 type: array
               gatewayArn:
-                description: The Amazon Resource Name (ARN) of the gateway.
                 type: string
               gatewayState:
-                description: The current status of the gateway.
                 type: string
             type: object
         required:

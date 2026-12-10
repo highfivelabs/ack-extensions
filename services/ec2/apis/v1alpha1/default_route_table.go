@@ -34,7 +34,6 @@ import (
 //
 // +kubebuilder:validation:XValidation:rule="[has(self.vpcID), has(self.vpcRef)].filter(x, x).size() == 1",message="exactly one of vpcID and vpcRef must be set"
 type DefaultRouteTableSpec struct {
-	// The ID of the VPC whose main route table this is. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	VPCID *string `json:"vpcID,omitempty"`
 	// An ACK VPC (ec2.services.k8s.aws) whose status.vpcID is the VPC.
@@ -59,7 +58,6 @@ type DefaultRouteTableStatus struct {
 	ID *string `json:"id,omitempty"`
 }
 
-// DefaultRouteTable is the Schema for the DefaultRouteTables API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hfldefaultroutetable

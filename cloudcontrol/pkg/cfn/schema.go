@@ -21,7 +21,6 @@ import (
 // Schema is one resource type's registry schema.
 type Schema struct {
 	TypeName              string              `json:"typeName"`
-	Description           string              `json:"description"`
 	Properties            map[string]*Prop    `json:"properties"`
 	Definitions           map[string]*Prop    `json:"definitions"`
 	Required              []string            `json:"required"`
@@ -54,7 +53,6 @@ type Tagging struct {
 type Prop struct {
 	Type                 TypeList         `json:"type"`
 	Ref                  string           `json:"$ref"`
-	Description          string           `json:"description"`
 	Properties           map[string]*Prop `json:"properties"`
 	PatternProperties    map[string]*Prop `json:"patternProperties"`
 	AdditionalProperties json.RawMessage  `json:"additionalProperties"`

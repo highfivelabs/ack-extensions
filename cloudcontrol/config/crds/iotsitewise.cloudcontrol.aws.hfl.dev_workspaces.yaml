@@ -49,10 +49,8 @@ spec:
           spec:
             properties:
               encryptionConfiguration:
-                description: The encryption configuration for the workspace.
                 properties:
                   encryptionType:
-                    description: The type of encryption.
                     enum:
                     - SITEWISE_DEFAULT_ENCRYPTION
                     - KMS_BASED_ENCRYPTION
@@ -66,8 +64,6 @@ spec:
                     made'
                   rule: self == oldSelf
               kmsKeyId:
-                description: The ARN of the AWS KMS key used for KMS_BASED_ENCRYPTION.
-                  Required when EncryptionConfiguration.EncryptionType is KMS_BASED_ENCRYPTION.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -76,17 +72,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -97,12 +89,10 @@ spec:
                 maxItems: 50
                 type: array
               workspaceDescription:
-                description: A description of the workspace.
                 maxLength: 2048
                 minLength: 0
                 type: string
               workspaceName:
-                description: The name of the workspace.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -192,16 +182,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time the workspace was created.
                 type: string
               status:
-                description: The current state of the workspace.
                 type: string
               updatedAt:
-                description: The time the workspace was last updated.
                 type: string
               workspaceArn:
-                description: The ARN of the workspace.
                 type: string
             type: object
         required:

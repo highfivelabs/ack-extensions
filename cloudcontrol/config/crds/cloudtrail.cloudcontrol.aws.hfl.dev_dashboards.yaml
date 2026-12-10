@@ -49,58 +49,36 @@ spec:
           spec:
             properties:
               name:
-                description: The name of the dashboard.
                 type: string
               refreshSchedule:
-                description: Configures the automatic refresh schedule for the dashboard.
-                  Includes the frequency unit (DAYS or HOURS) and value, as well as
-                  the status (ENABLED or DISABLED) of the refresh schedule.
                 properties:
                   frequency:
                     properties:
                       unit:
-                        description: The frequency unit. Supported values are HOURS
-                          and DAYS.
                         enum:
                         - HOURS
                         - DAYS
                         type: string
                       value:
-                        description: The frequency value.
                         type: integer
                     required:
                     - unit
                     - value
                     type: object
                   status:
-                    description: The status of the schedule. Supported values are
-                      ENABLED and DISABLED.
                     enum:
                     - ENABLED
                     - DISABLED
                     type: string
                   timeOfDay:
-                    description: StartTime of the automatic schedule refresh.
                     type: string
                 type: object
               tags:
                 items:
-                  description: An arbitrary set of tags (key-value pairs) for this
-                    dashboard.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 127 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 1 to 255 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       type: string
                   required:
                   - key
@@ -108,19 +86,12 @@ spec:
                   type: object
                 type: array
               terminationProtectionEnabled:
-                description: Indicates whether the dashboard is protected from termination.
                 type: boolean
               widgets:
-                description: List of widgets on the dashboard
                 items:
-                  description: The dashboard widget
                   properties:
                     queryParameters:
-                      description: 'The placeholder keys in the QueryStatement. For
-                        example: $StartTime$, $EndTime$, $Period$.'
                       items:
-                        description: 'The value of the QueryParameter. Possible values:
-                          $StartTime$, $EndTime$, $Period$.'
                         maxLength: 1024
                         minLength: 1
                         type: string
@@ -128,8 +99,6 @@ spec:
                       minItems: 1
                       type: array
                     queryStatement:
-                      description: The SQL query statement on one or more event data
-                        stores.
                       maxLength: 10000
                       minLength: 1
                       type: string
@@ -138,7 +107,6 @@ spec:
                         maxLength: 128
                         minLength: 1
                         type: string
-                      description: The view properties of the widget.
                       type: object
                   required:
                   - queryStatement
@@ -215,14 +183,10 @@ spec:
               createdTimestamp:
                 type: string
               dashboardArn:
-                description: The ARN of the dashboard.
                 type: string
               status:
-                description: The status of the dashboard. Values are CREATING, CREATED,
-                  UPDATING, UPDATED and DELETING.
                 type: string
               type:
-                description: The type of the dashboard. Values are CUSTOM and MANAGED.
                 type: string
               updatedTimestamp:
                 type: string

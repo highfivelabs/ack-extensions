@@ -49,11 +49,8 @@ spec:
           spec:
             properties:
               description:
-                description: The description of core network
                 type: string
               globalNetworkId:
-                description: The ID of the global network that your core network is
-                  a part of.
                 type: string
                 x-kubernetes-validations:
                 - message: 'globalNetworkId is create-only (CloudFormation createOnlyProperties):
@@ -80,28 +77,14 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               policyDocument:
-                description: Live policy document for the core network, you must provide
-                  PolicyDocument in Json Format
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               tags:
-                description: The tags for the global network.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       type: string
                   required:
                   - key
@@ -188,83 +171,64 @@ spec:
                   type: object
                 type: array
               coreNetworkArn:
-                description: The ARN (Amazon resource name) of core network
                 type: string
               coreNetworkId:
-                description: The Id of core network
                 type: string
               createdAt:
-                description: The creation time of core network
                 type: string
               edges:
-                description: The edges within a core network.
                 items:
                   properties:
                     asn:
-                      description: The ASN of a core network edge.
                       type: number
                     edgeLocation:
-                      description: The Region where a core network edge is located.
                       type: string
                     insideCidrBlocks:
                       items:
-                        description: The inside IP addresses used for core network
-                          edges.
                         type: string
                       type: array
                   type: object
                 type: array
               networkFunctionGroups:
-                description: The network function groups within a core network.
                 items:
                   properties:
                     edgeLocations:
                       items:
-                        description: The Regions where the edges are located.
                         type: string
                       type: array
                     name:
-                      description: Name of network function group
                       type: string
                     segments:
                       properties:
                         sendTo:
                           items:
-                            description: The send-to segments.
                             type: string
                           type: array
                         sendVia:
                           items:
-                            description: The send-via segments.
                             type: string
                           type: array
                       type: object
                   type: object
                 type: array
               ownerAccount:
-                description: Owner of the core network
                 type: string
               segments:
-                description: The segments within a core network.
                 items:
                   properties:
                     edgeLocations:
                       items:
-                        description: The Regions where the edges are located.
                         type: string
                       type: array
                     name:
-                      description: Name of segment
                       type: string
                     sharedSegments:
                       items:
-                        description: The shared segments of a core network.
                         type: string
                       type: array
                   type: object
                 type: array
               state:
-                description: The state of core network
                 type: string
             type: object
         required:

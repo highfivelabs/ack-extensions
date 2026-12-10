@@ -1,124 +1,165 @@
 {
-  "typeName" : "AWS::NetworkSecurityManager::Template",
-  "description" : "Resource Type definition for AWS::NetworkSecurityManager::Template. Creates and manages a Network Security Manager template.",
-  "definitions" : {
-    "AssociatedRule" : {
-      "type" : "object",
-      "description" : "An association between a template and a rule.",
-      "properties" : {
-        "RuleArn" : {
-          "type" : "string",
-          "description" : "ARN of the associated rule."
+  "additionalIdentifiers": [
+    [
+      "/properties/TemplateId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/TemplateName",
+    "/properties/FirewallType"
+  ],
+  "definitions": {
+    "AssociatedRule": {
+      "additionalProperties": false,
+      "properties": {
+        "RuleArn": {
+          "type": "string"
         }
       },
-      "required" : [ "RuleArn" ],
-      "additionalProperties" : false
+      "required": [
+        "RuleArn"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ]
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "TemplateId" : {
-      "description" : "The unique identifier of the template.",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "network-security-manager:CreateTemplate",
+        "network-security-manager:GetTemplate",
+        "network-security-manager:TagResource",
+        "network-security-manager:ListTagsForResource"
+      ]
     },
-    "TemplateArn" : {
-      "description" : "The ARN of the template.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "network-security-manager:DeleteTemplate",
+        "network-security-manager:GetTemplate",
+        "network-security-manager:ListTagsForResource"
+      ]
     },
-    "TemplateName" : {
-      "description" : "The name of the template.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "network-security-manager:ListTemplates"
+      ]
     },
-    "TemplateDescription" : {
-      "description" : "A description of the template.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "network-security-manager:GetTemplate",
+        "network-security-manager:ListTagsForResource"
+      ]
     },
-    "Status" : {
-      "description" : "The status of the template.",
-      "type" : "string",
-      "enum" : [ "DRAFT", "ACTIVE", "DISABLED" ]
-    },
-    "Version" : {
-      "description" : "The version number.",
-      "type" : "string",
-      "pattern" : "^[1-9][0-9]*$",
-      "minLength" : 1,
-      "maxLength" : 10
-    },
-    "UpdatedAt" : {
-      "description" : "An ISO 8601 timestamp indicating when the template was last modified.",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "AssociatedRuleList" : {
-      "description" : "List of rules associated with this template.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/AssociatedRule"
-      }
-    },
-    "FirewallType" : {
-      "description" : "The type of firewall.",
-      "type" : "string",
-      "enum" : [ "WAF", "NETWORK_FIREWALL", "NETWORK_FIREWALL_V2", "IGW_FIREWALL" ]
-    },
-    "Tags" : {
-      "description" : "The tags associated with the template.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "network-security-manager:UpdateTemplate",
+        "network-security-manager:GetTemplate",
+        "network-security-manager:TagResource",
+        "network-security-manager:UntagResource",
+        "network-security-manager:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "TemplateName" ],
-  "createOnlyProperties" : [ "/properties/TemplateName", "/properties/FirewallType" ],
-  "readOnlyProperties" : [ "/properties/TemplateId", "/properties/TemplateArn", "/properties/Status", "/properties/Version", "/properties/UpdatedAt" ],
-  "primaryIdentifier" : [ "/properties/TemplateArn" ],
-  "additionalIdentifiers" : [ [ "/properties/TemplateId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "network-security-manager:TagResource", "network-security-manager:UntagResource", "network-security-manager:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "network-security-manager:CreateTemplate", "network-security-manager:GetTemplate", "network-security-manager:TagResource", "network-security-manager:ListTagsForResource" ]
+  "primaryIdentifier": [
+    "/properties/TemplateArn"
+  ],
+  "properties": {
+    "AssociatedRuleList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/AssociatedRule"
+      },
+      "type": "array"
     },
-    "read" : {
-      "permissions" : [ "network-security-manager:GetTemplate", "network-security-manager:ListTagsForResource" ]
+    "FirewallType": {
+      "enum": [
+        "WAF",
+        "NETWORK_FIREWALL",
+        "NETWORK_FIREWALL_V2",
+        "IGW_FIREWALL"
+      ],
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "network-security-manager:UpdateTemplate", "network-security-manager:GetTemplate", "network-security-manager:TagResource", "network-security-manager:UntagResource", "network-security-manager:ListTagsForResource" ]
+    "Status": {
+      "enum": [
+        "DRAFT",
+        "ACTIVE",
+        "DISABLED"
+      ],
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "network-security-manager:DeleteTemplate", "network-security-manager:GetTemplate", "network-security-manager:ListTagsForResource" ]
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     },
-    "list" : {
-      "permissions" : [ "network-security-manager:ListTemplates" ]
+    "TemplateArn": {
+      "type": "string"
+    },
+    "TemplateDescription": {
+      "type": "string"
+    },
+    "TemplateId": {
+      "type": "string"
+    },
+    "TemplateName": {
+      "type": "string"
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Version": {
+      "maxLength": 10,
+      "minLength": 1,
+      "pattern": "^[1-9][0-9]*$",
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/TemplateId",
+    "/properties/TemplateArn",
+    "/properties/Status",
+    "/properties/Version",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "TemplateName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "network-security-manager:TagResource",
+      "network-security-manager:UntagResource",
+      "network-security-manager:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::NetworkSecurityManager::Template"
 }

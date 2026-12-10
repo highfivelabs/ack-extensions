@@ -49,13 +49,9 @@ spec:
           spec:
             properties:
               policyDocument:
-                description: The IAM policy document defining access permissions for
-                  the guardrail and guardrail profile resources
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               resourceArn:
-                description: The ARN of the Bedrock Guardrail or Guardrail Profile
-                  resource
                 maxLength: 2048
                 minLength: 1
                 type: string

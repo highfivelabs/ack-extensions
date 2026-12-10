@@ -49,11 +49,8 @@ spec:
           spec:
             properties:
               iamRoleArn:
-                description: The Amazon Resource Name (ARN) of the access grant location's
-                  associated IAM role.
                 type: string
               locationScope:
-                description: Descriptor for where the location actually points
                 type: string
               tags:
                 items:
@@ -82,12 +79,8 @@ spec:
           status:
             properties:
               accessGrantsLocationArn:
-                description: The Amazon Resource Name (ARN) of the specified Access
-                  Grants location.
                 type: string
               accessGrantsLocationId:
-                description: The unique identifier for the specified Access Grants
-                  location.
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and

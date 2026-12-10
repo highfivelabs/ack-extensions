@@ -49,25 +49,16 @@ spec:
           spec:
             properties:
               rules:
-                description: Array of signing rules that define which repositories
-                  should be signed and with which signing profiles.
                 items:
                   properties:
                     repositoryFilters:
-                      description: Optional array of repository filters. If omitted,
-                        the rule matches all repositories. If provided, must contain
-                        at least one filter. Empty arrays are not allowed.
                       items:
-                        description: An array of objects representing the details
-                          of a repository filter.
                         properties:
                           filter:
-                            description: Repository name pattern (supports '*' wildcard).
                             maxLength: 256
                             minLength: 1
                             type: string
                           filterType:
-                            description: Type of repository filter
                             enum:
                             - WILDCARD_MATCH
                             type: string
@@ -79,8 +70,6 @@ spec:
                       minItems: 1
                       type: array
                     signingProfileArn:
-                      description: AWS Signer signing profile ARN to use for matched
-                        repositories.
                       maxLength: 200
                       type: string
                   required:
@@ -160,7 +149,6 @@ spec:
                   type: object
                 type: array
               registryId:
-                description: 12-digit AWS account ID of the ECR registry.
                 type: string
             type: object
         required:

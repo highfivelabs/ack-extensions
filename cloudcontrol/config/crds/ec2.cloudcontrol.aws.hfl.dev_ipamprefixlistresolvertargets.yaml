@@ -49,12 +49,8 @@ spec:
           spec:
             properties:
               desiredVersion:
-                description: The desired version of the Prefix List Resolver that
-                  this Target should synchronize with.
                 type: integer
               ipamPrefixListResolverId:
-                description: The Id of the IPAM Prefix List Resolver associated with
-                  this Target.
                 type: string
                 x-kubernetes-validations:
                 - message: 'ipamPrefixListResolverId is create-only (CloudFormation
@@ -62,39 +58,25 @@ spec:
                     made'
                   rule: self == oldSelf
               prefixListId:
-                description: The Id of the Managed Prefix List.
                 type: string
                 x-kubernetes-validations:
                 - message: 'prefixListId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               prefixListRegion:
-                description: The region that the Managed Prefix List is located in.
                 type: string
                 x-kubernetes-validations:
                 - message: 'prefixListRegion is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -104,8 +86,6 @@ spec:
                   type: object
                 type: array
               trackLatestVersion:
-                description: Indicates whether this Target automatically tracks the
-                  latest version of the Prefix List Resolver.
                 type: boolean
             required:
             - ipamPrefixListResolverId
@@ -191,10 +171,8 @@ spec:
                   type: object
                 type: array
               ipamPrefixListResolverTargetArn:
-                description: Id of the IPAM Prefix List Resolver Target.
                 type: string
               ipamPrefixListResolverTargetId:
-                description: Id of the IPAM Prefix List Resolver Target.
                 type: string
             type: object
         required:

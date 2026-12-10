@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               appInstanceArn:
-                description: The ARN of the app instance.
                 maxLength: 1600
                 minLength: 5
                 type: string
@@ -57,29 +56,21 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the channel flow.
                 maxLength: 256
                 minLength: 1
                 type: string
               processors:
-                description: Information about the processor Lambda functions.
                 items:
-                  description: Information about a processor in a channel flow.
                   properties:
                     configuration:
-                      description: A processor's metadata.
                       properties:
                         lambda:
-                          description: Stores metadata about a Lambda processor.
                           properties:
                             invocationType:
-                              description: Controls how the Lambda function is invoked.
                               enum:
                               - ASYNC
                               type: string
                             resourceArn:
-                              description: The ARN of the Lambda message processing
-                                function.
                               maxLength: 2048
                               minLength: 15
                               type: string
@@ -91,19 +82,15 @@ spec:
                       - lambda
                       type: object
                     executionOrder:
-                      description: The sequence in which processors run.
                       maximum: 3
                       minimum: 1
                       type: integer
                     fallbackAction:
-                      description: Determines whether to continue or stop processing
-                        when communication with a processor fails.
                       enum:
                       - CONTINUE
                       - ABORT
                       type: string
                     name:
-                      description: The name of the processor.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -117,16 +104,13 @@ spec:
                 minItems: 1
                 type: array
               tags:
-                description: The tags for the channel flow.
                 items:
                   properties:
                     key:
-                      description: The key in a tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value in a tag.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -162,15 +146,10 @@ spec:
                 - region
                 type: object
               appInstanceId:
-                description: The ID of the app instance, extracted from the channel
-                  flow ARN.
                 type: string
               arn:
-                description: The ARN of the channel flow.
                 type: string
               channelFlowId:
-                description: The ID of the channel flow, extracted from the channel
-                  flow ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -224,10 +203,8 @@ spec:
                   type: object
                 type: array
               createdTimestamp:
-                description: The time at which the channel flow was created.
                 type: string
               lastUpdatedTimestamp:
-                description: The time at which the channel flow was last updated.
                 type: string
             type: object
         required:

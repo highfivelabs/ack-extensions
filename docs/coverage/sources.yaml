@@ -681,12 +681,12 @@ ack:
   org: aws-controllers-k8s
   resolved: "2026-11-11"
 cloudformation:
-  bytes: 3328898
+  bytes: 2381485
   fetched: "2026-11-11"
   file: docs/coverage/inputs/CloudformationSchema.zip
   lastModified: Wed, 11 Nov 2026 08:29:08 GMT
   region: us-east-1
-  sha256: f3b504c11e5941f8608d46b419a68f7044fdad1e8977b25bd6ee80c49532367e
+  sha256: b5551bee08a85f3688800b18fbdbb995ef09231af5f371a4fc9ac21d81d5b55d
   url: https://schema.cloudformation.us-east-1.amazonaws.com/CloudformationSchema.zip
 terraform:
   commit: 13064af34996c47f1a5498bb17aca16194c4574e

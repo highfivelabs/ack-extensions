@@ -49,20 +49,15 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the Amazon DataZone environment action.
                 maxLength: 2048
                 type: string
               domainIdentifier:
-                description: The identifier of the Amazon DataZone domain in which
-                  the environment would be created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'domainIdentifier is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               environmentIdentifier:
-                description: The identifier of the Amazon DataZone environment in
-                  which the action is taking place
                 maxLength: 36
                 minLength: 1
                 type: string
@@ -71,22 +66,16 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               identifier:
-                description: The ID of the Amazon DataZone environment action.
                 maxLength: 36
                 minLength: 1
                 type: string
               name:
-                description: The name of the environment action.
                 maxLength: 64
                 minLength: 1
                 type: string
               parameters:
-                description: The parameters of the console link specified as part
-                  of the environment action
                 properties:
                   uri:
-                    description: The URI of the console link specified as part of
-                      the environment action.
                     maxLength: 2048
                     minLength: 1
                     type: string
@@ -169,15 +158,10 @@ spec:
                   type: object
                 type: array
               domainId:
-                description: The identifier of the Amazon DataZone domain in which
-                  the environment is created.
                 type: string
               environmentId:
-                description: The identifier of the Amazon DataZone environment in
-                  which the action is taking place
                 type: string
               id:
-                description: The ID of the Amazon DataZone environment action.
                 type: string
             type: object
         required:

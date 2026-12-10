@@ -338,7 +338,11 @@ func generate(root string, files map[string][]byte, cfg config) error {
 		if err := writeFile(filepath.Join(out, "config/crds", base+".yaml"), y); err != nil {
 			return err
 		}
-		if err := writeFile(filepath.Join(out, "pkg/registry/schemas", file), raw); err != nil {
+		facts, err := cfn.Facts(raw)
+		if err != nil {
+			return fmt.Errorf("%s: %w", t.TypeName, err)
+		}
+		if err := writeFile(filepath.Join(out, "pkg/registry/schemas", file), facts); err != nil {
 			return err
 		}
 		pol := iamgen.ForTypeWith(s, iamgen.Options{NeverDelete: t.NeverDelete})

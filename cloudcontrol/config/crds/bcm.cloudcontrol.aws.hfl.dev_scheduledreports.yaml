@@ -49,76 +49,52 @@ spec:
           spec:
             properties:
               dashboardArn:
-                description: The ARN of the dashboard associated with the scheduled
-                  report. Managed dashboards cannot be used.
                 maxLength: 2048
                 minLength: 20
                 type: string
               description:
-                description: A description of the scheduled report's purpose or contents.
                 maxLength: 200
                 minLength: 1
                 type: string
               name:
-                description: The name of the scheduled report.
                 maxLength: 50
                 minLength: 2
                 type: string
               scheduleConfig:
-                description: Defines when and how often a scheduled report runs.
                 properties:
                   scheduleExpression:
-                    description: 'The schedule expression that specifies when to trigger
-                      the scheduled report run. This value must be a cron expression
-                      consisting of six fields separated by white spaces: cron(minutes
-                      hours day_of_month month day_of_week year).'
                     maxLength: 1024
                     minLength: 0
                     type: string
                   scheduleExpressionTimeZone:
-                    description: The time zone for the schedule expression, for example,
-                      UTC.
                     maxLength: 1024
                     minLength: 0
                     type: string
                   schedulePeriod:
-                    description: The window during which the schedule is active. When
-                      omitted the service defaults it. EndTime must be within three
-                      years of the time of the request.
                     properties:
                       endTime:
-                        description: The time at which the schedule stops being active.
                         type: string
                       startTime:
-                        description: The time at which the schedule becomes active.
                         type: string
                     type: object
                   state:
-                    description: Whether the schedule is active.
                     enum:
                     - ENABLED
                     - DISABLED
                     type: string
                 type: object
               scheduledReportExecutionRoleArn:
-                description: The ARN of the IAM role that the scheduled report uses
-                  to execute. AWS Billing and Cost Management Dashboards assumes this
-                  IAM role while executing the scheduled report.
                 maxLength: 2048
                 minLength: 20
                 type: string
               tags:
-                description: The tags applied to the scheduled report.
                 items:
-                  description: A key-value pair applied to the scheduled report.
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -129,21 +105,15 @@ spec:
                 maxItems: 200
                 type: array
               widgetDateRangeOverride:
-                description: An absolute or relative date range.
                 properties:
                   endTime:
-                    description: A date expressed either as an absolute instant or
-                      as an offset from now.
                     properties:
                       type:
-                        description: Whether a date value is absolute or relative.
                         enum:
                         - ABSOLUTE
                         - RELATIVE
                         type: string
                       value:
-                        description: The date, or an ISO 8601 duration when Type is
-                          RELATIVE.
                         maxLength: 1024
                         minLength: 0
                         type: string
@@ -152,18 +122,13 @@ spec:
                     - value
                     type: object
                   startTime:
-                    description: A date expressed either as an absolute instant or
-                      as an offset from now.
                     properties:
                       type:
-                        description: Whether a date value is absolute or relative.
                         enum:
                         - ABSOLUTE
                         - RELATIVE
                         type: string
                       value:
-                        description: The date, or an ISO 8601 duration when Type is
-                          RELATIVE.
                         maxLength: 1024
                         minLength: 0
                         type: string
@@ -176,8 +141,6 @@ spec:
                 - startTime
                 type: object
               widgetIds:
-                description: The list of widget identifiers included in the scheduled
-                  report. If not specified, all widgets in the dashboard are included.
                 items:
                   type: string
                 maxItems: 1
@@ -205,7 +168,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the scheduled report.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -259,20 +221,15 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the scheduled report was created.
                 type: string
               healthStatus:
-                description: The health of the scheduled report as of its last refresh.
                 properties:
                   lastRefreshedAt:
-                    description: The time at which the health status was last refreshed.
                     type: string
                   statusCode:
-                    description: The health status of a scheduled report.
                     type: string
                 type: object
               updatedAt:
-                description: The timestamp when the scheduled report was last modified.
                 type: string
             type: object
         required:

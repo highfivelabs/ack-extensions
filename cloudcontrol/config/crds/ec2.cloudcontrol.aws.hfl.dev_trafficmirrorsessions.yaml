@@ -49,28 +49,17 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the Traffic Mirror session.
                 type: string
               networkInterfaceId:
-                description: The ID of the source network interface.
                 type: string
               ownerId:
-                description: The ID of the account that owns the Traffic Mirror session.
                 type: string
               packetLength:
-                description: The number of bytes in each packet to mirror.
                 type: integer
               sessionNumber:
-                description: The session number determines the order in which sessions
-                  are evaluated when an interface is used by multiple sessions. The
-                  first session with a matching filter is the one that mirrors the
-                  packets.
                 type: integer
               tags:
-                description: The tags assigned to the Traffic Mirror session.
                 items:
-                  description: A key-value pair to associate with a traffic mirror
-                    session resource.
                   properties:
                     key:
                       type: string
@@ -82,13 +71,10 @@ spec:
                   type: object
                 type: array
               trafficMirrorFilterId:
-                description: The ID of a Traffic Mirror filter.
                 type: string
               trafficMirrorTargetId:
-                description: The ID of a Traffic Mirror target.
                 type: string
               virtualNetworkId:
-                description: The VXLAN ID for the Traffic Mirror session.
                 type: integer
             required:
             - networkInterfaceId
@@ -164,7 +150,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The ID of a Traffic Mirror session.
                 type: string
             type: object
         required:

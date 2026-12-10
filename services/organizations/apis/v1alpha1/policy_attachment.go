@@ -20,59 +20,23 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// PolicyAttachmentSpec defines the desired state of PolicyAttachment.
 type PolicyAttachmentSpec struct {
 
-	// The unique identifier (ID) of the policy that you want to attach to the target.
-	// You can get the ID for the policy by calling the ListPolicies operation.
-	//
-	// The regex pattern (http://wikipedia.org/wiki/regex) for a policy ID string
-	// requires "p-" followed by from 8 to 128 lowercase or uppercase letters, digits,
-	// or the underscore character (_).
-	//
-	// Regex Pattern: `^p-[0-9a-zA-Z_]{8,128}$`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	PolicyID  *string                                  `json:"policyID,omitempty"`
 	PolicyRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"policyRef,omitempty"`
-	// The unique identifier (ID) of the root, OU, or account that you want to attach
-	// the policy to. You can get the ID by calling the ListRoots, ListOrganizationalUnitsForParent,
-	// or ListAccounts operations.
-	//
-	// The regex pattern (http://wikipedia.org/wiki/regex) for a target ID string
-	// requires one of the following:
-	//
-	//    * Root - A string that begins with "r-" followed by from 4 to 32 lowercase
-	//    letters or digits.
-	//
-	//    * Account - A string that consists of exactly 12 digits.
-	//
-	//    * Organizational unit (OU) - A string that begins with "ou-" followed
-	//    by from 4 to 32 lowercase letters or digits (the ID of the root that the
-	//    OU is in). This string is followed by a second "-" dash and from 8 to
-	//    32 additional lowercase letters or digits.
-	//
-	// Regex Pattern: `^(r-[0-9a-z]{4,32})|(\d{12})|(ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	TargetID  *string                                  `json:"targetID,omitempty"`
 	TargetRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"targetRef,omitempty"`
 }
 
-// PolicyAttachmentStatus defines the observed state of PolicyAttachment
 type PolicyAttachmentStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
 }
 
-// PolicyAttachment is the Schema for the PolicyAttachments API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 type PolicyAttachment struct {
@@ -82,7 +46,6 @@ type PolicyAttachment struct {
 	Status            PolicyAttachmentStatus `json:"status,omitempty"`
 }
 
-// PolicyAttachmentList contains a list of PolicyAttachment
 // +kubebuilder:object:root=true
 type PolicyAttachmentList struct {
 	metav1.TypeMeta `json:",inline"`

@@ -48,10 +48,8 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the site.
                 type: string
               globalNetworkId:
-                description: The ID of the global network.
                 type: string
                 x-kubernetes-validations:
                 - message: 'globalNetworkId is create-only (CloudFormation createOnlyProperties):
@@ -78,36 +76,20 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               location:
-                description: The location of the site
                 properties:
                   address:
-                    description: The physical address.
                     type: string
                   latitude:
-                    description: The latitude.
                     type: string
                   longitude:
-                    description: The longitude.
                     type: string
                 type: object
               tags:
-                description: The tags for the site.
                 items:
-                  description: A key-value pair to associate with a site resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       type: string
                   required:
                   - key
@@ -194,16 +176,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The date and time that the device was created.
                 type: string
               siteArn:
-                description: The Amazon Resource Name (ARN) of the site.
                 type: string
               siteId:
-                description: The ID of the site.
                 type: string
               state:
-                description: The state of the site.
                 type: string
             type: object
         required:

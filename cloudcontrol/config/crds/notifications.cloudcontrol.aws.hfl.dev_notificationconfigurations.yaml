@@ -63,7 +63,6 @@ spec:
                 minLength: 1
                 type: string
               tags:
-                description: A list of tags that are attached to the role.
                 items:
                   properties:
                     key:

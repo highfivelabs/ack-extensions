@@ -49,18 +49,12 @@ spec:
           spec:
             properties:
               channelAddress:
-                description: The details that SSM Incident Manager uses when trying
-                  to engage the contact channel.
                 type: string
               channelName:
-                description: The device name. String of 6 to 50 alphabetical, numeric,
-                  dash, and underscore characters.
                 maxLength: 255
                 minLength: 1
                 type: string
               channelType:
-                description: 'Device type, which specify notification channel. Currently
-                  supported values: “SMS”, “VOICE”, “EMAIL”, “CHATBOT.'
                 enum:
                 - SMS
                 - VOICE
@@ -71,7 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               contactId:
-                description: ARN of the contact resource
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -80,9 +73,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               deferActivation:
-                description: If you want to activate the channel at a later time,
-                  you can choose to defer activation. SSM Incident Manager can't engage
-                  your contact channel until it has been activated.
                 type: boolean
             type: object
             x-kubernetes-validations:
@@ -109,8 +99,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the engagement to a
-                  contact channel.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

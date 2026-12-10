@@ -17,7 +17,6 @@ spec:
   - name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: AccessKey is the Schema for the AccessKeys API
         properties:
           apiVersion:
             description: |-
@@ -37,18 +36,6 @@ spec:
           metadata:
             type: object
           spec:
-            description: |-
-              AccessKeySpec defines the desired state of AccessKey.
-
-              Contains information about an Amazon Web Services access key.
-
-              This data type is used as a response element in the CreateAccessKey and ListAccessKeys
-              operations.
-
-              The SecretAccessKey value is returned only in response to CreateAccessKey.
-              You can get a secret access key only when you first create an access key;
-              you cannot recover the secret access key later. If you lose a secret access
-              key, you must create a new access key.
             properties:
               secretName:
                 type: string
@@ -56,14 +43,6 @@ spec:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               userName:
-                description: |-
-                  The name of the IAM user that the new key will belong to.
-
-                  This parameter allows (through its regex pattern (http://wikipedia.org/wiki/regex))
-                  a string of characters consisting of upper and lowercase alphanumeric characters
-                  with no spaces. You can also include any of the following characters: _+=,.@-
-
-                  Regex Pattern: `^[\w+=,.@-]+$`
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -87,19 +66,15 @@ spec:
                 type: object
             type: object
           status:
-            description: AccessKeyStatus defines the observed state of AccessKey
             properties:
               accessKeyID:
-                description: |-
-                  The ID for this access key.
-
-                  Regex Pattern: `^[\w]+$`
                 type: string
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -129,11 +104,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service
@@ -164,13 +134,9 @@ spec:
                   type: object
                 type: array
               createDate:
-                description: The date when the access key was created.
                 format: date-time
                 type: string
               status:
-                description: |-
-                  The status of the access key. Active means that the key is valid for API
-                  calls, while Inactive means it is not.
                 type: string
             type: object
         type: object

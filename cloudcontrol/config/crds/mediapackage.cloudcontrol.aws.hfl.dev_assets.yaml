@@ -48,33 +48,24 @@ spec:
           spec:
             properties:
               egressEndpoints:
-                description: The list of egress endpoints available for the Asset.
                 items:
-                  description: The endpoint URL used to access an Asset using one
-                    PackagingConfiguration.
                   type: object
                 type: array
               id:
-                description: The unique identifier for the Asset.
                 type: string
                 x-kubernetes-validations:
                 - message: 'id is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               packagingGroupId:
-                description: The ID of the PackagingGroup for the Asset.
                 type: string
               resourceId:
-                description: The resource ID to include in SPEKE key requests.
                 type: string
               sourceArn:
-                description: ARN of the source object in S3.
                 type: string
               sourceRoleArn:
-                description: The IAM role_arn used to access the source S3 bucket.
                 type: string
               tags:
-                description: A collection of tags associated with a resource
                 items:
                   properties:
                     key:
@@ -120,7 +111,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the Asset.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -174,7 +164,6 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time the Asset was initially submitted for Ingest.
                 type: string
             type: object
         required:

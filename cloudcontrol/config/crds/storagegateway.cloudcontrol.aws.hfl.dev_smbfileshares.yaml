@@ -49,12 +49,8 @@ spec:
           spec:
             properties:
               accessBasedEnumeration:
-                description: Whether clients see only the files and folders they may
-                  access.
                 type: boolean
               adminUserList:
-                description: Users and groups granted administrative privileges on
-                  the SMB share.
                 items:
                   maxLength: 64
                   minLength: 1
@@ -63,17 +59,10 @@ spec:
                 minItems: 0
                 type: array
               auditDestinationARN:
-                description: 'The ARN of the CloudWatch log group that receives the
-                  share''s audit logs. Removing this property from a template detaches
-                  audit logging: the update sends the empty string, which the service
-                  treats as the reset.'
                 maxLength: 1024
                 minLength: 0
                 type: string
               authentication:
-                description: The authentication the SMB share uses. The service accepts
-                  ActiveDirectory and GuestAccess; it is a length-bounded string in
-                  the API model rather than an enumeration.
                 maxLength: 15
                 minLength: 5
                 type: string
@@ -82,8 +71,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               bucketRegion:
-                description: The Region of the S3 bucket, required when the bucket
-                  is reached through a VPC endpoint.
                 maxLength: 25
                 minLength: 1
                 type: string
@@ -92,47 +79,30 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               cacheAttributes:
-                description: 'Refresh cache information for the file share. Removing
-                  this property from a template leaves the share''s current value:
-                  the service documents no value that resets it.'
                 properties:
                   cacheStaleTimeoutInSeconds:
-                    description: How long the directory contents cached by the gateway
-                      are considered valid.
                     type: integer
                 type: object
               caseSensitivity:
-                description: Whether the SMB share is case sensitive or defers to
-                  the client.
                 enum:
                 - ClientSpecified
                 - CaseSensitive
                 type: string
               defaultStorageClass:
-                description: The S3 storage class for new objects. The service accepts
-                  S3_STANDARD, S3_INTELLIGENT_TIERING, S3_STANDARD_IA and S3_ONEZONE_IA;
-                  it is a length-bounded string in the API model rather than an enumeration.
                 maxLength: 50
                 minLength: 5
                 type: string
               encryptionType:
-                description: The server-side encryption the gateway applies to objects
-                  it writes.
                 enum:
                 - SseS3
                 - SseKms
                 - DsseKms
                 type: string
               fileShareName:
-                description: 'The name of the file share, which defaults to the bucket
-                  name when omitted. Removing this property from a template leaves
-                  the share''s current value: the service documents no value that
-                  resets it.'
                 maxLength: 255
                 minLength: 1
                 type: string
               gatewayARN:
-                description: The ARN of the S3 File Gateway that hosts the share.
                 maxLength: 500
                 minLength: 50
                 type: string
@@ -141,11 +111,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               guessMIMETypeEnabled:
-                description: Whether the gateway infers the MIME type of uploaded
-                  objects from their extension.
                 type: boolean
               invalidUserList:
-                description: Users and groups denied access to the SMB share.
                 items:
                   maxLength: 64
                   minLength: 1
@@ -154,20 +121,12 @@ spec:
                 minItems: 0
                 type: array
               kmsEncrypted:
-                description: Deprecated by the service in favour of EncryptionType;
-                  true selects KMS encryption. Retained because it remains readable
-                  and settable.
                 type: boolean
               kmsKey:
-                description: 'The KMS key used for encryption, when EncryptionType
-                  selects KMS. Removing this property from a template leaves the share''s
-                  current value: the service documents no value that resets it.'
                 maxLength: 2048
                 minLength: 7
                 type: string
               locationARN:
-                description: The ARN of the S3 bucket, or bucket prefix, the share
-                  exposes.
                 maxLength: 1400
                 minLength: 16
                 type: string
@@ -176,12 +135,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               notificationPolicy:
-                description: The upload-notification settling period, as a JSON document.
                 maxLength: 100
                 minLength: 2
                 type: string
               objectACL:
-                description: The canned S3 ACL applied to objects the gateway writes.
                 enum:
                 - private
                 - public-read
@@ -192,23 +149,12 @@ spec:
                 - aws-exec-read
                 type: string
               oplocksEnabled:
-                description: Whether the SMB share grants opportunistic locks. Removing
-                  this property from a template leaves the live value unchanged rather
-                  than restoring the created default, because that default depends
-                  on the gateway's software version -- opportunistic locking is enabled
-                  by default only on appliances at 1.19.0.0 or above -- and the version
-                  is not part of this resource. Set the value explicitly rather than
-                  relying on removal.
                 type: boolean
               readOnly:
-                description: Whether clients may write to the share.
                 type: boolean
               requesterPays:
-                description: Whether the bucket is a Requester Pays bucket.
                 type: boolean
               role:
-                description: The ARN of the IAM role the gateway assumes when it accesses
-                  the S3 location.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -217,13 +163,9 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               smbaclEnabled:
-                description: Whether the SMB share uses Windows ACLs rather than POSIX
-                  permissions.
                 type: boolean
               tags:
-                description: Tags assigned to the file share.
                 items:
-                  description: A key-value pair assigned to the file share.
                   properties:
                     key:
                       maxLength: 128
@@ -239,7 +181,6 @@ spec:
                   type: object
                 type: array
               validUserList:
-                description: Users and groups permitted to access the SMB share.
                 items:
                   maxLength: 64
                   minLength: 1
@@ -248,8 +189,6 @@ spec:
                 minItems: 0
                 type: array
               vpcEndpointDNSName:
-                description: The DNS name of the S3 VPC endpoint the gateway uses
-                  to reach the bucket.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -349,18 +288,12 @@ spec:
                   type: object
                 type: array
               fileShareARN:
-                description: The ARN of the file share.
                 type: string
               fileShareId:
-                description: The ID of the file share.
                 type: string
               fileShareStatus:
-                description: The status of the file share. The service reports CREATING,
-                  UPDATING, AVAILABLE, DELETING and FORCE_DELETING; it is a length-bounded
-                  string in the API model rather than an enumeration.
                 type: string
               path:
-                description: The export path the share is mounted or mapped at.
                 type: string
             type: object
         required:

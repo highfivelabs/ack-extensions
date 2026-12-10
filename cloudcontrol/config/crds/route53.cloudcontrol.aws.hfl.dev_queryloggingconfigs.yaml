@@ -47,9 +47,6 @@ spec:
           spec:
             properties:
               cloudWatchLogsLogGroupArn:
-                description: The Amazon Resource Name (ARN) of the CloudWatch Logs
-                  log group in us-east-1 that Amazon Route 53 publishes query logs
-                  to.
                 type: string
                 x-kubernetes-validations:
                 - message: 'cloudWatchLogsLogGroupArn is create-only (CloudFormation
@@ -57,8 +54,6 @@ spec:
                     made'
                   rule: self == oldSelf
               hostedZoneId:
-                description: The ID of the public hosted zone that Amazon Route 53
-                  logs queries for.
                 maxLength: 32
                 type: string
                 x-kubernetes-validations:
@@ -93,7 +88,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the query logging configuration.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -147,8 +141,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The ID that Amazon Route 53 assigns to the configuration
-                  for DNS query logging.
                 type: string
             type: object
         required:

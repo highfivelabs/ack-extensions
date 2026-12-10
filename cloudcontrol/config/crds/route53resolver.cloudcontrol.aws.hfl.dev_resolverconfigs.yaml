@@ -49,9 +49,6 @@ spec:
           spec:
             properties:
               autodefinedReverseFlag:
-                description: Represents the desired status of AutodefinedReverse.
-                  The only supported value on creation is DISABLE. Deletion of this
-                  resource will return AutodefinedReverse to its default value (ENABLED).
                 enum:
                 - DISABLE
                 type: string
@@ -61,7 +58,6 @@ spec:
                     made'
                   rule: self == oldSelf
               resourceId:
-                description: ResourceId
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -123,8 +119,6 @@ spec:
                 - region
                 type: object
               autodefinedReverse:
-                description: ResolverAutodefinedReverseStatus, possible values are
-                  ENABLING, ENABLED, DISABLING AND DISABLED.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -178,10 +172,8 @@ spec:
                   type: object
                 type: array
               id:
-                description: Id
                 type: string
               ownerId:
-                description: AccountId
                 type: string
             type: object
         required:

@@ -48,18 +48,12 @@ spec:
           spec:
             properties:
               endTime:
-                description: The end time defined for the analysis report in ISO 8601
-                  format.
                 type: string
                 x-kubernetes-validations:
                 - message: 'endTime is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               identifier:
-                description: An immutable, AWS Region-unique identifier for a data
-                  source. Performance Insights gathers metrics from this data source.
-                  To use an Amazon RDS instance as a data source, specify its DbiResourceId
-                  value.
                 maxLength: 256
                 minLength: 0
                 type: string
@@ -68,8 +62,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               serviceType:
-                description: The AWS service for which Performance Insights returns
-                  metrics. Valid values are RDS and DOCDB.
                 enum:
                 - RDS
                 - DOCDB
@@ -79,24 +71,19 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               startTime:
-                description: The start time defined for the analysis report in ISO
-                  8601 format.
                 type: string
                 x-kubernetes-validations:
                 - message: 'startTime is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -149,11 +136,8 @@ spec:
                 - region
                 type: object
               analysisReportId:
-                description: A unique identifier for the analysis report.
                 type: string
               arn:
-                description: The Amazon Resource Name (ARN) of the performance analysis
-                  report.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -207,11 +191,8 @@ spec:
                   type: object
                 type: array
               createTime:
-                description: The time the analysis report was created in ISO 8601
-                  format.
                 type: string
               status:
-                description: The status of the analysis report.
                 type: string
             type: object
         required:

@@ -49,60 +49,42 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the quick connect.
                 maxLength: 250
                 minLength: 1
                 type: string
               instanceArn:
-                description: The identifier of the Amazon Connect instance.
                 type: string
               name:
-                description: The name of the quick connect.
                 maxLength: 127
                 minLength: 1
                 type: string
               quickConnectConfig:
-                description: Configuration settings for the quick connect.
                 properties:
                   flowConfig:
-                    description: The flow configuration. This is required only if
-                      QuickConnectType is FLOW.
                     properties:
                       contactFlowArn:
-                        description: The identifier of the contact flow.
                         type: string
                     required:
                     - contactFlowArn
                     type: object
                   phoneConfig:
-                    description: The phone configuration. This is required only if
-                      QuickConnectType is PHONE_NUMBER.
                     properties:
                       phoneNumber:
-                        description: The phone number in E.164 format.
                         type: string
                     required:
                     - phoneNumber
                     type: object
                   queueConfig:
-                    description: The queue configuration. This is required only if
-                      QuickConnectType is QUEUE.
                     properties:
                       contactFlowArn:
-                        description: The identifier of the contact flow.
                         type: string
                       queueArn:
-                        description: The identifier for the queue.
                         type: string
                     required:
                     - contactFlowArn
                     - queueArn
                     type: object
                   quickConnectType:
-                    description: 'The type of quick connect. In the Amazon Connect
-                      console, when you create a quick connect, you are prompted to
-                      assign one of the following types: Agent (USER), External (PHONE_NUMBER),
-                      or Queue (QUEUE).'
                     enum:
                     - PHONE_NUMBER
                     - QUEUE
@@ -110,14 +92,10 @@ spec:
                     - FLOW
                     type: string
                   userConfig:
-                    description: The user configuration. This is required only if
-                      QuickConnectType is USER.
                     properties:
                       contactFlowArn:
-                        description: The identifier of the contact flow.
                         type: string
                       userArn:
-                        description: The identifier of the user.
                         type: string
                     required:
                     - contactFlowArn
@@ -127,25 +105,13 @@ spec:
                 - quickConnectType
                 type: object
               tags:
-                description: One or more tags.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is maximum of 256 Unicode characters in length and cannot
-                        be prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       type: string
                   required:
@@ -227,13 +193,8 @@ spec:
                   type: object
                 type: array
               quickConnectArn:
-                description: The Amazon Resource Name (ARN) for the quick connect.
                 type: string
               quickConnectType:
-                description: 'The type of quick connect. In the Amazon Connect console,
-                  when you create a quick connect, you are prompted to assign one
-                  of the following types: Agent (USER), External (PHONE_NUMBER), or
-                  Queue (QUEUE).'
                 type: string
             type: object
         required:

@@ -49,39 +49,31 @@ spec:
           spec:
             properties:
               body:
-                description: The dashboard definition.
                 maxLength: 1048576
                 minLength: 1
                 type: string
               description:
-                description: An optional description of the dashboard.
                 maxLength: 1024
                 minLength: 1
                 type: string
               name:
-                description: A name that identifies the dashboard.
                 maxLength: 256
                 minLength: 1
                 type: string
               spaceId:
-                description: The unique ID of the space to create the dashboard in.
                 type: string
                 x-kubernetes-validations:
                 - message: 'spaceId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -117,7 +109,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the dashboard.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -171,16 +162,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the dashboard was created.
                 type: string
               createdBy:
-                description: The principal that created the dashboard.
                 type: string
               dashboardId:
-                description: The unique ID of the dashboard.
                 type: string
               updatedAt:
-                description: The timestamp when the dashboard was last updated.
                 type: string
             type: object
         required:

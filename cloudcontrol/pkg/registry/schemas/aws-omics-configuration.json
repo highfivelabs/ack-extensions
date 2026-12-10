@@ -1,132 +1,159 @@
 {
-  "typeName" : "AWS::Omics::Configuration",
-  "description" : "Resource schema for AWS::Omics::Configuration",
-  "definitions" : {
-    "TagMap" : {
-      "type" : "object",
-      "description" : "A map of resource tags",
-      "patternProperties" : {
-        ".+" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0,
-          "description" : "Resource tag value"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/RunConfigurations"
+  ],
+  "definitions": {
+    "RunConfigurations": {
+      "additionalProperties": false,
+      "properties": {
+        "VpcConfig": {
+          "$ref": "#/definitions/VpcConfig"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "RunConfigurations" : {
-      "type" : "object",
-      "properties" : {
-        "VpcConfig" : {
-          "$ref" : "#/definitions/VpcConfig"
+    "TagMap": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "VpcConfig" : {
-      "type" : "object",
-      "properties" : {
-        "SecurityGroupIds" : {
-          "type" : "array",
-          "maxItems" : 5,
-          "items" : {
-            "type" : "string",
-            "pattern" : "^sg-[0-9a-f]+$"
-          }
+    "VpcConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "SecurityGroupIds": {
+          "items": {
+            "pattern": "^sg-[0-9a-f]+$",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
         },
-        "SubnetIds" : {
-          "type" : "array",
-          "maxItems" : 16,
-          "items" : {
-            "type" : "string",
-            "pattern" : "^subnet-[0-9a-f]+$"
-          }
+        "SubnetIds": {
+          "items": {
+            "pattern": "^subnet-[0-9a-f]+$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "type": "array"
         },
-        "VpcOwnerAccountId" : {
-          "description" : "The Amazon Web Services account ID of the cross-account VPC owner for RAM-shared VPC configurations.",
-          "type" : "string",
-          "pattern" : "^[0-9]+$",
-          "minLength" : 12,
-          "maxLength" : 12
+        "VpcOwnerAccountId": {
+          "maxLength": 12,
+          "minLength": 12,
+          "pattern": "^[0-9]+$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "User-friendly name for the configuration.",
-      "type" : "string",
-      "pattern" : "^[A-Za-z0-9][A-Za-z0-9\\-\\._]*$",
-      "minLength" : 1,
-      "maxLength" : 128
+  "handlers": {
+    "create": {
+      "permissions": [
+        "omics:CreateConfiguration",
+        "omics:GetConfiguration",
+        "omics:TagResource",
+        "iam:CreateServiceLinkedRole",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcs"
+      ]
     },
-    "Description" : {
-      "description" : "Optional description for the configuration.",
-      "type" : "string",
-      "pattern" : "^[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+$",
-      "minLength" : 1,
-      "maxLength" : 256
+    "delete": {
+      "permissions": [
+        "omics:DeleteConfiguration",
+        "omics:GetConfiguration"
+      ]
     },
-    "RunConfigurations" : {
-      "description" : "Required run-specific configurations.",
-      "$ref" : "#/definitions/RunConfigurations"
+    "list": {
+      "permissions": [
+        "omics:ListConfigurations"
+      ]
     },
-    "Tags" : {
-      "description" : "Tags for the configuration.",
-      "$ref" : "#/definitions/TagMap"
-    },
-    "Arn" : {
-      "description" : "Unique resource identifier for the configuration.",
-      "type" : "string",
-      "pattern" : "^arn:.+$",
-      "minLength" : 1,
-      "maxLength" : 190
-    },
-    "Uuid" : {
-      "description" : "Unique identifier for the configuration.",
-      "type" : "string",
-      "pattern" : "^[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+$",
-      "minLength" : 1,
-      "maxLength" : 128
-    },
-    "Status" : {
-      "description" : "Current configuration status.",
-      "type" : "string",
-      "enum" : [ "CREATING", "ACTIVE", "UPDATING", "DELETING", "DELETED", "FAILED" ]
-    },
-    "CreationTime" : {
-      "description" : "Configuration creation timestamp.",
-      "type" : "string",
-      "format" : "date-time"
+    "read": {
+      "permissions": [
+        "omics:GetConfiguration",
+        "omics:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name", "RunConfigurations" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Uuid", "/properties/Status", "/properties/CreationTime" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/RunConfigurations" ],
-  "primaryIdentifier" : [ "/properties/Name" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "omics:TagResource", "omics:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "omics:CreateConfiguration", "omics:GetConfiguration", "omics:TagResource", "iam:CreateServiceLinkedRole", "ec2:DescribeSecurityGroups", "ec2:DescribeSubnets", "ec2:DescribeVpcs" ]
+  "primaryIdentifier": [
+    "/properties/Name"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 190,
+      "minLength": 1,
+      "pattern": "^arn:.+$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "omics:GetConfiguration", "omics:ListTagsForResource" ]
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "omics:DeleteConfiguration", "omics:GetConfiguration" ]
+    "Description": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+$",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "omics:ListConfigurations" ]
+    "Name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9\\-\\._]*$",
+      "type": "string"
+    },
+    "RunConfigurations": {
+      "$ref": "#/definitions/RunConfigurations"
+    },
+    "Status": {
+      "enum": [
+        "CREATING",
+        "ACTIVE",
+        "UPDATING",
+        "DELETING",
+        "DELETED",
+        "FAILED"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "$ref": "#/definitions/TagMap"
+    },
+    "Uuid": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+$",
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Uuid",
+    "/properties/Status",
+    "/properties/CreationTime"
+  ],
+  "required": [
+    "Name",
+    "RunConfigurations"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "omics:TagResource",
+      "omics:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
+  },
+  "typeName": "AWS::Omics::Configuration"
 }

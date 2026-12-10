@@ -1,287 +1,388 @@
 {
-  "typeName" : "AWS::QBusiness::Plugin",
-  "description" : "Definition of AWS::QBusiness::Plugin Resource Type",
-  "definitions" : {
-    "APISchema" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Payload",
-        "properties" : {
-          "Payload" : {
-            "type" : "string"
-          }
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ApplicationId",
+    "/properties/Type"
+  ],
+  "definitions": {
+    "APISchema": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Payload": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Payload"
+          ],
+          "type": "object"
         },
-        "required" : [ "Payload" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "S3",
-        "properties" : {
-          "S3" : {
-            "$ref" : "#/definitions/S3"
-          }
-        },
-        "required" : [ "S3" ],
-        "additionalProperties" : false
-      } ]
+        {
+          "additionalProperties": false,
+          "properties": {
+            "S3": {
+              "$ref": "#/definitions/S3"
+            }
+          },
+          "required": [
+            "S3"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "APISchemaType" : {
-      "type" : "string",
-      "enum" : [ "OPEN_API_V3" ]
+    "APISchemaType": {
+      "enum": [
+        "OPEN_API_V3"
+      ],
+      "type": "string"
     },
-    "BasicAuthConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "SecretArn" : {
-          "type" : "string",
-          "maxLength" : 1284,
-          "minLength" : 0,
-          "pattern" : "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}$"
+    "BasicAuthConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "RoleArn": {
+          "maxLength": 1284,
+          "minLength": 0,
+          "pattern": "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}$",
+          "type": "string"
         },
-        "RoleArn" : {
-          "type" : "string",
-          "maxLength" : 1284,
-          "minLength" : 0,
-          "pattern" : "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}$"
+        "SecretArn": {
+          "maxLength": 1284,
+          "minLength": 0,
+          "pattern": "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}$",
+          "type": "string"
         }
       },
-      "required" : [ "RoleArn", "SecretArn" ],
-      "additionalProperties" : false
+      "required": [
+        "RoleArn",
+        "SecretArn"
+      ],
+      "type": "object"
     },
-    "CustomPluginConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Description" : {
-          "type" : "string",
-          "maxLength" : 200,
-          "minLength" : 1
+    "CustomPluginConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ApiSchema": {
+          "$ref": "#/definitions/APISchema"
         },
-        "ApiSchemaType" : {
-          "$ref" : "#/definitions/APISchemaType"
+        "ApiSchemaType": {
+          "$ref": "#/definitions/APISchemaType"
         },
-        "ApiSchema" : {
-          "$ref" : "#/definitions/APISchema"
+        "Description": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "ApiSchema", "ApiSchemaType", "Description" ],
-      "additionalProperties" : false
+      "required": [
+        "ApiSchema",
+        "ApiSchemaType",
+        "Description"
+      ],
+      "type": "object"
     },
-    "NoAuthConfiguration" : {
-      "type" : "object",
-      "additionalProperties" : false
+    "NoAuthConfiguration": {
+      "additionalProperties": false,
+      "type": "object"
     },
-    "OAuth2ClientCredentialConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "SecretArn" : {
-          "type" : "string",
-          "maxLength" : 1284,
-          "minLength" : 0,
-          "pattern" : "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}$"
+    "OAuth2ClientCredentialConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AuthorizationUrl": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "^(https?|ftp|file)://([^\\s]*)$",
+          "type": "string"
         },
-        "RoleArn" : {
-          "type" : "string",
-          "maxLength" : 1284,
-          "minLength" : 0,
-          "pattern" : "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}$"
+        "RoleArn": {
+          "maxLength": 1284,
+          "minLength": 0,
+          "pattern": "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}$",
+          "type": "string"
         },
-        "AuthorizationUrl" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 1,
-          "pattern" : "^(https?|ftp|file)://([^\\s]*)$"
+        "SecretArn": {
+          "maxLength": 1284,
+          "minLength": 0,
+          "pattern": "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}$",
+          "type": "string"
         },
-        "TokenUrl" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 1,
-          "pattern" : "^(https?|ftp|file)://([^\\s]*)$"
+        "TokenUrl": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "^(https?|ftp|file)://([^\\s]*)$",
+          "type": "string"
         }
       },
-      "required" : [ "RoleArn", "SecretArn" ],
-      "additionalProperties" : false
+      "required": [
+        "RoleArn",
+        "SecretArn"
+      ],
+      "type": "object"
     },
-    "PluginAuthConfiguration" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "BasicAuthConfiguration",
-        "properties" : {
-          "BasicAuthConfiguration" : {
-            "$ref" : "#/definitions/BasicAuthConfiguration"
-          }
+    "PluginAuthConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "BasicAuthConfiguration": {
+              "$ref": "#/definitions/BasicAuthConfiguration"
+            }
+          },
+          "required": [
+            "BasicAuthConfiguration"
+          ],
+          "type": "object"
         },
-        "required" : [ "BasicAuthConfiguration" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "OAuth2ClientCredentialConfiguration",
-        "properties" : {
-          "OAuth2ClientCredentialConfiguration" : {
-            "$ref" : "#/definitions/OAuth2ClientCredentialConfiguration"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "OAuth2ClientCredentialConfiguration": {
+              "$ref": "#/definitions/OAuth2ClientCredentialConfiguration"
+            }
+          },
+          "required": [
+            "OAuth2ClientCredentialConfiguration"
+          ],
+          "type": "object"
         },
-        "required" : [ "OAuth2ClientCredentialConfiguration" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "NoAuthConfiguration",
-        "properties" : {
-          "NoAuthConfiguration" : {
-            "$ref" : "#/definitions/NoAuthConfiguration"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "NoAuthConfiguration": {
+              "$ref": "#/definitions/NoAuthConfiguration"
+            }
+          },
+          "required": [
+            "NoAuthConfiguration"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "PluginBuildStatus": {
+      "enum": [
+        "READY",
+        "CREATE_IN_PROGRESS",
+        "CREATE_FAILED",
+        "UPDATE_IN_PROGRESS",
+        "UPDATE_FAILED",
+        "DELETE_IN_PROGRESS",
+        "DELETE_FAILED"
+      ],
+      "type": "string"
+    },
+    "PluginState": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
+    },
+    "PluginType": {
+      "enum": [
+        "SERVICE_NOW",
+        "SALESFORCE",
+        "JIRA",
+        "ZENDESK",
+        "CUSTOM",
+        "QUICKSIGHT",
+        "SERVICENOW_NOW_PLATFORM",
+        "JIRA_CLOUD",
+        "SALESFORCE_CRM",
+        "ZENDESK_SUITE",
+        "ATLASSIAN_CONFLUENCE",
+        "GOOGLE_CALENDAR",
+        "MICROSOFT_TEAMS",
+        "MICROSOFT_EXCHANGE",
+        "PAGERDUTY_ADVANCE",
+        "SMARTSHEET",
+        "ASANA"
+      ],
+      "type": "string"
+    },
+    "S3": {
+      "additionalProperties": false,
+      "properties": {
+        "Bucket": {
+          "maxLength": 63,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$",
+          "type": "string"
         },
-        "required" : [ "NoAuthConfiguration" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "PluginBuildStatus" : {
-      "type" : "string",
-      "enum" : [ "READY", "CREATE_IN_PROGRESS", "CREATE_FAILED", "UPDATE_IN_PROGRESS", "UPDATE_FAILED", "DELETE_IN_PROGRESS", "DELETE_FAILED" ]
-    },
-    "PluginState" : {
-      "type" : "string",
-      "enum" : [ "ENABLED", "DISABLED" ]
-    },
-    "PluginType" : {
-      "type" : "string",
-      "enum" : [ "SERVICE_NOW", "SALESFORCE", "JIRA", "ZENDESK", "CUSTOM", "QUICKSIGHT", "SERVICENOW_NOW_PLATFORM", "JIRA_CLOUD", "SALESFORCE_CRM", "ZENDESK_SUITE", "ATLASSIAN_CONFLUENCE", "GOOGLE_CALENDAR", "MICROSOFT_TEAMS", "MICROSOFT_EXCHANGE", "PAGERDUTY_ADVANCE", "SMARTSHEET", "ASANA" ]
-    },
-    "S3" : {
-      "type" : "object",
-      "properties" : {
-        "Bucket" : {
-          "type" : "string",
-          "maxLength" : 63,
-          "minLength" : 1,
-          "pattern" : "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
-        },
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 1024,
-          "minLength" : 1
+        "Key": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Bucket", "Key" ],
-      "additionalProperties" : false
+      "required": [
+        "Bucket",
+        "Key"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "ApplicationId" : {
-      "type" : "string",
-      "maxLength" : 36,
-      "minLength" : 36,
-      "pattern" : "^[a-zA-Z0-9][a-zA-Z0-9-]{35}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iam:PassRole",
+        "qbusiness:CreatePlugin",
+        "qbusiness:GetPlugin",
+        "qbusiness:ListTagsForResource",
+        "qbusiness:TagResource"
+      ]
     },
-    "AuthConfiguration" : {
-      "$ref" : "#/definitions/PluginAuthConfiguration"
+    "delete": {
+      "permissions": [
+        "qbusiness:DeletePlugin",
+        "qbusiness:GetPlugin"
+      ]
     },
-    "BuildStatus" : {
-      "$ref" : "#/definitions/PluginBuildStatus"
-    },
-    "CreatedAt" : {
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "CustomPluginConfiguration" : {
-      "$ref" : "#/definitions/CustomPluginConfiguration"
-    },
-    "DisplayName" : {
-      "type" : "string",
-      "maxLength" : 100,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
-    },
-    "PluginArn" : {
-      "type" : "string",
-      "maxLength" : 1284,
-      "minLength" : 0,
-      "pattern" : "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}$"
-    },
-    "PluginId" : {
-      "type" : "string",
-      "maxLength" : 36,
-      "minLength" : 36,
-      "pattern" : "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
-    },
-    "ServerUrl" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 1,
-      "pattern" : "^(https?|ftp|file)://([^\\s]*)$"
-    },
-    "State" : {
-      "$ref" : "#/definitions/PluginState"
-    },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "maxItems" : 200,
-      "minItems" : 0
-    },
-    "Type" : {
-      "$ref" : "#/definitions/PluginType"
-    },
-    "UpdatedAt" : {
-      "type" : "string",
-      "format" : "date-time"
-    }
-  },
-  "required" : [ "AuthConfiguration", "DisplayName", "Type" ],
-  "readOnlyProperties" : [ "/properties/BuildStatus", "/properties/CreatedAt", "/properties/PluginArn", "/properties/PluginId", "/properties/UpdatedAt" ],
-  "createOnlyProperties" : [ "/properties/ApplicationId", "/properties/Type" ],
-  "primaryIdentifier" : [ "/properties/ApplicationId", "/properties/PluginId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iam:PassRole", "qbusiness:CreatePlugin", "qbusiness:GetPlugin", "qbusiness:ListTagsForResource", "qbusiness:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "qbusiness:GetPlugin", "qbusiness:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "iam:PassRole", "qbusiness:GetPlugin", "qbusiness:ListTagsForResource", "qbusiness:TagResource", "qbusiness:UntagResource", "qbusiness:UpdatePlugin" ]
-    },
-    "delete" : {
-      "permissions" : [ "qbusiness:DeletePlugin", "qbusiness:GetPlugin" ]
-    },
-    "list" : {
-      "permissions" : [ "qbusiness:ListPlugins" ],
-      "handlerSchema" : {
-        "properties" : {
-          "ApplicationId" : {
-            "$ref" : "resource-schema.json#/properties/ApplicationId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ApplicationId": {
+            "$ref": "resource-schema.json#/properties/ApplicationId"
           }
         },
-        "required" : [ "ApplicationId" ]
-      }
+        "required": [
+          "ApplicationId"
+        ]
+      },
+      "permissions": [
+        "qbusiness:ListPlugins"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "qbusiness:GetPlugin",
+        "qbusiness:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "iam:PassRole",
+        "qbusiness:GetPlugin",
+        "qbusiness:ListTagsForResource",
+        "qbusiness:TagResource",
+        "qbusiness:UntagResource",
+        "qbusiness:UpdatePlugin"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagUpdatable" : true,
-    "tagOnCreate" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "qbusiness:UntagResource", "qbusiness:TagResource", "qbusiness:ListTagsForResource" ]
+  "primaryIdentifier": [
+    "/properties/ApplicationId",
+    "/properties/PluginId"
+  ],
+  "properties": {
+    "ApplicationId": {
+      "maxLength": 36,
+      "minLength": 36,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]{35}$",
+      "type": "string"
+    },
+    "AuthConfiguration": {
+      "$ref": "#/definitions/PluginAuthConfiguration"
+    },
+    "BuildStatus": {
+      "$ref": "#/definitions/PluginBuildStatus"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "CustomPluginConfiguration": {
+      "$ref": "#/definitions/CustomPluginConfiguration"
+    },
+    "DisplayName": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$",
+      "type": "string"
+    },
+    "PluginArn": {
+      "maxLength": 1284,
+      "minLength": 0,
+      "pattern": "^arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}$",
+      "type": "string"
+    },
+    "PluginId": {
+      "maxLength": 36,
+      "minLength": 36,
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
+      "type": "string"
+    },
+    "ServerUrl": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "^(https?|ftp|file)://([^\\s]*)$",
+      "type": "string"
+    },
+    "State": {
+      "$ref": "#/definitions/PluginState"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "minItems": 0,
+      "type": "array"
+    },
+    "Type": {
+      "$ref": "#/definitions/PluginType"
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    }
   },
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-qbusiness",
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/BuildStatus",
+    "/properties/CreatedAt",
+    "/properties/PluginArn",
+    "/properties/PluginId",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "AuthConfiguration",
+    "DisplayName",
+    "Type"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-qbusiness",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "qbusiness:UntagResource",
+      "qbusiness:TagResource",
+      "qbusiness:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::QBusiness::Plugin"
 }

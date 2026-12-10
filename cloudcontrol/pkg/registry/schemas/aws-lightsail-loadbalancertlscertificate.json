@@ -1,67 +1,95 @@
 {
-  "typeName" : "AWS::Lightsail::LoadBalancerTlsCertificate",
-  "description" : "Resource Type definition for AWS::Lightsail::LoadBalancerTlsCertificate",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-lightsail.git",
-  "properties" : {
-    "LoadBalancerName" : {
-      "description" : "The name of your load balancer.",
-      "type" : "string",
-      "pattern" : "\\w[\\w\\-]*\\w"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/LoadBalancerName",
+    "/properties/CertificateName",
+    "/properties/CertificateDomainName",
+    "/properties/CertificateAlternativeNames"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "lightsail:CreateLoadBalancerTlsCertificate",
+        "lightsail:GetLoadBalancerTlsCertificates",
+        "lightsail:GetLoadBalancer",
+        "lightsail:AttachLoadBalancerTlsCertificate",
+        "lightsail:UpdateLoadBalancerAttribute"
+      ]
     },
-    "CertificateName" : {
-      "description" : "The SSL/TLS certificate name.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "lightsail:DeleteLoadBalancerTlsCertificate",
+        "lightsail:GetLoadBalancerTlsCertificates",
+        "lightsail:GetLoadBalancer"
+      ]
     },
-    "CertificateDomainName" : {
-      "description" : "The domain name (e.g., example.com ) for your SSL/TLS certificate.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "lightsail:GetLoadBalancerTlsCertificates",
+        "lightsail:GetLoadBalancer"
+      ]
     },
-    "CertificateAlternativeNames" : {
-      "description" : "An array of strings listing alternative domains and subdomains for your SSL/TLS certificate.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
+    "read": {
+      "permissions": [
+        "lightsail:GetLoadBalancerTlsCertificates",
+        "lightsail:GetLoadBalancer"
+      ]
     },
-    "LoadBalancerTlsCertificateArn" : {
-      "type" : "string"
-    },
-    "IsAttached" : {
-      "description" : "When true, the SSL/TLS certificate is attached to the Lightsail load balancer.",
-      "type" : "boolean"
-    },
-    "HttpsRedirectionEnabled" : {
-      "description" : "A Boolean value that indicates whether HTTPS redirection is enabled for the load balancer.",
-      "type" : "boolean"
-    },
-    "Status" : {
-      "description" : "The validation status of the SSL/TLS certificate.",
-      "type" : "string"
+    "update": {
+      "permissions": [
+        "lightsail:AttachLoadBalancerTlsCertificate",
+        "lightsail:GetLoadBalancerTlsCertificates",
+        "lightsail:GetLoadBalancer",
+        "lightsail:UpdateLoadBalancerAttribute"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "LoadBalancerName", "CertificateName", "CertificateDomainName" ],
-  "readOnlyProperties" : [ "/properties/LoadBalancerTlsCertificateArn", "/properties/Status" ],
-  "taggable" : true,
-  "primaryIdentifier" : [ "/properties/CertificateName", "/properties/LoadBalancerName" ],
-  "createOnlyProperties" : [ "/properties/LoadBalancerName", "/properties/CertificateName", "/properties/CertificateDomainName", "/properties/CertificateAlternativeNames" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "lightsail:CreateLoadBalancerTlsCertificate", "lightsail:GetLoadBalancerTlsCertificates", "lightsail:GetLoadBalancer", "lightsail:AttachLoadBalancerTlsCertificate", "lightsail:UpdateLoadBalancerAttribute" ]
+  "primaryIdentifier": [
+    "/properties/CertificateName",
+    "/properties/LoadBalancerName"
+  ],
+  "properties": {
+    "CertificateAlternativeNames": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
     },
-    "read" : {
-      "permissions" : [ "lightsail:GetLoadBalancerTlsCertificates", "lightsail:GetLoadBalancer" ]
+    "CertificateDomainName": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "lightsail:AttachLoadBalancerTlsCertificate", "lightsail:GetLoadBalancerTlsCertificates", "lightsail:GetLoadBalancer", "lightsail:UpdateLoadBalancerAttribute" ]
+    "CertificateName": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "lightsail:DeleteLoadBalancerTlsCertificate", "lightsail:GetLoadBalancerTlsCertificates", "lightsail:GetLoadBalancer" ]
+    "HttpsRedirectionEnabled": {
+      "type": "boolean"
     },
-    "list" : {
-      "permissions" : [ "lightsail:GetLoadBalancerTlsCertificates", "lightsail:GetLoadBalancer" ]
+    "IsAttached": {
+      "type": "boolean"
+    },
+    "LoadBalancerName": {
+      "pattern": "\\w[\\w\\-]*\\w",
+      "type": "string"
+    },
+    "LoadBalancerTlsCertificateArn": {
+      "type": "string"
+    },
+    "Status": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/LoadBalancerTlsCertificateArn",
+    "/properties/Status"
+  ],
+  "required": [
+    "LoadBalancerName",
+    "CertificateName",
+    "CertificateDomainName"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-lightsail.git",
+  "taggable": true,
+  "typeName": "AWS::Lightsail::LoadBalancerTlsCertificate"
 }

@@ -124,8 +124,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An arbitrary set of tags (key-value pairs) for this cleanrooms
-                  privacy budget template.
                 items:
                   properties:
                     key:

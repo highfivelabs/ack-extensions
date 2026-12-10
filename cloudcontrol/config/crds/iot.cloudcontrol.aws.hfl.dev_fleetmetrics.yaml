@@ -48,18 +48,12 @@ spec:
           spec:
             properties:
               aggregationField:
-                description: The aggregation field to perform aggregation and metric
-                  emission
                 type: string
               aggregationType:
-                description: Aggregation types supported by Fleet Indexing
                 properties:
                   name:
-                    description: Fleet Indexing aggregation type names such as Statistics,
-                      Percentiles and Cardinality
                     type: string
                   values:
-                    description: Fleet Indexing aggregation type values
                     items:
                       type: string
                     type: array
@@ -68,40 +62,29 @@ spec:
                 - values
                 type: object
               description:
-                description: The description of a fleet metric
                 type: string
               indexName:
-                description: The index name of a fleet metric
                 type: string
               metricName:
-                description: The name of the fleet metric
                 type: string
                 x-kubernetes-validations:
                 - message: 'metricName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               period:
-                description: The period of metric emission in seconds
                 type: integer
               queryString:
-                description: The Fleet Indexing query used by a fleet metric
                 type: string
               queryVersion:
-                description: The version of a Fleet Indexing query used by a fleet
-                  metric
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource
                 items:
-                  description: A key-value pair to associate with a resource
                   properties:
                     key:
-                      description: The tag's key
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag's value
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -112,7 +95,6 @@ spec:
                 maxItems: 50
                 type: array
               unit:
-                description: The unit of data points emitted by a fleet metric
                 type: string
             required:
             - metricName
@@ -189,18 +171,12 @@ spec:
                   type: object
                 type: array
               creationDate:
-                description: The datetime value in ISO 8601 format. The timezone is
-                  always UTC. (YYYY-MM-DDThh:mm:ss.sssZ)
                 type: string
               lastModifiedDate:
-                description: The datetime value in ISO 8601 format. The timezone is
-                  always UTC. (YYYY-MM-DDThh:mm:ss.sssZ)
                 type: string
               metricArn:
-                description: The Amazon Resource Number (ARN) of a fleet metric metric
                 type: string
               version:
-                description: The version of a fleet metric
                 type: number
             type: object
         required:

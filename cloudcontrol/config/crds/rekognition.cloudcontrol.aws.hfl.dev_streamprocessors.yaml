@@ -49,14 +49,7 @@ spec:
           spec:
             properties:
               boundingBoxRegionsOfInterest:
-                description: The BoundingBoxRegionsOfInterest specifies an array of
-                  bounding boxes of interest in the video frames to analyze, as part
-                  of connected home feature. If an object is partially in a region
-                  of interest, Rekognition will tag it as detected if the overlap
-                  of the object with the region-of-interest is greater than 20%.
                 items:
-                  description: A bounding box denoting a region of interest in the
-                    frame to be analyzed.
                   properties:
                     height:
                       maximum: 100
@@ -88,13 +81,8 @@ spec:
                     made'
                   rule: self == oldSelf
               connectedHomeSettings:
-                description: Connected home settings to use on a streaming video.
-                  Note that either ConnectedHomeSettings or FaceSearchSettings should
-                  be set. Not both
                 properties:
                   labels:
-                    description: List of labels that need to be detected in the video
-                      stream. Current supported values are PERSON, PET, PACKAGE, ALL.
                     items:
                       maxLength: 128
                       minLength: 1
@@ -102,8 +90,6 @@ spec:
                     minItems: 1
                     type: array
                   minConfidence:
-                    description: Minimum object class match confidence score that
-                      must be met to return a result for a recognized object.
                     maximum: 100
                     minimum: 0
                     type: number
@@ -115,11 +101,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               dataSharingPreference:
-                description: Indicates whether Rekognition is allowed to store the
-                  video stream data for model-training.
                 properties:
                   optIn:
-                    description: Flag to enable data-sharing
                     type: boolean
                 required:
                 - optIn
@@ -129,20 +112,11 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               faceSearchSettings:
-                description: Face search settings to use on a streaming video. Note
-                  that either FaceSearchSettings or ConnectedHomeSettings should be
-                  set. Not both
                 properties:
                   collectionId:
-                    description: The ID of a collection that contains faces that you
-                      want to search for.
                     maxLength: 255
                     type: string
                   faceMatchThreshold:
-                    description: Minimum face match confidence score percentage that
-                      must be met to return a result for a recognized face. The default
-                      is 80. 0 is the lowest confidence. 100 is the highest confidence.
-                      Values between 0 and 100 are accepted.
                     maximum: 100
                     minimum: 0
                     type: number
@@ -154,12 +128,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kinesisDataStream:
-                description: The Amazon Kinesis Data Stream stream to which the Amazon
-                  Rekognition stream processor streams the analysis results, as part
-                  of face search feature.
                 properties:
                   arn:
-                    description: ARN of the Kinesis Data Stream stream.
                     maxLength: 2048
                     type: string
                 required:
@@ -170,11 +140,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kinesisVideoStream:
-                description: The Kinesis Video Stream that streams the source video.
                 properties:
                   arn:
-                    description: ARN of the Kinesis Video Stream that streams the
-                      source video.
                     maxLength: 2048
                     type: string
                 required:
@@ -185,17 +152,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kmsKeyId:
-                description: The KMS key that is used by Rekognition to encrypt any
-                  intermediate customer metadata and store in the customer's S3 bucket.
                 type: string
                 x-kubernetes-validations:
                 - message: 'kmsKeyId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: Name of the stream processor. It's an identifier you
-                  assign to the stream processor. You can use it to manage the stream
-                  processor.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -204,11 +166,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               notificationChannel:
-                description: The ARN of the SNS notification channel where events
-                  of interests are published, as part of connected home feature.
                 properties:
                   arn:
-                    description: ARN of the SNS topic.
                     maxLength: 2048
                     type: string
                 required:
@@ -219,21 +178,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               polygonRegionsOfInterest:
-                description: The PolygonRegionsOfInterest specifies a set of polygon
-                  areas of interest in the video frames to analyze, as part of connected
-                  home feature. Each polygon is in turn, an ordered list of Point
                 items:
-                  description: A polygon showing a region of interest. Note that the
-                    ordering of the Point entries matter in defining the polygon
                   items:
-                    description: An (X, Y) cartesian coordinate denoting a point on
-                      the frame
                     properties:
                       x:
-                        description: The X coordinate of the point.
                         type: number
                       "y":
-                        description: The Y coordinate of the point.
                         type: number
                     required:
                     - x
@@ -249,9 +199,6 @@ spec:
                     made'
                   rule: self == oldSelf
               roleArn:
-                description: ARN of the IAM role that allows access to the stream
-                  processor, and provides Rekognition read permissions for KVS stream
-                  and write permissions to S3 bucket and SNS topic.
                 maxLength: 2048
                 type: string
                 x-kubernetes-validations:
@@ -259,16 +206,11 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               s3Destination:
-                description: The S3 location in customer's account where inference
-                  output & artifacts are stored, as part of connected home feature.
                 properties:
                   bucketName:
-                    description: Name of the S3 bucket.
                     maxLength: 63
                     type: string
                   objectKeyPrefix:
-                    description: The object key prefix path where the results will
-                      be stored. Default is no prefix path
                     maxLength: 256
                     type: string
                 required:
@@ -279,25 +221,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -367,7 +297,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the stream processor
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -421,10 +350,8 @@ spec:
                   type: object
                 type: array
               status:
-                description: Current status of the stream processor.
                 type: string
               statusMessage:
-                description: Detailed status message about the stream processor.
                 type: string
             type: object
         required:

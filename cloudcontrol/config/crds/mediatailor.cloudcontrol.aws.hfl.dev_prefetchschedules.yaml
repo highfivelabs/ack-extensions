@@ -51,18 +51,11 @@ spec:
               consumption:
                 properties:
                   availMatchingCriteria:
-                    description: If you only want MediaTailor to insert prefetched
-                      ads into avails that match specific dynamic variables, set the
-                      avail matching criteria.
                     items:
                       properties:
                         dynamicVariable:
-                          description: The dynamic variable(s) that MediaTailor should
-                            use as avail matching criteria.
                           type: string
                         operator:
-                          description: For the DynamicVariable specified in AvailMatchingCriteria,
-                            the Operator that is used for the comparison.
                           enum:
                           - EQUALS
                           type: string
@@ -72,12 +65,8 @@ spec:
                       type: object
                     type: array
                   endTime:
-                    description: The time when MediaTailor no longer considers the
-                      prefetched ads for use in an ad break, as an ISO 8601 date-time.
                     type: string
                   startTime:
-                    description: The time when prefetched ads are considered for use
-                      in an ad break, as an ISO 8601 date-time.
                     type: string
                 required:
                 - endTime
@@ -87,14 +76,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name to assign to the prefetch schedule.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               playbackConfigurationName:
-                description: The name of the playback configuration.
                 type: string
                 x-kubernetes-validations:
                 - message: 'playbackConfigurationName is create-only (CloudFormation
@@ -104,24 +91,15 @@ spec:
               recurringPrefetchConfiguration:
                 properties:
                   endTime:
-                    description: The end time for the window that MediaTailor prefetches
-                      and inserts ads in a live event, as an ISO 8601 date-time.
                     type: string
                   recurringConsumption:
                     properties:
                       availMatchingCriteria:
-                        description: The configuration for the dynamic variables that
-                          determine which ad breaks that MediaTailor inserts prefetched
-                          ads in.
                         items:
                           properties:
                             dynamicVariable:
-                              description: The dynamic variable(s) that MediaTailor
-                                should use as avail matching criteria.
                               type: string
                             operator:
-                              description: For the DynamicVariable specified in AvailMatchingCriteria,
-                                the Operator that is used for the comparison.
                               enum:
                               - EQUALS
                               type: string
@@ -131,51 +109,35 @@ spec:
                           type: object
                         type: array
                       retrievedAdExpirationSeconds:
-                        description: The number of seconds that an ad is available
-                          for insertion after it was prefetched.
                         type: integer
                     type: object
                   recurringRetrieval:
                     properties:
                       delayAfterAvailEndSeconds:
-                        description: The number of seconds that MediaTailor waits
-                          after an ad avail before prefetching ads for the next avail.
                         type: integer
                       dynamicVariables:
                         additionalProperties:
                           type: string
-                        description: The dynamic variables to use for substitution
-                          during prefetch requests to the ADS.
                         type: object
                       trafficShapingRetrievalWindow:
                         properties:
                           retrievalWindowDurationSeconds:
-                            description: The amount of time, in seconds, that MediaTailor
-                              spreads prefetch requests to the ADS.
                             type: integer
                         type: object
                       trafficShapingTpsConfiguration:
                         properties:
                           peakConcurrentUsers:
-                            description: The expected peak number of concurrent viewers
-                              for your content.
                             type: integer
                           peakTps:
-                            description: The maximum number of transactions per second
-                              (TPS) that your ad decision server (ADS) can handle.
                             type: integer
                         type: object
                       trafficShapingType:
-                        description: Indicates the type of traffic shaping used to
-                          limit the number of requests to the ADS at one time.
                         enum:
                         - RETRIEVAL_WINDOW
                         - TPS
                         type: string
                     type: object
                   startTime:
-                    description: The start time for the window that MediaTailor prefetches
-                      and inserts ads in a live event, as an ISO 8601 date-time.
                     type: string
                 required:
                 - endTime
@@ -192,38 +154,24 @@ spec:
                   dynamicVariables:
                     additionalProperties:
                       type: string
-                    description: The dynamic variables to use for substitution during
-                      prefetch requests to the ad decision server (ADS).
                     type: object
                   endTime:
-                    description: The time when prefetch retrieval ends for the ad
-                      break, as an ISO 8601 date-time.
                     type: string
                   startTime:
-                    description: The time when prefetch retrievals can start for this
-                      break, as an ISO 8601 date-time.
                     type: string
                   trafficShapingRetrievalWindow:
                     properties:
                       retrievalWindowDurationSeconds:
-                        description: The amount of time, in seconds, that MediaTailor
-                          spreads prefetch requests to the ADS.
                         type: integer
                     type: object
                   trafficShapingTpsConfiguration:
                     properties:
                       peakConcurrentUsers:
-                        description: The expected peak number of concurrent viewers
-                          for your content.
                         type: integer
                       peakTps:
-                        description: The maximum number of transactions per second
-                          (TPS) that your ad decision server (ADS) can handle.
                         type: integer
                     type: object
                   trafficShapingType:
-                    description: Indicates the type of traffic shaping used to limit
-                      the number of requests to the ADS at one time.
                     enum:
                     - RETRIEVAL_WINDOW
                     - TPS
@@ -236,7 +184,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               scheduleType:
-                description: The frequency that MediaTailor creates prefetch schedules.
                 enum:
                 - SINGLE
                 - RECURRING
@@ -246,15 +193,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               streamId:
-                description: An optional stream identifier that MediaTailor uses to
-                  prefetch ads for multiple streams that use the same playback configuration.
                 type: string
                 x-kubernetes-validations:
                 - message: 'streamId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags assigned to the prefetch schedule.
                 items:
                   properties:
                     key:
@@ -310,7 +254,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the prefetch schedule.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

@@ -75,8 +75,6 @@ spec:
                       intermediateSourceConfiguration:
                         properties:
                           intermediateS3Path:
-                            description: The s3 path that would be used to stage the
-                              intermediate data being generated during workflow execution.
                             type: string
                         required:
                         - intermediateS3Path
@@ -84,12 +82,8 @@ spec:
                       providerConfiguration:
                         additionalProperties:
                           type: string
-                        description: Additional Provider configuration that would
-                          be required for the provider service. The Configuration
-                          must be in JSON string format
                         type: object
                       providerServiceArn:
-                        description: Arn of the Provider Service being used.
                         type: string
                     required:
                     - providerServiceArn
@@ -142,11 +136,8 @@ spec:
                 items:
                   properties:
                     inputSourceARN:
-                      description: An Glue table ARN for the input source table, MatchingWorkflow
-                        arn or IdNamespace ARN
                       type: string
                     schemaArn:
-                      description: The SchemaMapping arn associated with the Schema
                       type: string
                     type:
                       enum:
@@ -165,8 +156,6 @@ spec:
                     kmsArn:
                       type: string
                     outputS3Path:
-                      description: The S3 path to which Entity Resolution will write
-                        the output table
                       type: string
                   required:
                   - outputS3Path
@@ -178,23 +167,12 @@ spec:
                 type: string
               tags:
                 items:
-                  description: A key-value pair to associate with a resource
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -291,13 +269,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time of this IdMappingWorkflow got created
                 type: string
               updatedAt:
-                description: The time of this IdMappingWorkflow got last updated at
                 type: string
               workflowArn:
-                description: The default IdMappingWorkflow arn
                 type: string
             type: object
         required:

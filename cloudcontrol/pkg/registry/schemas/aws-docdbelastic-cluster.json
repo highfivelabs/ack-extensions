@@ -1,129 +1,217 @@
 {
-  "typeName" : "AWS::DocDBElastic::Cluster",
-  "description" : "The AWS::DocDBElastic::Cluster Amazon DocumentDB (with MongoDB compatibility) Elastic Scale resource describes a Cluster",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-docdbelastic/",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$",
-          "maxLength" : 128,
-          "minLength" : 1
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AdminUserName",
+    "/properties/AuthType",
+    "/properties/ClusterName",
+    "/properties/KmsKeyId"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "ClusterName" : {
-      "type" : "string",
-      "pattern" : "[a-zA-z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*",
-      "maxLength" : 50,
-      "minLength" : 1
+  "handlers": {
+    "create": {
+      "permissions": [
+        "docdb-elastic:CreateCluster",
+        "docdb-elastic:TagResource",
+        "docdb-elastic:GetCluster",
+        "docdb-elastic:ListTagsForResource",
+        "ec2:CreateVpcEndpoint",
+        "ec2:DescribeVpcEndpoints",
+        "ec2:DeleteVpcEndpoints",
+        "ec2:ModifyVpcEndpoint",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcAttribute",
+        "ec2:DescribeVpcs",
+        "ec2:DescribeAvailabilityZones",
+        "secretsmanager:ListSecrets",
+        "secretsmanager:ListSecretVersionIds",
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue",
+        "secretsmanager:GetResourcePolicy",
+        "kms:DescribeKey",
+        "kms:CreateGrant",
+        "kms:GenerateDataKey",
+        "kms:Decrypt",
+        "iam:CreateServiceLinkedRole"
+      ],
+      "timeoutInMinutes": 480
     },
-    "ClusterArn" : {
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "docdb-elastic:DeleteCluster",
+        "docdb-elastic:GetCluster",
+        "ec2:DescribeVpcEndpoints",
+        "ec2:DeleteVpcEndpoints",
+        "ec2:ModifyVpcEndpoint",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcAttribute",
+        "ec2:DescribeVpcs",
+        "ec2:DescribeAvailabilityZones"
+      ],
+      "timeoutInMinutes": 240
     },
-    "ClusterEndpoint" : {
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "docdb-elastic:ListClusters"
+      ]
     },
-    "AdminUserName" : {
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "docdb-elastic:GetCluster",
+        "docdb-elastic:ListTagsForResource"
+      ]
     },
-    "AdminUserPassword" : {
-      "type" : "string"
+    "update": {
+      "permissions": [
+        "docdb-elastic:UpdateCluster",
+        "docdb-elastic:TagResource",
+        "docdb-elastic:UntagResource",
+        "docdb-elastic:GetCluster",
+        "docdb-elastic:ListTagsForResource",
+        "ec2:CreateVpcEndpoint",
+        "ec2:DescribeVpcEndpoints",
+        "ec2:DeleteVpcEndpoints",
+        "ec2:ModifyVpcEndpoint",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcAttribute",
+        "ec2:DescribeVpcs",
+        "ec2:DescribeAvailabilityZones",
+        "secretsmanager:ListSecrets",
+        "secretsmanager:ListSecretVersionIds",
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue",
+        "secretsmanager:GetResourcePolicy",
+        "kms:DescribeKey",
+        "kms:CreateGrant",
+        "kms:GenerateDataKey",
+        "kms:Decrypt"
+      ],
+      "timeoutInMinutes": 2160
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ClusterArn"
+  ],
+  "properties": {
+    "AdminUserName": {
+      "type": "string"
     },
-    "ShardCapacity" : {
-      "type" : "integer"
+    "AdminUserPassword": {
+      "type": "string"
     },
-    "ShardCount" : {
-      "type" : "integer"
+    "AuthType": {
+      "type": "string"
     },
-    "VpcSecurityGroupIds" : {
-      "type" : "array",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
+    "BackupRetentionPeriod": {
+      "type": "integer"
     },
-    "SubnetIds" : {
-      "type" : "array",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
+    "ClusterArn": {
+      "type": "string"
     },
-    "PreferredMaintenanceWindow" : {
-      "type" : "string"
+    "ClusterEndpoint": {
+      "type": "string"
     },
-    "PreferredBackupWindow" : {
-      "type" : "string"
+    "ClusterName": {
+      "maxLength": 50,
+      "minLength": 1,
+      "pattern": "[a-zA-z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*",
+      "type": "string"
     },
-    "BackupRetentionPeriod" : {
-      "type" : "integer"
+    "KmsKeyId": {
+      "type": "string"
     },
-    "ShardInstanceCount" : {
-      "type" : "integer"
+    "PreferredBackupWindow": {
+      "type": "string"
     },
-    "KmsKeyId" : {
-      "type" : "string"
+    "PreferredMaintenanceWindow": {
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "ShardCapacity": {
+      "type": "integer"
+    },
+    "ShardCount": {
+      "type": "integer"
+    },
+    "ShardInstanceCount": {
+      "type": "integer"
+    },
+    "SubnetIds": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
       },
-      "insertionOrder" : false,
-      "uniqueItems" : true,
-      "maxItems" : 50,
-      "minItems" : 0
+      "type": "array",
+      "uniqueItems": false
     },
-    "AuthType" : {
-      "type" : "string"
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "VpcSecurityGroupIds": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
     }
   },
-  "required" : [ "ClusterName", "AdminUserName", "ShardCapacity", "ShardCount", "AuthType" ],
-  "primaryIdentifier" : [ "/properties/ClusterArn" ],
-  "readOnlyProperties" : [ "/properties/ClusterArn", "/properties/ClusterEndpoint" ],
-  "createOnlyProperties" : [ "/properties/AdminUserName", "/properties/AuthType", "/properties/ClusterName", "/properties/KmsKeyId" ],
-  "writeOnlyProperties" : [ "/properties/AdminUserPassword" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "docdb-elastic:TagResource", "docdb-elastic:UntagResource", "docdb-elastic:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/ClusterArn",
+    "/properties/ClusterEndpoint"
+  ],
+  "required": [
+    "ClusterName",
+    "AdminUserName",
+    "ShardCapacity",
+    "ShardCount",
+    "AuthType"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-docdbelastic/",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "docdb-elastic:TagResource",
+      "docdb-elastic:UntagResource",
+      "docdb-elastic:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "docdb-elastic:CreateCluster", "docdb-elastic:TagResource", "docdb-elastic:GetCluster", "docdb-elastic:ListTagsForResource", "ec2:CreateVpcEndpoint", "ec2:DescribeVpcEndpoints", "ec2:DeleteVpcEndpoints", "ec2:ModifyVpcEndpoint", "ec2:DescribeSecurityGroups", "ec2:DescribeSubnets", "ec2:DescribeVpcAttribute", "ec2:DescribeVpcs", "ec2:DescribeAvailabilityZones", "secretsmanager:ListSecrets", "secretsmanager:ListSecretVersionIds", "secretsmanager:DescribeSecret", "secretsmanager:GetSecretValue", "secretsmanager:GetResourcePolicy", "kms:DescribeKey", "kms:CreateGrant", "kms:GenerateDataKey", "kms:Decrypt", "iam:CreateServiceLinkedRole" ],
-      "timeoutInMinutes" : 480
-    },
-    "read" : {
-      "permissions" : [ "docdb-elastic:GetCluster", "docdb-elastic:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "docdb-elastic:UpdateCluster", "docdb-elastic:TagResource", "docdb-elastic:UntagResource", "docdb-elastic:GetCluster", "docdb-elastic:ListTagsForResource", "ec2:CreateVpcEndpoint", "ec2:DescribeVpcEndpoints", "ec2:DeleteVpcEndpoints", "ec2:ModifyVpcEndpoint", "ec2:DescribeSecurityGroups", "ec2:DescribeSubnets", "ec2:DescribeVpcAttribute", "ec2:DescribeVpcs", "ec2:DescribeAvailabilityZones", "secretsmanager:ListSecrets", "secretsmanager:ListSecretVersionIds", "secretsmanager:DescribeSecret", "secretsmanager:GetSecretValue", "secretsmanager:GetResourcePolicy", "kms:DescribeKey", "kms:CreateGrant", "kms:GenerateDataKey", "kms:Decrypt" ],
-      "timeoutInMinutes" : 2160
-    },
-    "delete" : {
-      "permissions" : [ "docdb-elastic:DeleteCluster", "docdb-elastic:GetCluster", "ec2:DescribeVpcEndpoints", "ec2:DeleteVpcEndpoints", "ec2:ModifyVpcEndpoint", "ec2:DescribeSecurityGroups", "ec2:DescribeSubnets", "ec2:DescribeVpcAttribute", "ec2:DescribeVpcs", "ec2:DescribeAvailabilityZones" ],
-      "timeoutInMinutes" : 240
-    },
-    "list" : {
-      "permissions" : [ "docdb-elastic:ListClusters" ]
-    }
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::DocDBElastic::Cluster",
+  "writeOnlyProperties": [
+    "/properties/AdminUserPassword"
+  ]
 }

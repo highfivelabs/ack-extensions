@@ -49,17 +49,11 @@ spec:
           spec:
             properties:
               config:
-                description: Information about notification channels you have configured
-                  with DevOps Guru.
                 properties:
                   filters:
-                    description: Information about filters of a notification channel
-                      configured in DevOpsGuru to filter for insights.
                     properties:
                       messageTypes:
-                        description: DevOps Guru message types to filter for
                         items:
-                          description: DevOps Guru NotificationMessageType Enum
                           enum:
                           - NEW_INSIGHT
                           - CLOSED_INSIGHT
@@ -71,9 +65,7 @@ spec:
                         minItems: 1
                         type: array
                       severities:
-                        description: DevOps Guru insight severities to filter for
                         items:
-                          description: DevOps Guru Insight Severity Enum
                           enum:
                           - LOW
                           - MEDIUM
@@ -84,8 +76,6 @@ spec:
                         type: array
                     type: object
                   sns:
-                    description: Information about a notification channel configured
-                      in DevOps Guru to send notifications when insights are created.
                     properties:
                       topicArn:
                         maxLength: 1024
@@ -172,7 +162,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The ID of a notification channel.
                 type: string
             type: object
         required:

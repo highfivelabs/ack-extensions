@@ -1,107 +1,135 @@
 {
-  "typeName" : "AWS::Personalize::Filter",
-  "description" : "A recommendation filter that defines which items are included or excluded from recommendations.",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "description" : "A key-value pair to associate with a resource.",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/DatasetGroupArn",
+    "/properties/FilterExpression"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the filter.",
-      "minLength" : 1,
-      "maxLength" : 63,
-      "pattern" : "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "personalize:CreateFilter",
+        "personalize:DescribeFilter",
+        "personalize:TagResource",
+        "personalize:ListTagsForResource"
+      ]
     },
-    "DatasetGroupArn" : {
-      "type" : "string",
-      "description" : "The ARN of the dataset group that the filter belongs to.",
-      "maxLength" : 256,
-      "pattern" : "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+    "delete": {
+      "permissions": [
+        "personalize:DeleteFilter",
+        "personalize:DescribeFilter"
+      ]
     },
-    "FilterExpression" : {
-      "type" : "string",
-      "description" : "The filter expression that defines which items are included or excluded from recommendations.",
-      "minLength" : 1,
-      "maxLength" : 2500
+    "list": {
+      "permissions": [
+        "personalize:ListFilters"
+      ]
     },
-    "FilterArn" : {
-      "type" : "string",
-      "description" : "The ARN of the filter.",
-      "maxLength" : 256,
-      "pattern" : "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+    "read": {
+      "permissions": [
+        "personalize:DescribeFilter",
+        "personalize:ListTagsForResource"
+      ]
     },
-    "Status" : {
-      "type" : "string",
-      "description" : "The status of the filter.",
-      "maxLength" : 256
-    },
-    "CreationDateTime" : {
-      "type" : "string",
-      "description" : "The time at which the filter was created.",
-      "format" : "date-time"
-    },
-    "LastUpdatedDateTime" : {
-      "type" : "string",
-      "description" : "The time at which the filter was last updated.",
-      "format" : "date-time"
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Tags to associate with the filter.",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "personalize:DescribeFilter",
+        "personalize:TagResource",
+        "personalize:UntagResource",
+        "personalize:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name", "DatasetGroupArn", "FilterExpression" ],
-  "readOnlyProperties" : [ "/properties/FilterArn", "/properties/Status", "/properties/CreationDateTime", "/properties/LastUpdatedDateTime" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/DatasetGroupArn", "/properties/FilterExpression" ],
-  "primaryIdentifier" : [ "/properties/FilterArn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "personalize:TagResource", "personalize:UntagResource", "personalize:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "personalize:CreateFilter", "personalize:DescribeFilter", "personalize:TagResource", "personalize:ListTagsForResource" ]
+  "primaryIdentifier": [
+    "/properties/FilterArn"
+  ],
+  "properties": {
+    "CreationDateTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "personalize:DescribeFilter", "personalize:ListTagsForResource" ]
+    "DatasetGroupArn": {
+      "maxLength": 256,
+      "pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "personalize:DescribeFilter", "personalize:TagResource", "personalize:UntagResource", "personalize:ListTagsForResource" ]
+    "FilterArn": {
+      "maxLength": 256,
+      "pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "personalize:DeleteFilter", "personalize:DescribeFilter" ]
+    "FilterExpression": {
+      "maxLength": 2500,
+      "minLength": 1,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "personalize:ListFilters" ]
+    "LastUpdatedDateTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 63,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*$",
+      "type": "string"
+    },
+    "Status": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/FilterArn",
+    "/properties/Status",
+    "/properties/CreationDateTime",
+    "/properties/LastUpdatedDateTime"
+  ],
+  "required": [
+    "Name",
+    "DatasetGroupArn",
+    "FilterExpression"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "personalize:TagResource",
+      "personalize:UntagResource",
+      "personalize:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Personalize::Filter"
 }

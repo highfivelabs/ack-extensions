@@ -52,11 +52,9 @@ spec:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               description:
-                description: The description of the attribute group.
                 maxLength: 1024
                 type: string
               name:
-                description: The name of the attribute group.
                 maxLength: 256
                 minLength: 1
                 type: string

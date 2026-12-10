@@ -49,24 +49,14 @@ spec:
           spec:
             properties:
               permissionArn:
-                description: Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
-                  of the AWS RAM permission to associate with the resource share.
                 type: string
                 x-kubernetes-validations:
                 - message: 'permissionArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               replace:
-                description: Specifies whether to replace the existing permission
-                  on the resource share. Use `true` to replace the current permission.
-                  Use `false` to add the permission when no permission is currently
-                  associated. The default value is `false`. Updating an existing association
-                  also requires `true`, because AWS RAM applies the change by re-associating
-                  the permission.
                 type: boolean
               resourceShareArn:
-                description: Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
-                  of the resource share.
                 type: string
                 x-kubernetes-validations:
                 - message: 'resourceShareArn is create-only (CloudFormation createOnlyProperties):
@@ -100,8 +90,6 @@ spec:
                 - region
                 type: object
               associationStatus:
-                description: The current status of the association between the permission
-                  and the resource share.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -155,22 +143,14 @@ spec:
                   type: object
                 type: array
               featureSet:
-                description: The feature set of the resource share.
                 type: string
               isDefault:
-                description: Indicates whether the associated resource share is using
-                  the default version of the permission.
                 type: boolean
               lastUpdatedTime:
-                description: The date and time when the association between the permission
-                  and the resource share was last updated.
                 type: string
               permissionVersion:
-                description: The version of the permission currently associated with
-                  the resource share.
                 type: string
               resourceType:
-                description: The resource type to which the permission applies.
                 type: string
             type: object
         required:

@@ -49,11 +49,9 @@ spec:
           spec:
             properties:
               description:
-                description: Description of the pack
                 maxLength: 500
                 type: string
               kmsKeyId:
-                description: KMS key for client-side encryption of pack contents
                 maxLength: 2048
                 type: string
                 x-kubernetes-validations:
@@ -61,32 +59,25 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: Name of the security requirement pack
                 maxLength: 120
                 minLength: 1
                 type: string
               securityRequirements:
-                description: Security requirements within this pack
                 items:
                   properties:
                     description:
-                      description: Description of the security requirement
                       maxLength: 500
                       type: string
                     domain:
-                      description: Security domain this requirement belongs to
                       maxLength: 10000
                       type: string
                     evaluation:
-                      description: How to evaluate compliance with this requirement
                       maxLength: 10000
                       type: string
                     name:
-                      description: Name of the security requirement
                       maxLength: 80
                       type: string
                     remediation:
-                      description: How to remediate non-compliance
                       maxLength: 10000
                       type: string
                   required:
@@ -97,23 +88,18 @@ spec:
                   type: object
                 type: array
               status:
-                description: Whether the pack is enabled or disabled
                 enum:
                 - ENABLED
                 - DISABLED
                 type: string
               tags:
-                description: Tags for the security requirement pack
                 items:
-                  description: A key-value pair to associate with a resource
                   properties:
                     key:
-                      description: The key name of the tag
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -197,7 +183,6 @@ spec:
                   type: object
                 type: array
               packId:
-                description: Unique identifier of the security requirement pack
                 type: string
             type: object
         required:

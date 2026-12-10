@@ -48,19 +48,13 @@ spec:
           spec:
             properties:
               computations:
-                description: The list of compute nodes that form the pipeline DAG.
                 items:
-                  description: A single compute node in a pipeline DAG.
                   properties:
                     computeNodeName:
-                      description: The unique name for this compute node within the
-                        pipeline.
                       maxLength: 128
                       minLength: 1
                       type: string
                     dependsOn:
-                      description: A list of compute node names that must complete
-                        successfully before this node can start.
                       items:
                         maxLength: 128
                         minLength: 1
@@ -71,11 +65,8 @@ spec:
                       additionalProperties:
                         maxLength: 2048
                         type: string
-                      description: A map of environment variable key-value pairs.
                       type: object
                     taskName:
-                      description: The name of the task to execute for this compute
-                        node.
                       maxLength: 128
                       minLength: 1
                       type: string
@@ -87,7 +78,6 @@ spec:
                 minItems: 1
                 type: array
               description:
-                description: A description of the pipeline.
                 maxLength: 2048
                 minLength: 0
                 type: string
@@ -95,10 +85,8 @@ spec:
                 additionalProperties:
                   maxLength: 2048
                   type: string
-                description: A map of environment variable key-value pairs.
                 type: object
               pipelineName:
-                description: The name of the pipeline. Must be unique within the workspace.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -107,17 +95,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -128,7 +112,6 @@ spec:
                 maxItems: 50
                 type: array
               workspaceName:
-                description: The name of the workspace.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -216,10 +199,8 @@ spec:
                   type: object
                 type: array
               pipelineArn:
-                description: The ARN of the pipeline.
                 type: string
               status:
-                description: The current lifecycle status of the pipeline.
                 type: string
             type: object
         required:

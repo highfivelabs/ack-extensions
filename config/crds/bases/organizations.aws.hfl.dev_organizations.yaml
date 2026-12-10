@@ -17,7 +17,6 @@ spec:
   - name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: Organization is the Schema for the Organizations API
         properties:
           apiVersion:
             description: |-
@@ -37,13 +36,6 @@ spec:
           metadata:
             type: object
           spec:
-            description: |-
-              OrganizationSpec defines the desired state of Organization.
-
-              Contains details about an organization. An organization is a collection of
-              accounts that are centrally managed together using consolidated billing,
-              organized hierarchically with organizational units (OUs), and controlled
-              with policies .
             properties:
               awsServiceAccessPrincipals:
                 items:
@@ -54,35 +46,19 @@ spec:
                   type: string
                 type: array
               featureSet:
-                description: |-
-                  Specifies the feature set supported by the new organization. Each feature
-                  set supports different levels of functionality.
-
-                     * CONSOLIDATED_BILLING: All member accounts have their bills consolidated
-                     to and paid by the management account. For more information, see Consolidated
-                     billing (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set-cb-only)
-                     in the Organizations User Guide. The consolidated billing feature subset
-                     isn't available for organizations in the Amazon Web Services GovCloud
-                     (US) Region.
-
-                     * ALL: In addition to all the features supported by the consolidated billing
-                     feature set, the management account can also apply any policy type to
-                     any member account in the organization. For more information, see All
-                     features (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set-all)
-                     in the Organizations User Guide.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
             type: object
           status:
-            description: OrganizationStatus defines the observed state of Organization
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -112,11 +88,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service
@@ -147,40 +118,12 @@ spec:
                   type: object
                 type: array
               id:
-                description: |-
-                  The unique identifier (ID) of an organization.
-
-                  The regex pattern (http://wikipedia.org/wiki/regex) for an organization ID
-                  string requires "o-" followed by from 10 to 32 lowercase letters or digits.
-
-                  Regex Pattern: `^o-[a-z0-9]{10,32}$`
                 type: string
               masterAccountARN:
-                description: |-
-                  The Amazon Resource Name (ARN) of the account that is designated as the management
-                  account for the organization.
-
-                  For more information about ARNs in Organizations, see ARN Formats Supported
-                  by Organizations (https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsorganizations.html#awsorganizations-resources-for-iam-policies)
-                  in the Amazon Web Services Service Authorization Reference.
-
-                  Regex Pattern: `^arn:aws:organizations::\d{12}:account\/o-[a-z0-9]{10,32}\/\d{12}$`
                 type: string
               masterAccountEmail:
-                description: |-
-                  The email address that is associated with the Amazon Web Services account
-                  that is designated as the management account for the organization.
-
-                  Regex Pattern: `^[^\s@]+@[^\s@]+\.[^\s@]+$`
                 type: string
               masterAccountID:
-                description: |-
-                  The unique identifier (ID) of the management account of an organization.
-
-                  The regex pattern (http://wikipedia.org/wiki/regex) for an account ID string
-                  requires exactly 12 digits.
-
-                  Regex Pattern: `^\d{12}$`
                 type: string
               ownedAWSServiceAccessPrincipals:
                 items:

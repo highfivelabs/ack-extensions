@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               activationKey:
-                description: Activation key of the Agent.
                 maxLength: 29
                 type: string
                 x-kubernetes-validations:
@@ -56,14 +55,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               agentName:
-                description: The name configured for the agent. Text reference used
-                  to identify the agent in the console.
                 maxLength: 256
                 minLength: 0
                 type: string
               securityGroupArns:
-                description: The ARNs of the security group used to protect your data
-                  transfer task subnets.
                 items:
                   maxLength: 128
                   type: string
@@ -73,8 +68,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               subnetArns:
-                description: The ARNs of the subnets in which DataSync will create
-                  elastic network interfaces for each data transfer task.
                 items:
                   maxLength: 128
                   type: string
@@ -84,17 +77,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key for an AWS resource tag.
                       maxLength: 256
                       minLength: 1
                       type: string
                     value:
-                      description: The value for an AWS resource tag.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -105,8 +94,6 @@ spec:
                 maxItems: 50
                 type: array
               vpcEndpointId:
-                description: The ID of the VPC endpoint that the agent has access
-                  to.
                 type: string
                 x-kubernetes-validations:
                 - message: 'vpcEndpointId is create-only (CloudFormation createOnlyProperties):
@@ -143,7 +130,6 @@ spec:
                 - region
                 type: object
               agentArn:
-                description: The DataSync Agent ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -197,7 +183,6 @@ spec:
                   type: object
                 type: array
               endpointType:
-                description: The service endpoints that the agent will connect to.
                 type: string
             type: object
         required:

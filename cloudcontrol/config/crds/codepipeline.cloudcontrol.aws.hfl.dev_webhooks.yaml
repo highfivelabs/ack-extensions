@@ -48,50 +48,30 @@ spec:
           spec:
             properties:
               authentication:
-                description: Supported options are GITHUB_HMAC, IP, and UNAUTHENTICATED.
                 enum:
                 - GITHUB_HMAC
                 - IP
                 - UNAUTHENTICATED
                 type: string
               authenticationConfiguration:
-                description: Properties that configure the authentication applied
-                  to incoming webhook trigger requests
                 properties:
                   allowedIPRange:
-                    description: The property used to configure acceptance of webhooks
-                      in an IP address range. For IP, only the AllowedIPRange property
-                      must be set. This property must be set to a valid CIDR range.
                     maxLength: 100
                     minLength: 1
                     type: string
                   secretToken:
-                    description: The property used to configure GitHub authentication.
-                      For GITHUB_HMAC, only the SecretToken property must be set.
                     maxLength: 100
                     minLength: 1
                     type: string
                 type: object
               filters:
-                description: A list of rules applied to the body/payload sent in the
-                  POST request to a webhook URL
                 items:
-                  description: A list of rules applied to the body/payload sent in
-                    the POST request to a webhook URL. All defined rules must pass
-                    for the request to be accepted and the pipeline started.
                   properties:
                     jsonPath:
-                      description: A JsonPath expression that is applied to the body/payload
-                        of the webhook. The value selected by the JsonPath expression
-                        must match the value specified in the MatchEquals field. Otherwise,
-                        the request is ignored.
                       maxLength: 150
                       minLength: 1
                       type: string
                     matchEquals:
-                      description: The value selected by the JsonPath expression must
-                        match what is supplied in the MatchEquals field. Otherwise,
-                        the request is ignored.
                       maxLength: 150
                       minLength: 1
                       type: string
@@ -100,7 +80,6 @@ spec:
                   type: object
                 type: array
               name:
-                description: The name of the webhook
                 maxLength: 100
                 minLength: 1
                 type: string
@@ -109,29 +88,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               registerWithThirdParty:
-                description: Configures a connection between the webhook that was
-                  created and the external tool with events to be detected.
                 type: boolean
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -141,19 +106,14 @@ spec:
                   type: object
                 type: array
               targetAction:
-                description: The name of the action in a pipeline you want to connect
-                  to the webhook.
                 maxLength: 100
                 minLength: 1
                 type: string
               targetPipeline:
-                description: The name of the pipeline you want to connect to the webhook.
                 maxLength: 100
                 minLength: 1
                 type: string
               targetPipelineVersion:
-                description: The version number of the pipeline to be connected to
-                  the trigger request.
                 type: integer
             required:
             - authentication
@@ -234,10 +194,8 @@ spec:
                   type: object
                 type: array
               id:
-                description: logical id of the webhook
                 type: string
               url:
-                description: The webhook URL generated by AWS CodePipeline
                 type: string
             type: object
         required:

@@ -20,35 +20,21 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// ScheduleGroupSpec defines the desired state of ScheduleGroup.
 type ScheduleGroupSpec struct {
 
-	// The name of the schedule group that you are creating.
-	//
-	// Regex Pattern: `^[0-9a-zA-Z-_.]+$`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	// +kubebuilder:validation:Required
 	Name *string `json:"name"`
-	// The list of tags to associate with the schedule group.
-	Tags []*Tag `json:"tags,omitempty"`
+	Tags []*Tag  `json:"tags,omitempty"`
 }
 
-// ScheduleGroupStatus defines the observed state of ScheduleGroup
 type ScheduleGroupStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
 }
 
-// ScheduleGroup is the Schema for the ScheduleGroups API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 type ScheduleGroup struct {
@@ -58,7 +44,6 @@ type ScheduleGroup struct {
 	Status            ScheduleGroupStatus `json:"status,omitempty"`
 }
 
-// ScheduleGroupList contains a list of ScheduleGroup
 // +kubebuilder:object:root=true
 type ScheduleGroupList struct {
 	metav1.TypeMeta `json:",inline"`

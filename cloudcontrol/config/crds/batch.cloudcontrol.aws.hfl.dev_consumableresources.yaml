@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               consumableResourceName:
-                description: Name of ConsumableResource.
                 type: string
                 x-kubernetes-validations:
                 - message: 'consumableResourceName is create-only (CloudFormation
@@ -57,7 +56,6 @@ spec:
                     made'
                   rule: self == oldSelf
               resourceType:
-                description: Type of Consumable Resource.
                 enum:
                 - REPLENISHABLE
                 - NON_REPLENISHABLE
@@ -69,10 +67,8 @@ spec:
               tags:
                 additionalProperties:
                   type: string
-                description: A key-value pair to associate with a resource.
                 type: object
               totalQuantity:
-                description: Total Quantity of ConsumableResource.
                 type: integer
             required:
             - resourceType
@@ -102,7 +98,6 @@ spec:
                 - region
                 type: object
               availableQuantity:
-                description: Available Quantity of ConsumableResource.
                 type: integer
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -156,12 +151,10 @@ spec:
                   type: object
                 type: array
               consumableResourceArn:
-                description: ARN of the Consumable Resource.
                 type: string
               createdAt:
                 type: integer
               inUseQuantity:
-                description: In-use Quantity of ConsumableResource.
                 type: integer
             type: object
         required:

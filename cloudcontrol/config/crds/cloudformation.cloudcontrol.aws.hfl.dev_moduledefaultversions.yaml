@@ -49,23 +49,18 @@ spec:
           spec:
             properties:
               arn:
-                description: The Amazon Resource Name (ARN) of the module version
-                  to set as the default version.
                 type: string
                 x-kubernetes-validations:
                 - message: 'arn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               moduleName:
-                description: The name of a module existing in the registry.
                 type: string
                 x-kubernetes-validations:
                 - message: 'moduleName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               versionId:
-                description: The ID of an existing version of the named module to
-                  set as the default.
                 type: string
                 x-kubernetes-validations:
                 - message: 'versionId is create-only (CloudFormation createOnlyProperties):

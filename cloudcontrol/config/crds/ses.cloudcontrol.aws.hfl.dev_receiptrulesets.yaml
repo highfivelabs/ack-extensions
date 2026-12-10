@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               ruleSetName:
-                description: The name of the rule set.
                 type: string
                 x-kubernetes-validations:
                 - message: 'ruleSetName is create-only (CloudFormation createOnlyProperties):

@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               appInstanceArn:
-                description: The ARN of the AppInstance that contains the channel.
                 maxLength: 1600
                 minLength: 5
                 type: string
@@ -57,8 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               channelId:
-                description: The ID of the channel. When omitted, the service generates
-                  a UUID.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -67,10 +64,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               chimeBearer:
-                description: The ARN of the AppInstanceUser or AppInstanceBot that
-                  performs every operation on this channel. Whichever of the two creates
-                  a channel automatically becomes one of its moderators, so the same
-                  ARN can subsequently read, update and delete the channel.
                 maxLength: 1600
                 minLength: 5
                 type: string
@@ -79,23 +72,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               elasticChannelConfiguration:
-                description: The attributes required to configure and create an elastic
-                  channel. An elastic channel must use RESTRICTED mode, cannot be
-                  created with MemberArns, and is available only in some regions.
                 properties:
                   maximumSubChannels:
-                    description: The maximum number of SubChannels allowed in the
-                      elastic channel.
                     minimum: 2
                     type: integer
                   minimumMembershipPercentage:
-                    description: The minimum allowed percentage of TargetMembershipsPerSubChannel
-                      users, used to balance members across SubChannels.
                     maximum: 40
                     minimum: 1
                     type: integer
                   targetMembershipsPerSubChannel:
-                    description: The maximum number of members allowed in a SubChannel.
                     minimum: 2
                     type: integer
                 required:
@@ -109,18 +94,13 @@ spec:
                     made'
                   rule: self == oldSelf
               expirationSettings:
-                description: Settings that control the interval after which the channel
-                  is automatically deleted.
                 properties:
                   expirationCriterion:
-                    description: The condition the expiration period is measured from.
                     enum:
                     - CREATED_TIMESTAMP
                     - LAST_MESSAGE_TIMESTAMP
                     type: string
                   expirationDays:
-                    description: The period in days after which the system automatically
-                      deletes the channel.
                     maximum: 5475
                     minimum: 1
                     type: integer
@@ -129,8 +109,6 @@ spec:
                 - expirationDays
                 type: object
               memberArns:
-                description: The ARNs of the AppInstanceUsers to add to the channel
-                  as members when it is created. Cannot be combined with ElasticChannelConfiguration.
                 items:
                   maxLength: 1600
                   minLength: 5
@@ -143,22 +121,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               metadata:
-                description: The metadata of the channel.
                 maxLength: 1024
                 minLength: 0
                 type: string
               mode:
-                description: The channel mode. In an UNRESTRICTED channel, members
-                  can add themselves and other members; in a RESTRICTED channel, only
-                  administrators and moderators can add members. An elastic channel
-                  must be RESTRICTED.
                 enum:
                 - UNRESTRICTED
                 - RESTRICTED
                 type: string
               moderatorArns:
-                description: The ARNs of the AppInstanceUsers to add to the channel
-                  as moderators when it is created.
                 items:
                   maxLength: 1600
                   minLength: 5
@@ -171,14 +142,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the channel.
                 maxLength: 256
                 minLength: 1
                 type: string
               privacy:
-                description: The channel's privacy level. A PUBLIC channel is discoverable
-                  by anyone in the AppInstance; a PRIVATE channel is not. Privacy
-                  cannot be changed after creation.
                 enum:
                 - PUBLIC
                 - PRIVATE
@@ -188,16 +155,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags for the channel.
                 items:
                   properties:
                     key:
-                      description: The key in a tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value in a tag.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -252,10 +216,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the channel.
                 type: string
               channelFlowArn:
-                description: The ARN of the channel flow.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -309,25 +271,17 @@ spec:
                   type: object
                 type: array
               createdBy:
-                description: The AppInstanceUser or AppInstanceBot that created the
-                  channel.
                 properties:
                   arn:
-                    description: The ARN in an identity.
                     type: string
                   name:
-                    description: The name in an identity.
                     type: string
                 type: object
               createdTimestamp:
-                description: The time at which the channel was created.
                 type: string
               lastMessageTimestamp:
-                description: The time at which a member sent the last message in the
-                  channel.
                 type: string
               lastUpdatedTimestamp:
-                description: The time at which the channel was last updated.
                 type: string
             type: object
         required:

@@ -52,8 +52,6 @@ spec:
                   maxLength: 131072
                   minLength: 0
                   type: string
-                description: An optional set of non-secret key–value pairs that contains
-                  additional contextual information about the data.
                 type: object
                 x-kubernetes-validations:
                 - message: 'additionalEncryptionContext is create-only (CloudFormation
@@ -61,65 +59,37 @@ spec:
                     made'
                   rule: self == oldSelf
               dataFilter:
-                description: Data filters for the integration. These filters determine
-                  which tables from the source database are sent to the target Amazon
-                  Redshift data warehouse.
                 maxLength: 25600
                 minLength: 1
                 type: string
               description:
-                description: A description of the integration.
                 maxLength: 1000
                 minLength: 1
                 type: string
               integrationName:
-                description: The name of the integration.
                 maxLength: 64
                 minLength: 1
                 type: string
               kmsKeyId:
-                description: The AWS Key Management System (AWS KMS) key identifier
-                  for the key to use to encrypt the integration. If you don't specify
-                  an encryption key, RDS uses a default AWS owned key.
                 type: string
                 x-kubernetes-validations:
                 - message: 'kmsKeyId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceArn:
-                description: The Amazon Resource Name (ARN) of the database to use
-                  as the source for replication.
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourceArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A list of tags. For more information, see [Tagging Amazon
-                  RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html)
-                  in the *Amazon RDS User Guide.*.
                 items:
-                  description: |-
-                    Metadata assigned to an Amazon RDS resource consisting of a key-value pair.
-                     For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html) in the *Amazon Aurora User Guide*.
                   properties:
                     key:
-                      description: 'A key is the required name of the tag. The string
-                        value can be from 1 to 128 Unicode characters in length and
-                        can''t be prefixed with ``aws:`` or ``rds:``. The string can
-                        only contain only the set of Unicode letters, digits, white-space,
-                        ''_'', ''.'', '':'', ''/'', ''='', ''+'', ''-'', ''@'' (Java
-                        regex: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$").'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'A value is the optional value of the tag. The
-                        string value can be from 1 to 256 Unicode characters in length
-                        and can''t be prefixed with ``aws:`` or ``rds:``. The string
-                        can only contain only the set of Unicode letters, digits,
-                        white-space, ''_'', ''.'', '':'', ''/'', ''='', ''+'', ''-'',
-                        ''@'' (Java regex: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$").'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -129,8 +99,6 @@ spec:
                 maxItems: 50
                 type: array
               targetArn:
-                description: The ARN of the Redshift data warehouse to use as the
-                  target for replication.
                 type: string
                 x-kubernetes-validations:
                 - message: 'targetArn is create-only (CloudFormation createOnlyProperties):

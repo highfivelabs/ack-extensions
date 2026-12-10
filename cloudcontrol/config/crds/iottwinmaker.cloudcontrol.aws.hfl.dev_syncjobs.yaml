@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               syncRole:
-                description: The IAM Role that execute SyncJob.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -57,7 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               syncSource:
-                description: The source of the SyncJob.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -70,14 +68,12 @@ spec:
                   maxLength: 256
                   minLength: 1
                   type: string
-                description: A key-value pair to associate with a resource.
                 type: object
                 x-kubernetes-validations:
                 - message: 'tags is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               workspaceId:
-                description: The ID of the workspace.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -120,7 +116,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the SyncJob.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -176,7 +171,6 @@ spec:
               creationDateTime:
                 type: string
               state:
-                description: The state of SyncJob.
                 type: string
               updateDateTime:
                 type: string

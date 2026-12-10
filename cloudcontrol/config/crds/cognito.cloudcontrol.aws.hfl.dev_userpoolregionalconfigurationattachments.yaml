@@ -143,7 +143,6 @@ spec:
                     type: string
                 type: object
               status:
-                description: The status of the replica. Set to ACTIVE or INACTIVE.
                 type: string
               userPoolId:
                 type: string

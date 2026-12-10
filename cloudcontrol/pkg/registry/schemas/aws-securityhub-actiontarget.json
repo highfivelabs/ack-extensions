@@ -1,51 +1,71 @@
 {
-  "typeName" : "AWS::SecurityHub::ActionTarget",
-  "description" : "Creates a custom action target in Security Hub.",
-  "properties" : {
-    "ActionTargetArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the custom action target."
+  "additionalIdentifiers": [
+    [
+      "/properties/Id"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Id"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "securityhub:CreateActionTarget",
+        "securityhub:DescribeActionTargets"
+      ]
     },
-    "Id" : {
-      "type" : "string",
-      "description" : "The ID for the custom action target. Can contain up to 20 alphanumeric characters.",
-      "pattern" : "\\S"
+    "delete": {
+      "permissions": [
+        "securityhub:DeleteActionTarget"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the custom action target. Can contain up to 20 characters.",
-      "pattern" : "\\S"
+    "list": {
+      "permissions": [
+        "securityhub:DescribeActionTargets"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "description" : "The description for the custom action target.",
-      "pattern" : "\\S"
+    "read": {
+      "permissions": [
+        "securityhub:DescribeActionTargets"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "securityhub:UpdateActionTarget"
+      ]
     }
   },
-  "required" : [ "Name", "Description", "Id" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/ActionTargetArn" ],
-  "createOnlyProperties" : [ "/properties/Id" ],
-  "primaryIdentifier" : [ "/properties/ActionTargetArn" ],
-  "additionalIdentifiers" : [ [ "/properties/Id" ] ],
-  "tagging" : {
-    "taggable" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "securityhub:CreateActionTarget", "securityhub:DescribeActionTargets" ]
+  "primaryIdentifier": [
+    "/properties/ActionTargetArn"
+  ],
+  "properties": {
+    "ActionTargetArn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "securityhub:DescribeActionTargets" ]
+    "Description": {
+      "pattern": "\\S",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "securityhub:UpdateActionTarget" ]
+    "Id": {
+      "pattern": "\\S",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "securityhub:DeleteActionTarget" ]
-    },
-    "list" : {
-      "permissions" : [ "securityhub:DescribeActionTargets" ]
+    "Name": {
+      "pattern": "\\S",
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/ActionTargetArn"
+  ],
+  "required": [
+    "Name",
+    "Description",
+    "Id"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::SecurityHub::ActionTarget"
 }

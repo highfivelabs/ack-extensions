@@ -1,934 +1,1110 @@
 {
-  "typeName" : "AWS::QuickSight::Topic",
-  "description" : "Definition of the AWS::QuickSight::Topic Resource Type.",
-  "definitions" : {
-    "AggregationFunctionParameters" : {
-      "type" : "object",
-      "patternProperties" : {
-        ".+" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AwsAccountId",
+    "/properties/FolderArns",
+    "/properties/TopicId",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "AggregationFunctionParameters": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "AuthorSpecifiedAggregation" : {
-      "type" : "string",
-      "enum" : [ "COUNT", "DISTINCT_COUNT", "MIN", "MAX", "MEDIAN", "SUM", "AVERAGE", "STDEV", "STDEVP", "VAR", "VARP", "PERCENTILE" ]
+    "AuthorSpecifiedAggregation": {
+      "enum": [
+        "COUNT",
+        "DISTINCT_COUNT",
+        "MIN",
+        "MAX",
+        "MEDIAN",
+        "SUM",
+        "AVERAGE",
+        "STDEV",
+        "STDEVP",
+        "VAR",
+        "VARP",
+        "PERCENTILE"
+      ],
+      "type": "string"
     },
-    "CategoryFilterFunction" : {
-      "type" : "string",
-      "enum" : [ "EXACT", "CONTAINS" ]
+    "CategoryFilterFunction": {
+      "enum": [
+        "EXACT",
+        "CONTAINS"
+      ],
+      "type": "string"
     },
-    "CategoryFilterType" : {
-      "type" : "string",
-      "enum" : [ "CUSTOM_FILTER", "CUSTOM_FILTER_LIST", "FILTER_LIST" ]
+    "CategoryFilterType": {
+      "enum": [
+        "CUSTOM_FILTER",
+        "CUSTOM_FILTER_LIST",
+        "FILTER_LIST"
+      ],
+      "type": "string"
     },
-    "CellValueSynonym" : {
-      "type" : "object",
-      "properties" : {
-        "CellValue" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+    "CellValueSynonym": {
+      "additionalProperties": false,
+      "properties": {
+        "CellValue": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "Synonyms" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+        "Synonyms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CollectiveConstant" : {
-      "type" : "object",
-      "properties" : {
-        "ValueList" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+    "CollectiveConstant": {
+      "additionalProperties": false,
+      "properties": {
+        "ValueList": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ColumnDataRole" : {
-      "type" : "string",
-      "enum" : [ "DIMENSION", "MEASURE" ]
+    "ColumnDataRole": {
+      "enum": [
+        "DIMENSION",
+        "MEASURE"
+      ],
+      "type": "string"
     },
-    "ColumnOrderingType" : {
-      "type" : "string",
-      "enum" : [ "GREATER_IS_BETTER", "LESSER_IS_BETTER", "SPECIFIED" ]
+    "ColumnOrderingType": {
+      "enum": [
+        "GREATER_IS_BETTER",
+        "LESSER_IS_BETTER",
+        "SPECIFIED"
+      ],
+      "type": "string"
     },
-    "ComparativeOrder" : {
-      "type" : "object",
-      "properties" : {
-        "UseOrdering" : {
-          "$ref" : "#/definitions/ColumnOrderingType"
+    "ComparativeOrder": {
+      "additionalProperties": false,
+      "properties": {
+        "SpecifedOrder": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "SpecifedOrder" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+        "TreatUndefinedSpecifiedValues": {
+          "$ref": "#/definitions/UndefinedSpecifiedValueType"
         },
-        "TreatUndefinedSpecifiedValues" : {
-          "$ref" : "#/definitions/UndefinedSpecifiedValueType"
+        "UseOrdering": {
+          "$ref": "#/definitions/ColumnOrderingType"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ConstantType" : {
-      "type" : "string",
-      "enum" : [ "SINGULAR", "RANGE", "COLLECTIVE" ]
+    "ConstantType": {
+      "enum": [
+        "SINGULAR",
+        "RANGE",
+        "COLLECTIVE"
+      ],
+      "type": "string"
     },
-    "CustomInstructions" : {
-      "type" : "object",
-      "description" : "<p>Instructions that provide additional guidance and context for response generation.</p>",
-      "properties" : {
-        "CustomInstructionsString" : {
-          "type" : "string",
-          "maxLength" : 10000,
-          "minLength" : 0,
-          "description" : "<p>A text field for providing additional guidance or context for response generation.</p>"
+    "CustomInstructions": {
+      "additionalProperties": false,
+      "properties": {
+        "CustomInstructionsString": {
+          "maxLength": 10000,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "CustomInstructionsString" ],
-      "additionalProperties" : false
+      "required": [
+        "CustomInstructionsString"
+      ],
+      "type": "object"
     },
-    "DataAggregation" : {
-      "type" : "object",
-      "properties" : {
-        "DatasetRowDateGranularity" : {
-          "$ref" : "#/definitions/TopicTimeGranularity"
+    "DataAggregation": {
+      "additionalProperties": false,
+      "properties": {
+        "DatasetRowDateGranularity": {
+          "$ref": "#/definitions/TopicTimeGranularity"
         },
-        "DefaultDateColumnName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "DefaultDateColumnName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DatasetMetadata" : {
-      "type" : "object",
-      "properties" : {
-        "DatasetArn" : {
-          "type" : "string"
+    "DatasetMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "CalculatedFields": {
+          "items": {
+            "$ref": "#/definitions/TopicCalculatedField"
+          },
+          "type": "array"
         },
-        "DatasetName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Columns": {
+          "items": {
+            "$ref": "#/definitions/TopicColumn"
+          },
+          "type": "array"
         },
-        "DatasetDescription" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "DataAggregation": {
+          "$ref": "#/definitions/DataAggregation"
         },
-        "DataAggregation" : {
-          "$ref" : "#/definitions/DataAggregation"
+        "DatasetArn": {
+          "type": "string"
         },
-        "Filters" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/TopicFilter"
-          }
+        "DatasetDescription": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "Columns" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/TopicColumn"
-          }
+        "DatasetName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "CalculatedFields" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/TopicCalculatedField"
-          }
+        "Filters": {
+          "items": {
+            "$ref": "#/definitions/TopicFilter"
+          },
+          "type": "array"
         },
-        "NamedEntities" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/TopicNamedEntity"
-          }
+        "NamedEntities": {
+          "items": {
+            "$ref": "#/definitions/TopicNamedEntity"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "DatasetArn" ],
-      "additionalProperties" : false
+      "required": [
+        "DatasetArn"
+      ],
+      "type": "object"
     },
-    "DefaultAggregation" : {
-      "type" : "string",
-      "enum" : [ "SUM", "MAX", "MIN", "COUNT", "DISTINCT_COUNT", "AVERAGE", "MEDIAN", "STDEV", "STDEVP", "VAR", "VARP" ]
+    "DefaultAggregation": {
+      "enum": [
+        "SUM",
+        "MAX",
+        "MIN",
+        "COUNT",
+        "DISTINCT_COUNT",
+        "AVERAGE",
+        "MEDIAN",
+        "STDEV",
+        "STDEVP",
+        "VAR",
+        "VARP"
+      ],
+      "type": "string"
     },
-    "DefaultFormatting" : {
-      "type" : "object",
-      "properties" : {
-        "DisplayFormat" : {
-          "$ref" : "#/definitions/DisplayFormat"
+    "DefaultFormatting": {
+      "additionalProperties": false,
+      "properties": {
+        "DisplayFormat": {
+          "$ref": "#/definitions/DisplayFormat"
         },
-        "DisplayFormatOptions" : {
-          "$ref" : "#/definitions/DisplayFormatOptions"
+        "DisplayFormatOptions": {
+          "$ref": "#/definitions/DisplayFormatOptions"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DisplayFormat" : {
-      "type" : "string",
-      "enum" : [ "AUTO", "PERCENT", "CURRENCY", "NUMBER", "DATE", "STRING" ]
+    "DisplayFormat": {
+      "enum": [
+        "AUTO",
+        "PERCENT",
+        "CURRENCY",
+        "NUMBER",
+        "DATE",
+        "STRING"
+      ],
+      "type": "string"
     },
-    "DisplayFormatOptions" : {
-      "type" : "object",
-      "properties" : {
-        "UseBlankCellFormat" : {
-          "type" : "boolean",
-          "default" : false
+    "DisplayFormatOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "BlankCellFormat": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "BlankCellFormat" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "CurrencySymbol": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "DateFormat" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "DateFormat": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "DecimalSeparator" : {
-          "$ref" : "#/definitions/TopicNumericSeparatorSymbol"
+        "DecimalSeparator": {
+          "$ref": "#/definitions/TopicNumericSeparatorSymbol"
         },
-        "GroupingSeparator" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "FractionDigits": {
+          "default": 0,
+          "type": "number"
         },
-        "UseGrouping" : {
-          "type" : "boolean",
-          "default" : false
+        "GroupingSeparator": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "FractionDigits" : {
-          "type" : "number",
-          "default" : 0
+        "NegativeFormat": {
+          "$ref": "#/definitions/NegativeFormat"
         },
-        "Prefix" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Prefix": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "Suffix" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Suffix": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "UnitScaler" : {
-          "$ref" : "#/definitions/NumberScale"
+        "UnitScaler": {
+          "$ref": "#/definitions/NumberScale"
         },
-        "NegativeFormat" : {
-          "$ref" : "#/definitions/NegativeFormat"
+        "UseBlankCellFormat": {
+          "default": false,
+          "type": "boolean"
         },
-        "CurrencySymbol" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "UseGrouping": {
+          "default": false,
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "FilterClass" : {
-      "type" : "string",
-      "enum" : [ "ENFORCED_VALUE_FILTER", "CONDITIONAL_VALUE_FILTER", "NAMED_VALUE_FILTER", "DASHBOARD_DEFAULT_FILTER" ]
+    "FilterClass": {
+      "enum": [
+        "ENFORCED_VALUE_FILTER",
+        "CONDITIONAL_VALUE_FILTER",
+        "NAMED_VALUE_FILTER",
+        "DASHBOARD_DEFAULT_FILTER"
+      ],
+      "type": "string"
     },
-    "NamedEntityAggType" : {
-      "type" : "string",
-      "enum" : [ "SUM", "MIN", "MAX", "COUNT", "AVERAGE", "DISTINCT_COUNT", "STDEV", "STDEVP", "VAR", "VARP", "PERCENTILE", "MEDIAN", "CUSTOM" ]
+    "NamedEntityAggType": {
+      "enum": [
+        "SUM",
+        "MIN",
+        "MAX",
+        "COUNT",
+        "AVERAGE",
+        "DISTINCT_COUNT",
+        "STDEV",
+        "STDEVP",
+        "VAR",
+        "VARP",
+        "PERCENTILE",
+        "MEDIAN",
+        "CUSTOM"
+      ],
+      "type": "string"
     },
-    "NamedEntityDefinition" : {
-      "type" : "object",
-      "properties" : {
-        "FieldName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+    "NamedEntityDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "FieldName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "PropertyName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Metric": {
+          "$ref": "#/definitions/NamedEntityDefinitionMetric"
         },
-        "PropertyRole" : {
-          "$ref" : "#/definitions/PropertyRole"
+        "PropertyName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "PropertyUsage" : {
-          "$ref" : "#/definitions/PropertyUsage"
+        "PropertyRole": {
+          "$ref": "#/definitions/PropertyRole"
         },
-        "Metric" : {
-          "$ref" : "#/definitions/NamedEntityDefinitionMetric"
+        "PropertyUsage": {
+          "$ref": "#/definitions/PropertyUsage"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "NamedEntityDefinitionMetric" : {
-      "type" : "object",
-      "properties" : {
-        "Aggregation" : {
-          "$ref" : "#/definitions/NamedEntityAggType"
+    "NamedEntityDefinitionMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "Aggregation": {
+          "$ref": "#/definitions/NamedEntityAggType"
         },
-        "AggregationFunctionParameters" : {
-          "$ref" : "#/definitions/AggregationFunctionParameters"
+        "AggregationFunctionParameters": {
+          "$ref": "#/definitions/AggregationFunctionParameters"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "NamedFilterAggType" : {
-      "type" : "string",
-      "enum" : [ "NO_AGGREGATION", "SUM", "AVERAGE", "COUNT", "DISTINCT_COUNT", "MAX", "MEDIAN", "MIN", "STDEV", "STDEVP", "VAR", "VARP" ]
+    "NamedFilterAggType": {
+      "enum": [
+        "NO_AGGREGATION",
+        "SUM",
+        "AVERAGE",
+        "COUNT",
+        "DISTINCT_COUNT",
+        "MAX",
+        "MEDIAN",
+        "MIN",
+        "STDEV",
+        "STDEVP",
+        "VAR",
+        "VARP"
+      ],
+      "type": "string"
     },
-    "NamedFilterType" : {
-      "type" : "string",
-      "enum" : [ "CATEGORY_FILTER", "NUMERIC_EQUALITY_FILTER", "NUMERIC_RANGE_FILTER", "DATE_RANGE_FILTER", "RELATIVE_DATE_FILTER", "NULL_FILTER" ]
+    "NamedFilterType": {
+      "enum": [
+        "CATEGORY_FILTER",
+        "NUMERIC_EQUALITY_FILTER",
+        "NUMERIC_RANGE_FILTER",
+        "DATE_RANGE_FILTER",
+        "RELATIVE_DATE_FILTER",
+        "NULL_FILTER"
+      ],
+      "type": "string"
     },
-    "NegativeFormat" : {
-      "type" : "object",
-      "properties" : {
-        "Prefix" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+    "NegativeFormat": {
+      "additionalProperties": false,
+      "properties": {
+        "Prefix": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "Suffix" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Suffix": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "NumberScale" : {
-      "type" : "string",
-      "enum" : [ "NONE", "AUTO", "THOUSANDS", "MILLIONS", "BILLIONS", "TRILLIONS", "LAKHS", "CRORES" ]
+    "NumberScale": {
+      "enum": [
+        "NONE",
+        "AUTO",
+        "THOUSANDS",
+        "MILLIONS",
+        "BILLIONS",
+        "TRILLIONS",
+        "LAKHS",
+        "CRORES"
+      ],
+      "type": "string"
     },
-    "PropertyRole" : {
-      "type" : "string",
-      "enum" : [ "PRIMARY", "ID" ]
+    "PropertyRole": {
+      "enum": [
+        "PRIMARY",
+        "ID"
+      ],
+      "type": "string"
     },
-    "PropertyUsage" : {
-      "type" : "string",
-      "enum" : [ "INHERIT", "DIMENSION", "MEASURE" ]
+    "PropertyUsage": {
+      "enum": [
+        "INHERIT",
+        "DIMENSION",
+        "MEASURE"
+      ],
+      "type": "string"
     },
-    "RangeConstant" : {
-      "type" : "object",
-      "properties" : {
-        "Minimum" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+    "RangeConstant": {
+      "additionalProperties": false,
+      "properties": {
+        "Maximum": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "Maximum" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Minimum": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SemanticEntityType" : {
-      "type" : "object",
-      "properties" : {
-        "TypeName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+    "SemanticEntityType": {
+      "additionalProperties": false,
+      "properties": {
+        "SubTypeName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "SubTypeName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "TypeName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "TypeParameters" : {
-          "$ref" : "#/definitions/TypeParameters"
+        "TypeParameters": {
+          "$ref": "#/definitions/TypeParameters"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SemanticType" : {
-      "type" : "object",
-      "properties" : {
-        "TypeName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+    "SemanticType": {
+      "additionalProperties": false,
+      "properties": {
+        "FalseyCellValue": {
+          "type": "string"
         },
-        "SubTypeName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "FalseyCellValueSynonyms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "TypeParameters" : {
-          "$ref" : "#/definitions/TypeParameters"
+        "SubTypeName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "TruthyCellValue" : {
-          "type" : "string"
+        "TruthyCellValue": {
+          "type": "string"
         },
-        "TruthyCellValueSynonyms" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+        "TruthyCellValueSynonyms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "FalseyCellValue" : {
-          "type" : "string"
+        "TypeName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "FalseyCellValueSynonyms" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+        "TypeParameters": {
+          "$ref": "#/definitions/TypeParameters"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "description" : "<p>The key or keys of the key-value pairs for the resource tag or tags assigned to the\n            resource.</p>",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1,
-          "description" : "<p>Tag key.</p>"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1,
-          "description" : "<p>Tag value.</p>"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "TopicCalculatedField" : {
-      "type" : "object",
-      "properties" : {
-        "CalculatedFieldName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+    "TopicCalculatedField": {
+      "additionalProperties": false,
+      "properties": {
+        "Aggregation": {
+          "$ref": "#/definitions/DefaultAggregation"
         },
-        "CalculatedFieldDescription" : {
-          "type" : "string",
-          "maxLength" : 500,
-          "minLength" : 0
+        "AllowedAggregations": {
+          "items": {
+            "$ref": "#/definitions/AuthorSpecifiedAggregation"
+          },
+          "type": "array"
         },
-        "Expression" : {
-          "type" : "string",
-          "maxLength" : 4096,
-          "minLength" : 1
+        "CalculatedFieldDescription": {
+          "maxLength": 500,
+          "minLength": 0,
+          "type": "string"
         },
-        "CalculatedFieldSynonyms" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 256,
-            "minLength" : 0
-          }
+        "CalculatedFieldName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "IsIncludedInTopic" : {
-          "type" : "boolean",
-          "default" : false
+        "CalculatedFieldSynonyms": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          },
+          "type": "array"
         },
-        "DisableIndexing" : {
-          "type" : "boolean"
+        "CellValueSynonyms": {
+          "items": {
+            "$ref": "#/definitions/CellValueSynonym"
+          },
+          "type": "array"
         },
-        "ColumnDataRole" : {
-          "$ref" : "#/definitions/ColumnDataRole"
+        "ColumnDataRole": {
+          "$ref": "#/definitions/ColumnDataRole"
         },
-        "TimeGranularity" : {
-          "$ref" : "#/definitions/TopicTimeGranularity"
+        "ComparativeOrder": {
+          "$ref": "#/definitions/ComparativeOrder"
         },
-        "DefaultFormatting" : {
-          "$ref" : "#/definitions/DefaultFormatting"
+        "DefaultFormatting": {
+          "$ref": "#/definitions/DefaultFormatting"
         },
-        "Aggregation" : {
-          "$ref" : "#/definitions/DefaultAggregation"
+        "DisableIndexing": {
+          "type": "boolean"
         },
-        "ComparativeOrder" : {
-          "$ref" : "#/definitions/ComparativeOrder"
+        "Expression": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
         },
-        "SemanticType" : {
-          "$ref" : "#/definitions/SemanticType"
+        "IsIncludedInTopic": {
+          "default": false,
+          "type": "boolean"
         },
-        "AllowedAggregations" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/AuthorSpecifiedAggregation"
-          }
+        "NeverAggregateInFilter": {
+          "default": false,
+          "type": "boolean"
         },
-        "NotAllowedAggregations" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/AuthorSpecifiedAggregation"
-          }
+        "NonAdditive": {
+          "default": false,
+          "type": "boolean"
         },
-        "NeverAggregateInFilter" : {
-          "type" : "boolean",
-          "default" : false
+        "NotAllowedAggregations": {
+          "items": {
+            "$ref": "#/definitions/AuthorSpecifiedAggregation"
+          },
+          "type": "array"
         },
-        "CellValueSynonyms" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/CellValueSynonym"
-          }
+        "SemanticType": {
+          "$ref": "#/definitions/SemanticType"
         },
-        "NonAdditive" : {
-          "type" : "boolean",
-          "default" : false
+        "TimeGranularity": {
+          "$ref": "#/definitions/TopicTimeGranularity"
         }
       },
-      "required" : [ "CalculatedFieldName", "Expression" ],
-      "additionalProperties" : false
+      "required": [
+        "CalculatedFieldName",
+        "Expression"
+      ],
+      "type": "object"
     },
-    "TopicCategoryFilter" : {
-      "type" : "object",
-      "properties" : {
-        "CategoryFilterFunction" : {
-          "$ref" : "#/definitions/CategoryFilterFunction"
+    "TopicCategoryFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "CategoryFilterFunction": {
+          "$ref": "#/definitions/CategoryFilterFunction"
         },
-        "CategoryFilterType" : {
-          "$ref" : "#/definitions/CategoryFilterType"
+        "CategoryFilterType": {
+          "$ref": "#/definitions/CategoryFilterType"
         },
-        "Constant" : {
-          "$ref" : "#/definitions/TopicCategoryFilterConstant"
+        "Constant": {
+          "$ref": "#/definitions/TopicCategoryFilterConstant"
         },
-        "Inverse" : {
-          "type" : "boolean",
-          "default" : false
+        "Inverse": {
+          "default": false,
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TopicCategoryFilterConstant" : {
-      "type" : "object",
-      "properties" : {
-        "ConstantType" : {
-          "$ref" : "#/definitions/ConstantType"
+    "TopicCategoryFilterConstant": {
+      "additionalProperties": false,
+      "properties": {
+        "CollectiveConstant": {
+          "$ref": "#/definitions/CollectiveConstant"
         },
-        "SingularConstant" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "ConstantType": {
+          "$ref": "#/definitions/ConstantType"
         },
-        "CollectiveConstant" : {
-          "$ref" : "#/definitions/CollectiveConstant"
+        "SingularConstant": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TopicColumn" : {
-      "type" : "object",
-      "properties" : {
-        "ColumnName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+    "TopicColumn": {
+      "additionalProperties": false,
+      "properties": {
+        "Aggregation": {
+          "$ref": "#/definitions/DefaultAggregation"
         },
-        "ColumnFriendlyName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "AllowedAggregations": {
+          "items": {
+            "$ref": "#/definitions/AuthorSpecifiedAggregation"
+          },
+          "type": "array"
         },
-        "ColumnDescription" : {
-          "type" : "string",
-          "maxLength" : 500,
-          "minLength" : 0
+        "CellValueSynonyms": {
+          "items": {
+            "$ref": "#/definitions/CellValueSynonym"
+          },
+          "type": "array"
         },
-        "ColumnSynonyms" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 256,
-            "minLength" : 0
-          }
+        "ColumnDataRole": {
+          "$ref": "#/definitions/ColumnDataRole"
         },
-        "ColumnDataRole" : {
-          "$ref" : "#/definitions/ColumnDataRole"
+        "ColumnDescription": {
+          "maxLength": 500,
+          "minLength": 0,
+          "type": "string"
         },
-        "Aggregation" : {
-          "$ref" : "#/definitions/DefaultAggregation"
+        "ColumnFriendlyName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "IsIncludedInTopic" : {
-          "type" : "boolean",
-          "default" : false
+        "ColumnName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "DisableIndexing" : {
-          "type" : "boolean"
+        "ColumnSynonyms": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          },
+          "type": "array"
         },
-        "ComparativeOrder" : {
-          "$ref" : "#/definitions/ComparativeOrder"
+        "ComparativeOrder": {
+          "$ref": "#/definitions/ComparativeOrder"
         },
-        "SemanticType" : {
-          "$ref" : "#/definitions/SemanticType"
+        "DefaultFormatting": {
+          "$ref": "#/definitions/DefaultFormatting"
         },
-        "TimeGranularity" : {
-          "$ref" : "#/definitions/TopicTimeGranularity"
+        "DisableIndexing": {
+          "type": "boolean"
         },
-        "AllowedAggregations" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/AuthorSpecifiedAggregation"
-          }
+        "IsIncludedInTopic": {
+          "default": false,
+          "type": "boolean"
         },
-        "NotAllowedAggregations" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/AuthorSpecifiedAggregation"
-          }
+        "NeverAggregateInFilter": {
+          "default": false,
+          "type": "boolean"
         },
-        "DefaultFormatting" : {
-          "$ref" : "#/definitions/DefaultFormatting"
+        "NonAdditive": {
+          "default": false,
+          "type": "boolean"
         },
-        "NeverAggregateInFilter" : {
-          "type" : "boolean",
-          "default" : false
+        "NotAllowedAggregations": {
+          "items": {
+            "$ref": "#/definitions/AuthorSpecifiedAggregation"
+          },
+          "type": "array"
         },
-        "CellValueSynonyms" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/CellValueSynonym"
-          }
+        "SemanticType": {
+          "$ref": "#/definitions/SemanticType"
         },
-        "NonAdditive" : {
-          "type" : "boolean",
-          "default" : false
+        "TimeGranularity": {
+          "$ref": "#/definitions/TopicTimeGranularity"
         }
       },
-      "required" : [ "ColumnName" ],
-      "additionalProperties" : false
+      "required": [
+        "ColumnName"
+      ],
+      "type": "object"
     },
-    "TopicConfigOptions" : {
-      "type" : "object",
-      "properties" : {
-        "QBusinessInsightsEnabled" : {
-          "type" : "boolean"
+    "TopicConfigOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "QBusinessInsightsEnabled": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TopicDateRangeFilter" : {
-      "type" : "object",
-      "properties" : {
-        "Inclusive" : {
-          "type" : "boolean",
-          "default" : false
+    "TopicDateRangeFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "Constant": {
+          "$ref": "#/definitions/TopicRangeFilterConstant"
         },
-        "Constant" : {
-          "$ref" : "#/definitions/TopicRangeFilterConstant"
+        "Inclusive": {
+          "default": false,
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TopicDetails" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1
+    "TopicDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "ConfigOptions": {
+          "$ref": "#/definitions/TopicConfigOptions"
         },
-        "Description" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "DataSets": {
+          "items": {
+            "$ref": "#/definitions/DatasetMetadata"
+          },
+          "type": "array"
         },
-        "UserExperienceVersion" : {
-          "$ref" : "#/definitions/TopicUserExperienceVersion"
+        "Description": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "DataSets" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/DatasetMetadata"
-          }
+        "Name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "ConfigOptions" : {
-          "$ref" : "#/definitions/TopicConfigOptions"
+        "UserExperienceVersion": {
+          "$ref": "#/definitions/TopicUserExperienceVersion"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TopicFilter" : {
-      "type" : "object",
-      "properties" : {
-        "FilterDescription" : {
-          "type" : "string",
-          "maxLength" : 500,
-          "minLength" : 0
+    "TopicFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "CategoryFilter": {
+          "$ref": "#/definitions/TopicCategoryFilter"
         },
-        "FilterClass" : {
-          "$ref" : "#/definitions/FilterClass"
+        "DateRangeFilter": {
+          "$ref": "#/definitions/TopicDateRangeFilter"
         },
-        "FilterName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "FilterClass": {
+          "$ref": "#/definitions/FilterClass"
         },
-        "FilterSynonyms" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 256,
-            "minLength" : 0
-          }
+        "FilterDescription": {
+          "maxLength": 500,
+          "minLength": 0,
+          "type": "string"
         },
-        "OperandFieldName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "FilterName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "FilterType" : {
-          "$ref" : "#/definitions/NamedFilterType"
+        "FilterSynonyms": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          },
+          "type": "array"
         },
-        "CategoryFilter" : {
-          "$ref" : "#/definitions/TopicCategoryFilter"
+        "FilterType": {
+          "$ref": "#/definitions/NamedFilterType"
         },
-        "NumericEqualityFilter" : {
-          "$ref" : "#/definitions/TopicNumericEqualityFilter"
+        "NumericEqualityFilter": {
+          "$ref": "#/definitions/TopicNumericEqualityFilter"
         },
-        "NumericRangeFilter" : {
-          "$ref" : "#/definitions/TopicNumericRangeFilter"
+        "NumericRangeFilter": {
+          "$ref": "#/definitions/TopicNumericRangeFilter"
         },
-        "DateRangeFilter" : {
-          "$ref" : "#/definitions/TopicDateRangeFilter"
+        "OperandFieldName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "RelativeDateFilter" : {
-          "$ref" : "#/definitions/TopicRelativeDateFilter"
+        "RelativeDateFilter": {
+          "$ref": "#/definitions/TopicRelativeDateFilter"
         }
       },
-      "required" : [ "FilterName", "OperandFieldName" ],
-      "additionalProperties" : false
+      "required": [
+        "FilterName",
+        "OperandFieldName"
+      ],
+      "type": "object"
     },
-    "TopicNamedEntity" : {
-      "type" : "object",
-      "properties" : {
-        "EntityName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+    "TopicNamedEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "Definition": {
+          "items": {
+            "$ref": "#/definitions/NamedEntityDefinition"
+          },
+          "type": "array"
         },
-        "EntityDescription" : {
-          "type" : "string",
-          "maxLength" : 500,
-          "minLength" : 0
+        "EntityDescription": {
+          "maxLength": 500,
+          "minLength": 0,
+          "type": "string"
         },
-        "EntitySynonyms" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 256,
-            "minLength" : 0
-          }
+        "EntityName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "SemanticEntityType" : {
-          "$ref" : "#/definitions/SemanticEntityType"
+        "EntitySynonyms": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          },
+          "type": "array"
         },
-        "Definition" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/NamedEntityDefinition"
-          }
+        "SemanticEntityType": {
+          "$ref": "#/definitions/SemanticEntityType"
         }
       },
-      "required" : [ "EntityName" ],
-      "additionalProperties" : false
+      "required": [
+        "EntityName"
+      ],
+      "type": "object"
     },
-    "TopicNumericEqualityFilter" : {
-      "type" : "object",
-      "properties" : {
-        "Constant" : {
-          "$ref" : "#/definitions/TopicSingularFilterConstant"
+    "TopicNumericEqualityFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "Aggregation": {
+          "$ref": "#/definitions/NamedFilterAggType"
         },
-        "Aggregation" : {
-          "$ref" : "#/definitions/NamedFilterAggType"
+        "Constant": {
+          "$ref": "#/definitions/TopicSingularFilterConstant"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TopicNumericRangeFilter" : {
-      "type" : "object",
-      "properties" : {
-        "Inclusive" : {
-          "type" : "boolean",
-          "default" : false
+    "TopicNumericRangeFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "Aggregation": {
+          "$ref": "#/definitions/NamedFilterAggType"
         },
-        "Constant" : {
-          "$ref" : "#/definitions/TopicRangeFilterConstant"
+        "Constant": {
+          "$ref": "#/definitions/TopicRangeFilterConstant"
         },
-        "Aggregation" : {
-          "$ref" : "#/definitions/NamedFilterAggType"
+        "Inclusive": {
+          "default": false,
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TopicNumericSeparatorSymbol" : {
-      "type" : "string",
-      "enum" : [ "COMMA", "DOT" ]
+    "TopicNumericSeparatorSymbol": {
+      "enum": [
+        "COMMA",
+        "DOT"
+      ],
+      "type": "string"
     },
-    "TopicRangeFilterConstant" : {
-      "type" : "object",
-      "properties" : {
-        "ConstantType" : {
-          "$ref" : "#/definitions/ConstantType"
+    "TopicRangeFilterConstant": {
+      "additionalProperties": false,
+      "properties": {
+        "ConstantType": {
+          "$ref": "#/definitions/ConstantType"
         },
-        "RangeConstant" : {
-          "$ref" : "#/definitions/RangeConstant"
+        "RangeConstant": {
+          "$ref": "#/definitions/RangeConstant"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TopicRelativeDateFilter" : {
-      "type" : "object",
-      "properties" : {
-        "TimeGranularity" : {
-          "$ref" : "#/definitions/TopicTimeGranularity"
+    "TopicRelativeDateFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "Constant": {
+          "$ref": "#/definitions/TopicSingularFilterConstant"
         },
-        "RelativeDateFilterFunction" : {
-          "$ref" : "#/definitions/TopicRelativeDateFilterFunction"
+        "RelativeDateFilterFunction": {
+          "$ref": "#/definitions/TopicRelativeDateFilterFunction"
         },
-        "Constant" : {
-          "$ref" : "#/definitions/TopicSingularFilterConstant"
+        "TimeGranularity": {
+          "$ref": "#/definitions/TopicTimeGranularity"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TopicRelativeDateFilterFunction" : {
-      "type" : "string",
-      "enum" : [ "PREVIOUS", "THIS", "LAST", "NEXT", "NOW" ]
+    "TopicRelativeDateFilterFunction": {
+      "enum": [
+        "PREVIOUS",
+        "THIS",
+        "LAST",
+        "NEXT",
+        "NOW"
+      ],
+      "type": "string"
     },
-    "TopicSingularFilterConstant" : {
-      "type" : "object",
-      "properties" : {
-        "ConstantType" : {
-          "$ref" : "#/definitions/ConstantType"
+    "TopicSingularFilterConstant": {
+      "additionalProperties": false,
+      "properties": {
+        "ConstantType": {
+          "$ref": "#/definitions/ConstantType"
         },
-        "SingularConstant" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "SingularConstant": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TopicTimeGranularity" : {
-      "type" : "string",
-      "enum" : [ "SECOND", "MINUTE", "HOUR", "DAY", "WEEK", "MONTH", "QUARTER", "YEAR" ]
+    "TopicTimeGranularity": {
+      "enum": [
+        "SECOND",
+        "MINUTE",
+        "HOUR",
+        "DAY",
+        "WEEK",
+        "MONTH",
+        "QUARTER",
+        "YEAR"
+      ],
+      "type": "string"
     },
-    "TopicUserExperienceVersion" : {
-      "type" : "string",
-      "enum" : [ "LEGACY", "NEW_READER_EXPERIENCE" ]
+    "TopicUserExperienceVersion": {
+      "enum": [
+        "LEGACY",
+        "NEW_READER_EXPERIENCE"
+      ],
+      "type": "string"
     },
-    "TypeParameters" : {
-      "type" : "object",
-      "patternProperties" : {
-        ".+" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+    "TypeParameters": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "UndefinedSpecifiedValueType" : {
-      "type" : "string",
-      "enum" : [ "LEAST", "MOST" ]
+    "UndefinedSpecifiedValueType": {
+      "enum": [
+        "LEAST",
+        "MOST"
+      ],
+      "type": "string"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "quicksight:CreateTopic",
+        "quicksight:PassDataSet",
+        "quicksight:DescribeTopicRefresh",
+        "quicksight:CreateFolderMembership",
+        "quicksight:ListFoldersForResource",
+        "quicksight:TagResource"
+      ]
     },
-    "AwsAccountId" : {
-      "type" : "string",
-      "maxLength" : 12,
-      "minLength" : 12,
-      "pattern" : "^[0-9]{12}$"
+    "delete": {
+      "permissions": [
+        "quicksight:DeleteTopic"
+      ]
     },
-    "ConfigOptions" : {
-      "$ref" : "#/definitions/TopicConfigOptions"
+    "list": {
+      "permissions": [
+        "quicksight:ListTopics"
+      ]
     },
-    "CustomInstructions" : {
-      "$ref" : "#/definitions/CustomInstructions"
+    "read": {
+      "permissions": [
+        "quicksight:DescribeTopic",
+        "quicksight:ListTagsForResource"
+      ]
     },
-    "DataSets" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/DatasetMetadata"
-      }
-    },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 0
-    },
-    "FolderArns" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string"
-      },
-      "maxItems" : 20,
-      "minItems" : 0
-    },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 128,
-      "minLength" : 1
-    },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "maxItems" : 200,
-      "minItems" : 1
-    },
-    "TopicId" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 0,
-      "pattern" : "^[A-Za-z0-9-_.\\\\+]*$"
-    },
-    "UserExperienceVersion" : {
-      "$ref" : "#/definitions/TopicUserExperienceVersion"
+    "update": {
+      "permissions": [
+        "quicksight:UpdateTopic",
+        "quicksight:PassDataSet",
+        "quicksight:DescribeTopicRefresh",
+        "quicksight:CreateFolderMembership",
+        "quicksight:DeleteFolderMembership",
+        "quicksight:ListFoldersForResource"
+      ]
     }
   },
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "writeOnlyProperties" : [ "/properties/FolderArns" ],
-  "createOnlyProperties" : [ "/properties/AwsAccountId", "/properties/FolderArns", "/properties/TopicId", "/properties/Tags" ],
-  "primaryIdentifier" : [ "/properties/AwsAccountId", "/properties/TopicId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "quicksight:CreateTopic", "quicksight:PassDataSet", "quicksight:DescribeTopicRefresh", "quicksight:CreateFolderMembership", "quicksight:ListFoldersForResource", "quicksight:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/AwsAccountId",
+    "/properties/TopicId"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "quicksight:DescribeTopic", "quicksight:ListTagsForResource" ]
+    "AwsAccountId": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "^[0-9]{12}$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "quicksight:UpdateTopic", "quicksight:PassDataSet", "quicksight:DescribeTopicRefresh", "quicksight:CreateFolderMembership", "quicksight:DeleteFolderMembership", "quicksight:ListFoldersForResource" ]
+    "ConfigOptions": {
+      "$ref": "#/definitions/TopicConfigOptions"
     },
-    "delete" : {
-      "permissions" : [ "quicksight:DeleteTopic" ]
+    "CustomInstructions": {
+      "$ref": "#/definitions/CustomInstructions"
     },
-    "list" : {
-      "permissions" : [ "quicksight:ListTopics" ]
+    "DataSets": {
+      "items": {
+        "$ref": "#/definitions/DatasetMetadata"
+      },
+      "type": "array"
+    },
+    "Description": {
+      "maxLength": 256,
+      "minLength": 0,
+      "type": "string"
+    },
+    "FolderArns": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 0,
+      "type": "array"
+    },
+    "Name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "type": "array"
+    },
+    "TopicId": {
+      "maxLength": 256,
+      "minLength": 0,
+      "pattern": "^[A-Za-z0-9-_.\\\\+]*$",
+      "type": "string"
+    },
+    "UserExperienceVersion": {
+      "$ref": "#/definitions/TopicUserExperienceVersion"
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "quicksight:TagResource", "quicksight:ListTagsForResource" ]
-  }
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "quicksight:TagResource",
+      "quicksight:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
+  },
+  "typeName": "AWS::QuickSight::Topic",
+  "writeOnlyProperties": [
+    "/properties/FolderArns"
+  ]
 }

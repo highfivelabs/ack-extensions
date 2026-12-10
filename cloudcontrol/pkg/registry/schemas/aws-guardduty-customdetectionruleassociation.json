@@ -1,104 +1,139 @@
 {
-  "typeName" : "AWS::GuardDuty::CustomDetectionRuleAssociation",
-  "description" : "Resource Type definition for AWS::GuardDuty::CustomDetectionRuleAssociation. Associates a GuardDuty custom detection rule with the caller's account, enabling the rule in either LIVE or DRY_RUN mode.",
-  "sourceUrl" : "https://docs.aws.amazon.com/guardduty/",
-  "properties" : {
-    "RuleId" : {
-      "type" : "string",
-      "description" : "The catalog identifier of the custom detection rule to associate.",
-      "minLength" : 1,
-      "maxLength" : 100,
-      "pattern" : "^[a-z0-9]+(-[a-z0-9]+)*$"
-    },
-    "Mode" : {
-      "type" : "string",
-      "description" : "Whether the rule runs in LIVE mode (generates findings) or DRY_RUN mode (evaluates without generating findings).",
-      "enum" : [ "LIVE", "DRY_RUN" ]
-    },
-    "AssociationId" : {
-      "type" : "string",
-      "description" : "The service-generated unique identifier of the association.",
-      "pattern" : "^[a-zA-Z0-9_-]{1,64}$"
-    },
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the association.",
-      "minLength" : 1,
-      "maxLength" : 1024,
-      "pattern" : "^arn:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[0-9]*:.+$"
-    },
-    "AccountId" : {
-      "type" : "string",
-      "description" : "The AWS account ID the association applies to.",
-      "minLength" : 12,
-      "maxLength" : 12
-    },
-    "CreatedAt" : {
-      "type" : "string",
-      "description" : "The time the association was created."
-    },
-    "UpdatedAt" : {
-      "type" : "string",
-      "description" : "The time the association was last updated."
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "The tags applied to the association.",
-      "insertionOrder" : false,
-      "uniqueItems" : true,
-      "items" : {
-        "$ref" : "#/definitions/TagItem"
-      }
-    }
-  },
-  "definitions" : {
-    "TagItem" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalIdentifiers": [
+    [
+      "/properties/Arn"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/RuleId"
+  ],
+  "definitions": {
+    "TagItem": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ]
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "RuleId", "Mode" ],
-  "readOnlyProperties" : [ "/properties/AssociationId", "/properties/Arn", "/properties/AccountId", "/properties/CreatedAt", "/properties/UpdatedAt" ],
-  "createOnlyProperties" : [ "/properties/RuleId" ],
-  "primaryIdentifier" : [ "/properties/RuleId", "/properties/AssociationId" ],
-  "additionalIdentifiers" : [ [ "/properties/Arn" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "guardduty:GetCustomDetectionRuleAssociation", "guardduty:TagResource", "guardduty:UntagResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "guardduty:CreateCustomDetectionRuleAssociation", "guardduty:GetCustomDetectionRuleAssociation", "guardduty:TagResource" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "guardduty:CreateCustomDetectionRuleAssociation",
+        "guardduty:GetCustomDetectionRuleAssociation",
+        "guardduty:TagResource"
+      ]
     },
-    "read" : {
-      "permissions" : [ "guardduty:GetCustomDetectionRuleAssociation" ]
+    "delete": {
+      "permissions": [
+        "guardduty:DeleteCustomDetectionRuleAssociation",
+        "guardduty:GetCustomDetectionRuleAssociation"
+      ]
     },
-    "update" : {
-      "permissions" : [ "guardduty:UpdateCustomDetectionRuleAssociation", "guardduty:GetCustomDetectionRuleAssociation", "guardduty:TagResource", "guardduty:UntagResource" ]
+    "list": {
+      "permissions": [
+        "guardduty:ListCustomDetectionRuleAssociations"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "guardduty:DeleteCustomDetectionRuleAssociation", "guardduty:GetCustomDetectionRuleAssociation" ]
+    "read": {
+      "permissions": [
+        "guardduty:GetCustomDetectionRuleAssociation"
+      ]
     },
-    "list" : {
-      "permissions" : [ "guardduty:ListCustomDetectionRuleAssociations" ]
+    "update": {
+      "permissions": [
+        "guardduty:UpdateCustomDetectionRuleAssociation",
+        "guardduty:GetCustomDetectionRuleAssociation",
+        "guardduty:TagResource",
+        "guardduty:UntagResource"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/RuleId",
+    "/properties/AssociationId"
+  ],
+  "properties": {
+    "AccountId": {
+      "maxLength": 12,
+      "minLength": 12,
+      "type": "string"
+    },
+    "Arn": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "pattern": "^arn:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[0-9]*:.+$",
+      "type": "string"
+    },
+    "AssociationId": {
+      "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+      "type": "string"
+    },
+    "CreatedAt": {
+      "type": "string"
+    },
+    "Mode": {
+      "enum": [
+        "LIVE",
+        "DRY_RUN"
+      ],
+      "type": "string"
+    },
+    "RuleId": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/TagItem"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "UpdatedAt": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/AssociationId",
+    "/properties/Arn",
+    "/properties/AccountId",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "RuleId",
+    "Mode"
+  ],
+  "sourceUrl": "https://docs.aws.amazon.com/guardduty/",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "guardduty:GetCustomDetectionRuleAssociation",
+      "guardduty:TagResource",
+      "guardduty:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::GuardDuty::CustomDetectionRuleAssociation"
 }

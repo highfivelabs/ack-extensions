@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               logLevel:
-                description: 'The log level for a specific target. Valid values are:
-                  ERROR, WARN, INFO, DEBUG, or DISABLED.'
                 enum:
                 - ERROR
                 - WARN
@@ -59,7 +57,6 @@ spec:
                 - DISABLED
                 type: string
               targetName:
-                description: The target name.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -68,8 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               targetType:
-                description: The target type. Value must be THING_GROUP, CLIENT_ID,
-                  SOURCE_IP, PRINCIPAL_ID, or EVENT_TYPE.
                 enum:
                 - THING_GROUP
                 - CLIENT_ID
@@ -161,9 +156,6 @@ spec:
                   type: object
                 type: array
               targetId:
-                description: Unique Id for a Target (TargetType:TargetName), this
-                  will be internally built to serve as primary identifier for a log
-                  target.
                 type: string
             type: object
         required:

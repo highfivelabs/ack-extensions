@@ -49,12 +49,10 @@ spec:
           spec:
             properties:
               description:
-                description: The review template description.
                 maxLength: 250
                 minLength: 3
                 type: string
               lenses:
-                description: The lenses applied to the review template.
                 items:
                   maxLength: 128
                   minLength: 1
@@ -65,12 +63,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               notes:
-                description: The notes associated with the review template.
                 maxLength: 2084
                 minLength: 0
                 type: string
               tags:
-                description: The tags assigned to the review template.
                 items:
                   properties:
                     key:
@@ -87,7 +83,6 @@ spec:
                   type: object
                 type: array
               templateName:
-                description: The name of the review template.
                 maxLength: 100
                 minLength: 3
                 type: string
@@ -168,16 +163,12 @@ spec:
                   type: object
                 type: array
               owner:
-                description: The owner of the review template.
                 type: string
               templateArn:
-                description: The review template ARN.
                 type: string
               updateStatus:
-                description: The latest status of the review template.
                 type: string
               updatedAt:
-                description: The date and time the review template was last updated.
                 type: string
             type: object
         required:

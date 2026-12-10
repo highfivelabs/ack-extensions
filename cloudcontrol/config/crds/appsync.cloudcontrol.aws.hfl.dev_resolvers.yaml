@@ -48,149 +48,83 @@ spec:
           spec:
             properties:
               apiId:
-                description: The APSYlong GraphQL API to which you want to attach
-                  this resolver.
                 type: string
                 x-kubernetes-validations:
                 - message: 'apiId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               cachingConfig:
-                description: The caching configuration for a resolver that has caching
-                  activated.
                 properties:
                   cachingKeys:
-                    description: |-
-                      The caching keys for a resolver that has caching activated.
-                       Valid values are entries from the ``$context.arguments``, ``$context.source``, and ``$context.identity`` maps.
                     items:
                       type: string
                     type: array
                   ttl:
-                    description: |-
-                      The TTL in seconds for a resolver that has caching activated.
-                       Valid values are 1–3,600 seconds.
                     type: number
                 required:
                 - ttl
                 type: object
               code:
-                description: The ``resolver`` code that contains the request and response
-                  functions. When code is used, the ``runtime`` is required. The runtime
-                  value must be ``APPSYNC_JS``.
                 type: string
               codeS3Location:
-                description: The Amazon S3 endpoint.
                 type: string
               dataSourceName:
-                description: The resolver data source name.
                 type: string
               fieldName:
-                description: The GraphQL field on a type that invokes the resolver.
                 type: string
                 x-kubernetes-validations:
                 - message: 'fieldName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kind:
-                description: |-
-                  The resolver type.
-                    +  *UNIT*: A UNIT resolver type. A UNIT resolver is the default resolver type. You can use a UNIT resolver to run a GraphQL query against a single data source.
-                    +  *PIPELINE*: A PIPELINE resolver type. You can use a PIPELINE resolver to invoke a series of ``Function`` objects in a serial manner. You can use a pipeline resolver to run a GraphQL query against multiple data sources.
                 type: string
               maxBatchSize:
-                description: The maximum number of resolver request inputs that will
-                  be sent to a single LAMlong function in a ``BatchInvoke`` operation.
                 type: integer
               metricsConfig:
-                description: Enables or disables enhanced resolver metrics for specified
-                  resolvers. Note that ``MetricsConfig`` won't be used unless the
-                  ``resolverLevelMetricsBehavior`` value is set to ``PER_RESOLVER_METRICS``.
-                  If the ``resolverLevelMetricsBehavior`` is set to ``FULL_REQUEST_RESOLVER_METRICS``
-                  instead, ``MetricsConfig`` will be ignored. However, you can still
-                  set its value.
                 enum:
                 - ENABLED
                 - DISABLED
                 type: string
               pipelineConfig:
-                description: |-
-                  Use the ``PipelineConfig`` property type to specify ``PipelineConfig`` for an APSYlong resolver.
-                   ``PipelineConfig`` is a property of the [AWS::AppSync::Resolver](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-appsync-resolver.html) resource.
                 properties:
                   functions:
-                    description: A list of ``Function`` objects.
                     items:
                       type: string
                     type: array
                 type: object
               requestMappingTemplate:
-                description: |-
-                  The request mapping template.
-                   Request mapping templates are optional when using a Lambda data source. For all other data sources, a request mapping template is required.
                 type: string
               requestMappingTemplateS3Location:
-                description: The location of a request mapping template in an S3 bucket.
-                  Use this if you want to provision with a template file in S3 rather
-                  than embedding it in your CFNshort template.
                 type: string
               responseMappingTemplate:
-                description: The response mapping template.
                 type: string
               responseMappingTemplateS3Location:
-                description: The location of a response mapping template in an S3
-                  bucket. Use this if you want to provision with a template file in
-                  S3 rather than embedding it in your CFNshort template.
                 type: string
               runtime:
-                description: Describes a runtime used by an APSYlong resolver or APSYlong
-                  function. Specifies the name and version of the runtime to use.
-                  Note that if a runtime is specified, code must also be specified.
                 properties:
                   name:
-                    description: The ``name`` of the runtime to use. Currently, the
-                      only allowed value is ``APPSYNC_JS``.
                     type: string
                   runtimeVersion:
-                    description: The ``version`` of the runtime to use. Currently,
-                      the only allowed version is ``1.0.0``.
                     type: string
                 required:
                 - name
                 - runtimeVersion
                 type: object
               syncConfig:
-                description: |-
-                  Describes a Sync configuration for a resolver.
-                   Specifies which Conflict Detection strategy and Resolution strategy to use when the resolver is invoked.
                 properties:
                   conflictDetection:
-                    description: |-
-                      The Conflict Detection strategy to use.
-                        +  *VERSION*: Detect conflicts based on object versions for this resolver.
-                        +  *NONE*: Do not detect conflicts when invoking this resolver.
                     type: string
                   conflictHandler:
-                    description: |-
-                      The Conflict Resolution strategy to perform in the event of a conflict.
-                        +  *OPTIMISTIC_CONCURRENCY*: Resolve conflicts by rejecting mutations when versions don't match the latest version at the server.
-                        +  *AUTOMERGE*: Resolve conflicts with the Automerge conflict resolution strategy.
-                        +  *LAMBDA*: Resolve conflicts with an LAMlong function supplied in the ``LambdaConflictHandlerConfig``.
                     type: string
                   lambdaConflictHandlerConfig:
-                    description: The ``LambdaConflictHandlerConfig`` when configuring
-                      LAMBDA as the Conflict Handler.
                     properties:
                       lambdaConflictHandlerArn:
-                        description: The Amazon Resource Name (ARN) for the Lambda
-                          function to use as the Conflict Handler.
                         type: string
                     type: object
                 required:
                 - conflictDetection
                 type: object
               typeName:
-                description: The GraphQL type that invokes this resolver.
                 type: string
                 x-kubernetes-validations:
                 - message: 'typeName is create-only (CloudFormation createOnlyProperties):

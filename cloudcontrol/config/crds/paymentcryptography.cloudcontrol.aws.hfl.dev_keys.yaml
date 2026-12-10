@@ -162,8 +162,6 @@ spec:
                 - SHA_1
                 type: string
               policy:
-                description: The resource-based policy attached to the key, in JSON
-                  format.
                 maxLength: 20480
                 minLength: 1
                 type: string
@@ -263,24 +261,17 @@ spec:
               keyIdentifier:
                 type: string
               keyOrigin:
-                description: Defines the source of a key
                 type: string
               keyState:
-                description: Defines the state of a key
                 type: string
               replicationStatus:
                 additionalProperties:
                   properties:
                     kmsKeyArn:
-                      description: The ARN of the AWS KMS key that protects the replica
-                        in this region.
                       type: string
                     kmsKeyId:
-                      description: The AWS KMS key requested for this region, when
-                        replication failed before its ARN was known.
                       type: string
                     status:
-                      description: Defines the replication state of a key
                       type: string
                     statusMessage:
                       type: string

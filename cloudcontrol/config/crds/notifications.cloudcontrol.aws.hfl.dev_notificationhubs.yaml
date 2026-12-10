@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               region:
-                description: Region that NotificationHub is present in.
                 maxLength: 25
                 minLength: 2
                 type: string

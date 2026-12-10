@@ -1,93 +1,125 @@
 {
-  "typeName" : "AWS::ResourceExplorer2::View",
-  "description" : "Definition of AWS::ResourceExplorer2::View Resource Type",
-  "definitions" : {
-    "IncludedProperty" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "maxLength" : 1011,
-          "minLength" : 1
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Scope",
+    "/properties/ViewName"
+  ],
+  "definitions": {
+    "IncludedProperty": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "maxLength": 1011,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Name" ],
-      "additionalProperties" : false
+      "required": [
+        "Name"
+      ],
+      "type": "object"
     },
-    "SearchFilter" : {
-      "type" : "object",
-      "properties" : {
-        "FilterString" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 0
+    "SearchFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "FilterString": {
+          "maxLength": 2048,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "FilterString" ],
-      "additionalProperties" : false
+      "required": [
+        "FilterString"
+      ],
+      "type": "object"
     },
-    "TagMap" : {
-      "type" : "object",
-      "patternProperties" : {
-        ".+" : {
-          "type" : "string"
+    "TagMap": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "Filters" : {
-      "$ref" : "#/definitions/SearchFilter"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "resource-explorer-2:CreateView",
+        "resource-explorer-2:TagResource"
+      ]
     },
-    "IncludedProperties" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/IncludedProperty"
-      }
+    "delete": {
+      "permissions": [
+        "resource-explorer-2:DeleteView",
+        "resource-explorer-2:GetView",
+        "resource-explorer-2:UntagResource"
+      ]
     },
-    "Scope" : {
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "resource-explorer-2:ListViews"
+      ]
     },
-    "Tags" : {
-      "$ref" : "#/definitions/TagMap"
+    "read": {
+      "permissions": [
+        "resource-explorer-2:GetView"
+      ]
     },
-    "ViewArn" : {
-      "type" : "string"
-    },
-    "ViewName" : {
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9\\-]{1,64}$"
+    "update": {
+      "permissions": [
+        "resource-explorer-2:UpdateView",
+        "resource-explorer-2:TagResource",
+        "resource-explorer-2:UntagResource",
+        "resource-explorer-2:ListTagsForResource"
+      ]
     }
   },
-  "required" : [ "ViewName" ],
-  "readOnlyProperties" : [ "/properties/ViewArn" ],
-  "createOnlyProperties" : [ "/properties/Scope", "/properties/ViewName" ],
-  "primaryIdentifier" : [ "/properties/ViewArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "resource-explorer-2:CreateView", "resource-explorer-2:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/ViewArn"
+  ],
+  "properties": {
+    "Filters": {
+      "$ref": "#/definitions/SearchFilter"
     },
-    "read" : {
-      "permissions" : [ "resource-explorer-2:GetView" ]
+    "IncludedProperties": {
+      "items": {
+        "$ref": "#/definitions/IncludedProperty"
+      },
+      "type": "array"
     },
-    "update" : {
-      "permissions" : [ "resource-explorer-2:UpdateView", "resource-explorer-2:TagResource", "resource-explorer-2:UntagResource", "resource-explorer-2:ListTagsForResource" ]
+    "Scope": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "resource-explorer-2:DeleteView", "resource-explorer-2:GetView", "resource-explorer-2:UntagResource" ]
+    "Tags": {
+      "$ref": "#/definitions/TagMap"
     },
-    "list" : {
-      "permissions" : [ "resource-explorer-2:ListViews" ]
+    "ViewArn": {
+      "type": "string"
+    },
+    "ViewName": {
+      "pattern": "^[a-zA-Z0-9\\-]{1,64}$",
+      "type": "string"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "cloudFormationSystemTags" : true,
-    "tagUpdatable" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "resource-explorer-2:ListTagsForResource", "resource-explorer-2:TagResource", "resource-explorer-2:UntagResource" ]
+  "readOnlyProperties": [
+    "/properties/ViewArn"
+  ],
+  "required": [
+    "ViewName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "resource-explorer-2:ListTagsForResource",
+      "resource-explorer-2:TagResource",
+      "resource-explorer-2:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "additionalProperties" : false
+  "typeName": "AWS::ResourceExplorer2::View"
 }

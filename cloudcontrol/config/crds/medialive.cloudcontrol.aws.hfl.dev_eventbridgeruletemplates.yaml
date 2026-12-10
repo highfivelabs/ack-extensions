@@ -49,18 +49,13 @@ spec:
           spec:
             properties:
               description:
-                description: A resource's optional description.
                 maxLength: 1024
                 minLength: 0
                 type: string
               eventTargets:
-                description: Placeholder documentation for __listOfEventBridgeRuleTemplateTarget
                 items:
-                  description: The target to which to send matching events.
                   properties:
                     arn:
-                      description: Target ARNs must be either an SNS topic or CloudWatch
-                        log group.
                       maxLength: 2048
                       minLength: 1
                       type: string
@@ -69,7 +64,6 @@ spec:
                   type: object
                 type: array
               eventType:
-                description: The type of event to match with the rule.
                 enum:
                 - MEDIALIVE_MULTIPLEX_ALERT
                 - MEDIALIVE_MULTIPLEX_STATE_CHANGE
@@ -86,20 +80,14 @@ spec:
                 - MEDIACONNECT_FLOW_STATUS_CHANGE
                 type: string
               groupIdentifier:
-                description: An eventbridge rule template group's identifier. Can
-                  be either be its id or current name.
                 type: string
               name:
-                description: A resource's name. Names must be unique within the scope
-                  of a resource type in a specific region.
                 maxLength: 255
                 minLength: 1
                 type: string
               tags:
                 additionalProperties:
-                  description: Placeholder documentation for __string
                   type: string
-                description: Represents the tags associated with a resource.
                 type: object
                 x-kubernetes-validations:
                 - message: 'tags is create-only (CloudFormation createOnlyProperties):
@@ -130,7 +118,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: An eventbridge rule template's ARN (Amazon Resource Name)
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -184,21 +171,14 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: Placeholder documentation for __timestampIso8601
                 type: string
               groupId:
-                description: An eventbridge rule template group's id. AWS provided
-                  template groups have ids that start with `aws-`
                 type: string
               id:
-                description: An eventbridge rule template's id. AWS provided templates
-                  have ids that start with `aws-`
                 type: string
               identifier:
-                description: Placeholder documentation for __string
                 type: string
               modifiedAt:
-                description: Placeholder documentation for __timestampIso8601
                 type: string
             type: object
         required:

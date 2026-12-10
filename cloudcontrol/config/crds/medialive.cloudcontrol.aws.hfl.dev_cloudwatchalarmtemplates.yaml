@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               comparisonOperator:
-                description: The comparison operator used to compare the specified
-                  statistic and the threshold.
                 enum:
                 - GreaterThanOrEqualToThreshold
                 - GreaterThanThreshold
@@ -58,44 +56,30 @@ spec:
                 - LessThanOrEqualToThreshold
                 type: string
               datapointsToAlarm:
-                description: The number of datapoints within the evaluation period
-                  that must be breaching to trigger the alarm.
                 minimum: 1
                 type: number
               description:
-                description: A resource's optional description.
                 maxLength: 1024
                 minLength: 0
                 type: string
               evaluationPeriods:
-                description: The number of periods over which data is compared to
-                  the specified threshold.
                 minimum: 1
                 type: number
               groupIdentifier:
-                description: A cloudwatch alarm template group's identifier. Can be
-                  either be its id or current name.
                 type: string
               metricName:
-                description: The name of the metric associated with the alarm. Must
-                  be compatible with targetResourceType.
                 maxLength: 64
                 minLength: 0
                 type: string
               name:
-                description: A resource's name. Names must be unique within the scope
-                  of a resource type in a specific region.
                 maxLength: 255
                 minLength: 1
                 type: string
               period:
-                description: The period, in seconds, over which the specified statistic
-                  is applied.
                 maximum: 86400
                 minimum: 10
                 type: number
               statistic:
-                description: The statistic to apply to the alarm's metric data.
                 enum:
                 - SampleCount
                 - Average
@@ -106,15 +90,12 @@ spec:
               tags:
                 additionalProperties:
                   type: string
-                description: Represents the tags associated with a resource.
                 type: object
                 x-kubernetes-validations:
                 - message: 'tags is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               targetResourceType:
-                description: The resource type this template should dynamically generate
-                  cloudwatch metric alarms for.
                 enum:
                 - CLOUDFRONT_DISTRIBUTION
                 - ELEMENTAL_INFERENCE_FEED
@@ -128,11 +109,8 @@ spec:
                 - S3_BUCKET
                 type: string
               threshold:
-                description: The threshold value to compare with the specified statistic.
                 type: number
               treatMissingData:
-                description: Specifies how missing data points are treated when evaluating
-                  the alarm's condition.
                 enum:
                 - notBreaching
                 - breaching
@@ -171,7 +149,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: A cloudwatch alarm template's ARN (Amazon Resource Name)
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -227,12 +204,8 @@ spec:
               createdAt:
                 type: string
               groupId:
-                description: A cloudwatch alarm template group's id. AWS provided
-                  template groups have ids that start with `aws-`
                 type: string
               id:
-                description: A cloudwatch alarm template's id. AWS provided templates
-                  have ids that start with `aws-`
                 type: string
               identifier:
                 type: string

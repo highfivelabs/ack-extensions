@@ -49,19 +49,15 @@ spec:
           spec:
             properties:
               datasetName:
-                description: Human-readable name for the dataset. Unique within the
-                  account (case-insensitive). Immutable after creation.
                 type: string
                 x-kubernetes-validations:
                 - message: 'datasetName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: A description of the dataset.
                 maxLength: 200
                 type: string
               kmsKeyArn:
-                description: Optional AWS KMS key ARN for SSE-KMS on service S3 writes.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -70,8 +66,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               schemaType:
-                description: Versioned schema type governing the structure of examples.
-                  Immutable after creation.
                 enum:
                 - AGENTCORE_EVALUATION_PREDEFINED_V1
                 - AGENTCORE_EVALUATION_SIMULATED_V1
@@ -83,16 +77,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               source:
-                description: Source of initial examples. Provide either inline examples
-                  or an S3 URI pointing to a JSONL file.
                 properties:
                   inlineExamples:
-                    description: Inline examples provided directly in the request
-                      body.
                     properties:
                       examples:
-                        description: Examples to add. Each example is a free-form
-                          JSON document validated against the declared schemaType.
                         items:
                           type: object
                           x-kubernetes-preserve-unknown-fields: true
@@ -103,10 +91,8 @@ spec:
                     - examples
                     type: object
                   s3Source:
-                    description: S3 location of a JSONL file containing dataset examples.
                     properties:
                       s3Uri:
-                        description: S3 URI of the JSONL file (e.g. s3://my-bucket/path/to/examples.jsonl).
                         type: string
                     required:
                     - s3Uri
@@ -117,7 +103,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A list of tags to assign to the dataset.
                 items:
                   properties:
                     key:
@@ -219,22 +204,16 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the dataset was created.
                 type: string
               datasetArn:
-                description: The Amazon Resource Name (ARN) of the dataset.
                 type: string
               datasetId:
-                description: The unique identifier of the dataset.
                 type: string
               exampleCount:
-                description: The number of examples in the dataset DRAFT.
                 type: integer
               status:
-                description: The current status of the dataset.
                 type: string
               updatedAt:
-                description: The timestamp when the dataset was last updated.
                 type: string
             type: object
         required:

@@ -1,71 +1,85 @@
 {
-  "additionalProperties" : false,
-  "definitions" : {
-    "KeyGroupConfig" : {
-      "additionalProperties" : false,
-      "properties" : {
-        "Comment" : {
-          "type" : "string",
-          "description" : "A comment to describe the key group. The comment cannot be longer than 128 characters."
+  "additionalProperties": false,
+  "definitions": {
+    "KeyGroupConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "Comment": {
+          "type": "string"
         },
-        "Items" : {
-          "items" : {
-            "type" : "string"
+        "Items": {
+          "items": {
+            "type": "string"
           },
-          "type" : "array",
-          "uniqueItems" : false,
-          "description" : "A list of the identifiers of the public keys in the key group."
+          "type": "array",
+          "uniqueItems": false
         },
-        "Name" : {
-          "type" : "string",
-          "description" : "A name to identify the key group."
+        "Name": {
+          "type": "string"
         }
       },
-      "required" : [ "Name", "Items" ],
-      "type" : "object",
-      "description" : "A key group configuration.\n A key group contains a list of public keys that you can use with [CloudFront signed URLs and signed cookies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html)."
+      "required": [
+        "Name",
+        "Items"
+      ],
+      "type": "object"
     }
   },
-  "description" : "A key group.\n A key group contains a list of public keys that you can use with [CloudFront signed URLs and signed cookies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html).",
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "cloudfront:CreateKeyGroup" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cloudfront:CreateKeyGroup"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "cloudfront:DeleteKeyGroup", "cloudfront:GetKeyGroup" ]
+    "delete": {
+      "permissions": [
+        "cloudfront:DeleteKeyGroup",
+        "cloudfront:GetKeyGroup"
+      ]
     },
-    "list" : {
-      "permissions" : [ "cloudfront:ListKeyGroups" ]
+    "list": {
+      "permissions": [
+        "cloudfront:ListKeyGroups"
+      ]
     },
-    "read" : {
-      "permissions" : [ "cloudfront:GetKeyGroup" ]
+    "read": {
+      "permissions": [
+        "cloudfront:GetKeyGroup"
+      ]
     },
-    "update" : {
-      "permissions" : [ "cloudfront:UpdateKeyGroup", "cloudfront:GetKeyGroup" ]
+    "update": {
+      "permissions": [
+        "cloudfront:UpdateKeyGroup",
+        "cloudfront:GetKeyGroup"
+      ]
     }
   },
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "properties" : {
-    "Id" : {
-      "type" : "string",
-      "description" : ""
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Id": {
+      "type": "string"
     },
-    "KeyGroupConfig" : {
-      "$ref" : "#/definitions/KeyGroupConfig",
-      "description" : "The key group configuration."
+    "KeyGroupConfig": {
+      "$ref": "#/definitions/KeyGroupConfig"
     },
-    "LastModifiedTime" : {
-      "type" : "string",
-      "description" : ""
+    "LastModifiedTime": {
+      "type": "string"
     }
   },
-  "readOnlyProperties" : [ "/properties/Id", "/properties/LastModifiedTime" ],
-  "required" : [ "KeyGroupConfig" ],
-  "tagging" : {
-    "cloudFormationSystemTags" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "taggable" : false
+  "readOnlyProperties": [
+    "/properties/Id",
+    "/properties/LastModifiedTime"
+  ],
+  "required": [
+    "KeyGroupConfig"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
   },
-  "typeName" : "AWS::CloudFront::KeyGroup"
+  "typeName": "AWS::CloudFront::KeyGroup"
 }

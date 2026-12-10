@@ -1,140 +1,169 @@
 {
-  "typeName" : "AWS::EC2::TransitGatewayConnectPeer",
-  "description" : "Resource Type definition for AWS::EC2::TransitGatewayConnectPeer",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-myservice",
-  "replacementStrategy" : "delete_then_create",
-  "properties" : {
-    "TransitGatewayAttachmentId" : {
-      "description" : "The ID of the Connect attachment.",
-      "type" : "string"
-    },
-    "TransitGatewayConnectPeerId" : {
-      "description" : "The ID of the Connect peer.",
-      "type" : "string"
-    },
-    "State" : {
-      "description" : "The state of the Connect peer.",
-      "type" : "string"
-    },
-    "CreationTime" : {
-      "description" : "The creation time.",
-      "type" : "string"
-    },
-    "ConnectPeerConfiguration" : {
-      "description" : "The Connect peer details.",
-      "$ref" : "#/definitions/TransitGatewayConnectPeerConfiguration"
-    },
-    "Tags" : {
-      "description" : "The tags for the Connect Peer.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    }
-  },
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Value" : {
-          "description" : "The value of the tag. Constraints: Tag values are case-sensitive and accept a maximum of 256 Unicode characters.",
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/TransitGatewayAttachmentId",
+    "/properties/ConnectPeerConfiguration",
+    "/properties/ConnectPeerConfiguration/PeerAddress",
+    "/properties/ConnectPeerConfiguration/InsideCidrBlocks",
+    "/properties/ConnectPeerConfiguration/TransitGatewayAddress",
+    "/properties/ConnectPeerConfiguration/BgpConfigurations/*/PeerAsn"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Key" : {
-          "description" : "The key of the tag. Constraints: Tag keys are case-sensitive and accept a maximum of 127 Unicode characters. May not begin with aws: .",
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TransitGatewayConnectPeerConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "TransitGatewayAddress" : {
-          "description" : "The Connect peer IP address on the transit gateway side of the tunnel.",
-          "type" : "string"
+    "TransitGatewayAttachmentBgpConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "BgpStatus": {
+          "type": "string"
         },
-        "PeerAddress" : {
-          "description" : "The peer IP address (GRE outer IP address) on the appliance side of the Connect peer.",
-          "type" : "string"
+        "PeerAddress": {
+          "type": "string"
         },
-        "InsideCidrBlocks" : {
-          "description" : "The range of interior BGP peer IP addresses.",
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+        "PeerAsn": {
+          "type": "number"
         },
-        "Protocol" : {
-          "description" : "The tunnel protocol.",
-          "type" : "string"
+        "TransitGatewayAddress": {
+          "type": "string"
         },
-        "BgpConfigurations" : {
-          "description" : "The BGP configuration details.",
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/TransitGatewayAttachmentBgpConfiguration"
-          }
+        "TransitGatewayAsn": {
+          "type": "number"
         }
       },
-      "required" : [ "PeerAddress", "InsideCidrBlocks" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TransitGatewayAttachmentBgpConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "TransitGatewayAsn" : {
-          "description" : "The transit gateway Autonomous System Number (ASN).",
-          "type" : "number"
+    "TransitGatewayConnectPeerConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "BgpConfigurations": {
+          "items": {
+            "$ref": "#/definitions/TransitGatewayAttachmentBgpConfiguration"
+          },
+          "type": "array"
         },
-        "PeerAsn" : {
-          "description" : "The peer Autonomous System Number (ASN).",
-          "type" : "number"
+        "InsideCidrBlocks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "TransitGatewayAddress" : {
-          "description" : "The interior BGP peer IP address for the transit gateway.",
-          "type" : "string"
+        "PeerAddress": {
+          "type": "string"
         },
-        "PeerAddress" : {
-          "description" : "The interior BGP peer IP address for the appliance.",
-          "type" : "string"
+        "Protocol": {
+          "type": "string"
         },
-        "BgpStatus" : {
-          "description" : "The BGP status.",
-          "type" : "string"
+        "TransitGatewayAddress": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "PeerAddress",
+        "InsideCidrBlocks"
+      ],
+      "type": "object"
     }
   },
-  "required" : [ "TransitGatewayAttachmentId", "ConnectPeerConfiguration" ],
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ec2:CreateTags", "ec2:DeleteTags" ]
-  },
-  "createOnlyProperties" : [ "/properties/TransitGatewayAttachmentId", "/properties/ConnectPeerConfiguration", "/properties/ConnectPeerConfiguration/PeerAddress", "/properties/ConnectPeerConfiguration/InsideCidrBlocks", "/properties/ConnectPeerConfiguration/TransitGatewayAddress", "/properties/ConnectPeerConfiguration/BgpConfigurations/*/PeerAsn" ],
-  "primaryIdentifier" : [ "/properties/TransitGatewayConnectPeerId" ],
-  "readOnlyProperties" : [ "/properties/TransitGatewayConnectPeerId", "/properties/ConnectPeerConfiguration/Protocol", "/properties/ConnectPeerConfiguration/BgpConfigurations", "/properties/ConnectPeerConfiguration/BgpConfigurations/*/TransitGatewayAddress", "/properties/ConnectPeerConfiguration/BgpConfigurations/*/BgpStatus", "/properties/ConnectPeerConfiguration/BgpConfigurations/*/PeerAddress", "/properties/ConnectPeerConfiguration/BgpConfigurations/*/TransitGatewayAsn", "/properties/State", "/properties/CreationTime" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ec2:CreateTransitGatewayConnectPeer", "ec2:DescribeTransitGatewayConnectPeers", "ec2:CreateTags", "ec2:DescribeTags" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ec2:CreateTransitGatewayConnectPeer",
+        "ec2:DescribeTransitGatewayConnectPeers",
+        "ec2:CreateTags",
+        "ec2:DescribeTags"
+      ]
     },
-    "read" : {
-      "permissions" : [ "ec2:DescribeTransitGatewayConnectPeers", "ec2:DescribeTags" ]
+    "delete": {
+      "permissions": [
+        "ec2:DeleteTransitGatewayConnectPeer",
+        "ec2:DescribeTransitGatewayConnectPeers",
+        "ec2:DeleteTags",
+        "ec2:DescribeTags"
+      ]
     },
-    "update" : {
-      "permissions" : [ "ec2:DescribeTransitGatewayConnectPeers", "ec2:DeleteTags", "ec2:CreateTags" ]
+    "list": {
+      "permissions": [
+        "ec2:DescribeTransitGatewayConnectPeers",
+        "ec2:DescribeTags"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "ec2:DeleteTransitGatewayConnectPeer", "ec2:DescribeTransitGatewayConnectPeers", "ec2:DeleteTags", "ec2:DescribeTags" ]
+    "read": {
+      "permissions": [
+        "ec2:DescribeTransitGatewayConnectPeers",
+        "ec2:DescribeTags"
+      ]
     },
-    "list" : {
-      "permissions" : [ "ec2:DescribeTransitGatewayConnectPeers", "ec2:DescribeTags" ]
+    "update": {
+      "permissions": [
+        "ec2:DescribeTransitGatewayConnectPeers",
+        "ec2:DeleteTags",
+        "ec2:CreateTags"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/TransitGatewayConnectPeerId"
+  ],
+  "properties": {
+    "ConnectPeerConfiguration": {
+      "$ref": "#/definitions/TransitGatewayConnectPeerConfiguration"
+    },
+    "CreationTime": {
+      "type": "string"
+    },
+    "State": {
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    },
+    "TransitGatewayAttachmentId": {
+      "type": "string"
+    },
+    "TransitGatewayConnectPeerId": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/TransitGatewayConnectPeerId",
+    "/properties/ConnectPeerConfiguration/Protocol",
+    "/properties/ConnectPeerConfiguration/BgpConfigurations",
+    "/properties/ConnectPeerConfiguration/BgpConfigurations/*/TransitGatewayAddress",
+    "/properties/ConnectPeerConfiguration/BgpConfigurations/*/BgpStatus",
+    "/properties/ConnectPeerConfiguration/BgpConfigurations/*/PeerAddress",
+    "/properties/ConnectPeerConfiguration/BgpConfigurations/*/TransitGatewayAsn",
+    "/properties/State",
+    "/properties/CreationTime"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "TransitGatewayAttachmentId",
+    "ConnectPeerConfiguration"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-myservice",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ec2:CreateTags",
+      "ec2:DeleteTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::EC2::TransitGatewayConnectPeer"
 }

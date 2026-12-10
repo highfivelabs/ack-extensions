@@ -83,8 +83,6 @@ spec:
                       minLength: 1
                       type: string
                     ipRange:
-                      description: A single IP address or an IP address range in CIDR
-                        notation
                       type: string
                   required:
                   - ipRange

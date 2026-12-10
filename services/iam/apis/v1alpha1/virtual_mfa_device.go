@@ -20,67 +20,28 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// VirtualMFADeviceSpec defines the desired state of VirtualMFADevice.
-//
-// Contains information about a virtual MFA device.
 type VirtualMFADeviceSpec struct {
 
-	// The name of the virtual MFA device, which must be unique. Use with path to
-	// uniquely identify a virtual MFA device.
-	//
-	// This parameter allows (through its regex pattern (http://wikipedia.org/wiki/regex))
-	// a string of characters consisting of upper and lowercase alphanumeric characters
-	// with no spaces. You can also include any of the following characters: _+=,.@-
-	//
-	// Regex Pattern: `^[\w+=,.@-]+$`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	// +kubebuilder:validation:Required
 	Name *string `json:"name"`
-	// The path for the virtual MFA device. For more information about paths, see
-	// IAM identifiers (https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html)
-	// in the IAM User Guide.
-	//
-	// This parameter is optional. If it is not included, it defaults to a slash
-	// (/).
-	//
-	// This parameter allows (through its regex pattern (http://wikipedia.org/wiki/regex))
-	// a string of characters consisting of either a forward slash (/) by itself
-	// or a string that must begin and end with forward slashes. In addition, it
-	// can contain any ASCII character from the ! (\u0021) through the DEL character
-	// (\u007F), including most punctuation characters, digits, and upper and lowercased
-	// letters.
-	//
-	// Regex Pattern: `^(\u002F)|(\u002F[\u0021-\u007E]+\u002F)$`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	Path *string `json:"path,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	SecretName *string `json:"secretName,omitempty"`
 }
 
-// VirtualMFADeviceStatus defines the observed state of VirtualMFADevice
 type VirtualMFADeviceStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
-	// The date and time on which the virtual MFA device was enabled.
 	// +kubebuilder:validation:Optional
 	EnableDate *metav1.Time `json:"enableDate,omitempty"`
-	// The serial number associated with VirtualMFADevice.
-	//
-	// Regex Pattern: `^[\w+=/:,.@-]+$`
 	// +kubebuilder:validation:Optional
 	SerialNumber *string `json:"serialNumber,omitempty"`
 }
 
-// VirtualMFADevice is the Schema for the VirtualMFADevices API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 type VirtualMFADevice struct {
@@ -90,7 +51,6 @@ type VirtualMFADevice struct {
 	Status            VirtualMFADeviceStatus `json:"status,omitempty"`
 }
 
-// VirtualMFADeviceList contains a list of VirtualMFADevice
 // +kubebuilder:object:root=true
 type VirtualMFADeviceList struct {
 	metav1.TypeMeta `json:",inline"`

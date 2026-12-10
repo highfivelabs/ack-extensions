@@ -49,10 +49,8 @@ spec:
           spec:
             properties:
               deletionProtection:
-                description: Whether deletion protection is enabled.
                 type: boolean
               engine:
-                description: The name of the database engine.
                 enum:
                 - neptune
                 type: string
@@ -61,10 +59,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               engineVersion:
-                description: The version number of the database engine.
                 type: string
               globalClusterIdentifier:
-                description: The cluster identifier of the global database cluster.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -74,8 +70,6 @@ spec:
                     made'
                   rule: self == oldSelf
               sourceDBClusterIdentifier:
-                description: The Amazon Resource Name (ARN) of an existing Neptune
-                  DB cluster to use as the primary cluster of the new global database.
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourceDBClusterIdentifier is create-only (CloudFormation
@@ -83,32 +77,19 @@ spec:
                     made'
                   rule: self == oldSelf
               storageEncrypted:
-                description: Whether the global database cluster is storage encrypted.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'storageEncrypted is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string

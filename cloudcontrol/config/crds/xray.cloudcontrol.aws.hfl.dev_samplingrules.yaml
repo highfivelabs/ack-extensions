@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               ruleName:
-                description: The ARN of the sampling rule. Specify a rule by either
-                  name or ARN, but not both.
                 maxLength: 32
                 minLength: 1
                 type: string
@@ -59,62 +57,39 @@ spec:
                   attributes:
                     additionalProperties:
                       type: string
-                    description: Matches attributes derived from the request.
                     type: object
                   fixedRate:
-                    description: The percentage of matching requests to instrument,
-                      after the reservoir is exhausted.
                     maximum: 1
                     minimum: 0
                     type: number
                   host:
-                    description: Matches the hostname from a request URL.
                     maxLength: 64
                     type: string
                   httpMethod:
-                    description: Matches the HTTP method from a request URL.
                     maxLength: 10
                     type: string
                   priority:
-                    description: The priority of the sampling rule.
                     maximum: 9999
                     minimum: 1
                     type: integer
                   reservoirSize:
-                    description: A fixed number of matching requests to instrument
-                      per second, prior to applying the fixed rate. The reservoir
-                      is not used directly by services, but applies to all services
-                      using the rule collectively.
                     minimum: 0
                     type: integer
                   resourceARN:
-                    description: Matches the ARN of the AWS resource on which the
-                      service runs.
                     maxLength: 500
                     type: string
                   ruleARN:
-                    description: The ARN of the sampling rule. Specify a rule by either
-                      name or ARN, but not both.
                     type: string
                   ruleName:
-                    description: The ARN of the sampling rule. Specify a rule by either
-                      name or ARN, but not both.
                     maxLength: 32
                     minLength: 1
                     type: string
                   samplingRateBoost:
                     properties:
                       cooldownWindowMinutes:
-                        description: Time window (in minutes) in which only one sampling
-                          rate boost can be triggered. After a boost occurs, no further
-                          boosts are allowed until the next window.
                         minimum: 1
                         type: integer
                       maxRate:
-                        description: The maximum sampling rate X-Ray will apply when
-                          it detects anomalies. X-Ray determines the appropriate rate
-                          between your baseline and the maximum, depending on anomaly
-                          activity.
                         maximum: 1
                         minimum: 0
                         type: number
@@ -123,21 +98,15 @@ spec:
                     - maxRate
                     type: object
                   serviceName:
-                    description: Matches the name that the service uses to identify
-                      itself in segments.
                     maxLength: 64
                     type: string
                   serviceType:
-                    description: Matches the origin that the service uses to identify
-                      its type in segments.
                     maxLength: 64
                     type: string
                   urlPath:
-                    description: Matches the path from a request URL.
                     maxLength: 128
                     type: string
                   version:
-                    description: The version of the sampling rule format (1)
                     minimum: 1
                     type: integer
                     x-kubernetes-validations:
@@ -163,73 +132,47 @@ spec:
               samplingRuleRecord:
                 properties:
                   createdAt:
-                    description: When the rule was created, in Unix time seconds.
                     type: string
                   modifiedAt:
-                    description: When the rule was modified, in Unix time seconds.
                     type: string
                   samplingRule:
                     properties:
                       attributes:
                         additionalProperties:
                           type: string
-                        description: Matches attributes derived from the request.
                         type: object
                       fixedRate:
-                        description: The percentage of matching requests to instrument,
-                          after the reservoir is exhausted.
                         maximum: 1
                         minimum: 0
                         type: number
                       host:
-                        description: Matches the hostname from a request URL.
                         maxLength: 64
                         type: string
                       httpMethod:
-                        description: Matches the HTTP method from a request URL.
                         maxLength: 10
                         type: string
                       priority:
-                        description: The priority of the sampling rule.
                         maximum: 9999
                         minimum: 1
                         type: integer
                       reservoirSize:
-                        description: A fixed number of matching requests to instrument
-                          per second, prior to applying the fixed rate. The reservoir
-                          is not used directly by services, but applies to all services
-                          using the rule collectively.
                         minimum: 0
                         type: integer
                       resourceARN:
-                        description: Matches the ARN of the AWS resource on which
-                          the service runs.
                         maxLength: 500
                         type: string
                       ruleARN:
-                        description: The ARN of the sampling rule. Specify a rule
-                          by either name or ARN, but not both.
                         type: string
                       ruleName:
-                        description: The ARN of the sampling rule. Specify a rule
-                          by either name or ARN, but not both.
                         maxLength: 32
                         minLength: 1
                         type: string
                       samplingRateBoost:
                         properties:
                           cooldownWindowMinutes:
-                            description: Time window (in minutes) in which only one
-                              sampling rate boost can be triggered. After a boost
-                              occurs, no further boosts are allowed until the next
-                              window.
                             minimum: 1
                             type: integer
                           maxRate:
-                            description: The maximum sampling rate X-Ray will apply
-                              when it detects anomalies. X-Ray determines the appropriate
-                              rate between your baseline and the maximum, depending
-                              on anomaly activity.
                             maximum: 1
                             minimum: 0
                             type: number
@@ -238,21 +181,15 @@ spec:
                         - maxRate
                         type: object
                       serviceName:
-                        description: Matches the name that the service uses to identify
-                          itself in segments.
                         maxLength: 64
                         type: string
                       serviceType:
-                        description: Matches the origin that the service uses to identify
-                          its type in segments.
                         maxLength: 64
                         type: string
                       urlPath:
-                        description: Matches the path from a request URL.
                         maxLength: 128
                         type: string
                       version:
-                        description: The version of the sampling rule format (1)
                         minimum: 1
                         type: integer
                     required:
@@ -272,62 +209,39 @@ spec:
                   attributes:
                     additionalProperties:
                       type: string
-                    description: Matches attributes derived from the request.
                     type: object
                   fixedRate:
-                    description: The percentage of matching requests to instrument,
-                      after the reservoir is exhausted.
                     maximum: 1
                     minimum: 0
                     type: number
                   host:
-                    description: Matches the hostname from a request URL.
                     maxLength: 64
                     type: string
                   httpMethod:
-                    description: Matches the HTTP method from a request URL.
                     maxLength: 10
                     type: string
                   priority:
-                    description: The priority of the sampling rule.
                     maximum: 9999
                     minimum: 1
                     type: integer
                   reservoirSize:
-                    description: A fixed number of matching requests to instrument
-                      per second, prior to applying the fixed rate. The reservoir
-                      is not used directly by services, but applies to all services
-                      using the rule collectively.
                     minimum: 0
                     type: integer
                   resourceARN:
-                    description: Matches the ARN of the AWS resource on which the
-                      service runs.
                     maxLength: 500
                     type: string
                   ruleARN:
-                    description: The ARN of the sampling rule. Specify a rule by either
-                      name or ARN, but not both.
                     type: string
                   ruleName:
-                    description: The ARN of the sampling rule. Specify a rule by either
-                      name or ARN, but not both.
                     maxLength: 32
                     minLength: 1
                     type: string
                   samplingRateBoost:
                     properties:
                       cooldownWindowMinutes:
-                        description: Time window (in minutes) in which only one sampling
-                          rate boost can be triggered. After a boost occurs, no further
-                          boosts are allowed until the next window.
                         minimum: 1
                         type: integer
                       maxRate:
-                        description: The maximum sampling rate X-Ray will apply when
-                          it detects anomalies. X-Ray determines the appropriate rate
-                          between your baseline and the maximum, depending on anomaly
-                          activity.
                         maximum: 1
                         minimum: 0
                         type: number
@@ -336,29 +250,21 @@ spec:
                     - maxRate
                     type: object
                   serviceName:
-                    description: Matches the name that the service uses to identify
-                      itself in segments.
                     maxLength: 64
                     type: string
                   serviceType:
-                    description: Matches the origin that the service uses to identify
-                      its type in segments.
                     maxLength: 64
                     type: string
                   urlPath:
-                    description: Matches the path from a request URL.
                     maxLength: 128
                     type: string
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
                   properties:
                     key:
-                      description: The key name of the tag.
                       type: string
                     value:
-                      description: The value for the tag.
                       type: string
                   required:
                   - key
@@ -434,8 +340,6 @@ spec:
                   type: object
                 type: array
               ruleARN:
-                description: The ARN of the sampling rule. Specify a rule by either
-                  name or ARN, but not both.
                 type: string
             type: object
         required:

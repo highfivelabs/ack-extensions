@@ -1,63 +1,91 @@
 {
-  "typeName" : "AWS::SecurityHub::OrganizationConfiguration",
-  "description" : "The AWS::SecurityHub::OrganizationConfiguration resource represents the configuration of your organization in Security Hub. Only the Security Hub administrator account can create Organization Configuration resource in each region and can opt-in to Central Configuration only in the aggregation region of FindingAggregator.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-securityhub",
-  "properties" : {
-    "AutoEnable" : {
-      "description" : "Whether to automatically enable Security Hub in new member accounts when they join the organization.",
-      "type" : "boolean"
+  "additionalProperties": false,
+  "handlers": {
+    "create": {
+      "permissions": [
+        "securityhub:UpdateOrganizationConfiguration",
+        "securityhub:DescribeOrganizationConfiguration",
+        "organizations:DescribeOrganization"
+      ]
     },
-    "AutoEnableStandards" : {
-      "description" : "Whether to automatically enable Security Hub default standards in new member accounts when they join the organization.",
-      "type" : "string",
-      "enum" : [ "DEFAULT", "NONE" ]
+    "delete": {
+      "permissions": [
+        "securityhub:UpdateOrganizationConfiguration",
+        "securityhub:DescribeOrganizationConfiguration",
+        "securityhub:ListFindingAggregators",
+        "organizations:DescribeOrganization"
+      ]
     },
-    "ConfigurationType" : {
-      "description" : "Indicates whether the organization uses local or central configuration.",
-      "type" : "string",
-      "enum" : [ "CENTRAL", "LOCAL" ]
+    "list": {
+      "permissions": [
+        "securityhub:DescribeOrganizationConfiguration"
+      ]
     },
-    "Status" : {
-      "description" : "Describes whether central configuration could be enabled as the ConfigurationType for the organization.",
-      "type" : "string",
-      "enum" : [ "PENDING", "ENABLED", "FAILED" ]
+    "read": {
+      "permissions": [
+        "securityhub:DescribeOrganizationConfiguration"
+      ]
     },
-    "StatusMessage" : {
-      "description" : "Provides an explanation if the value of Status is equal to FAILED when ConfigurationType is equal to CENTRAL.",
-      "type" : "string"
-    },
-    "MemberAccountLimitReached" : {
-      "description" : "Whether the maximum number of allowed member accounts are already associated with the Security Hub administrator account.",
-      "type" : "boolean"
-    },
-    "OrganizationConfigurationIdentifier" : {
-      "description" : "The identifier of the OrganizationConfiguration being created and assigned as the unique identifier.",
-      "type" : "string",
-      "pattern" : "^[0-9]{12}/[a-zA-Z0-9-]{1,32}/securityhub-organization-configuration$"
+    "update": {
+      "permissions": [
+        "securityhub:UpdateOrganizationConfiguration",
+        "securityhub:DescribeOrganizationConfiguration",
+        "organizations:DescribeOrganization"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "AutoEnable" ],
-  "readOnlyProperties" : [ "/properties/OrganizationConfigurationIdentifier", "/properties/Status", "/properties/StatusMessage", "/properties/MemberAccountLimitReached" ],
-  "primaryIdentifier" : [ "/properties/OrganizationConfigurationIdentifier" ],
-  "tagging" : {
-    "taggable" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "securityhub:UpdateOrganizationConfiguration", "securityhub:DescribeOrganizationConfiguration", "organizations:DescribeOrganization" ]
+  "primaryIdentifier": [
+    "/properties/OrganizationConfigurationIdentifier"
+  ],
+  "properties": {
+    "AutoEnable": {
+      "type": "boolean"
     },
-    "read" : {
-      "permissions" : [ "securityhub:DescribeOrganizationConfiguration" ]
+    "AutoEnableStandards": {
+      "enum": [
+        "DEFAULT",
+        "NONE"
+      ],
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "securityhub:UpdateOrganizationConfiguration", "securityhub:DescribeOrganizationConfiguration", "organizations:DescribeOrganization" ]
+    "ConfigurationType": {
+      "enum": [
+        "CENTRAL",
+        "LOCAL"
+      ],
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "securityhub:UpdateOrganizationConfiguration", "securityhub:DescribeOrganizationConfiguration", "securityhub:ListFindingAggregators", "organizations:DescribeOrganization" ]
+    "MemberAccountLimitReached": {
+      "type": "boolean"
     },
-    "list" : {
-      "permissions" : [ "securityhub:DescribeOrganizationConfiguration" ]
+    "OrganizationConfigurationIdentifier": {
+      "pattern": "^[0-9]{12}/[a-zA-Z0-9-]{1,32}/securityhub-organization-configuration$",
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "PENDING",
+        "ENABLED",
+        "FAILED"
+      ],
+      "type": "string"
+    },
+    "StatusMessage": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/OrganizationConfigurationIdentifier",
+    "/properties/Status",
+    "/properties/StatusMessage",
+    "/properties/MemberAccountLimitReached"
+  ],
+  "required": [
+    "AutoEnable"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-securityhub",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::SecurityHub::OrganizationConfiguration"
 }

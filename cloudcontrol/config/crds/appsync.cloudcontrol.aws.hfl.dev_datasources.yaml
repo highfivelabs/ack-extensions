@@ -48,33 +48,24 @@ spec:
           spec:
             properties:
               apiId:
-                description: Unique AWS AppSync GraphQL API identifier where this
-                  data source will be created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'apiId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: The description of the data source.
                 type: string
               dynamoDBConfig:
                 properties:
                   awsRegion:
-                    description: The AWS Region.
                     type: string
                   deltaSyncConfig:
                     properties:
                       baseTableTTL:
-                        description: The number of minutes that an Item is stored
-                          in the data source.
                         type: string
                       deltaSyncTableName:
-                        description: The Delta Sync table name.
                         type: string
                       deltaSyncTableTTL:
-                        description: The number of minutes that a Delta Sync log entry
-                          is stored in the Delta Sync table.
                         type: string
                     required:
                     - baseTableTTL
@@ -82,15 +73,10 @@ spec:
                     - deltaSyncTableTTL
                     type: object
                   tableName:
-                    description: The table name.
                     type: string
                   useCallerCredentials:
-                    description: Set to TRUE to use AWS Identity and Access Management
-                      with this data source.
                     type: boolean
                   versioned:
-                    description: Set to TRUE to use Conflict Detection and Resolution
-                      with this data source.
                     type: boolean
                 required:
                 - awsRegion
@@ -99,10 +85,8 @@ spec:
               elasticsearchConfig:
                 properties:
                   awsRegion:
-                    description: The AWS Region.
                     type: string
                   endpoint:
-                    description: The endpoint.
                     type: string
                 required:
                 - awsRegion
@@ -111,7 +95,6 @@ spec:
               eventBridgeConfig:
                 properties:
                   eventBusArn:
-                    description: ARN for the EventBridge bus.
                     type: string
                 required:
                 - eventBusArn
@@ -121,25 +104,18 @@ spec:
                   authorizationConfig:
                     properties:
                       authorizationType:
-                        description: The authorization type that the HTTP endpoint
-                          requires.
                         type: string
                       awsIamConfig:
                         properties:
                           signingRegion:
-                            description: The signing Region for AWS Identity and Access
-                              Management authorization.
                             type: string
                           signingServiceName:
-                            description: The signing service name for AWS Identity
-                              and Access Management authorization.
                             type: string
                         type: object
                     required:
                     - authorizationType
                     type: object
                   endpoint:
-                    description: The endpoint.
                     type: string
                 required:
                 - endpoint
@@ -147,7 +123,6 @@ spec:
               lambdaConfig:
                 properties:
                   lambdaFunctionArn:
-                    description: The ARN for the Lambda function.
                     type: string
                 required:
                 - lambdaFunctionArn
@@ -158,8 +133,6 @@ spec:
                 - ENABLED
                 type: string
               name:
-                description: Friendly name for you to identify your AppSync data source
-                  after creation.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
@@ -168,10 +141,8 @@ spec:
               openSearchServiceConfig:
                 properties:
                   awsRegion:
-                    description: The AWS Region.
                     type: string
                   endpoint:
-                    description: The endpoint.
                     type: string
                 required:
                 - awsRegion
@@ -182,20 +153,14 @@ spec:
                   rdsHttpEndpointConfig:
                     properties:
                       awsRegion:
-                        description: AWS Region for RDS HTTP endpoint.
                         type: string
                       awsSecretStoreArn:
-                        description: The ARN for database credentials stored in AWS
-                          Secrets Manager.
                         type: string
                       databaseName:
-                        description: Logical database name.
                         type: string
                       dbClusterIdentifier:
-                        description: Amazon RDS cluster Amazon Resource Name (ARN).
                         type: string
                       schema:
-                        description: Logical schema name.
                         type: string
                     required:
                     - awsRegion
@@ -203,15 +168,11 @@ spec:
                     - dbClusterIdentifier
                     type: object
                   relationalDatabaseSourceType:
-                    description: The type of relational data source.
                     type: string
                 required:
                 - relationalDatabaseSourceType
                 type: object
               serviceRoleArn:
-                description: The AWS Identity and Access Management service role ARN
-                  for the data source. The system assumes this role when accessing
-                  the data source.
                 type: string
               serviceRoleRef:
                 description: 'A reference to a Role (iam.services.k8s.aws) whose status.ackResourceMetadata.arn
@@ -230,7 +191,6 @@ spec:
                     type: object
                 type: object
               type:
-                description: The type of the data source.
                 type: string
             required:
             - apiId
@@ -314,8 +274,6 @@ spec:
                   type: object
                 type: array
               dataSourceArn:
-                description: The Amazon Resource Name (ARN) of the API key, such as
-                  arn:aws:appsync:us-east-1:123456789012:apis/graphqlapiid/datasources/datasourcename.
                 type: string
             type: object
         required:

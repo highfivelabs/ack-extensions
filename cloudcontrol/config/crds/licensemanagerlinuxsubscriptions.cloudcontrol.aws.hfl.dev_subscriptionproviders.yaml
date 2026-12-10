@@ -49,17 +49,12 @@ spec:
           spec:
             properties:
               secretArn:
-                description: The Amazon Resource Name (ARN) of the Secrets Manager
-                  secret that contains the access token for the third-party Linux
-                  subscription provider.
                 type: string
                 x-kubernetes-validations:
                 - message: 'secretArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               subscriptionProviderSource:
-                description: The Linux subscription provider that the registration
-                  is for.
                 enum:
                 - RedHat
                 type: string
@@ -69,20 +64,13 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: The metadata tags assigned to the registered subscription
-                  provider.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -172,21 +160,12 @@ spec:
                   type: object
                 type: array
               lastSuccessfulDataRetrievalTime:
-                description: The timestamp from the last time that License Manager
-                  retrieved subscription details from the registered third-party Linux
-                  subscription provider.
                 type: string
               subscriptionProviderArn:
-                description: The Amazon Resource Name (ARN) of the Linux subscription
-                  provider resource that you registered.
                 type: string
               subscriptionProviderStatus:
-                description: The status of the third-party subscription provider access
-                  token from the last subscription data request.
                 type: string
               subscriptionProviderStatusMessage:
-                description: A message that describes the status of the third-party
-                  subscription provider access token.
                 type: string
             type: object
         required:

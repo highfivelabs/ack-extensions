@@ -32,11 +32,9 @@ import (
 
 // ReplicationRule represents a single replication rule
 type ReplicationRule struct {
-	// An array of objects representing the destination for a replication rule.
 	// +kubebuilder:validation:MinItems=1
 	// +kubebuilder:validation:MaxItems=25
 	Destinations []*ReplicationDestination `json:"destinations"`
-	// An array of objects representing the filters for a replication rule.
 	// +kubebuilder:validation:MaxItems=100
 	RepositoryFilters []*RepositoryFilter `json:"repositoryFilters,omitempty"`
 }
@@ -45,10 +43,6 @@ type ReplicationRule struct {
 type ReplicationDestination struct {
 	// The Region to replicate to.
 	Region *string `json:"region"`
-	// The Amazon Web Services account ID of the Amazon ECR private registry
-	// to replicate to.
-	//
-	// Regex Pattern: `^[0-9]{12}$`
 	// +kubebuilder:validation:Pattern=`^[0-9]{12}$`
 	RegistryID *string `json:"registryID"`
 }
@@ -64,9 +58,6 @@ type RepositoryFilter struct {
 
 // ReplicationConfigurationForRegistry represents the replication configuration for a registry
 type ReplicationConfigurationForRegistry struct {
-	// An array of objects representing the replication rules for a replication configuration.
-	// At least one: a configuration with no rules is no replication, which
-	// deleting the object gives.
 	// +kubebuilder:validation:MinItems=1
 	// +kubebuilder:validation:MaxItems=10
 	Rules []*ReplicationRule `json:"rules"`
@@ -79,26 +70,14 @@ type ReplicationConfigurationSpec struct {
 
 	// The replication configuration for a registry.
 	ReplicationConfiguration *ReplicationConfigurationForRegistry `json:"replicationConfiguration"`
-	// The Amazon Web Services account ID associated with the registry to configure
-	// replication for. If you do not specify a registry, the default registry is
-	// assumed.
-	//
-	// Regex Pattern: `^[0-9]{12}$`
 	// +kubebuilder:validation:Pattern=`^[0-9]{12}$`
 	RegistryID *string `json:"registryID,omitempty"`
 }
 
 // ReplicationConfigurationStatus defines the observed state of ReplicationConfiguration
 type ReplicationConfigurationStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
 	// The registry DescribeRegistry reports: the account the manager acts
@@ -107,7 +86,6 @@ type ReplicationConfigurationStatus struct {
 	RegistryID *string `json:"registryID,omitempty"`
 }
 
-// ReplicationConfiguration is the Schema for the ReplicationConfigurations API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hflreplicationconfiguration

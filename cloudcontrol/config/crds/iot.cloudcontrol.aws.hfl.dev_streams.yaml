@@ -48,32 +48,24 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the stream.
                 maxLength: 2028
                 type: string
               files:
-                description: The files to stream.
                 items:
-                  description: Represents a file to stream.
                   properties:
                     fileId:
-                      description: The file ID.
                       maximum: 255
                       minimum: 0
                       type: integer
                     s3Location:
-                      description: The location of the file in S3.
                       properties:
                         bucket:
-                          description: The S3 bucket.
                           minLength: 1
                           type: string
                         key:
-                          description: The S3 key.
                           minLength: 1
                           type: string
                         version:
-                          description: The S3 bucket version.
                           type: string
                       type: object
                   type: object
@@ -81,13 +73,10 @@ spec:
                 minItems: 1
                 type: array
               roleArn:
-                description: An IAM role that allows the IoT service principal to
-                  access your S3 files.
                 maxLength: 2048
                 minLength: 20
                 type: string
               streamId:
-                description: The stream ID.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -96,18 +85,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Metadata which can be used to manage streams.
                 items:
-                  description: A set of key/value pairs that are used to manage the
-                    resource.
                   properties:
                     key:
-                      description: The tag's key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag's value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -142,7 +126,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the stream.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -196,13 +179,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The date when the stream was created.
                 type: string
               lastUpdatedAt:
-                description: The date when the stream was last updated.
                 type: string
               streamVersion:
-                description: The stream version.
                 type: integer
             type: object
         required:

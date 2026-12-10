@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               billScenarioId:
-                description: The unique identifier of the bill scenario this estimate
-                  is based on
                 maxLength: 36
                 minLength: 36
                 type: string
@@ -59,14 +57,11 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               expiresAt:
-                description: The timestamp when the bill estimate expires
                 type: string
               name:
-                description: The name of the bill estimate
                 maxLength: 64
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource
                 items:
                   properties:
                     key:
@@ -107,7 +102,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the bill estimate.
                 type: string
               billInterval:
                 properties:
@@ -168,19 +162,14 @@ spec:
                   type: object
                 type: array
               costCategoryGroupSharingPreferenceArn:
-                description: The ARN of the cost category group sharing preference
                 type: string
               costCategoryGroupSharingPreferenceEffectiveDate:
-                description: The effective date of the cost category group sharing
-                  preference
                 type: string
               createdAt:
-                description: The timestamp when the bill estimate was created
                 type: string
               groupSharingPreference:
                 type: string
               id:
-                description: The unique identifier of the bill estimate
                 type: string
               status:
                 type: string

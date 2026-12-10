@@ -49,15 +49,12 @@ spec:
           spec:
             properties:
               accountId:
-                description: The account which this custom line item will be charged
-                  to
                 type: string
                 x-kubernetes-validations:
                 - message: 'accountId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               billingGroupArn:
-                description: Billing Group ARN
                 type: string
                 x-kubernetes-validations:
                 - message: 'billingGroupArn is create-only (CloudFormation createOnlyProperties):
@@ -90,7 +87,6 @@ spec:
                     after the resource is made'
                   rule: has(self.inclusiveStartBillingPeriod) == has(oldSelf.inclusiveStartBillingPeriod)
               computationRule:
-                description: The display settings of the Custom Line Item.
                 enum:
                 - CONSOLIDATED
                 - ITEMIZED
@@ -239,11 +235,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: ARN
                 type: string
               associationSize:
-                description: Number of source values associated to this custom line
-                  item
                 type: integer
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -297,12 +290,10 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: Creation timestamp in UNIX epoch time format
                 type: integer
               currencyCode:
                 type: string
               lastModifiedTime:
-                description: Latest modified timestamp in UNIX epoch time format
                 type: integer
               productCode:
                 type: string

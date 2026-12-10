@@ -19,20 +19,15 @@ import (
 // +kubebuilder:validation:XValidation:rule="[has(self.volumeID), has(self.volumeRef)].filter(x, x).size() == 1",message="exactly one of volumeID and volumeRef must be set"
 // +kubebuilder:validation:XValidation:rule="[has(self.instanceID), has(self.instanceRef)].filter(x, x).size() == 1",message="exactly one of instanceID and instanceRef must be set"
 type VolumeAttachmentSpec struct {
-	// The ID of the EBS volume. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	VolumeID *string `json:"volumeID,omitempty"`
 	// An ec2.aws.hfl.dev Volume whose status.volumeID is the volume.
 	VolumeRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"volumeRef,omitempty"`
-	// The ID of the EC2 instance, in the volume's Availability Zone.
-	// Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	InstanceID *string `json:"instanceID,omitempty"`
 	// An ACK Instance (ec2.services.k8s.aws) whose status.instanceID is the
 	// instance.
 	InstanceRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"instanceRef,omitempty"`
-	// The device name the instance sees, for example /dev/sdf or
-	// /dev/xvdf. Immutable.
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	DeviceName *string `json:"deviceName"`
@@ -55,7 +50,6 @@ type VolumeAttachmentStatus struct {
 	DeleteOnTermination *bool `json:"deleteOnTermination,omitempty"`
 }
 
-// VolumeAttachment is the Schema for the VolumeAttachments API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hflvolumeattachment

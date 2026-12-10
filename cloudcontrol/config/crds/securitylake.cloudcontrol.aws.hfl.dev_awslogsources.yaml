@@ -49,12 +49,10 @@ spec:
           spec:
             properties:
               accounts:
-                description: AWS account where you want to collect logs from.
                 items:
                   type: string
                 type: array
               dataLakeArn:
-                description: The ARN for the data lake.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -63,16 +61,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceName:
-                description: The name for a AWS source. This must be a Regionally
-                  unique value.
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourceName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceVersion:
-                description: The version for a AWS source. This must be a Regionally
-                  unique value.
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourceVersion is create-only (CloudFormation createOnlyProperties):

@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               datasetGroupArn:
-                description: The Amazon Resource Name (ARN) of the dataset group to
-                  add the dataset to
                 maxLength: 256
                 type: string
                 x-kubernetes-validations:
@@ -57,40 +55,28 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               datasetImportJob:
-                description: Initial DatasetImportJob for the created dataset
                 properties:
                   dataSource:
-                    description: The Amazon S3 bucket that contains the training data
-                      to import.
                     properties:
                       dataLocation:
-                        description: The path to the Amazon S3 bucket where the data
-                          that you want to upload to your dataset is stored.
                         maxLength: 256
                         type: string
                     type: object
                   datasetArn:
-                    description: The ARN of the dataset that receives the imported
-                      data
                     maxLength: 256
                     type: string
                   datasetImportJobArn:
-                    description: The ARN of the dataset import job
                     maxLength: 256
                     type: string
                   jobName:
-                    description: The name for the dataset import job.
                     maxLength: 63
                     minLength: 1
                     type: string
                   roleArn:
-                    description: The ARN of the IAM role that has permissions to read
-                      from the Amazon S3 data source.
                     maxLength: 256
                     type: string
                 type: object
               datasetType:
-                description: The type of dataset
                 enum:
                 - Interactions
                 - Items
@@ -102,7 +88,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name for the dataset
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -111,8 +96,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               schemaArn:
-                description: The ARN of the schema to associate with the dataset.
-                  The schema defines the dataset fields.
                 maxLength: 256
                 type: string
                 x-kubernetes-validations:
@@ -120,8 +103,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags used to organize, track, or control access for
-                  this resource.
                 items:
                   properties:
                     key:
@@ -233,7 +214,6 @@ spec:
                   type: object
                 type: array
               datasetArn:
-                description: The ARN of the dataset
                 type: string
             type: object
         required:

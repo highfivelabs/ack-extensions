@@ -1,152 +1,189 @@
 {
-  "typeName" : "AWS::NetworkSecurityManager::Deployment",
-  "description" : "Resource Type definition for AWS::NetworkSecurityManager::Deployment. Creates and manages a Network Security Manager deployment.",
-  "definitions" : {
-    "AssociatedPolicy" : {
-      "type" : "object",
-      "properties" : {
-        "PolicyArn" : {
-          "type" : "string",
-          "description" : "ARN of the associated policy."
+  "additionalIdentifiers": [
+    [
+      "/properties/DeploymentId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/DeploymentName"
+  ],
+  "definitions": {
+    "AssociatedPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "PolicyArn": {
+          "type": "string"
         }
       },
-      "required" : [ "PolicyArn" ],
-      "additionalProperties" : false
+      "required": [
+        "PolicyArn"
+      ],
+      "type": "object"
     },
-    "AssociatedScope" : {
-      "type" : "object",
-      "properties" : {
-        "ScopeArn" : {
-          "type" : "string",
-          "description" : "ARN of the associated scope."
+    "AssociatedScope": {
+      "additionalProperties": false,
+      "properties": {
+        "ScopeArn": {
+          "type": "string"
         }
       },
-      "required" : [ "ScopeArn" ],
-      "additionalProperties" : false
+      "required": [
+        "ScopeArn"
+      ],
+      "type": "object"
     },
-    "DeploymentConfiguration" : {
-      "type" : "object",
-      "description" : "Configuration settings for the deployment.",
-      "properties" : {
-        "EnableCrossAccountVisibility" : {
-          "type" : "boolean",
-          "description" : "Whether cross-account visibility is enabled for the deployment."
+    "DeploymentConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EnableCrossAccountVisibility": {
+          "type": "boolean"
         }
       },
-      "required" : [ "EnableCrossAccountVisibility" ],
-      "additionalProperties" : false
+      "required": [
+        "EnableCrossAccountVisibility"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ]
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "DeploymentId" : {
-      "description" : "The unique identifier of the deployment.",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "network-security-manager:CreateDeployment",
+        "network-security-manager:GetDeployment",
+        "network-security-manager:TagResource",
+        "network-security-manager:ListTagsForResource"
+      ]
     },
-    "DeploymentArn" : {
-      "description" : "The ARN of the deployment.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "network-security-manager:DeleteDeployment",
+        "network-security-manager:GetDeployment",
+        "network-security-manager:ListTagsForResource"
+      ]
     },
-    "DeploymentName" : {
-      "description" : "The name of the deployment.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "network-security-manager:ListDeployments"
+      ]
     },
-    "DeploymentDescription" : {
-      "description" : "A description of the deployment.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "network-security-manager:GetDeployment",
+        "network-security-manager:ListTagsForResource"
+      ]
     },
-    "Status" : {
-      "description" : "The status of the deployment.",
-      "type" : "string",
-      "enum" : [ "DRAFT", "ACTIVE", "DISABLED" ]
-    },
-    "DeploymentConfiguration" : {
-      "$ref" : "#/definitions/DeploymentConfiguration"
-    },
-    "AssociatedPolicyList" : {
-      "description" : "List of policies associated with this deployment.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/AssociatedPolicy"
-      }
-    },
-    "AssociatedScopeList" : {
-      "description" : "List of scopes associated with this deployment.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/AssociatedScope"
-      }
-    },
-    "Version" : {
-      "description" : "The version number.",
-      "type" : "string",
-      "pattern" : "^[1-9][0-9]*$",
-      "minLength" : 1,
-      "maxLength" : 10
-    },
-    "UpdatedAt" : {
-      "description" : "An ISO 8601 timestamp indicating when the deployment was last modified.",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "Tags" : {
-      "description" : "The tags associated with the deployment.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "network-security-manager:UpdateDeployment",
+        "network-security-manager:GetDeployment",
+        "network-security-manager:TagResource",
+        "network-security-manager:UntagResource",
+        "network-security-manager:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "DeploymentName" ],
-  "createOnlyProperties" : [ "/properties/DeploymentName" ],
-  "readOnlyProperties" : [ "/properties/DeploymentId", "/properties/DeploymentArn", "/properties/Status", "/properties/Version", "/properties/UpdatedAt" ],
-  "primaryIdentifier" : [ "/properties/DeploymentArn" ],
-  "additionalIdentifiers" : [ [ "/properties/DeploymentId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "network-security-manager:TagResource", "network-security-manager:UntagResource", "network-security-manager:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "network-security-manager:CreateDeployment", "network-security-manager:GetDeployment", "network-security-manager:TagResource", "network-security-manager:ListTagsForResource" ]
+  "primaryIdentifier": [
+    "/properties/DeploymentArn"
+  ],
+  "properties": {
+    "AssociatedPolicyList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/AssociatedPolicy"
+      },
+      "type": "array"
     },
-    "read" : {
-      "permissions" : [ "network-security-manager:GetDeployment", "network-security-manager:ListTagsForResource" ]
+    "AssociatedScopeList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/AssociatedScope"
+      },
+      "type": "array"
     },
-    "update" : {
-      "permissions" : [ "network-security-manager:UpdateDeployment", "network-security-manager:GetDeployment", "network-security-manager:TagResource", "network-security-manager:UntagResource", "network-security-manager:ListTagsForResource" ]
+    "DeploymentArn": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "network-security-manager:DeleteDeployment", "network-security-manager:GetDeployment", "network-security-manager:ListTagsForResource" ]
+    "DeploymentConfiguration": {
+      "$ref": "#/definitions/DeploymentConfiguration"
     },
-    "list" : {
-      "permissions" : [ "network-security-manager:ListDeployments" ]
+    "DeploymentDescription": {
+      "type": "string"
+    },
+    "DeploymentId": {
+      "type": "string"
+    },
+    "DeploymentName": {
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "DRAFT",
+        "ACTIVE",
+        "DISABLED"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Version": {
+      "maxLength": 10,
+      "minLength": 1,
+      "pattern": "^[1-9][0-9]*$",
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/DeploymentId",
+    "/properties/DeploymentArn",
+    "/properties/Status",
+    "/properties/Version",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "DeploymentName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "network-security-manager:TagResource",
+      "network-security-manager:UntagResource",
+      "network-security-manager:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::NetworkSecurityManager::Deployment"
 }

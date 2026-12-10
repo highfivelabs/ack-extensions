@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               awsRegion:
-                description: The AWS Region in which the Voice Connector is created.
                 enum:
                 - us-east-1
                 - us-west-2
@@ -67,12 +66,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the Voice Connector.
                 maxLength: 256
                 minLength: 1
                 type: string
               networkType:
-                description: The type of network for the Voice Connector.
                 enum:
                 - IPV4_ONLY
                 - DUAL_STACK
@@ -82,19 +79,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               requireEncryption:
-                description: Enables or disables encryption for the Voice Connector.
                 type: boolean
               tags:
-                description: The tags assigned to the Voice Connector.
                 items:
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -184,19 +177,14 @@ spec:
                   type: object
                 type: array
               createdTimestamp:
-                description: The Voice Connector creation timestamp, in ISO 8601 format.
                 type: string
               outboundHostName:
-                description: The outbound host name for the Voice Connector.
                 type: string
               updatedTimestamp:
-                description: The Voice Connector updated timestamp, in ISO 8601 format.
                 type: string
               voiceConnectorArn:
-                description: The ARN of the Voice Connector.
                 type: string
               voiceConnectorId:
-                description: The Voice Connector ID.
                 type: string
             type: object
         required:

@@ -48,88 +48,61 @@ spec:
           spec:
             properties:
               content:
-                description: The content of the test case.
                 maxLength: 256000
                 minLength: 1
                 type: string
               description:
-                description: The description of the test case.
                 maxLength: 500
                 type: string
               entryPoint:
-                description: The Entry Point associated with the test case
                 properties:
                   chatEntryPointParameters:
-                    description: The chat entry point parameters for the test case
                     properties:
                       flowId:
-                        description: The flow id used for the TestCase
                         maxLength: 256
                         minLength: 1
                         type: string
                     type: object
                   type:
-                    description: The type of the Entry Point
                     enum:
                     - VOICE_CALL
                     - CHAT
                     type: string
                   voiceCallEntryPointParameters:
-                    description: The voice call entry point parameters for the test
-                      case
                     properties:
                       destinationPhoneNumber:
-                        description: The destination phonenumber of the EntryPoint
                         type: string
                       flowId:
-                        description: The flow id used for the TestCase
                         type: string
                       sourcePhoneNumber:
-                        description: The source phonenumber of the EntryPoint
                         type: string
                     type: object
                 type: object
               initializationData:
-                description: The initialization data of the test case.
                 maxLength: 256000
                 minLength: 1
                 type: string
               instanceArn:
-                description: The identifier of the Amazon Connect instance.
                 maxLength: 256
                 minLength: 1
                 type: string
               name:
-                description: The name of the test case.
                 maxLength: 127
                 minLength: 1
                 type: string
               status:
-                description: The status of the test case.
                 enum:
                 - SAVED
                 - PUBLISHED
                 type: string
               tags:
-                description: One or more tags.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is maximum of 256 Unicode characters in length and cannot
-                        be prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       type: string
                   required:
@@ -211,13 +184,10 @@ spec:
                   type: object
                 type: array
               lastModifiedRegion:
-                description: Last modified region.
                 type: string
               lastModifiedTime:
-                description: A epoch time stamp field used for test case operations.
                 type: number
               testCaseArn:
-                description: The identifier of the test case.
                 type: string
             type: object
         required:

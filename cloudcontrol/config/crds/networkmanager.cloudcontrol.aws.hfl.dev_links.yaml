@@ -48,20 +48,15 @@ spec:
           spec:
             properties:
               bandwidth:
-                description: The bandwidth for the link.
                 properties:
                   downloadSpeed:
-                    description: Download speed in Mbps.
                     type: integer
                   uploadSpeed:
-                    description: Upload speed in Mbps.
                     type: integer
                 type: object
               description:
-                description: The description of the link.
                 type: string
               globalNetworkId:
-                description: The ID of the global network.
                 type: string
                 x-kubernetes-validations:
                 - message: 'globalNetworkId is create-only (CloudFormation createOnlyProperties):
@@ -88,33 +83,19 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               provider:
-                description: The provider of the link.
                 type: string
               siteId:
-                description: The ID of the site
                 type: string
                 x-kubernetes-validations:
                 - message: 'siteId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags for the link.
                 items:
-                  description: A key-value pair to associate with a link resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       type: string
                   required:
                   - key
@@ -122,7 +103,6 @@ spec:
                   type: object
                 type: array
               type:
-                description: The type of the link.
                 type: string
             required:
             - bandwidth
@@ -210,16 +190,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The date and time that the device was created.
                 type: string
               linkArn:
-                description: The Amazon Resource Name (ARN) of the link.
                 type: string
               linkId:
-                description: The ID of the link.
                 type: string
               state:
-                description: The state of the link.
                 type: string
             type: object
         required:

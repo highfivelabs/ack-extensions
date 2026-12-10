@@ -49,23 +49,14 @@ spec:
           spec:
             properties:
               cmafPackage:
-                description: A CMAF packaging configuration.
                 properties:
                   encryption:
-                    description: A CMAF encryption configuration.
                     properties:
                       spekeKeyProvider:
-                        description: A configuration for accessing an external Secure
-                          Packager and Encoder Key Exchange (SPEKE) service that will
-                          provide encryption keys.
                         properties:
                           encryptionContractConfiguration:
-                            description: The configuration to use for encrypting one
-                              or more content tracks separately for endpoints that
-                              use SPEKE 2.0.
                             properties:
                               presetSpeke20Audio:
-                                description: A collection of audio encryption presets.
                                 enum:
                                 - PRESET-AUDIO-1
                                 - PRESET-AUDIO-2
@@ -74,7 +65,6 @@ spec:
                                 - UNENCRYPTED
                                 type: string
                               presetSpeke20Video:
-                                description: A collection of video encryption presets.
                                 enum:
                                 - PRESET-VIDEO-1
                                 - PRESET-VIDEO-2
@@ -92,17 +82,12 @@ spec:
                             - presetSpeke20Video
                             type: object
                           roleArn:
-                            description: An Amazon Resource Name (ARN) of an IAM role
-                              that AWS Elemental MediaPackage will assume when accessing
-                              the key provider service.
                             type: string
                           systemIds:
-                            description: The system IDs to include in key requests.
                             items:
                               type: string
                             type: array
                           url:
-                            description: The URL of the external key provider service.
                             type: string
                         required:
                         - roleArn
@@ -113,61 +98,29 @@ spec:
                     - spekeKeyProvider
                     type: object
                   hlsManifests:
-                    description: A list of HLS manifest configurations.
                     items:
-                      description: An HTTP Live Streaming (HLS) manifest configuration.
                       properties:
                         adMarkers:
-                          description: This setting controls how ad markers are included
-                            in the packaged OriginEndpoint. "NONE" will omit all SCTE-35
-                            ad markers from the output. "PASSTHROUGH" causes the manifest
-                            to contain a copy of the SCTE-35 ad markers (comments)
-                            taken directly from the input HTTP Live Streaming (HLS)
-                            manifest. "SCTE35_ENHANCED" generates ad markers and blackout
-                            tags based on SCTE-35 messages in the input source.
                           enum:
                           - NONE
                           - SCTE35_ENHANCED
                           - PASSTHROUGH
                           type: string
                         includeIframeOnlyStream:
-                          description: When enabled, an I-Frame only stream will be
-                            included in the output.
                           type: boolean
                         manifestName:
-                          description: An optional string to include in the name of
-                            the manifest.
                           type: string
                         programDateTimeIntervalSeconds:
-                          description: The interval (in seconds) between each EXT-X-PROGRAM-DATE-TIME
-                            tag inserted into manifests. Additionally, when an interval
-                            is specified ID3Timed Metadata messages will be generated
-                            every 5 seconds using the ingest time of the content.
-                            If the interval is not specified, or set to 0, then no
-                            EXT-X-PROGRAM-DATE-TIME tags will be inserted into manifests
-                            and no ID3Timed Metadata messages will be generated. Note
-                            that irrespective of this parameter, if any ID3 Timed
-                            Metadata is found in HTTP Live Streaming (HLS) input,
-                            it will be passed through to HLS output.
                           type: integer
                         repeatExtXKey:
-                          description: When enabled, the EXT-X-KEY tag will be repeated
-                            in output manifests.
                           type: boolean
                         streamSelection:
-                          description: A StreamSelection configuration.
                           properties:
                             maxVideoBitsPerSecond:
-                              description: The maximum video bitrate (bps) to include
-                                in output.
                               type: integer
                             minVideoBitsPerSecond:
-                              description: The minimum video bitrate (bps) to include
-                                in output.
                               type: integer
                             streamOrder:
-                              description: A directive that determines the order of
-                                streams in the output.
                               enum:
                               - ORIGINAL
                               - VIDEO_BITRATE_ASCENDING
@@ -177,81 +130,43 @@ spec:
                       type: object
                     type: array
                   includeEncoderConfigurationInSegments:
-                    description: When includeEncoderConfigurationInSegments is set
-                      to true, MediaPackage places your encoder's Sequence Parameter
-                      Set (SPS), Picture Parameter Set (PPS), and Video Parameter
-                      Set (VPS) metadata in every video segment instead of in the
-                      init fragment. This lets you use different SPS/PPS/VPS settings
-                      for your assets during content playback.
                     type: boolean
                   segmentDurationSeconds:
-                    description: Duration (in seconds) of each fragment. Actual fragments
-                      will be rounded to the nearest multiple of the source fragment
-                      duration.
                     type: integer
                 required:
                 - hlsManifests
                 type: object
               dashPackage:
-                description: A Dynamic Adaptive Streaming over HTTP (DASH) packaging
-                  configuration.
                 properties:
                   dashManifests:
-                    description: A list of DASH manifest configurations.
                     items:
-                      description: A DASH manifest configuration.
                       properties:
                         manifestLayout:
-                          description: Determines the position of some tags in the
-                            Media Presentation Description (MPD). When set to FULL,
-                            elements like SegmentTemplate and ContentProtection are
-                            included in each Representation. When set to COMPACT,
-                            duplicate elements are combined and presented at the AdaptationSet
-                            level.
                           enum:
                           - FULL
                           - COMPACT
                           type: string
                         manifestName:
-                          description: An optional string to include in the name of
-                            the manifest.
                           type: string
                         minBufferTimeSeconds:
-                          description: Minimum duration (in seconds) that a player
-                            will buffer media before starting the presentation.
                           type: integer
                         profile:
-                          description: The Dynamic Adaptive Streaming over HTTP (DASH)
-                            profile type. When set to "HBBTV_1_5", HbbTV 1.5 compliant
-                            output is enabled.
                           enum:
                           - NONE
                           - HBBTV_1_5
                           type: string
                         scteMarkersSource:
-                          description: The source of scte markers used. When set to
-                            SEGMENTS, the scte markers are sourced from the segments
-                            of the ingested content. When set to MANIFEST, the scte
-                            markers are sourced from the manifest of the ingested
-                            content.
                           enum:
                           - SEGMENTS
                           - MANIFEST
                           type: string
                         streamSelection:
-                          description: A StreamSelection configuration.
                           properties:
                             maxVideoBitsPerSecond:
-                              description: The maximum video bitrate (bps) to include
-                                in output.
                               type: integer
                             minVideoBitsPerSecond:
-                              description: The minimum video bitrate (bps) to include
-                                in output.
                               type: integer
                             streamOrder:
-                              description: A directive that determines the order of
-                                streams in the output.
                               enum:
                               - ORIGINAL
                               - VIDEO_BITRATE_ASCENDING
@@ -261,21 +176,12 @@ spec:
                       type: object
                     type: array
                   encryption:
-                    description: A Dynamic Adaptive Streaming over HTTP (DASH) encryption
-                      configuration.
                     properties:
                       spekeKeyProvider:
-                        description: A configuration for accessing an external Secure
-                          Packager and Encoder Key Exchange (SPEKE) service that will
-                          provide encryption keys.
                         properties:
                           encryptionContractConfiguration:
-                            description: The configuration to use for encrypting one
-                              or more content tracks separately for endpoints that
-                              use SPEKE 2.0.
                             properties:
                               presetSpeke20Audio:
-                                description: A collection of audio encryption presets.
                                 enum:
                                 - PRESET-AUDIO-1
                                 - PRESET-AUDIO-2
@@ -284,7 +190,6 @@ spec:
                                 - UNENCRYPTED
                                 type: string
                               presetSpeke20Video:
-                                description: A collection of video encryption presets.
                                 enum:
                                 - PRESET-VIDEO-1
                                 - PRESET-VIDEO-2
@@ -302,17 +207,12 @@ spec:
                             - presetSpeke20Video
                             type: object
                           roleArn:
-                            description: An Amazon Resource Name (ARN) of an IAM role
-                              that AWS Elemental MediaPackage will assume when accessing
-                              the key provider service.
                             type: string
                           systemIds:
-                            description: The system IDs to include in key requests.
                             items:
                               type: string
                             type: array
                           url:
-                            description: The URL of the external key provider service.
                             type: string
                         required:
                         - roleArn
@@ -323,42 +223,18 @@ spec:
                     - spekeKeyProvider
                     type: object
                   includeEncoderConfigurationInSegments:
-                    description: When includeEncoderConfigurationInSegments is set
-                      to true, MediaPackage places your encoder's Sequence Parameter
-                      Set (SPS), Picture Parameter Set (PPS), and Video Parameter
-                      Set (VPS) metadata in every video segment instead of in the
-                      init fragment. This lets you use different SPS/PPS/VPS settings
-                      for your assets during content playback.
                     type: boolean
                   includeIframeOnlyStream:
-                    description: When enabled, an I-Frame only stream will be included
-                      in the output.
                     type: boolean
                   periodTriggers:
-                    description: A list of triggers that controls when the outgoing
-                      Dynamic Adaptive Streaming over HTTP (DASH) Media Presentation
-                      Description (MPD) will be partitioned into multiple periods.
-                      If empty, the content will not be partitioned into more than
-                      one period. If the list contains "ADS", new periods will be
-                      created where the Asset contains SCTE-35 ad markers.
                     items:
                       enum:
                       - ADS
                       type: string
                     type: array
                   segmentDurationSeconds:
-                    description: Duration (in seconds) of each fragment. Actual fragments
-                      will be rounded to the nearest multiple of the source fragment
-                      duration.
                     type: integer
                   segmentTemplateFormat:
-                    description: Determines the type of SegmentTemplate included in
-                      the Media Presentation Description (MPD). When set to NUMBER_WITH_TIMELINE,
-                      a full timeline is presented in each SegmentTemplate, with $Number$
-                      media URLs. When set to TIME_WITH_TIMELINE, a full timeline
-                      is presented in each SegmentTemplate, with $Time$ media URLs.
-                      When set to NUMBER_WITH_DURATION, only a duration is included
-                      in each SegmentTemplate, with $Number$ media URLs.
                     enum:
                     - NUMBER_WITH_TIMELINE
                     - TIME_WITH_TIMELINE
@@ -368,32 +244,21 @@ spec:
                 - dashManifests
                 type: object
               hlsPackage:
-                description: An HTTP Live Streaming (HLS) packaging configuration.
                 properties:
                   encryption:
-                    description: An HTTP Live Streaming (HLS) encryption configuration.
                     properties:
                       constantInitializationVector:
-                        description: An HTTP Live Streaming (HLS) encryption configuration.
                         type: string
                       encryptionMethod:
-                        description: The encryption method to use.
                         enum:
                         - AES_128
                         - SAMPLE_AES
                         type: string
                       spekeKeyProvider:
-                        description: A configuration for accessing an external Secure
-                          Packager and Encoder Key Exchange (SPEKE) service that will
-                          provide encryption keys.
                         properties:
                           encryptionContractConfiguration:
-                            description: The configuration to use for encrypting one
-                              or more content tracks separately for endpoints that
-                              use SPEKE 2.0.
                             properties:
                               presetSpeke20Audio:
-                                description: A collection of audio encryption presets.
                                 enum:
                                 - PRESET-AUDIO-1
                                 - PRESET-AUDIO-2
@@ -402,7 +267,6 @@ spec:
                                 - UNENCRYPTED
                                 type: string
                               presetSpeke20Video:
-                                description: A collection of video encryption presets.
                                 enum:
                                 - PRESET-VIDEO-1
                                 - PRESET-VIDEO-2
@@ -420,17 +284,12 @@ spec:
                             - presetSpeke20Video
                             type: object
                           roleArn:
-                            description: An Amazon Resource Name (ARN) of an IAM role
-                              that AWS Elemental MediaPackage will assume when accessing
-                              the key provider service.
                             type: string
                           systemIds:
-                            description: The system IDs to include in key requests.
                             items:
                               type: string
                             type: array
                           url:
-                            description: The URL of the external key provider service.
                             type: string
                         required:
                         - roleArn
@@ -441,61 +300,29 @@ spec:
                     - spekeKeyProvider
                     type: object
                   hlsManifests:
-                    description: A list of HLS manifest configurations.
                     items:
-                      description: An HTTP Live Streaming (HLS) manifest configuration.
                       properties:
                         adMarkers:
-                          description: This setting controls how ad markers are included
-                            in the packaged OriginEndpoint. "NONE" will omit all SCTE-35
-                            ad markers from the output. "PASSTHROUGH" causes the manifest
-                            to contain a copy of the SCTE-35 ad markers (comments)
-                            taken directly from the input HTTP Live Streaming (HLS)
-                            manifest. "SCTE35_ENHANCED" generates ad markers and blackout
-                            tags based on SCTE-35 messages in the input source.
                           enum:
                           - NONE
                           - SCTE35_ENHANCED
                           - PASSTHROUGH
                           type: string
                         includeIframeOnlyStream:
-                          description: When enabled, an I-Frame only stream will be
-                            included in the output.
                           type: boolean
                         manifestName:
-                          description: An optional string to include in the name of
-                            the manifest.
                           type: string
                         programDateTimeIntervalSeconds:
-                          description: The interval (in seconds) between each EXT-X-PROGRAM-DATE-TIME
-                            tag inserted into manifests. Additionally, when an interval
-                            is specified ID3Timed Metadata messages will be generated
-                            every 5 seconds using the ingest time of the content.
-                            If the interval is not specified, or set to 0, then no
-                            EXT-X-PROGRAM-DATE-TIME tags will be inserted into manifests
-                            and no ID3Timed Metadata messages will be generated. Note
-                            that irrespective of this parameter, if any ID3 Timed
-                            Metadata is found in HTTP Live Streaming (HLS) input,
-                            it will be passed through to HLS output.
                           type: integer
                         repeatExtXKey:
-                          description: When enabled, the EXT-X-KEY tag will be repeated
-                            in output manifests.
                           type: boolean
                         streamSelection:
-                          description: A StreamSelection configuration.
                           properties:
                             maxVideoBitsPerSecond:
-                              description: The maximum video bitrate (bps) to include
-                                in output.
                               type: integer
                             minVideoBitsPerSecond:
-                              description: The minimum video bitrate (bps) to include
-                                in output.
                               type: integer
                             streamOrder:
-                              description: A directive that determines the order of
-                                streams in the output.
                               enum:
                               - ORIGINAL
                               - VIDEO_BITRATE_ASCENDING
@@ -505,46 +332,29 @@ spec:
                       type: object
                     type: array
                   includeDvbSubtitles:
-                    description: When enabled, MediaPackage passes through digital
-                      video broadcasting (DVB) subtitles into the output.
                     type: boolean
                   segmentDurationSeconds:
-                    description: Duration (in seconds) of each fragment. Actual fragments
-                      will be rounded to the nearest multiple of the source fragment
-                      duration.
                     type: integer
                   useAudioRenditionGroup:
-                    description: When enabled, audio streams will be placed in rendition
-                      groups in the output.
                     type: boolean
                 required:
                 - hlsManifests
                 type: object
               id:
-                description: The ID of the PackagingConfiguration.
                 type: string
                 x-kubernetes-validations:
                 - message: 'id is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               mssPackage:
-                description: A Microsoft Smooth Streaming (MSS) PackagingConfiguration.
                 properties:
                   encryption:
-                    description: A CMAF encryption configuration.
                     properties:
                       spekeKeyProvider:
-                        description: A configuration for accessing an external Secure
-                          Packager and Encoder Key Exchange (SPEKE) service that will
-                          provide encryption keys.
                         properties:
                           encryptionContractConfiguration:
-                            description: The configuration to use for encrypting one
-                              or more content tracks separately for endpoints that
-                              use SPEKE 2.0.
                             properties:
                               presetSpeke20Audio:
-                                description: A collection of audio encryption presets.
                                 enum:
                                 - PRESET-AUDIO-1
                                 - PRESET-AUDIO-2
@@ -553,7 +363,6 @@ spec:
                                 - UNENCRYPTED
                                 type: string
                               presetSpeke20Video:
-                                description: A collection of video encryption presets.
                                 enum:
                                 - PRESET-VIDEO-1
                                 - PRESET-VIDEO-2
@@ -571,17 +380,12 @@ spec:
                             - presetSpeke20Video
                             type: object
                           roleArn:
-                            description: An Amazon Resource Name (ARN) of an IAM role
-                              that AWS Elemental MediaPackage will assume when accessing
-                              the key provider service.
                             type: string
                           systemIds:
-                            description: The system IDs to include in key requests.
                             items:
                               type: string
                             type: array
                           url:
-                            description: The URL of the external key provider service.
                             type: string
                         required:
                         - roleArn
@@ -592,28 +396,17 @@ spec:
                     - spekeKeyProvider
                     type: object
                   mssManifests:
-                    description: A list of MSS manifest configurations.
                     items:
-                      description: A Microsoft Smooth Streaming (MSS) manifest configuration.
                       properties:
                         manifestName:
-                          description: An optional string to include in the name of
-                            the manifest.
                           type: string
                         streamSelection:
-                          description: A StreamSelection configuration.
                           properties:
                             maxVideoBitsPerSecond:
-                              description: The maximum video bitrate (bps) to include
-                                in output.
                               type: integer
                             minVideoBitsPerSecond:
-                              description: The minimum video bitrate (bps) to include
-                                in output.
                               type: integer
                             streamOrder:
-                              description: A directive that determines the order of
-                                streams in the output.
                               enum:
                               - ORIGINAL
                               - VIDEO_BITRATE_ASCENDING
@@ -623,18 +416,13 @@ spec:
                       type: object
                     type: array
                   segmentDurationSeconds:
-                    description: Duration (in seconds) of each fragment. Actual fragments
-                      will be rounded to the nearest multiple of the source fragment
-                      duration.
                     type: integer
                 required:
                 - mssManifests
                 type: object
               packagingGroupId:
-                description: The ID of a PackagingGroup.
                 type: string
               tags:
-                description: A collection of tags associated with a resource
                 items:
                   properties:
                     key:
@@ -671,7 +459,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the PackagingConfiguration.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

@@ -49,20 +49,15 @@ spec:
           spec:
             properties:
               associatedTemplateAndRuleList:
-                description: List of templates and rules associated with this policy.
                 items:
-                  description: Associates either a template or a rule with a policy.
                   properties:
                     ruleArn:
-                      description: ARN of the associated rule.
                       type: string
                     templateArn:
-                      description: ARN of the associated template.
                       type: string
                   type: object
                 type: array
               firewallType:
-                description: The type of firewall.
                 enum:
                 - WAF
                 - SHIELD_ADVANCED
@@ -72,28 +67,18 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               policyConfiguration:
-                description: Configuration settings for policy behavior.
                 properties:
                   remediationEnabled:
-                    description: Controls automatic remediation of non-compliant resources.
                     type: boolean
                   resourcesCleanUp:
-                    description: Controls automatic cleanup of unused resources.
                     type: boolean
                   wafConfig:
-                    description: WAF-specific policy settings. Populated only for
-                      WAF firewall type policies.
                     properties:
                       conflictResolution:
-                        description: Conflict-resolution strategy applied to AWS WAF
-                          policies.
                         enum:
                         - MERGE_WHERE_APPLICABLE
                         type: string
                       existingCustomerWebACLResolution:
-                        description: Controls how Network Security Manager handles
-                          remediation when a resource already has a customer-created
-                          WebACL.
                         enum:
                         - RETROFIT
                         - OVERRIDE_ASSOCIATION
@@ -105,11 +90,9 @@ spec:
                     type: object
                 type: object
               policyDescription:
-                description: A description of the policy.
                 maxLength: 256
                 type: string
               policyName:
-                description: The name of the policy.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -118,13 +101,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               priority:
-                description: The priority of the policy.
                 minimum: 1
                 type: integer
               tags:
-                description: The tags associated with the policy.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       maxLength: 128
@@ -220,20 +200,14 @@ spec:
                   type: object
                 type: array
               policyArn:
-                description: The ARN of the policy.
                 type: string
               policyId:
-                description: The unique identifier of the policy.
                 type: string
               status:
-                description: The status of the policy.
                 type: string
               updatedAt:
-                description: An ISO 8601 timestamp indicating when the policy was
-                  last modified.
                 type: string
               version:
-                description: The version number.
                 type: string
             type: object
         required:

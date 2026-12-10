@@ -49,41 +49,29 @@ spec:
           spec:
             properties:
               description:
-                description: Description of the report generator.
                 type: string
               reportContext:
-                description: Details of the license configurations and asset groups
-                  that this generator reports on.
                 properties:
                   licenseAssetGroupArns:
-                    description: Amazon Resource Names (ARNs) of the license asset
-                      groups to include in the report.
                     items:
                       maxLength: 2048
                       minLength: 0
                       type: string
                     type: array
                   licenseConfigurationArns:
-                    description: Amazon Resource Names (ARNs) of the license configurations
-                      that this generator reports on.
                     items:
                       maxLength: 2048
                       minLength: 0
                       type: string
                     type: array
                   reportEndDate:
-                    description: End date for the report data collection period.
                     type: string
                   reportStartDate:
-                    description: Start date for the report data collection period.
                     type: string
                 type: object
               reportFrequency:
-                description: Details about how frequently reports are generated.
                 properties:
                   period:
-                    description: Time period between each report. The period can be
-                      daily, weekly, or monthly.
                     enum:
                     - DAY
                     - WEEK
@@ -91,18 +79,13 @@ spec:
                     - ONE_TIME
                     type: string
                   value:
-                    description: Number of times within the frequency period that
-                      a report is generated. The only supported value is 1.
                     type: integer
                 type: object
               reportGeneratorName:
-                description: Name of the report generator.
                 maxLength: 100
                 minLength: 1
                 type: string
               reportType:
-                description: Type of reports to generate. The report type determines
-                  the data reported on.
                 items:
                   enum:
                   - LicenseConfigurationSummaryReport
@@ -111,15 +94,11 @@ spec:
                   type: string
                 type: array
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The tag key.
                       type: string
                     value:
-                      description: The tag value.
                       type: string
                   required:
                   - key
@@ -149,7 +128,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Amazon Resource Name (ARN) of the report generator.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -203,20 +181,14 @@ spec:
                   type: object
                 type: array
               createTime:
-                description: Time the report was created.
                 type: string
               reportCreatorAccount:
-                description: The AWS account ID used to create the report generator.
                 type: string
               s3Location:
-                description: Details of the S3 bucket that report generator reports
-                  are published to.
                 properties:
                   bucket:
-                    description: Name of the S3 bucket reports are published to.
                     type: string
                   keyPrefix:
-                    description: Prefix of the S3 bucket reports are published to.
                     type: string
                 type: object
             type: object

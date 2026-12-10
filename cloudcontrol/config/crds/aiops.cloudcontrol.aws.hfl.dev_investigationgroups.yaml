@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               chatbotNotificationChannels:
-                description: An array of key-value pairs of notification channels
-                  to apply to this resource.
                 items:
                   properties:
                     chatConfigurationArns:
@@ -64,11 +62,9 @@ spec:
                   type: object
                 type: array
               crossAccountConfigurations:
-                description: An array of cross account configurations.
                 items:
                   properties:
                     sourceRoleArn:
-                      description: The Investigation Role's ARN.
                       maxLength: 2048
                       minLength: 20
                       type: string
@@ -86,13 +82,10 @@ spec:
                     type: string
                 type: object
               investigationGroupPolicy:
-                description: Investigation Group policy
                 type: string
               isCloudTrailEventHistoryEnabled:
-                description: Flag to enable cloud trail history
                 type: boolean
               name:
-                description: User friendly name for resources.
                 maxLength: 512
                 minLength: 1
                 type: string
@@ -101,14 +94,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               retentionInDays:
-                description: The number of days to retain the investigation group
                 type: integer
                 x-kubernetes-validations:
                 - message: 'retentionInDays is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: The Investigation Role's ARN.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -119,7 +110,6 @@ spec:
                   type: string
                 type: array
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
                   properties:
                     key:
@@ -162,7 +152,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Investigation Group's ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -216,16 +205,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp value.
                 type: string
               createdBy:
-                description: User friendly name for resources.
                 type: string
               lastModifiedAt:
-                description: User friendly name for resources.
                 type: string
               lastModifiedBy:
-                description: User friendly name for resources.
                 type: string
             type: object
         required:

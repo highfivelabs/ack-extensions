@@ -1,58 +1,84 @@
 {
-  "typeName" : "AWS::Macie::Session",
-  "description" : "The AWS::Macie::Session resource specifies a new Amazon Macie session. A session is an object that represents the Amazon Macie service. A session is required for Amazon Macie to become operational.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-macie.git",
-  "properties" : {
-    "AwsAccountId" : {
-      "description" : "AWS account ID of customer",
-      "type" : "string"
+  "additionalProperties": false,
+  "handlers": {
+    "create": {
+      "permissions": [
+        "macie2:GetMacieSession",
+        "macie2:EnableMacie",
+        "macie2:ListAutomatedDiscoveryAccounts"
+      ]
     },
-    "Status" : {
-      "description" : "A enumeration value that specifies the status of the Macie Session.",
-      "type" : "string",
-      "enum" : [ "ENABLED", "PAUSED" ],
-      "default" : "ENABLED"
+    "delete": {
+      "permissions": [
+        "macie2:DisableMacie"
+      ]
     },
-    "FindingPublishingFrequency" : {
-      "description" : "A enumeration value that specifies how frequently finding updates are published.",
-      "type" : "string",
-      "enum" : [ "FIFTEEN_MINUTES", "ONE_HOUR", "SIX_HOURS" ],
-      "default" : "SIX_HOURS"
+    "list": {
+      "permissions": [
+        "macie2:GetMacieSession",
+        "macie2:ListAutomatedDiscoveryAccounts"
+      ]
     },
-    "ServiceRole" : {
-      "description" : "Service role used by Macie",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "macie2:GetMacieSession",
+        "macie2:ListAutomatedDiscoveryAccounts"
+      ]
     },
-    "AutomatedDiscoveryStatus" : {
-      "description" : "The status of automated sensitive data discovery for the Macie session.",
-      "type" : "string",
-      "enum" : [ "ENABLED", "DISABLED" ]
+    "update": {
+      "permissions": [
+        "macie2:GetMacieSession",
+        "macie2:UpdateMacieSession",
+        "macie2:ListAutomatedDiscoveryAccounts"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  },
-  "primaryIdentifier" : [ "/properties/AwsAccountId" ],
-  "readOnlyProperties" : [ "/properties/AwsAccountId", "/properties/ServiceRole", "/properties/AutomatedDiscoveryStatus" ],
-  "additionalProperties" : false,
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "macie2:GetMacieSession", "macie2:EnableMacie", "macie2:ListAutomatedDiscoveryAccounts" ]
+  "primaryIdentifier": [
+    "/properties/AwsAccountId"
+  ],
+  "properties": {
+    "AutomatedDiscoveryStatus": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "macie2:GetMacieSession", "macie2:ListAutomatedDiscoveryAccounts" ]
+    "AwsAccountId": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "macie2:GetMacieSession", "macie2:ListAutomatedDiscoveryAccounts" ]
+    "FindingPublishingFrequency": {
+      "default": "SIX_HOURS",
+      "enum": [
+        "FIFTEEN_MINUTES",
+        "ONE_HOUR",
+        "SIX_HOURS"
+      ],
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "macie2:GetMacieSession", "macie2:UpdateMacieSession", "macie2:ListAutomatedDiscoveryAccounts" ]
+    "ServiceRole": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "macie2:DisableMacie" ]
+    "Status": {
+      "default": "ENABLED",
+      "enum": [
+        "ENABLED",
+        "PAUSED"
+      ],
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/AwsAccountId",
+    "/properties/ServiceRole",
+    "/properties/AutomatedDiscoveryStatus"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-macie.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::Macie::Session"
 }

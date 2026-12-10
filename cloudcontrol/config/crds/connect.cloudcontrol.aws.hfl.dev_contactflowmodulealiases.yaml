@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               contactFlowModuleId:
-                description: The identifier of the contact flow module (ARN) this
-                  alias is tied to.
                 maxLength: 500
                 minLength: 1
                 type: string
@@ -59,17 +57,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               contactFlowModuleVersion:
-                description: The version number of the contact flow module this alias
-                  points to.
                 minimum: 1
                 type: integer
               description:
-                description: The description of the alias.
                 maxLength: 500
                 minLength: 0
                 type: string
               name:
-                description: The name of the alias.
                 maxLength: 127
                 minLength: 1
                 type: string
@@ -99,7 +93,6 @@ spec:
                 - region
                 type: object
               aliasId:
-                description: The unique identifier of the alias.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -153,8 +146,6 @@ spec:
                   type: object
                 type: array
               contactFlowModuleAliasARN:
-                description: The identifier of the contact flow module alias (ARN).
-                  This is constructed from the ContactFlowModuleArn and AliasId.
                 type: string
             type: object
         required:

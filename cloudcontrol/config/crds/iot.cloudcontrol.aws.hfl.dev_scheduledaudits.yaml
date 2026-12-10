@@ -49,14 +49,8 @@ spec:
           spec:
             properties:
               dayOfMonth:
-                description: The day of the month on which the scheduled audit takes
-                  place. Can be 1 through 31 or LAST. This field is required if the
-                  frequency parameter is set to MONTHLY.
                 type: string
               dayOfWeek:
-                description: The day of the week on which the scheduled audit takes
-                  place. Can be one of SUN, MON, TUE,WED, THU, FRI, or SAT. This field
-                  is required if the frequency parameter is set to WEEKLY or BIWEEKLY.
                 enum:
                 - SUN
                 - MON
@@ -68,8 +62,6 @@ spec:
                 - UNSET_VALUE
                 type: string
               frequency:
-                description: How often the scheduled audit takes place. Can be one
-                  of DAILY, WEEKLY, BIWEEKLY, or MONTHLY.
                 enum:
                 - DAILY
                 - WEEKLY
@@ -77,7 +69,6 @@ spec:
                 - MONTHLY
                 type: string
               scheduledAuditName:
-                description: The name you want to give to the scheduled audit.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -86,17 +77,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The tag's key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag's value.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -107,8 +94,6 @@ spec:
                 maxItems: 50
                 type: array
               targetCheckNames:
-                description: Which checks are performed during the scheduled audit.
-                  Checks must be enabled for your account.
                 items:
                   type: string
                 type: array
@@ -188,7 +173,6 @@ spec:
                   type: object
                 type: array
               scheduledAuditArn:
-                description: The ARN (Amazon resource name) of the scheduled audit.
                 type: string
             type: object
         required:

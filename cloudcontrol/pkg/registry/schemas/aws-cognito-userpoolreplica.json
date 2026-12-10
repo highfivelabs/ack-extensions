@@ -1,64 +1,132 @@
 {
-  "typeName" : "AWS::Cognito::UserPoolReplica",
-  "description" : "Resource Type definition for AWS::Cognito::UserPoolReplica",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "properties" : {
-    "UserPoolId" : {
-      "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/UserPoolId",
+    "/properties/RegionName",
+    "/properties/UserPoolTagsAtCreate"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cognito-idp:CreateUserPoolReplica",
+        "cognito-idp:ListUserPoolReplicas",
+        "cognito-idp:TagResource",
+        "iam:PassRole",
+        "iam:CreateServiceLinkedRole",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:Decrypt",
+        "kms:Encrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ],
+      "timeoutInMinutes": 2160
     },
-    "RegionName" : {
-      "type" : "string",
-      "minLength" : 5,
-      "maxLength" : 32
+    "delete": {
+      "permissions": [
+        "cognito-idp:DeleteUserPoolReplica",
+        "cognito-idp:DescribeUserPool",
+        "cognito-idp:ListUserPoolReplicas",
+        "iam:PassRole",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:Decrypt",
+        "kms:Encrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ],
+      "timeoutInMinutes": 2160
     },
-    "UserPoolTagsAtCreate" : {
-      "type" : "object",
-      "patternProperties" : {
-        "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$" : {
-          "type" : "string"
-        }
-      },
-      "additionalProperties" : false
-    }
-  },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/UserPoolTagsAtCreate",
-    "permissions" : [ "cognito-idp:TagResource" ]
-  },
-  "additionalProperties" : false,
-  "required" : [ "UserPoolId", "RegionName" ],
-  "createOnlyProperties" : [ "/properties/UserPoolId", "/properties/RegionName", "/properties/UserPoolTagsAtCreate" ],
-  "primaryIdentifier" : [ "/properties/UserPoolId", "/properties/RegionName" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "cognito-idp:CreateUserPoolReplica", "cognito-idp:ListUserPoolReplicas", "cognito-idp:TagResource", "iam:PassRole", "iam:CreateServiceLinkedRole", "kms:CreateGrant", "kms:DescribeKey", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo" ],
-      "timeoutInMinutes" : 2160
-    },
-    "read" : {
-      "permissions" : [ "cognito-idp:ListUserPoolReplicas", "cognito-idp:ListTagsForResource", "kms:CreateGrant", "kms:DescribeKey", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo" ]
-    },
-    "update" : {
-      "permissions" : [ "cognito-idp:ListUserPoolReplicas", "cognito-idp:TagResource", "cognito-idp:UntagResource", "kms:CreateGrant", "kms:DescribeKey", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo" ],
-      "timeoutInMinutes" : 2
-    },
-    "delete" : {
-      "permissions" : [ "cognito-idp:DeleteUserPoolReplica", "cognito-idp:DescribeUserPool", "cognito-idp:ListUserPoolReplicas", "iam:PassRole", "kms:CreateGrant", "kms:DescribeKey", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo" ],
-      "timeoutInMinutes" : 2160
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "UserPoolId" : {
-            "$ref" : "resource-schema.json#/properties/UserPoolId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "UserPoolId": {
+            "$ref": "resource-schema.json#/properties/UserPoolId"
           }
         },
-        "required" : [ "UserPoolId" ]
+        "required": [
+          "UserPoolId"
+        ]
       },
-      "permissions" : [ "cognito-idp:ListUserPoolReplicas", "kms:CreateGrant", "kms:DescribeKey", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo" ]
+      "permissions": [
+        "cognito-idp:ListUserPoolReplicas",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:Decrypt",
+        "kms:Encrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "cognito-idp:ListUserPoolReplicas",
+        "cognito-idp:ListTagsForResource",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:Decrypt",
+        "kms:Encrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "cognito-idp:ListUserPoolReplicas",
+        "cognito-idp:TagResource",
+        "cognito-idp:UntagResource",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:Decrypt",
+        "kms:Encrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ],
+      "timeoutInMinutes": 2
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/UserPoolId",
+    "/properties/RegionName"
+  ],
+  "properties": {
+    "RegionName": {
+      "maxLength": 32,
+      "minLength": 5,
+      "type": "string"
+    },
+    "UserPoolId": {
+      "type": "string"
+    },
+    "UserPoolTagsAtCreate": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "UserPoolId",
+    "RegionName"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "cognito-idp:TagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/UserPoolTagsAtCreate",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Cognito::UserPoolReplica"
 }

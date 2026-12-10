@@ -63,7 +63,6 @@ spec:
               computationPreference:
                 properties:
                   pricingPlanArn:
-                    description: ARN of the attached pricing plan
                     type: string
                 required:
                 - pricingPlanArn
@@ -76,8 +75,6 @@ spec:
                 minLength: 1
                 type: string
               primaryAccountId:
-                description: This account will act as a virtual payer account of the
-                  billing group
                 type: string
                 x-kubernetes-validations:
                 - message: 'primaryAccountId is create-only (CloudFormation createOnlyProperties):
@@ -125,7 +122,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Billing Group ARN
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -179,13 +175,10 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: Creation timestamp in UNIX epoch time format
                 type: integer
               lastModifiedTime:
-                description: Latest modified timestamp in UNIX epoch time format
                 type: integer
               size:
-                description: Number of accounts in the billing group
                 type: integer
               status:
                 type: string

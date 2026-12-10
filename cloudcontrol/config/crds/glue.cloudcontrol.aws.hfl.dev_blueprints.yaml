@@ -48,18 +48,14 @@ spec:
           spec:
             properties:
               blueprintLocation:
-                description: Specifies a path in Amazon S3 where the blueprint is
-                  published.
                 maxLength: 8192
                 minLength: 1
                 type: string
               description:
-                description: A description of the blueprint.
                 maxLength: 512
                 minLength: 1
                 type: string
               name:
-                description: The name of the blueprint.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -68,17 +64,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags to be applied to this blueprint.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -114,7 +106,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the blueprint.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -168,17 +159,12 @@ spec:
                   type: object
                 type: array
               createdOn:
-                description: The date and time the blueprint was registered.
                 type: string
               lastModifiedOn:
-                description: The date and time the blueprint was last modified.
                 type: string
               parameterSpec:
-                description: A JSON string that indicates the list of parameter specifications
-                  for the blueprint.
                 type: string
               status:
-                description: The status of the blueprint registration.
                 type: string
             type: object
         required:

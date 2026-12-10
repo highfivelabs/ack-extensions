@@ -49,32 +49,24 @@ spec:
           spec:
             properties:
               acceptLanguage:
-                description: The language code for the constraint.
                 type: string
               description:
-                description: The description of the launch role constraint.
                 type: string
               localRoleName:
-                description: The local IAM role name to use in the launch constraint.
                 type: string
               portfolioId:
-                description: The ID of the portfolio to which this launch role constraint
-                  applies.
                 type: string
                 x-kubernetes-validations:
                 - message: 'portfolioId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               productId:
-                description: The ID of the product to which this launch role constraint
-                  applies.
                 type: string
                 x-kubernetes-validations:
                 - message: 'productId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: The ARN of the IAM role used for the launch constraint.
                 type: string
             required:
             - portfolioId
@@ -155,7 +147,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The unique identifier for the launch role constraint.
                 type: string
             type: object
         required:

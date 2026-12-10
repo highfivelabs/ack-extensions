@@ -1,133 +1,188 @@
 {
-  "typeName" : "AWS::Omics::VariantStore",
-  "description" : "Definition of AWS::Omics::VariantStore Resource Type",
-  "definitions" : {
-    "EncryptionType" : {
-      "type" : "string",
-      "enum" : [ "KMS" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/Reference",
+    "/properties/SseConfig",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "EncryptionType": {
+      "enum": [
+        "KMS"
+      ],
+      "type": "string"
     },
-    "ReferenceItem" : {
-      "type" : "object",
-      "properties" : {
-        "ReferenceArn" : {
-          "type" : "string",
-          "maxLength" : 127,
-          "minLength" : 1,
-          "pattern" : "^arn:.+$"
+    "ReferenceItem": {
+      "additionalProperties": false,
+      "properties": {
+        "ReferenceArn": {
+          "maxLength": 127,
+          "minLength": 1,
+          "pattern": "^arn:.+$",
+          "type": "string"
         }
       },
-      "required" : [ "ReferenceArn" ],
-      "additionalProperties" : false
+      "required": [
+        "ReferenceArn"
+      ],
+      "type": "object"
     },
-    "SseConfig" : {
-      "type" : "object",
-      "properties" : {
-        "Type" : {
-          "$ref" : "#/definitions/EncryptionType"
+    "SseConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "KeyArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "arn:([^:\n]*):([^:\n]*):([^:\n]*):([0-9]{12}):([^:\n]*)",
+          "type": "string"
         },
-        "KeyArn" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 20,
-          "pattern" : "arn:([^:\n]*):([^:\n]*):([^:\n]*):([0-9]{12}):([^:\n]*)"
+        "Type": {
+          "$ref": "#/definitions/EncryptionType"
         }
       },
-      "required" : [ "Type" ],
-      "additionalProperties" : false
+      "required": [
+        "Type"
+      ],
+      "type": "object"
     },
-    "StoreStatus" : {
-      "type" : "string",
-      "enum" : [ "CREATING", "UPDATING", "DELETING", "ACTIVE", "FAILED" ]
+    "StoreStatus": {
+      "enum": [
+        "CREATING",
+        "UPDATING",
+        "DELETING",
+        "ACTIVE",
+        "FAILED"
+      ],
+      "type": "string"
     },
-    "TagMap" : {
-      "type" : "object",
-      "patternProperties" : {
-        ".+" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+    "TagMap": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "CreationTime" : {
-      "type" : "string",
-      "format" : "date-time"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "omics:CreateVariantStore",
+        "omics:TagResource",
+        "kms:DescribeKey",
+        "kms:GenerateDataKey",
+        "kms:CreateGrant",
+        "ram:AcceptResourceShareInvitation",
+        "ram:GetResourceShareInvitations",
+        "omics:GetVariantStore"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 500,
-      "minLength" : 0
+    "delete": {
+      "permissions": [
+        "omics:DeleteVariantStore",
+        "omics:ListVariantStores"
+      ]
     },
-    "Id" : {
-      "type" : "string",
-      "pattern" : "^[a-f0-9]{12}$"
+    "list": {
+      "permissions": [
+        "omics:ListVariantStores"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "pattern" : "^([a-z]){1}([a-z0-9_]){2,254}"
+    "read": {
+      "permissions": [
+        "omics:GetVariantStore"
+      ]
     },
-    "Reference" : {
-      "$ref" : "#/definitions/ReferenceItem"
-    },
-    "SseConfig" : {
-      "$ref" : "#/definitions/SseConfig"
-    },
-    "Status" : {
-      "$ref" : "#/definitions/StoreStatus"
-    },
-    "StatusMessage" : {
-      "type" : "string",
-      "maxLength" : 1000,
-      "minLength" : 0
-    },
-    "StoreArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 20,
-      "pattern" : "^arn:([^:\n]*):([^:\n]*):([^:\n]*):([0-9]{12}):([^:\n]*)$"
-    },
-    "StoreSizeBytes" : {
-      "type" : "number"
-    },
-    "Tags" : {
-      "$ref" : "#/definitions/TagMap"
-    },
-    "UpdateTime" : {
-      "type" : "string",
-      "format" : "date-time"
+    "update": {
+      "permissions": [
+        "omics:UpdateVariantStore",
+        "omics:TagResource",
+        "omics:UntagResource",
+        "omics:ListTagsForResource",
+        "omics:GetVariantStore"
+      ]
     }
   },
-  "required" : [ "Name", "Reference" ],
-  "readOnlyProperties" : [ "/properties/CreationTime", "/properties/Id", "/properties/Status", "/properties/StatusMessage", "/properties/StoreArn", "/properties/StoreSizeBytes", "/properties/UpdateTime" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/Reference", "/properties/SseConfig", "/properties/Tags" ],
-  "primaryIdentifier" : [ "/properties/Name" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "omics:TagResource", "omics:UntagResource", "omics:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "omics:CreateVariantStore", "omics:TagResource", "kms:DescribeKey", "kms:GenerateDataKey", "kms:CreateGrant", "ram:AcceptResourceShareInvitation", "ram:GetResourceShareInvitations", "omics:GetVariantStore" ]
+  "primaryIdentifier": [
+    "/properties/Name"
+  ],
+  "properties": {
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "omics:GetVariantStore" ]
+    "Description": {
+      "maxLength": 500,
+      "minLength": 0,
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "omics:UpdateVariantStore", "omics:TagResource", "omics:UntagResource", "omics:ListTagsForResource", "omics:GetVariantStore" ]
+    "Id": {
+      "pattern": "^[a-f0-9]{12}$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "omics:DeleteVariantStore", "omics:ListVariantStores" ]
+    "Name": {
+      "pattern": "^([a-z]){1}([a-z0-9_]){2,254}",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "omics:ListVariantStores" ]
+    "Reference": {
+      "$ref": "#/definitions/ReferenceItem"
+    },
+    "SseConfig": {
+      "$ref": "#/definitions/SseConfig"
+    },
+    "Status": {
+      "$ref": "#/definitions/StoreStatus"
+    },
+    "StatusMessage": {
+      "maxLength": 1000,
+      "minLength": 0,
+      "type": "string"
+    },
+    "StoreArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:([^:\n]*):([^:\n]*):([^:\n]*):([0-9]{12}):([^:\n]*)$",
+      "type": "string"
+    },
+    "StoreSizeBytes": {
+      "type": "number"
+    },
+    "Tags": {
+      "$ref": "#/definitions/TagMap"
+    },
+    "UpdateTime": {
+      "format": "date-time",
+      "type": "string"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/CreationTime",
+    "/properties/Id",
+    "/properties/Status",
+    "/properties/StatusMessage",
+    "/properties/StoreArn",
+    "/properties/StoreSizeBytes",
+    "/properties/UpdateTime"
+  ],
+  "required": [
+    "Name",
+    "Reference"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "omics:TagResource",
+      "omics:UntagResource",
+      "omics:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Omics::VariantStore"
 }

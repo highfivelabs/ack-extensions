@@ -82,12 +82,10 @@ spec:
                     type: object
                 type: object
               description:
-                description: The description of the UsageProfile.
                 maxLength: 512
                 minLength: 1
                 type: string
               name:
-                description: The name of the UsageProfile.
                 maxLength: 128
                 minLength: 5
                 type: string
@@ -96,16 +94,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags to be applied to this UsageProfiles.
                 items:
                   properties:
                     key:
-                      description: A key to identify the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Corresponding tag value for the key.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -191,7 +186,6 @@ spec:
                   type: object
                 type: array
               createdOn:
-                description: Creation time.
                 type: string
             type: object
         required:

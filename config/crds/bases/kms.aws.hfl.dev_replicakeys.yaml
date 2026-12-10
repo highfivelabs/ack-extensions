@@ -35,7 +35,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: ReplicaKey is the Schema for the ReplicaKeys API
         properties:
           apiVersion:
             description: |-
@@ -60,27 +59,16 @@ spec:
               another Region, of a multi-Region primary KMS key (ReplicateKey).
             properties:
               bypassPolicyLockoutSafetyCheck:
-                description: |-
-                  Skips ("bypasses") the key policy lockout safety check. The default value
-                  is false. Setting it to true increases the risk that the KMS key becomes
-                  unmanageable.
                 type: boolean
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               description:
-                description: |-
-                  A description of the replica key. The description is not a shared
-                  property of multi-Region keys; KMS does not synchronize it.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               keyID:
-                description: |-
-                  The key ID or key ARN of the multi-Region primary key to replicate,
-                  for example mrk-1234abcd12ab34cd56ef1234567890ab. The primary key is in
-                  the Region this object's manager acts in.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -108,9 +96,6 @@ spec:
                   Regex Pattern: `^[\u0009\u000A\u000D -ÿ]+$`
                 type: string
               replicaRegion:
-                description: |-
-                  The Region of the replica key, such as us-east-1. It must differ from
-                  the primary key's Region and from its other replicas'.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -120,16 +105,6 @@ spec:
                   The replica's tags. Tags are not a shared property of multi-Region
                   keys.
                 items:
-                  description: |-
-                    A key-value pair. A tag consists of a tag key and a tag value. Tag keys and
-                    tag values are both required, but tag values can be empty (null) strings.
-
-                    Do not include confidential or sensitive information in this field. This
-                    field may be displayed in plaintext in CloudTrail logs and other output.
-
-                    For information about the rules that apply to tag keys and tag values, see
-                    User-Defined Tag Restrictions (https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/allocation-tag-restrictions.html)
-                    in the Amazon Web Services Billing and Cost Management User Guide.
                   properties:
                     tagKey:
                       type: string
@@ -148,9 +123,10 @@ spec:
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -180,11 +156,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service
@@ -215,10 +186,6 @@ spec:
                   type: object
                 type: array
               replicaKeyMetadata:
-                description: |-
-                  Displays details about the new replica key, read in its own Region,
-                  including its Amazon Resource Name (key ARN) and Key states of KMS keys
-                  (https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html).
                 properties:
                   arn:
                     type: string

@@ -51,7 +51,6 @@ spec:
               connectPeerConfiguration:
                 properties:
                   insideCidrBlocks:
-                    description: The range of interior BGP peer IP addresses.
                     items:
                       type: string
                     type: array
@@ -61,8 +60,6 @@ spec:
                         the resource is made'
                       rule: self == oldSelf
                   peerAddress:
-                    description: The peer IP address (GRE outer IP address) on the
-                      appliance side of the Connect peer.
                     type: string
                     x-kubernetes-validations:
                     - message: 'connectPeerConfiguration.peerAddress is create-only
@@ -70,8 +67,6 @@ spec:
                         the resource is made'
                       rule: self == oldSelf
                   transitGatewayAddress:
-                    description: The Connect peer IP address on the transit gateway
-                      side of the tunnel.
                     type: string
                     x-kubernetes-validations:
                     - message: 'connectPeerConfiguration.transitGatewayAddress is
@@ -100,22 +95,15 @@ spec:
                     after the resource is made'
                   rule: has(self.transitGatewayAddress) == has(oldSelf.transitGatewayAddress)
               tags:
-                description: The tags for the Connect Peer.
                 items:
                   properties:
                     key:
-                      description: 'The key of the tag. Constraints: Tag keys are
-                        case-sensitive and accept a maximum of 127 Unicode characters.
-                        May not begin with aws: .'
                       type: string
                     value:
-                      description: 'The value of the tag. Constraints: Tag values
-                        are case-sensitive and accept a maximum of 256 Unicode characters.'
                       type: string
                   type: object
                 type: array
               transitGatewayAttachmentId:
-                description: The ID of the Connect attachment.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayAttachmentId is create-only (CloudFormation
@@ -231,13 +219,10 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The creation time.
                 type: string
               state:
-                description: The state of the Connect peer.
                 type: string
               transitGatewayConnectPeerId:
-                description: The ID of the Connect peer.
                 type: string
             type: object
         required:

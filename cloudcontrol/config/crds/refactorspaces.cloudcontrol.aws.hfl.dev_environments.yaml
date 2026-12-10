@@ -74,18 +74,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Metadata that you can assign to help organize the frameworks
-                  that you create. Each tag is a key-value pair.
                 items:
-                  description: A label for tagging Environment resource
                   properties:
                     key:
-                      description: A string used to identify this tag
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: A string containing the value for the tag
                       maxLength: 256
                       minLength: 0
                       type: string

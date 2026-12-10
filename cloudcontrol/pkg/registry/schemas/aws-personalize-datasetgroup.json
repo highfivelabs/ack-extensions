@@ -1,94 +1,123 @@
 {
-  "typeName" : "AWS::Personalize::DatasetGroup",
-  "description" : "Resource Schema for AWS::Personalize::DatasetGroup.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-personalize",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/RoleArn",
+    "/properties/KmsKeyArn",
+    "/properties/Domain",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "DatasetGroupArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the dataset group.",
-      "type" : "string",
-      "pattern" : "arn:([a-z\\d-]+):personalize:.*:.*:.+",
-      "maxLength" : 256
+  "handlers": {
+    "create": {
+      "permissions": [
+        "personalize:CreateDatasetGroup",
+        "personalize:DescribeDatasetGroup",
+        "personalize:ListTagsForResource",
+        "personalize:TagResource",
+        "iam:PassRole"
+      ]
     },
-    "Name" : {
-      "description" : "The name for the new dataset group.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 63,
-      "pattern" : "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*"
+    "delete": {
+      "permissions": [
+        "personalize:DescribeDatasetGroup",
+        "personalize:DeleteDatasetGroup"
+      ]
     },
-    "KmsKeyArn" : {
-      "description" : "The Amazon Resource Name(ARN) of a AWS Key Management Service (KMS) key used to encrypt the datasets.",
-      "type" : "string",
-      "maxLength" : 2048,
-      "pattern" : "arn:aws.*:kms:.*:[0-9]{12}:key/.*"
+    "list": {
+      "permissions": [
+        "personalize:ListDatasetGroups"
+      ]
     },
-    "RoleArn" : {
-      "description" : "The ARN of the AWS Identity and Access Management (IAM) role that has permissions to access the AWS Key Management Service (KMS) key. Supplying an IAM role is only valid when also specifying a KMS key.",
-      "type" : "string",
-      "pattern" : "arn:([a-z\\d-]+):iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+",
-      "minLength" : 0,
-      "maxLength" : 256
+    "read": {
+      "permissions": [
+        "personalize:DescribeDatasetGroup",
+        "personalize:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/DatasetGroupArn"
+  ],
+  "properties": {
+    "DatasetGroupArn": {
+      "maxLength": 256,
+      "pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+",
+      "type": "string"
     },
-    "Domain" : {
-      "description" : "The domain of a Domain dataset group.",
-      "type" : "string",
-      "enum" : [ "ECOMMERCE", "VIDEO_ON_DEMAND" ]
+    "Domain": {
+      "enum": [
+        "ECOMMERCE",
+        "VIDEO_ON_DEMAND"
+      ],
+      "type": "string"
     },
-    "Tags" : {
-      "description" : "The tags used to organize, track, or control access for this resource.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "KmsKeyArn": {
+      "maxLength": 2048,
+      "pattern": "arn:aws.*:kms:.*:[0-9]{12}:key/.*",
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 63,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*",
+      "type": "string"
+    },
+    "RoleArn": {
+      "maxLength": 256,
+      "minLength": 0,
+      "pattern": "arn:([a-z\\d-]+):iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+",
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "minItems" : 0,
-      "maxItems" : 50
+      "maxItems": 50,
+      "minItems": 0,
+      "type": "array"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "personalize:TagResource", "personalize:UntagResource", "personalize:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/DatasetGroupArn"
+  ],
+  "required": [
+    "Name"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-personalize",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "personalize:TagResource",
+      "personalize:UntagResource",
+      "personalize:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
   },
-  "createOnlyProperties" : [ "/properties/Name", "/properties/RoleArn", "/properties/KmsKeyArn", "/properties/Domain", "/properties/Tags" ],
-  "readOnlyProperties" : [ "/properties/DatasetGroupArn" ],
-  "primaryIdentifier" : [ "/properties/DatasetGroupArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "personalize:CreateDatasetGroup", "personalize:DescribeDatasetGroup", "personalize:ListTagsForResource", "personalize:TagResource", "iam:PassRole" ]
-    },
-    "read" : {
-      "permissions" : [ "personalize:DescribeDatasetGroup", "personalize:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "personalize:DescribeDatasetGroup", "personalize:DeleteDatasetGroup" ]
-    },
-    "list" : {
-      "permissions" : [ "personalize:ListDatasetGroups" ]
-    }
-  }
+  "typeName": "AWS::Personalize::DatasetGroup"
 }

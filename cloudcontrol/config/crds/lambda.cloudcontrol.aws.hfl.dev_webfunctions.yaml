@@ -49,11 +49,6 @@ spec:
           spec:
             properties:
               functionName:
-                description: The name of the web function. The name can contain letters,
-                  numbers, hyphens (-), and underscores (_), and cannot begin or end
-                  with a hyphen or an underscore. The length constraint applies only
-                  to the full ARN. If you specify only the function name, it is limited
-                  to 64 characters in length.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -62,17 +57,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A list of tags to apply to the function.
                 items:
-                  description: A key-value pair to associate with the function.
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -156,19 +147,14 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the function was created.
                 type: string
               functionArn:
-                description: The Amazon Resource Name (ARN) of the function.
                 type: string
               state:
-                description: The current state of the function.
                 type: string
               stateReason:
-                description: The reason for the function's current state.
                 type: string
               updatedAt:
-                description: The timestamp when the function was last updated.
                 type: string
             type: object
         required:

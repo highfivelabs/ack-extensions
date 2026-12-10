@@ -74,7 +74,6 @@ spec:
                     items:
                       properties:
                         certificateAuthorityArn:
-                          description: A resource ARN.
                           maxLength: 256
                           minLength: 1
                           type: string
@@ -162,7 +161,6 @@ spec:
                           items:
                             properties:
                               resourceArn:
-                                description: A resource ARN.
                                 maxLength: 256
                                 minLength: 1
                                 type: string
@@ -257,7 +255,6 @@ spec:
                   type: object
                 type: array
               tlsInspectionConfigurationArn:
-                description: A resource ARN.
                 type: string
               tlsInspectionConfigurationId:
                 type: string

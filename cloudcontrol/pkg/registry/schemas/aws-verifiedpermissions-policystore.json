@@ -1,222 +1,296 @@
 {
-  "typeName" : "AWS::VerifiedPermissions::PolicyStore",
-  "description" : "Represents a policy store that you can place schema, policies, and policy templates in to validate authorization requests",
-  "definitions" : {
-    "ValidationMode" : {
-      "type" : "string",
-      "enum" : [ "OFF", "STRICT" ]
+  "additionalProperties": false,
+  "definitions": {
+    "Default": {
+      "additionalProperties": false,
+      "type": "object"
     },
-    "ValidationSettings" : {
-      "type" : "object",
-      "properties" : {
-        "Mode" : {
-          "$ref" : "#/definitions/ValidationMode"
+    "DeletionMode": {
+      "default": "DISABLED",
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
+    },
+    "DeletionProtection": {
+      "additionalProperties": false,
+      "properties": {
+        "Mode": {
+          "$ref": "#/definitions/DeletionMode"
         }
       },
-      "required" : [ "Mode" ],
-      "additionalProperties" : false
+      "required": [
+        "Mode"
+      ],
+      "type": "object"
     },
-    "SchemaJson" : {
-      "type" : "string"
-    },
-    "SchemaDefinition" : {
-      "type" : "object",
-      "properties" : {
-        "CedarJson" : {
-          "$ref" : "#/definitions/SchemaJson"
+    "EncryptionContext": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^.+$": {
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DeletionMode" : {
-      "type" : "string",
-      "default" : "DISABLED",
-      "enum" : [ "ENABLED", "DISABLED" ]
-    },
-    "DeletionProtection" : {
-      "type" : "object",
-      "properties" : {
-        "Mode" : {
-          "$ref" : "#/definitions/DeletionMode"
-        }
-      },
-      "required" : [ "Mode" ],
-      "additionalProperties" : false
-    },
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+    "EncryptionSettings": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "KmsEncryptionSettings": {
+              "$ref": "#/definitions/KmsEncryptionSettings"
+            }
+          },
+          "required": [
+            "KmsEncryptionSettings"
+          ],
+          "type": "object"
         },
-        "Value" : {
-          "type" : "string"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Default": {
+              "$ref": "#/definitions/Default"
+            }
+          },
+          "required": [
+            "Default"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "KmsEncryptionSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "EncryptionContext": {
+          "$ref": "#/definitions/EncryptionContext"
+        },
+        "Key": {
+          "$ref": "#/definitions/KmsKey"
         }
       },
-      "required" : [ "Key", "Value" ]
+      "required": [
+        "Key"
+      ],
+      "type": "object"
     },
-    "EncryptionSettings" : {
-      "type" : "object",
-      "oneOf" : [ {
-        "type" : "object",
-        "required" : [ "KmsEncryptionSettings" ],
-        "properties" : {
-          "KmsEncryptionSettings" : {
-            "$ref" : "#/definitions/KmsEncryptionSettings"
-          }
+    "KmsEncryptionState": {
+      "additionalProperties": false,
+      "properties": {
+        "EncryptionContext": {
+          "$ref": "#/definitions/EncryptionContext"
         },
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "required" : [ "Default" ],
-        "properties" : {
-          "Default" : {
-            "$ref" : "#/definitions/Default"
-          }
-        },
-        "additionalProperties" : false
-      } ]
-    },
-    "Default" : {
-      "type" : "object",
-      "additionalProperties" : false
-    },
-    "KmsEncryptionState" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "$ref" : "#/definitions/KmsKey"
-        },
-        "EncryptionContext" : {
-          "$ref" : "#/definitions/EncryptionContext"
+        "Key": {
+          "$ref": "#/definitions/KmsKey"
         }
       },
-      "required" : [ "Key", "EncryptionContext" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "EncryptionContext"
+      ],
+      "type": "object"
     },
-    "KmsEncryptionSettings" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "$ref" : "#/definitions/KmsKey"
+    "KmsKey": {
+      "pattern": "^[a-zA-Z0-9:/_-]+$",
+      "type": "string"
+    },
+    "SchemaDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "CedarJson": {
+          "$ref": "#/definitions/SchemaJson"
+        }
+      },
+      "type": "object"
+    },
+    "SchemaJson": {
+      "type": "string"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "EncryptionContext" : {
-          "$ref" : "#/definitions/EncryptionContext"
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Key" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "KmsKey" : {
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9:/_-]+$"
+    "ValidationMode": {
+      "enum": [
+        "OFF",
+        "STRICT"
+      ],
+      "type": "string"
     },
-    "EncryptionContext" : {
-      "type" : "object",
-      "patternProperties" : {
-        "^.+$" : {
-          "type" : "string",
-          "minLength" : 1
+    "ValidationSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "Mode": {
+          "$ref": "#/definitions/ValidationMode"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Mode"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "maxLength" : 2500,
-      "minLength" : 1,
-      "pattern" : "^arn:[^:]*:[^:]*:[^:]*:[^:]*:.*$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "verifiedpermissions:CreatePolicyStore",
+        "verifiedpermissions:TagResource",
+        "verifiedpermissions:GetPolicyStore",
+        "verifiedpermissions:PutSchema",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:Encrypt",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:ReEncryptFrom",
+        "kms:ReEncryptTo"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 150,
-      "minLength" : 0
+    "delete": {
+      "permissions": [
+        "verifiedpermissions:DeletePolicyStore",
+        "verifiedpermissions:GetPolicyStore"
+      ]
     },
-    "PolicyStoreId" : {
-      "type" : "string",
-      "maxLength" : 200,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9-]*$"
+    "list": {
+      "permissions": [
+        "verifiedpermissions:ListPolicyStores",
+        "verifiedpermissions:GetPolicyStore",
+        "verifiedpermissions:GetSchema"
+      ]
     },
-    "ValidationSettings" : {
-      "$ref" : "#/definitions/ValidationSettings"
+    "read": {
+      "permissions": [
+        "verifiedpermissions:GetPolicyStore",
+        "verifiedpermissions:ListTagsForResource",
+        "verifiedpermissions:GetSchema"
+      ]
     },
-    "Schema" : {
-      "$ref" : "#/definitions/SchemaDefinition"
-    },
-    "DeletionProtection" : {
-      "$ref" : "#/definitions/DeletionProtection"
-    },
-    "EncryptionSettings" : {
-      "$ref" : "#/definitions/EncryptionSettings"
-    },
-    "Tags" : {
-      "description" : "The tags to add to the policy store",
-      "type" : "array",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "EncryptionState" : {
-      "type" : "object",
-      "oneOf" : [ {
-        "type" : "object",
-        "required" : [ "KmsEncryptionState" ],
-        "properties" : {
-          "KmsEncryptionState" : {
-            "$ref" : "#/definitions/KmsEncryptionState"
-          }
-        },
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "required" : [ "Default" ],
-        "properties" : {
-          "Default" : {
-            "$ref" : "#/definitions/Default"
-          }
-        },
-        "additionalProperties" : false
-      } ]
+    "update": {
+      "permissions": [
+        "verifiedpermissions:UpdatePolicyStore",
+        "verifiedpermissions:GetPolicyStore",
+        "verifiedpermissions:TagResource",
+        "verifiedpermissions:UntagResource",
+        "verifiedpermissions:GetSchema",
+        "verifiedpermissions:PutSchema",
+        "kms:Decrypt"
+      ]
     }
   },
-  "required" : [ "ValidationSettings" ],
-  "writeOnlyProperties" : [ "/properties/EncryptionSettings" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/PolicyStoreId", "/properties/EncryptionState" ],
-  "primaryIdentifier" : [ "/properties/PolicyStoreId" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "verifiedpermissions:TagResource", "verifiedpermissions:ListTagsForResource", "verifiedpermissions:UntagResource" ]
-  },
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-avp",
-  "propertyTransform" : {
-    "/properties/Schema/CedarJson" : "$join([CedarJson, \"{}\"])"
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "verifiedpermissions:CreatePolicyStore", "verifiedpermissions:TagResource", "verifiedpermissions:GetPolicyStore", "verifiedpermissions:PutSchema", "kms:Decrypt", "kms:DescribeKey", "kms:Encrypt", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo" ]
+  "primaryIdentifier": [
+    "/properties/PolicyStoreId"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 2500,
+      "minLength": 1,
+      "pattern": "^arn:[^:]*:[^:]*:[^:]*:[^:]*:.*$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "verifiedpermissions:GetPolicyStore", "verifiedpermissions:ListTagsForResource", "verifiedpermissions:GetSchema" ]
+    "DeletionProtection": {
+      "$ref": "#/definitions/DeletionProtection"
     },
-    "update" : {
-      "permissions" : [ "verifiedpermissions:UpdatePolicyStore", "verifiedpermissions:GetPolicyStore", "verifiedpermissions:TagResource", "verifiedpermissions:UntagResource", "verifiedpermissions:GetSchema", "verifiedpermissions:PutSchema", "kms:Decrypt" ]
+    "Description": {
+      "maxLength": 150,
+      "minLength": 0,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "verifiedpermissions:DeletePolicyStore", "verifiedpermissions:GetPolicyStore" ]
+    "EncryptionSettings": {
+      "$ref": "#/definitions/EncryptionSettings"
     },
-    "list" : {
-      "permissions" : [ "verifiedpermissions:ListPolicyStores", "verifiedpermissions:GetPolicyStore", "verifiedpermissions:GetSchema" ]
+    "EncryptionState": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "KmsEncryptionState": {
+              "$ref": "#/definitions/KmsEncryptionState"
+            }
+          },
+          "required": [
+            "KmsEncryptionState"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Default": {
+              "$ref": "#/definitions/Default"
+            }
+          },
+          "required": [
+            "Default"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "PolicyStoreId": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9-]*$",
+      "type": "string"
+    },
+    "Schema": {
+      "$ref": "#/definitions/SchemaDefinition"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "ValidationSettings": {
+      "$ref": "#/definitions/ValidationSettings"
     }
   },
-  "additionalProperties" : false
+  "propertyTransform": {
+    "/properties/Schema/CedarJson": "$join([CedarJson, \"{}\"])"
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/PolicyStoreId",
+    "/properties/EncryptionState"
+  ],
+  "required": [
+    "ValidationSettings"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-avp",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "verifiedpermissions:TagResource",
+      "verifiedpermissions:ListTagsForResource",
+      "verifiedpermissions:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::VerifiedPermissions::PolicyStore",
+  "writeOnlyProperties": [
+    "/properties/EncryptionSettings"
+  ]
 }

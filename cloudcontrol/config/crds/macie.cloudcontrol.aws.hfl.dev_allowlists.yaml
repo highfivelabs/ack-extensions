@@ -48,10 +48,8 @@ spec:
           spec:
             properties:
               criteria:
-                description: The regex or s3 object to use for the AllowList.
                 properties:
                   regex:
-                    description: The S3 object key for the AllowList.
                     type: string
                   s3WordsList:
                     properties:
@@ -65,21 +63,15 @@ spec:
                     type: object
                 type: object
               description:
-                description: Description of AllowList.
                 type: string
               name:
-                description: Name of AllowList.
                 type: string
               tags:
-                description: A collection of tags associated with a resource
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The tag's key.
                       type: string
                     value:
-                      description: The tag's value.
                       type: string
                   required:
                   - key
@@ -107,7 +99,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: AllowList ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -161,10 +152,8 @@ spec:
                   type: object
                 type: array
               id:
-                description: AllowList ID.
                 type: string
               status:
-                description: The status for the AllowList
                 type: string
             type: object
         required:

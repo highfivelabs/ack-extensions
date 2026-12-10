@@ -49,13 +49,9 @@ spec:
           spec:
             properties:
               aggregationPeriod:
-                description: The time, in seconds, that metrics are aggregated and
-                  sent to Amazon CloudWatch. Valid values are either 30 or 60.
                 minimum: 30
                 type: integer
               monitorName:
-                description: The name identifying the monitor. It can contain only
-                  letters, underscores (_), or dashes (-), and can be up to 200 characters.
                 maxLength: 200
                 minLength: 1
                 type: string
@@ -64,7 +60,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags for the monitor.
                 items:
                   properties:
                     key:
@@ -156,16 +151,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time and date when the monitor was created.
                 type: string
               modifiedAt:
-                description: The time and date when the monitor was last modified.
                 type: string
               monitorArn:
-                description: The ARN of the monitor.
                 type: string
               state:
-                description: The state of the monitor.
                 type: string
             type: object
         required:

@@ -1,143 +1,166 @@
 {
-  "typeName" : "AWS::GlobalAccelerator::EndpointGroup",
-  "description" : "Resource Type definition for AWS::GlobalAccelerator::EndpointGroup",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-globalaccelerator",
-  "definitions" : {
-    "EndpointConfiguration" : {
-      "description" : "The configuration for a given endpoint",
-      "type" : "object",
-      "properties" : {
-        "EndpointId" : {
-          "description" : "Id of the endpoint. For Network/Application Load Balancer this value is the ARN.  For EIP, this value is the allocation ID.  For EC2 instances, this is the EC2 instance ID",
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/EndpointGroupRegion",
+    "/properties/ListenerArn"
+  ],
+  "definitions": {
+    "EndpointConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AttachmentArn": {
+          "type": "string"
         },
-        "AttachmentArn" : {
-          "description" : "Attachment ARN that provides access control to the cross account endpoint. Not required for resources hosted in the same account as the endpoint group.",
-          "type" : "string"
+        "ClientIPPreservationEnabled": {
+          "default": true,
+          "type": "boolean"
         },
-        "Weight" : {
-          "description" : "The weight for the endpoint.",
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 255,
-          "default" : 100
+        "EndpointId": {
+          "type": "string"
         },
-        "ClientIPPreservationEnabled" : {
-          "description" : "true if client ip should be preserved",
-          "type" : "boolean",
-          "default" : true
+        "Weight": {
+          "default": 100,
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
         }
       },
-      "required" : [ "EndpointId" ],
-      "additionalProperties" : false
+      "required": [
+        "EndpointId"
+      ],
+      "type": "object"
     },
-    "Port" : {
-      "description" : "A network port number",
-      "type" : "integer",
-      "minimum" : 0,
-      "maximum" : 65535
+    "Port": {
+      "maximum": 65535,
+      "minimum": 0,
+      "type": "integer"
     },
-    "PortOverride" : {
-      "description" : "listener to endpoint port mapping.",
-      "type" : "object",
-      "properties" : {
-        "ListenerPort" : {
-          "$ref" : "#/definitions/Port"
+    "PortOverride": {
+      "additionalProperties": false,
+      "properties": {
+        "EndpointPort": {
+          "$ref": "#/definitions/Port"
         },
-        "EndpointPort" : {
-          "$ref" : "#/definitions/Port"
+        "ListenerPort": {
+          "$ref": "#/definitions/Port"
         }
       },
-      "required" : [ "ListenerPort", "EndpointPort" ],
-      "additionalProperties" : false
+      "required": [
+        "ListenerPort",
+        "EndpointPort"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "ListenerArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the listener",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "globalaccelerator:CreateEndpointGroup",
+        "globalaccelerator:DescribeEndpointGroup",
+        "globalaccelerator:DescribeAccelerator",
+        "globalaccelerator:DescribeListener",
+        "globalaccelerator:ListAccelerators",
+        "globalaccelerator:ListListeners"
+      ]
     },
-    "EndpointGroupRegion" : {
-      "description" : "The name of the AWS Region where the endpoint group is located",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "globalaccelerator:DeleteEndpointGroup",
+        "globalaccelerator:DescribeEndpointGroup",
+        "globalaccelerator:DescribeAccelerator"
+      ]
     },
-    "EndpointConfigurations" : {
-      "description" : "The list of endpoint objects.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/EndpointConfiguration"
-      }
+    "list": {
+      "permissions": [
+        "globalaccelerator:ListEndpointGroups"
+      ]
     },
-    "TrafficDialPercentage" : {
-      "description" : "The percentage of traffic to sent to an AWS Region",
-      "type" : "number",
-      "minimum" : 0,
-      "maximum" : 100,
-      "default" : 100
+    "read": {
+      "permissions": [
+        "globalaccelerator:DescribeEndpointGroup"
+      ]
     },
-    "HealthCheckPort" : {
-      "description" : "The port that AWS Global Accelerator uses to check the health of endpoints in this endpoint group.",
-      "type" : "integer",
-      "minimum" : -1,
-      "maximum" : 65535,
-      "default" : -1
-    },
-    "HealthCheckProtocol" : {
-      "description" : "The protocol that AWS Global Accelerator uses to check the health of endpoints in this endpoint group.",
-      "type" : "string",
-      "default" : "TCP",
-      "enum" : [ "TCP", "HTTP", "HTTPS" ]
-    },
-    "HealthCheckPath" : {
-      "description" : "",
-      "type" : "string",
-      "default" : "/"
-    },
-    "HealthCheckIntervalSeconds" : {
-      "description" : "The time in seconds between each health check for an endpoint. Must be a value of 10 or 30",
-      "type" : "integer",
-      "default" : 30
-    },
-    "ThresholdCount" : {
-      "description" : "The number of consecutive health checks required to set the state of the endpoint to unhealthy.",
-      "type" : "integer",
-      "default" : 3
-    },
-    "EndpointGroupArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the endpoint group",
-      "type" : "string"
-    },
-    "PortOverrides" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/PortOverride"
-      }
+    "update": {
+      "permissions": [
+        "globalaccelerator:UpdateEndpointGroup",
+        "globalaccelerator:DescribeEndpointGroup",
+        "globalaccelerator:DescribeListener",
+        "globalaccelerator:DescribeAccelerator"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : false
-  },
-  "required" : [ "ListenerArn", "EndpointGroupRegion" ],
-  "createOnlyProperties" : [ "/properties/EndpointGroupRegion", "/properties/ListenerArn" ],
-  "writeOnlyProperties" : [ "/properties/EndpointConfigurations/*/AttachmentArn" ],
-  "readOnlyProperties" : [ "/properties/EndpointGroupArn" ],
-  "primaryIdentifier" : [ "/properties/EndpointGroupArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "globalaccelerator:CreateEndpointGroup", "globalaccelerator:DescribeEndpointGroup", "globalaccelerator:DescribeAccelerator", "globalaccelerator:DescribeListener", "globalaccelerator:ListAccelerators", "globalaccelerator:ListListeners" ]
+  "primaryIdentifier": [
+    "/properties/EndpointGroupArn"
+  ],
+  "properties": {
+    "EndpointConfigurations": {
+      "items": {
+        "$ref": "#/definitions/EndpointConfiguration"
+      },
+      "type": "array"
     },
-    "read" : {
-      "permissions" : [ "globalaccelerator:DescribeEndpointGroup" ]
+    "EndpointGroupArn": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "globalaccelerator:UpdateEndpointGroup", "globalaccelerator:DescribeEndpointGroup", "globalaccelerator:DescribeListener", "globalaccelerator:DescribeAccelerator" ]
+    "EndpointGroupRegion": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "globalaccelerator:DeleteEndpointGroup", "globalaccelerator:DescribeEndpointGroup", "globalaccelerator:DescribeAccelerator" ]
+    "HealthCheckIntervalSeconds": {
+      "default": 30,
+      "type": "integer"
     },
-    "list" : {
-      "permissions" : [ "globalaccelerator:ListEndpointGroups" ]
+    "HealthCheckPath": {
+      "default": "/",
+      "type": "string"
+    },
+    "HealthCheckPort": {
+      "default": -1,
+      "maximum": 65535,
+      "minimum": -1,
+      "type": "integer"
+    },
+    "HealthCheckProtocol": {
+      "default": "TCP",
+      "enum": [
+        "TCP",
+        "HTTP",
+        "HTTPS"
+      ],
+      "type": "string"
+    },
+    "ListenerArn": {
+      "type": "string"
+    },
+    "PortOverrides": {
+      "items": {
+        "$ref": "#/definitions/PortOverride"
+      },
+      "type": "array"
+    },
+    "ThresholdCount": {
+      "default": 3,
+      "type": "integer"
+    },
+    "TrafficDialPercentage": {
+      "default": 100,
+      "maximum": 100,
+      "minimum": 0,
+      "type": "number"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/EndpointGroupArn"
+  ],
+  "required": [
+    "ListenerArn",
+    "EndpointGroupRegion"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-globalaccelerator",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::GlobalAccelerator::EndpointGroup",
+  "writeOnlyProperties": [
+    "/properties/EndpointConfigurations/*/AttachmentArn"
+  ]
 }

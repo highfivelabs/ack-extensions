@@ -49,24 +49,18 @@ spec:
           spec:
             properties:
               cluster:
-                description: The short name or full Amazon Resource Name (ARN) of
-                  the cluster that hosts the service to create the task set in.
                 type: string
                 x-kubernetes-validations:
                 - message: 'cluster is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               service:
-                description: The short name or full Amazon Resource Name (ARN) of
-                  the service to create the task set in.
                 type: string
                 x-kubernetes-validations:
                 - message: 'service is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               taskSetId:
-                description: The ID or full Amazon Resource Name (ARN) of the task
-                  set.
                 type: string
             required:
             - cluster

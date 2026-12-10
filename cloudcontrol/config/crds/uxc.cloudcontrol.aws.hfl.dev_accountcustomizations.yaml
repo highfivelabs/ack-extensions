@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               accountColor:
-                description: The color theme assigned to the account for visual identification
-                  in the AWS Console.
                 enum:
                 - none
                 - pink
@@ -64,15 +62,11 @@ spec:
                 - red
                 type: string
               visibleRegions:
-                description: A list of AWS region identifiers visible to the account
-                  in the AWS Console.
                 items:
                   type: string
                 maxItems: 100
                 type: array
               visibleServices:
-                description: A list of AWS service identifiers visible to the account
-                  in the AWS Console.
                 items:
                   maxLength: 64
                   minLength: 1
@@ -83,8 +77,6 @@ spec:
           status:
             properties:
               accountId:
-                description: The AWS account ID that this customization belongs to.
-                  This is automatically determined from the caller's identity.
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and

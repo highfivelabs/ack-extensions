@@ -1,109 +1,136 @@
 {
-  "typeName" : "AWS::Connect::DataTableRecord",
-  "description" : "Resource Type definition for AWS::Connect::DataTableRecord",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-connect",
-  "definitions" : {
-    "AttributeId" : {
-      "description" : "",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/InstanceArn",
+    "/properties/DataTableArn"
+  ],
+  "definitions": {
+    "AttributeId": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
     },
-    "Value" : {
-      "description" : "",
-      "type" : "object",
-      "properties" : {
-        "AttributeId" : {
-          "description" : "",
-          "$ref" : "#/definitions/AttributeId"
+    "Value": {
+      "additionalProperties": false,
+      "properties": {
+        "AttributeId": {
+          "$ref": "#/definitions/AttributeId"
         },
-        "AttributeValue" : {
-          "description" : "",
-          "type" : "string"
+        "AttributeValue": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "InstanceArn" : {
-      "description" : "",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 100,
-      "pattern" : "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "connect:ListDataTableAttributes",
+        "connect:BatchCreateDataTableValue"
+      ]
     },
-    "DataTableArn" : {
-      "description" : "",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 2048
+    "delete": {
+      "permissions": [
+        "connect:ListDataTableAttributes",
+        "connect:ListDataTableValues",
+        "connect:BatchDeleteDataTableValue"
+      ]
     },
-    "RecordId" : {
-      "description" : "",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256
-    },
-    "DataTableRecord" : {
-      "description" : "",
-      "type" : "object",
-      "properties" : {
-        "PrimaryValues" : {
-          "description" : "",
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/Value"
-          }
-        },
-        "Values" : {
-          "description" : "",
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/Value"
-          }
-        }
-      },
-      "required" : [ "Values" ],
-      "additionalProperties" : false
-    }
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "connect:ListDataTableAttributes", "connect:BatchCreateDataTableValue" ]
-    },
-    "read" : {
-      "permissions" : [ "connect:ListDataTableAttributes", "connect:ListDataTableValues" ]
-    },
-    "delete" : {
-      "permissions" : [ "connect:ListDataTableAttributes", "connect:ListDataTableValues", "connect:BatchDeleteDataTableValue" ]
-    },
-    "update" : {
-      "permissions" : [ "connect:UpdateDataTablePrimaryValues", "connect:BatchCreateDataTableValue", "connect:BatchDeleteDataTableValue", "connect:BatchUpdateDataTableValue", "connect:ListDataTableAttributes", "connect:ListDataTableValues" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "InstanceArn" : {
-            "$ref" : "resource-schema.json#/properties/InstanceArn"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "DataTableArn": {
+            "$ref": "resource-schema.json#/properties/DataTableArn"
           },
-          "DataTableArn" : {
-            "$ref" : "resource-schema.json#/properties/DataTableArn"
+          "InstanceArn": {
+            "$ref": "resource-schema.json#/properties/InstanceArn"
           }
         },
-        "required" : [ "InstanceArn", "DataTableArn" ]
+        "required": [
+          "InstanceArn",
+          "DataTableArn"
+        ]
       },
-      "permissions" : [ "connect:ListDataTableAttributes", "connect:ListDataTablePrimaryValues" ]
+      "permissions": [
+        "connect:ListDataTableAttributes",
+        "connect:ListDataTablePrimaryValues"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "connect:ListDataTableAttributes",
+        "connect:ListDataTableValues"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "connect:UpdateDataTablePrimaryValues",
+        "connect:BatchCreateDataTableValue",
+        "connect:BatchDeleteDataTableValue",
+        "connect:BatchUpdateDataTableValue",
+        "connect:ListDataTableAttributes",
+        "connect:ListDataTableValues"
+      ]
     }
   },
-  "createOnlyProperties" : [ "/properties/InstanceArn", "/properties/DataTableArn" ],
-  "readOnlyProperties" : [ "/properties/RecordId" ],
-  "tagging" : {
-    "taggable" : false
+  "primaryIdentifier": [
+    "/properties/InstanceArn",
+    "/properties/DataTableArn",
+    "/properties/RecordId"
+  ],
+  "properties": {
+    "DataTableArn": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "type": "string"
+    },
+    "DataTableRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "PrimaryValues": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/Value"
+          },
+          "type": "array"
+        },
+        "Values": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/Value"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "Values"
+      ],
+      "type": "object"
+    },
+    "InstanceArn": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*$",
+      "type": "string"
+    },
+    "RecordId": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    }
   },
-  "required" : [ "InstanceArn", "DataTableArn", "DataTableRecord" ],
-  "additionalProperties" : false,
-  "primaryIdentifier" : [ "/properties/InstanceArn", "/properties/DataTableArn", "/properties/RecordId" ]
+  "readOnlyProperties": [
+    "/properties/RecordId"
+  ],
+  "required": [
+    "InstanceArn",
+    "DataTableArn",
+    "DataTableRecord"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-connect",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::Connect::DataTableRecord"
 }

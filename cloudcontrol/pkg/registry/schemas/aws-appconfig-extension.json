@@ -1,168 +1,195 @@
 {
-  "typeName" : "AWS::AppConfig::Extension",
-  "description" : "Resource Type definition for AWS::AppConfig::Extension",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "properties" : {
-    "Id" : {
-      "type" : "string"
-    },
-    "Arn" : {
-      "type" : "string"
-    },
-    "VersionNumber" : {
-      "type" : "integer"
-    },
-    "Name" : {
-      "description" : "Name of the extension.",
-      "type" : "string"
-    },
-    "Description" : {
-      "description" : "Description of the extension.",
-      "type" : "string"
-    },
-    "Actions" : {
-      "type" : "object",
-      "patternProperties" : {
-        "^.+$" : {
-          "$ref" : "#/definitions/Actions"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "Action": {
+      "additionalProperties": false,
+      "properties": {
+        "Description": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "type": "string"
+        },
+        "Name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "RoleArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "type": "string"
+        },
+        "Uri": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Name",
+        "Uri"
+      ],
+      "type": "object"
     },
-    "Parameters" : {
-      "type" : "object",
-      "patternProperties" : {
-        "^.+$" : {
-          "$ref" : "#/definitions/Parameter"
+    "Actions": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Action"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Parameter": {
+      "additionalProperties": false,
+      "properties": {
+        "Description": {
+          "maxLength": 1024,
+          "minLength": 0,
+          "type": "string"
+        },
+        "Dynamic": {
+          "type": "boolean"
+        },
+        "Required": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Required"
+      ],
+      "type": "object"
     },
-    "LatestVersionNumber" : {
-      "type" : "integer"
-    },
-    "Tags" : {
-      "description" : "An array of key-value tags to apply to this resource.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
-        }
-      },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+  "handlers": {
+    "create": {
+      "permissions": [
+        "appconfig:CreateExtension",
+        "appconfig:TagResource",
+        "appconfig:GetExtension",
+        "iam:PassRole"
+      ]
     },
-    "Actions" : {
-      "description" : "A list of actions for an extension to take at a specific action point.",
-      "uniqueItems" : true,
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Action"
-      }
+    "delete": {
+      "permissions": [
+        "appconfig:DeleteExtension",
+        "appconfig:UntagResource"
+      ]
     },
-    "Action" : {
-      "description" : "An action for an extension to take at a specific action point.",
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "description" : "The name of the extension action.",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "Description" : {
-          "type" : "string",
-          "description" : "The description of the extension Action.",
-          "minLength" : 0,
-          "maxLength" : 1024
-        },
-        "Uri" : {
-          "type" : "string",
-          "description" : "The URI of the extension action.",
-          "minLength" : 1,
-          "maxLength" : 2048
-        },
-        "RoleArn" : {
-          "type" : "string",
-          "description" : "The ARN of the role for invoking the extension action.",
-          "minLength" : 20,
-          "maxLength" : 2048
-        }
-      },
-      "required" : [ "Name", "Uri" ],
-      "additionalProperties" : false
+    "list": {
+      "permissions": [
+        "appconfig:ListExtensions"
+      ]
     },
-    "Parameter" : {
-      "description" : "A parameter for the extension to send to a specific action.",
-      "type" : "object",
-      "properties" : {
-        "Description" : {
-          "type" : "string",
-          "description" : "The description of the extension Parameter.",
-          "minLength" : 0,
-          "maxLength" : 1024
-        },
-        "Dynamic" : {
-          "type" : "boolean"
-        },
-        "Required" : {
-          "type" : "boolean"
-        }
-      },
-      "required" : [ "Required" ],
-      "additionalProperties" : false
+    "read": {
+      "permissions": [
+        "appconfig:GetExtension",
+        "appconfig:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "appconfig:UpdateExtension",
+        "appconfig:TagResource",
+        "appconfig:UntagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name", "Actions" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "readOnlyProperties" : [ "/properties/Id", "/properties/Arn", "/properties/VersionNumber" ],
-  "writeOnlyProperties" : [ "/properties/LatestVersionNumber" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "appconfig:CreateExtension", "appconfig:TagResource", "appconfig:GetExtension", "iam:PassRole" ]
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Actions": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^.+$": {
+          "$ref": "#/definitions/Actions"
+        }
+      },
+      "type": "object"
     },
-    "read" : {
-      "permissions" : [ "appconfig:GetExtension", "appconfig:ListTagsForResource" ]
+    "Arn": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "appconfig:UpdateExtension", "appconfig:TagResource", "appconfig:UntagResource" ]
+    "Description": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "appconfig:DeleteExtension", "appconfig:UntagResource" ]
+    "Id": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "appconfig:ListExtensions" ]
+    "LatestVersionNumber": {
+      "type": "integer"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "Parameters": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^.+$": {
+          "$ref": "#/definitions/Parameter"
+        }
+      },
+      "type": "object"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "VersionNumber": {
+      "type": "integer"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "appconfig:TagResource", "appconfig:UntagResource", "appconfig:ListTagsForResource" ]
-  }
+  "readOnlyProperties": [
+    "/properties/Id",
+    "/properties/Arn",
+    "/properties/VersionNumber"
+  ],
+  "required": [
+    "Name",
+    "Actions"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "appconfig:TagResource",
+      "appconfig:UntagResource",
+      "appconfig:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::AppConfig::Extension",
+  "writeOnlyProperties": [
+    "/properties/LatestVersionNumber"
+  ]
 }

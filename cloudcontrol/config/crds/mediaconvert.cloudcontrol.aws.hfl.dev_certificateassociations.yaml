@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               arn:
-                description: The ARN of the ACM certificate to associate with MediaConvert.
                 maxLength: 2048
                 minLength: 20
                 type: string

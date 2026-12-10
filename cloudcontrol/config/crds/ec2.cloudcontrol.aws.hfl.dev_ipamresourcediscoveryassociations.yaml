@@ -49,16 +49,12 @@ spec:
           spec:
             properties:
               ipamId:
-                description: The Id of the IPAM this Resource Discovery is associated
-                  to.
                 type: string
                 x-kubernetes-validations:
                 - message: 'ipamId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               ipamResourceDiscoveryId:
-                description: The Amazon Resource Name (ARN) of the IPAM Resource Discovery
-                  Association.
                 type: string
                 x-kubernetes-validations:
                 - message: 'ipamResourceDiscoveryId is create-only (CloudFormation
@@ -66,25 +62,13 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -172,32 +156,20 @@ spec:
                   type: object
                 type: array
               ipamArn:
-                description: Arn of the IPAM.
                 type: string
               ipamRegion:
-                description: The home region of the IPAM.
                 type: string
               ipamResourceDiscoveryAssociationArn:
-                description: The Amazon Resource Name (ARN) of the resource discovery
-                  association is a part of.
                 type: string
               ipamResourceDiscoveryAssociationId:
-                description: Id of the IPAM Resource Discovery Association.
                 type: string
               isDefault:
-                description: If the Resource Discovery Association exists due as part
-                  of CreateIpam.
                 type: boolean
               ownerId:
-                description: The AWS Account ID for the account where the shared IPAM
-                  exists.
                 type: string
               resourceDiscoveryStatus:
-                description: The status of the resource discovery.
                 type: string
               state:
-                description: The operational state of the Resource Discovery Association.
-                  Related to Create/Delete activities.
                 type: string
             type: object
         required:

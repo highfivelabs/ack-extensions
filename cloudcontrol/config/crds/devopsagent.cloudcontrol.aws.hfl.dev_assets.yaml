@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               agentSpaceId:
-                description: The unique identifier of the parent Agent Space. The
-                  asset is created as a child of this agent space.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -58,10 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               assetType:
-                description: The type of asset. The Asset API treats this as an open
-                  string; call ListAssetTypes for the current authoritative set of
-                  supported types. As of launch, customer-creatable types include
-                  skill, agents_md, and attachment.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -70,31 +64,18 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               files:
-                description: 'Inline file list. Mutually exclusive with Zip; enforced
-                  by the handler at Create/Update time. Write-only: not repopulated
-                  by Read.'
                 items:
-                  description: A single file inside an Asset's bundle. Path is the
-                    diff key on update; Content is write-only and not repopulated
-                    by Read.
                   properties:
                     contentBytes:
-                      description: Base64-encoded binary contents of the file. Mutually
-                        exclusive with ContentText (max 6 MiB).
                       maxLength: 8388608
                       type: string
                     contentText:
-                      description: UTF-8 text contents of the file. Mutually exclusive
-                        with ContentBytes (max 1.5 MiB).
                       maxLength: 1572864
                       type: string
                     metadata:
-                      description: Per-file metadata document. Values may be strings,
-                        numbers, booleans, or lists of any of those (validated server-side).
                       type: object
                       x-kubernetes-preserve-unknown-fields: true
                     path:
-                      description: Path of this file within the asset bundle.
                       maxLength: 512
                       minLength: 1
                       type: string
@@ -104,17 +85,9 @@ spec:
                 minItems: 1
                 type: array
               metadata:
-                description: Asset metadata document. Required and optional keys depend
-                  on AssetType. Values may be strings, numbers, booleans, or lists
-                  of any of those - validated server-side; see the public Asset API
-                  docs for the per-type metadata schema.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               zip:
-                description: 'Base64-encoded zip bundle containing all files for the
-                  asset. Mutually exclusive with Files; enforced by the handler at
-                  Create/Update time. Write-only: not repopulated by Read. Server
-                  treats a zip as ''replace all files'' (max 6 MiB).'
                 maxLength: 8388608
                 type: string
             required:
@@ -145,12 +118,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: 'The Amazon Resource Name (ARN) of the asset. Nested
-                  under the parent Agent Space: arn:<partition>:aidevops:<region>:<account-id>:agentspace/<agentspace-id>/asset/<asset-id>.'
                 type: string
               assetId:
-                description: The unique identifier of the asset (assigned by the service
-                  on Create).
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -204,15 +173,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the asset was created.
                 type: string
               updatedAt:
-                description: The timestamp when the asset was last updated.
                 type: string
               version:
-                description: The current asset version. Server-managed; bumps on every
-                  successful Update (including no-op updates). This is the drift signal
-                  for change detection.
                 type: integer
             type: object
         required:

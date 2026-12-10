@@ -48,110 +48,69 @@ spec:
           spec:
             properties:
               storageLensConfiguration:
-                description: Specifies the details of Amazon S3 Storage Lens configuration.
                 properties:
                   accountLevel:
-                    description: Account-level metrics configurations.
                     properties:
                       activityMetrics:
-                        description: Enables activity metrics.
                         properties:
                           isEnabled:
-                            description: Specifies whether activity metrics are enabled
-                              or disabled.
                             type: boolean
                         type: object
                       advancedCostOptimizationMetrics:
-                        description: Enables advanced cost optimization metrics.
                         properties:
                           isEnabled:
-                            description: Specifies whether advanced cost optimization
-                              metrics are enabled or disabled.
                             type: boolean
                         type: object
                       advancedDataProtectionMetrics:
-                        description: Enables advanced data protection metrics.
                         properties:
                           isEnabled:
-                            description: Specifies whether advanced data protection
-                              metrics are enabled or disabled.
                             type: boolean
                         type: object
                       advancedPerformanceMetrics:
-                        description: Advanced Performance Metrics.
                         properties:
                           isEnabled:
-                            description: Specifies whether the Advanced Performance
-                              Metrics is enabled or disabled.
                             type: boolean
                         type: object
                       bucketLevel:
-                        description: Bucket-level metrics configurations.
                         properties:
                           activityMetrics:
-                            description: Enables activity metrics.
                             properties:
                               isEnabled:
-                                description: Specifies whether activity metrics are
-                                  enabled or disabled.
                                 type: boolean
                             type: object
                           advancedCostOptimizationMetrics:
-                            description: Enables advanced cost optimization metrics.
                             properties:
                               isEnabled:
-                                description: Specifies whether advanced cost optimization
-                                  metrics are enabled or disabled.
                                 type: boolean
                             type: object
                           advancedDataProtectionMetrics:
-                            description: Enables advanced data protection metrics.
                             properties:
                               isEnabled:
-                                description: Specifies whether advanced data protection
-                                  metrics are enabled or disabled.
                                 type: boolean
                             type: object
                           advancedPerformanceMetrics:
-                            description: Advanced Performance Metrics.
                             properties:
                               isEnabled:
-                                description: Specifies whether the Advanced Performance
-                                  Metrics is enabled or disabled.
                                 type: boolean
                             type: object
                           detailedStatusCodesMetrics:
-                            description: Enables detailed status codes metrics.
                             properties:
                               isEnabled:
-                                description: Specifies whether detailed status codes
-                                  metrics are enabled or disabled.
                                 type: boolean
                             type: object
                           prefixLevel:
-                            description: Prefix-level metrics configurations.
                             properties:
                               storageMetrics:
                                 properties:
                                   isEnabled:
-                                    description: Specifies whether prefix-level storage
-                                      metrics are enabled or disabled.
                                     type: boolean
                                   selectionCriteria:
-                                    description: Selection criteria for prefix-level
-                                      metrics.
                                     properties:
                                       delimiter:
-                                        description: Delimiter to divide S3 key into
-                                          hierarchy of prefixes.
                                         type: string
                                       maxDepth:
-                                        description: Max depth of prefixes of S3 key
-                                          that Amazon S3 Storage Lens will analyze.
                                         type: integer
                                       minStorageBytesPercentage:
-                                        description: The minimum storage bytes threshold
-                                          for the prefixes to be included in the analysis.
                                         type: number
                                     type: object
                                 type: object
@@ -160,31 +119,20 @@ spec:
                             type: object
                         type: object
                       detailedStatusCodesMetrics:
-                        description: Enables detailed status codes metrics.
                         properties:
                           isEnabled:
-                            description: Specifies whether detailed status codes metrics
-                              are enabled or disabled.
                             type: boolean
                         type: object
                       storageLensGroupLevel:
-                        description: Specifies the details of Amazon S3 Storage Lens
-                          Group configuration.
                         properties:
                           storageLensGroupSelectionCriteria:
-                            description: Selection criteria for Storage Lens Group
-                              level metrics
                             properties:
                               exclude:
                                 items:
-                                  description: The ARN for the Amazon S3 Storage Lens
-                                    Group configuration.
                                   type: string
                                 type: array
                               include:
                                 items:
-                                  description: The ARN for the Amazon S3 Storage Lens
-                                    Group configuration.
                                   type: string
                                 type: array
                             type: object
@@ -193,79 +141,50 @@ spec:
                     - bucketLevel
                     type: object
                   awsOrg:
-                    description: The AWS Organizations ARN to use in the Amazon S3
-                      Storage Lens configuration.
                     properties:
                       arn:
-                        description: The Amazon Resource Name (ARN) of the specified
-                          resource.
                         type: string
                     required:
                     - arn
                     type: object
                   dataExport:
-                    description: Specifies how Amazon S3 Storage Lens metrics should
-                      be exported.
                     properties:
                       cloudWatchMetrics:
-                        description: CloudWatch metrics settings for the Amazon S3
-                          Storage Lens metrics export.
                         properties:
                           isEnabled:
-                            description: Specifies whether CloudWatch metrics are
-                              enabled or disabled.
                             type: boolean
                         required:
                         - isEnabled
                         type: object
                       s3BucketDestination:
-                        description: S3 bucket destination settings for the Amazon
-                          S3 Storage Lens metrics export.
                         properties:
                           accountId:
-                            description: The AWS account ID that owns the destination
-                              S3 bucket.
                             type: string
                           arn:
-                            description: The ARN of the bucket to which Amazon S3
-                              Storage Lens exports will be placed.
                             type: string
                           encryption:
-                            description: Configures the server-side encryption for
-                              Amazon S3 Storage Lens report files with either S3-managed
-                              keys (SSE-S3) or KMS-managed keys (SSE-KMS).
                             properties:
                               ssekms:
-                                description: AWS KMS server-side encryption.
                                 properties:
                                   keyId:
-                                    description: The ARN of the KMS key to use for
-                                      encryption.
                                     type: string
                                 required:
                                 - keyId
                                 type: object
                               sses3:
-                                description: S3 default server-side encryption.
                                 type: object
                                 x-kubernetes-preserve-unknown-fields: true
                             type: object
                           format:
-                            description: Specifies the file format to use when exporting
-                              Amazon S3 Storage Lens metrics export.
                             enum:
                             - CSV
                             - Parquet
                             type: string
                           outputSchemaVersion:
-                            description: The version of the output schema to use when
-                              exporting Amazon S3 Storage Lens metrics.
                             enum:
                             - V_1
                             type: string
                           prefix:
-                            description: The prefix to use for Amazon S3 Storage Lens
-                              export.
                             type: string
                         required:
                         - accountId
@@ -274,104 +193,68 @@ spec:
                         - outputSchemaVersion
                         type: object
                       storageLensTableDestination:
-                        description: S3 Tables destination settings for the Amazon
-                          S3 Storage Lens metrics export.
                         properties:
                           encryption:
-                            description: Configures the server-side encryption for
-                              Amazon S3 Storage Lens report files with either S3-managed
-                              keys (SSE-S3) or KMS-managed keys (SSE-KMS).
                             properties:
                               ssekms:
-                                description: AWS KMS server-side encryption.
                                 properties:
                                   keyId:
-                                    description: The ARN of the KMS key to use for
-                                      encryption.
                                     type: string
                                 required:
                                 - keyId
                                 type: object
                               sses3:
-                                description: S3 default server-side encryption.
                                 type: object
                                 x-kubernetes-preserve-unknown-fields: true
                             type: object
                           isEnabled:
-                            description: Specifies whether the export to S3 Tables
-                              is enabled or disabled.
                             type: boolean
                         required:
                         - isEnabled
                         type: object
                     type: object
                   exclude:
-                    description: S3 buckets and Regions to include/exclude in the
-                      Amazon S3 Storage Lens configuration.
                     properties:
                       buckets:
                         items:
-                          description: The Amazon Resource Name (ARN) of the specified
-                            resource.
                           type: string
                         type: array
                       regions:
                         items:
-                          description: An AWS Region.
                           type: string
                         type: array
                     type: object
                   expandedPrefixesDataExport:
-                    description: Expanded Prefixes Data Export.
                     properties:
                       s3BucketDestination:
-                        description: S3 bucket destination settings for the Amazon
-                          S3 Storage Lens metrics export.
                         properties:
                           accountId:
-                            description: The AWS account ID that owns the destination
-                              S3 bucket.
                             type: string
                           arn:
-                            description: The ARN of the bucket to which Amazon S3
-                              Storage Lens exports will be placed.
                             type: string
                           encryption:
-                            description: Configures the server-side encryption for
-                              Amazon S3 Storage Lens report files with either S3-managed
-                              keys (SSE-S3) or KMS-managed keys (SSE-KMS).
                             properties:
                               ssekms:
-                                description: AWS KMS server-side encryption.
                                 properties:
                                   keyId:
-                                    description: The ARN of the KMS key to use for
-                                      encryption.
                                     type: string
                                 required:
                                 - keyId
                                 type: object
                               sses3:
-                                description: S3 default server-side encryption.
                                 type: object
                                 x-kubernetes-preserve-unknown-fields: true
                             type: object
                           format:
-                            description: Specifies the file format to use when exporting
-                              Amazon S3 Storage Lens metrics export.
                             enum:
                             - CSV
                             - Parquet
                             type: string
                           outputSchemaVersion:
-                            description: The version of the output schema to use when
-                              exporting Amazon S3 Storage Lens metrics.
                             enum:
                             - V_1
                             type: string
                           prefix:
-                            description: The prefix to use for Amazon S3 Storage Lens
-                              export.
                             type: string
                         required:
                         - accountId
@@ -380,40 +263,27 @@ spec:
                         - outputSchemaVersion
                         type: object
                       storageLensTableDestination:
-                        description: S3 Tables destination settings for the Amazon
-                          S3 Storage Lens metrics export.
                         properties:
                           encryption:
-                            description: Configures the server-side encryption for
-                              Amazon S3 Storage Lens report files with either S3-managed
-                              keys (SSE-S3) or KMS-managed keys (SSE-KMS).
                             properties:
                               ssekms:
-                                description: AWS KMS server-side encryption.
                                 properties:
                                   keyId:
-                                    description: The ARN of the KMS key to use for
-                                      encryption.
                                     type: string
                                 required:
                                 - keyId
                                 type: object
                               sses3:
-                                description: S3 default server-side encryption.
                                 type: object
                                 x-kubernetes-preserve-unknown-fields: true
                             type: object
                           isEnabled:
-                            description: Specifies whether the export to S3 Tables
-                              is enabled or disabled.
                             type: boolean
                         required:
                         - isEnabled
                         type: object
                     type: object
                   id:
-                    description: The ID that identifies the Amazon S3 Storage Lens
-                      configuration.
                     maxLength: 64
                     minLength: 1
                     type: string
@@ -423,28 +293,19 @@ spec:
                         is made'
                       rule: self == oldSelf
                   include:
-                    description: S3 buckets and Regions to include/exclude in the
-                      Amazon S3 Storage Lens configuration.
                     properties:
                       buckets:
                         items:
-                          description: The Amazon Resource Name (ARN) of the specified
-                            resource.
                           type: string
                         type: array
                       regions:
                         items:
-                          description: An AWS Region.
                           type: string
                         type: array
                     type: object
                   isEnabled:
-                    description: Specifies whether the Amazon S3 Storage Lens configuration
-                      is enabled or disabled.
                     type: boolean
                   prefixDelimiter:
-                    description: The delimiter to divide S3 key into hierarchy of
-                      prefixes.
                     type: string
                 required:
                 - accountLevel
@@ -457,8 +318,6 @@ spec:
                     resource is made'
                   rule: has(self.id) == has(oldSelf.id)
               tags:
-                description: A set of tags (key-value pairs) for this Amazon S3 Storage
-                  Lens configuration.
                 items:
                   properties:
                     key:

@@ -49,15 +49,12 @@ spec:
           spec:
             properties:
               name:
-                description: The name of an association between the  Profile and resource.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               profileId:
-                description: The ID of the  profile that you associated the resource
-                  to that is specified by ResourceArn.
                 type: string
                 x-kubernetes-validations:
                 - message: 'profileId is create-only (CloudFormation createOnlyProperties):
@@ -84,15 +81,12 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               resourceArn:
-                description: The arn of the resource that you associated to the  Profile.
                 type: string
                 x-kubernetes-validations:
                 - message: 'resourceArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               resourceProperties:
-                description: A JSON-formatted string with key-value pairs specifying
-                  the properties of the associated resource.
                 type: string
             required:
             - name
@@ -183,10 +177,8 @@ spec:
                   type: object
                 type: array
               id:
-                description: Primary Identifier for  Profile Resource Association
                 type: string
               resourceType:
-                description: The type of the resource associated to the  Profile.
                 type: string
             type: object
         required:

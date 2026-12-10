@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               revocationContents:
-                description: The attributes required to create a trust store revocation.
                 items:
                   properties:
                     revocationType:
@@ -67,7 +66,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               trustStoreArn:
-                description: The Amazon Resource Name (ARN) of the trust store.
                 type: string
                 x-kubernetes-validations:
                 - message: 'trustStoreArn is create-only (CloudFormation createOnlyProperties):
@@ -149,10 +147,8 @@ spec:
                   type: object
                 type: array
               revocationId:
-                description: The ID associated with the revocation.
                 type: integer
               trustStoreRevocations:
-                description: The data associated with a trust store revocation
                 items:
                   properties:
                     numberOfRevokedEntries:

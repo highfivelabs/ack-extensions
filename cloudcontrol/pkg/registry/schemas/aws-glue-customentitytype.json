@@ -1,51 +1,68 @@
 {
-  "typeName" : "AWS::Glue::CustomEntityType",
-  "description" : "Resource Type definition for AWS::Glue::CustomEntityType",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-glue",
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : false
-  },
-  "properties" : {
-    "Name" : {
-      "description" : "The name of the custom entity type.",
-      "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "glue:CreateCustomEntityType",
+        "glue:GetCustomEntityType",
+        "glue:TagResource"
+      ]
     },
-    "RegexString" : {
-      "description" : "A regular expression string that is used for detecting sensitive data in a custom pattern.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "glue:DeleteCustomEntityType",
+        "glue:GetCustomEntityType"
+      ]
     },
-    "ContextWords" : {
-      "description" : "A list of context words.",
-      "type" : "array",
-      "uniqueItems" : false,
-      "items" : {
-        "type" : "string"
-      }
+    "list": {
+      "permissions": [
+        "glue:ListCustomEntityTypes"
+      ]
     },
-    "Tags" : {
-      "description" : "Tags to associate with the custom entity type.",
-      "type" : "object"
+    "read": {
+      "permissions": [
+        "glue:GetCustomEntityType"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "glue:DeleteCustomEntityType",
+        "glue:CreateCustomEntityType",
+        "glue:GetCustomEntityType",
+        "glue:TagResource"
+      ]
     }
   },
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "writeOnlyProperties" : [ "/properties/Tags" ],
-  "primaryIdentifier" : [ "/properties/Name" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "glue:CreateCustomEntityType", "glue:GetCustomEntityType", "glue:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Name"
+  ],
+  "properties": {
+    "ContextWords": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
     },
-    "read" : {
-      "permissions" : [ "glue:GetCustomEntityType" ]
+    "Name": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "glue:DeleteCustomEntityType", "glue:CreateCustomEntityType", "glue:GetCustomEntityType", "glue:TagResource" ]
+    "RegexString": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "glue:DeleteCustomEntityType", "glue:GetCustomEntityType" ]
-    },
-    "list" : {
-      "permissions" : [ "glue:ListCustomEntityTypes" ]
+    "Tags": {
+      "type": "object"
     }
-  }
+  },
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-glue",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::Glue::CustomEntityType",
+  "writeOnlyProperties": [
+    "/properties/Tags"
+  ]
 }

@@ -49,16 +49,10 @@ spec:
           spec:
             properties:
               auditDestinationARN:
-                description: 'The ARN of the CloudWatch log group that receives the
-                  share''s audit logs. Removing this property from a template detaches
-                  audit logging: the update sends the empty string, which the service
-                  treats as the reset.'
                 maxLength: 1024
                 minLength: 0
                 type: string
               bucketRegion:
-                description: The Region of the S3 bucket, required when the bucket
-                  is reached through a VPC endpoint.
                 maxLength: 25
                 minLength: 1
                 type: string
@@ -67,50 +61,31 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               cacheAttributes:
-                description: 'Refresh cache information for the file share. Removing
-                  this property from a template leaves the share''s current value:
-                  the service documents no value that resets it.'
                 properties:
                   cacheStaleTimeoutInSeconds:
-                    description: How long the directory contents cached by the gateway
-                      are considered valid.
                     type: integer
                 type: object
               clientList:
-                description: 'The IPv4 or IPv6 addresses and CIDR blocks permitted
-                  to mount the NFS share. Removing this property from a template leaves
-                  the share''s current value: the service documents no value that
-                  resets it.'
                 items:
                   type: string
                 maxItems: 100
                 minItems: 1
                 type: array
               defaultStorageClass:
-                description: The S3 storage class for new objects. The service accepts
-                  S3_STANDARD, S3_INTELLIGENT_TIERING, S3_STANDARD_IA and S3_ONEZONE_IA;
-                  it is a length-bounded string in the API model rather than an enumeration.
                 maxLength: 50
                 minLength: 5
                 type: string
               encryptionType:
-                description: The server-side encryption the gateway applies to objects
-                  it writes.
                 enum:
                 - SseS3
                 - SseKms
                 - DsseKms
                 type: string
               fileShareName:
-                description: 'The name of the file share, which defaults to the bucket
-                  name when omitted. Removing this property from a template leaves
-                  the share''s current value: the service documents no value that
-                  resets it.'
                 maxLength: 255
                 minLength: 1
                 type: string
               gatewayARN:
-                description: The ARN of the S3 File Gateway that hosts the share.
                 maxLength: 500
                 minLength: 50
                 type: string
@@ -119,24 +94,14 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               guessMIMETypeEnabled:
-                description: Whether the gateway infers the MIME type of uploaded
-                  objects from their extension.
                 type: boolean
               kmsEncrypted:
-                description: Deprecated by the service in favour of EncryptionType;
-                  true selects KMS encryption. Retained because it remains readable
-                  and settable.
                 type: boolean
               kmsKey:
-                description: 'The KMS key used for encryption, when EncryptionType
-                  selects KMS. Removing this property from a template leaves the share''s
-                  current value: the service documents no value that resets it.'
                 maxLength: 2048
                 minLength: 7
                 type: string
               locationARN:
-                description: The ARN of the S3 bucket, or bucket prefix, the share
-                  exposes.
                 maxLength: 1400
                 minLength: 16
                 type: string
@@ -145,42 +110,29 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               nfsFileShareDefaults:
-                description: 'Default values for the file and directory permissions
-                  of an NFS share. Removing this property from a template leaves the
-                  live values unchanged rather than clearing them, because the service
-                  has no reset for it: a create that omits the object leaves it absent,
-                  but the update path merges member by member keyed on the same internal
-                  sentinel that reports absence, so no request can restore that state.
-                  Set the members you want rather than relying on removal.'
                 properties:
                   directoryMode:
-                    description: The Unix directory mode in the form nnnn.
                     maxLength: 4
                     minLength: 1
                     type: string
                   fileMode:
-                    description: The Unix file mode in the form nnnn.
                     maxLength: 4
                     minLength: 1
                     type: string
                   groupId:
-                    description: The default group ID for files in the file share.
                     maximum: 4294967294
                     minimum: 0
                     type: integer
                   ownerId:
-                    description: The default owner ID for files in the file share.
                     maximum: 4294967294
                     minimum: 0
                     type: integer
                 type: object
               notificationPolicy:
-                description: The upload-notification settling period, as a JSON document.
                 maxLength: 100
                 minLength: 2
                 type: string
               objectACL:
-                description: The canned S3 ACL applied to objects the gateway writes.
                 enum:
                 - private
                 - public-read
@@ -191,14 +143,10 @@ spec:
                 - aws-exec-read
                 type: string
               readOnly:
-                description: Whether clients may write to the share.
                 type: boolean
               requesterPays:
-                description: Whether the bucket is a Requester Pays bucket.
                 type: boolean
               role:
-                description: The ARN of the IAM role the gateway assumes when it accesses
-                  the S3 location.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -207,16 +155,11 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               squash:
-                description: How the NFS share maps client user IDs. The service accepts
-                  RootSquash, NoSquash and AllSquash; it is a length-bounded string
-                  in the API model rather than an enumeration.
                 maxLength: 15
                 minLength: 5
                 type: string
               tags:
-                description: Tags assigned to the file share.
                 items:
-                  description: A key-value pair assigned to the file share.
                   properties:
                     key:
                       maxLength: 128
@@ -232,8 +175,6 @@ spec:
                   type: object
                 type: array
               vpcEndpointDNSName:
-                description: The DNS name of the S3 VPC endpoint the gateway uses
-                  to reach the bucket.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -330,18 +271,12 @@ spec:
                   type: object
                 type: array
               fileShareARN:
-                description: The ARN of the file share.
                 type: string
               fileShareId:
-                description: The ID of the file share.
                 type: string
               fileShareStatus:
-                description: The status of the file share. The service reports CREATING,
-                  UPDATING, AVAILABLE, DELETING and FORCE_DELETING; it is a length-bounded
-                  string in the API model rather than an enumeration.
                 type: string
               path:
-                description: The export path the share is mounted or mapped at.
                 type: string
             type: object
         required:

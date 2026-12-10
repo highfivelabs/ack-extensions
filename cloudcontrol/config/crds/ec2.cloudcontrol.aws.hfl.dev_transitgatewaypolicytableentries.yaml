@@ -51,37 +51,25 @@ spec:
               policyRule:
                 properties:
                   destinationCidrBlock:
-                    description: The destination CIDR block for the transit gateway
-                      policy rule.
                     type: string
                   destinationPortRange:
-                    description: The destination port range for the transit gateway
-                      policy rule.
                     type: string
                   protocol:
-                    description: The protocol for the transit gateway policy rule.
                     type: string
                   sourceCidrBlock:
-                    description: The source CIDR block for the transit gateway policy
-                      rule.
                     type: string
                   sourcePortRange:
-                    description: The source port range for the transit gateway policy
-                      rule.
                     type: string
                 type: object
               policyRuleNumber:
-                description: The rule number for the policy table entry.
                 type: string
                 x-kubernetes-validations:
                 - message: 'policyRuleNumber is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               targetRouteTableId:
-                description: The ID of the target route table.
                 type: string
               transitGatewayPolicyTableId:
-                description: The ID of the transit gateway policy table.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayPolicyTableId is create-only (CloudFormation
@@ -170,7 +158,6 @@ spec:
                   type: object
                 type: array
               state:
-                description: The state of the policy table entry.
                 type: string
             type: object
         required:

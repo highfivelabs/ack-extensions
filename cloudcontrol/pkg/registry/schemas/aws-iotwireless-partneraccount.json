@@ -1,143 +1,170 @@
 {
-  "typeName" : "AWS::IoTWireless::PartnerAccount",
-  "description" : "Create and manage partner account",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "SidewalkAccountInfo" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "AppServerPrivateKey" : {
-          "type" : "string",
-          "pattern" : "[a-fA-F0-9]{64}",
-          "minLength" : 1,
-          "maxLength" : 4096
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/PartnerAccountId"
+  ],
+  "definitions": {
+    "SidewalkAccountInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "AppServerPrivateKey": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[a-fA-F0-9]{64}",
+          "type": "string"
         }
       },
-      "required" : [ "AppServerPrivateKey" ]
+      "required": [
+        "AppServerPrivateKey"
+      ],
+      "type": "object"
     },
-    "SidewalkAccountInfoWithFingerprint" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "AmazonId" : {
-          "type" : "string",
-          "maxLength" : 2048
+    "SidewalkAccountInfoWithFingerprint": {
+      "additionalProperties": false,
+      "properties": {
+        "AmazonId": {
+          "maxLength": 2048,
+          "type": "string"
         },
-        "Fingerprint" : {
-          "type" : "string",
-          "pattern" : "[a-fA-F0-9]{64}",
-          "minLength" : 64,
-          "maxLength" : 64
+        "Arn": {
+          "type": "string"
         },
-        "Arn" : {
-          "type" : "string"
-        }
-      }
-    },
-    "SidewalkUpdateAccount" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "AppServerPrivateKey" : {
-          "type" : "string",
-          "pattern" : "[a-fA-F0-9]{64}",
-          "minLength" : 1,
-          "maxLength" : 4096
-        }
-      }
-    },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 127
-        },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 255
+        "Fingerprint": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "[a-fA-F0-9]{64}",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "SidewalkUpdateAccount": {
+      "additionalProperties": false,
+      "properties": {
+        "AppServerPrivateKey": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[a-fA-F0-9]{64}",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 127,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
     }
   },
-  "properties" : {
-    "Sidewalk" : {
-      "description" : "The Sidewalk account credentials.",
-      "$ref" : "#/definitions/SidewalkAccountInfo"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iotwireless:AssociateAwsAccountWithPartnerAccount",
+        "iotwireless:TagResource",
+        "iotwireless:GetPartnerAccount"
+      ]
     },
-    "PartnerAccountId" : {
-      "description" : "The partner account ID to disassociate from the AWS account",
-      "type" : "string",
-      "maxLength" : 256
+    "delete": {
+      "permissions": [
+        "iotwireless:DisassociateAwsAccountFromPartnerAccount"
+      ]
     },
-    "PartnerType" : {
-      "description" : "The partner type",
-      "type" : "string",
-      "enum" : [ "Sidewalk" ]
+    "list": {
+      "permissions": [
+        "iotwireless:ListPartnerAccounts",
+        "iotwireless:ListTagsForResource"
+      ]
     },
-    "SidewalkResponse" : {
-      "description" : "The Sidewalk account credentials.",
-      "$ref" : "#/definitions/SidewalkAccountInfoWithFingerprint"
+    "read": {
+      "permissions": [
+        "iotwireless:GetPartnerAccount",
+        "iotwireless:ListTagsForResource"
+      ]
     },
-    "AccountLinked" : {
-      "description" : "Whether the partner account is linked to the AWS account.",
-      "type" : "boolean"
-    },
-    "SidewalkUpdate" : {
-      "description" : "The Sidewalk account credentials.",
-      "$ref" : "#/definitions/SidewalkUpdateAccount"
-    },
-    "Fingerprint" : {
-      "description" : "The fingerprint of the Sidewalk application server private key.",
-      "type" : "string"
-    },
-    "Arn" : {
-      "description" : "PartnerAccount arn. Returned after successful create.",
-      "type" : "string"
-    },
-    "Tags" : {
-      "description" : "A list of key-value pairs that contain metadata for the destination.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "maxItems" : 200,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "iotwireless:GetPartnerAccount",
+        "iotwireless:AssociateAwsAccountWithPartnerAccount",
+        "iotwireless:UpdatePartnerAccount",
+        "iotwireless:ListTagsForResource",
+        "iotwireless:TagResource",
+        "iotwireless:UntagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Fingerprint" ],
-  "writeOnlyProperties" : [ "/properties/SidewalkUpdate", "/properties/Sidewalk" ],
-  "createOnlyProperties" : [ "/properties/PartnerAccountId" ],
-  "primaryIdentifier" : [ "/properties/PartnerAccountId" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iotwireless:TagResource", "iotwireless:UntagResource", "iotwireless:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iotwireless:AssociateAwsAccountWithPartnerAccount", "iotwireless:TagResource", "iotwireless:GetPartnerAccount" ]
+  "primaryIdentifier": [
+    "/properties/PartnerAccountId"
+  ],
+  "properties": {
+    "AccountLinked": {
+      "type": "boolean"
     },
-    "read" : {
-      "permissions" : [ "iotwireless:GetPartnerAccount", "iotwireless:ListTagsForResource" ]
+    "Arn": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "iotwireless:ListPartnerAccounts", "iotwireless:ListTagsForResource" ]
+    "Fingerprint": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "iotwireless:GetPartnerAccount", "iotwireless:AssociateAwsAccountWithPartnerAccount", "iotwireless:UpdatePartnerAccount", "iotwireless:ListTagsForResource", "iotwireless:TagResource", "iotwireless:UntagResource" ]
+    "PartnerAccountId": {
+      "maxLength": 256,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "iotwireless:DisassociateAwsAccountFromPartnerAccount" ]
+    "PartnerType": {
+      "enum": [
+        "Sidewalk"
+      ],
+      "type": "string"
+    },
+    "Sidewalk": {
+      "$ref": "#/definitions/SidewalkAccountInfo"
+    },
+    "SidewalkResponse": {
+      "$ref": "#/definitions/SidewalkAccountInfoWithFingerprint"
+    },
+    "SidewalkUpdate": {
+      "$ref": "#/definitions/SidewalkUpdateAccount"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Fingerprint"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "iotwireless:TagResource",
+      "iotwireless:UntagResource",
+      "iotwireless:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::IoTWireless::PartnerAccount",
+  "writeOnlyProperties": [
+    "/properties/SidewalkUpdate",
+    "/properties/Sidewalk"
+  ]
 }

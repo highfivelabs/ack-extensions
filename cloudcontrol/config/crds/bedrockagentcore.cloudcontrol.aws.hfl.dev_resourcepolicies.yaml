@@ -49,13 +49,10 @@ spec:
           spec:
             properties:
               policy:
-                description: The resource policy to create or update.
                 maxLength: 20480
                 minLength: 1
                 type: string
               resourceArn:
-                description: The Amazon Resource Name (ARN) of the resource for which
-                  to create or update the resource policy.
                 maxLength: 1011
                 minLength: 20
                 type: string

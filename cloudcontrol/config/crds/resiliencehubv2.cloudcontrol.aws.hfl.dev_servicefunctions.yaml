@@ -49,20 +49,16 @@ spec:
           spec:
             properties:
               criticality:
-                description: The criticality of the service function.
                 enum:
                 - PRIMARY
                 - SUPPLEMENTAL
                 type: string
               description:
-                description: The description of the service function.
                 maxLength: 500
                 type: string
               name:
-                description: The name of the service function.
                 type: string
               serviceArn:
-                description: The ARN of the parent service.
                 type: string
                 x-kubernetes-validations:
                 - message: 'serviceArn is create-only (CloudFormation createOnlyProperties):
@@ -145,19 +141,14 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the service function was created.
                 type: string
               resourceCount:
-                description: The number of resources associated with this function.
                 type: integer
               serviceFunctionId:
-                description: The server-generated service function ID.
                 type: string
               source:
-                description: The source of the service function.
                 type: string
               updatedAt:
-                description: The timestamp when the service function was last updated.
                 type: string
             type: object
         required:

@@ -1,147 +1,185 @@
 {
-  "typeName" : "AWS::Glue::Schema",
-  "description" : "This resource represents a schema of Glue Schema Registry.",
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "glue:GetTags", "glue:TagResource", "glue:UntagResource" ]
-  },
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-glue.git",
-  "definitions" : {
-    "Registry" : {
-      "type" : "object",
-      "description" : "Identifier for the registry which the schema is part of.",
-      "properties" : {
-        "Name" : {
-          "description" : "Name of the registry in which the schema will be created.",
-          "type" : "string",
-          "maxLength" : 255,
-          "minLength" : 1
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Registry",
+    "/properties/Name",
+    "/properties/DataFormat",
+    "/properties/SchemaDefinition"
+  ],
+  "definitions": {
+    "Registry": {
+      "additionalProperties": false,
+      "properties": {
+        "Arn": {
+          "pattern": "arn:aws(-(cn|us-gov|iso(-[bef])?))?:glue:.*",
+          "type": "string"
         },
-        "Arn" : {
-          "description" : "Amazon Resource Name for the Registry.",
-          "type" : "string",
-          "pattern" : "arn:aws(-(cn|us-gov|iso(-[bef])?))?:glue:.*"
+        "Name": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SchemaVersion" : {
-      "type" : "object",
-      "description" : "Specify checkpoint version for update. This is only required to update the Compatibility.",
-      "properties" : {
-        "IsLatest" : {
-          "description" : "Indicates if the latest version needs to be updated.",
-          "type" : "boolean"
+    "SchemaVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "IsLatest": {
+          "type": "boolean"
         },
-        "VersionNumber" : {
-          "description" : "Indicates the version number in the schema to update.",
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 100000
+        "VersionNumber": {
+          "maximum": 100000,
+          "minimum": 1,
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "description" : "A key to identify the tag.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "description" : "Corresponding tag value for the key.",
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "description" : "Amazon Resource Name for the Schema.",
-      "type" : "string",
-      "pattern" : "arn:aws(-(cn|us-gov|iso(-[bef])?))?:glue:.*"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "glue:CreateSchema",
+        "glue:TagResource"
+      ]
     },
-    "Registry" : {
-      "$ref" : "#/definitions/Registry"
+    "delete": {
+      "permissions": [
+        "glue:DeleteSchema",
+        "glue:GetSchema"
+      ]
     },
-    "Name" : {
-      "description" : "Name of the schema.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+    "list": {
+      "permissions": [
+        "glue:ListSchemas"
+      ]
     },
-    "Description" : {
-      "description" : "A description of the schema. If description is not provided, there will not be any default value for this.",
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 1000
+    "read": {
+      "permissions": [
+        "glue:GetSchemaVersion",
+        "glue:GetSchema",
+        "glue:GetTags"
+      ]
     },
-    "DataFormat" : {
-      "description" : "Data format name to use for the schema. Accepted values: 'AVRO', 'JSON', 'PROTOBUF'",
-      "type" : "string",
-      "enum" : [ "AVRO", "JSON", "PROTOBUF" ]
-    },
-    "Compatibility" : {
-      "description" : "Compatibility setting for the schema.",
-      "type" : "string",
-      "enum" : [ "NONE", "DISABLED", "BACKWARD", "BACKWARD_ALL", "FORWARD", "FORWARD_ALL", "FULL", "FULL_ALL" ]
-    },
-    "SchemaDefinition" : {
-      "description" : "Definition for the initial schema version in plain-text.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 170000
-    },
-    "CheckpointVersion" : {
-      "$ref" : "#/definitions/SchemaVersion"
-    },
-    "Tags" : {
-      "description" : "List of tags to tag the schema",
-      "type" : "array",
-      "minItems" : 0,
-      "maxItems" : 10,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "InitialSchemaVersionId" : {
-      "type" : "string",
-      "description" : "Represents the version ID associated with the initial schema version.",
-      "pattern" : "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+    "update": {
+      "permissions": [
+        "glue:UpdateSchema",
+        "glue:GetSchemaVersion",
+        "glue:GetSchema",
+        "glue:GetTags",
+        "glue:TagResource",
+        "glue:UntagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name", "DataFormat", "Compatibility" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/InitialSchemaVersionId" ],
-  "createOnlyProperties" : [ "/properties/Registry", "/properties/Name", "/properties/DataFormat", "/properties/SchemaDefinition" ],
-  "writeOnlyProperties" : [ "/properties/SchemaDefinition" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "glue:CreateSchema", "glue:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "arn:aws(-(cn|us-gov|iso(-[bef])?))?:glue:.*",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "glue:GetSchemaVersion", "glue:GetSchema", "glue:GetTags" ]
+    "CheckpointVersion": {
+      "$ref": "#/definitions/SchemaVersion"
     },
-    "delete" : {
-      "permissions" : [ "glue:DeleteSchema", "glue:GetSchema" ]
+    "Compatibility": {
+      "enum": [
+        "NONE",
+        "DISABLED",
+        "BACKWARD",
+        "BACKWARD_ALL",
+        "FORWARD",
+        "FORWARD_ALL",
+        "FULL",
+        "FULL_ALL"
+      ],
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "glue:UpdateSchema", "glue:GetSchemaVersion", "glue:GetSchema", "glue:GetTags", "glue:TagResource", "glue:UntagResource" ]
+    "DataFormat": {
+      "enum": [
+        "AVRO",
+        "JSON",
+        "PROTOBUF"
+      ],
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "glue:ListSchemas" ]
+    "Description": {
+      "maxLength": 1000,
+      "minLength": 0,
+      "type": "string"
+    },
+    "InitialSchemaVersionId": {
+      "pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}",
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Registry": {
+      "$ref": "#/definitions/Registry"
+    },
+    "SchemaDefinition": {
+      "maxLength": 170000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 10,
+      "minItems": 0,
+      "type": "array"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/InitialSchemaVersionId"
+  ],
+  "required": [
+    "Name",
+    "DataFormat",
+    "Compatibility"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-glue.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "glue:GetTags",
+      "glue:TagResource",
+      "glue:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Glue::Schema",
+  "writeOnlyProperties": [
+    "/properties/SchemaDefinition"
+  ]
 }

@@ -18,23 +18,17 @@ import (
 // +kubebuilder:validation:XValidation:rule="[has(self.dbInstanceIdentifier), has(self.dbInstanceRef), has(self.dbClusterIdentifier), has(self.dbClusterRef)].filter(x, x).size() == 1",message="exactly one of dbInstanceIdentifier, dbInstanceRef, dbClusterIdentifier and dbClusterRef must be set"
 // +kubebuilder:validation:XValidation:rule="[has(self.dbProxyName), has(self.dbProxyRef)].filter(x, x).size() == 1",message="exactly one of dbProxyName and dbProxyRef must be set"
 type DBProxyTargetSpec struct {
-	// The name of the DB proxy. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	DBProxyName *string `json:"dbProxyName,omitempty"`
 	// An ACK rds.services.k8s.aws DBProxy whose spec.name is the proxy.
 	DBProxyRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"dbProxyRef,omitempty"`
-	// The proxy's target group. RDS Proxy has exactly one, "default", and
-	// that is the default here. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	TargetGroupName *string `json:"targetGroupName,omitempty"`
-	// The identifier of an RDS DB instance to register. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	DBInstanceIdentifier *string `json:"dbInstanceIdentifier,omitempty"`
 	// An ACK rds.services.k8s.aws DBInstance whose
 	// spec.dbInstanceIdentifier is the instance.
 	DBInstanceRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"dbInstanceRef,omitempty"`
-	// The identifier of an Aurora DB cluster to register. RDS Proxy then
-	// tracks the cluster's writer and readers itself. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	DBClusterIdentifier *string `json:"dbClusterIdentifier,omitempty"`
 	// An ACK rds.services.k8s.aws DBCluster whose spec.dbClusterIdentifier
@@ -76,7 +70,6 @@ type DBProxyTargetStatus struct {
 	Targets []*DBProxyTargetObservation `json:"targets,omitempty"`
 }
 
-// DBProxyTarget is the Schema for the DBProxyTargets API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hfldbproxytarget

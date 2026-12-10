@@ -49,10 +49,8 @@ spec:
           spec:
             properties:
               agentPermissions:
-                description: The agent permissions attached to this profiling group.
                 properties:
                   principals:
-                    description: The principals for the agent permissions.
                     items:
                       type: string
                     type: array
@@ -60,29 +58,17 @@ spec:
                 - principals
                 type: object
               anomalyDetectionNotificationConfiguration:
-                description: Configuration for Notification Channels for Anomaly Detection
-                  feature in CodeGuru Profiler which enables customers to detect anomalies
-                  in the application profile for those methods that represent the
-                  highest proportion of CPU time or latency
                 items:
-                  description: Notification medium for users to get alerted for events
-                    that occur in application profile. We support SNS topic as a notification
-                    channel.
                   properties:
                     channelId:
-                      description: Unique identifier for each Channel in the notification
-                        configuration of a Profiling Group
                       type: string
                     channelUri:
-                      description: Unique arn of the resource to be used for notifications.
-                        We support a valid SNS topic arn as a channel uri.
                       type: string
                   required:
                   - channelUri
                   type: object
                 type: array
               computePlatform:
-                description: The compute platform of the profiling group.
                 enum:
                 - Default
                 - AWSLambda
@@ -92,7 +78,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               profilingGroupName:
-                description: The name of the profiling group.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -101,25 +86,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags associated with a profiling group.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. The allowed characters across services
-                        are: letters, numbers, and spaces representable in UTF-8,
-                        and the following characters: + - = . _ : / @.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length. The allowed
-                        characters across services are: letters, numbers, and spaces
-                        representable in UTF-8, and the following characters: + -
-                        = . _ : / @.'
                       maxLength: 256
                       minLength: 0
                       type: string

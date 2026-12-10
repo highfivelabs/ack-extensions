@@ -49,10 +49,8 @@ spec:
           spec:
             properties:
               accessLogLocation:
-                description: Location of the access logs.
                 type: string
               description:
-                description: A description for the store.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -67,18 +65,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               fallbackLocation:
-                description: An S3 location that is used to store files that have
-                  failed a direct upload.
                 minLength: 0
                 type: string
               name:
-                description: A name for the store.
                 maxLength: 127
                 minLength: 1
                 type: string
               propagatedSetLevelTags:
-                description: The tags keys to propagate to the S3 objects associated
-                  with read sets in the sequence store.
                 items:
                   maxLength: 128
                   minLength: 1
@@ -87,14 +80,11 @@ spec:
                 minItems: 0
                 type: array
               s3AccessPolicy:
-                description: The resource policy that controls S3 access on the store
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               sseConfig:
-                description: Server-side encryption (SSE) settings for a store.
                 properties:
                   keyArn:
-                    description: An encryption key ARN.
                     maxLength: 2048
                     minLength: 20
                     type: string
@@ -142,7 +132,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The store's ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -196,24 +185,18 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: When the store was created.
                 type: string
               s3AccessPointArn:
-                description: This is ARN of the access point associated with the S3
-                  bucket storing read sets.
                 type: string
               s3Uri:
-                description: The S3 URI of the sequence store.
                 type: string
               sequenceStoreId:
                 type: string
               status:
                 type: string
               statusMessage:
-                description: The status message of the sequence store.
                 type: string
               updateTime:
-                description: The last-updated time of the sequence store.
                 type: string
             type: object
         required:

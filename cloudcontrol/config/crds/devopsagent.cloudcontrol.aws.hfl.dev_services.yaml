@@ -48,9 +48,6 @@ spec:
           spec:
             properties:
               exchangeUrlPrivateConnectionName:
-                description: The name of the private connection to use for OAuth token
-                  exchange requests only. Cannot be specified when PrivateConnectionName
-                  is provided.
                 maxLength: 30
                 minLength: 3
                 type: string
@@ -60,7 +57,6 @@ spec:
                     made'
                   rule: self == oldSelf
               kmsKeyArn:
-                description: The ARN of the KMS key to use for encryption.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -69,12 +65,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The display name for the service registration.
                 maxLength: 255
                 minLength: 1
                 type: string
               privateConnectionName:
-                description: The name of the private connection to use for VPC connectivity.
                 maxLength: 30
                 minLength: 3
                 type: string
@@ -83,28 +77,16 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               serviceDetails:
-                description: Service-specific configuration details - MCPServerSigV4
-                  supports in-place updates; GitLab (TokenValue), MCPServer (ApiKey
-                  or BearerToken credential rotation), MCPServerNewRelic (ApiKey rotation),
-                  and MCPServerGrafana (BearerToken rotation) support in-place credential
-                  rotation; all other service types and fields, including GitHub,
-                  require replacement when modified
                 properties:
                   azureIdentity:
-                    description: Azure Identity service configuration for federated
-                      identity
                     properties:
                       clientId:
-                        description: Azure AD application client ID
                         type: string
                       tenantId:
-                        description: Azure AD tenant ID
                         type: string
                       webIdentityRoleArn:
-                        description: ARN of the IAM role for web identity token exchange
                         type: string
                       webIdentityTokenAudiences:
-                        description: List of audiences for the web identity token
                         items:
                           type: string
                         minItems: 1
@@ -121,28 +103,20 @@ spec:
                         is made'
                       rule: self == oldSelf
                   dynatrace:
-                    description: Dynatrace service configuration
                     properties:
                       accountUrn:
-                        description: Dynatrace resource account URN
                         type: string
                       authorizationConfig:
-                        description: Dynatrace OAuth authorization configuration
                         properties:
                           oAuthClientCredentials:
-                            description: OAuth client credentials
                             properties:
                               clientId:
-                                description: OAuth client ID
                                 type: string
                               clientName:
-                                description: User friendly OAuth client name
                                 type: string
                               clientSecret:
-                                description: OAuth client secret
                                 type: string
                               exchangeParameters:
-                                description: OAuth token exchange parameters
                                 type: object
                                 x-kubernetes-preserve-unknown-fields: true
                             required:
@@ -159,44 +133,24 @@ spec:
                         is made'
                       rule: self == oldSelf
                   gitHub:
-                    description: GitHub personal access token (PAT) service configuration.
-                      Exactly one of AppVerification or DirectAccess selects how the
-                      token is used
                     properties:
                       appVerification:
-                        description: The token verifies an existing DevOps Agent GitHub
-                          App installation on github.com and is then discarded. Not
-                          supported for GitHub Enterprise Server
                         properties:
                           appVariant:
-                            description: Permission variant of the DevOps Agent GitHub
-                              App that must already be installed on the organization
-                              or account
                             enum:
                             - READ_ONLY
                             - READ_WRITE
                             - CUSTOM_APP
                             type: string
                           organizationName:
-                            description: GitHub organization to scope the service
-                              to. The token must be an active member of the organization
-                              and only that organization's repositories are accessible.
-                              Omit to register the token's own user account
                             maxLength: 39
                             minLength: 1
                             type: string
                           targetUrl:
-                            description: GitHub instance URL. Omit for github.com.
-                              Provide the instance host for GitHub Enterprise Server
-                              or GitHub Enterprise Cloud with data residency (e.g.
-                              https://github.example.com)
                             maxLength: 2048
                             minLength: 1
                             type: string
                           tokenValue:
-                            description: GitHub personal access token (PAT) value.
-                              Accepts classic PATs (ghp_...), fine-grained PATs (github_pat_...),
-                              and GitHub Enterprise Server token formats
                             maxLength: 512
                             minLength: 1
                             type: string
@@ -205,29 +159,16 @@ spec:
                         - tokenValue
                         type: object
                       directAccess:
-                        description: The token is stored and used as the long-lived
-                          credential for GitHub API access
                         properties:
                           organizationName:
-                            description: GitHub organization to scope the service
-                              to. The token must be an active member of the organization
-                              and only that organization's repositories are accessible.
-                              Omit to register the token's own user account
                             maxLength: 39
                             minLength: 1
                             type: string
                           targetUrl:
-                            description: GitHub instance URL. Omit for github.com.
-                              Provide the instance host for GitHub Enterprise Server
-                              or GitHub Enterprise Cloud with data residency (e.g.
-                              https://github.example.com)
                             maxLength: 2048
                             minLength: 1
                             type: string
                           tokenValue:
-                            description: GitHub personal access token (PAT) value.
-                              Accepts classic PATs (ghp_...), fine-grained PATs (github_pat_...),
-                              and GitHub Enterprise Server token formats
                             maxLength: 512
                             minLength: 1
                             type: string
@@ -241,23 +182,17 @@ spec:
                         is made'
                       rule: self == oldSelf
                   gitLab:
-                    description: GitLab service configuration
                     properties:
                       groupId:
-                        description: Optional GitLab group ID for group-level access
-                          tokens
                         type: string
                       targetUrl:
-                        description: GitLab instance URL
                         type: string
                       tokenType:
-                        description: Type of GitLab access token
                         enum:
                         - personal
                         - group
                         type: string
                       tokenValue:
-                        description: GitLab access token value
                         type: string
                     required:
                     - targetUrl
@@ -265,22 +200,16 @@ spec:
                     - tokenValue
                     type: object
                   mcpServer:
-                    description: MCP server configuration
                     properties:
                       authorizationConfig:
-                        description: MCP server authorization configuration
                         properties:
                           apiKey:
-                            description: API key authentication details
                             properties:
                               apiKeyHeader:
-                                description: HTTP header name to send the API key
                                 type: string
                               apiKeyName:
-                                description: User friendly API key name
                                 type: string
                               apiKeyValue:
-                                description: API key value
                                 type: string
                             required:
                             - apiKeyHeader
@@ -288,42 +217,31 @@ spec:
                             - apiKeyValue
                             type: object
                           bearerToken:
-                            description: Bearer token authentication details
                             properties:
                               authorizationHeader:
-                                description: HTTP header name to send the bearer token
                                 type: string
                               tokenName:
-                                description: User friendly bearer token name
                                 type: string
                               tokenValue:
-                                description: Bearer token value
                                 type: string
                             required:
                             - tokenName
                             - tokenValue
                             type: object
                           oAuthClientCredentials:
-                            description: MCP server OAuth client credentials configuration
                             properties:
                               clientId:
-                                description: OAuth client ID
                                 type: string
                               clientName:
-                                description: User friendly OAuth client name
                                 type: string
                               clientSecret:
-                                description: OAuth client secret
                                 type: string
                               exchangeParameters:
-                                description: OAuth token exchange parameters
                                 type: object
                                 x-kubernetes-preserve-unknown-fields: true
                               exchangeUrl:
-                                description: OAuth token exchange URL
                                 type: string
                               scopes:
-                                description: OAuth scopes
                                 items:
                                   type: string
                                 type: array
@@ -334,14 +252,11 @@ spec:
                             type: object
                         type: object
                       description:
-                        description: Optional description for the MCP server
                         maxLength: 500
                         type: string
                       endpoint:
-                        description: MCP server endpoint URL
                         type: string
                       name:
-                        description: MCP server name
                         type: string
                     required:
                     - authorizationConfig
@@ -349,22 +264,16 @@ spec:
                     - name
                     type: object
                   mcpServerGrafana:
-                    description: Grafana MCP server configuration
                     properties:
                       authorizationConfig:
-                        description: Grafana MCP server authorization configuration
                         properties:
                           bearerToken:
-                            description: Bearer token authentication details
                             properties:
                               authorizationHeader:
-                                description: HTTP header name to send the bearer token
                                 type: string
                               tokenName:
-                                description: User friendly bearer token name
                                 type: string
                               tokenValue:
-                                description: Bearer token value
                                 type: string
                             required:
                             - tokenName
@@ -372,14 +281,11 @@ spec:
                             type: object
                         type: object
                       description:
-                        description: Optional description for the MCP server
                         maxLength: 500
                         type: string
                       endpoint:
-                        description: MCP server endpoint URL
                         type: string
                       name:
-                        description: MCP server name
                         type: string
                     required:
                     - authorizationConfig
@@ -387,38 +293,28 @@ spec:
                     - name
                     type: object
                   mcpServerNewRelic:
-                    description: New Relic service configuration
                     properties:
                       authorizationConfig:
-                        description: New Relic authorization configuration
                         properties:
                           apiKey:
-                            description: New Relic API key configuration
                             properties:
                               accountId:
-                                description: New Relic Account ID
                                 type: string
                               alertPolicyIds:
-                                description: List of alert policy IDs
                                 items:
                                   type: string
                                 type: array
                               apiKey:
-                                description: New Relic User API Key
                                 type: string
                               applicationIds:
-                                description: List of monitored APM application IDs
                                 items:
                                   type: string
                                 type: array
                               entityGuids:
-                                description: List of globally unique IDs for New Relic
-                                  resources
                                 items:
                                   type: string
                                 type: array
                               region:
-                                description: New Relic region
                                 enum:
                                 - US
                                 - EU
@@ -435,33 +331,20 @@ spec:
                     - authorizationConfig
                     type: object
                   mcpServerSigV4:
-                    description: SigV4-authenticated MCP server configuration
                     properties:
                       authorizationConfig:
-                        description: SigV4 authorization configuration for MCP server
                         properties:
                           customHeaders:
                             additionalProperties:
                               type: string
-                            description: Custom headers for the SigV4 MCP server
                             type: object
                           mcpRoleArn:
-                            description: IAM role ARN to assume for SigV4 signing.
-                              Optional - when omitted, credentials are resolved at
-                              runtime via a monitor account association.
                             type: string
                           region:
-                            description: AWS region for SigV4 signing. Use '*' for
-                              SigV4a multi-region signing.
                             type: string
                           roleArn:
-                            description: Deprecated - use McpRoleArn instead. IAM
-                              role ARN to assume for SigV4 signing. Set to an empty
-                              string to remove a previously configured role and make
-                              the server role-less (cross-account).
                             type: string
                           service:
-                            description: AWS service name for SigV4 signing
                             maxLength: 100
                             minLength: 1
                             type: string
@@ -470,14 +353,11 @@ spec:
                         - service
                         type: object
                       description:
-                        description: Optional description for the MCP server
                         maxLength: 500
                         type: string
                       endpoint:
-                        description: MCP server endpoint URL
                         type: string
                       name:
-                        description: MCP server name
                         type: string
                     required:
                     - authorizationConfig
@@ -485,22 +365,16 @@ spec:
                     - name
                     type: object
                   mcpServerSplunk:
-                    description: Splunk MCP server configuration
                     properties:
                       authorizationConfig:
-                        description: MCP server splunk authorization configuration
                         properties:
                           bearerToken:
-                            description: Bearer token authentication details
                             properties:
                               authorizationHeader:
-                                description: HTTP header name to send the bearer token
                                 type: string
                               tokenName:
-                                description: User friendly bearer token name
                                 type: string
                               tokenValue:
-                                description: Bearer token value
                                 type: string
                             required:
                             - tokenName
@@ -508,14 +382,11 @@ spec:
                             type: object
                         type: object
                       description:
-                        description: Optional description for the MCP server
                         maxLength: 500
                         type: string
                       endpoint:
-                        description: MCP server endpoint URL
                         type: string
                       name:
-                        description: MCP server name
                         type: string
                     required:
                     - authorizationConfig
@@ -528,25 +399,18 @@ spec:
                         is made'
                       rule: self == oldSelf
                   pagerDuty:
-                    description: PagerDuty service configuration
                     properties:
                       authorizationConfig:
-                        description: PagerDuty OAuth authorization configuration
                         properties:
                           oAuthClientCredentials:
-                            description: OAuth client credentials
                             properties:
                               clientId:
-                                description: OAuth client ID
                                 type: string
                               clientName:
-                                description: User friendly OAuth client name
                                 type: string
                               clientSecret:
-                                description: OAuth client secret
                                 type: string
                               exchangeParameters:
-                                description: OAuth token exchange parameters
                                 type: object
                                 x-kubernetes-preserve-unknown-fields: true
                             required:
@@ -555,7 +419,6 @@ spec:
                             type: object
                         type: object
                       scopes:
-                        description: PagerDuty scopes
                         items:
                           type: string
                         type: array
@@ -569,25 +432,18 @@ spec:
                         is made'
                       rule: self == oldSelf
                   serviceNow:
-                    description: ServiceNow service configuration
                     properties:
                       authorizationConfig:
-                        description: ServiceNow OAuth authorization configuration
                         properties:
                           oAuthClientCredentials:
-                            description: OAuth client credentials
                             properties:
                               clientId:
-                                description: OAuth client ID
                                 type: string
                               clientName:
-                                description: User friendly OAuth client name
                                 type: string
                               clientSecret:
-                                description: OAuth client secret
                                 type: string
                               exchangeParameters:
-                                description: OAuth token exchange parameters
                                 type: object
                                 x-kubernetes-preserve-unknown-fields: true
                             required:
@@ -596,7 +452,6 @@ spec:
                             type: object
                         type: object
                       instanceUrl:
-                        description: ServiceNow instance URL
                         type: string
                     required:
                     - instanceUrl
@@ -632,7 +487,6 @@ spec:
                     resource is made'
                   rule: has(self.serviceNow) == has(oldSelf.serviceNow)
               serviceType:
-                description: The type of service being registered
                 enum:
                 - dynatrace
                 - mcpserver
@@ -651,17 +505,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -671,9 +521,6 @@ spec:
                   type: object
                 type: array
               targetUrlPrivateConnectionName:
-                description: The name of the private connection to use for API calls
-                  (target URL) only. Cannot be specified when PrivateConnectionName
-                  is provided.
                 maxLength: 30
                 minLength: 3
                 type: string
@@ -706,7 +553,6 @@ spec:
           status:
             properties:
               accessibleResources:
-                description: List of accessible resources for this service
                 items:
                   additionalProperties:
                     type: string
@@ -727,193 +573,130 @@ spec:
                 - region
                 type: object
               additionalServiceDetails:
-                description: Additional details specific to the service type returned
-                  after registration
                 properties:
                   azureIdentity:
-                    description: Azure Identity service details returned after registration
                     properties:
                       clientId:
-                        description: Azure AD application client ID
                         type: string
                       tenantId:
-                        description: Azure AD tenant ID
                         type: string
                       webIdentityRoleArn:
-                        description: ARN of the IAM role for web identity token exchange
                         type: string
                       webIdentityTokenAudiences:
-                        description: List of audiences for the web identity token
                         items:
                           type: string
                         type: array
                     type: object
                   dynatrace:
-                    description: Dynatrace service details returned after registration
                     properties:
                       accountUrn:
-                        description: Dynatrace resource account URN
                         type: string
                     type: object
                   gitHub:
-                    description: GitHub service details returned after registration
                     properties:
                       appVariant:
-                        description: The GitHub App variant the service was registered
-                          with
                         type: string
                       authMode:
-                        description: 'How the service authenticates against the GitHub
-                          API: app after AppVerification, pat after DirectAccess'
                         type: string
                       hostingType:
-                        description: The GitHub hosting type the service was registered
-                          with
                         type: string
                       owner:
-                        description: The GitHub repository owner name derived from
-                          the token
                         type: string
                       ownerType:
-                        description: Type of repository owner
                         type: string
                       targetUrl:
-                        description: GitHub instance URL (absent for github.com)
                         type: string
                     type: object
                   gitLab:
-                    description: GitLab service details returned after registration
                     properties:
                       groupId:
-                        description: Optional GitLab group ID for group-level access
-                          tokens
                         type: string
                       targetUrl:
-                        description: GitLab instance URL
                         type: string
                       tokenType:
-                        description: Type of GitLab access token
                         type: string
                     type: object
                   mcpServer:
-                    description: MCP server details returned after registration
                     properties:
                       apiKeyHeader:
-                        description: API key header name if using API key authentication
                         type: string
                       authorizationMethod:
-                        description: MCP server authorization method
                         type: string
                       description:
-                        description: Optional description for the MCP server
                         type: string
                       endpoint:
-                        description: MCP server endpoint URL
                         type: string
                       name:
-                        description: MCP server name
                         type: string
                     type: object
                   mcpServerGrafana:
-                    description: Grafana MCP server details returned after registration
                     properties:
                       authorizationMethod:
-                        description: MCP server authorization method
                         type: string
                       description:
-                        description: Optional description for the MCP server
                         type: string
                       endpoint:
-                        description: MCP server endpoint URL
                         type: string
                       name:
-                        description: MCP server name
                         type: string
                     type: object
                   mcpServerNewRelic:
-                    description: New Relic service details returned after registration
                     properties:
                       accountId:
-                        description: New Relic account ID
                         type: string
                       description:
-                        description: Optional user description
                         type: string
                       region:
-                        description: New Relic region
                         type: string
                     type: object
                   mcpServerSigV4:
-                    description: SigV4-authenticated MCP server details returned after
-                      registration
                     properties:
                       customHeaders:
                         additionalProperties:
                           type: string
-                        description: Custom headers for the SigV4 MCP server
                         type: object
                       description:
-                        description: Optional description for the MCP server
                         type: string
                       endpoint:
-                        description: The MCP server endpoint URL
                         type: string
                       mcpRoleArn:
-                        description: IAM role ARN for SigV4 signing. Absent when no
-                          dedicated role is configured.
                         type: string
                       name:
-                        description: The MCP server name
                         type: string
                       region:
-                        description: AWS region for SigV4 signing
                         type: string
                       roleArn:
-                        description: Deprecated - use McpRoleArn instead. IAM role
-                          ARN for SigV4 signing
                         type: string
                       service:
-                        description: AWS service name for SigV4 signing
                         type: string
                     type: object
                   mcpServerSplunk:
-                    description: MCP server details returned after registration
                     properties:
                       apiKeyHeader:
-                        description: API key header name if using API key authentication
                         type: string
                       authorizationMethod:
-                        description: MCP server authorization method
                         type: string
                       description:
-                        description: Optional description for the MCP server
                         type: string
                       endpoint:
-                        description: MCP server endpoint URL
                         type: string
                       name:
-                        description: MCP server name
                         type: string
                     type: object
                   pagerDuty:
-                    description: PagerDuty service details returned after registration
                     properties:
                       scopes:
-                        description: The scopes assigned to the service
                         items:
                           type: string
                         type: array
                     type: object
                   serviceNow:
-                    description: ServiceNow service details returned after registration
                     properties:
                       instanceUrl:
-                        description: ServiceNow instance URL
                         type: string
                     type: object
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the Service.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -967,7 +750,6 @@ spec:
                   type: object
                 type: array
               serviceId:
-                description: The unique identifier of the service
                 type: string
             type: object
         required:

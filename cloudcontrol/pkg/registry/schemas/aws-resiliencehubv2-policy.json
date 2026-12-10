@@ -1,189 +1,241 @@
 {
-  "typeName" : "AWS::ResilienceHubV2::Policy",
-  "description" : "Creates a resilience policy that defines availability and disaster recovery requirements.",
-  "additionalProperties" : false,
-  "properties" : {
-    "PolicyArn" : {
-      "type" : "string",
-      "description" : "The ARN of the policy.",
-      "pattern" : "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$"
-    },
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the policy.",
-      "pattern" : "^[A-Za-z0-9][A-Za-z0-9_\\-]{1,59}$"
-    },
-    "Description" : {
-      "type" : "string",
-      "description" : "The description of the policy.",
-      "maxLength" : 615
-    },
-    "AvailabilitySlo" : {
-      "$ref" : "#/definitions/AvailabilitySlo"
-    },
-    "MultiAz" : {
-      "$ref" : "#/definitions/MultiAzTargets"
-    },
-    "MultiRegion" : {
-      "$ref" : "#/definitions/MultiRegionTargets"
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Tags assigned to the policy.",
-      "maxItems" : 50,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "insertionOrder" : false
-    },
-    "CreatedAt" : {
-      "type" : "string",
-      "description" : "The timestamp when the policy was created.",
-      "format" : "date-time"
-    },
-    "UpdatedAt" : {
-      "type" : "string",
-      "description" : "The timestamp when the policy was last updated.",
-      "format" : "date-time"
-    },
-    "AssociatedServiceCount" : {
-      "type" : "integer",
-      "description" : "The number of services associated with this policy."
-    },
-    "DataRecovery" : {
-      "$ref" : "#/definitions/DataRecoveryTargets"
-    },
-    "KmsKeyId" : {
-      "type" : "string",
-      "description" : "The KMS key ID for encrypting policy data.",
-      "minLength" : 1,
-      "maxLength" : 2048,
-      "pattern" : "^((arn:aws(-[^:]+)?:kms:[a-zA-Z0-9-]*:[0-9]{12}:((key/[a-zA-Z0-9-]{36})|(alias/[a-zA-Z0-9-_/]+)))|([a-zA-Z0-9-]{36})|(alias/[a-zA-Z0-9-_/]+))$"
-    },
-    "SharingEnabled" : {
-      "type" : "boolean",
-      "description" : "Whether the policy is enabled to be shared with other members of the Organization. Only applicable if the policy owner is a management account or delegated admin.",
-      "default" : false
-    }
-  },
-  "definitions" : {
-    "AvailabilitySlo" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Target" : {
-          "type" : "number",
-          "description" : "Availability target percentage.",
-          "minimum" : 0,
-          "maximum" : 100
-        }
-      }
-    },
-    "MultiAzTargets" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "RtoInMinutes" : {
-          "type" : "integer",
-          "description" : "Recovery Time Objective in minutes.",
-          "minimum" : 0,
-          "maximum" : 2147483647
-        },
-        "RpoInMinutes" : {
-          "type" : "integer",
-          "description" : "Recovery Point Objective in minutes.",
-          "minimum" : 0,
-          "maximum" : 2147483647
-        },
-        "DisasterRecoveryApproach" : {
-          "type" : "string",
-          "description" : "Multi-AZ disaster recovery approach.",
-          "enum" : [ "ACTIVE_ACTIVE", "HOT_STANDBY", "WARM_STANDBY", "PILOT_LIGHT", "BACKUP_AND_RESTORE" ]
-        }
-      }
-    },
-    "MultiRegionTargets" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "RtoInMinutes" : {
-          "type" : "integer",
-          "description" : "Recovery Time Objective in minutes.",
-          "minimum" : 0,
-          "maximum" : 2147483647
-        },
-        "RpoInMinutes" : {
-          "type" : "integer",
-          "description" : "Recovery Point Objective in minutes.",
-          "minimum" : 0,
-          "maximum" : 2147483647
-        },
-        "DisasterRecoveryApproach" : {
-          "type" : "string",
-          "description" : "Multi-Region disaster recovery approach.",
-          "enum" : [ "ACTIVE_ACTIVE", "HOT_STANDBY", "WARM_STANDBY", "PILOT_LIGHT", "BACKUP_AND_RESTORE" ]
-        }
-      }
-    },
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The tag key.",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "Value" : {
-          "type" : "string",
-          "description" : "The tag value.",
-          "minLength" : 0,
-          "maxLength" : 256
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/KmsKeyId"
+  ],
+  "definitions": {
+    "AvailabilitySlo": {
+      "additionalProperties": false,
+      "properties": {
+        "Target": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
         }
       },
-      "required" : [ "Key", "Value" ]
+      "type": "object"
     },
-    "DataRecoveryTargets" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "TimeBetweenBackupsInMinutes" : {
-          "type" : "integer",
-          "description" : "Time between backups in minutes.",
-          "minimum" : 0
+    "DataRecoveryTargets": {
+      "additionalProperties": false,
+      "properties": {
+        "TimeBetweenBackupsInMinutes": {
+          "minimum": 0,
+          "type": "integer"
         }
-      }
+      },
+      "type": "object"
+    },
+    "MultiAzTargets": {
+      "additionalProperties": false,
+      "properties": {
+        "DisasterRecoveryApproach": {
+          "enum": [
+            "ACTIVE_ACTIVE",
+            "HOT_STANDBY",
+            "WARM_STANDBY",
+            "PILOT_LIGHT",
+            "BACKUP_AND_RESTORE"
+          ],
+          "type": "string"
+        },
+        "RpoInMinutes": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "RtoInMinutes": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "MultiRegionTargets": {
+      "additionalProperties": false,
+      "properties": {
+        "DisasterRecoveryApproach": {
+          "enum": [
+            "ACTIVE_ACTIVE",
+            "HOT_STANDBY",
+            "WARM_STANDBY",
+            "PILOT_LIGHT",
+            "BACKUP_AND_RESTORE"
+          ],
+          "type": "string"
+        },
+        "RpoInMinutes": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "RtoInMinutes": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "required" : [ "Name" ],
-  "primaryIdentifier" : [ "/properties/PolicyArn" ],
-  "readOnlyProperties" : [ "/properties/PolicyArn", "/properties/CreatedAt", "/properties/UpdatedAt", "/properties/AssociatedServiceCount" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/KmsKeyId" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "resiliencehub:TagResource", "resiliencehub:UntagResource", "resiliencehub:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "resiliencehub:CreatePolicy", "resiliencehub:GetPolicy", "resiliencehub:TagResource", "resiliencehub:ListTagsForResource", "kms:DescribeKey", "kms:GenerateDataKey", "kms:Decrypt", "kms:Encrypt", "kms:CreateGrant", "kms:RetireGrant" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "resiliencehub:CreatePolicy",
+        "resiliencehub:GetPolicy",
+        "resiliencehub:TagResource",
+        "resiliencehub:ListTagsForResource",
+        "kms:DescribeKey",
+        "kms:GenerateDataKey",
+        "kms:Decrypt",
+        "kms:Encrypt",
+        "kms:CreateGrant",
+        "kms:RetireGrant"
+      ]
     },
-    "read" : {
-      "permissions" : [ "resiliencehub:GetPolicy", "resiliencehub:ListTagsForResource", "kms:Decrypt", "kms:DescribeKey" ]
+    "delete": {
+      "permissions": [
+        "resiliencehub:DeletePolicy",
+        "resiliencehub:GetPolicy",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:RetireGrant",
+        "kms:GenerateDataKey",
+        "kms:Encrypt",
+        "kms:CreateGrant"
+      ]
     },
-    "update" : {
-      "permissions" : [ "resiliencehub:UpdatePolicy", "resiliencehub:GetPolicy", "resiliencehub:TagResource", "resiliencehub:UntagResource", "resiliencehub:ListTagsForResource", "kms:Decrypt", "kms:DescribeKey", "kms:GenerateDataKey", "kms:Encrypt", "kms:CreateGrant", "kms:RetireGrant" ]
+    "list": {
+      "permissions": [
+        "resiliencehub:ListPolicies"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "resiliencehub:DeletePolicy", "resiliencehub:GetPolicy", "kms:Decrypt", "kms:DescribeKey", "kms:RetireGrant", "kms:GenerateDataKey", "kms:Encrypt", "kms:CreateGrant" ]
+    "read": {
+      "permissions": [
+        "resiliencehub:GetPolicy",
+        "resiliencehub:ListTagsForResource",
+        "kms:Decrypt",
+        "kms:DescribeKey"
+      ]
     },
-    "list" : {
-      "permissions" : [ "resiliencehub:ListPolicies" ]
+    "update": {
+      "permissions": [
+        "resiliencehub:UpdatePolicy",
+        "resiliencehub:GetPolicy",
+        "resiliencehub:TagResource",
+        "resiliencehub:UntagResource",
+        "resiliencehub:ListTagsForResource",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:GenerateDataKey",
+        "kms:Encrypt",
+        "kms:CreateGrant",
+        "kms:RetireGrant"
+      ]
     }
   },
-  "writeOnlyProperties" : [ "/properties/KmsKeyId" ]
+  "primaryIdentifier": [
+    "/properties/PolicyArn"
+  ],
+  "properties": {
+    "AssociatedServiceCount": {
+      "type": "integer"
+    },
+    "AvailabilitySlo": {
+      "$ref": "#/definitions/AvailabilitySlo"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "DataRecovery": {
+      "$ref": "#/definitions/DataRecoveryTargets"
+    },
+    "Description": {
+      "maxLength": 615,
+      "type": "string"
+    },
+    "KmsKeyId": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "^((arn:aws(-[^:]+)?:kms:[a-zA-Z0-9-]*:[0-9]{12}:((key/[a-zA-Z0-9-]{36})|(alias/[a-zA-Z0-9-_/]+)))|([a-zA-Z0-9-]{36})|(alias/[a-zA-Z0-9-_/]+))$",
+      "type": "string"
+    },
+    "MultiAz": {
+      "$ref": "#/definitions/MultiAzTargets"
+    },
+    "MultiRegion": {
+      "$ref": "#/definitions/MultiRegionTargets"
+    },
+    "Name": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_\\-]{1,59}$",
+      "type": "string"
+    },
+    "PolicyArn": {
+      "pattern": "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$",
+      "type": "string"
+    },
+    "SharingEnabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array"
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/PolicyArn",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt",
+    "/properties/AssociatedServiceCount"
+  ],
+  "required": [
+    "Name"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "resiliencehub:TagResource",
+      "resiliencehub:UntagResource",
+      "resiliencehub:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::ResilienceHubV2::Policy",
+  "writeOnlyProperties": [
+    "/properties/KmsKeyId"
+  ]
 }

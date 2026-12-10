@@ -49,23 +49,15 @@ spec:
           spec:
             properties:
               aggregation:
-                description: Whether this check is included in the rolled-up application
-                  status.
                 enum:
                 - included
                 - excluded
                 type: string
               deviceIndex:
-                description: The network interface device index used for the health
-                  check.
                 type: integer
               failureThreshold:
-                description: The number of consecutive failed probes required to mark
-                  the instance unhealthy.
                 type: integer
               healthCheckPaths:
-                description: The source/destination network paths used for the health
-                  check.
                 items:
                   properties:
                     destinations:
@@ -87,20 +79,16 @@ spec:
                   type: object
                 type: array
               initializationGracePeriodSeconds:
-                description: Seconds to wait after instance launch before beginning
-                  health checks.
                 maximum: 600
                 minimum: -1
                 type: integer
               interval:
-                description: The interval, in seconds, between health check probes.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'interval is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               ipScope:
-                description: The IP scope used for the health check.
                 enum:
                 - private
                 type: string
@@ -109,34 +97,26 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               ipVersion:
-                description: The IP version used for the health check.
                 enum:
                 - ipv4
                 - ipv6
                 type: string
               path:
-                description: The HTTP path used for the health check.
                 type: string
               port:
-                description: The port used for the health check.
                 maximum: 65535
                 minimum: 1
                 type: integer
               protocol:
-                description: The network protocol used for the health check.
                 enum:
                 - http
                 - https
                 type: string
               statusCodeMatcher:
-                description: The HTTP status codes considered successful (e.g., "200-299").
                 type: string
               successThreshold:
-                description: The number of consecutive successful probes required
-                  to mark the instance healthy.
                 type: integer
               tags:
-                description: Tags to apply to the application status check.
                 items:
                   properties:
                     key:
@@ -153,7 +133,6 @@ spec:
                   type: object
                 type: array
               timeout:
-                description: The timeout, in seconds, for each health check probe.
                 type: integer
             required:
             - port
@@ -183,11 +162,8 @@ spec:
                 - region
                 type: object
               applicationStatusCheckId:
-                description: The unique identifier of the application status check.
                 type: string
               arn:
-                description: The Amazon Resource Name (ARN) of the application status
-                  check.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -241,7 +217,6 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: When the application status check was created (ISO 8601).
                 type: string
             type: object
         required:

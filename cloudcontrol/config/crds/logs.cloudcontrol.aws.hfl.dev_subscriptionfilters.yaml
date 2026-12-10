@@ -49,62 +49,37 @@ spec:
           spec:
             properties:
               applyOnTransformedLogs:
-                description: |-
-                  This parameter is valid only for log groups that have an active log transformer. For more information about log transformers, see [PutTransformer](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutTransformer.html).
-                   If this value is ``true``, the subscription filter is applied on the transformed version of the log events instead of the original ingested log events.
                 type: boolean
               destinationArn:
-                description: The Amazon Resource Name (ARN) of the destination.
                 type: string
               distribution:
-                description: The method used to distribute log data to the destination,
-                  which can be either random or grouped by log stream.
                 enum:
                 - Random
                 - ByLogStream
                 type: string
               emitSystemFields:
-                description: The list of system fields that are included in the log
-                  events sent to the subscription destination. Returns the ``emitSystemFields``
-                  value if it was specified when the subscription filter was created.
                 items:
                   type: string
                 type: array
               fieldSelectionCriteria:
-                description: The filter expression that specifies which log events
-                  are processed by this subscription filter based on system fields.
-                  Returns the ``fieldSelectionCriteria`` value if it was specified
-                  when the subscription filter was created.
                 maxLength: 2000
                 minLength: 0
                 type: string
               filterName:
-                description: The name of the subscription filter.
                 type: string
                 x-kubernetes-validations:
                 - message: 'filterName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               filterPattern:
-                description: The filtering expressions that restrict what gets delivered
-                  to the destination AWS resource. For more information about the
-                  filter pattern syntax, see [Filter and Pattern Syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html).
                 type: string
               logGroupName:
-                description: The log group to associate with the subscription filter.
-                  All log events that are uploaded to this log group are filtered
-                  and delivered to the specified AWS resource if the filter pattern
-                  matches the log events.
                 type: string
                 x-kubernetes-validations:
                 - message: 'logGroupName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: The ARN of an IAM role that grants CWL permissions to
-                  deliver ingested log events to the destination stream. You don't
-                  need to provide the ARN when you are working with a logical destination
-                  for cross-account delivery.
                 type: string
               roleRef:
                 description: 'A reference to a Role (iam.services.k8s.aws) whose status.ackResourceMetadata.arn

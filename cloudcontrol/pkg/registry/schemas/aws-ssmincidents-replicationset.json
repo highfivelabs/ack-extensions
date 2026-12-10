@@ -1,132 +1,160 @@
 {
-  "typeName" : "AWS::SSMIncidents::ReplicationSet",
-  "description" : "Resource type definition for AWS::SSMIncidents::ReplicationSet",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ssm-incidents.git",
-  "definitions" : {
-    "Arn" : {
-      "description" : "The ARN of the ReplicationSet.",
-      "type" : "string",
-      "pattern" : "^arn:aws(-(cn|us-gov|iso(-b)?))?:[a-z-]+:(([a-z]+-)+[0-9])?:([0-9]{12})?:[^.]+$",
-      "maxLength" : 1000
+  "additionalProperties": false,
+  "definitions": {
+    "Arn": {
+      "maxLength": 1000,
+      "pattern": "^arn:aws(-(cn|us-gov|iso(-b)?))?:[a-z-]+:(([a-z]+-)+[0-9])?:([0-9]{12})?:[^.]+$",
+      "type": "string"
     },
-    "RegionName" : {
-      "description" : "The AWS region name.",
-      "type" : "string",
-      "maxLength" : 20
+    "DeletionProtected": {
+      "type": "boolean"
     },
-    "ReplicationRegion" : {
-      "description" : "The ReplicationSet regional configuration.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "RegionName" : {
-          "$ref" : "#/definitions/RegionName"
+    "RegionConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "SseKmsKeyId": {
+          "maxLength": 2048,
+          "type": "string"
+        }
+      },
+      "required": [
+        "SseKmsKeyId"
+      ],
+      "type": "object"
+    },
+    "RegionList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/ReplicationRegion"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "RegionName": {
+      "maxLength": 20,
+      "type": "string"
+    },
+    "ReplicationRegion": {
+      "additionalProperties": false,
+      "properties": {
+        "RegionConfiguration": {
+          "$ref": "#/definitions/RegionConfiguration"
         },
-        "RegionConfiguration" : {
-          "$ref" : "#/definitions/RegionConfiguration"
-        }
-      }
-    },
-    "RegionConfiguration" : {
-      "description" : "The ReplicationSet regional configuration.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "SseKmsKeyId" : {
-          "type" : "string",
-          "description" : "The AWS Key Management Service key ID or Key Alias to use to encrypt your replication set.",
-          "maxLength" : 2048
+        "RegionName": {
+          "$ref": "#/definitions/RegionName"
         }
       },
-      "required" : [ "SseKmsKeyId" ]
+      "type": "object"
     },
-    "DeletionProtected" : {
-      "description" : "Configures the ReplicationSet deletion protection.",
-      "type" : "boolean"
-    },
-    "RegionList" : {
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 3,
-      "items" : {
-        "$ref" : "#/definitions/ReplicationRegion"
-      },
-      "insertionOrder" : false,
-      "uniqueItems" : true
-    },
-    "Tag" : {
-      "description" : "A key-value pair to tag a resource.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "description" : "The ARN of the ReplicationSet.",
-      "$ref" : "#/definitions/Arn",
-      "additionalProperties" : false
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ssm-incidents:CreateReplicationSet",
+        "ssm-incidents:ListReplicationSets",
+        "ssm-incidents:UpdateDeletionProtection",
+        "ssm-incidents:GetReplicationSet",
+        "ssm-incidents:TagResource",
+        "ssm-incidents:ListTagsForResource",
+        "iam:CreateServiceLinkedRole"
+      ]
     },
-    "Regions" : {
-      "description" : "The ReplicationSet configuration.",
-      "$ref" : "#/definitions/RegionList"
+    "delete": {
+      "permissions": [
+        "ssm-incidents:DeleteReplicationSet",
+        "ssm-incidents:GetReplicationSet"
+      ]
     },
-    "DeletionProtected" : {
-      "$ref" : "#/definitions/DeletionProtected",
-      "default" : false
+    "list": {
+      "permissions": [
+        "ssm-incidents:ListReplicationSets"
+      ]
     },
-    "Tags" : {
-      "description" : "The tags to apply to the replication set.",
-      "type" : "array",
-      "default" : [ ],
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "maxItems" : 50,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "read": {
+      "permissions": [
+        "ssm-incidents:ListReplicationSets",
+        "ssm-incidents:GetReplicationSet",
+        "ssm-incidents:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "ssm-incidents:UpdateReplicationSet",
+        "ssm-incidents:UpdateDeletionProtection",
+        "ssm-incidents:GetReplicationSet",
+        "ssm-incidents:TagResource",
+        "ssm-incidents:UntagResource",
+        "ssm-incidents:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "required" : [ "Regions" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ssm-incidents:TagResource", "ssm-incidents:UntagResource", "ssm-incidents:ListTagsForResource" ]
-  },
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ssm-incidents:CreateReplicationSet", "ssm-incidents:ListReplicationSets", "ssm-incidents:UpdateDeletionProtection", "ssm-incidents:GetReplicationSet", "ssm-incidents:TagResource", "ssm-incidents:ListTagsForResource", "iam:CreateServiceLinkedRole" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "$ref": "#/definitions/Arn",
+      "additionalProperties": false
     },
-    "read" : {
-      "permissions" : [ "ssm-incidents:ListReplicationSets", "ssm-incidents:GetReplicationSet", "ssm-incidents:ListTagsForResource" ]
+    "DeletionProtected": {
+      "$ref": "#/definitions/DeletionProtected",
+      "default": false
     },
-    "update" : {
-      "permissions" : [ "ssm-incidents:UpdateReplicationSet", "ssm-incidents:UpdateDeletionProtection", "ssm-incidents:GetReplicationSet", "ssm-incidents:TagResource", "ssm-incidents:UntagResource", "ssm-incidents:ListTagsForResource" ]
+    "Regions": {
+      "$ref": "#/definitions/RegionList"
     },
-    "delete" : {
-      "permissions" : [ "ssm-incidents:DeleteReplicationSet", "ssm-incidents:GetReplicationSet" ]
-    },
-    "list" : {
-      "permissions" : [ "ssm-incidents:ListReplicationSets" ]
+    "Tags": {
+      "default": [],
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "required": [
+    "Regions"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ssm-incidents.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "ssm-incidents:TagResource",
+      "ssm-incidents:UntagResource",
+      "ssm-incidents:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::SSMIncidents::ReplicationSet"
 }

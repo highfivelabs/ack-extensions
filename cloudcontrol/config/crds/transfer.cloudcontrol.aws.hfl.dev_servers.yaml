@@ -68,12 +68,6 @@ spec:
                     type: object
                 type: object
               createWithHostKey:
-                description: 'When this property is `true`, AWS Transfer Family will
-                  generate an initial host key for your server, making it immediately
-                  available to SFTP clients. When set to `false`, clients will not
-                  be able to establish an SFTP session until you import one or more
-                  host keys (see AWS::Transfer::HostKey). This property cannot be
-                  changed after resource creation. Default: `true`.'
                 type: boolean
               domain:
                 enum:
@@ -245,8 +239,6 @@ spec:
               s3StorageOptions:
                 properties:
                   directoryListingOptimization:
-                    description: Indicates whether optimization to directory listing
-                      on S3 servers is used. Disabled by default for compatibility.
                     enum:
                     - ENABLED
                     - DISABLED
@@ -349,12 +341,6 @@ spec:
               arn:
                 type: string
               as2ServiceManagedEgressIpAddresses:
-                description: The list of egress IP addresses of this server. These
-                  IP addresses are only relevant for servers that use the AS2 protocol.
-                  They are used for sending asynchronous MDNs. These IP addresses
-                  are assigned automatically when you create an AS2 server. Additionally,
-                  if you update an existing server and add the AS2 protocol, static
-                  IP addresses are assigned as well.
                 items:
                   type: string
                 type: array

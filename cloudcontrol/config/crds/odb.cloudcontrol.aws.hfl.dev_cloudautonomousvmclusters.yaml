@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               autonomousDataStorageSizeInTBs:
-                description: The data storage size allocated for Autonomous Databases
-                  in the Autonomous VM cluster, in TB.
                 type: number
                 x-kubernetes-validations:
                 - message: 'autonomousDataStorageSizeInTBs is create-only (CloudFormation
@@ -58,8 +56,6 @@ spec:
                     made'
                   rule: self == oldSelf
               cloudExadataInfrastructureId:
-                description: The unique identifier of the Cloud Exadata Infrastructure
-                  containing this Autonomous VM cluster.
                 type: string
                 x-kubernetes-validations:
                 - message: 'cloudExadataInfrastructureId is create-only (CloudFormation
@@ -67,16 +63,12 @@ spec:
                     made'
                   rule: self == oldSelf
               cpuCoreCountPerNode:
-                description: The number of CPU cores enabled per node in the Autonomous
-                  VM cluster.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'cpuCoreCountPerNode is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               dbServers:
-                description: The list of database servers associated with the Autonomous
-                  VM cluster.
                 items:
                   type: string
                 type: array
@@ -85,14 +77,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: The user-provided description of the Autonomous VM cluster.
                 type: string
                 x-kubernetes-validations:
                 - message: 'description is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               displayName:
-                description: The display name of the Autonomous VM cluster.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -101,25 +91,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               iamRoles:
-                description: The AWS Identity and Access Management (IAM) service
-                  roles associated with the Autonomous VM cluster.
                 items:
-                  description: An AWS Identity and Access Management (IAM) service
-                    role associated with the Autonomous VM cluster.
                   properties:
                     awsIntegration:
-                      description: The AWS integration configuration settings for
-                        the AWS Identity and Access Management (IAM) service role.
                       type: string
                     iamRoleArn:
-                      description: The Amazon Resource Name (ARN) of the AWS Identity
-                        and Access Management (IAM) service role.
                       type: string
                   type: object
                 type: array
               isMtlsEnabledVmCluster:
-                description: Indicates whether mutual TLS (mTLS) authentication is
-                  enabled for the Autonomous VM cluster.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'isMtlsEnabledVmCluster is create-only (CloudFormation
@@ -127,8 +107,6 @@ spec:
                     made'
                   rule: self == oldSelf
               licenseModel:
-                description: The Oracle license model that applies to the Autonomous
-                  VM cluster. Valid values are LICENSE_INCLUDED or BRING_YOUR_OWN_LICENSE.
                 enum:
                 - BRING_YOUR_OWN_LICENSE
                 - LICENSE_INCLUDED
@@ -138,11 +116,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               maintenanceWindow:
-                description: The scheduling details for the maintenance window. Patching
-                  and system updates take place during the maintenance window.
                 properties:
                   daysOfWeek:
-                    description: The days of the week when maintenance can be performed.
                     items:
                       enum:
                       - MONDAY
@@ -155,15 +130,12 @@ spec:
                       type: string
                     type: array
                   hoursOfDay:
-                    description: The hours of the day when maintenance can be performed.
                     items:
                       type: integer
                     type: array
                   leadTimeInWeeks:
-                    description: The lead time in weeks before the maintenance window.
                     type: integer
                   months:
-                    description: The months when maintenance can be performed.
                     items:
                       enum:
                       - JANUARY
@@ -181,13 +153,11 @@ spec:
                       type: string
                     type: array
                   preference:
-                    description: The preference for the maintenance window scheduling.
                     enum:
                     - NO_PREFERENCE
                     - CUSTOM_PREFERENCE
                     type: string
                   weeksOfMonth:
-                    description: The weeks of the month when maintenance can be performed.
                     items:
                       type: integer
                     type: array
@@ -197,8 +167,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               memoryPerOracleComputeUnitInGBs:
-                description: The amount of memory allocated per Oracle Compute Unit,
-                  in GB.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'memoryPerOracleComputeUnitInGBs is create-only (CloudFormation
@@ -206,16 +174,12 @@ spec:
                     made'
                   rule: self == oldSelf
               odbNetworkId:
-                description: The unique identifier of the ODB network associated with
-                  this Autonomous VM cluster.
                 type: string
                 x-kubernetes-validations:
                 - message: 'odbNetworkId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               scanListenerPortNonTls:
-                description: The SCAN listener port for non-TLS (TCP) protocol. The
-                  default is 1521.
                 maximum: 8999
                 minimum: 1024
                 type: integer
@@ -225,8 +189,6 @@ spec:
                     made'
                   rule: self == oldSelf
               scanListenerPortTls:
-                description: The SCAN listener port for TLS (TCP) protocol. The default
-                  is 2484.
                 maximum: 8999
                 minimum: 1024
                 type: integer
@@ -235,24 +197,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags associated with the Autonomous VM cluster.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that''s 1 to 128 Unicode characters in length and can''t be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., :, /,
-                        =, +, @, -, and ".'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that''s 1 to 256 characters in length. You can use any of
-                        the following characters: the set of Unicode letters, digits,
-                        whitespace, _, ., /, =, +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -261,7 +212,6 @@ spec:
                   type: object
                 type: array
               timeZone:
-                description: The time zone of the Autonomous VM cluster.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -270,8 +220,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               totalContainerDatabases:
-                description: The total number of Autonomous Container Databases that
-                  can be created with the allocated local storage.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'totalContainerDatabases is create-only (CloudFormation
@@ -345,27 +293,16 @@ spec:
                 - region
                 type: object
               autonomousDataStoragePercentage:
-                description: The percentage of data storage currently in use for Autonomous
-                  Databases in the Autonomous VM cluster.
                 type: number
               availableAutonomousDataStorageSizeInTBs:
-                description: The available data storage space for Autonomous Databases
-                  in the Autonomous VM cluster, in TB.
                 type: number
               availableContainerDatabases:
-                description: The number of Autonomous CDBs that you can create with
-                  the currently available storage.
                 type: integer
               availableCpus:
-                description: The number of CPU cores available for allocation to Autonomous
-                  Databases.
                 type: number
               cloudAutonomousVmClusterArn:
-                description: The Amazon Resource Name (ARN) for the Autonomous VM
-                  cluster.
                 type: string
               cloudAutonomousVmClusterId:
-                description: The unique identifier of the Autonomous VM cluster.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -398,8 +335,6 @@ spec:
                     type: string
                 type: object
               computeModel:
-                description: 'The compute model of the Autonomous VM cluster: ECPU
-                  or OCPU.'
                 type: string
               conditions:
                 description: 'ACK''s conditions: ACK.ResourceSynced, Ready, ACK.Terminal,
@@ -423,85 +358,46 @@ spec:
                   type: object
                 type: array
               cpuCoreCount:
-                description: The total number of CPU cores in the Autonomous VM cluster.
                 type: integer
               cpuPercentage:
-                description: The percentage of total CPU cores currently in use in
-                  the Autonomous VM cluster.
                 type: number
               dataStorageSizeInGBs:
-                description: The total data storage allocated to the Autonomous VM
-                  cluster, in GB.
                 type: number
               dataStorageSizeInTBs:
-                description: The total data storage allocated to the Autonomous VM
-                  cluster, in TB.
                 type: number
               dbNodeStorageSizeInGBs:
-                description: The local node storage allocated to the Autonomous VM
-                  cluster, in gigabytes (GB).
                 type: integer
               domain:
-                description: The domain name for the Autonomous VM cluster.
                 type: string
               exadataStorageInTBsLowestScaledValue:
-                description: The minimum value to which you can scale down the Exadata
-                  storage, in TB.
                 type: number
               hostname:
-                description: The hostname for the Autonomous VM cluster.
                 type: string
               maxAcdsLowestScaledValue:
-                description: The minimum value to which you can scale down the maximum
-                  number of Autonomous CDBs.
                 type: integer
               memorySizeInGBs:
-                description: The total amount of memory allocated to the Autonomous
-                  VM cluster, in gigabytes (GB).
                 type: integer
               nodeCount:
-                description: The number of database server nodes in the Autonomous
-                  VM cluster.
                 type: integer
               nonProvisionableAutonomousContainerDatabases:
-                description: The number of Autonomous CDBs that can't be provisioned
-                  because of resource constraints.
                 type: integer
               ociResourceAnchorName:
-                description: The name of the OCI resource anchor associated with this
-                  Autonomous VM cluster.
                 type: string
               ociUrl:
-                description: The URL for accessing the OCI console page for this Autonomous
-                  VM cluster.
                 type: string
               ocid:
-                description: The Oracle Cloud Identifier (OCID) of the Autonomous
-                  VM cluster.
                 type: string
               provisionableAutonomousContainerDatabases:
-                description: The number of Autonomous CDBs that can be provisioned
-                  in the Autonomous VM cluster.
                 type: integer
               provisionedAutonomousContainerDatabases:
-                description: The number of Autonomous CDBs currently provisioned in
-                  the Autonomous VM cluster.
                 type: integer
               provisionedCpus:
-                description: The number of CPU cores currently provisioned in the
-                  Autonomous VM cluster.
                 type: number
               reclaimableCpus:
-                description: The number of CPU cores that can be reclaimed from terminated
-                  or scaled-down Autonomous Databases.
                 type: number
               reservedCpus:
-                description: The number of CPU cores reserved for system operations
-                  and redundancy.
                 type: number
               shape:
-                description: The shape of the Exadata infrastructure for the Autonomous
-                  VM cluster.
                 type: string
             type: object
         required:

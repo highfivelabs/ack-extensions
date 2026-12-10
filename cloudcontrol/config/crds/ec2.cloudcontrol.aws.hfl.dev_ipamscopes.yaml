@@ -50,15 +50,10 @@ spec:
               description:
                 type: string
               externalAuthorityConfiguration:
-                description: External service configuration to connect your AWS IPAM
-                  scope.
                 properties:
                   externalResourceIdentifier:
-                    description: Resource identifier of the scope in the external
-                      service connecting to your AWS IPAM scope.
                     type: string
                   ipamScopeExternalAuthorityType:
-                    description: An external service connecting to your AWS IPAM scope.
                     enum:
                     - infoblox
                     type: string
@@ -67,7 +62,6 @@ spec:
                 - ipamScopeExternalAuthorityType
                 type: object
               ipamId:
-                description: The Id of the IPAM this scope is a part of.
                 type: string
                 x-kubernetes-validations:
                 - message: 'ipamId is create-only (CloudFormation createOnlyProperties):
@@ -94,25 +88,13 @@ spec:
                     after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -150,7 +132,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the IPAM scope.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -204,21 +185,14 @@ spec:
                   type: object
                 type: array
               ipamArn:
-                description: The Amazon Resource Name (ARN) of the IPAM this scope
-                  is a part of.
                 type: string
               ipamScopeId:
-                description: Id of the IPAM scope.
                 type: string
               ipamScopeType:
-                description: Determines whether this scope contains publicly routable
-                  space or space for a private network
                 type: string
               isDefault:
-                description: Is this one of the default scopes created with the IPAM.
                 type: boolean
               poolCount:
-                description: The number of pools that currently exist in this scope.
                 type: integer
             type: object
         required:

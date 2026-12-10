@@ -47,33 +47,18 @@ spec:
           spec:
             properties:
               name:
-                description: The name of the configuration recorder. By default, AWS
-                  Config assigns the name "default" when creating the configuration
-                  recorder. To change the configuration recorder name, you must use
-                  the DeleteConfigurationRecorder action to delete your current configuration
-                  recorder, and then you must use the PutConfigurationRecorder command
-                  to create a configuration recorder that has the desired name.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               recordingGroup:
-                description: Specifies which resource types AWS Config records for
-                  configuration changes.
                 properties:
                   allSupported:
-                    description: Specifies whether AWS Config records configuration
-                      changes for all supported resource types, excluding the global
-                      IAM resource types.
                     type: boolean
                   exclusionByResourceTypes:
-                    description: Specifies whether the configuration recorder excludes
-                      certain resource types from being recorded.
                     properties:
                       resourceTypes:
-                        description: A comma-separated list of resource types to exclude
-                          from recording by the configuration recorder.
                         items:
                           type: string
                         type: array
@@ -81,13 +66,8 @@ spec:
                     - resourceTypes
                     type: object
                   includeGlobalResourceTypes:
-                    description: 'This option is a bundle which only applies to the
-                      global IAM resource types: IAM users, groups, roles, and customer
-                      managed policies.'
                     type: boolean
                   recordingStrategy:
-                    description: Specifies the recording strategy of the configuration
-                      recorder.
                     properties:
                       useOnly:
                         type: string
@@ -95,36 +75,22 @@ spec:
                     - useOnly
                     type: object
                   resourceTypes:
-                    description: A comma-separated list that specifies which resource
-                      types AWS Config records.
                     items:
                       type: string
                     type: array
                 type: object
               recordingMode:
-                description: Specifies the default recording frequency for the configuration
-                  recorder.
                 properties:
                   recordingFrequency:
-                    description: The default recording frequency that AWS Config uses
-                      to record configuration changes.
                     type: string
                   recordingModeOverrides:
-                    description: An array of 'RecordingModeOverride' objects for you
-                      to specify your overrides for the recording mode.
                     items:
-                      description: Specifies your overrides for the recording mode
                       properties:
                         description:
-                          description: A description that you provide for the override.
                           type: string
                         recordingFrequency:
-                          description: The recording frequency that will be applied
-                            to all the resource types specified in the override.
                           type: string
                         resourceTypes:
-                          description: A comma-separated list that specifies which
-                            resource types AWS Config includes in the override.
                           items:
                             type: string
                           type: array
@@ -137,8 +103,6 @@ spec:
                 - recordingFrequency
                 type: object
               roleARN:
-                description: The Amazon Resource Name (ARN) of the role that allows
-                  AWS Config to read S3 objects.
                 type: string
               roleRef:
                 description: 'A reference to a Role (iam.services.k8s.aws) whose status.ackResourceMetadata.arn
@@ -156,9 +120,6 @@ spec:
                     type: object
                 type: object
               startedOnCreate:
-                description: Defaults to 'true'. Controls whether the recorder starts
-                  recording after the create operation. Set this to 'false' for development
-                  and testing purposes.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'startedOnCreate is create-only (CloudFormation createOnlyProperties):
@@ -244,8 +205,6 @@ spec:
                   type: object
                 type: array
               resourceARN:
-                description: Returns the Amazon Resource Name (ARN) for the Configuration
-                  Recorder.
                 type: string
             type: object
         required:

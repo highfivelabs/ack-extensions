@@ -49,22 +49,18 @@ spec:
           spec:
             properties:
               arn:
-                description: The Amazon Resource Number (ARN) of the extension.
                 type: string
                 x-kubernetes-validations:
                 - message: 'arn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               logDeliveryBucket:
-                description: A url to the S3 bucket where logs for the testType run
-                  will be available
                 type: string
                 x-kubernetes-validations:
                 - message: 'logDeliveryBucket is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               publicVersionNumber:
-                description: The version number of a public third-party extension
                 maxLength: 64
                 minLength: 5
                 type: string
@@ -73,7 +69,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               type:
-                description: The kind of extension
                 enum:
                 - RESOURCE
                 - MODULE
@@ -84,10 +79,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               typeName:
-                description: |-
-                  The name of the type being registered.
-
-                  We recommend that type names adhere to the following pattern: company_or_organization::service::type.
                 type: string
                 x-kubernetes-validations:
                 - message: 'typeName is create-only (CloudFormation createOnlyProperties):
@@ -178,16 +169,10 @@ spec:
                   type: object
                 type: array
               publicTypeArn:
-                description: The Amazon Resource Number (ARN) assigned to the public
-                  extension upon publication
                 type: string
               publisherId:
-                description: The reserved publisher id for this type, or the publisher
-                  id assigned by CloudFormation for publishing in this region.
                 type: string
               typeVersionArn:
-                description: The Amazon Resource Number (ARN) of the extension with
-                  the versionId.
                 type: string
             type: object
         required:

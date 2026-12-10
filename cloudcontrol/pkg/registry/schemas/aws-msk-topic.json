@@ -1,66 +1,101 @@
 {
-  "typeName" : "AWS::MSK::Topic",
-  "description" : "Resource Type definition for AWS::MSK::Topic",
-  "additionalProperties" : false,
-  "properties" : {
-    "ClusterArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the MSK cluster"
+  "additionalIdentifiers": [
+    [
+      "/properties/ClusterArn",
+      "/properties/TopicName"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ClusterArn",
+    "/properties/TopicName",
+    "/properties/ReplicationFactor"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "kafka-cluster:Connect",
+        "kafka-cluster:DescribeTopic",
+        "kafka-cluster:DescribeTopicDynamicConfiguration",
+        "kafka-cluster:CreateTopic"
+      ],
+      "timeoutInMinutes": 5
     },
-    "TopicName" : {
-      "type" : "string",
-      "description" : "The name of the topic"
+    "delete": {
+      "permissions": [
+        "kafka-cluster:Connect",
+        "kafka-cluster:DescribeTopic",
+        "kafka-cluster:DescribeTopicDynamicConfiguration",
+        "kafka-cluster:DeleteTopic"
+      ],
+      "timeoutInMinutes": 5
     },
-    "TopicArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the topic"
+    "list": {
+      "permissions": [
+        "kafka-cluster:Connect",
+        "kafka-cluster:DescribeTopic"
+      ]
     },
-    "PartitionCount" : {
-      "type" : "integer",
-      "description" : "The number of partitions for the topic",
-      "minimum" : 1
+    "read": {
+      "permissions": [
+        "kafka-cluster:Connect",
+        "kafka-cluster:DescribeTopic",
+        "kafka-cluster:DescribeTopicDynamicConfiguration"
+      ]
     },
-    "ReplicationFactor" : {
-      "type" : "integer",
-      "description" : "The replication factor for the topic",
-      "minimum" : 1
-    },
-    "Configs" : {
-      "type" : "string",
-      "description" : "Base64 encoded configuration properties of the topic"
+    "update": {
+      "permissions": [
+        "kafka-cluster:Connect",
+        "kafka-cluster:DescribeTopic",
+        "kafka-cluster:AlterTopic",
+        "kafka-cluster:AlterTopicDynamicConfiguration"
+      ],
+      "timeoutInMinutes": 5
     }
   },
-  "required" : [ "ClusterArn", "TopicName", "PartitionCount", "ReplicationFactor" ],
-  "createOnlyProperties" : [ "/properties/ClusterArn", "/properties/TopicName", "/properties/ReplicationFactor" ],
-  "primaryIdentifier" : [ "/properties/TopicArn" ],
-  "readOnlyProperties" : [ "/properties/TopicArn" ],
-  "writeOnlyProperties" : [ "/properties/Configs" ],
-  "additionalIdentifiers" : [ [ "/properties/ClusterArn", "/properties/TopicName" ] ],
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags"
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "kafka-cluster:Connect", "kafka-cluster:DescribeTopic", "kafka-cluster:DescribeTopicDynamicConfiguration", "kafka-cluster:CreateTopic" ],
-      "timeoutInMinutes" : 5
+  "primaryIdentifier": [
+    "/properties/TopicArn"
+  ],
+  "properties": {
+    "ClusterArn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "kafka-cluster:Connect", "kafka-cluster:DescribeTopic", "kafka-cluster:DescribeTopicDynamicConfiguration" ]
+    "Configs": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "kafka-cluster:Connect", "kafka-cluster:DescribeTopic", "kafka-cluster:AlterTopic", "kafka-cluster:AlterTopicDynamicConfiguration" ],
-      "timeoutInMinutes" : 5
+    "PartitionCount": {
+      "minimum": 1,
+      "type": "integer"
     },
-    "delete" : {
-      "permissions" : [ "kafka-cluster:Connect", "kafka-cluster:DescribeTopic", "kafka-cluster:DescribeTopicDynamicConfiguration", "kafka-cluster:DeleteTopic" ],
-      "timeoutInMinutes" : 5
+    "ReplicationFactor": {
+      "minimum": 1,
+      "type": "integer"
     },
-    "list" : {
-      "permissions" : [ "kafka-cluster:Connect", "kafka-cluster:DescribeTopic" ]
+    "TopicArn": {
+      "type": "string"
+    },
+    "TopicName": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/TopicArn"
+  ],
+  "required": [
+    "ClusterArn",
+    "TopicName",
+    "PartitionCount",
+    "ReplicationFactor"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::MSK::Topic",
+  "writeOnlyProperties": [
+    "/properties/Configs"
+  ]
 }

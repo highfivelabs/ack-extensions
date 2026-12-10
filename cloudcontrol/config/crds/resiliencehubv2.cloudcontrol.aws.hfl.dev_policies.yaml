@@ -50,7 +50,6 @@ spec:
               availabilitySlo:
                 properties:
                   target:
-                    description: Availability target percentage.
                     maximum: 100
                     minimum: 0
                     type: number
@@ -58,16 +57,13 @@ spec:
               dataRecovery:
                 properties:
                   timeBetweenBackupsInMinutes:
-                    description: Time between backups in minutes.
                     minimum: 0
                     type: integer
                 type: object
               description:
-                description: The description of the policy.
                 maxLength: 615
                 type: string
               kmsKeyId:
-                description: The KMS key ID for encrypting policy data.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -78,7 +74,6 @@ spec:
               multiAz:
                 properties:
                   disasterRecoveryApproach:
-                    description: Multi-AZ disaster recovery approach.
                     enum:
                     - ACTIVE_ACTIVE
                     - HOT_STANDBY
@@ -87,12 +82,10 @@ spec:
                     - BACKUP_AND_RESTORE
                     type: string
                   rpoInMinutes:
-                    description: Recovery Point Objective in minutes.
                     maximum: 2147483647
                     minimum: 0
                     type: integer
                   rtoInMinutes:
-                    description: Recovery Time Objective in minutes.
                     maximum: 2147483647
                     minimum: 0
                     type: integer
@@ -100,7 +93,6 @@ spec:
               multiRegion:
                 properties:
                   disasterRecoveryApproach:
-                    description: Multi-Region disaster recovery approach.
                     enum:
                     - ACTIVE_ACTIVE
                     - HOT_STANDBY
@@ -109,39 +101,30 @@ spec:
                     - BACKUP_AND_RESTORE
                     type: string
                   rpoInMinutes:
-                    description: Recovery Point Objective in minutes.
                     maximum: 2147483647
                     minimum: 0
                     type: integer
                   rtoInMinutes:
-                    description: Recovery Time Objective in minutes.
                     maximum: 2147483647
                     minimum: 0
                     type: integer
                 type: object
               name:
-                description: The name of the policy.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sharingEnabled:
-                description: Whether the policy is enabled to be shared with other
-                  members of the Organization. Only applicable if the policy owner
-                  is a management account or delegated admin.
                 type: boolean
               tags:
-                description: Tags assigned to the policy.
                 items:
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -178,7 +161,6 @@ spec:
                 - region
                 type: object
               associatedServiceCount:
-                description: The number of services associated with this policy.
                 type: integer
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -232,13 +214,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the policy was created.
                 type: string
               policyArn:
-                description: The ARN of the policy.
                 type: string
               updatedAt:
-                description: The timestamp when the policy was last updated.
                 type: string
             type: object
         required:

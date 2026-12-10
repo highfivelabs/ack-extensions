@@ -49,19 +49,12 @@ spec:
           spec:
             properties:
               description:
-                description: A description for the Amazon Web Services Verified Access
-                  trust provider.
                 type: string
               deviceOptions:
-                description: The options for device identity based trust providers.
                 properties:
                   publicSigningKeyUrl:
-                    description: URL Verified Access will use to verify authenticity
-                      of the device tokens.
                     type: string
                   tenantId:
-                    description: The ID of the tenant application with the device-identity
-                      provider.
                     type: string
                 type: object
                 x-kubernetes-validations:
@@ -69,8 +62,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               deviceTrustProviderType:
-                description: 'The type of device-based trust provider. Possible values:
-                  jamf|crowdstrike'
                 type: string
                 x-kubernetes-validations:
                 - message: 'deviceTrustProviderType is create-only (CloudFormation
@@ -78,18 +69,14 @@ spec:
                     made'
                   rule: self == oldSelf
               nativeApplicationOidcOptions:
-                description: The OpenID Connect details for an oidc -type, user-identity
-                  based trust provider for L4.
                 properties:
                   authorizationEndpoint:
-                    description: The OIDC authorization endpoint.
                     type: string
                   clientId:
-                    description: The client identifier.
                     type: string
                   clientSecret:
-                    description: The client secret. A reference to a key of a Kubernetes
-                      Secret holding this write-only value.
+                    description: A reference to a key of a Kubernetes Secret holding
+                      this write-only value.
                     properties:
                       key:
                         description: The key in the Secret's data.
@@ -106,89 +93,54 @@ spec:
                     - name
                     type: object
                   issuer:
-                    description: The OIDC issuer.
                     type: string
                   publicSigningKeyEndpoint:
-                    description: The public signing key for endpoint
                     type: string
                   scope:
-                    description: OpenID Connect (OIDC) scopes are used by an application
-                      during authentication to authorize access to details of a user.
-                      Each scope returns a specific set of user attributes.
                     type: string
                   tokenEndpoint:
-                    description: The OIDC token endpoint.
                     type: string
                   userInfoEndpoint:
-                    description: The OIDC user info endpoint.
                     type: string
                 type: object
               oidcOptions:
-                description: The OpenID Connect details for an oidc -type, user-identity
-                  based trust provider.
                 properties:
                   authorizationEndpoint:
-                    description: The OIDC authorization endpoint.
                     type: string
                   clientId:
-                    description: The client identifier.
                     type: string
                   clientSecret:
-                    description: The client secret.
                     type: string
                   issuer:
-                    description: The OIDC issuer.
                     type: string
                   scope:
-                    description: OpenID Connect (OIDC) scopes are used by an application
-                      during authentication to authorize access to details of a user.
-                      Each scope returns a specific set of user attributes.
                     type: string
                   tokenEndpoint:
-                    description: The OIDC token endpoint.
                     type: string
                   userInfoEndpoint:
-                    description: The OIDC user info endpoint.
                     type: string
                 type: object
               policyReferenceName:
-                description: The identifier to be used when working with policy rules.
                 type: string
                 x-kubernetes-validations:
                 - message: 'policyReferenceName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sseSpecification:
-                description: The configuration options for customer provided KMS encryption.
                 properties:
                   customerManagedKeyEnabled:
-                    description: Whether to encrypt the policy with the provided key
-                      or disable encryption
                     type: boolean
                   kmsKeyArn:
-                    description: KMS Key Arn used to encrypt the group policy
                     type: string
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -198,15 +150,12 @@ spec:
                   type: object
                 type: array
               trustProviderType:
-                description: 'Type of trust provider. Possible values: user|device'
                 type: string
                 x-kubernetes-validations:
                 - message: 'trustProviderType is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               userTrustProviderType:
-                description: 'The type of device-based trust provider. Possible values:
-                  oidc|iam-identity-center'
                 type: string
                 x-kubernetes-validations:
                 - message: 'userTrustProviderType is create-only (CloudFormation createOnlyProperties):
@@ -300,14 +249,10 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The creation time.
                 type: string
               lastUpdatedTime:
-                description: The last updated time.
                 type: string
               verifiedAccessTrustProviderId:
-                description: The ID of the Amazon Web Services Verified Access trust
-                  provider.
                 type: string
             type: object
         required:

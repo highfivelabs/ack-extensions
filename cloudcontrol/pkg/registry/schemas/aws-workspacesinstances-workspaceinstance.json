@@ -1,553 +1,651 @@
 {
-  "typeName" : "AWS::WorkspacesInstances::WorkspaceInstance",
-  "description" : "Resource Type definition for AWS::WorkspacesInstances::WorkspaceInstance",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-schema.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "conditionalCreateOnlyProperties": [
+    "/properties/Tags"
+  ],
+  "createOnlyProperties": [
+    "/properties/ManagedInstance"
+  ],
+  "definitions": {
+    "BlockDeviceMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "DeviceName": {
+          "maxLength": 32,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256
+        "Ebs": {
+          "$ref": "#/definitions/EbsBlockDevice"
+        },
+        "NoDevice": {
+          "maxLength": 32,
+          "type": "string"
+        },
+        "VirtualName": {
+          "pattern": "^ephemeral(0|[1-9][0-9]{0,2})$",
+          "type": "string"
         }
       },
-      "required" : [ "Key" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "BlockDeviceMapping" : {
-      "type" : "object",
-      "properties" : {
-        "DeviceName" : {
-          "type" : "string",
-          "maxLength" : 32
+    "CapacityReservationSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "CapacityReservationPreference": {
+          "enum": [
+            "capacity-reservations-only",
+            "open",
+            "none"
+          ],
+          "type": "string"
         },
-        "Ebs" : {
-          "$ref" : "#/definitions/EbsBlockDevice"
-        },
-        "NoDevice" : {
-          "type" : "string",
-          "maxLength" : 32
-        },
-        "VirtualName" : {
-          "type" : "string",
-          "pattern" : "^ephemeral(0|[1-9][0-9]{0,2})$"
+        "CapacityReservationTarget": {
+          "$ref": "#/definitions/CapacityReservationTarget"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "EbsBlockDevice" : {
-      "type" : "object",
-      "properties" : {
-        "VolumeType" : {
-          "type" : "string",
-          "enum" : [ "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3" ]
+    "CapacityReservationTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "CapacityReservationId": {
+          "maxLength": 128,
+          "type": "string"
         },
-        "Encrypted" : {
-          "type" : "boolean"
-        },
-        "KmsKeyId" : {
-          "type" : "string",
-          "maxLength" : 128
-        },
-        "Iops" : {
-          "type" : "integer",
-          "minimum" : 0
-        },
-        "Throughput" : {
-          "type" : "integer",
-          "minimum" : 0
-        },
-        "VolumeSize" : {
-          "type" : "integer",
-          "minimum" : 0
+        "CapacityReservationResourceGroupArn": {
+          "pattern": "^arn:.*",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CapacityReservationSpecification" : {
-      "type" : "object",
-      "properties" : {
-        "CapacityReservationPreference" : {
-          "type" : "string",
-          "enum" : [ "capacity-reservations-only", "open", "none" ]
+    "ConnectionTrackingSpecificationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "TcpEstablishedTimeout": {
+          "type": "integer"
         },
-        "CapacityReservationTarget" : {
-          "$ref" : "#/definitions/CapacityReservationTarget"
+        "UdpStreamTimeout": {
+          "type": "integer"
+        },
+        "UdpTimeout": {
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CapacityReservationTarget" : {
-      "type" : "object",
-      "properties" : {
-        "CapacityReservationId" : {
-          "type" : "string",
-          "maxLength" : 128
+    "CpuOptionsRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "CoreCount": {
+          "minimum": 0,
+          "type": "integer"
         },
-        "CapacityReservationResourceGroupArn" : {
-          "type" : "string",
-          "pattern" : "^arn:.*"
+        "ThreadsPerCore": {
+          "minimum": 0,
+          "type": "integer"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CpuOptionsRequest" : {
-      "type" : "object",
-      "properties" : {
-        "CoreCount" : {
-          "type" : "integer",
-          "minimum" : 0
-        },
-        "ThreadsPerCore" : {
-          "type" : "integer",
-          "minimum" : 0
+    "CreditSpecificationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "CpuCredits": {
+          "enum": [
+            "standard",
+            "unlimited"
+          ],
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CreditSpecificationRequest" : {
-      "type" : "object",
-      "properties" : {
-        "CpuCredits" : {
-          "type" : "string",
-          "enum" : [ "standard", "unlimited" ]
+    "EC2ManagedInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "InstanceId": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "EnclaveOptionsRequest" : {
-      "type" : "object",
-      "properties" : {
-        "Enabled" : {
-          "type" : "boolean"
+    "EbsBlockDevice": {
+      "additionalProperties": false,
+      "properties": {
+        "Encrypted": {
+          "type": "boolean"
+        },
+        "Iops": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "KmsKeyId": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "Throughput": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "VolumeSize": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "VolumeType": {
+          "enum": [
+            "standard",
+            "io1",
+            "io2",
+            "gp2",
+            "sc1",
+            "st1",
+            "gp3"
+          ],
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "HibernationOptionsRequest" : {
-      "type" : "object",
-      "properties" : {
-        "Configured" : {
-          "type" : "boolean"
+    "EnaSrdSpecificationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "EnaSrdEnabled": {
+          "type": "boolean"
+        },
+        "EnaSrdUdpSpecification": {
+          "$ref": "#/definitions/EnaSrdUdpSpecificationRequest"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "IamInstanceProfileSpecification" : {
-      "type" : "object",
-      "properties" : {
-        "Arn" : {
-          "type" : "string",
-          "pattern" : "^arn:.*",
-          "maxLength" : 2048
-        },
-        "Name" : {
-          "type" : "string",
-          "maxLength" : 64
+    "EnaSrdUdpSpecificationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "EnaSrdUdpEnabled": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ConnectionTrackingSpecificationRequest" : {
-      "type" : "object",
-      "properties" : {
-        "TcpEstablishedTimeout" : {
-          "type" : "integer"
-        },
-        "UdpStreamTimeout" : {
-          "type" : "integer"
-        },
-        "UdpTimeout" : {
-          "type" : "integer"
+    "EnclaveOptionsRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "Enabled": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "EnaSrdSpecificationRequest" : {
-      "type" : "object",
-      "properties" : {
-        "EnaSrdEnabled" : {
-          "type" : "boolean"
-        },
-        "EnaSrdUdpSpecification" : {
-          "$ref" : "#/definitions/EnaSrdUdpSpecificationRequest"
+    "HibernationOptionsRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "Configured": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "EnaSrdUdpSpecificationRequest" : {
-      "type" : "object",
-      "properties" : {
-        "EnaSrdUdpEnabled" : {
-          "type" : "boolean"
+    "IamInstanceProfileSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "Arn": {
+          "maxLength": 2048,
+          "pattern": "^arn:.*",
+          "type": "string"
+        },
+        "Name": {
+          "maxLength": 64,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "InstanceIpv6Address" : {
-      "type" : "object",
-      "properties" : {
-        "Ipv6Address" : {
-          "type" : "string",
-          "maxLength" : 128
+    "InstanceIpv6Address": {
+      "additionalProperties": false,
+      "properties": {
+        "Ipv6Address": {
+          "maxLength": 128,
+          "type": "string"
         },
-        "IsPrimaryIpv6" : {
-          "type" : "boolean"
+        "IsPrimaryIpv6": {
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Ipv4PrefixSpecificationRequest" : {
-      "type" : "object",
-      "properties" : {
-        "Ipv4Prefix" : {
-          "type" : "string",
-          "maxLength" : 128
+    "InstanceMaintenanceOptionsRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "AutoRecovery": {
+          "enum": [
+            "disabled",
+            "default"
+          ],
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Ipv6PrefixSpecificationRequest" : {
-      "type" : "object",
-      "properties" : {
-        "Ipv6Prefix" : {
-          "type" : "string",
-          "maxLength" : 128
+    "InstanceMetadataOptionsRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "HttpEndpoint": {
+          "enum": [
+            "enabled",
+            "disabled"
+          ],
+          "type": "string"
+        },
+        "HttpProtocolIpv6": {
+          "enum": [
+            "enabled",
+            "disabled"
+          ],
+          "type": "string"
+        },
+        "HttpPutResponseHopLimit": {
+          "maximum": 64,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "HttpTokens": {
+          "enum": [
+            "optional",
+            "required"
+          ],
+          "type": "string"
+        },
+        "InstanceMetadataTags": {
+          "enum": [
+            "enabled",
+            "disabled"
+          ],
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "PrivateIpAddressSpecification" : {
-      "type" : "object",
-      "properties" : {
-        "PrivateIpAddress" : {
-          "type" : "string",
-          "maxLength" : 128
+    "InstanceNetworkInterfaceSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "Description": {
+          "maxLength": 1000,
+          "pattern": "^[\\S\\s]*$",
+          "type": "string"
         },
-        "Primary" : {
-          "type" : "boolean"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "LicenseConfigurationRequest" : {
-      "type" : "object",
-      "properties" : {
-        "LicenseConfigurationArn" : {
-          "type" : "string",
-          "pattern" : "^arn:.*"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "InstanceMaintenanceOptionsRequest" : {
-      "type" : "object",
-      "properties" : {
-        "AutoRecovery" : {
-          "type" : "string",
-          "enum" : [ "disabled", "default" ]
-        }
-      },
-      "additionalProperties" : false
-    },
-    "InstanceMetadataOptionsRequest" : {
-      "type" : "object",
-      "properties" : {
-        "HttpEndpoint" : {
-          "type" : "string",
-          "enum" : [ "enabled", "disabled" ]
+        "DeviceIndex": {
+          "minimum": 0,
+          "type": "integer"
         },
-        "HttpProtocolIpv6" : {
-          "type" : "string",
-          "enum" : [ "enabled", "disabled" ]
-        },
-        "HttpPutResponseHopLimit" : {
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 64
-        },
-        "HttpTokens" : {
-          "type" : "string",
-          "enum" : [ "optional", "required" ]
-        },
-        "InstanceMetadataTags" : {
-          "type" : "string",
-          "enum" : [ "enabled", "disabled" ]
-        }
-      },
-      "additionalProperties" : false
-    },
-    "RunInstancesMonitoringEnabled" : {
-      "type" : "object",
-      "properties" : {
-        "Enabled" : {
-          "type" : "boolean"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "InstanceNetworkInterfaceSpecification" : {
-      "type" : "object",
-      "properties" : {
-        "Description" : {
-          "type" : "string",
-          "maxLength" : 1000,
-          "pattern" : "^[\\S\\s]*$"
-        },
-        "DeviceIndex" : {
-          "type" : "integer",
-          "minimum" : 0
-        },
-        "Groups" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "pattern" : "^sg-[0-9a-zA-Z]{1,63}$"
-          }
-        },
-        "SubnetId" : {
-          "type" : "string",
-          "pattern" : "^subnet-[0-9a-zA-Z]{1,63}$"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "InstanceNetworkPerformanceOptionsRequest" : {
-      "type" : "object",
-      "properties" : {
-        "BandwidthWeighting" : {
-          "type" : "string",
-          "enum" : [ "default", "vpc-1", "ebs-1" ]
-        }
-      },
-      "additionalProperties" : false
-    },
-    "Placement" : {
-      "type" : "object",
-      "properties" : {
-        "AvailabilityZone" : {
-          "type" : "string",
-          "pattern" : "^[a-z]{2}-[a-z]+-\\d[a-z](-[a-z0-9]+)?$"
-        },
-        "GroupId" : {
-          "type" : "string",
-          "pattern" : "^pg-[0-9a-zA-Z]{1,63}$"
-        },
-        "GroupName" : {
-          "type" : "string",
-          "maxLength" : 255
-        },
-        "PartitionNumber" : {
-          "type" : "integer"
-        },
-        "Tenancy" : {
-          "type" : "string",
-          "enum" : [ "default", "dedicated", "host" ]
-        }
-      },
-      "additionalProperties" : false
-    },
-    "PrivateDnsNameOptionsRequest" : {
-      "type" : "object",
-      "properties" : {
-        "HostnameType" : {
-          "type" : "string",
-          "enum" : [ "ip-name", "resource-name" ]
-        },
-        "EnableResourceNameDnsARecord" : {
-          "type" : "boolean"
-        },
-        "EnableResourceNameDnsAAAARecord" : {
-          "type" : "boolean"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "EC2ManagedInstance" : {
-      "type" : "object",
-      "properties" : {
-        "InstanceId" : {
-          "type" : "string"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "TagSpecification" : {
-      "type" : "object",
-      "properties" : {
-        "ResourceType" : {
-          "type" : "string",
-          "enum" : [ "instance", "volume", "spot-instances-request", "network-interface" ]
-        },
-        "Tags" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/Tag"
+        "Groups": {
+          "items": {
+            "pattern": "^sg-[0-9a-zA-Z]{1,63}$",
+            "type": "string"
           },
-          "maxItems" : 30
+          "type": "array"
+        },
+        "SubnetId": {
+          "pattern": "^subnet-[0-9a-zA-Z]{1,63}$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
-    }
-  },
-  "properties" : {
-    "ManagedInstance" : {
-      "type" : "object",
-      "properties" : {
-        "BlockDeviceMappings" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/BlockDeviceMapping"
-          }
-        },
-        "CapacityReservationSpecification" : {
-          "$ref" : "#/definitions/CapacityReservationSpecification"
-        },
-        "CpuOptions" : {
-          "$ref" : "#/definitions/CpuOptionsRequest"
-        },
-        "CreditSpecification" : {
-          "$ref" : "#/definitions/CreditSpecificationRequest"
-        },
-        "DisableApiStop" : {
-          "type" : "boolean"
-        },
-        "EbsOptimized" : {
-          "type" : "boolean"
-        },
-        "EnablePrimaryIpv6" : {
-          "type" : "boolean"
-        },
-        "EnclaveOptions" : {
-          "$ref" : "#/definitions/EnclaveOptionsRequest"
-        },
-        "HibernationOptions" : {
-          "$ref" : "#/definitions/HibernationOptionsRequest"
-        },
-        "IamInstanceProfile" : {
-          "$ref" : "#/definitions/IamInstanceProfileSpecification"
-        },
-        "ImageId" : {
-          "type" : "string",
-          "pattern" : "^ami-[0-9a-zA-Z]{1,63}$"
-        },
-        "InstanceType" : {
-          "type" : "string",
-          "pattern" : "^([a-z0-9-]+)\\.([a-z0-9]+)$"
-        },
-        "Ipv6AddressCount" : {
-          "type" : "integer",
-          "minimum" : 0
-        },
-        "KeyName" : {
-          "type" : "string",
-          "maxLength" : 64
-        },
-        "LicenseSpecifications" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/LicenseConfigurationRequest"
-          }
-        },
-        "MaintenanceOptions" : {
-          "$ref" : "#/definitions/InstanceMaintenanceOptionsRequest"
-        },
-        "MetadataOptions" : {
-          "$ref" : "#/definitions/InstanceMetadataOptionsRequest"
-        },
-        "Monitoring" : {
-          "$ref" : "#/definitions/RunInstancesMonitoringEnabled"
-        },
-        "NetworkInterfaces" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/InstanceNetworkInterfaceSpecification"
-          }
-        },
-        "NetworkPerformanceOptions" : {
-          "$ref" : "#/definitions/InstanceNetworkPerformanceOptionsRequest"
-        },
-        "Placement" : {
-          "$ref" : "#/definitions/Placement"
-        },
-        "PrivateDnsNameOptions" : {
-          "$ref" : "#/definitions/PrivateDnsNameOptionsRequest"
-        },
-        "SubnetId" : {
-          "type" : "string",
-          "pattern" : "^subnet-[0-9a-zA-Z]{1,63}$"
-        },
-        "TagSpecifications" : {
-          "type" : "array",
-          "maxItems" : 30,
-          "items" : {
-            "$ref" : "#/definitions/TagSpecification"
-          }
-        },
-        "UserData" : {
-          "type" : "string",
-          "maxLength" : 16000
+      "type": "object"
+    },
+    "InstanceNetworkPerformanceOptionsRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "BandwidthWeighting": {
+          "enum": [
+            "default",
+            "vpc-1",
+            "ebs-1"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "ImageId", "InstanceType" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "Ipv4PrefixSpecificationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "Ipv4Prefix": {
+          "maxLength": 128,
+          "type": "string"
+        }
       },
-      "maxItems" : 30
+      "type": "object"
     },
-    "WorkspaceInstanceId" : {
-      "type" : "string",
-      "description" : "Unique identifier for the workspace instance",
-      "pattern" : "^wsinst-[0-9a-zA-Z]{8,63}$"
+    "Ipv6PrefixSpecificationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "Ipv6Prefix": {
+          "maxLength": 128,
+          "type": "string"
+        }
+      },
+      "type": "object"
     },
-    "ProvisionState" : {
-      "type" : "string",
-      "description" : "The current state of the workspace instance",
-      "enum" : [ "ALLOCATING", "ALLOCATED", "DEALLOCATING", "DEALLOCATED", "ERROR_ALLOCATING", "ERROR_DEALLOCATING" ]
+    "LicenseConfigurationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "LicenseConfigurationArn": {
+          "pattern": "^arn:.*",
+          "type": "string"
+        }
+      },
+      "type": "object"
     },
-    "EC2ManagedInstance" : {
-      "$ref" : "#/definitions/EC2ManagedInstance"
+    "Placement": {
+      "additionalProperties": false,
+      "properties": {
+        "AvailabilityZone": {
+          "pattern": "^[a-z]{2}-[a-z]+-\\d[a-z](-[a-z0-9]+)?$",
+          "type": "string"
+        },
+        "GroupId": {
+          "pattern": "^pg-[0-9a-zA-Z]{1,63}$",
+          "type": "string"
+        },
+        "GroupName": {
+          "maxLength": 255,
+          "type": "string"
+        },
+        "PartitionNumber": {
+          "type": "integer"
+        },
+        "Tenancy": {
+          "enum": [
+            "default",
+            "dedicated",
+            "host"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "PrivateDnsNameOptionsRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "EnableResourceNameDnsAAAARecord": {
+          "type": "boolean"
+        },
+        "EnableResourceNameDnsARecord": {
+          "type": "boolean"
+        },
+        "HostnameType": {
+          "enum": [
+            "ip-name",
+            "resource-name"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "PrivateIpAddressSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "Primary": {
+          "type": "boolean"
+        },
+        "PrivateIpAddress": {
+          "maxLength": 128,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RunInstancesMonitoringEnabled": {
+      "additionalProperties": false,
+      "properties": {
+        "Enabled": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key"
+      ],
+      "type": "object"
+    },
+    "TagSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "ResourceType": {
+          "enum": [
+            "instance",
+            "volume",
+            "spot-instances-request",
+            "network-interface"
+          ],
+          "type": "string"
+        },
+        "Tags": {
+          "items": {
+            "$ref": "#/definitions/Tag"
+          },
+          "maxItems": 30,
+          "type": "array"
+        }
+      },
+      "type": "object"
     }
   },
-  "required" : [ ],
-  "readOnlyProperties" : [ "/properties/WorkspaceInstanceId", "/properties/ProvisionState", "/properties/EC2ManagedInstance", "/properties/EC2ManagedInstance/InstanceId" ],
-  "writeOnlyProperties" : [ "/properties/ManagedInstance" ],
-  "createOnlyProperties" : [ "/properties/ManagedInstance" ],
-  "conditionalCreateOnlyProperties" : [ "/properties/Tags" ],
-  "primaryIdentifier" : [ "/properties/WorkspaceInstanceId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "workspaces-instances:CreateWorkspaceInstance", "workspaces-instances:GetWorkspaceInstance", "workspaces-instances:TagResource", "ec2:RunInstances", "ec2:DescribeInstances", "ec2:DescribeInstanceStatus", "ec2:DescribeImages", "ec2:CreateTags", "iam:PassRole" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "workspaces-instances:CreateWorkspaceInstance",
+        "workspaces-instances:GetWorkspaceInstance",
+        "workspaces-instances:TagResource",
+        "ec2:RunInstances",
+        "ec2:DescribeInstances",
+        "ec2:DescribeInstanceStatus",
+        "ec2:DescribeImages",
+        "ec2:CreateTags",
+        "iam:PassRole"
+      ]
     },
-    "read" : {
-      "permissions" : [ "workspaces-instances:GetWorkspaceInstance", "workspaces-instances:ListTagsForResource" ]
+    "delete": {
+      "permissions": [
+        "workspaces-instances:DeleteWorkspaceInstance",
+        "workspaces-instances:GetWorkspaceInstance",
+        "ec2:TerminateInstances",
+        "ec2:DescribeInstances",
+        "ec2:DescribeInstanceStatus"
+      ]
     },
-    "update" : {
-      "permissions" : [ "workspaces-instances:TagResource", "workspaces-instances:UntagResource", "workspaces-instances:ListTagsForResource", "workspaces-instances:GetWorkspaceInstance" ]
+    "list": {
+      "permissions": [
+        "workspaces-instances:ListWorkspaceInstances"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "workspaces-instances:DeleteWorkspaceInstance", "workspaces-instances:GetWorkspaceInstance", "ec2:TerminateInstances", "ec2:DescribeInstances", "ec2:DescribeInstanceStatus" ]
+    "read": {
+      "permissions": [
+        "workspaces-instances:GetWorkspaceInstance",
+        "workspaces-instances:ListTagsForResource"
+      ]
     },
-    "list" : {
-      "permissions" : [ "workspaces-instances:ListWorkspaceInstances" ]
+    "update": {
+      "permissions": [
+        "workspaces-instances:TagResource",
+        "workspaces-instances:UntagResource",
+        "workspaces-instances:ListTagsForResource",
+        "workspaces-instances:GetWorkspaceInstance"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "workspaces-instances:TagResource", "workspaces-instances:UntagResource", "workspaces-instances:ListTagsForResource" ]
+  "primaryIdentifier": [
+    "/properties/WorkspaceInstanceId"
+  ],
+  "properties": {
+    "EC2ManagedInstance": {
+      "$ref": "#/definitions/EC2ManagedInstance"
+    },
+    "ManagedInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "BlockDeviceMappings": {
+          "items": {
+            "$ref": "#/definitions/BlockDeviceMapping"
+          },
+          "type": "array"
+        },
+        "CapacityReservationSpecification": {
+          "$ref": "#/definitions/CapacityReservationSpecification"
+        },
+        "CpuOptions": {
+          "$ref": "#/definitions/CpuOptionsRequest"
+        },
+        "CreditSpecification": {
+          "$ref": "#/definitions/CreditSpecificationRequest"
+        },
+        "DisableApiStop": {
+          "type": "boolean"
+        },
+        "EbsOptimized": {
+          "type": "boolean"
+        },
+        "EnablePrimaryIpv6": {
+          "type": "boolean"
+        },
+        "EnclaveOptions": {
+          "$ref": "#/definitions/EnclaveOptionsRequest"
+        },
+        "HibernationOptions": {
+          "$ref": "#/definitions/HibernationOptionsRequest"
+        },
+        "IamInstanceProfile": {
+          "$ref": "#/definitions/IamInstanceProfileSpecification"
+        },
+        "ImageId": {
+          "pattern": "^ami-[0-9a-zA-Z]{1,63}$",
+          "type": "string"
+        },
+        "InstanceType": {
+          "pattern": "^([a-z0-9-]+)\\.([a-z0-9]+)$",
+          "type": "string"
+        },
+        "Ipv6AddressCount": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "KeyName": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "LicenseSpecifications": {
+          "items": {
+            "$ref": "#/definitions/LicenseConfigurationRequest"
+          },
+          "type": "array"
+        },
+        "MaintenanceOptions": {
+          "$ref": "#/definitions/InstanceMaintenanceOptionsRequest"
+        },
+        "MetadataOptions": {
+          "$ref": "#/definitions/InstanceMetadataOptionsRequest"
+        },
+        "Monitoring": {
+          "$ref": "#/definitions/RunInstancesMonitoringEnabled"
+        },
+        "NetworkInterfaces": {
+          "items": {
+            "$ref": "#/definitions/InstanceNetworkInterfaceSpecification"
+          },
+          "type": "array"
+        },
+        "NetworkPerformanceOptions": {
+          "$ref": "#/definitions/InstanceNetworkPerformanceOptionsRequest"
+        },
+        "Placement": {
+          "$ref": "#/definitions/Placement"
+        },
+        "PrivateDnsNameOptions": {
+          "$ref": "#/definitions/PrivateDnsNameOptionsRequest"
+        },
+        "SubnetId": {
+          "pattern": "^subnet-[0-9a-zA-Z]{1,63}$",
+          "type": "string"
+        },
+        "TagSpecifications": {
+          "items": {
+            "$ref": "#/definitions/TagSpecification"
+          },
+          "maxItems": 30,
+          "type": "array"
+        },
+        "UserData": {
+          "maxLength": 16000,
+          "type": "string"
+        }
+      },
+      "required": [
+        "ImageId",
+        "InstanceType"
+      ],
+      "type": "object"
+    },
+    "ProvisionState": {
+      "enum": [
+        "ALLOCATING",
+        "ALLOCATED",
+        "DEALLOCATING",
+        "DEALLOCATED",
+        "ERROR_ALLOCATING",
+        "ERROR_DEALLOCATING"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 30,
+      "type": "array"
+    },
+    "WorkspaceInstanceId": {
+      "pattern": "^wsinst-[0-9a-zA-Z]{8,63}$",
+      "type": "string"
+    }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/WorkspaceInstanceId",
+    "/properties/ProvisionState",
+    "/properties/EC2ManagedInstance",
+    "/properties/EC2ManagedInstance/InstanceId"
+  ],
+  "required": [],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-schema.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "workspaces-instances:TagResource",
+      "workspaces-instances:UntagResource",
+      "workspaces-instances:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::WorkspacesInstances::WorkspaceInstance",
+  "writeOnlyProperties": [
+    "/properties/ManagedInstance"
+  ]
 }

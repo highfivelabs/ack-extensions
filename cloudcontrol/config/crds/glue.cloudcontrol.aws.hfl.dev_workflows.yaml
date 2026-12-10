@@ -48,29 +48,19 @@ spec:
           spec:
             properties:
               defaultRunProperties:
-                description: A collection of properties to be used as part of each
-                  execution of the workflow
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               description:
-                description: A description of the workflow
                 type: string
               maxConcurrentRuns:
-                description: You can use this parameter to prevent unwanted multiple
-                  updates to data, to control costs, or in some cases, to prevent
-                  exceeding the maximum number of concurrent runs of any of the component
-                  jobs. If you leave this parameter blank, there is no limit to the
-                  number of concurrent workflow runs.
                 type: integer
               name:
-                description: The name of the workflow representing the flow
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags to use with this workflow.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
             type: object

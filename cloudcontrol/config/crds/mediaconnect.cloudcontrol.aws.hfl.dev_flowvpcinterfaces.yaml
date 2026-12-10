@@ -49,36 +49,26 @@ spec:
           spec:
             properties:
               flowArn:
-                description: The Amazon Resource Name (ARN), a unique identifier for
-                  any AWS resource, of the flow.
                 type: string
                 x-kubernetes-validations:
                 - message: 'flowArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: Immutable and has to be a unique against other VpcInterfaces
-                  in this Flow.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: Role Arn MediaConnect can assume to create ENIs in customer's
-                  account.
                 type: string
               securityGroupIds:
-                description: Security Group IDs to be used on ENI.
                 items:
                   type: string
                 type: array
               subnetId:
-                description: Subnet must be in the AZ of the Flow
                 type: string
               tags:
-                description: Key-value pairs that can be used to tag and organize
-                  this VPC network interface.
                 items:
                   properties:
                     key:
@@ -172,8 +162,6 @@ spec:
                   type: object
                 type: array
               networkInterfaceIds:
-                description: IDs of the network interfaces created in customer's account
-                  by MediaConnect.
                 items:
                   type: string
                 type: array

@@ -48,21 +48,13 @@ spec:
           spec:
             properties:
               automatedReasoningPolicyConfig:
-                description: Optional configuration for integrating Automated Reasoning
-                  policies with the guardrail.
                 properties:
                   confidenceThreshold:
-                    description: The confidence threshold for triggering guardrail
-                      actions based on Automated Reasoning policy violations.
                     maximum: 1
                     minimum: 0
                     type: number
                   policies:
-                    description: The list of Automated Reasoning policy ARNs to include
-                      in the guardrail configuration
                     items:
-                      description: The Amazon Resource Name (ARN) of the Automated
-                        Reasoning policy
                       maxLength: 2048
                       minLength: 15
                       type: string
@@ -73,24 +65,18 @@ spec:
                 - policies
                 type: object
               blockedInputMessaging:
-                description: Messaging for when violations are detected in text
                 maxLength: 500
                 minLength: 1
                 type: string
               blockedOutputsMessaging:
-                description: Messaging for when violations are detected in text
                 maxLength: 500
                 minLength: 1
                 type: string
               contentPolicyConfig:
-                description: Content policy config for a guardrail.
                 properties:
                   contentFiltersTierConfig:
-                    description: Guardrail tier config for content policy
                     properties:
                       tierName:
-                        description: Tier name for tier configuration in content filters
-                          policy
                         enum:
                         - CLASSIC
                         - STANDARD
@@ -99,9 +85,7 @@ spec:
                     - tierName
                     type: object
                   filtersConfig:
-                    description: List of content filter configs in content policy.
                     items:
-                      description: Content filter config in content policy.
                       properties:
                         inputAction:
                           enum:
@@ -111,9 +95,7 @@ spec:
                         inputEnabled:
                           type: boolean
                         inputModalities:
-                          description: List of modalities
                           items:
-                            description: Modality for filters
                             enum:
                             - TEXT
                             - IMAGE
@@ -121,7 +103,6 @@ spec:
                           minItems: 1
                           type: array
                         inputStrength:
-                          description: Strength for filters
                           enum:
                           - NONE
                           - LOW
@@ -136,9 +117,7 @@ spec:
                         outputEnabled:
                           type: boolean
                         outputModalities:
-                          description: List of modalities
                           items:
-                            description: Modality for filters
                             enum:
                             - TEXT
                             - IMAGE
@@ -146,7 +125,6 @@ spec:
                           minItems: 1
                           type: array
                         outputStrength:
-                          description: Strength for filters
                           enum:
                           - NONE
                           - LOW
@@ -154,7 +132,6 @@ spec:
                           - HIGH
                           type: string
                         type:
-                          description: Type of filter in content policy
                           enum:
                           - SEXUAL
                           - VIOLENCE
@@ -175,12 +152,9 @@ spec:
                 - filtersConfig
                 type: object
               contextualGroundingPolicyConfig:
-                description: Contextual grounding policy config for a guardrail.
                 properties:
                   filtersConfig:
-                    description: List of contextual grounding filter configs.
                     items:
-                      description: A config for grounding filter.
                       properties:
                         action:
                           enum:
@@ -190,11 +164,9 @@ spec:
                         enabled:
                           type: boolean
                         threshold:
-                          description: The threshold for this filter.
                           minimum: 0
                           type: number
                         type:
-                          description: Type of contextual grounding filter
                           enum:
                           - GROUNDING
                           - RELEVANCE
@@ -209,11 +181,8 @@ spec:
                 - filtersConfig
                 type: object
               crossRegionConfig:
-                description: The system-defined guardrail profile that you’re using
-                  with your guardrail
                 properties:
                   guardrailProfileArn:
-                    description: The Amazon Resource Name (ARN) of the guardrail profile
                     maxLength: 2048
                     minLength: 15
                     type: string
@@ -221,13 +190,10 @@ spec:
                 - guardrailProfileArn
                 type: object
               description:
-                description: Description of the guardrail or its version
                 maxLength: 200
                 minLength: 1
                 type: string
               kmsKeyArn:
-                description: The KMS key with which the guardrail was encrypted at
-                  rest
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -248,27 +214,21 @@ spec:
                     type: object
                 type: object
               name:
-                description: Name of the guardrail
                 maxLength: 50
                 minLength: 1
                 type: string
               sensitiveInformationPolicyConfig:
-                description: Sensitive information policy config for a guardrail.
                 properties:
                   piiEntitiesConfig:
-                    description: List of entities.
                     items:
-                      description: Pii entity configuration.
                       properties:
                         action:
-                          description: Options for sensitive information action.
                           enum:
                           - BLOCK
                           - ANONYMIZE
                           - NONE
                           type: string
                         inputAction:
-                          description: Options for sensitive information action.
                           enum:
                           - BLOCK
                           - ANONYMIZE
@@ -277,7 +237,6 @@ spec:
                         inputEnabled:
                           type: boolean
                         outputAction:
-                          description: Options for sensitive information action.
                           enum:
                           - BLOCK
                           - ANONYMIZE
@@ -286,7 +245,6 @@ spec:
                         outputEnabled:
                           type: boolean
                         type:
-                          description: The currently supported PII entities
                           enum:
                           - ADDRESS
                           - AGE
@@ -327,24 +285,19 @@ spec:
                     minItems: 1
                     type: array
                   regexesConfig:
-                    description: List of regex.
                     items:
-                      description: A regex configuration.
                       properties:
                         action:
-                          description: Options for sensitive information action.
                           enum:
                           - BLOCK
                           - ANONYMIZE
                           - NONE
                           type: string
                         description:
-                          description: The regex description.
                           maxLength: 1000
                           minLength: 1
                           type: string
                         inputAction:
-                          description: Options for sensitive information action.
                           enum:
                           - BLOCK
                           - ANONYMIZE
@@ -353,12 +306,10 @@ spec:
                         inputEnabled:
                           type: boolean
                         name:
-                          description: The regex name.
                           maxLength: 100
                           minLength: 1
                           type: string
                         outputAction:
-                          description: Options for sensitive information action.
                           enum:
                           - BLOCK
                           - ANONYMIZE
@@ -367,7 +318,6 @@ spec:
                         outputEnabled:
                           type: boolean
                         pattern:
-                          description: The regex pattern.
                           minLength: 1
                           type: string
                       required:
@@ -379,17 +329,13 @@ spec:
                     type: array
                 type: object
               tags:
-                description: List of Tags
                 items:
-                  description: Definition of the key/value pair for a tag
                   properties:
                     key:
-                      description: Tag Key
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Tag Value
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -401,22 +347,16 @@ spec:
                 minItems: 0
                 type: array
               topicPolicyConfig:
-                description: Topic policy config for a guardrail.
                 properties:
                   topicsConfig:
-                    description: List of topic configs in topic policy.
                     items:
-                      description: Topic config in topic policy.
                       properties:
                         definition:
-                          description: Definition of topic in topic policy
                           maxLength: 1000
                           minLength: 1
                           type: string
                         examples:
-                          description: List of text examples
                           items:
-                            description: Text example in topic policy
                             maxLength: 100
                             minLength: 1
                             type: string
@@ -430,7 +370,6 @@ spec:
                         inputEnabled:
                           type: boolean
                         name:
-                          description: Name of topic in topic policy
                           maxLength: 100
                           minLength: 1
                           type: string
@@ -442,7 +381,6 @@ spec:
                         outputEnabled:
                           type: boolean
                         type:
-                          description: Type of topic in a policy
                           enum:
                           - DENY
                           type: string
@@ -454,10 +392,8 @@ spec:
                     minItems: 1
                     type: array
                   topicsTierConfig:
-                    description: Guardrail tier config for topic policy
                     properties:
                       tierName:
-                        description: Tier name for tier configuration in topic policy
                         enum:
                         - CLASSIC
                         - STANDARD
@@ -469,12 +405,9 @@ spec:
                 - topicsConfig
                 type: object
               wordPolicyConfig:
-                description: Word policy config for a guardrail.
                 properties:
                   managedWordListsConfig:
-                    description: A config for the list of managed words.
                     items:
-                      description: A managed words config.
                       properties:
                         inputAction:
                           enum:
@@ -491,7 +424,6 @@ spec:
                         outputEnabled:
                           type: boolean
                         type:
-                          description: Options for managed words.
                           enum:
                           - PROFANITY
                           type: string
@@ -500,9 +432,7 @@ spec:
                       type: object
                     type: array
                   wordsConfig:
-                    description: List of custom word configs.
                     items:
-                      description: A custom word config.
                       properties:
                         inputAction:
                           enum:
@@ -519,7 +449,6 @@ spec:
                         outputEnabled:
                           type: boolean
                         text:
-                          description: The custom word text.
                           minLength: 1
                           type: string
                       required:
@@ -604,34 +533,24 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: Time Stamp
                 type: string
               failureRecommendations:
-                description: List of failure recommendations
                 items:
-                  description: Recommendation for guardrail failure status
                   type: string
                 type: array
               guardrailArn:
-                description: Arn representation for the guardrail
                 type: string
               guardrailId:
-                description: Unique id for the guardrail
                 type: string
               status:
-                description: Status of the guardrail
                 type: string
               statusReasons:
-                description: List of status reasons
                 items:
-                  description: Reason for guardrail status
                   type: string
                 type: array
               updatedAt:
-                description: Time Stamp
                 type: string
               version:
-                description: Guardrail version
                 type: string
             type: object
         required:

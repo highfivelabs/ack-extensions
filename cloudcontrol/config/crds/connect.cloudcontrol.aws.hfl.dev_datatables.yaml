@@ -48,12 +48,10 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the Data Table.
                 maxLength: 250
                 minLength: 0
                 type: string
               instanceArn:
-                description: The identifier of the Amazon Connect instance.
                 maxLength: 100
                 minLength: 1
                 type: string
@@ -62,12 +60,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the Data Table
                 maxLength: 128
                 minLength: 1
                 type: string
               status:
-                description: The status of the Data Table
                 enum:
                 - PUBLISHED
                 type: string
@@ -76,25 +72,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: One or more tags.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is maximum of 256 Unicode characters in length and cannot
-                        be prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       type: string
                   required:
@@ -104,10 +88,8 @@ spec:
                 maxItems: 50
                 type: array
               timeZone:
-                description: The time zone of the Data Table
                 type: string
               valueLockLevel:
-                description: The value lock level of the Data Table
                 enum:
                 - NONE
                 - DATA_TABLE
@@ -146,7 +128,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The arn of the Data Table
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -200,19 +181,14 @@ spec:
                   type: object
                 type: array
               createdTime:
-                description: A epoch time stamp field used for data table operations.
                 type: number
               lastModifiedRegion:
-                description: Last modified region.
                 type: string
               lastModifiedTime:
-                description: A epoch time stamp field used for data table operations.
                 type: number
               lockVersion:
-                description: The lock version of the Data Table
                 properties:
                   dataTable:
-                    description: The data table for the lock version
                     type: string
                 type: object
             type: object

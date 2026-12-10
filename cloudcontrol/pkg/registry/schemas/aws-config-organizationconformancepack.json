@@ -1,153 +1,198 @@
 {
-  "typeName" : "AWS::Config::OrganizationConformancePack",
-  "description" : "Resource Type definition for AWS::Config::OrganizationConformancePack.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-config.git",
-  "documentationUrl" : "https://docs.aws.amazon.com/config/latest/developerguide/conformance-pack-organization-apis.html",
-  "definitions" : {
-    "ConformancePackInputParameter" : {
-      "description" : "Input parameters in the form of key-value pairs for the conformance pack.",
-      "type" : "object",
-      "properties" : {
-        "ParameterName" : {
-          "$ref" : "#/definitions/ParameterName"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/OrganizationConformancePackName"
+  ],
+  "definitions": {
+    "AccountId": {
+      "type": "string"
+    },
+    "ConformancePackInputParameter": {
+      "properties": {
+        "ParameterName": {
+          "$ref": "#/definitions/ParameterName"
         },
-        "ParameterValue" : {
-          "$ref" : "#/definitions/ParameterValue"
+        "ParameterValue": {
+          "$ref": "#/definitions/ParameterValue"
         }
       },
-      "required" : [ "ParameterName", "ParameterValue" ]
+      "required": [
+        "ParameterName",
+        "ParameterValue"
+      ],
+      "type": "object"
     },
-    "ParameterName" : {
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 255
+    "ParameterName": {
+      "maxLength": 255,
+      "minLength": 0,
+      "type": "string"
     },
-    "ParameterValue" : {
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 4096
+    "ParameterValue": {
+      "maxLength": 4096,
+      "minLength": 0,
+      "type": "string"
     },
-    "AccountId" : {
-      "type" : "string"
-    },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "OrganizationConformancePackName" : {
-      "description" : "The name of the organization conformance pack.",
-      "type" : "string",
-      "pattern" : "[a-zA-Z][-a-zA-Z0-9]*",
-      "minLength" : 1,
-      "maxLength" : 128
+  "documentationUrl": "https://docs.aws.amazon.com/config/latest/developerguide/conformance-pack-organization-apis.html",
+  "handlers": {
+    "create": {
+      "permissions": [
+        "config:PutOrganizationConformancePack",
+        "config:DescribeOrganizationConformancePackStatuses",
+        "config:GetOrganizationConformancePackDetailedStatus",
+        "config:DescribeOrganizationConformancePacks",
+        "config:TagResource",
+        "config:ListTagsForResource",
+        "s3:GetObject",
+        "s3:GetBucketAcl",
+        "iam:CreateServiceLinkedRole",
+        "iam:PassRole",
+        "organizations:ListDelegatedAdministrators",
+        "organizations:EnableAWSServiceAccess"
+      ],
+      "timeoutInMinutes": 706
     },
-    "TemplateS3Uri" : {
-      "description" : "Location of file containing the template body.",
-      "type" : "string",
-      "pattern" : "s3://.*",
-      "minLength" : 1,
-      "maxLength" : 1024
+    "delete": {
+      "permissions": [
+        "config:DeleteOrganizationConformancePack",
+        "config:DescribeOrganizationConformancePackStatuses",
+        "config:GetOrganizationConformancePackDetailedStatus",
+        "config:UntagResource",
+        "organizations:ListDelegatedAdministrators"
+      ],
+      "timeoutInMinutes": 706
     },
-    "TemplateBody" : {
-      "description" : "A string containing full conformance pack template body.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 51200
+    "list": {
+      "permissions": [
+        "config:DescribeOrganizationConformancePacks"
+      ]
     },
-    "DeliveryS3Bucket" : {
-      "description" : "AWS Config stores intermediate files while processing conformance pack template.",
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 63
+    "read": {
+      "permissions": [
+        "config:DescribeOrganizationConformancePacks",
+        "config:ListTagsForResource"
+      ]
     },
-    "DeliveryS3KeyPrefix" : {
-      "description" : "The prefix for the delivery S3 bucket.",
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 1024
-    },
-    "ConformancePackInputParameters" : {
-      "description" : "A list of ConformancePackInputParameter objects.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ConformancePackInputParameter"
+    "update": {
+      "permissions": [
+        "config:PutOrganizationConformancePack",
+        "config:DescribeOrganizationConformancePackStatuses",
+        "config:GetOrganizationConformancePackDetailedStatus",
+        "config:DescribeOrganizationConformancePacks",
+        "config:TagResource",
+        "config:UntagResource",
+        "config:ListTagsForResource",
+        "s3:GetObject",
+        "s3:GetBucketAcl",
+        "iam:CreateServiceLinkedRole",
+        "iam:PassRole",
+        "organizations:ListDelegatedAdministrators",
+        "organizations:EnableAWSServiceAccess"
+      ],
+      "timeoutInMinutes": 706
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/OrganizationConformancePackName"
+  ],
+  "properties": {
+    "ConformancePackInputParameters": {
+      "items": {
+        "$ref": "#/definitions/ConformancePackInputParameter"
       },
-      "minItems" : 0,
-      "maxItems" : 60
+      "maxItems": 60,
+      "minItems": 0,
+      "type": "array"
     },
-    "ExcludedAccounts" : {
-      "description" : "A list of AWS accounts to be excluded from an organization conformance pack while deploying a conformance pack.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/AccountId"
+    "DeliveryS3Bucket": {
+      "maxLength": 63,
+      "minLength": 0,
+      "type": "string"
+    },
+    "DeliveryS3KeyPrefix": {
+      "maxLength": 1024,
+      "minLength": 0,
+      "type": "string"
+    },
+    "ExcludedAccounts": {
+      "items": {
+        "$ref": "#/definitions/AccountId"
       },
-      "minItems" : 0,
-      "maxItems" : 1000
+      "maxItems": 1000,
+      "minItems": 0,
+      "type": "array"
     },
-    "OrganizationConformancePackArn" : {
-      "description" : "Amazon Resource Name (ARN) of the organization conformance pack.",
-      "type" : "string"
+    "OrganizationConformancePackArn": {
+      "type": "string"
     },
-    "Tags" : {
-      "description" : "The tags for the organization conformance pack.",
-      "type" : "array",
-      "maxItems" : 50,
-      "uniqueItems" : true,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "OrganizationConformancePackName": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "[a-zA-Z][-a-zA-Z0-9]*",
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "TemplateBody": {
+      "maxLength": 51200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "TemplateS3Uri": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "pattern": "s3://.*",
+      "type": "string"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "config:TagResource", "config:UntagResource", "config:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/OrganizationConformancePackArn"
+  ],
+  "required": [
+    "OrganizationConformancePackName"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-config.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "config:TagResource",
+      "config:UntagResource",
+      "config:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "required" : [ "OrganizationConformancePackName" ],
-  "readOnlyProperties" : [ "/properties/OrganizationConformancePackArn" ],
-  "writeOnlyProperties" : [ "/properties/TemplateBody", "/properties/TemplateS3Uri" ],
-  "createOnlyProperties" : [ "/properties/OrganizationConformancePackName" ],
-  "primaryIdentifier" : [ "/properties/OrganizationConformancePackName" ],
-  "additionalProperties" : false,
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "config:PutOrganizationConformancePack", "config:DescribeOrganizationConformancePackStatuses", "config:GetOrganizationConformancePackDetailedStatus", "config:DescribeOrganizationConformancePacks", "config:TagResource", "config:ListTagsForResource", "s3:GetObject", "s3:GetBucketAcl", "iam:CreateServiceLinkedRole", "iam:PassRole", "organizations:ListDelegatedAdministrators", "organizations:EnableAWSServiceAccess" ],
-      "timeoutInMinutes" : 706
-    },
-    "read" : {
-      "permissions" : [ "config:DescribeOrganizationConformancePacks", "config:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "config:DeleteOrganizationConformancePack", "config:DescribeOrganizationConformancePackStatuses", "config:GetOrganizationConformancePackDetailedStatus", "config:UntagResource", "organizations:ListDelegatedAdministrators" ],
-      "timeoutInMinutes" : 706
-    },
-    "update" : {
-      "permissions" : [ "config:PutOrganizationConformancePack", "config:DescribeOrganizationConformancePackStatuses", "config:GetOrganizationConformancePackDetailedStatus", "config:DescribeOrganizationConformancePacks", "config:TagResource", "config:UntagResource", "config:ListTagsForResource", "s3:GetObject", "s3:GetBucketAcl", "iam:CreateServiceLinkedRole", "iam:PassRole", "organizations:ListDelegatedAdministrators", "organizations:EnableAWSServiceAccess" ],
-      "timeoutInMinutes" : 706
-    },
-    "list" : {
-      "permissions" : [ "config:DescribeOrganizationConformancePacks" ]
-    }
-  }
+  "typeName": "AWS::Config::OrganizationConformancePack",
+  "writeOnlyProperties": [
+    "/properties/TemplateBody",
+    "/properties/TemplateS3Uri"
+  ]
 }

@@ -1,65 +1,84 @@
 {
-  "tagging" : {
-    "taggable" : false
-  },
-  "handlers" : {
-    "read" : {
-      "permissions" : [ "appsync:ListApiKeys" ]
+  "additionalIdentifiers": [
+    [
+      "/properties/Arn"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ApiId"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "appsync:CreateApiKey"
+      ]
     },
-    "create" : {
-      "permissions" : [ "appsync:CreateApiKey" ]
+    "delete": {
+      "permissions": [
+        "appsync:DeleteApiKey"
+      ]
     },
-    "update" : {
-      "permissions" : [ "appsync:UpdateApiKey" ]
-    },
-    "list" : {
-      "permissions" : [ "appsync:ListApiKeys" ],
-      "handlerSchema" : {
-        "properties" : {
-          "ApiId" : {
-            "description" : "Unique AWS AppSync GraphQL API ID for this API key.",
-            "type" : "string"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ApiId": {
+            "type": "string"
           }
         },
-        "required" : [ "ApiId" ]
-      }
+        "required": [
+          "ApiId"
+        ]
+      },
+      "permissions": [
+        "appsync:ListApiKeys"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "appsync:DeleteApiKey" ]
+    "read": {
+      "permissions": [
+        "appsync:ListApiKeys"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "appsync:UpdateApiKey"
+      ]
     }
   },
-  "typeName" : "AWS::AppSync::ApiKey",
-  "readOnlyProperties" : [ "/properties/ApiKey", "/properties/ApiKeyId", "/properties/Arn" ],
-  "description" : "Resource Type definition for AWS::AppSync::ApiKey",
-  "additionalIdentifiers" : [ [ "/properties/Arn" ] ],
-  "createOnlyProperties" : [ "/properties/ApiId" ],
-  "additionalProperties" : false,
-  "primaryIdentifier" : [ "/properties/ApiId", "/properties/ApiKeyId" ],
-  "properties" : {
-    "ApiKey" : {
-      "description" : "The API key.",
-      "type" : "string"
+  "primaryIdentifier": [
+    "/properties/ApiId",
+    "/properties/ApiKeyId"
+  ],
+  "properties": {
+    "ApiId": {
+      "type": "string"
     },
-    "Description" : {
-      "description" : "Unique description of your API key.",
-      "type" : "string"
+    "ApiKey": {
+      "type": "string"
     },
-    "ApiKeyId" : {
-      "description" : "The API key ID.",
-      "type" : "string"
+    "ApiKeyId": {
+      "type": "string"
     },
-    "Expires" : {
-      "description" : "The time after which the API key expires. The date is represented as seconds since the epoch, rounded down to the nearest hour.",
-      "type" : "number"
+    "Arn": {
+      "type": "string"
     },
-    "Arn" : {
-      "description" : "The Amazon Resource Name (ARN) of the API key.",
-      "type" : "string"
+    "Description": {
+      "type": "string"
     },
-    "ApiId" : {
-      "description" : "Unique AWS AppSync GraphQL API ID for this API key.",
-      "type" : "string"
+    "Expires": {
+      "type": "number"
     }
   },
-  "required" : [ "ApiId" ]
+  "readOnlyProperties": [
+    "/properties/ApiKey",
+    "/properties/ApiKeyId",
+    "/properties/Arn"
+  ],
+  "required": [
+    "ApiId"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::AppSync::ApiKey"
 }

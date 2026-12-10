@@ -49,17 +49,11 @@ spec:
           spec:
             properties:
               connectionMode:
-                description: Mode in which data transfer should be enabled. Private
-                  connection mode is currently enabled for Salesforce, Snowflake,
-                  Trendmicro and Singular
                 enum:
                 - Public
                 - Private
                 type: string
               connectorLabel:
-                description: The label of the connector. The label is unique for each
-                  ConnectorRegistration in your AWS account. Only needed if calling
-                  for CUSTOMCONNECTOR connector type/.
                 maxLength: 256
                 type: string
                 x-kubernetes-validations:
@@ -67,12 +61,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               connectorProfileConfig:
-                description: Connector specific configurations needed to create connector
-                  profile
                 properties:
                   connectorProfileCredentials:
-                    description: Connector specific configuration needed to create
-                      connector profile based on Authentication mechanism
                     properties:
                       amplitude:
                         properties:
@@ -122,12 +112,9 @@ spec:
                             properties:
                               credentialsMap:
                                 additionalProperties:
-                                  description: A string containing the value for the
-                                    property
                                   maxLength: 2048
                                   minLength: 1
                                   type: string
-                                description: A map for properties for custom authentication.
                                 type: object
                               customAuthenticationType:
                                 maxLength: 256
@@ -149,14 +136,8 @@ spec:
                               oAuthRequest:
                                 properties:
                                   authCode:
-                                    description: The code provided by the connector
-                                      when it has been authenticated via the connected
-                                      app.
                                     type: string
                                   redirectUri:
-                                    description: |-
-                                      The URL to which the authentication server redirects the browser after authorization has been
-                                      granted.
                                     type: string
                                 type: object
                               refreshToken:
@@ -200,13 +181,8 @@ spec:
                           connectorOAuthRequest:
                             properties:
                               authCode:
-                                description: The code provided by the connector when
-                                  it has been authenticated via the connected app.
                                 type: string
                               redirectUri:
-                                description: |-
-                                  The URL to which the authentication server redirects the browser after authorization has been
-                                  granted.
                                 type: string
                             type: object
                           refreshToken:
@@ -250,13 +226,8 @@ spec:
                           connectorOAuthRequest:
                             properties:
                               authCode:
-                                description: The code provided by the connector when
-                                  it has been authenticated via the connected app.
                                 type: string
                               redirectUri:
-                                description: |-
-                                  The URL to which the authentication server redirects the browser after authorization has been
-                                  granted.
                                 type: string
                             type: object
                         required:
@@ -274,13 +245,8 @@ spec:
                           connectorOAuthRequest:
                             properties:
                               authCode:
-                                description: The code provided by the connector when
-                                  it has been authenticated via the connected app.
                                 type: string
                               redirectUri:
-                                description: |-
-                                  The URL to which the authentication server redirects the browser after authorization has been
-                                  granted.
                                 type: string
                             type: object
                           refreshToken:
@@ -307,13 +273,8 @@ spec:
                           connectorOAuthRequest:
                             properties:
                               authCode:
-                                description: The code provided by the connector when
-                                  it has been authenticated via the connected app.
                                 type: string
                               redirectUri:
-                                description: |-
-                                  The URL to which the authentication server redirects the browser after authorization has been
-                                  granted.
                                 type: string
                             type: object
                           jwtToken:
@@ -357,14 +318,8 @@ spec:
                               connectorOAuthRequest:
                                 properties:
                                   authCode:
-                                    description: The code provided by the connector
-                                      when it has been authenticated via the connected
-                                      app.
                                     type: string
                                   redirectUri:
-                                    description: |-
-                                      The URL to which the authentication server redirects the browser after authorization has been
-                                      granted.
                                     type: string
                                 type: object
                               refreshToken:
@@ -388,14 +343,8 @@ spec:
                               oAuthRequest:
                                 properties:
                                   authCode:
-                                    description: The code provided by the connector
-                                      when it has been authenticated via the connected
-                                      app.
                                     type: string
                                   redirectUri:
-                                    description: |-
-                                      The URL to which the authentication server redirects the browser after authorization has been
-                                      granted.
                                     type: string
                                 type: object
                               refreshToken:
@@ -431,13 +380,8 @@ spec:
                           connectorOAuthRequest:
                             properties:
                               authCode:
-                                description: The code provided by the connector when
-                                  it has been authenticated via the connected app.
                                 type: string
                               redirectUri:
-                                description: |-
-                                  The URL to which the authentication server redirects the browser after authorization has been
-                                  granted.
                                 type: string
                             type: object
                         required:
@@ -490,13 +434,8 @@ spec:
                           connectorOAuthRequest:
                             properties:
                               authCode:
-                                description: The code provided by the connector when
-                                  it has been authenticated via the connected app.
                                 type: string
                               redirectUri:
-                                description: |-
-                                  The URL to which the authentication server redirects the browser after authorization has been
-                                  granted.
                                 type: string
                             type: object
                         required:
@@ -505,9 +444,6 @@ spec:
                         type: object
                     type: object
                   connectorProfileProperties:
-                    description: Connector specific properties needed to create connector
-                      profile - currently not needed for Amplitude, Trendmicro, Googleanalytics
-                      and Singular
                     properties:
                       customConnector:
                         properties:
@@ -525,22 +461,16 @@ spec:
                                 type: string
                               tokenUrlCustomProperties:
                                 additionalProperties:
-                                  description: A string containing the value for the
-                                    property
                                   maxLength: 2048
                                   minLength: 1
                                   type: string
-                                description: A map for properties for custom connector
-                                  Token Url.
                                 type: object
                             type: object
                           profileProperties:
                             additionalProperties:
-                              description: A string containing the value for the property
                               maxLength: 2048
                               minLength: 1
                               type: string
-                            description: A map for properties for custom connector.
                             type: object
                         type: object
                       datadog:
@@ -584,8 +514,6 @@ spec:
                             maxLength: 256
                             type: string
                           isSandboxEnvironment:
-                            description: Indicates whether the connector profile applies
-                              to a demo or production environment
                             type: boolean
                         required:
                         - businessUnitId
@@ -612,8 +540,6 @@ spec:
                             maxLength: 512
                             type: string
                           isRedshiftServerless:
-                            description: If Amazon AppFlow will connect to Amazon
-                              Redshift Serverless or Amazon Redshift cluster.
                             type: boolean
                           roleArn:
                             maxLength: 512
@@ -631,12 +557,8 @@ spec:
                             maxLength: 256
                             type: string
                           isSandboxEnvironment:
-                            description: Indicates whether the connector profile applies
-                              to a sandbox or production environment
                             type: boolean
                           usePrivateLinkForMetadataAndAuthorization:
-                            description: Indicates whether to make Metadata And Authorization
-                              calls over Pivate Network
                             type: boolean
                         type: object
                       sapoData:
@@ -652,9 +574,6 @@ spec:
                             minLength: 3
                             type: string
                           disableSSO:
-                            description: If you set this parameter to true, Amazon
-                              AppFlow bypasses the single sign-on (SSO) settings in
-                              your SAP account when it accesses your SAP OData instance.
                             type: boolean
                           logonLanguage:
                             maxLength: 2
@@ -745,7 +664,6 @@ spec:
                     type: object
                 type: object
               connectorProfileName:
-                description: The maximum number of items to retrieve in a single batch.
                 maxLength: 256
                 type: string
                 x-kubernetes-validations:
@@ -778,9 +696,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kmsArn:
-                description: The ARN of the AWS Key Management Service (AWS KMS) key
-                  that's used to encrypt your function's environment variables. If
-                  it's not provided, AWS Lambda uses a default service key.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -867,10 +782,8 @@ spec:
                   type: object
                 type: array
               connectorProfileArn:
-                description: Unique identifier for connector profile resources
                 type: string
               credentialsArn:
-                description: A unique Arn for Connector-Profile resource
                 type: string
             type: object
         required:

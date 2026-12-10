@@ -49,12 +49,10 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the segment definition.
                 maxLength: 4000
                 minLength: 1
                 type: string
               displayName:
-                description: The display name of the segment definition.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -63,7 +61,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               domainName:
-                description: The unique name of the domain.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -72,7 +69,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               segmentDefinitionName:
-                description: The unique name of the segment definition.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -84,50 +80,26 @@ spec:
                 properties:
                   groups:
                     items:
-                      description: An array that defines the set of segment criteria
-                        to evaluate when handling segment groups for the segment.
                       properties:
                         dimensions:
                           items:
-                            description: The criteria that define the dimensions for
-                              the segment.
                             properties:
                               calculatedAttributes:
                                 additionalProperties:
-                                  description: Specifies calculated attribute based
-                                    criteria for a segment.
                                   properties:
                                     conditionOverrides:
-                                      description: Overrides the condition block within
-                                        the original calculated attribute definition.
                                       properties:
                                         range:
-                                          description: Defines the range to be applied
-                                            to the calculated attribute definition.
                                           properties:
                                             end:
-                                              description: The ending point for this
-                                                overridden range. Positive numbers
-                                                indicate how many days in the past
-                                                data should be included, and negative
-                                                numbers indicate how many days in
-                                                the future.
                                               maximum: 2147483647
                                               minimum: -2147483648
                                               type: integer
                                             start:
-                                              description: The starting point for
-                                                this overridden range. Positive numbers
-                                                indicate how many days in the past
-                                                data should be included, and negative
-                                                numbers indicate how many days in
-                                                the future.
                                               maximum: 2147483647
                                               minimum: -2147483648
                                               type: integer
                                             unit:
-                                              description: The unit to be applied
-                                                to the range.
                                               enum:
                                               - DAYS
                                               type: string
@@ -137,8 +109,6 @@ spec:
                                           type: object
                                       type: object
                                     dimensionType:
-                                      description: The type of segment dimension to
-                                        use.
                                       enum:
                                       - INCLUSIVE
                                       - EXCLUSIVE
@@ -168,20 +138,12 @@ spec:
                                   - dimensionType
                                   - values
                                   type: object
-                                description: One or more calculated attributes to
-                                  use as criteria for the segment.
                                 type: object
                               profileAttributes:
-                                description: Specifies the dimension settings within
-                                  profile attributes for a segment.
                                 properties:
                                   accountNumber:
-                                    description: Specifies profile based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -202,12 +164,8 @@ spec:
                                     - values
                                     type: object
                                   additionalInformation:
-                                    description: Specifies criteria for a segment
-                                      using extended-length string values.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -228,16 +186,10 @@ spec:
                                     - values
                                     type: object
                                   address:
-                                    description: The address based criteria for the
-                                      segment.
                                     properties:
                                       city:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -258,12 +210,8 @@ spec:
                                         - values
                                         type: object
                                       country:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -284,12 +232,8 @@ spec:
                                         - values
                                         type: object
                                       county:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -310,12 +254,8 @@ spec:
                                         - values
                                         type: object
                                       postalCode:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -336,12 +276,8 @@ spec:
                                         - values
                                         type: object
                                       province:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -362,12 +298,8 @@ spec:
                                         - values
                                         type: object
                                       state:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -390,12 +322,8 @@ spec:
                                     type: object
                                   attributes:
                                     additionalProperties:
-                                      description: Specifies attribute based criteria
-                                        for a segment.
                                       properties:
                                         dimensionType:
-                                          description: The type of segment dimension
-                                            to use.
                                           enum:
                                           - INCLUSIVE
                                           - EXCLUSIVE
@@ -425,20 +353,12 @@ spec:
                                       - dimensionType
                                       - values
                                       type: object
-                                    description: One or more custom attributes to
-                                      use as criteria for the segment.
                                     type: object
                                   billingAddress:
-                                    description: The address based criteria for the
-                                      segment.
                                     properties:
                                       city:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -459,12 +379,8 @@ spec:
                                         - values
                                         type: object
                                       country:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -485,12 +401,8 @@ spec:
                                         - values
                                         type: object
                                       county:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -511,12 +423,8 @@ spec:
                                         - values
                                         type: object
                                       postalCode:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -537,12 +445,8 @@ spec:
                                         - values
                                         type: object
                                       province:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -563,12 +467,8 @@ spec:
                                         - values
                                         type: object
                                       state:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -590,12 +490,8 @@ spec:
                                         type: object
                                     type: object
                                   birthDate:
-                                    description: Specifies date based criteria for
-                                      a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a date dimension.
                                         enum:
                                         - BEFORE
                                         - AFTER
@@ -614,12 +510,8 @@ spec:
                                     - values
                                     type: object
                                   businessEmailAddress:
-                                    description: Specifies profile based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -640,12 +532,8 @@ spec:
                                     - values
                                     type: object
                                   businessName:
-                                    description: Specifies profile based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -666,12 +554,8 @@ spec:
                                     - values
                                     type: object
                                   businessPhoneNumber:
-                                    description: Specifies profile based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -692,12 +576,8 @@ spec:
                                     - values
                                     type: object
                                   emailAddress:
-                                    description: Specifies profile based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -718,12 +598,8 @@ spec:
                                     - values
                                     type: object
                                   firstName:
-                                    description: Specifies profile based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -744,12 +620,8 @@ spec:
                                     - values
                                     type: object
                                   genderString:
-                                    description: Specifies profile based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -770,12 +642,8 @@ spec:
                                     - values
                                     type: object
                                   homePhoneNumber:
-                                    description: Specifies profile based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -796,12 +664,8 @@ spec:
                                     - values
                                     type: object
                                   lastName:
-                                    description: Specifies profile based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -822,16 +686,10 @@ spec:
                                     - values
                                     type: object
                                   mailingAddress:
-                                    description: The address based criteria for the
-                                      segment.
                                     properties:
                                       city:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -852,12 +710,8 @@ spec:
                                         - values
                                         type: object
                                       country:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -878,12 +732,8 @@ spec:
                                         - values
                                         type: object
                                       county:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -904,12 +754,8 @@ spec:
                                         - values
                                         type: object
                                       postalCode:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -930,12 +776,8 @@ spec:
                                         - values
                                         type: object
                                       province:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -956,12 +798,8 @@ spec:
                                         - values
                                         type: object
                                       state:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -983,12 +821,8 @@ spec:
                                         type: object
                                     type: object
                                   middleName:
-                                    description: Specifies profile based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -1009,12 +843,8 @@ spec:
                                     - values
                                     type: object
                                   mobilePhoneNumber:
-                                    description: Specifies profile based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -1035,12 +865,8 @@ spec:
                                     - values
                                     type: object
                                   partyTypeString:
-                                    description: Specifies profile based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -1061,12 +887,8 @@ spec:
                                     - values
                                     type: object
                                   personalEmailAddress:
-                                    description: Specifies profile based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -1087,12 +909,8 @@ spec:
                                     - values
                                     type: object
                                   phoneNumber:
-                                    description: Specifies profile based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a string dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
@@ -1113,19 +931,14 @@ spec:
                                     - values
                                     type: object
                                   profileType:
-                                    description: Specifies profile type based criteria
-                                      for a segment.
                                     properties:
                                       dimensionType:
-                                        description: The type of segment dimension
-                                          to use for a profile type dimension.
                                         enum:
                                         - INCLUSIVE
                                         - EXCLUSIVE
                                         type: string
                                       values:
                                         items:
-                                          description: The type of profile.
                                           enum:
                                           - ACCOUNT_PROFILE
                                           - PROFILE
@@ -1138,16 +951,10 @@ spec:
                                     - values
                                     type: object
                                   shippingAddress:
-                                    description: The address based criteria for the
-                                      segment.
                                     properties:
                                       city:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -1168,12 +975,8 @@ spec:
                                         - values
                                         type: object
                                       country:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -1194,12 +997,8 @@ spec:
                                         - values
                                         type: object
                                       county:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -1220,12 +1019,8 @@ spec:
                                         - values
                                         type: object
                                       postalCode:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -1246,12 +1041,8 @@ spec:
                                         - values
                                         type: object
                                       province:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -1272,12 +1063,8 @@ spec:
                                         - values
                                         type: object
                                       state:
-                                        description: Specifies profile based criteria
-                                          for a segment.
                                         properties:
                                           dimensionType:
-                                            description: The type of segment dimension
-                                              to use for a string dimension.
                                             enum:
                                             - INCLUSIVE
                                             - EXCLUSIVE
@@ -1303,7 +1090,6 @@ spec:
                           type: array
                         sourceSegments:
                           items:
-                            description: The base segment to build the segment on.
                             properties:
                               segmentDefinitionName:
                                 maxLength: 64
@@ -1312,16 +1098,12 @@ spec:
                             type: object
                           type: array
                         sourceType:
-                          description: Specifies the operator on how to handle multiple
-                            groups within the same segment.
                           enum:
                           - ALL
                           - ANY
                           - NONE
                           type: string
                         type:
-                          description: Specifies the operator on how to handle multiple
-                            groups within the same segment.
                           enum:
                           - ALL
                           - ANY
@@ -1330,8 +1112,6 @@ spec:
                       type: object
                     type: array
                   include:
-                    description: Specifies the operator on how to handle multiple
-                      groups within the same segment.
                     enum:
                     - ALL
                     - ANY
@@ -1343,38 +1123,26 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               segmentSort:
-                description: Defines how segments should be sorted and ordered in
-                  the results.
                 properties:
                   attributes:
-                    description: A list of attributes used to sort the segments and
-                      their ordering preferences.
                     items:
-                      description: Defines the characteristics and rules for sorting
-                        by a specific attribute.
                       properties:
                         dataType:
-                          description: The data type of the sort attribute (e.g.,
-                            string, number, date).
                           enum:
                           - STRING
                           - NUMBER
                           - DATE
                           type: string
                         name:
-                          description: The name of the attribute to sort by.
                           maxLength: 255
                           minLength: 1
                           type: string
                         order:
-                          description: The sort order for the attribute (ascending
-                            or descending).
                           enum:
                           - ASC
                           - DESC
                           type: string
                         type:
-                          description: The type of attribute (e.g., profile, calculated).
                           enum:
                           - PROFILE
                           - CALCULATED
@@ -1390,7 +1158,6 @@ spec:
                 - attributes
                 type: object
               segmentSqlQuery:
-                description: The SQL query that defines the segment criteria.
                 maxLength: 50000
                 minLength: 1
                 type: string
@@ -1399,26 +1166,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags used to organize, track, or control access for
-                  this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -1518,13 +1272,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time of this segment definition got created.
                 type: string
               segmentDefinitionArn:
-                description: The Amazon Resource Name (ARN) of the segment definition.
                 type: string
               segmentType:
-                description: The SQL query that defines the segment criteria.
                 type: string
             type: object
         required:

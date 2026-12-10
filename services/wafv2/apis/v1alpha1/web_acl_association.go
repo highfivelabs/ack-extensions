@@ -20,56 +20,24 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// WebACLAssociationSpec defines the desired state of WebACLAssociation.
 type WebACLAssociationSpec struct {
 
-	// The Amazon Resource Name (ARN) of the resource to associate with the web
-	// ACL.
-	//
-	// The ARN must be in one of the following formats:
-	//
-	//    * For an Application Load Balancer: arn:partition:elasticloadbalancing:region:account-id:loadbalancer/app/load-balancer-name/load-balancer-id
-	//
-	//    * For an Amazon API Gateway REST API: arn:partition:apigateway:region::/restapis/api-id/stages/stage-name
-	//
-	//    * For an AppSync GraphQL API: arn:partition:appsync:region:account-id:apis/GraphQLApiId
-	//
-	//    * For an Amazon Cognito user pool: arn:partition:cognito-idp:region:account-id:userpool/user-pool-id
-	//
-	//    * For an App Runner service: arn:partition:apprunner:region:account-id:service/apprunner-service-name/apprunner-service-id
-	//
-	//    * For an Amazon Web Services Verified Access instance: arn:partition:ec2:region:account-id:verified-access-instance/instance-id
-	//
-	// Regex Pattern: `\S`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	ResourceARN *string                                  `json:"resourceARN,omitempty"`
 	ResourceRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"resourceRef,omitempty"`
-	// The Amazon Resource Name (ARN) of the web ACL that you want to associate
-	// with the resource.
-	//
-	// Regex Pattern: `\S`
-	WebACLARN *string                                  `json:"webACLARN,omitempty"`
-	WebACLRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"webACLRef,omitempty"`
+	WebACLARN   *string                                  `json:"webACLARN,omitempty"`
+	WebACLRef   *ackv1alpha1.AWSResourceReferenceWrapper `json:"webACLRef,omitempty"`
 }
 
-// WebACLAssociationStatus defines the observed state of WebACLAssociation
 type WebACLAssociationStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
 	// +kubebuilder:validation:Optional
 	WebACLName *string `json:"webACLName,omitempty"`
 }
 
-// WebACLAssociation is the Schema for the WebACLAssociations API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:printcolumn:name="RESOURCE",type=string,priority=0,JSONPath=`.spec.resourceARN`
@@ -83,7 +51,6 @@ type WebACLAssociation struct {
 	Status            WebACLAssociationStatus `json:"status,omitempty"`
 }
 
-// WebACLAssociationList contains a list of WebACLAssociation
 // +kubebuilder:object:root=true
 type WebACLAssociationList struct {
 	metav1.TypeMeta `json:",inline"`

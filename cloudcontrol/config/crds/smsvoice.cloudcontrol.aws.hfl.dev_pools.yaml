@@ -48,26 +48,10 @@ spec:
           spec:
             properties:
               deletionProtectionEnabled:
-                description: When set to true the pool can't be deleted. By default
-                  this is set to false.
                 type: boolean
               mandatoryKeywords:
-                description: A keyword is a word that you can search for on a particular
-                  phone number or pool. It is also a specific word or phrase that
-                  an end user can send to your number to elicit a response, such as
-                  an informational message or a special offer. When your number receives
-                  a message that begins with a keyword, AWS End User Messaging SMS
-                  and Voice responds with a customizable message. Keywords "HELP"
-                  and "STOP" are mandatory keywords
                 properties:
                   help:
-                    description: A keyword is a word that you can search for on a
-                      particular phone number or pool. It is also a specific word
-                      or phrase that an end user can send to your number to elicit
-                      a response, such as an informational message or a special offer.
-                      When your number receives a message that begins with a keyword,
-                      AWS End User Messaging SMS and Voice responds with a customizable
-                      message. Keywords "HELP" and "STOP" are mandatory keywords
                     properties:
                       message:
                         maxLength: 1600
@@ -76,13 +60,6 @@ spec:
                     - message
                     type: object
                   stop:
-                    description: A keyword is a word that you can search for on a
-                      particular phone number or pool. It is also a specific word
-                      or phrase that an end user can send to your number to elicit
-                      a response, such as an informational message or a special offer.
-                      When your number receives a message that begins with a keyword,
-                      AWS End User Messaging SMS and Voice responds with a customizable
-                      message. Keywords "HELP" and "STOP" are mandatory keywords
                     properties:
                       message:
                         maxLength: 1600
@@ -95,25 +72,11 @@ spec:
                 - stop
                 type: object
               optOutListName:
-                description: The name of the OptOutList to associate with the pool.
-                  You can use the OptOutListName or OptOutListArn.
                 maxLength: 256
                 minLength: 1
                 type: string
               optionalKeywords:
-                description: A keyword is a word that you can search for on a particular
-                  phone number or pool. It is also a specific word or phrase that
-                  an end user can send to your number to elicit a response, such as
-                  an informational message or a special offer. When your number receives
-                  a message that begins with a keyword, AWS End User Messaging SMS
-                  and Voice responds with a customizable message.
                 items:
-                  description: A keyword is a word that you can search for on a particular
-                    phone number or pool. It is also a specific word or phrase that
-                    an end user can send to your number to elicit a response, such
-                    as an informational message or a special offer. When your number
-                    receives a message that begins with a keyword, AWS End User Messaging
-                    SMS and Voice responds with a customizable message.
                   properties:
                     action:
                       enum:
@@ -134,8 +97,6 @@ spec:
                   type: object
                 type: array
               originationIdentities:
-                description: The origination identity to use such as a PhoneNumberId,
-                  PhoneNumberArn, SenderId or SenderIdArn and it's IsoCountryCode.
                 items:
                   maxLength: 256
                   minLength: 20
@@ -143,37 +104,17 @@ spec:
                 minItems: 1
                 type: array
               selfManagedOptOutsEnabled:
-                description: By default this is set to false. When an end recipient
-                  sends a message that begins with HELP or STOP to one of your dedicated
-                  numbers, AWS End User Messaging SMS and Voice automatically replies
-                  with a customizable message and adds the end recipient to the OptOutList.
-                  When set to true you're responsible for responding to HELP and STOP
-                  requests. You're also responsible for tracking and honoring opt-out
-                  requests.
                 type: boolean
               sharedRoutesEnabled:
-                description: Indicates whether shared routes are enabled for the pool.
                 type: boolean
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -183,21 +124,12 @@ spec:
                   type: object
                 type: array
               twoWay:
-                description: When you set up two-way SMS, you can receive incoming
-                  messages from your customers. When one of your customers sends a
-                  message to your phone number, the message body is sent to an Amazon
-                  SNS topic or Amazon Connect for processing.
                 properties:
                   channelArn:
-                    description: The Amazon Resource Name (ARN) of the two way channel.
                     type: string
                   channelRole:
-                    description: An optional IAM Role Arn for a service to assume,
-                      to be able to post inbound SMS messages.
                     type: string
                   enabled:
-                    description: By default this is set to false. When set to true
-                      you can receive incoming text messages from your end recipients.
                     type: boolean
                 required:
                 - enabled

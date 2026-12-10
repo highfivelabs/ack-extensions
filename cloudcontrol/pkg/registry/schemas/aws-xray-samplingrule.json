@@ -1,277 +1,291 @@
 {
-  "typeName" : "AWS::XRay::SamplingRule",
-  "description" : "This schema provides construct and validation rules for AWS-XRay SamplingRule resource parameters.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "properties" : {
-    "SamplingRule" : {
-      "$ref" : "#/definitions/SamplingRule"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/SamplingRule/Version"
+  ],
+  "definitions": {
+    "RuleARN": {
+      "type": "string"
     },
-    "SamplingRuleRecord" : {
-      "$ref" : "#/definitions/SamplingRuleRecord"
+    "RuleName": {
+      "maxLength": 32,
+      "minLength": 1,
+      "type": "string"
     },
-    "SamplingRuleUpdate" : {
-      "$ref" : "#/definitions/SamplingRuleUpdate"
+    "SamplingRateBoost": {
+      "additionalProperties": false,
+      "properties": {
+        "CooldownWindowMinutes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "MaxRate": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "MaxRate",
+        "CooldownWindowMinutes"
+      ],
+      "type": "object"
     },
-    "RuleARN" : {
-      "$ref" : "#/definitions/RuleARN"
-    },
-    "RuleName" : {
-      "$ref" : "#/definitions/RuleName"
-    },
-    "Tags" : {
-      "$ref" : "#/definitions/Tags"
-    }
-  },
-  "definitions" : {
-    "SamplingRule" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Attributes" : {
-          "$comment" : "String to string map",
-          "description" : "Matches attributes derived from the request.",
-          "type" : "object",
-          "patternProperties" : {
-            ".{1,}" : {
-              "type" : "string"
+    "SamplingRule": {
+      "additionalProperties": false,
+      "properties": {
+        "Attributes": {
+          "additionalProperties": false,
+          "patternProperties": {
+            ".{1,}": {
+              "type": "string"
             }
           },
-          "additionalProperties" : false
+          "type": "object"
         },
-        "FixedRate" : {
-          "description" : "The percentage of matching requests to instrument, after the reservoir is exhausted.",
-          "type" : "number",
-          "minimum" : 0,
-          "maximum" : 1
+        "FixedRate": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
         },
-        "Host" : {
-          "description" : "Matches the hostname from a request URL.",
-          "type" : "string",
-          "maxLength" : 64
+        "HTTPMethod": {
+          "maxLength": 10,
+          "type": "string"
         },
-        "HTTPMethod" : {
-          "description" : "Matches the HTTP method from a request URL.",
-          "type" : "string",
-          "maxLength" : 10
+        "Host": {
+          "maxLength": 64,
+          "type": "string"
         },
-        "Priority" : {
-          "description" : "The priority of the sampling rule.",
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 9999
+        "Priority": {
+          "maximum": 9999,
+          "minimum": 1,
+          "type": "integer"
         },
-        "ReservoirSize" : {
-          "description" : "A fixed number of matching requests to instrument per second, prior to applying the fixed rate. The reservoir is not used directly by services, but applies to all services using the rule collectively.",
-          "type" : "integer",
-          "minimum" : 0
+        "ReservoirSize": {
+          "minimum": 0,
+          "type": "integer"
         },
-        "ResourceARN" : {
-          "description" : "Matches the ARN of the AWS resource on which the service runs.",
-          "type" : "string",
-          "maxLength" : 500
+        "ResourceARN": {
+          "maxLength": 500,
+          "type": "string"
         },
-        "RuleARN" : {
-          "$ref" : "#/definitions/RuleARN"
+        "RuleARN": {
+          "$ref": "#/definitions/RuleARN"
         },
-        "RuleName" : {
-          "$ref" : "#/definitions/RuleName"
+        "RuleName": {
+          "$ref": "#/definitions/RuleName"
         },
-        "ServiceName" : {
-          "description" : "Matches the name that the service uses to identify itself in segments.",
-          "type" : "string",
-          "maxLength" : 64
+        "SamplingRateBoost": {
+          "$ref": "#/definitions/SamplingRateBoost"
         },
-        "ServiceType" : {
-          "description" : "Matches the origin that the service uses to identify its type in segments.",
-          "type" : "string",
-          "maxLength" : 64
+        "ServiceName": {
+          "maxLength": 64,
+          "type": "string"
         },
-        "URLPath" : {
-          "description" : "Matches the path from a request URL.",
-          "type" : "string",
-          "maxLength" : 128
+        "ServiceType": {
+          "maxLength": 64,
+          "type": "string"
         },
-        "Version" : {
-          "description" : "The version of the sampling rule format (1)",
-          "type" : "integer",
-          "minimum" : 1
+        "URLPath": {
+          "maxLength": 128,
+          "type": "string"
         },
-        "SamplingRateBoost" : {
-          "$ref" : "#/definitions/SamplingRateBoost"
+        "Version": {
+          "minimum": 1,
+          "type": "integer"
         }
       },
-      "required" : [ "FixedRate", "Host", "HTTPMethod", "Priority", "ReservoirSize", "ResourceARN", "ServiceName", "ServiceType", "URLPath" ]
+      "required": [
+        "FixedRate",
+        "Host",
+        "HTTPMethod",
+        "Priority",
+        "ReservoirSize",
+        "ResourceARN",
+        "ServiceName",
+        "ServiceType",
+        "URLPath"
+      ],
+      "type": "object"
     },
-    "SamplingRuleRecord" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "CreatedAt" : {
-          "description" : "When the rule was created, in Unix time seconds.",
-          "type" : "string"
+    "SamplingRuleRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "CreatedAt": {
+          "type": "string"
         },
-        "ModifiedAt" : {
-          "description" : "When the rule was modified, in Unix time seconds.",
-          "type" : "string"
+        "ModifiedAt": {
+          "type": "string"
         },
-        "SamplingRule" : {
-          "$ref" : "#/definitions/SamplingRule"
+        "SamplingRule": {
+          "$ref": "#/definitions/SamplingRule"
         }
-      }
+      },
+      "type": "object"
     },
-    "SamplingRuleUpdate" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Attributes" : {
-          "$comment" : "String to string map",
-          "description" : "Matches attributes derived from the request.",
-          "type" : "object",
-          "patternProperties" : {
-            ".{1,}" : {
-              "type" : "string"
+    "SamplingRuleUpdate": {
+      "additionalProperties": false,
+      "properties": {
+        "Attributes": {
+          "additionalProperties": false,
+          "patternProperties": {
+            ".{1,}": {
+              "type": "string"
             }
           },
-          "additionalProperties" : false
+          "type": "object"
         },
-        "FixedRate" : {
-          "description" : "The percentage of matching requests to instrument, after the reservoir is exhausted.",
-          "type" : "number",
-          "minimum" : 0,
-          "maximum" : 1
+        "FixedRate": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
         },
-        "Host" : {
-          "description" : "Matches the hostname from a request URL.",
-          "type" : "string",
-          "maxLength" : 64
+        "HTTPMethod": {
+          "maxLength": 10,
+          "type": "string"
         },
-        "HTTPMethod" : {
-          "description" : "Matches the HTTP method from a request URL.",
-          "type" : "string",
-          "maxLength" : 10
+        "Host": {
+          "maxLength": 64,
+          "type": "string"
         },
-        "Priority" : {
-          "description" : "The priority of the sampling rule.",
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 9999
+        "Priority": {
+          "maximum": 9999,
+          "minimum": 1,
+          "type": "integer"
         },
-        "ReservoirSize" : {
-          "description" : "A fixed number of matching requests to instrument per second, prior to applying the fixed rate. The reservoir is not used directly by services, but applies to all services using the rule collectively.",
-          "type" : "integer",
-          "minimum" : 0
+        "ReservoirSize": {
+          "minimum": 0,
+          "type": "integer"
         },
-        "ResourceARN" : {
-          "description" : "Matches the ARN of the AWS resource on which the service runs.",
-          "type" : "string",
-          "maxLength" : 500
+        "ResourceARN": {
+          "maxLength": 500,
+          "type": "string"
         },
-        "RuleARN" : {
-          "$ref" : "#/definitions/RuleARN"
+        "RuleARN": {
+          "$ref": "#/definitions/RuleARN"
         },
-        "RuleName" : {
-          "$ref" : "#/definitions/RuleName"
+        "RuleName": {
+          "$ref": "#/definitions/RuleName"
         },
-        "ServiceName" : {
-          "description" : "Matches the name that the service uses to identify itself in segments.",
-          "type" : "string",
-          "maxLength" : 64
+        "SamplingRateBoost": {
+          "$ref": "#/definitions/SamplingRateBoost"
         },
-        "ServiceType" : {
-          "description" : "Matches the origin that the service uses to identify its type in segments.",
-          "type" : "string",
-          "maxLength" : 64
+        "ServiceName": {
+          "maxLength": 64,
+          "type": "string"
         },
-        "URLPath" : {
-          "description" : "Matches the path from a request URL.",
-          "type" : "string",
-          "maxLength" : 128
+        "ServiceType": {
+          "maxLength": 64,
+          "type": "string"
         },
-        "SamplingRateBoost" : {
-          "$ref" : "#/definitions/SamplingRateBoost"
-        }
-      }
-    },
-    "SamplingRateBoost" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "MaxRate" : {
-          "description" : "The maximum sampling rate X-Ray will apply when it detects anomalies. X-Ray determines the appropriate rate between your baseline and the maximum, depending on anomaly activity.",
-          "type" : "number",
-          "minimum" : 0,
-          "maximum" : 1
-        },
-        "CooldownWindowMinutes" : {
-          "description" : "Time window (in minutes) in which only one sampling rate boost can be triggered. After a boost occurs, no further boosts are allowed until the next window.",
-          "type" : "integer",
-          "minimum" : 1
+        "URLPath": {
+          "maxLength": 128,
+          "type": "string"
         }
       },
-      "required" : [ "MaxRate", "CooldownWindowMinutes" ]
+      "type": "object"
     },
-    "RuleName" : {
-      "description" : "The ARN of the sampling rule. Specify a rule by either name or ARN, but not both.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 32
-    },
-    "RuleARN" : {
-      "description" : "The ARN of the sampling rule. Specify a rule by either name or ARN, but not both.",
-      "type" : "string"
-    },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag."
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag."
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "Tags" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "xray:TagResource", "xray:UntagResource", "xray:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "xray:CreateSamplingRule", "xray:TagResource", "xray:ListTagsForResource" ]
+  "deprecatedProperties": [
+    "/properties/RuleName",
+    "/properties/SamplingRuleRecord",
+    "/properties/SamplingRuleUpdate"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "xray:CreateSamplingRule",
+        "xray:TagResource",
+        "xray:ListTagsForResource"
+      ]
     },
-    "read" : {
-      "permissions" : [ "xray:GetSamplingRules", "xray:ListTagsForResource" ]
+    "delete": {
+      "permissions": [
+        "xray:DeleteSamplingRule"
+      ]
     },
-    "update" : {
-      "permissions" : [ "xray:UpdateSamplingRule", "xray:TagResource", "xray:UntagResource", "xray:ListTagsForResource" ]
+    "list": {
+      "permissions": [
+        "xray:GetSamplingRules",
+        "xray:ListTagsForResource"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "xray:DeleteSamplingRule" ]
+    "read": {
+      "permissions": [
+        "xray:GetSamplingRules",
+        "xray:ListTagsForResource"
+      ]
     },
-    "list" : {
-      "permissions" : [ "xray:GetSamplingRules", "xray:ListTagsForResource" ]
+    "update": {
+      "permissions": [
+        "xray:UpdateSamplingRule",
+        "xray:TagResource",
+        "xray:UntagResource",
+        "xray:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "primaryIdentifier" : [ "/properties/RuleARN" ],
-  "createOnlyProperties" : [ "/properties/SamplingRule/Version" ],
-  "readOnlyProperties" : [ "/properties/RuleARN" ],
-  "deprecatedProperties" : [ "/properties/RuleName", "/properties/SamplingRuleRecord", "/properties/SamplingRuleUpdate" ]
+  "primaryIdentifier": [
+    "/properties/RuleARN"
+  ],
+  "properties": {
+    "RuleARN": {
+      "$ref": "#/definitions/RuleARN"
+    },
+    "RuleName": {
+      "$ref": "#/definitions/RuleName"
+    },
+    "SamplingRule": {
+      "$ref": "#/definitions/SamplingRule"
+    },
+    "SamplingRuleRecord": {
+      "$ref": "#/definitions/SamplingRuleRecord"
+    },
+    "SamplingRuleUpdate": {
+      "$ref": "#/definitions/SamplingRuleUpdate"
+    },
+    "Tags": {
+      "$ref": "#/definitions/Tags"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/RuleARN"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "xray:TagResource",
+      "xray:UntagResource",
+      "xray:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::XRay::SamplingRule"
 }

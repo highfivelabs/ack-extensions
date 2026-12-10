@@ -48,32 +48,21 @@ spec:
           spec:
             properties:
               deletionProtectionEnabled:
-                description: When set to true the RCS agent can't be deleted. By default
-                  this is false.
                 type: boolean
               optOutListName:
-                description: The name of the opt-out list associated with the RCS
-                  agent.
                 maxLength: 64
                 minLength: 1
                 type: string
               selfManagedOptOutsEnabled:
-                description: When set to true you're responsible for responding to
-                  HELP and STOP requests, and for tracking and honoring opt-out requests.
-                  By default this is false.
                 type: boolean
               tags:
-                description: An array of key-value pairs to apply to the RCS agent.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag.
                       maxLength: 256
                       type: string
                   required:
@@ -83,47 +72,28 @@ spec:
                 maxItems: 200
                 type: array
               twoWayChannelArn:
-                description: The Amazon Resource Name (ARN) of the two way channel
-                  where inbound messages are delivered.
                 maxLength: 2048
                 minLength: 20
                 type: string
               twoWayChannelRole:
-                description: The Amazon Resource Name (ARN) of an IAM role for the
-                  service to assume in order to post inbound messages to the two way
-                  channel.
                 maxLength: 2048
                 minLength: 20
                 type: string
               twoWayEnabled:
-                description: When set to true two-way messaging is enabled for the
-                  RCS agent.
                 type: boolean
               twoWayMediaS3BucketName:
-                description: The name of the Amazon S3 bucket where inbound RCS media
-                  objects are written.
                 maxLength: 63
                 minLength: 3
                 type: string
               twoWayMediaS3KeyPrefix:
-                description: The key prefix used for inbound RCS media objects in
-                  the Amazon S3 bucket.
                 maxLength: 1024
                 minLength: 1
                 type: string
               twoWayMediaS3Role:
-                description: The Amazon Resource Name (ARN) of the IAM role used to
-                  write inbound RCS media files to the Amazon S3 bucket. The role
-                  must have s3:PutObject permission on the bucket and a trust policy
-                  allowing sms-voice.amazonaws.com to assume it.
                 maxLength: 2048
                 minLength: 20
                 type: string
               twoWayRcsEventsEnabled:
-                description: The list of RCS event types enabled for two-way messaging.
-                  An empty list disables all event types. The special value ALL enables
-                  all current and future event types and must be the only element
-                  if used. Requires TwoWayEnabled to be true.
                 items:
                   maxLength: 50
                   minLength: 1
@@ -200,48 +170,22 @@ spec:
                   type: object
                 type: array
               createdTimestamp:
-                description: The time when the RCS agent was created.
                 type: string
               poolId:
-                description: The unique identifier of the pool associated with the
-                  RCS agent. This is populated only while the agent is associated
-                  with a pool, which is done through the pool APIs rather than through
-                  this resource.
                 type: string
               rcsAgentArn:
-                description: The Amazon Resource Name (ARN) of the RCS agent.
                 type: string
               rcsAgentId:
-                description: The unique identifier for the RCS agent, in the format
-                  rcs- followed by a hexadecimal string.
                 type: string
               status:
-                description: The current status of the RCS agent. CREATED means the
-                  agent exists but no registration has been submitted. PENDING means
-                  a registration is awaiting processing. TESTING means the testing
-                  registration is approved and the agent can message registered test
-                  devices. PARTIAL means at least one country launch is active. ACTIVE
-                  means all submitted country launches are active. DELETED means the
-                  agent has been deleted.
                 type: string
               testingAgent:
-                description: Information about the testing agent (RCS for Business
-                  ID) associated with the RCS agent. A testing agent is created by
-                  submitting a testing registration, and allows sending to registered
-                  test devices without carrier approval.
                 properties:
                   registrationId:
-                    description: The unique identifier of the testing registration
-                      that created the testing agent.
                     type: string
                   testingAgentId:
-                    description: The identifier of the testing agent assigned by the
-                      RCS infrastructure provider.
                     type: string
                   testingAgentStatus:
-                    description: The status of the testing agent. Named distinctly
-                      from the resource-level Status property, which has its own larger
-                      set of values.
                     type: string
                 type: object
             type: object

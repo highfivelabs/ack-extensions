@@ -1,210 +1,263 @@
 {
-  "typeName" : "AWS::ServiceCatalog::CloudFormationProvisionedProduct",
-  "description" : "Resource Type definition for AWS::ServiceCatalog::CloudFormationProvisionedProduct",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "servicecatalog:TagResource", "servicecatalog:UntagResource", "servicecatalog:ListTagsForResource" ]
-  },
-  "documentationUrl" : "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-servicecatalog-cloudformationprovisionedproduct.html",
-  "definitions" : {
-    "ProvisioningPreferences" : {
-      "type" : "object",
-      "properties" : {
-        "StackSetAccounts" : {
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "type" : "string",
-            "pattern" : "^[0-9]{12}$"
-          }
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/NotificationArns",
+    "/properties/ProvisionedProductName"
+  ],
+  "definitions": {
+    "OutputType": {
+      "type": "string"
+    },
+    "ProvisioningParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "string"
         },
-        "StackSetFailureToleranceCount" : {
-          "type" : "integer",
-          "minimum" : 0
-        },
-        "StackSetFailureTolerancePercentage" : {
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 100
-        },
-        "StackSetMaxConcurrencyCount" : {
-          "type" : "integer",
-          "minimum" : 1
-        },
-        "StackSetMaxConcurrencyPercentage" : {
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 100
-        },
-        "StackSetOperationType" : {
-          "type" : "string",
-          "enum" : [ "CREATE", "UPDATE", "DELETE" ]
-        },
-        "StackSetRegions" : {
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "type" : "string",
-            "pattern" : "^[a-z]{2}-([a-z]+-)+[1-9]"
-          }
+        "Value": {
+          "maxLength": 4096,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "ProvisioningParameter" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 1000
+    "ProvisioningPreferences": {
+      "additionalProperties": false,
+      "properties": {
+        "StackSetAccounts": {
+          "items": {
+            "pattern": "^[0-9]{12}$",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 4096
+        "StackSetFailureToleranceCount": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "StackSetFailureTolerancePercentage": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "StackSetMaxConcurrencyCount": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "StackSetMaxConcurrencyPercentage": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "StackSetOperationType": {
+          "enum": [
+            "CREATE",
+            "UPDATE",
+            "DELETE"
+          ],
+          "type": "string"
+        },
+        "StackSetRegions": {
+          "items": {
+            "pattern": "^[a-z]{2}-([a-z]+-)+[1-9]",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Key", "Value" ]
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 256,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Key", "Value" ]
-    },
-    "OutputType" : {
-      "type" : "string"
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "AcceptLanguage" : {
-      "type" : "string",
-      "enum" : [ "en", "jp", "zh" ]
+  "documentationUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-servicecatalog-cloudformationprovisionedproduct.html",
+  "handlers": {
+    "create": {
+      "permissions": [
+        "servicecatalog:provisionProduct",
+        "servicecatalog:TagResource",
+        "servicecatalog:describeProvisionedProduct",
+        "servicecatalog:describeRecord",
+        "cloudformation:CreateStack"
+      ],
+      "timeoutInMinutes": 720
     },
-    "NotificationArns" : {
-      "type" : "array",
-      "uniqueItems" : true,
-      "items" : {
-        "type" : "string",
-        "pattern" : "^arn:aws[a-z\\-]*:sns:[a-z0-9\\-]+:[0-9]{12}:[a-zA-Z0-9\\-_]+$"
-      },
-      "maxItems" : 5
+    "delete": {
+      "permissions": [
+        "servicecatalog:terminateProvisionedProduct",
+        "servicecatalog:describeRecord",
+        "cloudformation:DeleteStack"
+      ]
     },
-    "PathId" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 100
+    "list": {
+      "permissions": [
+        "servicecatalog:ScanProvisionedProducts"
+      ]
     },
-    "PathName" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 100
+    "read": {
+      "permissions": [
+        "servicecatalog:describeProvisionedProduct",
+        "servicecatalog:describeRecord",
+        "servicecatalog:DescribeProduct",
+        "servicecatalog:ListTagsForResource",
+        "cloudformation:ListStacks",
+        "cloudformation:DescribeStacks"
+      ]
     },
-    "ProductId" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 100
-    },
-    "ProductName" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128
-    },
-    "ProvisionedProductName" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128
-    },
-    "ProvisioningArtifactId" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 100
-    },
-    "ProvisioningArtifactName" : {
-      "type" : "string"
-    },
-    "ProvisioningParameters" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ProvisioningParameter"
-      }
-    },
-    "ProvisioningPreferences" : {
-      "$ref" : "#/definitions/ProvisioningPreferences"
-    },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "ProvisionedProductId" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 50
-    },
-    "RecordId" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 50
-    },
-    "CloudformationStackArn" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256
-    },
-    "Outputs" : {
-      "description" : "List of key-value pair outputs.",
-      "type" : "object",
-      "patternProperties" : {
-        "^[A-Za-z0-9]{1,64}$" : {
-          "$ref" : "#/definitions/OutputType"
-        }
-      },
-      "additionalProperties" : false,
-      "maxProperties" : 100
+    "update": {
+      "permissions": [
+        "servicecatalog:updateProvisionedProduct",
+        "servicecatalog:TagResource",
+        "servicecatalog:UntagResource",
+        "servicecatalog:describeProvisionedProduct",
+        "servicecatalog:describeRecord",
+        "servicecatalog:DescribeProduct",
+        "cloudformation:UpdateStack"
+      ],
+      "timeoutInMinutes": 720
     }
   },
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/RecordId", "/properties/CloudformationStackArn", "/properties/Outputs", "/properties/ProvisionedProductId" ],
-  "createOnlyProperties" : [ "/properties/NotificationArns", "/properties/ProvisionedProductName" ],
-  "primaryIdentifier" : [ "/properties/ProvisionedProductId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "servicecatalog:provisionProduct", "servicecatalog:TagResource", "servicecatalog:describeProvisionedProduct", "servicecatalog:describeRecord", "cloudformation:CreateStack" ],
-      "timeoutInMinutes" : 720
+  "primaryIdentifier": [
+    "/properties/ProvisionedProductId"
+  ],
+  "properties": {
+    "AcceptLanguage": {
+      "enum": [
+        "en",
+        "jp",
+        "zh"
+      ],
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "servicecatalog:describeProvisionedProduct", "servicecatalog:describeRecord", "servicecatalog:DescribeProduct", "servicecatalog:ListTagsForResource", "cloudformation:ListStacks", "cloudformation:DescribeStacks" ]
+    "CloudformationStackArn": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "servicecatalog:updateProvisionedProduct", "servicecatalog:TagResource", "servicecatalog:UntagResource", "servicecatalog:describeProvisionedProduct", "servicecatalog:describeRecord", "servicecatalog:DescribeProduct", "cloudformation:UpdateStack" ],
-      "timeoutInMinutes" : 720
+    "NotificationArns": {
+      "items": {
+        "pattern": "^arn:aws[a-z\\-]*:sns:[a-z0-9\\-]+:[0-9]{12}:[a-zA-Z0-9\\-_]+$",
+        "type": "string"
+      },
+      "maxItems": 5,
+      "type": "array",
+      "uniqueItems": true
     },
-    "delete" : {
-      "permissions" : [ "servicecatalog:terminateProvisionedProduct", "servicecatalog:describeRecord", "cloudformation:DeleteStack" ]
+    "Outputs": {
+      "additionalProperties": false,
+      "maxProperties": 100,
+      "patternProperties": {
+        "^[A-Za-z0-9]{1,64}$": {
+          "$ref": "#/definitions/OutputType"
+        }
+      },
+      "type": "object"
     },
-    "list" : {
-      "permissions" : [ "servicecatalog:ScanProvisionedProducts" ]
+    "PathId": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "PathName": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ProductId": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ProductName": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ProvisionedProductId": {
+      "maxLength": 50,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ProvisionedProductName": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ProvisioningArtifactId": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ProvisioningArtifactName": {
+      "type": "string"
+    },
+    "ProvisioningParameters": {
+      "items": {
+        "$ref": "#/definitions/ProvisioningParameter"
+      },
+      "type": "array"
+    },
+    "ProvisioningPreferences": {
+      "$ref": "#/definitions/ProvisioningPreferences"
+    },
+    "RecordId": {
+      "maxLength": 50,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/RecordId",
+    "/properties/CloudformationStackArn",
+    "/properties/Outputs",
+    "/properties/ProvisionedProductId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "servicecatalog:TagResource",
+      "servicecatalog:UntagResource",
+      "servicecatalog:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::ServiceCatalog::CloudFormationProvisionedProduct"
 }

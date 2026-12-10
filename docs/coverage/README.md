@@ -163,7 +163,7 @@ hack/coverage/run.sh -terraform-pin <krm-packages commit>   # reads $CATALOG_DIR
 
 ## Pinned sources
 
-**CloudFormation resource schemas.** `https://schema.cloudformation.us-east-1.amazonaws.com/CloudformationSchema.zip` (region us-east-1), fetched 2026-11-11 (`Last-Modified: Wed, 11 Nov 2026 08:29:08 GMT`), 3,328,898 bytes, sha256 `f3b504c11e5941f8608d46b419a68f7044fdad1e8977b25bd6ee80c49532367e`. AWS rebuilds the file at that URL every hour, so it cannot reproduce an old pin; the pinned copy is committed as [`inputs/CloudformationSchema.zip`](inputs/CloudformationSchema.zip) and the generator refuses a copy whose checksum differs from this one.
+**CloudFormation resource schemas.** `https://schema.cloudformation.us-east-1.amazonaws.com/CloudformationSchema.zip` (region us-east-1), fetched 2026-11-11 (`Last-Modified: Wed, 11 Nov 2026 08:29:08 GMT`), 2,381,485 bytes, sha256 `b5551bee08a85f3688800b18fbdbb995ef09231af5f371a4fc9ac21d81d5b55d`. AWS rebuilds the file at that URL every hour, so it cannot reproduce an old pin; the pinned copy, with its description and title text removed, is committed as [`inputs/CloudformationSchema.zip`](inputs/CloudformationSchema.zip) and the generator refuses a copy whose checksum differs from this one.
 
 **ACK controllers.** aws-controllers-k8s, resolved 2026-11-11: the latest GitHub release of every `*-controller` repository that has one and has CRDs. Source: `https://raw.githubusercontent.com/aws-controllers-k8s/<repo>/<commit>/helm/crds/<file>`; the commit is the release tag resolved at the time (tags can move; commits cannot). The same table, with each CRD's path, is [sources.yaml](sources.yaml).
 

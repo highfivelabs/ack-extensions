@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               description:
-                description: A custom description for the parallel data resource.
                 maxLength: 256
                 type: string
                 x-kubernetes-validations:
@@ -57,16 +56,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               encryptionKey:
-                description: The encryption key used to encrypt this object.
                 properties:
                   id:
-                    description: The Amazon Resource Name (ARN) of the encryption
-                      key.
                     maxLength: 400
                     minLength: 1
                     type: string
                   type:
-                    description: The type of encryption key.
                     enum:
                     - KMS
                     type: string
@@ -79,8 +74,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: A custom name for the parallel data resource. Must be
-                  unique in the account and region.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -89,19 +82,14 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               parallelDataConfig:
-                description: Specifies the format and S3 location of the parallel
-                  data input file.
                 properties:
                   format:
-                    description: The format of the parallel data input file.
                     enum:
                     - TSV
                     - CSV
                     - TMX
                     type: string
                   s3Uri:
-                    description: The URI of the Amazon S3 folder that contains the
-                      parallel data input file.
                     maxLength: 1024
                     type: string
                 required:
@@ -109,7 +97,6 @@ spec:
                 - s3Uri
                 type: object
               tags:
-                description: Tags associated with the parallel data resource.
                 items:
                   properties:
                     key:
@@ -157,7 +144,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the parallel data resource.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -211,35 +197,22 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time at which the parallel data resource was created.
                 type: string
               failedRecordCount:
-                description: The number of records unsuccessfully imported.
                 type: integer
               importedDataSize:
-                description: The number of UTF-8 characters imported from the parallel
-                  data input file.
                 type: integer
               importedRecordCount:
-                description: The number of records successfully imported.
                 type: integer
               lastUpdatedAt:
-                description: The time at which the parallel data resource was last
-                  updated.
                 type: string
               skippedRecordCount:
-                description: The number of items skipped during import.
                 type: integer
               sourceLanguageCode:
-                description: The source language of the translations in the parallel
-                  data file.
                 type: string
               status:
-                description: The status of the parallel data resource.
                 type: string
               targetLanguageCodes:
-                description: The language codes for the target languages available
-                  in the parallel data file.
                 items:
                   type: string
                 type: array

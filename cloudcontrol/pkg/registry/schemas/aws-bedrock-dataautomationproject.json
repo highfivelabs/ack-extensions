@@ -1,770 +1,955 @@
 {
-  "typeName" : "AWS::Bedrock::DataAutomationProject",
-  "description" : "Definition of AWS::Bedrock::DataAutomationProject Resource Type",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "description" : "Definition of the key/value pair for a tag",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "Key for the tag",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^[a-zA-Z0-9\\s._:/=+@-]*$"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ProjectName",
+    "/properties/ProjectType"
+  ],
+  "definitions": {
+    "AudioExtractionCategory": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "Value for the tag",
-          "minLength" : 0,
-          "maxLength" : 256,
-          "pattern" : "^[a-zA-Z0-9\\s._:/=+@-]*$"
+        "TypeConfiguration": {
+          "$ref": "#/definitions/AudioExtractionCategoryTypeConfiguration"
+        },
+        "Types": {
+          "items": {
+            "$ref": "#/definitions/AudioExtractionCategoryType"
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "State"
+      ],
+      "type": "object"
     },
-    "AudioExtractionCategory" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
-        },
-        "Types" : {
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/AudioExtractionCategoryType"
-          }
-        },
-        "TypeConfiguration" : {
-          "$ref" : "#/definitions/AudioExtractionCategoryTypeConfiguration"
+    "AudioExtractionCategoryType": {
+      "enum": [
+        "AUDIO_CONTENT_MODERATION",
+        "TRANSCRIPT",
+        "TOPIC_CONTENT_MODERATION"
+      ],
+      "type": "string"
+    },
+    "AudioExtractionCategoryTypeConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Transcript": {
+          "$ref": "#/definitions/TranscriptConfiguration"
         }
       },
-      "required" : [ "State" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "AudioExtractionCategoryTypeConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Transcript" : {
-          "$ref" : "#/definitions/TranscriptConfiguration"
+    "AudioGenerativeOutputLanguage": {
+      "enum": [
+        "DEFAULT",
+        "EN"
+      ],
+      "type": "string"
+    },
+    "AudioLanguageConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "GenerativeOutputLanguage": {
+          "$ref": "#/definitions/AudioGenerativeOutputLanguage"
+        },
+        "IdentifyMultipleLanguages": {
+          "type": "boolean"
+        },
+        "InputLanguages": {
+          "items": {
+            "$ref": "#/definitions/Language"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TranscriptConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "SpeakerLabeling" : {
-          "$ref" : "#/definitions/SpeakerLabelingConfiguration"
+    "AudioOverrideConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "LanguageConfiguration": {
+          "$ref": "#/definitions/AudioLanguageConfiguration"
         },
-        "ChannelLabeling" : {
-          "$ref" : "#/definitions/ChannelLabelingConfiguration"
+        "ModalityProcessing": {
+          "$ref": "#/definitions/ModalityProcessingConfiguration"
+        },
+        "SensitiveDataConfiguration": {
+          "$ref": "#/definitions/SensitiveDataConfiguration"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SpeakerLabelingConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
+    "AudioStandardExtraction": {
+      "additionalProperties": false,
+      "properties": {
+        "Category": {
+          "$ref": "#/definitions/AudioExtractionCategory"
         }
       },
-      "required" : [ "State" ],
-      "additionalProperties" : false
+      "required": [
+        "Category"
+      ],
+      "type": "object"
     },
-    "ChannelLabelingConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
+    "AudioStandardGenerativeField": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
+        },
+        "Types": {
+          "items": {
+            "$ref": "#/definitions/AudioStandardGenerativeFieldType"
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
-      "required" : [ "State" ],
-      "additionalProperties" : false
+      "required": [
+        "State"
+      ],
+      "type": "object"
     },
-    "AudioExtractionCategoryType" : {
-      "type" : "string",
-      "enum" : [ "AUDIO_CONTENT_MODERATION", "TRANSCRIPT", "TOPIC_CONTENT_MODERATION" ]
+    "AudioStandardGenerativeFieldType": {
+      "enum": [
+        "AUDIO_SUMMARY",
+        "IAB",
+        "TOPIC_SUMMARY"
+      ],
+      "type": "string"
     },
-    "AudioStandardExtraction" : {
-      "type" : "object",
-      "properties" : {
-        "Category" : {
-          "$ref" : "#/definitions/AudioExtractionCategory"
+    "AudioStandardOutputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Extraction": {
+          "$ref": "#/definitions/AudioStandardExtraction"
+        },
+        "GenerativeField": {
+          "$ref": "#/definitions/AudioStandardGenerativeField"
         }
       },
-      "required" : [ "Category" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "AudioStandardGenerativeField" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
+    "BlueprintItem": {
+      "additionalProperties": false,
+      "properties": {
+        "BlueprintArn": {
+          "maxLength": 128,
+          "pattern": "^arn:aws(|-cn|-us-gov|-iso|-iso-[a-z]):bedrock:[a-zA-Z0-9-]*:(aws|[0-9]{12}):blueprint/(bedrock-data-automation-public-[a-zA-Z0-9-_]{1,30}|[a-zA-Z0-9-]{12,36})$",
+          "type": "string"
         },
-        "Types" : {
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/AudioStandardGenerativeFieldType"
-          }
+        "BlueprintStage": {
+          "$ref": "#/definitions/BlueprintStage"
+        },
+        "BlueprintVersion": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[0-9]*$",
+          "type": "string"
         }
       },
-      "required" : [ "State" ],
-      "additionalProperties" : false
+      "required": [
+        "BlueprintArn"
+      ],
+      "type": "object"
     },
-    "AudioStandardGenerativeFieldType" : {
-      "type" : "string",
-      "enum" : [ "AUDIO_SUMMARY", "IAB", "TOPIC_SUMMARY" ]
+    "BlueprintStage": {
+      "enum": [
+        "DEVELOPMENT",
+        "LIVE"
+      ],
+      "type": "string"
     },
-    "AudioStandardOutputConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Extraction" : {
-          "$ref" : "#/definitions/AudioStandardExtraction"
-        },
-        "GenerativeField" : {
-          "$ref" : "#/definitions/AudioStandardGenerativeField"
+    "ChannelLabelingConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "State"
+      ],
+      "type": "object"
     },
-    "BlueprintItem" : {
-      "type" : "object",
-      "properties" : {
-        "BlueprintArn" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "pattern" : "^arn:aws(|-cn|-us-gov|-iso|-iso-[a-z]):bedrock:[a-zA-Z0-9-]*:(aws|[0-9]{12}):blueprint/(bedrock-data-automation-public-[a-zA-Z0-9-_]{1,30}|[a-zA-Z0-9-]{12,36})$",
-          "description" : "ARN of a Blueprint"
-        },
-        "BlueprintVersion" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1,
-          "pattern" : "^[0-9]*$",
-          "description" : "Blueprint Version"
-        },
-        "BlueprintStage" : {
-          "$ref" : "#/definitions/BlueprintStage"
+    "CustomOutputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Blueprints": {
+          "items": {
+            "$ref": "#/definitions/BlueprintItem"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "BlueprintArn" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "BlueprintStage" : {
-      "type" : "string",
-      "description" : "Stage of the Blueprint",
-      "enum" : [ "DEVELOPMENT", "LIVE" ]
+    "DataAutomationProjectStage": {
+      "enum": [
+        "DEVELOPMENT",
+        "LIVE"
+      ],
+      "type": "string"
     },
-    "CustomOutputConfiguration" : {
-      "type" : "object",
-      "description" : "Custom output configuration",
-      "properties" : {
-        "Blueprints" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/BlueprintItem"
-          }
+    "DataAutomationProjectStatus": {
+      "enum": [
+        "COMPLETED",
+        "IN_PROGRESS",
+        "FAILED"
+      ],
+      "type": "string"
+    },
+    "DesiredModality": {
+      "enum": [
+        "DOCUMENT",
+        "IMAGE",
+        "VIDEO",
+        "AUDIO"
+      ],
+      "type": "string"
+    },
+    "DocumentBoundingBox": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "State"
+      ],
+      "type": "object"
     },
-    "DataAutomationProjectStage" : {
-      "type" : "string",
-      "description" : "Stage of the Project",
-      "enum" : [ "DEVELOPMENT", "LIVE" ]
-    },
-    "DataAutomationProjectStatus" : {
-      "type" : "string",
-      "enum" : [ "COMPLETED", "IN_PROGRESS", "FAILED" ]
-    },
-    "DocumentBoundingBox" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
+    "DocumentExtractionGranularity": {
+      "additionalProperties": false,
+      "properties": {
+        "Types": {
+          "items": {
+            "$ref": "#/definitions/DocumentExtractionGranularityType"
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
-      "required" : [ "State" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DocumentExtractionGranularity" : {
-      "type" : "object",
-      "properties" : {
-        "Types" : {
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/DocumentExtractionGranularityType"
-          }
+    "DocumentExtractionGranularityType": {
+      "enum": [
+        "DOCUMENT",
+        "PAGE",
+        "ELEMENT",
+        "WORD",
+        "LINE"
+      ],
+      "type": "string"
+    },
+    "DocumentOutputAdditionalFileFormat": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "State"
+      ],
+      "type": "object"
     },
-    "DocumentExtractionGranularityType" : {
-      "type" : "string",
-      "enum" : [ "DOCUMENT", "PAGE", "ELEMENT", "WORD", "LINE" ]
-    },
-    "DocumentOutputAdditionalFileFormat" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
+    "DocumentOutputFormat": {
+      "additionalProperties": false,
+      "properties": {
+        "AdditionalFileFormat": {
+          "$ref": "#/definitions/DocumentOutputAdditionalFileFormat"
+        },
+        "TextFormat": {
+          "$ref": "#/definitions/DocumentOutputTextFormat"
         }
       },
-      "required" : [ "State" ],
-      "additionalProperties" : false
+      "required": [
+        "AdditionalFileFormat",
+        "TextFormat"
+      ],
+      "type": "object"
     },
-    "DocumentOutputFormat" : {
-      "type" : "object",
-      "properties" : {
-        "TextFormat" : {
-          "$ref" : "#/definitions/DocumentOutputTextFormat"
-        },
-        "AdditionalFileFormat" : {
-          "$ref" : "#/definitions/DocumentOutputAdditionalFileFormat"
+    "DocumentOutputTextFormat": {
+      "additionalProperties": false,
+      "properties": {
+        "Types": {
+          "items": {
+            "$ref": "#/definitions/DocumentOutputTextFormatType"
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
-      "required" : [ "AdditionalFileFormat", "TextFormat" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DocumentOutputTextFormat" : {
-      "type" : "object",
-      "properties" : {
-        "Types" : {
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/DocumentOutputTextFormatType"
-          }
+    "DocumentOutputTextFormatType": {
+      "enum": [
+        "PLAIN_TEXT",
+        "MARKDOWN",
+        "HTML",
+        "CSV"
+      ],
+      "type": "string"
+    },
+    "DocumentOverrideConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ModalityProcessing": {
+          "$ref": "#/definitions/ModalityProcessingConfiguration"
+        },
+        "SensitiveDataConfiguration": {
+          "$ref": "#/definitions/SensitiveDataConfiguration"
+        },
+        "Splitter": {
+          "$ref": "#/definitions/SplitterConfiguration"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DocumentOutputTextFormatType" : {
-      "type" : "string",
-      "enum" : [ "PLAIN_TEXT", "MARKDOWN", "HTML", "CSV" ]
-    },
-    "DocumentOverrideConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Splitter" : {
-          "$ref" : "#/definitions/SplitterConfiguration"
+    "DocumentStandardExtraction": {
+      "additionalProperties": false,
+      "properties": {
+        "BoundingBox": {
+          "$ref": "#/definitions/DocumentBoundingBox"
         },
-        "ModalityProcessing" : {
-          "$ref" : "#/definitions/ModalityProcessingConfiguration"
-        },
-        "SensitiveDataConfiguration" : {
-          "$ref" : "#/definitions/SensitiveDataConfiguration"
+        "Granularity": {
+          "$ref": "#/definitions/DocumentExtractionGranularity"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "BoundingBox",
+        "Granularity"
+      ],
+      "type": "object"
     },
-    "AudioOverrideConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "ModalityProcessing" : {
-          "$ref" : "#/definitions/ModalityProcessingConfiguration"
-        },
-        "LanguageConfiguration" : {
-          "$ref" : "#/definitions/AudioLanguageConfiguration"
-        },
-        "SensitiveDataConfiguration" : {
-          "$ref" : "#/definitions/SensitiveDataConfiguration"
+    "DocumentStandardGenerativeField": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "State"
+      ],
+      "type": "object"
     },
-    "VideoOverrideConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "ModalityProcessing" : {
-          "$ref" : "#/definitions/ModalityProcessingConfiguration"
+    "DocumentStandardOutputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Extraction": {
+          "$ref": "#/definitions/DocumentStandardExtraction"
         },
-        "SensitiveDataConfiguration" : {
-          "$ref" : "#/definitions/SensitiveDataConfiguration"
+        "GenerativeField": {
+          "$ref": "#/definitions/DocumentStandardGenerativeField"
+        },
+        "OutputFormat": {
+          "$ref": "#/definitions/DocumentOutputFormat"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ImageOverrideConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "ModalityProcessing" : {
-          "$ref" : "#/definitions/ModalityProcessingConfiguration"
-        },
-        "SensitiveDataConfiguration" : {
-          "$ref" : "#/definitions/SensitiveDataConfiguration"
+    "ImageBoundingBox": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "State"
+      ],
+      "type": "object"
     },
-    "DocumentStandardExtraction" : {
-      "type" : "object",
-      "properties" : {
-        "Granularity" : {
-          "$ref" : "#/definitions/DocumentExtractionGranularity"
+    "ImageExtractionCategory": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
         },
-        "BoundingBox" : {
-          "$ref" : "#/definitions/DocumentBoundingBox"
+        "Types": {
+          "items": {
+            "$ref": "#/definitions/ImageExtractionCategoryType"
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
-      "required" : [ "BoundingBox", "Granularity" ],
-      "additionalProperties" : false
+      "required": [
+        "State"
+      ],
+      "type": "object"
     },
-    "DocumentStandardGenerativeField" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
+    "ImageExtractionCategoryType": {
+      "enum": [
+        "CONTENT_MODERATION",
+        "TEXT_DETECTION",
+        "LOGOS"
+      ],
+      "type": "string"
+    },
+    "ImageOverrideConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ModalityProcessing": {
+          "$ref": "#/definitions/ModalityProcessingConfiguration"
+        },
+        "SensitiveDataConfiguration": {
+          "$ref": "#/definitions/SensitiveDataConfiguration"
         }
       },
-      "required" : [ "State" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DocumentStandardOutputConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Extraction" : {
-          "$ref" : "#/definitions/DocumentStandardExtraction"
+    "ImageStandardExtraction": {
+      "additionalProperties": false,
+      "properties": {
+        "BoundingBox": {
+          "$ref": "#/definitions/ImageBoundingBox"
         },
-        "GenerativeField" : {
-          "$ref" : "#/definitions/DocumentStandardGenerativeField"
-        },
-        "OutputFormat" : {
-          "$ref" : "#/definitions/DocumentOutputFormat"
+        "Category": {
+          "$ref": "#/definitions/ImageExtractionCategory"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "BoundingBox",
+        "Category"
+      ],
+      "type": "object"
     },
-    "ImageBoundingBox" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
+    "ImageStandardGenerativeField": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
+        },
+        "Types": {
+          "items": {
+            "$ref": "#/definitions/ImageStandardGenerativeFieldType"
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
-      "required" : [ "State" ],
-      "additionalProperties" : false
+      "required": [
+        "State"
+      ],
+      "type": "object"
     },
-    "ImageExtractionCategory" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
+    "ImageStandardGenerativeFieldType": {
+      "enum": [
+        "IMAGE_SUMMARY",
+        "IAB"
+      ],
+      "type": "string"
+    },
+    "ImageStandardOutputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Extraction": {
+          "$ref": "#/definitions/ImageStandardExtraction"
         },
-        "Types" : {
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/ImageExtractionCategoryType"
-          }
+        "GenerativeField": {
+          "$ref": "#/definitions/ImageStandardGenerativeField"
         }
       },
-      "required" : [ "State" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ImageExtractionCategoryType" : {
-      "type" : "string",
-      "enum" : [ "CONTENT_MODERATION", "TEXT_DETECTION", "LOGOS" ]
+    "Language": {
+      "enum": [
+        "EN",
+        "DE",
+        "ES",
+        "FR",
+        "IT",
+        "PT",
+        "JA",
+        "KO",
+        "CN",
+        "TW",
+        "HK"
+      ],
+      "type": "string"
     },
-    "ImageStandardExtraction" : {
-      "type" : "object",
-      "properties" : {
-        "Category" : {
-          "$ref" : "#/definitions/ImageExtractionCategory"
-        },
-        "BoundingBox" : {
-          "$ref" : "#/definitions/ImageBoundingBox"
+    "ModalityProcessingConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
         }
       },
-      "required" : [ "BoundingBox", "Category" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ImageStandardGenerativeField" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
+    "ModalityRoutingConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "jpeg": {
+          "$ref": "#/definitions/DesiredModality"
         },
-        "Types" : {
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/ImageStandardGenerativeFieldType"
-          }
+        "mov": {
+          "$ref": "#/definitions/DesiredModality"
+        },
+        "mp4": {
+          "$ref": "#/definitions/DesiredModality"
+        },
+        "png": {
+          "$ref": "#/definitions/DesiredModality"
         }
       },
-      "required" : [ "State" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ImageStandardGenerativeFieldType" : {
-      "type" : "string",
-      "enum" : [ "IMAGE_SUMMARY", "IAB" ]
-    },
-    "ImageStandardOutputConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Extraction" : {
-          "$ref" : "#/definitions/ImageStandardExtraction"
+    "OverrideConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Audio": {
+          "$ref": "#/definitions/AudioOverrideConfiguration"
         },
-        "GenerativeField" : {
-          "$ref" : "#/definitions/ImageStandardGenerativeField"
+        "Document": {
+          "$ref": "#/definitions/DocumentOverrideConfiguration"
+        },
+        "Image": {
+          "$ref": "#/definitions/ImageOverrideConfiguration"
+        },
+        "ModalityRouting": {
+          "$ref": "#/definitions/ModalityRoutingConfiguration"
+        },
+        "Video": {
+          "$ref": "#/definitions/VideoOverrideConfiguration"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "OverrideConfiguration" : {
-      "type" : "object",
-      "description" : "Override configuration",
-      "properties" : {
-        "Document" : {
-          "$ref" : "#/definitions/DocumentOverrideConfiguration"
+    "PIIEntitiesConfiguration": {
+      "properties": {
+        "PiiEntityTypes": {
+          "items": {
+            "$ref": "#/definitions/PIIEntityTypes"
+          },
+          "type": "array"
         },
-        "Audio" : {
-          "$ref" : "#/definitions/AudioOverrideConfiguration"
-        },
-        "Video" : {
-          "$ref" : "#/definitions/VideoOverrideConfiguration"
-        },
-        "Image" : {
-          "$ref" : "#/definitions/ImageOverrideConfiguration"
-        },
-        "ModalityRouting" : {
-          "$ref" : "#/definitions/ModalityRoutingConfiguration"
+        "RedactionMaskMode": {
+          "$ref": "#/definitions/PIIRedactionMaskMode"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ModalityRoutingConfiguration" : {
-      "type" : "object",
-      "description" : "Modality routing configuration",
-      "properties" : {
-        "jpeg" : {
-          "$ref" : "#/definitions/DesiredModality"
+    "PIIEntityTypes": {
+      "enum": [
+        "ALL",
+        "ADDRESS",
+        "AGE",
+        "NAME",
+        "EMAIL",
+        "PHONE",
+        "USERNAME",
+        "PASSWORD",
+        "DRIVER_ID",
+        "LICENSE_PLATE",
+        "VEHICLE_IDENTIFICATION_NUMBER",
+        "CREDIT_DEBIT_CARD_CVV",
+        "CREDIT_DEBIT_CARD_EXPIRY",
+        "CREDIT_DEBIT_CARD_NUMBER",
+        "PIN",
+        "INTERNATIONAL_BANK_ACCOUNT_NUMBER",
+        "SWIFT_CODE",
+        "IP_ADDRESS",
+        "MAC_ADDRESS",
+        "URL",
+        "AWS_ACCESS_KEY",
+        "AWS_SECRET_KEY",
+        "US_BANK_ACCOUNT_NUMBER",
+        "US_BANK_ROUTING_NUMBER",
+        "US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER",
+        "US_PASSPORT_NUMBER",
+        "US_SOCIAL_SECURITY_NUMBER",
+        "CA_HEALTH_NUMBER",
+        "CA_SOCIAL_INSURANCE_NUMBER",
+        "UK_NATIONAL_HEALTH_SERVICE_NUMBER",
+        "UK_NATIONAL_INSURANCE_NUMBER",
+        "UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER"
+      ],
+      "type": "string"
+    },
+    "PIIRedactionMaskMode": {
+      "enum": [
+        "PII",
+        "ENTITY_TYPE"
+      ],
+      "type": "string"
+    },
+    "SensitiveDataConfiguration": {
+      "properties": {
+        "DetectionMode": {
+          "$ref": "#/definitions/SensitiveDataDetectionMode"
         },
-        "png" : {
-          "$ref" : "#/definitions/DesiredModality"
+        "DetectionScope": {
+          "items": {
+            "$ref": "#/definitions/SensitiveDataDetectionScope"
+          },
+          "type": "array"
         },
-        "mp4" : {
-          "$ref" : "#/definitions/DesiredModality"
-        },
-        "mov" : {
-          "$ref" : "#/definitions/DesiredModality"
+        "PiiEntitiesConfiguration": {
+          "$ref": "#/definitions/PIIEntitiesConfiguration"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DesiredModality" : {
-      "type" : "string",
-      "enum" : [ "DOCUMENT", "IMAGE", "VIDEO", "AUDIO" ]
+    "SensitiveDataDetectionMode": {
+      "enum": [
+        "DETECTION",
+        "DETECTION_AND_REDACTION"
+      ],
+      "type": "string"
     },
-    "SplitterConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
+    "SensitiveDataDetectionScope": {
+      "enum": [
+        "STANDARD",
+        "CUSTOM"
+      ],
+      "type": "string"
+    },
+    "SpeakerLabelingConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "State"
+      ],
+      "type": "object"
     },
-    "ModalityProcessingConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
+    "SplitterConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "AudioLanguageConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "InputLanguages" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/Language"
-          }
+    "StandardOutputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Audio": {
+          "$ref": "#/definitions/AudioStandardOutputConfiguration"
         },
-        "GenerativeOutputLanguage" : {
-          "$ref" : "#/definitions/AudioGenerativeOutputLanguage"
+        "Document": {
+          "$ref": "#/definitions/DocumentStandardOutputConfiguration"
         },
-        "IdentifyMultipleLanguages" : {
-          "type" : "boolean"
+        "Image": {
+          "$ref": "#/definitions/ImageStandardOutputConfiguration"
+        },
+        "Video": {
+          "$ref": "#/definitions/VideoStandardOutputConfiguration"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SensitiveDataConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "DetectionMode" : {
-          "$ref" : "#/definitions/SensitiveDataDetectionMode"
+    "State": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9\\s._:/=+@-]*$",
+          "type": "string"
         },
-        "DetectionScope" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/SensitiveDataDetectionScope"
-          }
-        },
-        "PiiEntitiesConfiguration" : {
-          "$ref" : "#/definitions/PIIEntitiesConfiguration"
-        }
-      }
-    },
-    "SensitiveDataDetectionMode" : {
-      "type" : "string",
-      "enum" : [ "DETECTION", "DETECTION_AND_REDACTION" ]
-    },
-    "SensitiveDataDetectionScope" : {
-      "type" : "string",
-      "enum" : [ "STANDARD", "CUSTOM" ]
-    },
-    "PIIEntitiesConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "PiiEntityTypes" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/PIIEntityTypes"
-          }
-        },
-        "RedactionMaskMode" : {
-          "$ref" : "#/definitions/PIIRedactionMaskMode"
-        }
-      }
-    },
-    "PIIRedactionMaskMode" : {
-      "type" : "string",
-      "enum" : [ "PII", "ENTITY_TYPE" ]
-    },
-    "PIIEntityTypes" : {
-      "type" : "string",
-      "enum" : [ "ALL", "ADDRESS", "AGE", "NAME", "EMAIL", "PHONE", "USERNAME", "PASSWORD", "DRIVER_ID", "LICENSE_PLATE", "VEHICLE_IDENTIFICATION_NUMBER", "CREDIT_DEBIT_CARD_CVV", "CREDIT_DEBIT_CARD_EXPIRY", "CREDIT_DEBIT_CARD_NUMBER", "PIN", "INTERNATIONAL_BANK_ACCOUNT_NUMBER", "SWIFT_CODE", "IP_ADDRESS", "MAC_ADDRESS", "URL", "AWS_ACCESS_KEY", "AWS_SECRET_KEY", "US_BANK_ACCOUNT_NUMBER", "US_BANK_ROUTING_NUMBER", "US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER", "US_PASSPORT_NUMBER", "US_SOCIAL_SECURITY_NUMBER", "CA_HEALTH_NUMBER", "CA_SOCIAL_INSURANCE_NUMBER", "UK_NATIONAL_HEALTH_SERVICE_NUMBER", "UK_NATIONAL_INSURANCE_NUMBER", "UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER" ]
-    },
-    "AudioGenerativeOutputLanguage" : {
-      "type" : "string",
-      "enum" : [ "DEFAULT", "EN" ]
-    },
-    "Language" : {
-      "type" : "string",
-      "enum" : [ "EN", "DE", "ES", "FR", "IT", "PT", "JA", "KO", "CN", "TW", "HK" ]
-    },
-    "StandardOutputConfiguration" : {
-      "type" : "object",
-      "description" : "Standard output configuration",
-      "properties" : {
-        "Document" : {
-          "$ref" : "#/definitions/DocumentStandardOutputConfiguration"
-        },
-        "Image" : {
-          "$ref" : "#/definitions/ImageStandardOutputConfiguration"
-        },
-        "Video" : {
-          "$ref" : "#/definitions/VideoStandardOutputConfiguration"
-        },
-        "Audio" : {
-          "$ref" : "#/definitions/AudioStandardOutputConfiguration"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^[a-zA-Z0-9\\s._:/=+@-]*$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "State" : {
-      "type" : "string",
-      "enum" : [ "ENABLED", "DISABLED" ]
-    },
-    "Unit" : {
-      "type" : "object",
-      "additionalProperties" : false
-    },
-    "VideoBoundingBox" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
-        }
-      },
-      "required" : [ "State" ],
-      "additionalProperties" : false
-    },
-    "VideoExtractionCategory" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
+    "TranscriptConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ChannelLabeling": {
+          "$ref": "#/definitions/ChannelLabelingConfiguration"
         },
-        "Types" : {
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/VideoExtractionCategoryType"
-          }
+        "SpeakerLabeling": {
+          "$ref": "#/definitions/SpeakerLabelingConfiguration"
         }
       },
-      "required" : [ "State" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "VideoExtractionCategoryType" : {
-      "type" : "string",
-      "enum" : [ "CONTENT_MODERATION", "TEXT_DETECTION", "TRANSCRIPT", "LOGOS" ]
+    "Unit": {
+      "additionalProperties": false,
+      "type": "object"
     },
-    "VideoStandardExtraction" : {
-      "type" : "object",
-      "properties" : {
-        "Category" : {
-          "$ref" : "#/definitions/VideoExtractionCategory"
+    "VideoBoundingBox": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
+        }
+      },
+      "required": [
+        "State"
+      ],
+      "type": "object"
+    },
+    "VideoExtractionCategory": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
         },
-        "BoundingBox" : {
-          "$ref" : "#/definitions/VideoBoundingBox"
+        "Types": {
+          "items": {
+            "$ref": "#/definitions/VideoExtractionCategoryType"
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
-      "required" : [ "BoundingBox", "Category" ],
-      "additionalProperties" : false
+      "required": [
+        "State"
+      ],
+      "type": "object"
     },
-    "VideoStandardGenerativeField" : {
-      "type" : "object",
-      "properties" : {
-        "State" : {
-          "$ref" : "#/definitions/State"
+    "VideoExtractionCategoryType": {
+      "enum": [
+        "CONTENT_MODERATION",
+        "TEXT_DETECTION",
+        "TRANSCRIPT",
+        "LOGOS"
+      ],
+      "type": "string"
+    },
+    "VideoOverrideConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ModalityProcessing": {
+          "$ref": "#/definitions/ModalityProcessingConfiguration"
         },
-        "Types" : {
-          "type" : "array",
-          "uniqueItems" : true,
-          "items" : {
-            "$ref" : "#/definitions/VideoStandardGenerativeFieldType"
-          }
+        "SensitiveDataConfiguration": {
+          "$ref": "#/definitions/SensitiveDataConfiguration"
         }
       },
-      "required" : [ "State" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "VideoStandardGenerativeFieldType" : {
-      "type" : "string",
-      "enum" : [ "VIDEO_SUMMARY", "IAB", "CHAPTER_SUMMARY" ]
-    },
-    "VideoStandardOutputConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Extraction" : {
-          "$ref" : "#/definitions/VideoStandardExtraction"
+    "VideoStandardExtraction": {
+      "additionalProperties": false,
+      "properties": {
+        "BoundingBox": {
+          "$ref": "#/definitions/VideoBoundingBox"
         },
-        "GenerativeField" : {
-          "$ref" : "#/definitions/VideoStandardGenerativeField"
+        "Category": {
+          "$ref": "#/definitions/VideoExtractionCategory"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "BoundingBox",
+        "Category"
+      ],
+      "type": "object"
+    },
+    "VideoStandardGenerativeField": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "$ref": "#/definitions/State"
+        },
+        "Types": {
+          "items": {
+            "$ref": "#/definitions/VideoStandardGenerativeFieldType"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "State"
+      ],
+      "type": "object"
+    },
+    "VideoStandardGenerativeFieldType": {
+      "enum": [
+        "VIDEO_SUMMARY",
+        "IAB",
+        "CHAPTER_SUMMARY"
+      ],
+      "type": "string"
+    },
+    "VideoStandardOutputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Extraction": {
+          "$ref": "#/definitions/VideoStandardExtraction"
+        },
+        "GenerativeField": {
+          "$ref": "#/definitions/VideoStandardGenerativeField"
+        }
+      },
+      "type": "object"
     }
   },
-  "properties" : {
-    "CreationTime" : {
-      "type" : "string",
-      "description" : "Time Stamp",
-      "format" : "date-time"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "bedrock:CreateDataAutomationProject",
+        "bedrock:GetDataAutomationProject",
+        "bedrock:TagResource",
+        "bedrock:ListTagsForResource",
+        "kms:DescribeKey",
+        "kms:Decrypt",
+        "kms:GenerateDataKey"
+      ]
     },
-    "CustomOutputConfiguration" : {
-      "$ref" : "#/definitions/CustomOutputConfiguration"
+    "delete": {
+      "permissions": [
+        "bedrock:DeleteDataAutomationProject",
+        "bedrock:GetDataAutomationProject",
+        "kms:DescribeKey",
+        "kms:Decrypt"
+      ]
     },
-    "LastModifiedTime" : {
-      "type" : "string",
-      "description" : "Time Stamp",
-      "format" : "date-time"
+    "list": {
+      "permissions": [
+        "bedrock:ListDataAutomationProjects"
+      ]
     },
-    "OverrideConfiguration" : {
-      "$ref" : "#/definitions/OverrideConfiguration"
+    "read": {
+      "permissions": [
+        "bedrock:GetDataAutomationProject",
+        "bedrock:ListTagsForResource",
+        "kms:DescribeKey",
+        "kms:Decrypt"
+      ]
     },
-    "ProjectArn" : {
-      "type" : "string",
-      "maxLength" : 128,
-      "pattern" : "^arn:aws(|-cn|-us-gov|-iso|-iso-[a-z]):bedrock:[a-zA-Z0-9-]*:(aws|[0-9]{12}):data-automation-project/[a-zA-Z0-9-]{12,36}$",
-      "description" : "ARN of a DataAutomationProject"
+    "update": {
+      "permissions": [
+        "bedrock:UpdateDataAutomationProject",
+        "bedrock:GetDataAutomationProject",
+        "bedrock:TagResource",
+        "bedrock:UntagResource",
+        "bedrock:ListTagsForResource",
+        "kms:DescribeKey",
+        "kms:Decrypt",
+        "kms:GenerateDataKey"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ProjectArn"
+  ],
+  "properties": {
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "ProjectDescription" : {
-      "type" : "string",
-      "description" : "Description of the DataAutomationProject"
+    "CustomOutputConfiguration": {
+      "$ref": "#/definitions/CustomOutputConfiguration"
     },
-    "ProjectName" : {
-      "type" : "string",
-      "maxLength" : 128,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9-_]+$",
-      "description" : "Name of the DataAutomationProject"
-    },
-    "ProjectType" : {
-      "type" : "string",
-      "description" : "Type of the DataAutomationProject - Sync or Async",
-      "enum" : [ "ASYNC", "SYNC" ]
-    },
-    "ProjectStage" : {
-      "$ref" : "#/definitions/DataAutomationProjectStage"
-    },
-    "StandardOutputConfiguration" : {
-      "$ref" : "#/definitions/StandardOutputConfiguration"
-    },
-    "Status" : {
-      "$ref" : "#/definitions/DataAutomationProjectStatus"
-    },
-    "KmsKeyId" : {
-      "type" : "string",
-      "description" : "KMS key identifier",
-      "minLength" : 1,
-      "maxLength" : 2048
-    },
-    "KmsEncryptionContext" : {
-      "type" : "object",
-      "description" : "KMS encryption context",
-      "patternProperties" : {
-        "^.*$" : {
-          "type" : "string"
+    "KmsEncryptionContext": {
+      "additionalProperties": false,
+      "dependencies": {
+        "KmsEncryptionContext": [
+          "KmsKeyId"
+        ]
+      },
+      "patternProperties": {
+        "^.*$": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "dependencies" : {
-        "KmsEncryptionContext" : [ "KmsKeyId" ]
-      }
+      "type": "object"
     },
-    "Tags" : {
-      "description" : "List of Tags",
-      "type" : "array",
-      "insertionOrder" : false,
-      "minItems" : 0,
-      "maxItems" : 200,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "KmsKeyId": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "type": "string"
+    },
+    "LastModifiedTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "OverrideConfiguration": {
+      "$ref": "#/definitions/OverrideConfiguration"
+    },
+    "ProjectArn": {
+      "maxLength": 128,
+      "pattern": "^arn:aws(|-cn|-us-gov|-iso|-iso-[a-z]):bedrock:[a-zA-Z0-9-]*:(aws|[0-9]{12}):data-automation-project/[a-zA-Z0-9-]{12,36}$",
+      "type": "string"
+    },
+    "ProjectDescription": {
+      "type": "string"
+    },
+    "ProjectName": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9-_]+$",
+      "type": "string"
+    },
+    "ProjectStage": {
+      "$ref": "#/definitions/DataAutomationProjectStage"
+    },
+    "ProjectType": {
+      "enum": [
+        "ASYNC",
+        "SYNC"
+      ],
+      "type": "string"
+    },
+    "StandardOutputConfiguration": {
+      "$ref": "#/definitions/StandardOutputConfiguration"
+    },
+    "Status": {
+      "$ref": "#/definitions/DataAutomationProjectStatus"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "minItems": 0,
+      "type": "array"
     }
   },
-  "required" : [ "ProjectName" ],
-  "readOnlyProperties" : [ "/properties/CreationTime", "/properties/LastModifiedTime", "/properties/ProjectArn", "/properties/ProjectStage", "/properties/Status" ],
-  "createOnlyProperties" : [ "/properties/ProjectName", "/properties/ProjectType" ],
-  "primaryIdentifier" : [ "/properties/ProjectArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "bedrock:CreateDataAutomationProject", "bedrock:GetDataAutomationProject", "bedrock:TagResource", "bedrock:ListTagsForResource", "kms:DescribeKey", "kms:Decrypt", "kms:GenerateDataKey" ]
-    },
-    "read" : {
-      "permissions" : [ "bedrock:GetDataAutomationProject", "bedrock:ListTagsForResource", "kms:DescribeKey", "kms:Decrypt" ]
-    },
-    "update" : {
-      "permissions" : [ "bedrock:UpdateDataAutomationProject", "bedrock:GetDataAutomationProject", "bedrock:TagResource", "bedrock:UntagResource", "bedrock:ListTagsForResource", "kms:DescribeKey", "kms:Decrypt", "kms:GenerateDataKey" ]
-    },
-    "delete" : {
-      "permissions" : [ "bedrock:DeleteDataAutomationProject", "bedrock:GetDataAutomationProject", "kms:DescribeKey", "kms:Decrypt" ]
-    },
-    "list" : {
-      "permissions" : [ "bedrock:ListDataAutomationProjects" ]
-    }
+  "readOnlyProperties": [
+    "/properties/CreationTime",
+    "/properties/LastModifiedTime",
+    "/properties/ProjectArn",
+    "/properties/ProjectStage",
+    "/properties/Status"
+  ],
+  "required": [
+    "ProjectName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "bedrock:TagResource",
+      "bedrock:UntagResource",
+      "bedrock:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "tagging" : {
-    "cloudFormationSystemTags" : false,
-    "tagOnCreate" : true,
-    "tagProperty" : "/properties/Tags",
-    "tagUpdatable" : true,
-    "taggable" : true,
-    "permissions" : [ "bedrock:TagResource", "bedrock:UntagResource", "bedrock:ListTagsForResource" ]
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::Bedrock::DataAutomationProject"
 }

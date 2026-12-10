@@ -1,153 +1,183 @@
 {
-  "typeName" : "AWS::MediaLive::Cluster",
-  "description" : "Definition of AWS::MediaLive::Cluster Resource Type",
-  "definitions" : {
-    "ClusterNetworkSettings" : {
-      "type" : "object",
-      "description" : "On premises settings which will have the interface network mappings and default Output logical interface",
-      "properties" : {
-        "DefaultRoute" : {
-          "type" : "string",
-          "description" : "Default value if the customer does not define it in channel Output API"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ClusterType",
+    "/properties/InstanceRoleArn"
+  ],
+  "definitions": {
+    "ClusterNetworkSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "DefaultRoute": {
+          "type": "string"
         },
-        "InterfaceMappings" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/InterfaceMapping"
+        "InterfaceMappings": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/InterfaceMapping"
           },
-          "description" : "Network mappings for the cluster"
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ClusterState" : {
-      "type" : "string",
-      "description" : "The current state of the Cluster.",
-      "enum" : [ "CREATING", "CREATE_FAILED", "ACTIVE", "DELETING", "DELETED" ]
+    "ClusterState": {
+      "enum": [
+        "CREATING",
+        "CREATE_FAILED",
+        "ACTIVE",
+        "DELETING",
+        "DELETED"
+      ],
+      "type": "string"
     },
-    "ClusterType" : {
-      "type" : "string",
-      "description" : "The hardware type for the cluster.",
-      "enum" : [ "ON_PREMISES", "OUTPOSTS_RACK", "OUTPOSTS_SERVER", "EC2" ]
+    "ClusterType": {
+      "enum": [
+        "ON_PREMISES",
+        "OUTPOSTS_RACK",
+        "OUTPOSTS_SERVER",
+        "EC2"
+      ],
+      "type": "string"
     },
-    "InterfaceMapping" : {
-      "type" : "object",
-      "description" : "Network mappings for the cluster",
-      "properties" : {
-        "LogicalInterfaceName" : {
-          "type" : "string",
-          "description" : "logical interface name, unique in the list"
+    "InterfaceMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "LogicalInterfaceName": {
+          "type": "string"
         },
-        "NetworkId" : {
-          "type" : "string",
-          "description" : "Network Id to be associated with the logical interface name, can be duplicated in list"
+        "NetworkId": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "InterfaceNetworkMapping" : {
-      "type" : "object",
-      "description" : "Network mappings for the cluster",
-      "properties" : {
-        "LogicalInterfaceName" : {
-          "type" : "string",
-          "description" : "logical interface name, unique in the list"
+    "InterfaceNetworkMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "LogicalInterfaceName": {
+          "type": "string"
         },
-        "NetworkId" : {
-          "type" : "string",
-          "description" : "Network Id to be associated with the logical interface name, can be duplicated in list"
+        "NetworkId": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tags" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+    "Tags": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "pattern" : "^arn:.+:medialive:.+:cluster:.+$",
-      "description" : "The ARN of the Cluster."
+  "handlers": {
+    "create": {
+      "permissions": [
+        "medialive:CreateCluster",
+        "medialive:DescribeCluster",
+        "medialive:CreateTags",
+        "ecs:CreateCluster",
+        "ecs:RegisterTaskDefinition",
+        "ecs:TagResource",
+        "ecs:CreateService",
+        "iam:CreateServiceLinkedRole",
+        "iam:PassRole",
+        "medialive:ListTagsForResource"
+      ]
     },
-    "ChannelIds" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string",
-        "description" : "MediaLive Channel Ids"
+    "delete": {
+      "permissions": [
+        "medialive:DeleteCluster",
+        "medialive:DescribeCluster",
+        "ecs:DeleteService"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "medialive:ListClusters"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "medialive:DescribeCluster",
+        "medialive:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "medialive:UpdateCluster",
+        "medialive:DescribeCluster",
+        "medialive:CreateTags",
+        "medialive:DeleteTags",
+        "medialive:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "^arn:.+:medialive:.+:cluster:.+$",
+      "type": "string"
+    },
+    "ChannelIds": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
       },
-      "description" : "The MediaLive Channels that are currently running on Nodes in this Cluster."
+      "type": "array"
     },
-    "ClusterType" : {
-      "$ref" : "#/definitions/ClusterType"
+    "ClusterType": {
+      "$ref": "#/definitions/ClusterType"
     },
-    "Id" : {
-      "type" : "string",
-      "description" : "The unique ID of the Cluster."
+    "Id": {
+      "type": "string"
     },
-    "InstanceRoleArn" : {
-      "type" : "string",
-      "pattern" : "^arn:.+:iam:.+:role/.+$",
-      "description" : "The IAM role your nodes will use."
+    "InstanceRoleArn": {
+      "pattern": "^arn:.+:iam:.+:role/.+$",
+      "type": "string"
     },
-    "Name" : {
-      "type" : "string",
-      "description" : "The user-specified name of the Cluster to be created."
+    "Name": {
+      "type": "string"
     },
-    "NetworkSettings" : {
-      "$ref" : "#/definitions/ClusterNetworkSettings"
+    "NetworkSettings": {
+      "$ref": "#/definitions/ClusterNetworkSettings"
     },
-    "State" : {
-      "$ref" : "#/definitions/ClusterState"
+    "State": {
+      "$ref": "#/definitions/ClusterState"
     },
-    "Tags" : {
-      "description" : "A collection of key-value pairs.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tags"
-      }
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tags"
+      },
+      "type": "array"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "medialive:CreateTags", "medialive:DeleteTags" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/ChannelIds",
+    "/properties/Id",
+    "/properties/State"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "medialive:CreateTags",
+      "medialive:DeleteTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/ChannelIds", "/properties/Id", "/properties/State" ],
-  "createOnlyProperties" : [ "/properties/ClusterType", "/properties/InstanceRoleArn" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "medialive:CreateCluster", "medialive:DescribeCluster", "medialive:CreateTags", "ecs:CreateCluster", "ecs:RegisterTaskDefinition", "ecs:TagResource", "ecs:CreateService", "iam:CreateServiceLinkedRole", "iam:PassRole", "medialive:ListTagsForResource" ]
-    },
-    "read" : {
-      "permissions" : [ "medialive:DescribeCluster", "medialive:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "medialive:UpdateCluster", "medialive:DescribeCluster", "medialive:CreateTags", "medialive:DeleteTags", "medialive:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "medialive:DeleteCluster", "medialive:DescribeCluster", "ecs:DeleteService" ]
-    },
-    "list" : {
-      "permissions" : [ "medialive:ListClusters" ]
-    }
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::MediaLive::Cluster"
 }

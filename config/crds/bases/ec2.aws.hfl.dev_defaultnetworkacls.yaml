@@ -35,7 +35,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: DefaultNetworkACL is the Schema for the DefaultNetworkACLs API.
         properties:
           apiVersion:
             description: |-
@@ -84,7 +83,6 @@ spec:
                   The entries, ingress and egress (egress: true); none when empty
                   besides EC2's deny-all entries (32767).
                 items:
-                  description: Describes an entry in a network ACL.
                   properties:
                     cidrBlock:
                       type: string
@@ -151,7 +149,6 @@ spec:
               tags:
                 description: The ACL's tags.
                 items:
-                  description: Describes a tag.
                   properties:
                     key:
                       type: string
@@ -160,8 +157,6 @@ spec:
                   type: object
                 type: array
               vpcID:
-                description: The ID of the VPC whose default network ACL this is.
-                  Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set

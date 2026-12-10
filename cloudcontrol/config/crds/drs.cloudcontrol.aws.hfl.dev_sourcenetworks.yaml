@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               originAccountID:
-                description: The account ID containing the VPC to protect.
                 maxLength: 12
                 minLength: 12
                 type: string
@@ -58,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               originRegion:
-                description: The region containing the VPC to protect.
                 maxLength: 255
                 type: string
                 x-kubernetes-validations:
@@ -66,7 +64,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A set of tags associated with the Source Network.
                 items:
                   properties:
                     key:
@@ -83,7 +80,6 @@ spec:
                   type: object
                 type: array
               vpcID:
-                description: The VPC ID to protect.
                 maxLength: 21
                 minLength: 12
                 type: string
@@ -123,7 +119,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the Source Network.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -177,7 +172,6 @@ spec:
                   type: object
                 type: array
               sourceNetworkID:
-                description: The ID of the Source Network.
                 type: string
             type: object
         required:

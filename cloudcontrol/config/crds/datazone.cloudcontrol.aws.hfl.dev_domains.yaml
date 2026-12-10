@@ -48,15 +48,10 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the Amazon DataZone domain.
                 type: string
               domainExecutionRole:
-                description: The domain execution role that is created when an Amazon
-                  DataZone domain is created. The domain execution role is created
-                  in the AWS account that houses the Amazon DataZone domain.
                 type: string
               domainVersion:
-                description: The version of the domain.
                 enum:
                 - V1
                 - V2
@@ -66,9 +61,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kmsKeyIdentifier:
-                description: The identifier of the AWS Key Management Service (KMS)
-                  key that is used to encrypt the Amazon DataZone domain, metadata,
-                  and reporting data.
                 maxLength: 1024
                 minLength: 1
                 type: string
@@ -77,45 +69,34 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the Amazon DataZone domain.
                 type: string
               serviceRole:
-                description: The service role of the domain that is created.
                 type: string
               singleSignOn:
-                description: The single-sign on configuration of the Amazon DataZone
-                  domain.
                 properties:
                   idcInstanceArn:
-                    description: The ARN of the AWS Identity Center instance.
                     maxLength: 1224
                     minLength: 10
                     type: string
                   type:
-                    description: The type of single sign-on in Amazon DataZone.
                     enum:
                     - IAM_IDC
                     - DISABLED
                     type: string
                   userAssignment:
-                    description: The single sign-on user assignment in Amazon DataZone.
                     enum:
                     - AUTOMATIC
                     - MANUAL
                     type: string
                 type: object
               tags:
-                description: The tags specified for the Amazon DataZone domain.
                 items:
-                  description: A key-value pair to associate with the domain.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -151,7 +132,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the Amazon DataZone domain.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -205,27 +185,18 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp of when the Amazon DataZone domain was
-                  last updated.
                 type: string
               id:
-                description: The id of the Amazon DataZone domain.
                 type: string
               lastUpdatedAt:
-                description: The timestamp of when the Amazon DataZone domain was
-                  last updated.
                 type: string
               managedAccountId:
-                description: The identifier of the AWS account that manages the domain.
                 type: string
               portalUrl:
-                description: The URL of the data portal for this Amazon DataZone domain.
                 type: string
               rootDomainUnitId:
-                description: The ID of the root domain in Amazon Datazone.
                 type: string
               status:
-                description: The status of the Amazon DataZone domain.
                 type: string
             type: object
         required:

@@ -1,132 +1,166 @@
 {
-  "typeName" : "AWS::Invoicing::InvoiceUnit",
-  "description" : "An invoice unit is a set of mutually exclusive accounts that correspond to your business entity. Invoice units allow you to separate AWS account costs and configures your invoice for each business entity.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "InvoiceUnitArn" : {
-      "type" : "string",
-      "pattern" : "^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$",
-      "minLength" : 1,
-      "maxLength" : 256
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/InvoiceReceiver",
+    "/properties/Name"
+  ],
+  "definitions": {
+    "Description": {
+      "maxLength": 500,
+      "minLength": 0,
+      "pattern": "^[\\S\\s]*$",
+      "type": "string"
     },
-    "InvoiceReceiver" : {
-      "type" : "string",
-      "pattern" : "^\\d{12}$",
-      "minLength" : 12,
-      "maxLength" : 12
+    "InvoiceReceiver": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "^\\d{12}$",
+      "type": "string"
     },
-    "Name" : {
-      "type" : "string",
-      "pattern" : "^(?! )[\\p{L}\\p{N}\\p{Z}-_]*(?<! )$",
-      "minLength" : 1,
-      "maxLength" : 50
+    "InvoiceUnitArn": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$",
+      "type": "string"
     },
-    "Description" : {
-      "type" : "string",
-      "pattern" : "^[\\S\\s]*$",
-      "minLength" : 0,
-      "maxLength" : 500
+    "LastModified": {
+      "type": "number"
     },
-    "TaxInheritanceDisabled" : {
-      "type" : "boolean"
+    "Name": {
+      "maxLength": 50,
+      "minLength": 1,
+      "pattern": "^(?! )[\\p{L}\\p{N}\\p{Z}-_]*(?<! )$",
+      "type": "string"
     },
-    "Rule" : {
-      "type" : "object",
-      "properties" : {
-        "LinkedAccounts" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "pattern" : "^\\d{12}$",
-            "minLength" : 12,
-            "maxLength" : 12
-          }
-        }
-      },
-      "required" : [ "LinkedAccounts" ],
-      "additionalProperties" : false
-    },
-    "LastModified" : {
-      "type" : "number"
-    },
-    "ResourceTag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 256
+    "ResourceTag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 200
+        "Value": {
+          "maxLength": 200,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "ResourceTags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ResourceTag"
-      }
+    "ResourceTags": {
+      "items": {
+        "$ref": "#/definitions/ResourceTag"
+      },
+      "type": "array"
+    },
+    "Rule": {
+      "additionalProperties": false,
+      "properties": {
+        "LinkedAccounts": {
+          "items": {
+            "maxLength": 12,
+            "minLength": 12,
+            "pattern": "^\\d{12}$",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "LinkedAccounts"
+      ],
+      "type": "object"
+    },
+    "TaxInheritanceDisabled": {
+      "type": "boolean"
     }
   },
-  "properties" : {
-    "InvoiceUnitArn" : {
-      "$ref" : "#/definitions/InvoiceUnitArn"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "invoicing:CreateInvoiceUnit",
+        "invoicing:TagResource"
+      ]
     },
-    "InvoiceReceiver" : {
-      "$ref" : "#/definitions/InvoiceReceiver"
+    "delete": {
+      "permissions": [
+        "invoicing:DeleteInvoiceUnit"
+      ]
     },
-    "Name" : {
-      "$ref" : "#/definitions/Name"
+    "list": {
+      "permissions": [
+        "invoicing:ListInvoiceUnits"
+      ]
     },
-    "Description" : {
-      "$ref" : "#/definitions/Description"
+    "read": {
+      "permissions": [
+        "invoicing:GetInvoiceUnit",
+        "invoicing:ListTagsForResource"
+      ]
     },
-    "TaxInheritanceDisabled" : {
-      "$ref" : "#/definitions/TaxInheritanceDisabled"
-    },
-    "Rule" : {
-      "$ref" : "#/definitions/Rule"
-    },
-    "LastModified" : {
-      "$ref" : "#/definitions/LastModified"
-    },
-    "ResourceTags" : {
-      "$ref" : "#/definitions/ResourceTags"
+    "update": {
+      "permissions": [
+        "invoicing:UpdateInvoiceUnit",
+        "invoicing:UntagResource",
+        "invoicing:TagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "InvoiceReceiver", "Name", "Rule" ],
-  "primaryIdentifier" : [ "/properties/InvoiceUnitArn" ],
-  "readOnlyProperties" : [ "/properties/InvoiceUnitArn", "/properties/LastModified" ],
-  "createOnlyProperties" : [ "/properties/InvoiceReceiver", "/properties/Name" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "invoicing:CreateInvoiceUnit", "invoicing:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/InvoiceUnitArn"
+  ],
+  "properties": {
+    "Description": {
+      "$ref": "#/definitions/Description"
     },
-    "read" : {
-      "permissions" : [ "invoicing:GetInvoiceUnit", "invoicing:ListTagsForResource" ]
+    "InvoiceReceiver": {
+      "$ref": "#/definitions/InvoiceReceiver"
     },
-    "update" : {
-      "permissions" : [ "invoicing:UpdateInvoiceUnit", "invoicing:UntagResource", "invoicing:TagResource" ]
+    "InvoiceUnitArn": {
+      "$ref": "#/definitions/InvoiceUnitArn"
     },
-    "delete" : {
-      "permissions" : [ "invoicing:DeleteInvoiceUnit" ]
+    "LastModified": {
+      "$ref": "#/definitions/LastModified"
     },
-    "list" : {
-      "permissions" : [ "invoicing:ListInvoiceUnits" ]
+    "Name": {
+      "$ref": "#/definitions/Name"
+    },
+    "ResourceTags": {
+      "$ref": "#/definitions/ResourceTags"
+    },
+    "Rule": {
+      "$ref": "#/definitions/Rule"
+    },
+    "TaxInheritanceDisabled": {
+      "$ref": "#/definitions/TaxInheritanceDisabled"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/ResourceTags",
-    "permissions" : [ "invoicing:TagResource", "invoicing:UntagResource", "invoicing:ListTagsForResource" ]
-  }
+  "readOnlyProperties": [
+    "/properties/InvoiceUnitArn",
+    "/properties/LastModified"
+  ],
+  "required": [
+    "InvoiceReceiver",
+    "Name",
+    "Rule"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "invoicing:TagResource",
+      "invoicing:UntagResource",
+      "invoicing:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/ResourceTags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Invoicing::InvoiceUnit"
 }

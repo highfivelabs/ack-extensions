@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               groupId:
-                description: The group ID of the specified security group.
                 type: string
                 x-kubernetes-validations:
                 - message: 'groupId is create-only (CloudFormation createOnlyProperties):
@@ -76,7 +75,6 @@ spec:
                     after the resource is made'
                   rule: self == oldSelf
               vpcId:
-                description: The ID of the VPC in the security group vpc association.
                 type: string
                 x-kubernetes-validations:
                 - message: 'vpcId is create-only (CloudFormation createOnlyProperties):
@@ -193,10 +191,8 @@ spec:
               state:
                 type: string
               stateReason:
-                description: The reason for the state of the security group vpc association.
                 type: string
               vpcOwnerId:
-                description: The owner of the VPC in the security group vpc association.
                 type: string
             type: object
         required:

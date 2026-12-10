@@ -152,9 +152,6 @@ spec:
                 type: string
               tags:
                 items:
-                  description: The metadata that you apply to the cluster to help
-                    you categorize and organize them. Each tag consists of a key and
-                    an optional value, both of which you define.
                   properties:
                     key:
                       type: string
@@ -241,12 +238,8 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The date value in ISO 8601 format. The timezone is always
-                  UTC. (YYYY-MM-DDThh:mm:ssZ)
                 type: string
               modifiedAt:
-                description: The date value in ISO 8601 format. The timezone is always
-                  UTC. (YYYY-MM-DDThh:mm:ssZ)
                 type: string
               monitorArn:
                 type: string

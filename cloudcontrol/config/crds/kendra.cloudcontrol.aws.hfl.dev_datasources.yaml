@@ -50,7 +50,6 @@ spec:
               customDocumentEnrichmentConfiguration:
                 properties:
                   inlineConfigurations:
-                    description: List of InlineCustomDocumentEnrichmentConfigurations
                     items:
                       properties:
                         condition:
@@ -230,7 +229,6 @@ spec:
                     - s3Bucket
                     type: object
                   roleArn:
-                    description: Role ARN
                     maxLength: 1284
                     minLength: 1
                     type: string
@@ -717,7 +715,6 @@ spec:
                     - tenantDomain
                     type: object
                   s3Configuration:
-                    description: S3 data source configuration
                     properties:
                       accessControlListConfiguration:
                         properties:
@@ -1143,7 +1140,6 @@ spec:
                     - serviceNowBuildVersion
                     type: object
                   sharePointConfiguration:
-                    description: SharePoint configuration
                     properties:
                       crawlAttachments:
                         type: boolean
@@ -1417,12 +1413,10 @@ spec:
                     type: object
                 type: object
               description:
-                description: Description of data source
                 maxLength: 1000
                 minLength: 1
                 type: string
               indexId:
-                description: ID of Index
                 maxLength: 36
                 minLength: 36
                 type: string
@@ -1451,17 +1445,14 @@ spec:
                     after the resource is made'
                   rule: self == oldSelf
               languageCode:
-                description: The code for a language.
                 maxLength: 10
                 minLength: 2
                 type: string
               name:
-                description: Name of data source
                 maxLength: 1000
                 minLength: 1
                 type: string
               roleArn:
-                description: Role ARN
                 maxLength: 1284
                 minLength: 1
                 type: string
@@ -1481,21 +1472,16 @@ spec:
                     type: object
                 type: object
               schedule:
-                description: Schedule
                 maxLength: 1000
                 type: string
               tags:
-                description: List of tags
                 items:
-                  description: A label for tagging Kendra resources
                   properties:
                     key:
-                      description: A string used to identify this tag
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: A string containing the value for the tag
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -1506,7 +1492,6 @@ spec:
                 maxItems: 200
                 type: array
               type:
-                description: Data source type
                 enum:
                 - S3
                 - SHAREPOINT
@@ -1615,7 +1600,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: ID of data source
                 type: string
             type: object
         required:

@@ -48,12 +48,10 @@ spec:
           spec:
             properties:
               description:
-                description: Description of the recipe
                 maxLength: 1024
                 minLength: 0
                 type: string
               name:
-                description: Recipe name
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -67,7 +65,6 @@ spec:
                     action:
                       properties:
                         operation:
-                          description: Step action operation
                           type: string
                         parameters:
                           properties:
@@ -130,21 +127,16 @@ spec:
                             includeInSplit:
                               type: string
                             input:
-                              description: Input
                               properties:
                                 dataCatalogInputDefinition:
                                   properties:
                                     catalogId:
-                                      description: Catalog id
                                       type: string
                                     databaseName:
-                                      description: Database name
                                       type: string
                                     tableName:
-                                      description: Table name
                                       type: string
                                     tempDirectory:
-                                      description: Input location
                                       properties:
                                         bucket:
                                           type: string
@@ -155,7 +147,6 @@ spec:
                                       type: object
                                   type: object
                                 s3InputDefinition:
-                                  description: Input location
                                   properties:
                                     bucket:
                                       type: string
@@ -243,21 +234,16 @@ spec:
                               type: string
                             secondaryInputs:
                               items:
-                                description: Secondary input
                                 properties:
                                   dataCatalogInputDefinition:
                                     properties:
                                       catalogId:
-                                        description: Catalog id
                                         type: string
                                       databaseName:
-                                        description: Database name
                                         type: string
                                       tableName:
-                                        description: Table name
                                         type: string
                                       tempDirectory:
-                                        description: Input location
                                         properties:
                                           bucket:
                                             type: string
@@ -268,7 +254,6 @@ spec:
                                         type: object
                                     type: object
                                   s3InputDefinition:
-                                    description: Input location
                                     properties:
                                       bucket:
                                         type: string
@@ -356,19 +341,13 @@ spec:
                       - operation
                       type: object
                     conditionExpressions:
-                      description: Condition expressions applied to the step action
                       items:
-                        description: Condition expressions applied to the step action
                         properties:
                           condition:
-                            description: Input condition to be applied to the target
-                              column
                             type: string
                           targetColumn:
-                            description: Name of the target column
                             type: string
                           value:
-                            description: Value of the condition
                             type: string
                         required:
                         - condition
@@ -381,7 +360,6 @@ spec:
                 type: array
               tags:
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       maxLength: 128

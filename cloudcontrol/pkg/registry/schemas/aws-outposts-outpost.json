@@ -1,134 +1,184 @@
 {
-  "typeName" : "AWS::Outposts::Outpost",
-  "description" : "Definition of AWS::Outposts::Outpost Resource Type",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^(?![aA][wW][sS]:)[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$"
+  "additionalIdentifiers": [
+    [
+      "/properties/OutpostId"
+    ]
+  ],
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "AvailabilityZone"
+      ]
+    },
+    {
+      "required": [
+        "AvailabilityZoneId"
+      ]
+    }
+  ],
+  "createOnlyProperties": [
+    "/properties/SiteId",
+    "/properties/AvailabilityZone",
+    "/properties/AvailabilityZoneId"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?![aA][wW][sS]:)[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256,
-          "pattern" : "^[\\S \\n]+$"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^[\\S \\n]+$",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "OutpostId" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 180,
-      "pattern" : "^op-[a-f0-9]{17}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "outposts:CreateOutpost",
+        "outposts:GetOutpost",
+        "outposts:TagResource"
+      ]
     },
-    "OutpostArn" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255,
-      "pattern" : "^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost/op-[a-f0-9]{17}$"
+    "delete": {
+      "permissions": [
+        "outposts:DeleteOutpost"
+      ]
     },
-    "OwnerId" : {
-      "type" : "string",
-      "minLength" : 12,
-      "maxLength" : 12,
-      "pattern" : "^\\d{12}$"
+    "list": {
+      "permissions": [
+        "outposts:ListOutposts"
+      ]
     },
-    "SiteId" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255,
-      "pattern" : "^os-[a-f0-9]{17}$"
+    "read": {
+      "permissions": [
+        "outposts:GetOutpost"
+      ]
     },
-    "SiteArn" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255,
-      "pattern" : "^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:site/(os-[a-f0-9]{17})$"
-    },
-    "Name" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255,
-      "pattern" : "^[\\S ]+$"
-    },
-    "Description" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1000,
-      "pattern" : "^[\\S ]*$"
-    },
-    "LifeCycleStatus" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 20,
-      "pattern" : "^[ A-Za-z]+$"
-    },
-    "AvailabilityZone" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1000,
-      "pattern" : "^([a-zA-Z]+-){1,3}([a-zA-Z]+)?(\\d+[a-zA-Z]?)?$"
-    },
-    "AvailabilityZoneId" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255,
-      "pattern" : "^[a-zA-Z]+\\d-[a-zA-Z]+\\d$"
-    },
-    "SupportedHardwareType" : {
-      "type" : "string",
-      "enum" : [ "RACK", "SERVER" ]
-    },
-    "Tags" : {
-      "type" : "array",
-      "maxItems" : 50,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "outposts:UpdateOutpost",
+        "outposts:GetOutpost",
+        "outposts:TagResource",
+        "outposts:UntagResource"
+      ]
     }
   },
-  "required" : [ "Name", "SiteId" ],
-  "anyOf" : [ {
-    "required" : [ "AvailabilityZone" ]
-  }, {
-    "required" : [ "AvailabilityZoneId" ]
-  } ],
-  "readOnlyProperties" : [ "/properties/OutpostId", "/properties/OutpostArn", "/properties/OwnerId", "/properties/SiteArn", "/properties/LifeCycleStatus" ],
-  "createOnlyProperties" : [ "/properties/SiteId", "/properties/AvailabilityZone", "/properties/AvailabilityZoneId" ],
-  "primaryIdentifier" : [ "/properties/OutpostArn" ],
-  "additionalIdentifiers" : [ [ "/properties/OutpostId" ] ],
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "outposts:TagResource", "outposts:UntagResource", "outposts:GetOutpost" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "outposts:CreateOutpost", "outposts:GetOutpost", "outposts:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/OutpostArn"
+  ],
+  "properties": {
+    "AvailabilityZone": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "pattern": "^([a-zA-Z]+-){1,3}([a-zA-Z]+)?(\\d+[a-zA-Z]?)?$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "outposts:GetOutpost" ]
+    "AvailabilityZoneId": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z]+\\d-[a-zA-Z]+\\d$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "outposts:UpdateOutpost", "outposts:GetOutpost", "outposts:TagResource", "outposts:UntagResource" ]
+    "Description": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "pattern": "^[\\S ]*$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "outposts:DeleteOutpost" ]
+    "LifeCycleStatus": {
+      "maxLength": 20,
+      "minLength": 1,
+      "pattern": "^[ A-Za-z]+$",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "outposts:ListOutposts" ]
+    "Name": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^[\\S ]+$",
+      "type": "string"
+    },
+    "OutpostArn": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost/op-[a-f0-9]{17}$",
+      "type": "string"
+    },
+    "OutpostId": {
+      "maxLength": 180,
+      "minLength": 1,
+      "pattern": "^op-[a-f0-9]{17}$",
+      "type": "string"
+    },
+    "OwnerId": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "^\\d{12}$",
+      "type": "string"
+    },
+    "SiteArn": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:site/(os-[a-f0-9]{17})$",
+      "type": "string"
+    },
+    "SiteId": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^os-[a-f0-9]{17}$",
+      "type": "string"
+    },
+    "SupportedHardwareType": {
+      "enum": [
+        "RACK",
+        "SERVER"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/OutpostId",
+    "/properties/OutpostArn",
+    "/properties/OwnerId",
+    "/properties/SiteArn",
+    "/properties/LifeCycleStatus"
+  ],
+  "required": [
+    "Name",
+    "SiteId"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "outposts:TagResource",
+      "outposts:UntagResource",
+      "outposts:GetOutpost"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Outposts::Outpost"
 }

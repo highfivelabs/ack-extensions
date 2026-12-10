@@ -1,748 +1,999 @@
 {
-  "typeName" : "AWS::CleanRooms::ConfiguredTable",
-  "description" : "Represents a table that can be associated with collaborations",
-  "definitions" : {
-    "AnalysisRuleColumnName" : {
-      "type" : "string",
-      "maxLength" : 127,
-      "minLength" : 1,
-      "pattern" : "^[a-z0-9_](([a-z0-9_ ]+-)*([a-z0-9_ ]+))?$"
+  "additionalProperties": false,
+  "definitions": {
+    "AdditionalAnalyses": {
+      "enum": [
+        "ALLOWED",
+        "REQUIRED",
+        "NOT_ALLOWED"
+      ],
+      "type": "string"
     },
-    "AggregateColumn" : {
-      "type" : "object",
-      "properties" : {
-        "ColumnNames" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/AnalysisRuleColumnName"
+    "AggregateColumn": {
+      "additionalProperties": false,
+      "properties": {
+        "ColumnNames": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AnalysisRuleColumnName"
           },
-          "minItems" : 1
+          "minItems": 1,
+          "type": "array"
         },
-        "Function" : {
-          "$ref" : "#/definitions/AggregateFunctionName"
+        "Function": {
+          "$ref": "#/definitions/AggregateFunctionName"
         }
       },
-      "required" : [ "ColumnNames", "Function" ],
-      "additionalProperties" : false
+      "required": [
+        "ColumnNames",
+        "Function"
+      ],
+      "type": "object"
     },
-    "AggregateFunctionName" : {
-      "type" : "string",
-      "enum" : [ "SUM", "SUM_DISTINCT", "COUNT", "COUNT_DISTINCT", "AVG" ]
+    "AggregateFunctionName": {
+      "enum": [
+        "SUM",
+        "SUM_DISTINCT",
+        "COUNT",
+        "COUNT_DISTINCT",
+        "AVG"
+      ],
+      "type": "string"
     },
-    "AggregationConstraint" : {
-      "type" : "object",
-      "properties" : {
-        "ColumnName" : {
-          "$ref" : "#/definitions/AnalysisRuleColumnName"
+    "AggregationConstraint": {
+      "additionalProperties": false,
+      "properties": {
+        "ColumnName": {
+          "$ref": "#/definitions/AnalysisRuleColumnName"
         },
-        "Minimum" : {
-          "type" : "number",
-          "minimum" : 2,
-          "maximum" : 100000
+        "Minimum": {
+          "maximum": 100000,
+          "minimum": 2,
+          "type": "number"
         },
-        "Type" : {
-          "$ref" : "#/definitions/AggregationType"
+        "Type": {
+          "$ref": "#/definitions/AggregationType"
         }
       },
-      "required" : [ "ColumnName", "Minimum", "Type" ],
-      "additionalProperties" : false
+      "required": [
+        "ColumnName",
+        "Minimum",
+        "Type"
+      ],
+      "type": "object"
     },
-    "AggregationType" : {
-      "type" : "string",
-      "enum" : [ "COUNT_DISTINCT" ]
-    },
-    "JoinOperator" : {
-      "type" : "string",
-      "enum" : [ "OR", "AND" ]
-    },
-    "AnalysisMethod" : {
-      "type" : "string",
-      "enum" : [ "DIRECT_QUERY", "DIRECT_JOB", "MULTIPLE" ]
-    },
-    "SelectedAnalysisMethod" : {
-      "type" : "string",
-      "enum" : [ "DIRECT_QUERY", "DIRECT_JOB" ]
-    },
-    "SelectedAnalysisMethods" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/SelectedAnalysisMethod"
-      }
-    },
-    "JoinRequiredOption" : {
-      "type" : "string",
-      "enum" : [ "QUERY_RUNNER" ]
-    },
-    "ScalarFunctions" : {
-      "type" : "string",
-      "enum" : [ "TRUNC", "ABS", "CEILING", "FLOOR", "LN", "LOG", "ROUND", "SQRT", "CAST", "LOWER", "RTRIM", "UPPER", "COALESCE", "CONVERT", "CURRENT_DATE", "DATEADD", "EXTRACT", "GETDATE", "SUBSTRING", "TO_CHAR", "TO_DATE", "TO_NUMBER", "TO_TIMESTAMP", "TRIM" ]
-    },
-    "AnalysisRuleAggregation" : {
-      "type" : "object",
-      "properties" : {
-        "AggregateColumns" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/AggregateColumn"
+    "AggregationThreshold": {
+      "additionalProperties": false,
+      "properties": {
+        "AllowedAggregateExpressionType": {
+          "$ref": "#/definitions/AllowedAggregateExpressionType"
+        },
+        "IdentityColumns": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AnalysisRuleColumnName"
           },
-          "minItems" : 1
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
         },
-        "JoinColumns" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/AnalysisRuleColumnName"
-          }
+        "MinimumIdentityCount": {
+          "maximum": 100000,
+          "minimum": 2,
+          "type": "integer"
         },
-        "AllowedJoinOperators" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/JoinOperator"
+        "OutputColumnThresholds": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/OutputColumnThreshold"
           },
-          "maxItems" : 2
+          "type": "array"
         },
-        "JoinRequired" : {
-          "$ref" : "#/definitions/JoinRequiredOption"
+        "Type": {
+          "$ref": "#/definitions/AggregationThresholdType"
+        }
+      },
+      "required": [
+        "IdentityColumns",
+        "MinimumIdentityCount",
+        "Type",
+        "AllowedAggregateExpressionType"
+      ],
+      "type": "object"
+    },
+    "AggregationThresholdType": {
+      "enum": [
+        "COUNT_DISTINCT"
+      ],
+      "type": "string"
+    },
+    "AggregationType": {
+      "enum": [
+        "COUNT_DISTINCT"
+      ],
+      "type": "string"
+    },
+    "AllowedAggregateExpressionType": {
+      "enum": [
+        "COLUMNS_ONLY",
+        "ANY_EXPRESSION"
+      ],
+      "type": "string"
+    },
+    "AllowedAnalyses": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/AllowedAnalysis"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "AllowedAnalysis": {
+      "maxLength": 200,
+      "minLength": 0,
+      "pattern": "(ANY_QUERY|ANY_JOB|arn:[\\w]{3}:cleanrooms:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:membership/[\\d\\w-]+/analysistemplate/[\\d\\w-]+)",
+      "type": "string"
+    },
+    "AllowedAnalysisProvider": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "\\d+",
+      "type": "string"
+    },
+    "AllowedAnalysisProviders": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/AllowedAnalysisProvider"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "AnalysisMethod": {
+      "enum": [
+        "DIRECT_QUERY",
+        "DIRECT_JOB",
+        "MULTIPLE"
+      ],
+      "type": "string"
+    },
+    "AnalysisRule": {
+      "additionalProperties": false,
+      "properties": {
+        "Policy": {
+          "$ref": "#/definitions/ConfiguredTableAnalysisRulePolicy"
         },
-        "DimensionColumns" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/AnalysisRuleColumnName"
-          }
+        "Type": {
+          "$ref": "#/definitions/ConfiguredTableAnalysisRuleType"
+        }
+      },
+      "required": [
+        "Type",
+        "Policy"
+      ],
+      "type": "object"
+    },
+    "AnalysisRuleAggregation": {
+      "additionalProperties": false,
+      "properties": {
+        "AdditionalAnalyses": {
+          "$ref": "#/definitions/AdditionalAnalyses"
         },
-        "ScalarFunctions" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/ScalarFunctions"
-          }
-        },
-        "OutputConstraints" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/AggregationConstraint"
+        "AggregateColumns": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AggregateColumn"
           },
-          "minItems" : 1
+          "minItems": 1,
+          "type": "array"
         },
-        "AdditionalAnalyses" : {
-          "$ref" : "#/definitions/AdditionalAnalyses"
-        }
-      },
-      "required" : [ "AggregateColumns", "JoinColumns", "DimensionColumns", "ScalarFunctions", "OutputConstraints" ],
-      "additionalProperties" : false
-    },
-    "AnalysisRuleList" : {
-      "type" : "object",
-      "properties" : {
-        "JoinColumns" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/AnalysisRuleColumnName"
+        "AllowedJoinOperators": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/JoinOperator"
           },
-          "minItems" : 1
+          "maxItems": 2,
+          "type": "array"
         },
-        "AllowedJoinOperators" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/JoinOperator"
+        "DimensionColumns": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AnalysisRuleColumnName"
           },
-          "maxItems" : 2
+          "type": "array"
         },
-        "ListColumns" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/AnalysisRuleColumnName"
-          }
-        },
-        "AdditionalAnalyses" : {
-          "$ref" : "#/definitions/AdditionalAnalyses"
-        }
-      },
-      "required" : [ "JoinColumns", "ListColumns" ],
-      "additionalProperties" : false
-    },
-    "AllowedAnalysis" : {
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 200,
-      "pattern" : "(ANY_QUERY|ANY_JOB|arn:[\\w]{3}:cleanrooms:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:membership/[\\d\\w-]+/analysistemplate/[\\d\\w-]+)"
-    },
-    "AllowedAnalyses" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "minItems" : 0,
-      "items" : {
-        "$ref" : "#/definitions/AllowedAnalysis"
-      }
-    },
-    "AllowedAnalysisProvider" : {
-      "type" : "string",
-      "minLength" : 12,
-      "maxLength" : 12,
-      "pattern" : "\\d+"
-    },
-    "AllowedAnalysisProviders" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "minItems" : 0,
-      "items" : {
-        "$ref" : "#/definitions/AllowedAnalysisProvider"
-      }
-    },
-    "DisallowedOutputColumns" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "minItems" : 0,
-      "items" : {
-        "$ref" : "#/definitions/AnalysisRuleColumnName"
-      }
-    },
-    "AdditionalAnalyses" : {
-      "type" : "string",
-      "enum" : [ "ALLOWED", "REQUIRED", "NOT_ALLOWED" ]
-    },
-    "DifferentialPrivacyColumn" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string"
-        }
-      },
-      "required" : [ "Name" ],
-      "additionalProperties" : false
-    },
-    "DifferentialPrivacy" : {
-      "type" : "object",
-      "properties" : {
-        "Columns" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/DifferentialPrivacyColumn"
+        "JoinColumns": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AnalysisRuleColumnName"
           },
-          "minItems" : 1
-        }
-      },
-      "required" : [ "Columns" ],
-      "additionalProperties" : false
-    },
-    "OutputColumnThreshold" : {
-      "type" : "object",
-      "properties" : {
-        "OutputColumnName" : {
-          "$ref" : "#/definitions/AnalysisRuleColumnName"
+          "type": "array"
         },
-        "MinimumIdentityCount" : {
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 100000
-        }
-      },
-      "required" : [ "OutputColumnName", "MinimumIdentityCount" ],
-      "additionalProperties" : false
-    },
-    "AggregationThresholdType" : {
-      "type" : "string",
-      "enum" : [ "COUNT_DISTINCT" ]
-    },
-    "AllowedAggregateExpressionType" : {
-      "type" : "string",
-      "enum" : [ "COLUMNS_ONLY", "ANY_EXPRESSION" ]
-    },
-    "AggregationThreshold" : {
-      "type" : "object",
-      "properties" : {
-        "IdentityColumns" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/AnalysisRuleColumnName"
+        "JoinRequired": {
+          "$ref": "#/definitions/JoinRequiredOption"
+        },
+        "OutputConstraints": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AggregationConstraint"
           },
-          "maxItems" : 1,
-          "minItems" : 1
+          "minItems": 1,
+          "type": "array"
         },
-        "MinimumIdentityCount" : {
-          "type" : "integer",
-          "minimum" : 2,
-          "maximum" : 100000
-        },
-        "Type" : {
-          "$ref" : "#/definitions/AggregationThresholdType"
-        },
-        "OutputColumnThresholds" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/OutputColumnThreshold"
-          }
-        },
-        "AllowedAggregateExpressionType" : {
-          "$ref" : "#/definitions/AllowedAggregateExpressionType"
-        }
-      },
-      "required" : [ "IdentityColumns", "MinimumIdentityCount", "Type", "AllowedAggregateExpressionType" ],
-      "additionalProperties" : false
-    },
-    "ComparisonControls" : {
-      "type" : "object",
-      "properties" : {
-        "AllowedLiteralComparisonColumns" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/AnalysisRuleColumnName"
-          }
-        },
-        "AllowedColumnComparisonColumns" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/AnalysisRuleColumnName"
-          }
-        }
-      },
-      "required" : [ "AllowedLiteralComparisonColumns", "AllowedColumnComparisonColumns" ],
-      "additionalProperties" : false
-    },
-    "AnalysisRuleCustom" : {
-      "type" : "object",
-      "properties" : {
-        "AllowedAnalyses" : {
-          "$ref" : "#/definitions/AllowedAnalyses"
-        },
-        "AllowedAnalysisProviders" : {
-          "$ref" : "#/definitions/AllowedAnalysisProviders"
-        },
-        "DifferentialPrivacy" : {
-          "$ref" : "#/definitions/DifferentialPrivacy"
-        },
-        "DisallowedOutputColumns" : {
-          "$ref" : "#/definitions/DisallowedOutputColumns"
-        },
-        "AdditionalAnalyses" : {
-          "$ref" : "#/definitions/AdditionalAnalyses"
-        },
-        "AggregationThresholds" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/AggregationThreshold"
+        "ScalarFunctions": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/ScalarFunctions"
           },
-          "minItems" : 1,
-          "maxItems" : 1
-        },
-        "ComparisonControls" : {
-          "$ref" : "#/definitions/ComparisonControls"
+          "type": "array"
         }
       },
-      "required" : [ "AllowedAnalyses" ],
-      "additionalProperties" : false
+      "required": [
+        "AggregateColumns",
+        "JoinColumns",
+        "DimensionColumns",
+        "ScalarFunctions",
+        "OutputConstraints"
+      ],
+      "type": "object"
     },
-    "ConfiguredTableAnalysisRulePolicy" : {
-      "type" : "object",
-      "title" : "V1",
-      "properties" : {
-        "V1" : {
-          "$ref" : "#/definitions/ConfiguredTableAnalysisRulePolicyV1"
+    "AnalysisRuleColumnName": {
+      "maxLength": 127,
+      "minLength": 1,
+      "pattern": "^[a-z0-9_](([a-z0-9_ ]+-)*([a-z0-9_ ]+))?$",
+      "type": "string"
+    },
+    "AnalysisRuleCustom": {
+      "additionalProperties": false,
+      "properties": {
+        "AdditionalAnalyses": {
+          "$ref": "#/definitions/AdditionalAnalyses"
+        },
+        "AggregationThresholds": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AggregationThreshold"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        },
+        "AllowedAnalyses": {
+          "$ref": "#/definitions/AllowedAnalyses"
+        },
+        "AllowedAnalysisProviders": {
+          "$ref": "#/definitions/AllowedAnalysisProviders"
+        },
+        "ComparisonControls": {
+          "$ref": "#/definitions/ComparisonControls"
+        },
+        "DifferentialPrivacy": {
+          "$ref": "#/definitions/DifferentialPrivacy"
+        },
+        "DisallowedOutputColumns": {
+          "$ref": "#/definitions/DisallowedOutputColumns"
         }
       },
-      "required" : [ "V1" ],
-      "additionalProperties" : false
+      "required": [
+        "AllowedAnalyses"
+      ],
+      "type": "object"
     },
-    "ConfiguredTableAnalysisRulePolicyV1" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "List",
-        "properties" : {
-          "List" : {
-            "$ref" : "#/definitions/AnalysisRuleList"
-          }
+    "AnalysisRuleList": {
+      "additionalProperties": false,
+      "properties": {
+        "AdditionalAnalyses": {
+          "$ref": "#/definitions/AdditionalAnalyses"
         },
-        "required" : [ "List" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Aggregation",
-        "properties" : {
-          "Aggregation" : {
-            "$ref" : "#/definitions/AnalysisRuleAggregation"
-          }
+        "AllowedJoinOperators": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/JoinOperator"
+          },
+          "maxItems": 2,
+          "type": "array"
         },
-        "required" : [ "Aggregation" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Custom",
-        "properties" : {
-          "Custom" : {
-            "$ref" : "#/definitions/AnalysisRuleCustom"
-          }
+        "JoinColumns": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AnalysisRuleColumnName"
+          },
+          "minItems": 1,
+          "type": "array"
         },
-        "required" : [ "Custom" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "ConfiguredTableAnalysisRuleType" : {
-      "type" : "string",
-      "enum" : [ "AGGREGATION", "LIST", "CUSTOM" ]
-    },
-    "CommercialRegion" : {
-      "type" : "string",
-      "enum" : [ "us-west-1", "us-west-2", "us-east-1", "us-east-2", "af-south-1", "ap-east-1", "ap-south-2", "ap-southeast-1", "ap-southeast-2", "ap-southeast-5", "ap-southeast-4", "ap-southeast-7", "ap-south-1", "ap-northeast-3", "ap-northeast-1", "ap-northeast-2", "ca-central-1", "ca-west-1", "eu-south-1", "eu-west-3", "eu-south-2", "eu-central-2", "eu-central-1", "eu-north-1", "eu-west-1", "eu-west-2", "me-south-1", "me-central-1", "il-central-1", "sa-east-1", "mx-central-1", "ap-east-2" ]
-    },
-    "GlueTableReference" : {
-      "type" : "object",
-      "properties" : {
-        "TableName" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "pattern" : "^[a-zA-Z0-9_](([a-zA-Z0-9_ ]+-)*([a-zA-Z0-9_ ]+))?$"
-        },
-        "DatabaseName" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "pattern" : "^[a-zA-Z0-9_](([a-zA-Z0-9_ ]+-)*([a-zA-Z0-9_ ]+))?$"
-        },
-        "Region" : {
-          "$ref" : "#/definitions/CommercialRegion"
+        "ListColumns": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AnalysisRuleColumnName"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "DatabaseName", "TableName" ],
-      "additionalProperties" : false
+      "required": [
+        "JoinColumns",
+        "ListColumns"
+      ],
+      "type": "object"
     },
-    "SnowflakeTableReference" : {
-      "type" : "object",
-      "properties" : {
-        "SecretArn" : {
-          "type" : "string",
-          "maxLength" : 256
+    "AthenaTableReference": {
+      "additionalProperties": false,
+      "properties": {
+        "CatalogName": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "type": "string"
         },
-        "AccountIdentifier" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 3
+        "DatabaseName": {
+          "maxLength": 128,
+          "type": "string"
         },
-        "DatabaseName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1
+        "OutputLocation": {
+          "maxLength": 1024,
+          "minLength": 8,
+          "type": "string"
         },
-        "TableName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1
+        "Region": {
+          "$ref": "#/definitions/CommercialRegion"
         },
-        "SchemaName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1
+        "TableName": {
+          "maxLength": 128,
+          "type": "string"
         },
-        "TableSchema" : {
-          "$ref" : "#/definitions/SnowflakeTableSchema"
+        "WorkGroup": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "AccountIdentifier", "DatabaseName", "SchemaName", "SecretArn", "TableName", "TableSchema" ],
-      "additionalProperties" : false
+      "required": [
+        "DatabaseName",
+        "TableName",
+        "WorkGroup"
+      ],
+      "type": "object"
     },
-    "SnowflakeTableSchema" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "V1",
-        "properties" : {
-          "V1" : {
-            "type" : "array",
-            "insertionOrder" : false,
-            "items" : {
-              "$ref" : "#/definitions/SnowflakeTableSchemaV1"
-            },
-            "maxItems" : 250,
-            "minItems" : 1
-          }
-        },
-        "required" : [ "V1" ],
-        "additionalProperties" : false
-      } ]
+    "CommercialRegion": {
+      "enum": [
+        "us-west-1",
+        "us-west-2",
+        "us-east-1",
+        "us-east-2",
+        "af-south-1",
+        "ap-east-1",
+        "ap-south-2",
+        "ap-southeast-1",
+        "ap-southeast-2",
+        "ap-southeast-5",
+        "ap-southeast-4",
+        "ap-southeast-7",
+        "ap-south-1",
+        "ap-northeast-3",
+        "ap-northeast-1",
+        "ap-northeast-2",
+        "ca-central-1",
+        "ca-west-1",
+        "eu-south-1",
+        "eu-west-3",
+        "eu-south-2",
+        "eu-central-2",
+        "eu-central-1",
+        "eu-north-1",
+        "eu-west-1",
+        "eu-west-2",
+        "me-south-1",
+        "me-central-1",
+        "il-central-1",
+        "sa-east-1",
+        "mx-central-1",
+        "ap-east-2"
+      ],
+      "type": "string"
     },
-    "SnowflakeTableSchemaV1" : {
-      "type" : "object",
-      "properties" : {
-        "ColumnName" : {
-          "type" : "string",
-          "maxLength" : 128
+    "ComparisonControls": {
+      "additionalProperties": false,
+      "properties": {
+        "AllowedColumnComparisonColumns": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AnalysisRuleColumnName"
+          },
+          "type": "array"
         },
-        "ColumnType" : {
-          "type" : "string",
-          "maxLength" : 255
+        "AllowedLiteralComparisonColumns": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AnalysisRuleColumnName"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "ColumnName", "ColumnType" ],
-      "additionalProperties" : false
+      "required": [
+        "AllowedLiteralComparisonColumns",
+        "AllowedColumnComparisonColumns"
+      ],
+      "type": "object"
     },
-    "AthenaTableReference" : {
-      "type" : "object",
-      "properties" : {
-        "WorkGroup" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1
-        },
-        "OutputLocation" : {
-          "type" : "string",
-          "maxLength" : 1024,
-          "minLength" : 8
-        },
-        "DatabaseName" : {
-          "type" : "string",
-          "maxLength" : 128
-        },
-        "TableName" : {
-          "type" : "string",
-          "maxLength" : 128
-        },
-        "Region" : {
-          "$ref" : "#/definitions/CommercialRegion"
-        },
-        "CatalogName" : {
-          "type" : "string",
-          "maxLength" : 64,
-          "minLength" : 1,
-          "pattern" : "^[a-zA-Z0-9_-]+$"
+    "ConfiguredTableAnalysisRulePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "V1": {
+          "$ref": "#/definitions/ConfiguredTableAnalysisRulePolicyV1"
         }
       },
-      "required" : [ "DatabaseName", "TableName", "WorkGroup" ],
-      "additionalProperties" : false
+      "required": [
+        "V1"
+      ],
+      "type": "object"
     },
-    "DatabricksTableReference" : {
-      "type" : "object",
-      "properties" : {
-        "SchemaName" : {
-          "type" : "string",
-          "maxLength" : 255,
-          "minLength" : 1,
-          "pattern" : "^[\\p{L}\\p{M}\\p{N}\\p{Pc}\\p{Pd}]+$"
+    "ConfiguredTableAnalysisRulePolicyV1": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "List": {
+              "$ref": "#/definitions/AnalysisRuleList"
+            }
+          },
+          "required": [
+            "List"
+          ],
+          "type": "object"
         },
-        "TableName" : {
-          "type" : "string",
-          "maxLength" : 255,
-          "minLength" : 1,
-          "pattern" : "^[\\p{L}\\p{M}\\p{N}\\p{Pc}\\p{Pd}]+$"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Aggregation": {
+              "$ref": "#/definitions/AnalysisRuleAggregation"
+            }
+          },
+          "required": [
+            "Aggregation"
+          ],
+          "type": "object"
         },
-        "WorkspaceUrl" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 10,
-          "pattern" : "^https://[a-zA-Z0-9.-]+\\.cloud\\.databricks\\.com/?$"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Custom": {
+              "$ref": "#/definitions/AnalysisRuleCustom"
+            }
+          },
+          "required": [
+            "Custom"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ConfiguredTableAnalysisRuleType": {
+      "enum": [
+        "AGGREGATION",
+        "LIST",
+        "CUSTOM"
+      ],
+      "type": "string"
+    },
+    "DatabricksConnectionType": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "DeltaSharing": {
+              "$ref": "#/definitions/DatabricksDeltaSharingConnection"
+            }
+          },
+          "required": [
+            "DeltaSharing"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "DatabricksDeltaSharingConnection": {
+      "additionalProperties": false,
+      "properties": {
+        "DeltaShareEndpoint": {
+          "maxLength": 1024,
+          "minLength": 10,
+          "pattern": "^https://(?:[a-zA-Z0-9.-]+\\.cloud\\.databricks\\.com/api/2\\.0/delta-sharing|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.opensharing\\.[a-z0-9-]+\\.cloud\\.databricks\\.com/api/2\\.0/opensharing)/metastores/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/recipients/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
         },
-        "ConnectionType" : {
-          "$ref" : "#/definitions/DatabricksConnectionType"
+        "ShareName": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^[\\p{L}\\p{M}\\p{N}\\p{Pc}\\p{Pd}]+$",
+          "type": "string"
         }
       },
-      "required" : [ "ConnectionType", "SchemaName", "TableName", "WorkspaceUrl" ],
-      "additionalProperties" : false
+      "required": [
+        "DeltaShareEndpoint",
+        "ShareName"
+      ],
+      "type": "object"
     },
-    "DatabricksConnectionType" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "DeltaSharing",
-        "properties" : {
-          "DeltaSharing" : {
-            "$ref" : "#/definitions/DatabricksDeltaSharingConnection"
-          }
+    "DatabricksTableReference": {
+      "additionalProperties": false,
+      "properties": {
+        "ConnectionType": {
+          "$ref": "#/definitions/DatabricksConnectionType"
         },
-        "required" : [ "DeltaSharing" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "DatabricksDeltaSharingConnection" : {
-      "type" : "object",
-      "properties" : {
-        "DeltaShareEndpoint" : {
-          "type" : "string",
-          "maxLength" : 1024,
-          "minLength" : 10,
-          "pattern" : "^https://(?:[a-zA-Z0-9.-]+\\.cloud\\.databricks\\.com/api/2\\.0/delta-sharing|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.opensharing\\.[a-z0-9-]+\\.cloud\\.databricks\\.com/api/2\\.0/opensharing)/metastores/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/recipients/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        "SchemaName": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^[\\p{L}\\p{M}\\p{N}\\p{Pc}\\p{Pd}]+$",
+          "type": "string"
         },
-        "ShareName" : {
-          "type" : "string",
-          "maxLength" : 255,
-          "minLength" : 1,
-          "pattern" : "^[\\p{L}\\p{M}\\p{N}\\p{Pc}\\p{Pd}]+$"
+        "TableName": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^[\\p{L}\\p{M}\\p{N}\\p{Pc}\\p{Pd}]+$",
+          "type": "string"
+        },
+        "WorkspaceUrl": {
+          "maxLength": 256,
+          "minLength": 10,
+          "pattern": "^https://[a-zA-Z0-9.-]+\\.cloud\\.databricks\\.com/?$",
+          "type": "string"
         }
       },
-      "required" : [ "DeltaShareEndpoint", "ShareName" ],
-      "additionalProperties" : false
+      "required": [
+        "ConnectionType",
+        "SchemaName",
+        "TableName",
+        "WorkspaceUrl"
+      ],
+      "type": "object"
     },
-    "AnalysisRule" : {
-      "type" : "object",
-      "properties" : {
-        "Type" : {
-          "$ref" : "#/definitions/ConfiguredTableAnalysisRuleType"
-        },
-        "Policy" : {
-          "$ref" : "#/definitions/ConfiguredTableAnalysisRulePolicy"
+    "DifferentialPrivacy": {
+      "additionalProperties": false,
+      "properties": {
+        "Columns": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/DifferentialPrivacyColumn"
+          },
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "Type", "Policy" ],
-      "additionalProperties" : false
+      "required": [
+        "Columns"
+      ],
+      "type": "object"
     },
-    "TableReference" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Glue",
-        "properties" : {
-          "Glue" : {
-            "$ref" : "#/definitions/GlueTableReference"
-          }
-        },
-        "required" : [ "Glue" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Snowflake",
-        "properties" : {
-          "Snowflake" : {
-            "$ref" : "#/definitions/SnowflakeTableReference"
-          }
-        },
-        "required" : [ "Snowflake" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Athena",
-        "properties" : {
-          "Athena" : {
-            "$ref" : "#/definitions/AthenaTableReference"
-          }
-        },
-        "required" : [ "Athena" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Databricks",
-        "properties" : {
-          "Databricks" : {
-            "$ref" : "#/definitions/DatabricksTableReference"
-          }
-        },
-        "required" : [ "Databricks" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 256
+    "DifferentialPrivacyColumn": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "required": [
+        "Name"
+      ],
+      "type": "object"
+    },
+    "DisallowedOutputColumns": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/AnalysisRuleColumnName"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "GlueTableReference": {
+      "additionalProperties": false,
+      "properties": {
+        "DatabaseName": {
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_](([a-zA-Z0-9_ ]+-)*([a-zA-Z0-9_ ]+))?$",
+          "type": "string"
+        },
+        "Region": {
+          "$ref": "#/definitions/CommercialRegion"
+        },
+        "TableName": {
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_](([a-zA-Z0-9_ ]+-)*([a-zA-Z0-9_ ]+))?$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "DatabaseName",
+        "TableName"
+      ],
+      "type": "object"
+    },
+    "JoinOperator": {
+      "enum": [
+        "OR",
+        "AND"
+      ],
+      "type": "string"
+    },
+    "JoinRequiredOption": {
+      "enum": [
+        "QUERY_RUNNER"
+      ],
+      "type": "string"
+    },
+    "OutputColumnThreshold": {
+      "additionalProperties": false,
+      "properties": {
+        "MinimumIdentityCount": {
+          "maximum": 100000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "OutputColumnName": {
+          "$ref": "#/definitions/AnalysisRuleColumnName"
+        }
+      },
+      "required": [
+        "OutputColumnName",
+        "MinimumIdentityCount"
+      ],
+      "type": "object"
+    },
+    "ScalarFunctions": {
+      "enum": [
+        "TRUNC",
+        "ABS",
+        "CEILING",
+        "FLOOR",
+        "LN",
+        "LOG",
+        "ROUND",
+        "SQRT",
+        "CAST",
+        "LOWER",
+        "RTRIM",
+        "UPPER",
+        "COALESCE",
+        "CONVERT",
+        "CURRENT_DATE",
+        "DATEADD",
+        "EXTRACT",
+        "GETDATE",
+        "SUBSTRING",
+        "TO_CHAR",
+        "TO_DATE",
+        "TO_NUMBER",
+        "TO_TIMESTAMP",
+        "TRIM"
+      ],
+      "type": "string"
+    },
+    "SelectedAnalysisMethod": {
+      "enum": [
+        "DIRECT_QUERY",
+        "DIRECT_JOB"
+      ],
+      "type": "string"
+    },
+    "SelectedAnalysisMethods": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/SelectedAnalysisMethod"
+      },
+      "type": "array"
+    },
+    "SnowflakeTableReference": {
+      "additionalProperties": false,
+      "properties": {
+        "AccountIdentifier": {
+          "maxLength": 256,
+          "minLength": 3,
+          "type": "string"
+        },
+        "DatabaseName": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "SchemaName": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "SecretArn": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "TableName": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "TableSchema": {
+          "$ref": "#/definitions/SnowflakeTableSchema"
+        }
+      },
+      "required": [
+        "AccountIdentifier",
+        "DatabaseName",
+        "SchemaName",
+        "SecretArn",
+        "TableName",
+        "TableSchema"
+      ],
+      "type": "object"
+    },
+    "SnowflakeTableSchema": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "V1": {
+              "insertionOrder": false,
+              "items": {
+                "$ref": "#/definitions/SnowflakeTableSchemaV1"
+              },
+              "maxItems": 250,
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "V1"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SnowflakeTableSchemaV1": {
+      "additionalProperties": false,
+      "properties": {
+        "ColumnName": {
+          "maxLength": 128,
+          "type": "string"
+        },
+        "ColumnType": {
+          "maxLength": 255,
+          "type": "string"
+        }
+      },
+      "required": [
+        "ColumnName",
+        "ColumnType"
+      ],
+      "type": "object"
+    },
+    "TableReference": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Glue": {
+              "$ref": "#/definitions/GlueTableReference"
+            }
+          },
+          "required": [
+            "Glue"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Snowflake": {
+              "$ref": "#/definitions/SnowflakeTableReference"
+            }
+          },
+          "required": [
+            "Snowflake"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Athena": {
+              "$ref": "#/definitions/AthenaTableReference"
+            }
+          },
+          "required": [
+            "Athena"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Databricks": {
+              "$ref": "#/definitions/DatabricksTableReference"
+            }
+          },
+          "required": [
+            "Databricks"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "maxLength" : 100
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cleanrooms:CreateConfiguredTable",
+        "cleanrooms:DeleteConfiguredTable",
+        "cleanrooms:DeleteConfiguredTableAnalysisRule",
+        "cleanrooms:CreateConfiguredTableAnalysisRule",
+        "cleanrooms:GetConfiguredTable",
+        "cleanrooms:GetConfiguredTableAnalysisRule",
+        "glue:GetDatabase",
+        "glue:GetDatabases",
+        "glue:GetTable",
+        "glue:GetTables",
+        "glue:GetPartition",
+        "glue:GetPartitions",
+        "glue:BatchGetPartition",
+        "glue:GetSchemaVersion",
+        "cleanrooms:ListTagsForResource",
+        "cleanrooms:TagResource",
+        "cleanrooms:ListConfiguredTables",
+        "athena:GetTableMetadata"
+      ]
     },
-    "Tags" : {
-      "description" : "An arbitrary set of tags (key-value pairs) for this cleanrooms collaboration.",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "uniqueItems" : true,
-      "type" : "array"
+    "delete": {
+      "permissions": [
+        "cleanrooms:DeleteConfiguredTable",
+        "cleanrooms:GetConfiguredTable",
+        "cleanrooms:ListConfiguredTables",
+        "cleanrooms:GetConfiguredTableAnalysisRule",
+        "cleanrooms:DeleteConfiguredTableAnalysisRule",
+        "cleanrooms:ListTagsForResource",
+        "cleanrooms:UntagResource",
+        "glue:GetDatabase",
+        "glue:GetDatabases",
+        "glue:GetTable",
+        "glue:GetTables",
+        "glue:GetPartition",
+        "glue:GetPartitions",
+        "glue:BatchGetPartition",
+        "glue:GetSchemaVersion"
+      ]
     },
-    "AllowedColumns" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string",
-        "maxLength" : 128,
-        "pattern" : "^[a-z0-9_](([a-z0-9_ ]+-)*([a-z0-9_ ]+))?$"
-      },
-      "maxItems" : 100,
-      "minItems" : 1
+    "list": {
+      "permissions": [
+        "cleanrooms:ListConfiguredTables"
+      ]
     },
-    "AnalysisMethod" : {
-      "$ref" : "#/definitions/AnalysisMethod"
+    "read": {
+      "permissions": [
+        "cleanrooms:GetConfiguredTable",
+        "cleanrooms:GetConfiguredTableAnalysisRule",
+        "cleanrooms:ListTagsForResource"
+      ]
     },
-    "SelectedAnalysisMethods" : {
-      "$ref" : "#/definitions/SelectedAnalysisMethods"
-    },
-    "ConfiguredTableIdentifier" : {
-      "type" : "string",
-      "maxLength" : 36,
-      "minLength" : 36,
-      "pattern" : "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
-    },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 255,
-      "pattern" : "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\t\\r\\n]*$"
-    },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 100,
-      "minLength" : 1,
-      "pattern" : "^(?!\\s*$)[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\t]*$"
-    },
-    "AnalysisRules" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/AnalysisRule"
-      },
-      "maxItems" : 1,
-      "minItems" : 1
-    },
-    "TableReference" : {
-      "$ref" : "#/definitions/TableReference"
+    "update": {
+      "permissions": [
+        "cleanrooms:UpdateConfiguredTable",
+        "cleanrooms:UpdateConfiguredTableReference",
+        "cleanrooms:UpdateConfiguredTableAllowedColumns",
+        "cleanrooms:GetConfiguredTable",
+        "cleanrooms:CreateConfiguredTableAnalysisRule",
+        "cleanrooms:UpdateConfiguredTableAnalysisRule",
+        "cleanrooms:GetConfiguredTableAnalysisRule",
+        "cleanrooms:DeleteConfiguredTableAnalysisRule",
+        "cleanrooms:ListTagsForResource",
+        "cleanrooms:TagResource",
+        "cleanrooms:UntagResource",
+        "glue:GetDatabase",
+        "glue:GetDatabases",
+        "glue:GetTable",
+        "glue:GetTables",
+        "glue:GetPartition",
+        "glue:GetPartitions",
+        "glue:BatchGetPartition",
+        "glue:GetSchemaVersion"
+      ]
     }
   },
-  "required" : [ "AllowedColumns", "AnalysisMethod", "Name", "TableReference" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/ConfiguredTableIdentifier" ],
-  "primaryIdentifier" : [ "/properties/ConfiguredTableIdentifier" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "cleanrooms:ListTagsForResource", "cleanrooms:UntagResource", "cleanrooms:TagResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "cleanrooms:CreateConfiguredTable", "cleanrooms:DeleteConfiguredTable", "cleanrooms:DeleteConfiguredTableAnalysisRule", "cleanrooms:CreateConfiguredTableAnalysisRule", "cleanrooms:GetConfiguredTable", "cleanrooms:GetConfiguredTableAnalysisRule", "glue:GetDatabase", "glue:GetDatabases", "glue:GetTable", "glue:GetTables", "glue:GetPartition", "glue:GetPartitions", "glue:BatchGetPartition", "glue:GetSchemaVersion", "cleanrooms:ListTagsForResource", "cleanrooms:TagResource", "cleanrooms:ListConfiguredTables", "athena:GetTableMetadata" ]
+  "primaryIdentifier": [
+    "/properties/ConfiguredTableIdentifier"
+  ],
+  "properties": {
+    "AllowedColumns": {
+      "insertionOrder": false,
+      "items": {
+        "maxLength": 128,
+        "pattern": "^[a-z0-9_](([a-z0-9_ ]+-)*([a-z0-9_ ]+))?$",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "type": "array"
     },
-    "read" : {
-      "permissions" : [ "cleanrooms:GetConfiguredTable", "cleanrooms:GetConfiguredTableAnalysisRule", "cleanrooms:ListTagsForResource" ]
+    "AnalysisMethod": {
+      "$ref": "#/definitions/AnalysisMethod"
     },
-    "update" : {
-      "permissions" : [ "cleanrooms:UpdateConfiguredTable", "cleanrooms:UpdateConfiguredTableReference", "cleanrooms:UpdateConfiguredTableAllowedColumns", "cleanrooms:GetConfiguredTable", "cleanrooms:CreateConfiguredTableAnalysisRule", "cleanrooms:UpdateConfiguredTableAnalysisRule", "cleanrooms:GetConfiguredTableAnalysisRule", "cleanrooms:DeleteConfiguredTableAnalysisRule", "cleanrooms:ListTagsForResource", "cleanrooms:TagResource", "cleanrooms:UntagResource", "glue:GetDatabase", "glue:GetDatabases", "glue:GetTable", "glue:GetTables", "glue:GetPartition", "glue:GetPartitions", "glue:BatchGetPartition", "glue:GetSchemaVersion" ]
+    "AnalysisRules": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/AnalysisRule"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "type": "array"
     },
-    "delete" : {
-      "permissions" : [ "cleanrooms:DeleteConfiguredTable", "cleanrooms:GetConfiguredTable", "cleanrooms:ListConfiguredTables", "cleanrooms:GetConfiguredTableAnalysisRule", "cleanrooms:DeleteConfiguredTableAnalysisRule", "cleanrooms:ListTagsForResource", "cleanrooms:UntagResource", "glue:GetDatabase", "glue:GetDatabases", "glue:GetTable", "glue:GetTables", "glue:GetPartition", "glue:GetPartitions", "glue:BatchGetPartition", "glue:GetSchemaVersion" ]
+    "Arn": {
+      "maxLength": 100,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "cleanrooms:ListConfiguredTables" ]
+    "ConfiguredTableIdentifier": {
+      "maxLength": 36,
+      "minLength": 36,
+      "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 255,
+      "pattern": "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\t\\r\\n]*$",
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^(?!\\s*$)[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\t]*$",
+      "type": "string"
+    },
+    "SelectedAnalysisMethods": {
+      "$ref": "#/definitions/SelectedAnalysisMethods"
+    },
+    "TableReference": {
+      "$ref": "#/definitions/TableReference"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/ConfiguredTableIdentifier"
+  ],
+  "required": [
+    "AllowedColumns",
+    "AnalysisMethod",
+    "Name",
+    "TableReference"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "cleanrooms:ListTagsForResource",
+      "cleanrooms:UntagResource",
+      "cleanrooms:TagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::CleanRooms::ConfiguredTable"
 }

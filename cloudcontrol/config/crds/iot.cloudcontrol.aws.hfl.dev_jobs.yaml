@@ -48,25 +48,15 @@ spec:
           spec:
             properties:
               abortConfig:
-                description: The criteria that determine when and how a job abort
-                  takes place.
                 properties:
                   criteriaList:
-                    description: The list of criteria that determine when and how
-                      to abort the job.
                     items:
-                      description: The criteria that determine when and how a job
-                        abort takes place.
                       properties:
                         action:
-                          description: The type of job action to take to initiate
-                            the job abort.
                           enum:
                           - CANCEL
                           type: string
                         failureType:
-                          description: The type of job execution failures that can
-                            initiate a job abort.
                           enum:
                           - FAILED
                           - REJECTED
@@ -74,13 +64,9 @@ spec:
                           - ALL
                           type: string
                         minNumberOfExecutedThings:
-                          description: The minimum number of things which must receive
-                            job execution notifications before the job can be aborted.
                           minimum: 1
                           type: integer
                         thresholdPercentage:
-                          description: The minimum percentage of job execution failures
-                            that must occur to initiate the job abort.
                           maximum: 100
                           type: number
                       required:
@@ -95,13 +81,10 @@ spec:
                 - criteriaList
                 type: object
               description:
-                description: A short text description of the job.
                 maxLength: 2028
                 minLength: 1
                 type: string
               destinationPackageVersions:
-                description: The package version Amazon Resource Names (ARNs) that
-                  are installed on the device when the job successfully completes.
                 items:
                   maxLength: 1600
                   minLength: 1
@@ -113,8 +96,6 @@ spec:
                     made'
                   rule: self == oldSelf
               document:
-                description: The job document. Required if you don't specify a value
-                  for documentSource.
                 maxLength: 32768
                 minLength: 0
                 type: string
@@ -127,17 +108,12 @@ spec:
                   maxLength: 30720
                   minLength: 1
                   type: string
-                description: Parameters of an Amazon Web Services managed template
-                  that you can specify to create the job document.
                 type: object
                 x-kubernetes-validations:
                 - message: 'documentParameters is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               documentSource:
-                description: An S3 link, or S3 object URL, to the job document. The
-                  link is an Amazon S3 object URL and is required if you don't specify
-                  a value for document.
                 maxLength: 1350
                 minLength: 1
                 type: string
@@ -146,27 +122,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               jobExecutionsRetryConfig:
-                description: The configuration that determines how many retries are
-                  allowed for each failure type for a job.
                 properties:
                   criteriaList:
-                    description: The list of criteria that determines how many retries
-                      are allowed for each failure type for a job.
                     items:
-                      description: The criteria that determines how many retries are
-                        allowed for each failure type for a job.
                       properties:
                         failureType:
-                          description: The type of job execution failures that can
-                            initiate a job retry.
                           enum:
                           - FAILED
                           - TIMED_OUT
                           - ALL
                           type: string
                         numberOfRetries:
-                          description: The number of retries allowed for a failure
-                            type for the job.
                           maximum: 10
                           minimum: 0
                           type: integer
@@ -186,36 +152,23 @@ spec:
                     made'
                   rule: self == oldSelf
               jobExecutionsRolloutConfig:
-                description: Allows you to create a staged rollout of a job.
                 properties:
                   exponentialRate:
-                    description: Allows you to create an exponential rate of rollout
-                      for a job.
                     properties:
                       baseRatePerMinute:
-                        description: The minimum number of things that will be notified
-                          of a pending job, per minute at the start of job rollout.
                         maximum: 1000
                         minimum: 1
                         type: integer
                       incrementFactor:
-                        description: The exponential factor to increase the rate of
-                          rollout for a job.
                         maximum: 5
                         minimum: 1.1
                         type: number
                       rateIncreaseCriteria:
-                        description: Allows you to define a criteria to initiate the
-                          increase in rate of rollout for a job.
                         properties:
                           numberOfNotifiedThings:
-                            description: The threshold for number of notified things
-                              that will initiate the increase in rate of rollout.
                             minimum: 1
                             type: integer
                           numberOfSucceededThings:
-                            description: The threshold for number of succeeded things
-                              that will initiate the increase in rate of rollout.
                             minimum: 1
                             type: integer
                         type: object
@@ -225,16 +178,10 @@ spec:
                     - rateIncreaseCriteria
                     type: object
                   maximumPerMinute:
-                    description: The maximum number of things that will be notified
-                      of a pending job, per minute. This parameter allows you to create
-                      a staged rollout.
                     minimum: 1
                     type: integer
                 type: object
               jobId:
-                description: A job identifier which must be unique for your AWS account.
-                  We recommend using a UUID. Alpha-numeric characters, '-' and '_'
-                  are valid for use here.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -243,7 +190,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               jobTemplateArn:
-                description: The ARN of the job template used to create the job.
                 maxLength: 1600
                 minLength: 1
                 type: string
@@ -252,58 +198,36 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               presignedUrlConfig:
-                description: Configuration for pre-signed S3 URLs.
                 properties:
                   expiresInSec:
-                    description: How long (in seconds) pre-signed URLs are valid.
-                      Valid values are 60 - 3600, the default value is 3600 seconds.
                     maximum: 3600
                     minimum: 60
                     type: integer
                   roleArn:
-                    description: The ARN of an IAM role that grants permission to
-                      download files from the S3 bucket where the job data/updates
-                      are stored.
                     maxLength: 2048
                     minLength: 20
                     type: string
                 type: object
               schedulingConfig:
-                description: Specifies the date and time that a job will begin the
-                  rollout of the job document to all devices in the target group.
                 properties:
                   endBehavior:
-                    description: Specifies the end behavior for all job executions
-                      after a job reaches the selected endTime.
                     enum:
                     - STOP_ROLLOUT
                     - CANCEL
                     - FORCE_CANCEL
                     type: string
                   endTime:
-                    description: The time a job will stop rollout of the job document
-                      to all devices in the target group for a job.
                     maxLength: 64
                     minLength: 1
                     type: string
                   maintenanceWindows:
-                    description: An optional configuration within the SchedulingConfig
-                      to setup a recurring maintenance window.
                     items:
-                      description: An optional configuration within the SchedulingConfig
-                        to setup a recurring maintenance window with a predetermined
-                        start time and duration for the rollout of a job document
-                        to all devices in a target group for a job.
                       properties:
                         durationInMinutes:
-                          description: Displays the duration of the next maintenance
-                            window.
                           maximum: 1430
                           minimum: 1
                           type: integer
                         startTime:
-                          description: Displays the start time of the next maintenance
-                            window.
                           maxLength: 256
                           minLength: 1
                           type: string
@@ -313,8 +237,6 @@ spec:
                       type: object
                     type: array
                   startTime:
-                    description: The time a job will begin rollout of the job document
-                      to all devices in the target group for a job.
                     maxLength: 64
                     minLength: 1
                     type: string
@@ -324,17 +246,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Metadata which can be used to manage the job.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The tag's key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag's value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -344,9 +262,6 @@ spec:
                   type: object
                 type: array
               targetSelection:
-                description: Specifies whether the job will continue to run (CONTINUOUS),
-                  or will be complete after all those things specified as targets
-                  have completed the job (SNAPSHOT).
                 enum:
                 - CONTINUOUS
                 - SNAPSHOT
@@ -356,8 +271,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               targets:
-                description: A list of things and thing groups to which the job should
-                  be sent.
                 items:
                   maxLength: 2048
                   minLength: 0
@@ -369,13 +282,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               timeoutConfig:
-                description: Specifies the amount of time each device has to finish
-                  its execution of the job.
                 properties:
                   inProgressTimeoutInMinutes:
-                    description: Specifies the amount of time, in minutes, this device
-                      has to finish execution of this job. The timeout interval can
-                      be anywhere between 1 minute and 7 days (1 to 10080 minutes).
                     type: integer
                 type: object
             required:
@@ -431,7 +339,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the job.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -485,8 +392,6 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time when the job was created, in ISO 8601 date-time
-                  format.
                 type: string
             type: object
         required:

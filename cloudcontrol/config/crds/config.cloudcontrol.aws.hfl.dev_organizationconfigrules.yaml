@@ -48,14 +48,10 @@ spec:
           spec:
             properties:
               excludedAccounts:
-                description: A comma-separated list of accounts that you want to exclude
-                  from an organization AWS Config rule.
                 items:
                   type: string
                 type: array
               organizationConfigRuleName:
-                description: The name that you assign to an organization AWS Config
-                  rule. Required.
                 type: string
                 x-kubernetes-validations:
                 - message: 'organizationConfigRuleName is create-only (CloudFormation
@@ -65,49 +61,30 @@ spec:
               organizationCustomPolicyRuleMetadata:
                 properties:
                   debugLogDeliveryAccounts:
-                    description: A list of accounts that you can enable debug logging
-                      for your organization AWS Config Custom Policy rule.
                     items:
                       type: string
                     type: array
                   description:
-                    description: The description that you provide for your organization
-                      AWS Config rule.
                     type: string
                   inputParameters:
-                    description: A string, in JSON format, that is passed to your
-                      organization AWS Config Custom Policy rule.
                     type: string
                   organizationConfigRuleTriggerTypes:
-                    description: The type of notification that initiates AWS Config
-                      to run an evaluation for a rule.
                     items:
                       type: string
                     type: array
                   policyText:
-                    description: The policy definition containing the logic for your
-                      organization AWS Config Custom Policy rule.
                     type: string
                   resourceIdScope:
-                    description: The ID of the AWS resource that was evaluated.
                     type: string
                   resourceTypesScope:
-                    description: The type of the AWS resource that was evaluated.
                     items:
                       type: string
                     type: array
                   runtime:
-                    description: The runtime system for your organization AWS Config
-                      Custom Policy rules.
                     type: string
                   tagKeyScope:
-                    description: One part of a key-value pair that make up a tag.
-                      A key is a general label that acts like a category for more
-                      specific tag values.
                     type: string
                   tagValueScope:
-                    description: The optional part of a key-value pair that make up
-                      a tag. A value acts as a descriptor within a tag category (key).
                     type: string
                 required:
                 - policyText
@@ -116,44 +93,26 @@ spec:
               organizationCustomRuleMetadata:
                 properties:
                   description:
-                    description: The description that you provide for your organization
-                      AWS Config rule.
                     type: string
                   inputParameters:
-                    description: A string, in JSON format, that is passed to your
-                      organization AWS Config rule Lambda function.
                     type: string
                   lambdaFunctionArn:
-                    description: The lambda function ARN.
                     type: string
                   maximumExecutionFrequency:
-                    description: 'The maximum frequency with which AWS Config runs
-                      evaluations for a rule.Allowed values: One_Hour | Three_Hours
-                      | Six_Hours | Twelve_Hours | TwentyFour_Hours.'
                     type: string
                   organizationConfigRuleTriggerTypes:
-                    description: 'The type of notification that triggers AWS Config
-                      to run an evaluation for a rule. You can specify the following
-                      notification types:'
                     items:
                       type: string
                     type: array
                   resourceIdScope:
-                    description: The ID of the AWS resource that was evaluated.
                     type: string
                   resourceTypesScope:
-                    description: The type of the AWS resource that was evaluated.
                     items:
                       type: string
                     type: array
                   tagKeyScope:
-                    description: One part of a key-value pair that make up a tag.
-                      A key is a general label that acts like a category for more
-                      specific tag values.
                     type: string
                   tagValueScope:
-                    description: The optional part of a key-value pair that make up
-                      a tag. A value acts as a descriptor within a tag category (key).
                     type: string
                 required:
                 - lambdaFunctionArn
@@ -162,39 +121,22 @@ spec:
               organizationManagedRuleMetadata:
                 properties:
                   description:
-                    description: The description that you provide for your organization
-                      AWS Config rule.
                     type: string
                   inputParameters:
-                    description: A string, in JSON format, that is passed to your
-                      organization AWS Config rule Lambda function.
                     type: string
                   maximumExecutionFrequency:
-                    description: 'The maximum frequency with which AWS Config runs
-                      evaluations for a rule. Valid Values: One_Hour | Three_Hours
-                      | Six_Hours | Twelve_Hours | TwentyFour_Hours.'
                     type: string
                   resourceIdScope:
-                    description: The ID of the AWS resource that was evaluated.
                     type: string
                   resourceTypesScope:
-                    description: The type of the AWS resource that was evaluated.
                     items:
                       type: string
                     type: array
                   ruleIdentifier:
-                    description: Required. For organization config managed rules,
-                      a predefined identifier from a list. For example, IAM_PASSWORD_POLICY
-                      is a managed rule.
                     type: string
                   tagKeyScope:
-                    description: One part of a key-value pair that make up a tag.
-                      A key is a general label that acts like a category for more
-                      specific tag values.
                     type: string
                   tagValueScope:
-                    description: The optional part of a key-value pair that make up
-                      a tag. A value acts as a descriptor within a tag category (key).
                     type: string
                 required:
                 - ruleIdentifier
@@ -275,8 +217,6 @@ spec:
                   type: object
                 type: array
               organizationConfigRuleArn:
-                description: The Amazon Resource Name (ARN) of an organization AWS
-                  Config rule.
                 type: string
             type: object
         required:

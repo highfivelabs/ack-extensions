@@ -49,18 +49,14 @@ spec:
           spec:
             properties:
               appConfigs:
-                description: List of application configurations.
                 items:
-                  description: A key-value pair of AppConfig
                   properties:
                     key:
-                      description: AppConfig type values.
                       enum:
                       - opensearchDashboards.dashboardAdmin.users
                       - opensearchDashboards.dashboardAdmin.groups
                       type: string
                     value:
-                      description: The configuration value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -70,36 +66,28 @@ spec:
                   type: object
                 type: array
               dataSources:
-                description: List of data sources.
                 items:
-                  description: Datasource arn and description
                   properties:
                     dataSourceArn:
                       x-kubernetes-preserve-unknown-fields: true
                     dataSourceDescription:
-                      description: Description of the data source.
                       type: string
                   required:
                   - dataSourceArn
                   type: object
                 type: array
               endpoint:
-                description: The endpoint for the application.
                 type: string
               iamIdentityCenterOptions:
-                description: Options for configuring IAM Identity Center
                 properties:
                   enabled:
-                    description: Whether IAM Identity Center is enabled.
                     type: boolean
                   iamIdentityCenterInstanceArn:
                     x-kubernetes-preserve-unknown-fields: true
                   iamRoleForIdentityCenterApplicationArn:
-                    description: The ARN of the IAM role for Identity Center application.
                     type: string
                 type: object
               kmsKeyArn:
-                description: The ARN of the KMS key used to encrypt the application.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -108,7 +96,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the application.
                 maxLength: 40
                 minLength: 3
                 type: string
@@ -117,17 +104,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An arbitrary set of tags (key-value pairs) for this application.
                 items:
-                  description: A key-value pair metadata associated with resource
                   properties:
                     key:
-                      description: The key in the key-value pair
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value in the key-value pair
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -163,7 +146,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Amazon Resource Name (ARN) format.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -217,7 +199,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The identifier of the application.
                 type: string
             type: object
         required:

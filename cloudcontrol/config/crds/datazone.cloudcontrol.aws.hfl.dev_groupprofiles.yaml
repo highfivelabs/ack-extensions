@@ -49,35 +49,29 @@ spec:
           spec:
             properties:
               domainIdentifier:
-                description: The identifier of the Amazon DataZone domain in which
-                  the group profile would be created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'domainIdentifier is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               groupIdentifier:
-                description: The ID of the group.
                 type: string
                 x-kubernetes-validations:
                 - message: 'groupIdentifier is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               groupType:
-                description: The type of the group.
                 enum:
                 - DATAZONE_SSO_GROUP
                 - IAM_ROLE_SESSION_GROUP
                 type: string
               rolePrincipalArn:
-                description: The ARN of the role principal for the group profile.
                 type: string
                 x-kubernetes-validations:
                 - message: 'rolePrincipalArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               status:
-                description: The status of the group profile.
                 enum:
                 - ASSIGNED
                 - NOT_ASSIGNED
@@ -163,17 +157,12 @@ spec:
                   type: object
                 type: array
               domainId:
-                description: The identifier of the Amazon DataZone domain in which
-                  the group profile is created.
                 type: string
               groupName:
-                description: The group-name of the Group Profile.
                 type: string
               id:
-                description: The ID of the Amazon DataZone group profile.
                 type: string
               rolePrincipalId:
-                description: The ID of the role principal for the group profile.
                 type: string
             type: object
         required:

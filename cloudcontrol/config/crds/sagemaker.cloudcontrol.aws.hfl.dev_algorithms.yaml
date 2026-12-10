@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               algorithmDescription:
-                description: A description of the algorithm.
                 maxLength: 1024
                 type: string
                 x-kubernetes-validations:
@@ -56,7 +55,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               algorithmName:
-                description: The name of the algorithm.
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -65,8 +63,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               certifyForMarketplace:
-                description: Whether to certify the algorithm so that it can be listed
-                  in AWS Marketplace.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'certifyForMarketplace is create-only (CloudFormation createOnlyProperties):
@@ -141,7 +137,6 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
                   properties:
                     key:
@@ -361,7 +356,6 @@ spec:
                 - region
                 type: object
               algorithmArn:
-                description: The Amazon Resource Name (ARN) of the algorithm.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -415,7 +409,6 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: A timestamp specifying when the algorithm was created.
                 type: string
             type: object
         required:

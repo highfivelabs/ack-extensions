@@ -49,10 +49,8 @@ spec:
           spec:
             properties:
               contactPostPassDurationSeconds:
-                description: Post-pass time needed after the contact.
                 type: integer
               contactPrePassDurationSeconds:
-                description: Pre-pass time needed before the contact.
                 type: integer
               dataflowEdges:
                 items:
@@ -65,12 +63,8 @@ spec:
                 minItems: 1
                 type: array
               minimumViableContactDurationSeconds:
-                description: Visibilities with shorter duration than the specified
-                  minimum viable contact duration will be ignored when searching for
-                  available contacts.
                 type: integer
               name:
-                description: A name used to identify a mission profile.
                 type: string
               streamsKmsKey:
                 properties:
@@ -82,8 +76,6 @@ spec:
                     type: string
                 type: object
               streamsKmsRole:
-                description: The ARN of the KMS Key or Alias Key role used to define
-                  permissions on KMS Key usage.
                 type: string
               tags:
                 items:
@@ -98,8 +90,6 @@ spec:
                   type: object
                 type: array
               telemetrySinkConfigArn:
-                description: ARN of a Config resource of type TelemetrySinkConfig
-                  used for telemetry data sink configuration.
                 type: string
               trackingConfigArn:
                 type: string

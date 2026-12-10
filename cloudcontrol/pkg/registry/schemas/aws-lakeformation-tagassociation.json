@@ -1,211 +1,259 @@
 {
-  "typeName" : "AWS::LakeFormation::TagAssociation",
-  "description" : "A resource schema representing a Lake Formation Tag Association. While tag associations are not explicit Lake Formation resources, this CloudFormation resource can be used to associate tags with Lake Formation entities.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "CatalogIdString" : {
-      "type" : "string",
-      "minLength" : 12,
-      "maxLength" : 12
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Resource",
+    "/properties/LFTags"
+  ],
+  "definitions": {
+    "CatalogIdString": {
+      "maxLength": 12,
+      "minLength": 12,
+      "type": "string"
     },
-    "NameString" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+    "CatalogResource": {
+      "additionalProperties": false,
+      "type": "object"
     },
-    "LFTagPair" : {
-      "type" : "object",
-      "properties" : {
-        "CatalogId" : {
-          "$ref" : "#/definitions/CatalogIdString"
-        },
-        "TagKey" : {
-          "$ref" : "#/definitions/LFTagKey"
-        },
-        "TagValues" : {
-          "$ref" : "#/definitions/TagValueList"
+    "ColumnNames": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/NameString"
+      },
+      "type": "array"
+    },
+    "DataLakePrincipal": {
+      "additionalProperties": false,
+      "properties": {
+        "DataLakePrincipalIdentifier": {
+          "$ref": "#/definitions/DataLakePrincipalString"
         }
       },
-      "required" : [ "CatalogId", "TagKey", "TagValues" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "LFTagsList" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/LFTagPair"
-      },
-      "insertionOrder" : false
+    "DataLakePrincipalString": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
     },
-    "DataLakePrincipalString" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "DataLakePrincipal" : {
-      "type" : "object",
-      "properties" : {
-        "DataLakePrincipalIdentifier" : {
-          "$ref" : "#/definitions/DataLakePrincipalString"
+    "DatabaseResource": {
+      "additionalProperties": false,
+      "properties": {
+        "CatalogId": {
+          "$ref": "#/definitions/CatalogIdString"
+        },
+        "Name": {
+          "$ref": "#/definitions/NameString"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "CatalogId",
+        "Name"
+      ],
+      "type": "object"
     },
-    "ResourceType" : {
-      "type" : "string",
-      "enum" : [ "DATABASE", "TABLE" ]
+    "LFTagKey": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
     },
-    "CatalogResource" : {
-      "type" : "object",
-      "additionalProperties" : false
-    },
-    "DatabaseResource" : {
-      "type" : "object",
-      "properties" : {
-        "CatalogId" : {
-          "$ref" : "#/definitions/CatalogIdString"
+    "LFTagPair": {
+      "additionalProperties": false,
+      "properties": {
+        "CatalogId": {
+          "$ref": "#/definitions/CatalogIdString"
         },
-        "Name" : {
-          "$ref" : "#/definitions/NameString"
+        "TagKey": {
+          "$ref": "#/definitions/LFTagKey"
+        },
+        "TagValues": {
+          "$ref": "#/definitions/TagValueList"
         }
       },
-      "required" : [ "CatalogId", "Name" ],
-      "additionalProperties" : false
+      "required": [
+        "CatalogId",
+        "TagKey",
+        "TagValues"
+      ],
+      "type": "object"
     },
-    "TableWildcard" : {
-      "type" : "object",
-      "additionalProperties" : false
+    "LFTagValue": {
+      "maxLength": 256,
+      "minLength": 0,
+      "type": "string"
     },
-    "TableResource" : {
-      "type" : "object",
-      "properties" : {
-        "CatalogId" : {
-          "$ref" : "#/definitions/CatalogIdString"
+    "LFTagsList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/LFTagPair"
+      },
+      "type": "array"
+    },
+    "NameString": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Resource": {
+      "additionalProperties": false,
+      "properties": {
+        "Catalog": {
+          "$ref": "#/definitions/CatalogResource"
         },
-        "DatabaseName" : {
-          "$ref" : "#/definitions/NameString"
+        "Database": {
+          "$ref": "#/definitions/DatabaseResource"
         },
-        "Name" : {
-          "$ref" : "#/definitions/NameString"
+        "Table": {
+          "$ref": "#/definitions/TableResource"
         },
-        "TableWildcard" : {
-          "$ref" : "#/definitions/TableWildcard"
+        "TableWithColumns": {
+          "$ref": "#/definitions/TableWithColumnsResource"
         }
       },
-      "required" : [ "CatalogId", "DatabaseName" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ColumnNames" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/NameString"
-      },
-      "insertionOrder" : false
+    "ResourceType": {
+      "enum": [
+        "DATABASE",
+        "TABLE"
+      ],
+      "type": "string"
     },
-    "TableWithColumnsResource" : {
-      "type" : "object",
-      "properties" : {
-        "CatalogId" : {
-          "$ref" : "#/definitions/CatalogIdString"
+    "TableResource": {
+      "additionalProperties": false,
+      "properties": {
+        "CatalogId": {
+          "$ref": "#/definitions/CatalogIdString"
         },
-        "DatabaseName" : {
-          "$ref" : "#/definitions/NameString"
+        "DatabaseName": {
+          "$ref": "#/definitions/NameString"
         },
-        "Name" : {
-          "$ref" : "#/definitions/NameString"
+        "Name": {
+          "$ref": "#/definitions/NameString"
         },
-        "ColumnNames" : {
-          "$ref" : "#/definitions/ColumnNames"
+        "TableWildcard": {
+          "$ref": "#/definitions/TableWildcard"
         }
       },
-      "required" : [ "CatalogId", "DatabaseName", "Name", "ColumnNames" ],
-      "additionalProperties" : false
+      "required": [
+        "CatalogId",
+        "DatabaseName"
+      ],
+      "type": "object"
     },
-    "Resource" : {
-      "type" : "object",
-      "properties" : {
-        "Catalog" : {
-          "$ref" : "#/definitions/CatalogResource"
+    "TableWildcard": {
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "TableWithColumnsResource": {
+      "additionalProperties": false,
+      "properties": {
+        "CatalogId": {
+          "$ref": "#/definitions/CatalogIdString"
         },
-        "Database" : {
-          "$ref" : "#/definitions/DatabaseResource"
+        "ColumnNames": {
+          "$ref": "#/definitions/ColumnNames"
         },
-        "Table" : {
-          "$ref" : "#/definitions/TableResource"
+        "DatabaseName": {
+          "$ref": "#/definitions/NameString"
         },
-        "TableWithColumns" : {
-          "$ref" : "#/definitions/TableWithColumnsResource"
+        "Name": {
+          "$ref": "#/definitions/NameString"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "CatalogId",
+        "DatabaseName",
+        "Name",
+        "ColumnNames"
+      ],
+      "type": "object"
     },
-    "LFTagKey" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128
-    },
-    "LFTagValue" : {
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 256
-    },
-    "TagValueList" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/LFTagValue"
+    "TagValueList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/LFTagValue"
       },
-      "insertionOrder" : false,
-      "minItems" : 1,
-      "maxItems" : 50
+      "maxItems": 50,
+      "minItems": 1,
+      "type": "array"
     }
   },
-  "properties" : {
-    "Resource" : {
-      "description" : "Resource to tag with the Lake Formation Tags",
-      "$ref" : "#/definitions/Resource"
+  "deprecatedProperties": [
+    "/properties/Resource/Catalog",
+    "/properties/Resource/Table/TableWildcard"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "lakeformation:AddLFTagsToResource",
+        "glue:GetDatabase",
+        "glue:GetTable",
+        "lakeformation:GetResourceLFTags"
+      ]
     },
-    "LFTags" : {
-      "description" : "List of Lake Formation Tags to associate with the Lake Formation Resource",
-      "$ref" : "#/definitions/LFTagsList"
+    "delete": {
+      "permissions": [
+        "lakeformation:RemoveLFTagsFromResource",
+        "glue:GetDatabase",
+        "glue:GetTable",
+        "lakeformation:GetResourceLFTags"
+      ]
     },
-    "ResourceIdentifier" : {
-      "description" : "Unique string identifying the resource. Used as primary identifier, which ideally should be a string",
-      "type" : "string"
-    },
-    "TagsIdentifier" : {
-      "description" : "Unique string identifying the resource's tags. Used as primary identifier, which ideally should be a string",
-      "type" : "string"
-    }
-  },
-  "additionalProperties" : false,
-  "required" : [ "Resource", "LFTags" ],
-  "createOnlyProperties" : [ "/properties/Resource", "/properties/LFTags" ],
-  "readOnlyProperties" : [ "/properties/ResourceIdentifier", "/properties/TagsIdentifier" ],
-  "deprecatedProperties" : [ "/properties/Resource/Catalog", "/properties/Resource/Table/TableWildcard" ],
-  "replacementStrategy" : "delete_then_create",
-  "tagging" : {
-    "taggable" : false
-  },
-  "primaryIdentifier" : [ "/properties/ResourceIdentifier", "/properties/TagsIdentifier" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "lakeformation:AddLFTagsToResource", "glue:GetDatabase", "glue:GetTable", "lakeformation:GetResourceLFTags" ]
-    },
-    "read" : {
-      "permissions" : [ "lakeformation:GetResourceLFTags", "glue:GetDatabase", "glue:GetTable" ]
-    },
-    "delete" : {
-      "permissions" : [ "lakeformation:RemoveLFTagsFromResource", "glue:GetDatabase", "glue:GetTable", "lakeformation:GetResourceLFTags" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "Resource" : {
-            "$ref" : "resource-schema.json#/properties/Resource"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "Resource": {
+            "$ref": "resource-schema.json#/properties/Resource"
           }
         },
-        "required" : [ "Resource" ]
+        "required": [
+          "Resource"
+        ]
       },
-      "permissions" : [ "lakeformation:GetResourceLFTags", "glue:GetDatabase", "glue:GetTable" ]
+      "permissions": [
+        "lakeformation:GetResourceLFTags",
+        "glue:GetDatabase",
+        "glue:GetTable"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "lakeformation:GetResourceLFTags",
+        "glue:GetDatabase",
+        "glue:GetTable"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/ResourceIdentifier",
+    "/properties/TagsIdentifier"
+  ],
+  "properties": {
+    "LFTags": {
+      "$ref": "#/definitions/LFTagsList"
+    },
+    "Resource": {
+      "$ref": "#/definitions/Resource"
+    },
+    "ResourceIdentifier": {
+      "type": "string"
+    },
+    "TagsIdentifier": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/ResourceIdentifier",
+    "/properties/TagsIdentifier"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "Resource",
+    "LFTags"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::LakeFormation::TagAssociation"
 }

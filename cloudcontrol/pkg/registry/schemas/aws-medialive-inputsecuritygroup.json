@@ -1,82 +1,101 @@
 {
-  "typeName" : "AWS::MediaLive::InputSecurityGroup",
-  "description" : "Resource Type definition for AWS::MediaLive::InputSecurityGroup",
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "Unique ARN of Input Security Group"
-    },
-    "Id" : {
-      "type" : "string",
-      "description" : "The Id of the Input Security Group"
-    },
-    "Inputs" : {
-      "type" : "array",
-      "description" : "The list of inputs currently using this Input Security Group.",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "Tags" : {
-      "type" : "object",
-      "description" : "A collection of key-value pairs.",
-      "patternProperties" : {
-        ".+" : {
-          "type" : "string",
-          "description" : "Placeholder documentation for __string"
+  "additionalProperties": false,
+  "definitions": {
+    "InputWhitelistRule": {
+      "additionalProperties": false,
+      "properties": {
+        "Cidr": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
-    },
-    "WhitelistRules" : {
-      "type" : "array",
-      "description" : "Whitelist rules and their sync status",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/InputWhitelistRule"
-      }
+      "type": "object"
     }
   },
-  "definitions" : {
-    "InputWhitelistRule" : {
-      "type" : "object",
-      "description" : "Whitelist rule",
-      "properties" : {
-        "Cidr" : {
-          "type" : "string",
-          "description" : "The IPv4 CIDR that's whitelisted."
+  "handlers": {
+    "create": {
+      "permissions": [
+        "medialive:CreateInputSecurityGroup",
+        "medialive:ListTagsForResource",
+        "medialive:CreateTags"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "medialive:DeleteInputSecurityGroup",
+        "medialive:DescribeInputSecurityGroup"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "medialive:ListInputSecurityGroups"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "medialive:DescribeInputSecurityGroup",
+        "medialive:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "medialive:UpdateInputSecurityGroup",
+        "medialive:DescribeInputSecurityGroup",
+        "medialive:ListTagsForResource",
+        "medialive:CreateTags",
+        "medialive:DeleteTags"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
+    },
+    "Id": {
+      "type": "string"
+    },
+    "Inputs": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "Tags": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "WhitelistRules": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/InputWhitelistRule"
+      },
+      "type": "array"
     }
   },
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Id", "/properties/Inputs" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "medialive:CreateTags", "medialive:ListTagsForResource", "medialive:DeleteTags" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Id",
+    "/properties/Inputs"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "medialive:CreateTags",
+      "medialive:ListTagsForResource",
+      "medialive:DeleteTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "medialive:CreateInputSecurityGroup", "medialive:ListTagsForResource", "medialive:CreateTags" ]
-    },
-    "read" : {
-      "permissions" : [ "medialive:DescribeInputSecurityGroup", "medialive:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "medialive:UpdateInputSecurityGroup", "medialive:DescribeInputSecurityGroup", "medialive:ListTagsForResource", "medialive:CreateTags", "medialive:DeleteTags" ]
-    },
-    "delete" : {
-      "permissions" : [ "medialive:DeleteInputSecurityGroup", "medialive:DescribeInputSecurityGroup" ]
-    },
-    "list" : {
-      "permissions" : [ "medialive:ListInputSecurityGroups" ]
-    }
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::MediaLive::InputSecurityGroup"
 }

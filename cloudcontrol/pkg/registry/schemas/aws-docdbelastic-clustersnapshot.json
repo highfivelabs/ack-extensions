@@ -1,123 +1,152 @@
 {
-  "typeName" : "AWS::DocDBElastic::ClusterSnapshot",
-  "description" : "Resource Type definition for AWS::DocDBElastic::ClusterSnapshot. Creates a manual snapshot of an Amazon DocumentDB elastic cluster.",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "description" : "The key of the tag.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ClusterArn",
+    "/properties/SnapshotName"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
         },
-        "Value" : {
-          "description" : "The value of the tag.",
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "SnapshotArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the elastic cluster snapshot.",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "docdb-elastic:CreateClusterSnapshot",
+        "docdb-elastic:GetClusterSnapshot",
+        "docdb-elastic:TagResource"
+      ]
     },
-    "SnapshotName" : {
-      "description" : "The name of the elastic cluster snapshot.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 63
+    "delete": {
+      "permissions": [
+        "docdb-elastic:DeleteClusterSnapshot",
+        "docdb-elastic:GetClusterSnapshot"
+      ]
     },
-    "ClusterArn" : {
-      "description" : "The ARN of the elastic cluster of which to create a snapshot.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "docdb-elastic:ListClusterSnapshots"
+      ]
     },
-    "Status" : {
-      "description" : "The status of the elastic cluster snapshot.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "docdb-elastic:GetClusterSnapshot",
+        "docdb-elastic:ListTagsForResource"
+      ]
     },
-    "SnapshotType" : {
-      "description" : "The type of the elastic cluster snapshot (manual or automated).",
-      "type" : "string",
-      "enum" : [ "MANUAL", "AUTOMATED" ]
-    },
-    "SnapshotCreationTime" : {
-      "description" : "The time when the elastic cluster snapshot was created, in Universal Coordinated Time (UTC).",
-      "type" : "string"
-    },
-    "ClusterCreationTime" : {
-      "description" : "The time when the source elastic cluster was created, in Universal Coordinated Time (UTC).",
-      "type" : "string"
-    },
-    "SubnetIds" : {
-      "description" : "The Amazon EC2 subnet IDs associated with the source elastic cluster.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "VpcSecurityGroupIds" : {
-      "description" : "The Amazon EC2 security group IDs associated with the source elastic cluster.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "AdminUserName" : {
-      "description" : "The name of the elastic cluster administrator.",
-      "type" : "string"
-    },
-    "KmsKeyId" : {
-      "description" : "The KMS key identifier used to encrypt the source elastic cluster.",
-      "type" : "string"
-    },
-    "Tags" : {
-      "description" : "An array of key-value pairs to apply to the elastic cluster snapshot.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "docdb-elastic:GetClusterSnapshot",
+        "docdb-elastic:TagResource",
+        "docdb-elastic:UntagResource",
+        "docdb-elastic:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "ClusterArn", "SnapshotName" ],
-  "readOnlyProperties" : [ "/properties/SnapshotArn", "/properties/Status", "/properties/SnapshotType", "/properties/SnapshotCreationTime", "/properties/ClusterCreationTime", "/properties/SubnetIds", "/properties/VpcSecurityGroupIds", "/properties/AdminUserName", "/properties/KmsKeyId" ],
-  "createOnlyProperties" : [ "/properties/ClusterArn", "/properties/SnapshotName" ],
-  "primaryIdentifier" : [ "/properties/SnapshotArn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "docdb-elastic:TagResource", "docdb-elastic:UntagResource", "docdb-elastic:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "docdb-elastic:CreateClusterSnapshot", "docdb-elastic:GetClusterSnapshot", "docdb-elastic:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/SnapshotArn"
+  ],
+  "properties": {
+    "AdminUserName": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "docdb-elastic:GetClusterSnapshot", "docdb-elastic:ListTagsForResource" ]
+    "ClusterArn": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "docdb-elastic:GetClusterSnapshot", "docdb-elastic:TagResource", "docdb-elastic:UntagResource", "docdb-elastic:ListTagsForResource" ]
+    "ClusterCreationTime": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "docdb-elastic:DeleteClusterSnapshot", "docdb-elastic:GetClusterSnapshot" ]
+    "KmsKeyId": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "docdb-elastic:ListClusterSnapshots" ]
+    "SnapshotArn": {
+      "type": "string"
+    },
+    "SnapshotCreationTime": {
+      "type": "string"
+    },
+    "SnapshotName": {
+      "maxLength": 63,
+      "minLength": 1,
+      "type": "string"
+    },
+    "SnapshotType": {
+      "enum": [
+        "MANUAL",
+        "AUTOMATED"
+      ],
+      "type": "string"
+    },
+    "Status": {
+      "type": "string"
+    },
+    "SubnetIds": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "VpcSecurityGroupIds": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/SnapshotArn",
+    "/properties/Status",
+    "/properties/SnapshotType",
+    "/properties/SnapshotCreationTime",
+    "/properties/ClusterCreationTime",
+    "/properties/SubnetIds",
+    "/properties/VpcSecurityGroupIds",
+    "/properties/AdminUserName",
+    "/properties/KmsKeyId"
+  ],
+  "required": [
+    "ClusterArn",
+    "SnapshotName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "docdb-elastic:TagResource",
+      "docdb-elastic:UntagResource",
+      "docdb-elastic:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::DocDBElastic::ClusterSnapshot"
 }

@@ -49,12 +49,9 @@ spec:
           spec:
             properties:
               aliasConfigurations:
-                description: List of alias configurations for the email address
                 items:
-                  description: Configuration for an email address alias
                   properties:
                     emailAddressArn:
-                      description: The identifier of the email address alias
                       type: string
                   required:
                   - emailAddressArn
@@ -62,17 +59,14 @@ spec:
                 maxItems: 1
                 type: array
               description:
-                description: A description for the email address.
                 maxLength: 250
                 minLength: 1
                 type: string
               displayName:
-                description: The display name for the email address.
                 maxLength: 256
                 minLength: 0
                 type: string
               emailAddress:
-                description: Email address to be created for this instance
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -81,30 +75,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               instanceArn:
-                description: The identifier of the Amazon Connect instance.
                 maxLength: 250
                 minLength: 1
                 type: string
               tags:
-                description: One or more tags.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       type: string
                   required:
@@ -189,7 +170,6 @@ spec:
                   type: object
                 type: array
               emailAddressArn:
-                description: The identifier of the email address.
                 type: string
             type: object
         required:

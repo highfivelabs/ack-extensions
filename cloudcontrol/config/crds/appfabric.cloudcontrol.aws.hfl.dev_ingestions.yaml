@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               app:
-                description: The name of the application.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -57,8 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               appBundleArn:
-                description: The Amazon Resource Name (ARN) of the app bundle for
-                  the ingestion.
                 maxLength: 1011
                 minLength: 1
                 type: string
@@ -67,7 +64,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               ingestionType:
-                description: The type of the ingestion.
                 enum:
                 - auditLog
                 type: string
@@ -76,18 +72,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A map of the key-value pairs of the tag or tags to assign
-                  to the resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: Tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -99,7 +90,6 @@ spec:
                 minItems: 0
                 type: array
               tenantId:
-                description: The ID of the application tenant.
                 maxLength: 1024
                 minLength: 1
                 type: string
@@ -143,7 +133,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the ingestion.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -197,13 +186,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp of when the ingestion was created.
                 type: string
               state:
-                description: The status of the ingestion.
                 type: string
               updatedAt:
-                description: The timestamp of when the ingestion was last updated.
                 type: string
             type: object
         required:

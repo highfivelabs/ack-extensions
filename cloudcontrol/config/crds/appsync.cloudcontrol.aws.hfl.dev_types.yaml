@@ -48,18 +48,14 @@ spec:
           spec:
             properties:
               apiId:
-                description: The API ID.
                 type: string
                 x-kubernetes-validations:
                 - message: 'apiId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               definition:
-                description: The type definition, in GraphQL Schema Definition Language
-                  (SDL) format.
                 type: string
               format:
-                description: 'The type format: SDL or JSON.'
                 enum:
                 - SDL
                 - JSON
@@ -90,7 +86,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the type.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -144,7 +139,6 @@ spec:
                   type: object
                 type: array
               name:
-                description: The type name.
                 type: string
             type: object
         required:

@@ -55,17 +55,14 @@ spec:
                   type: string
                 type: array
               baseImageArn:
-                description: ARN of the base MicroVM image.
                 maxLength: 2048
                 minLength: 1
                 type: string
               baseImageVersion:
-                description: Specific version of the base MicroVM image to use.
                 maxLength: 2048
                 minLength: 1
                 type: string
               buildRoleArn:
-                description: ARN of the IAM build role.
                 type: string
               codeArtifact:
                 properties:
@@ -89,8 +86,6 @@ spec:
                   type: object
                 type: array
               description:
-                description: Human-readable description of the MicroVM image and its
-                  purpose.
                 type: string
               egressNetworkConnectors:
                 items:
@@ -98,8 +93,6 @@ spec:
                 maxItems: 10
                 type: array
               environmentVariables:
-                description: Environment variables to set in the container during
-                  the snapshot build.
                 items:
                   properties:
                     key:
@@ -184,9 +177,6 @@ spec:
                     type: integer
                 type: object
               kmsKeyIdentifier:
-                description: The customer managed KMS key used to encrypt the MicroVM
-                  image configuration at rest. When omitted, a service owned key is
-                  used.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -207,7 +197,6 @@ spec:
                     type: boolean
                 type: object
               name:
-                description: Unique name for the MicroVM image within the account.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -226,17 +215,13 @@ spec:
                 maxItems: 1
                 type: array
               tags:
-                description: Key-value pairs to associate with the MicroVM image for
-                  organization and management.
                 items:
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -331,21 +316,16 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: Timestamp when the MicroVM image was created.
                 type: string
               imageArn:
-                description: ARN of the MicroVM image.
                 type: string
               latestActiveImageVersion:
-                description: The latest active version of the MicroVM image.
                 type: string
               latestFailedImageVersion:
-                description: The latest failed version of the MicroVM image.
                 type: string
               state:
                 type: string
               updatedAt:
-                description: Timestamp when the MicroVM image was updated.
                 type: string
             type: object
         required:

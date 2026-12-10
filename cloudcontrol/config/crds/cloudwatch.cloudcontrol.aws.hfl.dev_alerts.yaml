@@ -48,29 +48,18 @@ spec:
           spec:
             properties:
               description:
-                description: A description of the alert.
                 maxLength: 1024
                 type: string
               name:
-                description: The display name of the alert. Names don't need to be
-                  unique within a space; the alert is identified by AlertId.
                 maxLength: 256
                 minLength: 1
                 type: string
               notificationRules:
-                description: The notification rules that determine when and where
-                  notifications are sent.
                 items:
-                  description: 'A notification rule: which alert states trigger it,
-                    and where the notification is sent.'
                   properties:
                     target:
-                      description: Where the notification is sent.
                       properties:
                         arn:
-                          description: The ARN of the target. For sns, the ARN of
-                            the Amazon SNS topic. For slack and pagerduty, the ARN
-                            of a CloudWatch Omni integration.
                           maxLength: 1024
                           minLength: 1
                           type: string
@@ -78,13 +67,8 @@ spec:
                           additionalProperties:
                             maxLength: 1024
                             type: string
-                          description: Settings specific to the target, as key-value
-                            pairs (up to 20). The keys depend on the integration type.
-                            Not used for sns targets.
                           type: object
                         type:
-                          description: 'The target type. Valid values: sns, slack,
-                            pagerduty.'
                           enum:
                           - sns
                           - slack
@@ -95,13 +79,8 @@ spec:
                       - type
                       type: object
                     trigger:
-                      description: The alert states that trigger the notification
-                        rule.
                       properties:
                         stateValues:
-                          description: The alert states that trigger this rule. A
-                            notification is sent when the alert enters any listed
-                            state. If omitted or empty, every state triggers the rule.
                           items:
                             enum:
                             - OK
@@ -120,31 +99,18 @@ spec:
                 minItems: 0
                 type: array
               notificationsEnabled:
-                description: Whether the alert sends notifications. When false, the
-                  alert is still evaluated and records its state, but sends nothing.
-                  Defaults to true.
                 type: boolean
               profileId:
-                description: The ID of the access profile the alert uses to run its
-                  query and send notifications.
                 maxLength: 64
                 minLength: 1
                 type: string
               rule:
-                description: The rule that defines how the alert is evaluated.
                 properties:
                   telemetryRule:
-                    description: A rule that queries telemetry, evaluates the result
-                      against a condition, and sets how missing data is handled.
                     properties:
                       condition:
-                        description: The thresholds that set the alert's state. Specify
-                          at least one of WarningThreshold and CriticalThreshold.
                         properties:
                           comparator:
-                            description: 'The comparison operator. Valid values: GT,
-                              GTE, LT, LTE (greater than, greater than or equal to,
-                              less than, less than or equal to).'
                             enum:
                             - GT
                             - LT
@@ -152,57 +118,32 @@ spec:
                             - LTE
                             type: string
                           criticalThreshold:
-                            description: The value at which the alert enters the CRITICAL
-                              state.
                             type: number
                           thresholdField:
-                            description: The result field to compare against the threshold.
-                              Required when ThresholdMode is FIELD_VALUE.
                             maxLength: 256
                             type: string
                           thresholdMode:
-                            description: How the threshold is applied. COUNT_OF_RESULTS
-                              compares the number of rows the query returns. FIELD_VALUE
-                              compares the value of ThresholdField in each result
-                              row; each row is tracked separately.
                             enum:
                             - COUNT_OF_RESULTS
                             - FIELD_VALUE
                             type: string
                           warningThreshold:
-                            description: The value at which the alert enters the WARNING
-                              state.
                             type: number
                         type: object
                       evaluation:
-                        description: How often the alert is evaluated, and how long
-                          a change must last before the state changes.
                         properties:
                           intervalSeconds:
-                            description: 'The time between evaluations, in seconds.
-                              Valid values: 30, 60, 120, 300, 600, 900, 1800, 3600.'
                             type: integer
                           pendingDurationSeconds:
-                            description: How long a threshold breach must last before
-                              the alert changes state, in seconds. Must be a multiple
-                              of IntervalSeconds. 0 changes state immediately.
                             type: integer
                           recoveryDurationSeconds:
-                            description: How long the result must stay within its
-                              thresholds before the alert returns to OK, in seconds.
-                              Must be a multiple of IntervalSeconds. 0 returns to
-                              OK immediately.
                             type: integer
                         required:
                         - intervalSeconds
                         type: object
                       noData:
-                        description: How the alert behaves when an evaluation returns
-                          no data. If omitted, the alert reports NODATA.
                         properties:
                           treatAs:
-                            description: 'The state to report when an evaluation returns
-                              no data. Valid values: OK, WARNING, CRITICAL, NODATA.'
                             enum:
                             - OK
                             - WARNING
@@ -213,17 +154,12 @@ spec:
                         - treatAs
                         type: object
                       query:
-                        description: The query the alert runs, and the language it
-                          is written in.
                         properties:
                           expression:
-                            description: The query expression. For PromQL, the series
-                              value is returned in a field named value.
                             maxLength: 10000
                             minLength: 1
                             type: string
                           language:
-                            description: 'The query language. Valid values: SQL, PROMQL.'
                             enum:
                             - SQL
                             - PROMQL
@@ -241,25 +177,19 @@ spec:
                 - telemetryRule
                 type: object
               spaceId:
-                description: The ID of the space to create the alert in. Changing
-                  this value replaces the alert.
                 type: string
                 x-kubernetes-validations:
                 - message: 'spaceId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -282,7 +212,6 @@ spec:
           status:
             properties:
               accountId:
-                description: The AWS account ID that owns the alert.
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and
@@ -299,12 +228,8 @@ spec:
                 - region
                 type: object
               alertId:
-                description: The ID of the alert, assigned by CloudWatch when the
-                  alert is created. It doesn't change when the alert is updated, and
-                  it is the resource ID in the alert's ARN.
                 type: string
               arn:
-                description: The Amazon Resource Name (ARN) of the alert.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -358,11 +283,8 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time the alert was created, in ISO 8601 format (UTC).
                 type: string
               updatedAt:
-                description: The time the alert was last updated, in ISO 8601 format
-                  (UTC).
                 type: string
             type: object
         required:

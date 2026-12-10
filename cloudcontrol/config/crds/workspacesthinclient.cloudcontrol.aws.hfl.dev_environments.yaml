@@ -49,11 +49,8 @@ spec:
           spec:
             properties:
               desiredSoftwareSetId:
-                description: The ID of the software set to apply.
                 type: string
               desktopArn:
-                description: The Amazon Resource Name (ARN) of the desktop to stream
-                  from Amazon WorkSpaces, WorkSpaces Web, or AppStream 2.0.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -62,32 +59,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               desktopEndpoint:
-                description: The URL for the identity provider login (only for environments
-                  that use AppStream 2.0).
                 maxLength: 1024
                 minLength: 1
                 type: string
               deviceCreationTags:
-                description: An array of key-value pairs to apply to the newly created
-                  devices for this environment.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 1 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       type: string
                   required:
@@ -97,8 +79,6 @@ spec:
                 maxItems: 50
                 type: array
               kmsKeyArn:
-                description: The Amazon Resource Name (ARN) of the AWS Key Management
-                  Service key used to encrypt the environment.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -109,13 +89,11 @@ spec:
               maintenanceWindow:
                 properties:
                   applyTimeOf:
-                    description: The desired time zone maintenance window.
                     enum:
                     - UTC
                     - DEVICE
                     type: string
                   daysOfTheWeek:
-                    description: The date of maintenance window.
                     items:
                       enum:
                       - MONDAY
@@ -146,7 +124,6 @@ spec:
                     minimum: 0
                     type: integer
                   type:
-                    description: The type of maintenance window.
                     enum:
                     - SYSTEM
                     - CUSTOM
@@ -155,43 +132,27 @@ spec:
                 - type
                 type: object
               name:
-                description: The name of the environment.
                 maxLength: 64
                 minLength: 1
                 type: string
               softwareSetUpdateMode:
-                description: An option to define which software updates to apply.
                 enum:
                 - USE_LATEST
                 - USE_DESIRED
                 type: string
               softwareSetUpdateSchedule:
-                description: An option to define if software updates should be applied
-                  within a maintenance window.
                 enum:
                 - USE_MAINTENANCE_WINDOW
                 - APPLY_IMMEDIATELY
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 1 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       type: string
                   required:
@@ -227,10 +188,8 @@ spec:
                 - region
                 type: object
               activationCode:
-                description: Activation code for devices associated with environment.
                 type: string
               arn:
-                description: The environment ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -284,32 +243,20 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp in unix epoch format when environment was
-                  created.
                 type: string
               desktopType:
-                description: The type of VDI.
                 type: string
               id:
-                description: Unique identifier of the environment.
                 type: string
               pendingSoftwareSetId:
-                description: The ID of the software set that is pending to be installed.
                 type: string
               pendingSoftwareSetVersion:
-                description: The version of the software set that is pending to be
-                  installed.
                 type: string
               registeredDevicesCount:
-                description: Number of devices registered to the environment.
                 type: integer
               softwareSetComplianceStatus:
-                description: Describes if the software currently installed on all
-                  devices in the environment is a supported version.
                 type: string
               updatedAt:
-                description: The timestamp in unix epoch format when environment was
-                  last updated.
                 type: string
             type: object
         required:

@@ -1,64 +1,83 @@
 {
-  "typeName" : "AWS::DocDB::EventSubscription",
-  "description" : "Resource Type definition for AWS::DocDB::EventSubscription",
-  "additionalProperties" : false,
-  "required" : [ "SnsTopicArn" ],
-  "properties" : {
-    "Enabled" : {
-      "description" : "A Boolean value; set to true to activate the subscription, set to false to create the subscription but not active it.",
-      "type" : "boolean"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/SnsTopicArn",
+    "/properties/SubscriptionName"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "rds:CreateEventSubscription"
+      ]
     },
-    "EventCategories" : {
-      "description" : "A list of event categories for a SourceType that you want to subscribe to.",
-      "type" : "array",
-      "uniqueItems" : false,
-      "items" : {
-        "type" : "string"
-      }
+    "delete": {
+      "permissions": [
+        "rds:DeleteEventSubscription"
+      ]
     },
-    "SnsTopicArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the SNS topic created for event notification. Amazon SNS creates the ARN when you create a topic and subscribe to it.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "rds:DescribeEventSubscriptions"
+      ]
     },
-    "SubscriptionName" : {
-      "description" : "The name of the subscription.",
-      "maxLength" : 255,
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "rds:DescribeEventSubscriptions"
+      ]
     },
-    "SourceIds" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string",
-        "pattern" : "^[a-zA-Z][a-zA-Z0-9-]*[a-zA-Z0-9]$|^[a-zA-Z]$"
+    "update": {
+      "permissions": [
+        "rds:ModifyEventSubscription",
+        "rds:DescribeEventSubscriptions",
+        "rds:AddSourceIdentifierToSubscription",
+        "rds:RemoveSourceIdentifierFromSubscription"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/SubscriptionName"
+  ],
+  "properties": {
+    "Enabled": {
+      "type": "boolean"
+    },
+    "EventCategories": {
+      "items": {
+        "type": "string"
       },
-      "description" : "The list of identifiers of the event sources for which events are returned"
+      "type": "array",
+      "uniqueItems": false
     },
-    "SourceType" : {
-      "type" : "string",
-      "enum" : [ "db-instance", "db-cluster", "db-parameter-group", "db-security-group", "db-cluster-snapshot" ],
-      "description" : "The type of source that is generating the events."
+    "SnsTopicArn": {
+      "type": "string"
+    },
+    "SourceIds": {
+      "items": {
+        "pattern": "^[a-zA-Z][a-zA-Z0-9-]*[a-zA-Z0-9]$|^[a-zA-Z]$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "SourceType": {
+      "enum": [
+        "db-instance",
+        "db-cluster",
+        "db-parameter-group",
+        "db-security-group",
+        "db-cluster-snapshot"
+      ],
+      "type": "string"
+    },
+    "SubscriptionName": {
+      "maxLength": 255,
+      "type": "string"
     }
   },
-  "createOnlyProperties" : [ "/properties/SnsTopicArn", "/properties/SubscriptionName" ],
-  "primaryIdentifier" : [ "/properties/SubscriptionName" ],
-  "tagging" : {
-    "taggable" : false
+  "required": [
+    "SnsTopicArn"
+  ],
+  "tagging": {
+    "taggable": false
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "rds:CreateEventSubscription" ]
-    },
-    "delete" : {
-      "permissions" : [ "rds:DeleteEventSubscription" ]
-    },
-    "read" : {
-      "permissions" : [ "rds:DescribeEventSubscriptions" ]
-    },
-    "list" : {
-      "permissions" : [ "rds:DescribeEventSubscriptions" ]
-    },
-    "update" : {
-      "permissions" : [ "rds:ModifyEventSubscription", "rds:DescribeEventSubscriptions", "rds:AddSourceIdentifierToSubscription", "rds:RemoveSourceIdentifierFromSubscription" ]
-    }
-  }
+  "typeName": "AWS::DocDB::EventSubscription"
 }

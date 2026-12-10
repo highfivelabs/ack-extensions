@@ -1,944 +1,1187 @@
 {
-  "typeName" : "AWS::SES::MailManagerRuleSet",
-  "description" : "Definition of AWS::SES::MailManagerRuleSet Resource Type",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ses-mailmanager",
-  "definitions" : {
-    "ActionFailurePolicy" : {
-      "type" : "string",
-      "enum" : [ "CONTINUE", "DROP" ]
+  "additionalProperties": false,
+  "definitions": {
+    "ActionFailurePolicy": {
+      "enum": [
+        "CONTINUE",
+        "DROP"
+      ],
+      "type": "string"
     },
-    "AddHeaderAction" : {
-      "type" : "object",
-      "properties" : {
-        "HeaderName" : {
-          "type" : "string",
-          "maxLength" : 64,
-          "minLength" : 1,
-          "pattern" : "^[xX]\\-[a-zA-Z0-9\\-]+$"
+    "AddHeaderAction": {
+      "additionalProperties": false,
+      "properties": {
+        "HeaderName": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[xX]\\-[a-zA-Z0-9\\-]+$",
+          "type": "string"
         },
-        "HeaderValue" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1
+        "HeaderValue": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "HeaderName", "HeaderValue" ],
-      "additionalProperties" : false
+      "required": [
+        "HeaderName",
+        "HeaderValue"
+      ],
+      "type": "object"
     },
-    "Analysis" : {
-      "type" : "object",
-      "properties" : {
-        "Analyzer" : {
-          "type" : "string",
-          "pattern" : "^[a-zA-Z0-9:_/+=,@.#-]+$"
+    "Analysis": {
+      "additionalProperties": false,
+      "properties": {
+        "Analyzer": {
+          "pattern": "^[a-zA-Z0-9:_/+=,@.#-]+$",
+          "type": "string"
         },
-        "ResultField" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1,
-          "pattern" : "^(addon\\.)?[\\sa-zA-Z0-9_]+$"
+        "ResultField": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^(addon\\.)?[\\sa-zA-Z0-9_]+$",
+          "type": "string"
         }
       },
-      "required" : [ "Analyzer", "ResultField" ],
-      "additionalProperties" : false
+      "required": [
+        "Analyzer",
+        "ResultField"
+      ],
+      "type": "object"
     },
-    "RuleIsInAddressList" : {
-      "type" : "object",
-      "properties" : {
-        "Attribute" : {
-          "$ref" : "#/definitions/RuleAddressListEmailAttribute"
+    "ArchiveAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ActionFailurePolicy": {
+          "$ref": "#/definitions/ActionFailurePolicy"
         },
-        "AddressLists" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
+        "TargetArchive": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9:_/+=,@.#-]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "TargetArchive"
+      ],
+      "type": "object"
+    },
+    "BounceAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ActionFailurePolicy": {
+          "$ref": "#/definitions/ActionFailurePolicy"
+        },
+        "DiagnosticMessage": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[\\x20-\\x7e]+$",
+          "type": "string"
+        },
+        "Message": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[\\r\\n\\x20-\\x7e]+$",
+          "type": "string"
+        },
+        "RoleArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "^[a-zA-Z0-9:_/+=,@.#-]+$",
+          "type": "string"
+        },
+        "Sender": {
+          "maxLength": 254,
+          "minLength": 0,
+          "pattern": "^[0-9A-Za-z@+.-]+$",
+          "type": "string"
+        },
+        "SmtpReplyCode": {
+          "maxLength": 3,
+          "minLength": 3,
+          "pattern": "^[45][0-9][0-9]$",
+          "type": "string"
+        },
+        "StatusCode": {
+          "maxLength": 9,
+          "minLength": 5,
+          "pattern": "^[45]\\.[0-9]{1,3}\\.[0-9]{1,3}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "RoleArn",
+        "Sender",
+        "StatusCode",
+        "SmtpReplyCode",
+        "DiagnosticMessage"
+      ],
+      "type": "object"
+    },
+    "DeliverToMailboxAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ActionFailurePolicy": {
+          "$ref": "#/definitions/ActionFailurePolicy"
+        },
+        "MailboxArn": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9:_/+=,@.#-]+$",
+          "type": "string"
+        },
+        "RoleArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "^[a-zA-Z0-9:_/+=,@.#-]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "MailboxArn",
+        "RoleArn"
+      ],
+      "type": "object"
+    },
+    "DeliverToQBusinessAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ActionFailurePolicy": {
+          "$ref": "#/definitions/ActionFailurePolicy"
+        },
+        "ApplicationId": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[a-z0-9-]+$",
+          "type": "string"
+        },
+        "IndexId": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[a-z0-9-]+$",
+          "type": "string"
+        },
+        "RoleArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "^[a-zA-Z0-9:_/+=,@.#-]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ApplicationId",
+        "IndexId",
+        "RoleArn"
+      ],
+      "type": "object"
+    },
+    "DropAction": {
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "InvokeLambdaAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ActionFailurePolicy": {
+          "$ref": "#/definitions/ActionFailurePolicy"
+        },
+        "FunctionArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "^[a-zA-Z0-9:_/+=,@.#-]+$",
+          "type": "string"
+        },
+        "InvocationType": {
+          "$ref": "#/definitions/LambdaInvocationType"
+        },
+        "RetryTimeMinutes": {
+          "maximum": 2160,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "RoleArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "^[a-zA-Z0-9:_/+=,@.#-]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "FunctionArn",
+        "InvocationType",
+        "RoleArn"
+      ],
+      "type": "object"
+    },
+    "LambdaInvocationType": {
+      "enum": [
+        "EVENT",
+        "REQUEST_RESPONSE"
+      ],
+      "type": "string"
+    },
+    "MailFrom": {
+      "enum": [
+        "REPLACE",
+        "PRESERVE"
+      ],
+      "type": "string"
+    },
+    "RelayAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ActionFailurePolicy": {
+          "$ref": "#/definitions/ActionFailurePolicy"
+        },
+        "MailFrom": {
+          "$ref": "#/definitions/MailFrom"
+        },
+        "Relay": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9:_/+=,@.#-]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Relay"
+      ],
+      "type": "object"
+    },
+    "ReplaceRecipientAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ReplaceWith": {
+          "items": {
+            "maxLength": 254,
+            "minLength": 0,
+            "pattern": "^[0-9A-Za-z@+.-]+$",
+            "type": "string"
           },
-          "maxItems" : 1,
-          "minItems" : 1,
-          "uniqueItems" : true
+          "maxItems": 100,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
         }
       },
-      "required" : [ "Attribute", "AddressLists" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ArchiveAction" : {
-      "type" : "object",
-      "properties" : {
-        "ActionFailurePolicy" : {
-          "$ref" : "#/definitions/ActionFailurePolicy"
-        },
-        "TargetArchive" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 1,
-          "pattern" : "^[a-zA-Z0-9:_/+=,@.#-]+$"
-        }
-      },
-      "required" : [ "TargetArchive" ],
-      "additionalProperties" : false
-    },
-    "DeliverToMailboxAction" : {
-      "type" : "object",
-      "properties" : {
-        "ActionFailurePolicy" : {
-          "$ref" : "#/definitions/ActionFailurePolicy"
-        },
-        "MailboxArn" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 1,
-          "pattern" : "^[a-zA-Z0-9:_/+=,@.#-]+$"
-        },
-        "RoleArn" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 20,
-          "pattern" : "^[a-zA-Z0-9:_/+=,@.#-]+$"
-        }
-      },
-      "required" : [ "MailboxArn", "RoleArn" ],
-      "additionalProperties" : false
-    },
-    "SnsAction" : {
-      "type" : "object",
-      "properties" : {
-        "ActionFailurePolicy" : {
-          "$ref" : "#/definitions/ActionFailurePolicy"
-        },
-        "TopicArn" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 20,
-          "pattern" : "^arn:(aws|aws-cn|aws-us-gov|aws-eusc):sns:[a-z]{2}-([a-z]+-)+\\d{1}:\\d{12}:[\\w\\-]{1,256}$"
-        },
-        "RoleArn" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 20,
-          "pattern" : "^[a-zA-Z0-9:_/+=,@.#-]+$"
-        },
-        "Encoding" : {
-          "$ref" : "#/definitions/SnsNotificationEncoding"
-        },
-        "PayloadType" : {
-          "$ref" : "#/definitions/SnsNotificationPayloadType"
-        }
-      },
-      "required" : [ "TopicArn", "RoleArn" ],
-      "additionalProperties" : false
-    },
-    "SnsNotificationEncoding" : {
-      "type" : "string",
-      "enum" : [ "UTF-8", "BASE64" ]
-    },
-    "SnsNotificationPayloadType" : {
-      "type" : "string",
-      "enum" : [ "CONTENT", "HEADERS" ]
-    },
-    "DeliverToQBusinessAction" : {
-      "type" : "object",
-      "properties" : {
-        "ActionFailurePolicy" : {
-          "$ref" : "#/definitions/ActionFailurePolicy"
-        },
-        "ApplicationId" : {
-          "type" : "string",
-          "maxLength" : 36,
-          "minLength" : 36,
-          "pattern" : "^[a-z0-9-]+$"
-        },
-        "IndexId" : {
-          "type" : "string",
-          "maxLength" : 36,
-          "minLength" : 36,
-          "pattern" : "^[a-z0-9-]+$"
-        },
-        "RoleArn" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 20,
-          "pattern" : "^[a-zA-Z0-9:_/+=,@.#-]+$"
-        }
-      },
-      "required" : [ "ApplicationId", "IndexId", "RoleArn" ],
-      "additionalProperties" : false
-    },
-    "DropAction" : {
-      "type" : "object",
-      "additionalProperties" : false
-    },
-    "BounceAction" : {
-      "type" : "object",
-      "properties" : {
-        "ActionFailurePolicy" : {
-          "$ref" : "#/definitions/ActionFailurePolicy"
-        },
-        "RoleArn" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 20,
-          "pattern" : "^[a-zA-Z0-9:_/+=,@.#-]+$"
-        },
-        "Sender" : {
-          "type" : "string",
-          "maxLength" : 254,
-          "minLength" : 0,
-          "pattern" : "^[0-9A-Za-z@+.-]+$"
-        },
-        "StatusCode" : {
-          "type" : "string",
-          "minLength" : 5,
-          "maxLength" : 9,
-          "pattern" : "^[45]\\.[0-9]{1,3}\\.[0-9]{1,3}$"
-        },
-        "SmtpReplyCode" : {
-          "type" : "string",
-          "minLength" : 3,
-          "maxLength" : 3,
-          "pattern" : "^[45][0-9][0-9]$"
-        },
-        "DiagnosticMessage" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 256,
-          "pattern" : "^[\\x20-\\x7e]+$"
-        },
-        "Message" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 500,
-          "pattern" : "^[\\r\\n\\x20-\\x7e]+$"
-        }
-      },
-      "required" : [ "RoleArn", "Sender", "StatusCode", "SmtpReplyCode", "DiagnosticMessage" ],
-      "additionalProperties" : false
-    },
-    "LambdaInvocationType" : {
-      "type" : "string",
-      "enum" : [ "EVENT", "REQUEST_RESPONSE" ]
-    },
-    "InvokeLambdaAction" : {
-      "type" : "object",
-      "properties" : {
-        "ActionFailurePolicy" : {
-          "$ref" : "#/definitions/ActionFailurePolicy"
-        },
-        "FunctionArn" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 20,
-          "pattern" : "^[a-zA-Z0-9:_/+=,@.#-]+$"
-        },
-        "InvocationType" : {
-          "$ref" : "#/definitions/LambdaInvocationType"
-        },
-        "RoleArn" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 20,
-          "pattern" : "^[a-zA-Z0-9:_/+=,@.#-]+$"
-        },
-        "RetryTimeMinutes" : {
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 2160
-        }
-      },
-      "required" : [ "FunctionArn", "InvocationType", "RoleArn" ],
-      "additionalProperties" : false
-    },
-    "MailFrom" : {
-      "type" : "string",
-      "enum" : [ "REPLACE", "PRESERVE" ]
-    },
-    "RelayAction" : {
-      "type" : "object",
-      "properties" : {
-        "ActionFailurePolicy" : {
-          "$ref" : "#/definitions/ActionFailurePolicy"
-        },
-        "Relay" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 1,
-          "pattern" : "^[a-zA-Z0-9:_/+=,@.#-]+$"
-        },
-        "MailFrom" : {
-          "$ref" : "#/definitions/MailFrom"
-        }
-      },
-      "required" : [ "Relay" ],
-      "additionalProperties" : false
-    },
-    "ReplaceRecipientAction" : {
-      "type" : "object",
-      "properties" : {
-        "ReplaceWith" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 254,
-            "minLength" : 0,
-            "pattern" : "^[0-9A-Za-z@+.-]+$"
+    "Rule": {
+      "additionalProperties": false,
+      "properties": {
+        "Actions": {
+          "items": {
+            "$ref": "#/definitions/RuleAction"
           },
-          "maxItems" : 100,
-          "minItems" : 1,
-          "uniqueItems" : true
-        }
-      },
-      "additionalProperties" : false
-    },
-    "Rule" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "maxLength" : 32,
-          "minLength" : 1,
-          "pattern" : "^[a-zA-Z0-9_.-]+$"
+          "maxItems": 10,
+          "minItems": 1,
+          "type": "array"
         },
-        "Conditions" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/RuleCondition"
+        "Conditions": {
+          "items": {
+            "$ref": "#/definitions/RuleCondition"
           },
-          "maxItems" : 10,
-          "minItems" : 0
+          "maxItems": 10,
+          "minItems": 0,
+          "type": "array"
         },
-        "Unless" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/RuleCondition"
+        "Name": {
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.-]+$",
+          "type": "string"
+        },
+        "Unless": {
+          "items": {
+            "$ref": "#/definitions/RuleCondition"
           },
-          "maxItems" : 10,
-          "minItems" : 0
-        },
-        "Actions" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/RuleAction"
+          "maxItems": 10,
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "required": [
+        "Actions"
+      ],
+      "type": "object"
+    },
+    "RuleAction": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Drop": {
+              "$ref": "#/definitions/DropAction"
+            }
           },
-          "maxItems" : 10,
-          "minItems" : 1
-        }
-      },
-      "required" : [ "Actions" ],
-      "additionalProperties" : false
-    },
-    "RuleAction" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Drop",
-        "properties" : {
-          "Drop" : {
-            "$ref" : "#/definitions/DropAction"
-          }
+          "required": [
+            "Drop"
+          ],
+          "type": "object"
         },
-        "required" : [ "Drop" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Relay",
-        "properties" : {
-          "Relay" : {
-            "$ref" : "#/definitions/RelayAction"
-          }
-        },
-        "required" : [ "Relay" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Archive",
-        "properties" : {
-          "Archive" : {
-            "$ref" : "#/definitions/ArchiveAction"
-          }
-        },
-        "required" : [ "Archive" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "WriteToS3",
-        "properties" : {
-          "WriteToS3" : {
-            "$ref" : "#/definitions/S3Action"
-          }
-        },
-        "required" : [ "WriteToS3" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Send",
-        "properties" : {
-          "Send" : {
-            "$ref" : "#/definitions/SendAction"
-          }
-        },
-        "required" : [ "Send" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "AddHeader",
-        "properties" : {
-          "AddHeader" : {
-            "$ref" : "#/definitions/AddHeaderAction"
-          }
-        },
-        "required" : [ "AddHeader" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "ReplaceRecipient",
-        "properties" : {
-          "ReplaceRecipient" : {
-            "$ref" : "#/definitions/ReplaceRecipientAction"
-          }
-        },
-        "required" : [ "ReplaceRecipient" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "DeliverToMailbox",
-        "properties" : {
-          "DeliverToMailbox" : {
-            "$ref" : "#/definitions/DeliverToMailboxAction"
-          }
-        },
-        "required" : [ "DeliverToMailbox" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "DeliverToQBusiness",
-        "properties" : {
-          "DeliverToQBusiness" : {
-            "$ref" : "#/definitions/DeliverToQBusinessAction"
-          }
-        },
-        "required" : [ "DeliverToQBusiness" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "PublishToSns",
-        "properties" : {
-          "PublishToSns" : {
-            "$ref" : "#/definitions/SnsAction"
-          }
-        },
-        "required" : [ "PublishToSns" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Bounce",
-        "properties" : {
-          "Bounce" : {
-            "$ref" : "#/definitions/BounceAction"
-          }
-        },
-        "required" : [ "Bounce" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "InvokeLambda",
-        "properties" : {
-          "InvokeLambda" : {
-            "$ref" : "#/definitions/InvokeLambdaAction"
-          }
-        },
-        "required" : [ "InvokeLambda" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "RuleBooleanEmailAttribute" : {
-      "type" : "string",
-      "enum" : [ "READ_RECEIPT_REQUESTED", "TLS", "TLS_WRAPPED" ]
-    },
-    "RuleBooleanExpression" : {
-      "type" : "object",
-      "properties" : {
-        "Evaluate" : {
-          "$ref" : "#/definitions/RuleBooleanToEvaluate"
-        },
-        "Operator" : {
-          "$ref" : "#/definitions/RuleBooleanOperator"
-        }
-      },
-      "required" : [ "Evaluate", "Operator" ],
-      "additionalProperties" : false
-    },
-    "RuleBooleanOperator" : {
-      "type" : "string",
-      "enum" : [ "IS_TRUE", "IS_FALSE" ]
-    },
-    "RuleBooleanToEvaluate" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Attribute",
-        "properties" : {
-          "Attribute" : {
-            "$ref" : "#/definitions/RuleBooleanEmailAttribute"
-          }
-        },
-        "required" : [ "Attribute" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Analysis",
-        "properties" : {
-          "Analysis" : {
-            "$ref" : "#/definitions/Analysis"
-          }
-        },
-        "required" : [ "Analysis" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "IsInAddressList",
-        "properties" : {
-          "IsInAddressList" : {
-            "$ref" : "#/definitions/RuleIsInAddressList"
-          }
-        },
-        "required" : [ "IsInAddressList" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "RuleCondition" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "BooleanExpression",
-        "properties" : {
-          "BooleanExpression" : {
-            "$ref" : "#/definitions/RuleBooleanExpression"
-          }
-        },
-        "required" : [ "BooleanExpression" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "StringExpression",
-        "properties" : {
-          "StringExpression" : {
-            "$ref" : "#/definitions/RuleStringExpression"
-          }
-        },
-        "required" : [ "StringExpression" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "NumberExpression",
-        "properties" : {
-          "NumberExpression" : {
-            "$ref" : "#/definitions/RuleNumberExpression"
-          }
-        },
-        "required" : [ "NumberExpression" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "IpExpression",
-        "properties" : {
-          "IpExpression" : {
-            "$ref" : "#/definitions/RuleIpExpression"
-          }
-        },
-        "required" : [ "IpExpression" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "VerdictExpression",
-        "properties" : {
-          "VerdictExpression" : {
-            "$ref" : "#/definitions/RuleVerdictExpression"
-          }
-        },
-        "required" : [ "VerdictExpression" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "DmarcExpression",
-        "properties" : {
-          "DmarcExpression" : {
-            "$ref" : "#/definitions/RuleDmarcExpression"
-          }
-        },
-        "required" : [ "DmarcExpression" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "RuleDmarcExpression" : {
-      "type" : "object",
-      "properties" : {
-        "Operator" : {
-          "$ref" : "#/definitions/RuleDmarcOperator"
-        },
-        "Values" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/RuleDmarcPolicy"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Relay": {
+              "$ref": "#/definitions/RelayAction"
+            }
           },
-          "maxItems" : 10,
-          "minItems" : 1
-        }
-      },
-      "required" : [ "Operator", "Values" ],
-      "additionalProperties" : false
-    },
-    "RuleDmarcOperator" : {
-      "type" : "string",
-      "enum" : [ "EQUALS", "NOT_EQUALS" ]
-    },
-    "RuleDmarcPolicy" : {
-      "type" : "string",
-      "enum" : [ "NONE", "QUARANTINE", "REJECT" ]
-    },
-    "RuleIpEmailAttribute" : {
-      "type" : "string",
-      "enum" : [ "SOURCE_IP" ]
-    },
-    "RuleIpExpression" : {
-      "type" : "object",
-      "properties" : {
-        "Evaluate" : {
-          "$ref" : "#/definitions/RuleIpToEvaluate"
+          "required": [
+            "Relay"
+          ],
+          "type": "object"
         },
-        "Operator" : {
-          "$ref" : "#/definitions/RuleIpOperator"
-        },
-        "Values" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 43,
-            "minLength" : 1,
-            "pattern" : "^(([0-9]|.|:|/)*)$"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Archive": {
+              "$ref": "#/definitions/ArchiveAction"
+            }
           },
-          "maxItems" : 10,
-          "minItems" : 1
-        }
-      },
-      "required" : [ "Evaluate", "Operator", "Values" ],
-      "additionalProperties" : false
-    },
-    "RuleIpOperator" : {
-      "type" : "string",
-      "enum" : [ "CIDR_MATCHES", "NOT_CIDR_MATCHES" ]
-    },
-    "RuleIpToEvaluate" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Attribute",
-        "properties" : {
-          "Attribute" : {
-            "$ref" : "#/definitions/RuleIpEmailAttribute"
-          }
+          "required": [
+            "Archive"
+          ],
+          "type": "object"
         },
-        "required" : [ "Attribute" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "RuleNumberEmailAttribute" : {
-      "type" : "string",
-      "enum" : [ "MESSAGE_SIZE" ]
-    },
-    "RuleNumberExpression" : {
-      "type" : "object",
-      "properties" : {
-        "Evaluate" : {
-          "$ref" : "#/definitions/RuleNumberToEvaluate"
-        },
-        "Operator" : {
-          "$ref" : "#/definitions/RuleNumberOperator"
-        },
-        "Value" : {
-          "type" : "number"
-        }
-      },
-      "required" : [ "Evaluate", "Operator", "Value" ],
-      "additionalProperties" : false
-    },
-    "RuleNumberOperator" : {
-      "type" : "string",
-      "enum" : [ "EQUALS", "NOT_EQUALS", "LESS_THAN", "GREATER_THAN", "LESS_THAN_OR_EQUAL", "GREATER_THAN_OR_EQUAL" ]
-    },
-    "RuleAddressListEmailAttribute" : {
-      "type" : "string",
-      "enum" : [ "RECIPIENT", "MAIL_FROM", "SENDER", "FROM", "TO", "CC" ]
-    },
-    "RuleNumberToEvaluate" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Attribute",
-        "properties" : {
-          "Attribute" : {
-            "$ref" : "#/definitions/RuleNumberEmailAttribute"
-          }
-        },
-        "required" : [ "Attribute" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "RuleStringEmailAttribute" : {
-      "type" : "string",
-      "enum" : [ "MAIL_FROM", "HELO", "RECIPIENT", "SENDER", "FROM", "SUBJECT", "TO", "CC" ]
-    },
-    "RuleStringExpression" : {
-      "type" : "object",
-      "properties" : {
-        "Evaluate" : {
-          "$ref" : "#/definitions/RuleStringToEvaluate"
-        },
-        "Operator" : {
-          "$ref" : "#/definitions/RuleStringOperator"
-        },
-        "Values" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 4096,
-            "minLength" : 1
+        {
+          "additionalProperties": false,
+          "properties": {
+            "WriteToS3": {
+              "$ref": "#/definitions/S3Action"
+            }
           },
-          "maxItems" : 10,
-          "minItems" : 1
-        }
-      },
-      "required" : [ "Evaluate", "Operator", "Values" ],
-      "additionalProperties" : false
-    },
-    "RuleStringOperator" : {
-      "type" : "string",
-      "enum" : [ "EQUALS", "NOT_EQUALS", "STARTS_WITH", "ENDS_WITH", "CONTAINS" ]
-    },
-    "RuleStringToEvaluate" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Attribute",
-        "properties" : {
-          "Attribute" : {
-            "$ref" : "#/definitions/RuleStringEmailAttribute"
-          }
+          "required": [
+            "WriteToS3"
+          ],
+          "type": "object"
         },
-        "required" : [ "Attribute" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "MimeHeaderAttribute",
-        "properties" : {
-          "MimeHeaderAttribute" : {
-            "type" : "string",
-            "pattern" : "^X-[a-zA-Z0-9-]{1,256}$"
-          }
-        },
-        "required" : [ "MimeHeaderAttribute" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Analysis",
-        "properties" : {
-          "Analysis" : {
-            "$ref" : "#/definitions/Analysis"
-          }
-        },
-        "required" : [ "Analysis" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "ClientCertificateAttribute",
-        "properties" : {
-          "ClientCertificateAttribute" : {
-            "$ref" : "#/definitions/RuleClientCertificateAttribute"
-          }
-        },
-        "required" : [ "ClientCertificateAttribute" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "RuleClientCertificateAttribute" : {
-      "type" : "string",
-      "enum" : [ "CN", "SAN_RFC822_NAME", "SAN_DNS_NAME", "SAN_DIRECTORY_NAME", "SAN_UNIFORM_RESOURCE_IDENTIFIER", "SAN_IP_ADDRESS", "SAN_REGISTERED_ID", "SERIAL_NUMBER" ]
-    },
-    "RuleVerdict" : {
-      "type" : "string",
-      "enum" : [ "PASS", "FAIL", "GRAY", "PROCESSING_FAILED" ]
-    },
-    "RuleVerdictAttribute" : {
-      "type" : "string",
-      "enum" : [ "SPF", "DKIM" ]
-    },
-    "RuleVerdictExpression" : {
-      "type" : "object",
-      "properties" : {
-        "Evaluate" : {
-          "$ref" : "#/definitions/RuleVerdictToEvaluate"
-        },
-        "Operator" : {
-          "$ref" : "#/definitions/RuleVerdictOperator"
-        },
-        "Values" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/RuleVerdict"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Send": {
+              "$ref": "#/definitions/SendAction"
+            }
           },
-          "maxItems" : 10,
-          "minItems" : 1
+          "required": [
+            "Send"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "AddHeader": {
+              "$ref": "#/definitions/AddHeaderAction"
+            }
+          },
+          "required": [
+            "AddHeader"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ReplaceRecipient": {
+              "$ref": "#/definitions/ReplaceRecipientAction"
+            }
+          },
+          "required": [
+            "ReplaceRecipient"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "DeliverToMailbox": {
+              "$ref": "#/definitions/DeliverToMailboxAction"
+            }
+          },
+          "required": [
+            "DeliverToMailbox"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "DeliverToQBusiness": {
+              "$ref": "#/definitions/DeliverToQBusinessAction"
+            }
+          },
+          "required": [
+            "DeliverToQBusiness"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "PublishToSns": {
+              "$ref": "#/definitions/SnsAction"
+            }
+          },
+          "required": [
+            "PublishToSns"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Bounce": {
+              "$ref": "#/definitions/BounceAction"
+            }
+          },
+          "required": [
+            "Bounce"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "InvokeLambda": {
+              "$ref": "#/definitions/InvokeLambdaAction"
+            }
+          },
+          "required": [
+            "InvokeLambda"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RuleAddressListEmailAttribute": {
+      "enum": [
+        "RECIPIENT",
+        "MAIL_FROM",
+        "SENDER",
+        "FROM",
+        "TO",
+        "CC"
+      ],
+      "type": "string"
+    },
+    "RuleBooleanEmailAttribute": {
+      "enum": [
+        "READ_RECEIPT_REQUESTED",
+        "TLS",
+        "TLS_WRAPPED"
+      ],
+      "type": "string"
+    },
+    "RuleBooleanExpression": {
+      "additionalProperties": false,
+      "properties": {
+        "Evaluate": {
+          "$ref": "#/definitions/RuleBooleanToEvaluate"
+        },
+        "Operator": {
+          "$ref": "#/definitions/RuleBooleanOperator"
         }
       },
-      "required" : [ "Evaluate", "Operator", "Values" ],
-      "additionalProperties" : false
+      "required": [
+        "Evaluate",
+        "Operator"
+      ],
+      "type": "object"
     },
-    "RuleVerdictOperator" : {
-      "type" : "string",
-      "enum" : [ "EQUALS", "NOT_EQUALS" ]
+    "RuleBooleanOperator": {
+      "enum": [
+        "IS_TRUE",
+        "IS_FALSE"
+      ],
+      "type": "string"
     },
-    "RuleVerdictToEvaluate" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "Attribute",
-        "properties" : {
-          "Attribute" : {
-            "$ref" : "#/definitions/RuleVerdictAttribute"
-          }
+    "RuleBooleanToEvaluate": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Attribute": {
+              "$ref": "#/definitions/RuleBooleanEmailAttribute"
+            }
+          },
+          "required": [
+            "Attribute"
+          ],
+          "type": "object"
         },
-        "required" : [ "Attribute" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "Analysis",
-        "properties" : {
-          "Analysis" : {
-            "$ref" : "#/definitions/Analysis"
-          }
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Analysis": {
+              "$ref": "#/definitions/Analysis"
+            }
+          },
+          "required": [
+            "Analysis"
+          ],
+          "type": "object"
         },
-        "required" : [ "Analysis" ],
-        "additionalProperties" : false
-      } ]
+        {
+          "additionalProperties": false,
+          "properties": {
+            "IsInAddressList": {
+              "$ref": "#/definitions/RuleIsInAddressList"
+            }
+          },
+          "required": [
+            "IsInAddressList"
+          ],
+          "type": "object"
+        }
+      ]
     },
-    "S3Action" : {
-      "type" : "object",
-      "properties" : {
-        "ActionFailurePolicy" : {
-          "$ref" : "#/definitions/ActionFailurePolicy"
+    "RuleClientCertificateAttribute": {
+      "enum": [
+        "CN",
+        "SAN_RFC822_NAME",
+        "SAN_DNS_NAME",
+        "SAN_DIRECTORY_NAME",
+        "SAN_UNIFORM_RESOURCE_IDENTIFIER",
+        "SAN_IP_ADDRESS",
+        "SAN_REGISTERED_ID",
+        "SERIAL_NUMBER"
+      ],
+      "type": "string"
+    },
+    "RuleCondition": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "BooleanExpression": {
+              "$ref": "#/definitions/RuleBooleanExpression"
+            }
+          },
+          "required": [
+            "BooleanExpression"
+          ],
+          "type": "object"
         },
-        "RoleArn" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 20,
-          "pattern" : "^[a-zA-Z0-9:_/+=,@.#-]+$"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "StringExpression": {
+              "$ref": "#/definitions/RuleStringExpression"
+            }
+          },
+          "required": [
+            "StringExpression"
+          ],
+          "type": "object"
         },
-        "S3Bucket" : {
-          "type" : "string",
-          "maxLength" : 62,
-          "minLength" : 1,
-          "pattern" : "^[a-zA-Z0-9.-]+$"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "NumberExpression": {
+              "$ref": "#/definitions/RuleNumberExpression"
+            }
+          },
+          "required": [
+            "NumberExpression"
+          ],
+          "type": "object"
         },
-        "S3Prefix" : {
-          "type" : "string",
-          "maxLength" : 62,
-          "minLength" : 1,
-          "pattern" : "^[a-zA-Z0-9!_.*'()/-]+$"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "IpExpression": {
+              "$ref": "#/definitions/RuleIpExpression"
+            }
+          },
+          "required": [
+            "IpExpression"
+          ],
+          "type": "object"
         },
-        "S3SseKmsKeyId" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 20,
-          "pattern" : "^[a-zA-Z0-9-:/]+$"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "VerdictExpression": {
+              "$ref": "#/definitions/RuleVerdictExpression"
+            }
+          },
+          "required": [
+            "VerdictExpression"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "DmarcExpression": {
+              "$ref": "#/definitions/RuleDmarcExpression"
+            }
+          },
+          "required": [
+            "DmarcExpression"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RuleDmarcExpression": {
+      "additionalProperties": false,
+      "properties": {
+        "Operator": {
+          "$ref": "#/definitions/RuleDmarcOperator"
+        },
+        "Values": {
+          "items": {
+            "$ref": "#/definitions/RuleDmarcPolicy"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "RoleArn", "S3Bucket" ],
-      "additionalProperties" : false
+      "required": [
+        "Operator",
+        "Values"
+      ],
+      "type": "object"
     },
-    "SendAction" : {
-      "type" : "object",
-      "properties" : {
-        "ActionFailurePolicy" : {
-          "$ref" : "#/definitions/ActionFailurePolicy"
+    "RuleDmarcOperator": {
+      "enum": [
+        "EQUALS",
+        "NOT_EQUALS"
+      ],
+      "type": "string"
+    },
+    "RuleDmarcPolicy": {
+      "enum": [
+        "NONE",
+        "QUARANTINE",
+        "REJECT"
+      ],
+      "type": "string"
+    },
+    "RuleIpEmailAttribute": {
+      "enum": [
+        "SOURCE_IP"
+      ],
+      "type": "string"
+    },
+    "RuleIpExpression": {
+      "additionalProperties": false,
+      "properties": {
+        "Evaluate": {
+          "$ref": "#/definitions/RuleIpToEvaluate"
         },
-        "RoleArn" : {
-          "type" : "string",
-          "maxLength" : 2048,
-          "minLength" : 20,
-          "pattern" : "^[a-zA-Z0-9:_/+=,@.#-]+$"
+        "Operator": {
+          "$ref": "#/definitions/RuleIpOperator"
+        },
+        "Values": {
+          "items": {
+            "maxLength": 43,
+            "minLength": 1,
+            "pattern": "^(([0-9]|.|:|/)*)$",
+            "type": "string"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "RoleArn" ],
-      "additionalProperties" : false
+      "required": [
+        "Evaluate",
+        "Operator",
+        "Values"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1
+    "RuleIpOperator": {
+      "enum": [
+        "CIDR_MATCHES",
+        "NOT_CIDR_MATCHES"
+      ],
+      "type": "string"
+    },
+    "RuleIpToEvaluate": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Attribute": {
+              "$ref": "#/definitions/RuleIpEmailAttribute"
+            }
+          },
+          "required": [
+            "Attribute"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RuleIsInAddressList": {
+      "additionalProperties": false,
+      "properties": {
+        "AddressLists": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Attribute": {
+          "$ref": "#/definitions/RuleAddressListEmailAttribute"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Attribute",
+        "AddressLists"
+      ],
+      "type": "object"
+    },
+    "RuleNumberEmailAttribute": {
+      "enum": [
+        "MESSAGE_SIZE"
+      ],
+      "type": "string"
+    },
+    "RuleNumberExpression": {
+      "additionalProperties": false,
+      "properties": {
+        "Evaluate": {
+          "$ref": "#/definitions/RuleNumberToEvaluate"
+        },
+        "Operator": {
+          "$ref": "#/definitions/RuleNumberOperator"
+        },
+        "Value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "Evaluate",
+        "Operator",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "RuleNumberOperator": {
+      "enum": [
+        "EQUALS",
+        "NOT_EQUALS",
+        "LESS_THAN",
+        "GREATER_THAN",
+        "LESS_THAN_OR_EQUAL",
+        "GREATER_THAN_OR_EQUAL"
+      ],
+      "type": "string"
+    },
+    "RuleNumberToEvaluate": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Attribute": {
+              "$ref": "#/definitions/RuleNumberEmailAttribute"
+            }
+          },
+          "required": [
+            "Attribute"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RuleStringEmailAttribute": {
+      "enum": [
+        "MAIL_FROM",
+        "HELO",
+        "RECIPIENT",
+        "SENDER",
+        "FROM",
+        "SUBJECT",
+        "TO",
+        "CC"
+      ],
+      "type": "string"
+    },
+    "RuleStringExpression": {
+      "additionalProperties": false,
+      "properties": {
+        "Evaluate": {
+          "$ref": "#/definitions/RuleStringToEvaluate"
+        },
+        "Operator": {
+          "$ref": "#/definitions/RuleStringOperator"
+        },
+        "Values": {
+          "items": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "Evaluate",
+        "Operator",
+        "Values"
+      ],
+      "type": "object"
+    },
+    "RuleStringOperator": {
+      "enum": [
+        "EQUALS",
+        "NOT_EQUALS",
+        "STARTS_WITH",
+        "ENDS_WITH",
+        "CONTAINS"
+      ],
+      "type": "string"
+    },
+    "RuleStringToEvaluate": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Attribute": {
+              "$ref": "#/definitions/RuleStringEmailAttribute"
+            }
+          },
+          "required": [
+            "Attribute"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "MimeHeaderAttribute": {
+              "pattern": "^X-[a-zA-Z0-9-]{1,256}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "MimeHeaderAttribute"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Analysis": {
+              "$ref": "#/definitions/Analysis"
+            }
+          },
+          "required": [
+            "Analysis"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ClientCertificateAttribute": {
+              "$ref": "#/definitions/RuleClientCertificateAttribute"
+            }
+          },
+          "required": [
+            "ClientCertificateAttribute"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RuleVerdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "GRAY",
+        "PROCESSING_FAILED"
+      ],
+      "type": "string"
+    },
+    "RuleVerdictAttribute": {
+      "enum": [
+        "SPF",
+        "DKIM"
+      ],
+      "type": "string"
+    },
+    "RuleVerdictExpression": {
+      "additionalProperties": false,
+      "properties": {
+        "Evaluate": {
+          "$ref": "#/definitions/RuleVerdictToEvaluate"
+        },
+        "Operator": {
+          "$ref": "#/definitions/RuleVerdictOperator"
+        },
+        "Values": {
+          "items": {
+            "$ref": "#/definitions/RuleVerdict"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "Evaluate",
+        "Operator",
+        "Values"
+      ],
+      "type": "object"
+    },
+    "RuleVerdictOperator": {
+      "enum": [
+        "EQUALS",
+        "NOT_EQUALS"
+      ],
+      "type": "string"
+    },
+    "RuleVerdictToEvaluate": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Attribute": {
+              "$ref": "#/definitions/RuleVerdictAttribute"
+            }
+          },
+          "required": [
+            "Attribute"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Analysis": {
+              "$ref": "#/definitions/Analysis"
+            }
+          },
+          "required": [
+            "Analysis"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "S3Action": {
+      "additionalProperties": false,
+      "properties": {
+        "ActionFailurePolicy": {
+          "$ref": "#/definitions/ActionFailurePolicy"
+        },
+        "RoleArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "^[a-zA-Z0-9:_/+=,@.#-]+$",
+          "type": "string"
+        },
+        "S3Bucket": {
+          "maxLength": 62,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9.-]+$",
+          "type": "string"
+        },
+        "S3Prefix": {
+          "maxLength": 62,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9!_.*'()/-]+$",
+          "type": "string"
+        },
+        "S3SseKmsKeyId": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "^[a-zA-Z0-9-:/]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "RoleArn",
+        "S3Bucket"
+      ],
+      "type": "object"
+    },
+    "SendAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ActionFailurePolicy": {
+          "$ref": "#/definitions/ActionFailurePolicy"
+        },
+        "RoleArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "^[a-zA-Z0-9:_/+=,@.#-]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "RoleArn"
+      ],
+      "type": "object"
+    },
+    "SnsAction": {
+      "additionalProperties": false,
+      "properties": {
+        "ActionFailurePolicy": {
+          "$ref": "#/definitions/ActionFailurePolicy"
+        },
+        "Encoding": {
+          "$ref": "#/definitions/SnsNotificationEncoding"
+        },
+        "PayloadType": {
+          "$ref": "#/definitions/SnsNotificationPayloadType"
+        },
+        "RoleArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "^[a-zA-Z0-9:_/+=,@.#-]+$",
+          "type": "string"
+        },
+        "TopicArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-eusc):sns:[a-z]{2}-([a-z]+-)+\\d{1}:\\d{12}:[\\w\\-]{1,256}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "TopicArn",
+        "RoleArn"
+      ],
+      "type": "object"
+    },
+    "SnsNotificationEncoding": {
+      "enum": [
+        "UTF-8",
+        "BASE64"
+      ],
+      "type": "string"
+    },
+    "SnsNotificationPayloadType": {
+      "enum": [
+        "CONTENT",
+        "HEADERS"
+      ],
+      "type": "string"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ses:TagResource", "ses:UntagResource" ]
-  },
-  "properties" : {
-    "RuleSetArn" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ses:TagResource",
+        "ses:ListTagsForResource",
+        "ses:GetRuleSet",
+        "ses:CreateRuleSet"
+      ]
     },
-    "RuleSetId" : {
-      "type" : "string",
-      "maxLength" : 100,
-      "minLength" : 1
+    "delete": {
+      "permissions": [
+        "ses:GetRuleSet",
+        "ses:DeleteRuleSet"
+      ]
     },
-    "RuleSetName" : {
-      "type" : "string",
-      "maxLength" : 100,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9_.-]+$"
+    "list": {
+      "permissions": [
+        "ses:ListRuleSets"
+      ]
     },
-    "Rules" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Rule"
-      },
-      "maxItems" : 40,
-      "minItems" : 0
+    "read": {
+      "permissions": [
+        "ses:ListTagsForResource",
+        "ses:GetRuleSet"
+      ]
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "maxItems" : 200,
-      "minItems" : 0
+    "update": {
+      "permissions": [
+        "ses:TagResource",
+        "ses:UntagResource",
+        "ses:ListTagsForResource",
+        "ses:GetRuleSet",
+        "ses:UpdateRuleSet"
+      ]
     }
   },
-  "required" : [ "Rules" ],
-  "readOnlyProperties" : [ "/properties/RuleSetArn", "/properties/RuleSetId" ],
-  "primaryIdentifier" : [ "/properties/RuleSetId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ses:TagResource", "ses:ListTagsForResource", "ses:GetRuleSet", "ses:CreateRuleSet" ]
+  "primaryIdentifier": [
+    "/properties/RuleSetId"
+  ],
+  "properties": {
+    "RuleSetArn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "ses:ListTagsForResource", "ses:GetRuleSet" ]
+    "RuleSetId": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "ses:TagResource", "ses:UntagResource", "ses:ListTagsForResource", "ses:GetRuleSet", "ses:UpdateRuleSet" ]
+    "RuleSetName": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_.-]+$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "ses:GetRuleSet", "ses:DeleteRuleSet" ]
+    "Rules": {
+      "items": {
+        "$ref": "#/definitions/Rule"
+      },
+      "maxItems": 40,
+      "minItems": 0,
+      "type": "array"
     },
-    "list" : {
-      "permissions" : [ "ses:ListRuleSets" ]
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "minItems": 0,
+      "type": "array"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/RuleSetArn",
+    "/properties/RuleSetId"
+  ],
+  "required": [
+    "Rules"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ses-mailmanager",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ses:TagResource",
+      "ses:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::SES::MailManagerRuleSet"
 }

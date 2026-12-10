@@ -1,160 +1,185 @@
 {
-  "typeName" : "AWS::Macie::FindingsFilter",
-  "description" : "Macie FindingsFilter resource schema.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-macie.git",
-  "definitions" : {
-    "CriterionAdditionalProperties" : {
-      "type" : "object",
-      "properties" : {
-        "gt" : {
-          "type" : "integer",
-          "format" : "int64"
-        },
-        "gte" : {
-          "type" : "integer",
-          "format" : "int64"
-        },
-        "lt" : {
-          "type" : "integer",
-          "format" : "int64"
-        },
-        "lte" : {
-          "type" : "integer",
-          "format" : "int64"
-        },
-        "eq" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
-        },
-        "neq" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+  "additionalIdentifiers": [
+    [
+      "/properties/Arn"
+    ],
+    [
+      "/properties/Name"
+    ]
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "Criterion": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "\\w": {
+          "$ref": "#/definitions/CriterionAdditionalProperties"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Criterion" : {
-      "description" : "Map of filter criteria.",
-      "type" : "object",
-      "patternProperties" : {
-        "\\w" : {
-          "$ref" : "#/definitions/CriterionAdditionalProperties"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "FindingCriteria" : {
-      "type" : "object",
-      "properties" : {
-        "Criterion" : {
-          "$ref" : "#/definitions/Criterion"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "FindingFilterAction" : {
-      "type" : "string",
-      "enum" : [ "ARCHIVE", "NOOP" ]
-    },
-    "FindingsFilterListItem" : {
-      "description" : "Returned by ListHandler representing filter name and ID.",
-      "type" : "object",
-      "properties" : {
-        "Id" : {
-          "type" : "string"
+    "CriterionAdditionalProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "eq": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "Name" : {
-          "type" : "string"
-        }
-      }
-    },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The tag's key."
+        "gt": {
+          "format": "int64",
+          "type": "integer"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The tag's value."
+        "gte": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "lt": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "lte": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "neq": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "Value", "Key" ],
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "FindingCriteria": {
+      "additionalProperties": false,
+      "properties": {
+        "Criterion": {
+          "$ref": "#/definitions/Criterion"
+        }
+      },
+      "type": "object"
+    },
+    "FindingFilterAction": {
+      "enum": [
+        "ARCHIVE",
+        "NOOP"
+      ],
+      "type": "string"
+    },
+    "FindingsFilterListItem": {
+      "properties": {
+        "Id": {
+          "type": "string"
+        },
+        "Name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "Findings filter name",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "macie2:GetFindingsFilter",
+        "macie2:CreateFindingsFilter",
+        "macie2:TagResource"
+      ]
     },
-    "Description" : {
-      "description" : "Findings filter description",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "macie2:DeleteFindingsFilter"
+      ]
     },
-    "FindingCriteria" : {
-      "description" : "Findings filter criteria.",
-      "$ref" : "#/definitions/FindingCriteria"
+    "list": {
+      "permissions": [
+        "macie2:ListFindingsFilters"
+      ]
     },
-    "Action" : {
-      "description" : "Findings filter action.",
-      "$ref" : "#/definitions/FindingFilterAction"
+    "read": {
+      "permissions": [
+        "macie2:GetFindingsFilter"
+      ]
     },
-    "Position" : {
-      "description" : "Findings filter position.",
-      "type" : "integer"
-    },
-    "Id" : {
-      "description" : "Findings filter ID.",
-      "type" : "string"
-    },
-    "Arn" : {
-      "description" : "Findings filter ARN.",
-      "type" : "string"
-    },
-    "Tags" : {
-      "description" : "A collection of tags associated with a resource",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "macie2:GetFindingsFilter",
+        "macie2:UpdateFindingsFilter",
+        "macie2:TagResource",
+        "macie2:UntagResource"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "macie2:TagResource", "macie2:UntagResource" ]
-  },
-  "required" : [ "Name", "FindingCriteria" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/Id", "/properties/Arn" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "additionalIdentifiers" : [ [ "/properties/Arn" ], [ "/properties/Name" ] ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "macie2:GetFindingsFilter", "macie2:CreateFindingsFilter", "macie2:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Action": {
+      "$ref": "#/definitions/FindingFilterAction"
     },
-    "read" : {
-      "permissions" : [ "macie2:GetFindingsFilter" ]
+    "Arn": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "macie2:GetFindingsFilter", "macie2:UpdateFindingsFilter", "macie2:TagResource", "macie2:UntagResource" ]
+    "Description": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "macie2:DeleteFindingsFilter" ]
+    "FindingCriteria": {
+      "$ref": "#/definitions/FindingCriteria"
     },
-    "list" : {
-      "permissions" : [ "macie2:ListFindingsFilters" ]
+    "Id": {
+      "type": "string"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "Position": {
+      "type": "integer"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Id",
+    "/properties/Arn"
+  ],
+  "required": [
+    "Name",
+    "FindingCriteria"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-macie.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "macie2:TagResource",
+      "macie2:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Macie::FindingsFilter"
 }

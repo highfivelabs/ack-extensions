@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               datasetGroupArn:
-                description: The ARN of the Domain dataset group that the recommender
-                  is created for.
                 maxLength: 256
                 type: string
                 x-kubernetes-validations:
@@ -58,7 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the recommender.
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -67,8 +64,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               recipeArn:
-                description: The ARN of the recipe (Domain dataset group use case)
-                  that the recommender uses.
                 maxLength: 256
                 type: string
                 x-kubernetes-validations:
@@ -76,26 +71,18 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               recommenderConfig:
-                description: The configuration details of the recommender.
                 properties:
                   enableMetadataWithRecommendations:
-                    description: Whether metadata with recommendations is enabled
-                      for the recommender.
                     type: boolean
                   itemExplorationConfig:
                     additionalProperties:
                       maxLength: 1000
                       type: string
-                    description: Specifies the exploration configuration hyperparameters.
                     type: object
                   minRecommendationRequestsPerSecond:
-                    description: Specifies the requested minimum provisioned recommendation
-                      requests per second.
                     minimum: 1
                     type: integer
                   trainingDataConfig:
-                    description: The training data configuration to use when creating
-                      a domain recommender.
                     properties:
                       excludedDatasetColumns:
                         additionalProperties:
@@ -104,24 +91,17 @@ spec:
                             type: string
                           maxItems: 50
                           type: array
-                        description: Specifies the columns to exclude from training.
-                          Each key is a dataset type, and each value is a list of
-                          columns.
                         type: object
                     type: object
                 type: object
               tags:
-                description: Tags to associate with the recommender.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -213,16 +193,12 @@ spec:
                   type: object
                 type: array
               creationDateTime:
-                description: The time at which the recommender was created.
                 type: string
               lastUpdatedDateTime:
-                description: The time at which the recommender was last updated.
                 type: string
               recommenderArn:
-                description: The ARN of the recommender.
                 type: string
               status:
-                description: The status of the recommender.
                 type: string
             type: object
         required:

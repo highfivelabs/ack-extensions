@@ -56,7 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               storageLocation:
-                description: A storage location.
                 type: object
               tags:
                 items:

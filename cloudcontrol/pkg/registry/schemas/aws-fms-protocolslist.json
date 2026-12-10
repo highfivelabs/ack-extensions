@@ -1,114 +1,139 @@
 {
-  "typeName" : "AWS::FMS::ProtocolsList",
-  "description" : "Creates an AWS Firewall Manager protocols list.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-fms.git",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A tag to associate with the protocols list. A tag is a key-value pair.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "description" : "The tag key.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+  "additionalIdentifiers": [
+    [
+      "/properties/ListId"
+    ]
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         },
-        "Value" : {
-          "description" : "The tag value.",
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "description" : "The Amazon Resource Name (ARN) of the protocols list.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1024,
-      "pattern" : "^arn:aws(-[a-z0-9-]+)?:fms:[a-z0-9-]*:[0-9]{12}:protocols-list/[a-z0-9A-Z-]{36}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "fms:PutProtocolsList",
+        "fms:TagResource"
+      ]
     },
-    "ListId" : {
-      "description" : "The ID of the Firewall Manager protocols list.",
-      "type" : "string",
-      "minLength" : 36,
-      "maxLength" : 36,
-      "pattern" : "^[a-z0-9A-Z-]{36}$"
+    "delete": {
+      "permissions": [
+        "fms:DeleteProtocolsList"
+      ]
     },
-    "ListName" : {
-      "description" : "The name of the Firewall Manager protocols list.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128,
-      "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+    "list": {
+      "permissions": [
+        "fms:ListProtocolsLists"
+      ]
     },
-    "ProtocolsList" : {
-      "description" : "An array of protocols in the Firewall Manager protocols list.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "description" : "The IP protocol name or number. The name can be one of tcp, udp, or icmp. For information on possible numbers, see Protocol Numbers (https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml).",
-        "type" : "string",
-        "minLength" : 1,
-        "maxLength" : 20,
-        "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
-      }
+    "read": {
+      "permissions": [
+        "fms:GetProtocolsList",
+        "fms:ListTagsForResource"
+      ]
     },
-    "CreateTime" : {
-      "description" : "The time that the Firewall Manager protocols list was created.",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "LastUpdateTime" : {
-      "description" : "The time that the Firewall Manager protocols list was last updated.",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "Tags" : {
-      "description" : "An array of key-value pairs to apply to the protocols list.",
-      "type" : "array",
-      "maxItems" : 200,
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "fms:PutProtocolsList",
+        "fms:GetProtocolsList",
+        "fms:TagResource",
+        "fms:UntagResource",
+        "fms:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "ListName", "ProtocolsList" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/ListId", "/properties/CreateTime", "/properties/LastUpdateTime" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/ListId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "fms:TagResource", "fms:UntagResource", "fms:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "fms:PutProtocolsList", "fms:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "pattern": "^arn:aws(-[a-z0-9-]+)?:fms:[a-z0-9-]*:[0-9]{12}:protocols-list/[a-z0-9A-Z-]{36}$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "fms:GetProtocolsList", "fms:ListTagsForResource" ]
+    "CreateTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "fms:PutProtocolsList", "fms:GetProtocolsList", "fms:TagResource", "fms:UntagResource", "fms:ListTagsForResource" ]
+    "LastUpdateTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "fms:DeleteProtocolsList" ]
+    "ListId": {
+      "maxLength": 36,
+      "minLength": 36,
+      "pattern": "^[a-z0-9A-Z-]{36}$",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "fms:ListProtocolsLists" ]
+    "ListName": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+      "type": "string"
+    },
+    "ProtocolsList": {
+      "insertionOrder": false,
+      "items": {
+        "maxLength": 20,
+        "minLength": 1,
+        "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/ListId",
+    "/properties/CreateTime",
+    "/properties/LastUpdateTime"
+  ],
+  "required": [
+    "ListName",
+    "ProtocolsList"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-fms.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "fms:TagResource",
+      "fms:UntagResource",
+      "fms:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::FMS::ProtocolsList"
 }

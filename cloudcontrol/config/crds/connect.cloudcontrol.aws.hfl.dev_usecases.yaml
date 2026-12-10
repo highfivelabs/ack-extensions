@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               instanceId:
-                description: The identifier of the Amazon Connect instance.
                 maxLength: 100
                 minLength: 1
                 type: string
@@ -57,7 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               integrationAssociationId:
-                description: The identifier for the integration association.
                 maxLength: 200
                 minLength: 1
                 type: string
@@ -67,17 +65,13 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: The tags used to organize, track, or control access for
-                  this resource.
                 items:
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       type: string
                   required:
@@ -87,8 +81,6 @@ spec:
                 maxItems: 50
                 type: array
               useCaseType:
-                description: The type of use case to associate to the integration
-                  association.
                 enum:
                 - RULES_EVALUATION
                 - CONNECT_CAMPAIGNS
@@ -180,10 +172,8 @@ spec:
                   type: object
                 type: array
               useCaseArn:
-                description: The Amazon Resource Name (ARN) of the use case.
                 type: string
               useCaseId:
-                description: The identifier of the use case.
                 type: string
             type: object
         required:

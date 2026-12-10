@@ -1,65 +1,85 @@
 {
-  "typeName" : "AWS::ServiceCatalog::LaunchTemplateConstraint",
-  "description" : "Resource Type definition for AWS::ServiceCatalog::LaunchTemplateConstraint",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-servicecatalog/tree/master/aws-servicecatalog-launchtemplateconstraint.git",
-  "additionalProperties" : false,
-  "properties" : {
-    "Id" : {
-      "type" : "string",
-      "description" : "Unique identifier for the constraint"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/PortfolioId",
+    "/properties/ProductId"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "servicecatalog:CreateConstraint",
+        "servicecatalog:DescribeConstraint"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "description" : "The description of the constraint."
+    "delete": {
+      "permissions": [
+        "servicecatalog:DeleteConstraint"
+      ]
     },
-    "AcceptLanguage" : {
-      "type" : "string",
-      "description" : "The language code."
-    },
-    "PortfolioId" : {
-      "type" : "string",
-      "description" : "The portfolio identifier."
-    },
-    "ProductId" : {
-      "type" : "string",
-      "description" : "The product identifier."
-    },
-    "Rules" : {
-      "type" : "string",
-      "description" : "A json encoded string of the template constraint rules"
-    }
-  },
-  "tagging" : {
-    "taggable" : false
-  },
-  "required" : [ "Rules", "PortfolioId", "ProductId" ],
-  "createOnlyProperties" : [ "/properties/PortfolioId", "/properties/ProductId" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "writeOnlyProperties" : [ "/properties/AcceptLanguage" ],
-  "readOnlyProperties" : [ "/properties/Id" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "servicecatalog:CreateConstraint", "servicecatalog:DescribeConstraint" ]
-    },
-    "read" : {
-      "permissions" : [ "servicecatalog:DescribeConstraint" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "PortfolioId" : {
-            "$ref" : "resource-schema.json#/properties/PortfolioId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "PortfolioId": {
+            "$ref": "resource-schema.json#/properties/PortfolioId"
           }
         },
-        "required" : [ "PortfolioId" ]
+        "required": [
+          "PortfolioId"
+        ]
       },
-      "permissions" : [ "servicecatalog:ListConstraintsForPortfolio" ]
+      "permissions": [
+        "servicecatalog:ListConstraintsForPortfolio"
+      ]
     },
-    "update" : {
-      "permissions" : [ "servicecatalog:UpdateConstraint", "servicecatalog:DescribeConstraint" ]
+    "read": {
+      "permissions": [
+        "servicecatalog:DescribeConstraint"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "servicecatalog:DeleteConstraint" ]
+    "update": {
+      "permissions": [
+        "servicecatalog:UpdateConstraint",
+        "servicecatalog:DescribeConstraint"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "AcceptLanguage": {
+      "type": "string"
+    },
+    "Description": {
+      "type": "string"
+    },
+    "Id": {
+      "type": "string"
+    },
+    "PortfolioId": {
+      "type": "string"
+    },
+    "ProductId": {
+      "type": "string"
+    },
+    "Rules": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Id"
+  ],
+  "required": [
+    "Rules",
+    "PortfolioId",
+    "ProductId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-servicecatalog/tree/master/aws-servicecatalog-launchtemplateconstraint.git",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::ServiceCatalog::LaunchTemplateConstraint",
+  "writeOnlyProperties": [
+    "/properties/AcceptLanguage"
+  ]
 }

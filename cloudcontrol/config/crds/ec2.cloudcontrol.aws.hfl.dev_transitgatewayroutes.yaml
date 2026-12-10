@@ -47,22 +47,18 @@ spec:
           spec:
             properties:
               blackhole:
-                description: Indicates whether to drop traffic that matches this route.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'blackhole is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               destinationCidrBlock:
-                description: The CIDR range used for destination matches. Routing
-                  decisions are based on the most specific match.
                 type: string
                 x-kubernetes-validations:
                 - message: 'destinationCidrBlock is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               transitGatewayAttachmentId:
-                description: The ID of transit gateway attachment.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayAttachmentId is create-only (CloudFormation
@@ -91,7 +87,6 @@ spec:
                     is: it cannot change after the resource is made'
                   rule: self == oldSelf
               transitGatewayRouteTableId:
-                description: The ID of transit gateway route table.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayRouteTableId is create-only (CloudFormation

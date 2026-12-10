@@ -1,481 +1,600 @@
 {
-  "typeName" : "AWS::MSK::Channel",
-  "description" : "Resource Type definition for AWS::MSK::Channel",
-  "definitions" : {
-    "ChannelName" : {
-      "type" : "string",
-      "description" : "Name of the channel",
-      "minLength" : 1,
-      "maxLength" : 64,
-      "pattern" : "^[a-zA-Z0-9._-]+$"
-    },
-    "ChannelStatus" : {
-      "type" : "string",
-      "description" : "Status of a channel resource",
-      "enum" : [ "CREATING", "ACTIVE", "UPDATING", "DELETING", "FAILED", "SUSPENDING", "SUSPENDED" ]
-    },
-    "TopicConfiguration" : {
-      "type" : "object",
-      "description" : "Configuration of topic in a channel",
-      "properties" : {
-        "TopicArn" : {
-          "type" : "string",
-          "description" : "The Amazon Resource Name (ARN) that uniquely identifies the topic",
-          "pattern" : "^arn:[\\w-]+:kafka:[\\w-]+:\\d+:topic.*\\Z"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ChannelName",
+    "/properties/ClusterArn",
+    "/properties/TopicConfigurationList",
+    "/properties/EncryptionConfiguration",
+    "/properties/LoggingInfo",
+    "/properties/IcebergDestinationConfiguration/ServiceExecutionRoleArn",
+    "/properties/IcebergDestinationConfiguration/Catalog",
+    "/properties/IcebergDestinationConfiguration/Catalog/CatalogArn",
+    "/properties/IcebergDestinationConfiguration/Catalog/WarehouseLocation",
+    "/properties/IcebergDestinationConfiguration/DeadLetterQueueS3",
+    "/properties/IcebergDestinationConfiguration/DeadLetterQueueS3/BucketArn",
+    "/properties/IcebergDestinationConfiguration/DeadLetterQueueS3/ErrorOutputPrefix",
+    "/properties/IcebergDestinationConfiguration/DeadLetterQueueS3/ExpectedBucketOwner",
+    "/properties/IcebergDestinationConfiguration/AppendOnly",
+    "/properties/IcebergDestinationConfiguration/SchemaEvolution",
+    "/properties/IcebergDestinationConfiguration/SchemaEvolution/EnableSchemaEvolution",
+    "/properties/IcebergDestinationConfiguration/TableCreation",
+    "/properties/IcebergDestinationConfiguration/TableCreation/EnableTableCreation",
+    "/properties/IcebergDestinationConfiguration/DestinationTableList",
+    "/properties/IcebergDestinationConfiguration/DestinationTableList/*/DestinationDatabaseName",
+    "/properties/IcebergDestinationConfiguration/DestinationTableList/*/DestinationTableName",
+    "/properties/IcebergDestinationConfiguration/DestinationTableList/*/PartitionSpec",
+    "/properties/IcebergDestinationConfiguration/DestinationTableList/*/PartitionSpec/PartitionStrategy",
+    "/properties/IcebergDestinationConfiguration/DestinationTableList/*/PartitionSpec/SourceList",
+    "/properties/IcebergDestinationConfiguration/DestinationTableList/*/PartitionSpec/SourceList/*/SourceName",
+    "/properties/IcebergDestinationConfiguration/CompressionType",
+    "/properties/S3DestinationConfiguration/ServiceExecutionRoleArn",
+    "/properties/S3DestinationConfiguration/DeadLetterQueueS3",
+    "/properties/S3DestinationConfiguration/DeadLetterQueueS3/BucketArn",
+    "/properties/S3DestinationConfiguration/DeadLetterQueueS3/ErrorOutputPrefix",
+    "/properties/S3DestinationConfiguration/DeadLetterQueueS3/ExpectedBucketOwner",
+    "/properties/S3DestinationConfiguration/Storage",
+    "/properties/S3DestinationConfiguration/Storage/BucketArn",
+    "/properties/S3DestinationConfiguration/Storage/OutputPrefix",
+    "/properties/S3DestinationConfiguration/Storage/OutputKeyTemplate",
+    "/properties/S3DestinationConfiguration/Storage/StorageClass",
+    "/properties/S3DestinationConfiguration/Storage/CompressionType",
+    "/properties/S3DestinationConfiguration/Storage/ExpectedBucketOwner"
+  ],
+  "definitions": {
+    "Catalog": {
+      "additionalProperties": false,
+      "properties": {
+        "CatalogArn": {
+          "pattern": "^arn:[\\w-]+:glue:[\\w-]+:\\d+:catalog.*\\Z",
+          "type": "string"
         },
-        "RecordConverter" : {
-          "$ref" : "#/definitions/RecordConverter"
-        },
-        "RecordSchema" : {
-          "$ref" : "#/definitions/RecordSchema"
+        "WarehouseLocation": {
+          "type": "string"
         }
       },
-      "required" : [ "TopicArn", "RecordConverter" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "RecordConverter" : {
-      "type" : "object",
-      "description" : "Record converter configuration for a topic",
-      "properties" : {
-        "ValueConverter" : {
-          "$ref" : "#/definitions/ValueConverter"
+    "ChannelLoggingInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "CloudWatchLogs": {
+          "$ref": "#/definitions/CloudWatchLogsLogDestination"
+        },
+        "Firehose": {
+          "$ref": "#/definitions/FirehoseLogDestination"
+        },
+        "S3": {
+          "$ref": "#/definitions/S3LogDestination"
         }
       },
-      "required" : [ "ValueConverter" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "RecordSchema" : {
-      "type" : "object",
-      "description" : "Record schema configuration for a topic",
-      "properties" : {
-        "GsrArn" : {
-          "type" : "string",
-          "description" : "ARN of Glue Schema Registry resource used for table schema"
+    "ChannelName": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9._-]+$",
+      "type": "string"
+    },
+    "ChannelStateInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "Code": {
+          "type": "string"
+        },
+        "Message": {
+          "type": "string"
         }
       },
-      "required" : [ "GsrArn" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ValueConverter" : {
-      "type" : "string",
-      "description" : "Value converter for topic data",
-      "enum" : [ "BYTE_ARRAY", "JSON", "JSON_SCHEMA_GSR", "STRING" ]
+    "ChannelStatus": {
+      "enum": [
+        "CREATING",
+        "ACTIVE",
+        "UPDATING",
+        "DELETING",
+        "FAILED",
+        "SUSPENDING",
+        "SUSPENDED"
+      ],
+      "type": "string"
     },
-    "EncryptionConfiguration" : {
-      "type" : "object",
-      "description" : "Encryption configuration",
-      "properties" : {
-        "KmsKeyArn" : {
-          "type" : "string",
-          "description" : "The ARN of the KMS key for encryption",
-          "pattern" : "^arn:[\\w-]+:kms:[\\w-]+:\\d+:key.*\\Z"
+    "CloudWatchLogsLogDestination": {
+      "additionalProperties": false,
+      "properties": {
+        "Enabled": {
+          "type": "boolean"
+        },
+        "LogGroup": {
+          "type": "string"
         }
       },
-      "required" : [ "KmsKeyArn" ],
-      "additionalProperties" : false
+      "required": [
+        "Enabled"
+      ],
+      "type": "object"
     },
-    "IcebergDestinationConfiguration" : {
-      "type" : "object",
-      "description" : "Iceberg destination configuration",
-      "properties" : {
-        "ServiceExecutionRoleArn" : {
-          "type" : "string",
-          "description" : "The Amazon Resource Name (ARN) of an IAM role used by MSK to access the table",
-          "pattern" : "^arn:[\\w-]+:iam::[\\w-]+:role.*\\Z"
+    "DeadLetterQueueS3": {
+      "additionalProperties": false,
+      "properties": {
+        "BucketArn": {
+          "pattern": "^arn:[\\w-]+:s3:::.*\\Z",
+          "type": "string"
         },
-        "DataFreshnessInSeconds" : {
-          "type" : "integer",
-          "description" : "Data freshness in seconds",
-          "minimum" : 60,
-          "maximum" : 900
+        "ErrorOutputPrefix": {
+          "type": "string"
         },
-        "Catalog" : {
-          "$ref" : "#/definitions/Catalog"
+        "ExpectedBucketOwner": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "BucketArn",
+        "ErrorOutputPrefix"
+      ],
+      "type": "object"
+    },
+    "DestinationTable": {
+      "additionalProperties": false,
+      "properties": {
+        "DestinationDatabaseName": {
+          "type": "string"
         },
-        "DeadLetterQueueS3" : {
-          "$ref" : "#/definitions/DeadLetterQueueS3"
+        "DestinationTableName": {
+          "type": "string"
         },
-        "AppendOnly" : {
-          "type" : "boolean",
-          "description" : "Append only mode",
-          "default" : true
+        "PartitionSpec": {
+          "$ref": "#/definitions/PartitionSpec"
+        }
+      },
+      "required": [
+        "DestinationDatabaseName",
+        "DestinationTableName"
+      ],
+      "type": "object"
+    },
+    "EncryptionConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "KmsKeyArn": {
+          "pattern": "^arn:[\\w-]+:kms:[\\w-]+:\\d+:key.*\\Z",
+          "type": "string"
+        }
+      },
+      "required": [
+        "KmsKeyArn"
+      ],
+      "type": "object"
+    },
+    "FirehoseLogDestination": {
+      "additionalProperties": false,
+      "properties": {
+        "DeliveryStream": {
+          "type": "string"
         },
-        "SchemaEvolution" : {
-          "$ref" : "#/definitions/SchemaEvolution"
+        "Enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "Enabled"
+      ],
+      "type": "object"
+    },
+    "IcebergCompressionType": {
+      "enum": [
+        "ZSTD",
+        "SNAPPY"
+      ],
+      "type": "string"
+    },
+    "IcebergDestinationConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AppendOnly": {
+          "default": true,
+          "type": "boolean"
         },
-        "TableCreation" : {
-          "$ref" : "#/definitions/TableCreation"
+        "Catalog": {
+          "$ref": "#/definitions/Catalog"
         },
-        "DestinationTableList" : {
-          "type" : "array",
-          "description" : "List of destination tables",
-          "items" : {
-            "$ref" : "#/definitions/DestinationTable"
+        "CompressionType": {
+          "$ref": "#/definitions/IcebergCompressionType"
+        },
+        "DataFreshnessInSeconds": {
+          "maximum": 900,
+          "minimum": 60,
+          "type": "integer"
+        },
+        "DeadLetterQueueS3": {
+          "$ref": "#/definitions/DeadLetterQueueS3"
+        },
+        "DestinationTableList": {
+          "items": {
+            "$ref": "#/definitions/DestinationTable"
           },
-          "minItems" : 1,
-          "maxItems" : 1
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
         },
-        "CompressionType" : {
-          "$ref" : "#/definitions/IcebergCompressionType"
+        "SchemaEvolution": {
+          "$ref": "#/definitions/SchemaEvolution"
+        },
+        "ServiceExecutionRoleArn": {
+          "pattern": "^arn:[\\w-]+:iam::[\\w-]+:role.*\\Z",
+          "type": "string"
+        },
+        "TableCreation": {
+          "$ref": "#/definitions/TableCreation"
         }
       },
-      "required" : [ "ServiceExecutionRoleArn", "DeadLetterQueueS3", "AppendOnly", "SchemaEvolution", "TableCreation", "DestinationTableList" ],
-      "additionalProperties" : false
+      "required": [
+        "ServiceExecutionRoleArn",
+        "DeadLetterQueueS3",
+        "AppendOnly",
+        "SchemaEvolution",
+        "TableCreation",
+        "DestinationTableList"
+      ],
+      "type": "object"
     },
-    "S3DestinationConfiguration" : {
-      "type" : "object",
-      "description" : "S3 destination configuration",
-      "properties" : {
-        "DataFreshnessInSeconds" : {
-          "type" : "integer",
-          "description" : "Data freshness in seconds",
-          "minimum" : 60,
-          "maximum" : 900
-        },
-        "DeadLetterQueueS3" : {
-          "$ref" : "#/definitions/DeadLetterQueueS3"
-        },
-        "ServiceExecutionRoleArn" : {
-          "type" : "string",
-          "description" : "The Amazon Resource Name (ARN) of an IAM role used by MSK to access S3",
-          "pattern" : "^arn:[\\w-]+:iam::[\\w-]+:role.*\\Z"
-        },
-        "Storage" : {
-          "$ref" : "#/definitions/S3Storage"
+    "PartitionSource": {
+      "additionalProperties": false,
+      "properties": {
+        "SourceName": {
+          "type": "string"
         }
       },
-      "required" : [ "DeadLetterQueueS3", "ServiceExecutionRoleArn", "Storage" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "S3Storage" : {
-      "type" : "object",
-      "description" : "S3 storage configuration",
-      "properties" : {
-        "BucketArn" : {
-          "type" : "string",
-          "description" : "ARN of the S3 bucket",
-          "pattern" : "^arn:[\\w-]+:s3:::.*\\Z"
+    "PartitionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "PartitionStrategy": {
+          "$ref": "#/definitions/PartitionStrategy"
         },
-        "OutputPrefix" : {
-          "type" : "string",
-          "description" : "Optional prefix for output objects"
-        },
-        "OutputKeyTemplate" : {
-          "type" : "string",
-          "description" : "Template for S3 key for output objects, used for partitioning"
-        },
-        "StorageClass" : {
-          "$ref" : "#/definitions/S3StorageClass"
-        },
-        "CompressionType" : {
-          "$ref" : "#/definitions/S3CompressionType"
-        },
-        "ExpectedBucketOwner" : {
-          "type" : "string",
-          "description" : "Optional 12-digit AWS account ID expected to own the S3 bucket"
+        "SourceList": {
+          "items": {
+            "$ref": "#/definitions/PartitionSource"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "BucketArn", "StorageClass", "CompressionType" ],
-      "additionalProperties" : false
+      "required": [
+        "PartitionStrategy"
+      ],
+      "type": "object"
     },
-    "S3StorageClass" : {
-      "type" : "string",
-      "description" : "S3 storage class",
-      "enum" : [ "STANDARD", "INTELLIGENT_TIERING", "GLACIER_IR" ]
+    "PartitionStrategy": {
+      "enum": [
+        "TIME_HOUR"
+      ],
+      "type": "string"
     },
-    "S3CompressionType" : {
-      "type" : "string",
-      "description" : "S3 compression type",
-      "enum" : [ "NONE", "GZIP", "ZSTD" ]
-    },
-    "IcebergCompressionType" : {
-      "type" : "string",
-      "description" : "Compression codec for Iceberg table data files. Defaults to ZSTD.",
-      "enum" : [ "ZSTD", "SNAPPY" ]
-    },
-    "Catalog" : {
-      "type" : "object",
-      "description" : "Catalog configuration of the destination",
-      "properties" : {
-        "CatalogArn" : {
-          "type" : "string",
-          "description" : "The ARN of the catalog",
-          "pattern" : "^arn:[\\w-]+:glue:[\\w-]+:\\d+:catalog.*\\Z"
-        },
-        "WarehouseLocation" : {
-          "type" : "string",
-          "description" : "The warehouse location"
+    "RecordConverter": {
+      "additionalProperties": false,
+      "properties": {
+        "ValueConverter": {
+          "$ref": "#/definitions/ValueConverter"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "ValueConverter"
+      ],
+      "type": "object"
     },
-    "DeadLetterQueueS3" : {
-      "type" : "object",
-      "description" : "Dead letter queue S3 configuration of the destination",
-      "properties" : {
-        "BucketArn" : {
-          "type" : "string",
-          "description" : "The ARN of the S3 bucket",
-          "pattern" : "^arn:[\\w-]+:s3:::.*\\Z"
-        },
-        "ErrorOutputPrefix" : {
-          "type" : "string",
-          "description" : "The error output prefix"
-        },
-        "ExpectedBucketOwner" : {
-          "type" : "string",
-          "description" : "Optional 12-digit AWS account ID expected to own the dead-letter S3 bucket"
+    "RecordSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "GsrArn": {
+          "type": "string"
         }
       },
-      "required" : [ "BucketArn", "ErrorOutputPrefix" ],
-      "additionalProperties" : false
+      "required": [
+        "GsrArn"
+      ],
+      "type": "object"
     },
-    "SchemaEvolution" : {
-      "type" : "object",
-      "description" : "Schema evolution configuration of the destination",
-      "properties" : {
-        "EnableSchemaEvolution" : {
-          "type" : "boolean",
-          "description" : "Whether schema evolution is enabled",
-          "default" : false
-        }
-      },
-      "required" : [ "EnableSchemaEvolution" ],
-      "additionalProperties" : false
+    "S3CompressionType": {
+      "enum": [
+        "NONE",
+        "GZIP",
+        "ZSTD"
+      ],
+      "type": "string"
     },
-    "TableCreation" : {
-      "type" : "object",
-      "description" : "Table creation configuration of the destination",
-      "properties" : {
-        "EnableTableCreation" : {
-          "type" : "boolean",
-          "description" : "Whether table creation is enabled",
-          "default" : true
-        }
-      },
-      "required" : [ "EnableTableCreation" ],
-      "additionalProperties" : false
-    },
-    "DestinationTable" : {
-      "type" : "object",
-      "description" : "Destination table configuration",
-      "properties" : {
-        "DestinationDatabaseName" : {
-          "type" : "string",
-          "description" : "The destination database name"
+    "S3DestinationConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DataFreshnessInSeconds": {
+          "maximum": 900,
+          "minimum": 60,
+          "type": "integer"
         },
-        "DestinationTableName" : {
-          "type" : "string",
-          "description" : "The destination table name"
+        "DeadLetterQueueS3": {
+          "$ref": "#/definitions/DeadLetterQueueS3"
         },
-        "PartitionSpec" : {
-          "$ref" : "#/definitions/PartitionSpec"
+        "ServiceExecutionRoleArn": {
+          "pattern": "^arn:[\\w-]+:iam::[\\w-]+:role.*\\Z",
+          "type": "string"
+        },
+        "Storage": {
+          "$ref": "#/definitions/S3Storage"
         }
       },
-      "required" : [ "DestinationDatabaseName", "DestinationTableName" ],
-      "additionalProperties" : false
+      "required": [
+        "DeadLetterQueueS3",
+        "ServiceExecutionRoleArn",
+        "Storage"
+      ],
+      "type": "object"
     },
-    "PartitionSpec" : {
-      "type" : "object",
-      "description" : "Partition specification",
-      "properties" : {
-        "PartitionStrategy" : {
-          "$ref" : "#/definitions/PartitionStrategy"
+    "S3LogDestination": {
+      "additionalProperties": false,
+      "properties": {
+        "Bucket": {
+          "type": "string"
         },
-        "SourceList" : {
-          "type" : "array",
-          "description" : "Source list",
-          "items" : {
-            "$ref" : "#/definitions/PartitionSource"
-          }
+        "Enabled": {
+          "type": "boolean"
+        },
+        "Prefix": {
+          "type": "string"
         }
       },
-      "required" : [ "PartitionStrategy" ],
-      "additionalProperties" : false
+      "required": [
+        "Enabled"
+      ],
+      "type": "object"
     },
-    "PartitionStrategy" : {
-      "type" : "string",
-      "description" : "Partition strategy for MSK channel",
-      "enum" : [ "TIME_HOUR" ]
-    },
-    "PartitionSource" : {
-      "type" : "object",
-      "description" : "Partition source configuration",
-      "properties" : {
-        "SourceName" : {
-          "type" : "string",
-          "description" : "Source name"
+    "S3Storage": {
+      "additionalProperties": false,
+      "properties": {
+        "BucketArn": {
+          "pattern": "^arn:[\\w-]+:s3:::.*\\Z",
+          "type": "string"
+        },
+        "CompressionType": {
+          "$ref": "#/definitions/S3CompressionType"
+        },
+        "ExpectedBucketOwner": {
+          "type": "string"
+        },
+        "OutputKeyTemplate": {
+          "type": "string"
+        },
+        "OutputPrefix": {
+          "type": "string"
+        },
+        "StorageClass": {
+          "$ref": "#/definitions/S3StorageClass"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "BucketArn",
+        "StorageClass",
+        "CompressionType"
+      ],
+      "type": "object"
     },
-    "ChannelLoggingInfo" : {
-      "type" : "object",
-      "description" : "Log configuration details for Channel",
-      "properties" : {
-        "S3" : {
-          "$ref" : "#/definitions/S3LogDestination"
-        },
-        "CloudWatchLogs" : {
-          "$ref" : "#/definitions/CloudWatchLogsLogDestination"
-        },
-        "Firehose" : {
-          "$ref" : "#/definitions/FirehoseLogDestination"
+    "S3StorageClass": {
+      "enum": [
+        "STANDARD",
+        "INTELLIGENT_TIERING",
+        "GLACIER_IR"
+      ],
+      "type": "string"
+    },
+    "SchemaEvolution": {
+      "additionalProperties": false,
+      "properties": {
+        "EnableSchemaEvolution": {
+          "default": false,
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "EnableSchemaEvolution"
+      ],
+      "type": "object"
     },
-    "S3LogDestination" : {
-      "type" : "object",
-      "description" : "S3 log destination details",
-      "properties" : {
-        "Enabled" : {
-          "type" : "boolean",
-          "description" : "Whether S3 logging is enabled"
-        },
-        "Bucket" : {
-          "type" : "string",
-          "description" : "The name of the S3 bucket for log delivery"
-        },
-        "Prefix" : {
-          "type" : "string",
-          "description" : "The S3 prefix for log delivery"
+    "TableCreation": {
+      "additionalProperties": false,
+      "properties": {
+        "EnableTableCreation": {
+          "default": true,
+          "type": "boolean"
         }
       },
-      "required" : [ "Enabled" ],
-      "additionalProperties" : false
+      "required": [
+        "EnableTableCreation"
+      ],
+      "type": "object"
     },
-    "CloudWatchLogsLogDestination" : {
-      "type" : "object",
-      "description" : "CloudWatch Logs log destination details",
-      "properties" : {
-        "Enabled" : {
-          "type" : "boolean",
-          "description" : "Whether CloudWatch Logs logging is enabled"
+    "Tags": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TopicConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "RecordConverter": {
+          "$ref": "#/definitions/RecordConverter"
         },
-        "LogGroup" : {
-          "type" : "string",
-          "description" : "The CloudWatch log group for log delivery"
-        }
-      },
-      "required" : [ "Enabled" ],
-      "additionalProperties" : false
-    },
-    "FirehoseLogDestination" : {
-      "type" : "object",
-      "description" : "Firehose log destination details",
-      "properties" : {
-        "Enabled" : {
-          "type" : "boolean",
-          "description" : "Whether Firehose logging is enabled"
+        "RecordSchema": {
+          "$ref": "#/definitions/RecordSchema"
         },
-        "DeliveryStream" : {
-          "type" : "string",
-          "description" : "The Firehose delivery stream for log delivery"
+        "TopicArn": {
+          "pattern": "^arn:[\\w-]+:kafka:[\\w-]+:\\d+:topic.*\\Z",
+          "type": "string"
         }
       },
-      "required" : [ "Enabled" ],
-      "additionalProperties" : false
+      "required": [
+        "TopicArn",
+        "RecordConverter"
+      ],
+      "type": "object"
     },
-    "ChannelStateInfo" : {
-      "type" : "object",
-      "description" : "Includes information about the channel state",
-      "properties" : {
-        "Code" : {
-          "type" : "string",
-          "description" : "Code for channel state"
-        },
-        "Message" : {
-          "type" : "string",
-          "description" : "Message for channel state"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "Tags" : {
-      "type" : "object",
-      "description" : "Tags attached to the channel",
-      "patternProperties" : {
-        "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$" : {
-          "type" : "string"
-        }
-      },
-      "additionalProperties" : false
+    "ValueConverter": {
+      "enum": [
+        "BYTE_ARRAY",
+        "JSON",
+        "JSON_SCHEMA_GSR",
+        "STRING"
+      ],
+      "type": "string"
     }
   },
-  "properties" : {
-    "ChannelArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) that uniquely identifies the channel"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "kafka:CreateChannel",
+        "kafka:DescribeChannel",
+        "kafka:TagResource",
+        "dynamodb:DescribeTable",
+        "dynamodb:PutItem",
+        "dynamodb:TagResource",
+        "stepfunctions:DescribeStateMachine",
+        "stepfunctions:StartExecution",
+        "stepfunctions:TagResource",
+        "iam:PassRole",
+        "kms:DescribeKey",
+        "glue:CreateTable",
+        "glue:GetTable",
+        "glue:GetDatabase",
+        "s3:GetBucketLocation",
+        "s3:GetBucketPolicy",
+        "s3:PutBucketPolicy",
+        "s3:ListBucket",
+        "s3:PutObject",
+        "s3:GetObject",
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogGroups",
+        "logs:CreateLogDelivery",
+        "logs:GetLogDelivery",
+        "logs:UpdateLogDelivery",
+        "logs:ListLogDeliveries",
+        "logs:PutResourcePolicy",
+        "logs:DescribeResourcePolicies",
+        "firehose:DescribeDeliveryStream",
+        "firehose:PutRecord",
+        "firehose:PutRecordBatch",
+        "firehose:TagDeliveryStream",
+        "iam:CreateServiceLinkedRole",
+        "iam:GetRole",
+        "iam:AttachRolePolicy",
+        "iam:PutRolePolicy"
+      ]
     },
-    "ChannelName" : {
-      "$ref" : "#/definitions/ChannelName"
+    "delete": {
+      "permissions": [
+        "kafka:DeleteChannel",
+        "kafka:DescribeChannel",
+        "dynamodb:DescribeTable",
+        "stepfunctions:DescribeStateMachine",
+        "stepfunctions:StopExecution",
+        "logs:ListLogDeliveries",
+        "logs:DeleteLogDelivery",
+        "kms:DescribeKey"
+      ]
     },
-    "Status" : {
-      "$ref" : "#/definitions/ChannelStatus"
+    "list": {
+      "permissions": [
+        "kafka:ListChannels",
+        "kms:DescribeKey"
+      ]
     },
-    "ClusterArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the cluster",
-      "type" : "string",
-      "pattern" : "^arn:[\\w-]+:kafka:[\\w-]+:\\d+:cluster.*\\Z"
+    "read": {
+      "permissions": [
+        "kafka:DescribeChannel",
+        "kafka:ListTagsForResource",
+        "kms:DescribeKey"
+      ]
     },
-    "TopicConfigurationList" : {
-      "type" : "array",
-      "description" : "Topic configuration",
-      "items" : {
-        "$ref" : "#/definitions/TopicConfiguration"
+    "update": {
+      "permissions": [
+        "kafka:UpdateChannel",
+        "kafka:DescribeChannel",
+        "kafka:TagResource",
+        "kafka:UntagResource",
+        "kms:DescribeKey"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ChannelArn"
+  ],
+  "properties": {
+    "ChannelArn": {
+      "type": "string"
+    },
+    "ChannelName": {
+      "$ref": "#/definitions/ChannelName"
+    },
+    "ClusterArn": {
+      "pattern": "^arn:[\\w-]+:kafka:[\\w-]+:\\d+:cluster.*\\Z",
+      "type": "string"
+    },
+    "EncryptionConfiguration": {
+      "$ref": "#/definitions/EncryptionConfiguration"
+    },
+    "IcebergDestinationConfiguration": {
+      "$ref": "#/definitions/IcebergDestinationConfiguration"
+    },
+    "LoggingInfo": {
+      "$ref": "#/definitions/ChannelLoggingInfo"
+    },
+    "S3DestinationConfiguration": {
+      "$ref": "#/definitions/S3DestinationConfiguration"
+    },
+    "StateInfo": {
+      "$ref": "#/definitions/ChannelStateInfo"
+    },
+    "Status": {
+      "$ref": "#/definitions/ChannelStatus"
+    },
+    "Tags": {
+      "$ref": "#/definitions/Tags"
+    },
+    "TopicConfigurationList": {
+      "items": {
+        "$ref": "#/definitions/TopicConfiguration"
       },
-      "minItems" : 1,
-      "maxItems" : 1
-    },
-    "EncryptionConfiguration" : {
-      "$ref" : "#/definitions/EncryptionConfiguration"
-    },
-    "IcebergDestinationConfiguration" : {
-      "$ref" : "#/definitions/IcebergDestinationConfiguration"
-    },
-    "S3DestinationConfiguration" : {
-      "$ref" : "#/definitions/S3DestinationConfiguration"
-    },
-    "LoggingInfo" : {
-      "$ref" : "#/definitions/ChannelLoggingInfo"
-    },
-    "StateInfo" : {
-      "$ref" : "#/definitions/ChannelStateInfo"
-    },
-    "Tags" : {
-      "$ref" : "#/definitions/Tags"
+      "maxItems": 1,
+      "minItems": 1,
+      "type": "array"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "ChannelName", "TopicConfigurationList" ],
-  "createOnlyProperties" : [ "/properties/ChannelName", "/properties/ClusterArn", "/properties/TopicConfigurationList", "/properties/EncryptionConfiguration", "/properties/LoggingInfo", "/properties/IcebergDestinationConfiguration/ServiceExecutionRoleArn", "/properties/IcebergDestinationConfiguration/Catalog", "/properties/IcebergDestinationConfiguration/Catalog/CatalogArn", "/properties/IcebergDestinationConfiguration/Catalog/WarehouseLocation", "/properties/IcebergDestinationConfiguration/DeadLetterQueueS3", "/properties/IcebergDestinationConfiguration/DeadLetterQueueS3/BucketArn", "/properties/IcebergDestinationConfiguration/DeadLetterQueueS3/ErrorOutputPrefix", "/properties/IcebergDestinationConfiguration/DeadLetterQueueS3/ExpectedBucketOwner", "/properties/IcebergDestinationConfiguration/AppendOnly", "/properties/IcebergDestinationConfiguration/SchemaEvolution", "/properties/IcebergDestinationConfiguration/SchemaEvolution/EnableSchemaEvolution", "/properties/IcebergDestinationConfiguration/TableCreation", "/properties/IcebergDestinationConfiguration/TableCreation/EnableTableCreation", "/properties/IcebergDestinationConfiguration/DestinationTableList", "/properties/IcebergDestinationConfiguration/DestinationTableList/*/DestinationDatabaseName", "/properties/IcebergDestinationConfiguration/DestinationTableList/*/DestinationTableName", "/properties/IcebergDestinationConfiguration/DestinationTableList/*/PartitionSpec", "/properties/IcebergDestinationConfiguration/DestinationTableList/*/PartitionSpec/PartitionStrategy", "/properties/IcebergDestinationConfiguration/DestinationTableList/*/PartitionSpec/SourceList", "/properties/IcebergDestinationConfiguration/DestinationTableList/*/PartitionSpec/SourceList/*/SourceName", "/properties/IcebergDestinationConfiguration/CompressionType", "/properties/S3DestinationConfiguration/ServiceExecutionRoleArn", "/properties/S3DestinationConfiguration/DeadLetterQueueS3", "/properties/S3DestinationConfiguration/DeadLetterQueueS3/BucketArn", "/properties/S3DestinationConfiguration/DeadLetterQueueS3/ErrorOutputPrefix", "/properties/S3DestinationConfiguration/DeadLetterQueueS3/ExpectedBucketOwner", "/properties/S3DestinationConfiguration/Storage", "/properties/S3DestinationConfiguration/Storage/BucketArn", "/properties/S3DestinationConfiguration/Storage/OutputPrefix", "/properties/S3DestinationConfiguration/Storage/OutputKeyTemplate", "/properties/S3DestinationConfiguration/Storage/StorageClass", "/properties/S3DestinationConfiguration/Storage/CompressionType", "/properties/S3DestinationConfiguration/Storage/ExpectedBucketOwner" ],
-  "readOnlyProperties" : [ "/properties/ChannelArn", "/properties/Status", "/properties/StateInfo" ],
-  "writeOnlyProperties" : [ "/properties/ClusterArn" ],
-  "primaryIdentifier" : [ "/properties/ChannelArn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "kafka:TagResource", "kafka:UntagResource", "kafka:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/ChannelArn",
+    "/properties/Status",
+    "/properties/StateInfo"
+  ],
+  "required": [
+    "ChannelName",
+    "TopicConfigurationList"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "kafka:TagResource",
+      "kafka:UntagResource",
+      "kafka:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "kafka:CreateChannel", "kafka:DescribeChannel", "kafka:TagResource", "dynamodb:DescribeTable", "dynamodb:PutItem", "dynamodb:TagResource", "stepfunctions:DescribeStateMachine", "stepfunctions:StartExecution", "stepfunctions:TagResource", "iam:PassRole", "kms:DescribeKey", "glue:CreateTable", "glue:GetTable", "glue:GetDatabase", "s3:GetBucketLocation", "s3:GetBucketPolicy", "s3:PutBucketPolicy", "s3:ListBucket", "s3:PutObject", "s3:GetObject", "logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents", "logs:DescribeLogGroups", "logs:CreateLogDelivery", "logs:GetLogDelivery", "logs:UpdateLogDelivery", "logs:ListLogDeliveries", "logs:PutResourcePolicy", "logs:DescribeResourcePolicies", "firehose:DescribeDeliveryStream", "firehose:PutRecord", "firehose:PutRecordBatch", "firehose:TagDeliveryStream", "iam:CreateServiceLinkedRole", "iam:GetRole", "iam:AttachRolePolicy", "iam:PutRolePolicy" ]
-    },
-    "read" : {
-      "permissions" : [ "kafka:DescribeChannel", "kafka:ListTagsForResource", "kms:DescribeKey" ]
-    },
-    "update" : {
-      "permissions" : [ "kafka:UpdateChannel", "kafka:DescribeChannel", "kafka:TagResource", "kafka:UntagResource", "kms:DescribeKey" ]
-    },
-    "delete" : {
-      "permissions" : [ "kafka:DeleteChannel", "kafka:DescribeChannel", "dynamodb:DescribeTable", "stepfunctions:DescribeStateMachine", "stepfunctions:StopExecution", "logs:ListLogDeliveries", "logs:DeleteLogDelivery", "kms:DescribeKey" ]
-    },
-    "list" : {
-      "permissions" : [ "kafka:ListChannels", "kms:DescribeKey" ]
-    }
-  }
+  "typeName": "AWS::MSK::Channel",
+  "writeOnlyProperties": [
+    "/properties/ClusterArn"
+  ]
 }

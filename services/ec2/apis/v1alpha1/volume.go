@@ -20,206 +20,50 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// VolumeSpec defines the desired state of Volume.
-//
-// Describes a volume.
 type VolumeSpec struct {
 
-	// The ID of the Availability Zone in which to create the volume. For example,
-	// us-east-1a.
-	//
-	// Either AvailabilityZone or AvailabilityZoneId must be specified, but not
-	// both.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
-	AvailabilityZone *string `json:"availabilityZone,omitempty"`
-	// The ID of the Availability Zone in which to create the volume. For example,
-	// use1-az1.
-	//
-	// Either AvailabilityZone or AvailabilityZoneId must be specified, but not
-	// both.
+	AvailabilityZone    *string                                  `json:"availabilityZone,omitempty"`
 	AvailabilityZoneID  *string                                  `json:"availabilityZoneID,omitempty"`
 	AvailabilityZoneRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"availabilityZoneRef,omitempty"`
-	// Indicates whether the volume should be encrypted. The effect of setting the
-	// encryption state to true depends on the volume origin (new or from a snapshot),
-	// starting encryption state, ownership, and whether encryption by default is
-	// enabled. For more information, see Encryption by default (https://docs.aws.amazon.com/ebs/latest/userguide/work-with-ebs-encr.html#encryption-by-default)
-	// in the Amazon EBS User Guide.
-	//
-	// Encrypted Amazon EBS volumes must be attached to instances that support Amazon
-	// EBS encryption. For more information, see Supported instance types (https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption-requirements.html#ebs-encryption_supported_instances).
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
-	Encrypted *bool `json:"encrypted,omitempty"`
-	// The number of I/O operations per second (IOPS) to provision for the volume.
-	// Required for io1 and io2 volumes. Optional for gp3 volumes. Omit for all
-	// other volume types.
-	//
-	// Valid ranges:
-	//
-	//    * gp3: 3,000 (default)- 80,000 IOPS
-	//
-	//    * io1: 100 - 64,000 IOPS
-	//
-	//    * io2: 100 - 256,000 IOPS
-	//
-	// Instances built on the Nitro System (https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
-	// can support up to 256,000 IOPS. Other instances can support up to 32,000
-	// IOPS.
-	IOPS *int64 `json:"iops,omitempty"`
-	// The identifier of the KMS key to use for Amazon EBS encryption. If this parameter
-	// is not specified, your KMS key for Amazon EBS is used. If KmsKeyId is specified,
-	// the encrypted state must be true.
-	//
-	// You can specify the KMS key using any of the following:
-	//
-	//    * Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.
-	//
-	//    * Key alias. For example, alias/ExampleAlias.
-	//
-	//    * Key ARN. For example, arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
-	//
-	//    * Alias ARN. For example, arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.
-	//
-	// Amazon Web Services authenticates the KMS key asynchronously. Therefore,
-	// if you specify an ID, alias, or ARN that is not valid, the action can appear
-	// to complete, but eventually fails.
+	Encrypted *bool  `json:"encrypted,omitempty"`
+	IOPS      *int64 `json:"iops,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
-	KMSKeyID *string `json:"kmsKeyID,omitempty"`
-	// Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach,
-	// you can attach the volume to up to 16 Instances built on the Nitro System
-	// (https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
-	// in the same Availability Zone. This parameter is supported with io1 and io2
-	// volumes only. For more information, see Amazon EBS Multi-Attach (https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html)
-	// in the Amazon EBS User Guide.
-	MultiAttachEnabled *bool `json:"multiAttachEnabled,omitempty"`
-	// The Amazon Resource Name (ARN) of the Outpost on which to create the volume.
-	//
-	// If you intend to use a volume with an instance running on an outpost, then
-	// you must create the volume on the same outpost as the instance. You can't
-	// use a volume created in an Amazon Web Services Region with an instance on
-	// an Amazon Web Services outpost, or the other way around.
+	KMSKeyID           *string `json:"kmsKeyID,omitempty"`
+	MultiAttachEnabled *bool   `json:"multiAttachEnabled,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	OutpostARN *string `json:"outpostARN,omitempty"`
-	// The size of the volume, in GiBs. You must specify either a snapshot ID or
-	// a volume size. If you specify a snapshot, the default is the snapshot size,
-	// and you can specify a volume size that is equal to or larger than the snapshot
-	// size.
-	//
-	// Valid sizes:
-	//
-	//    * gp2: 1 - 16,384 GiB
-	//
-	//    * gp3: 1 - 65,536 GiB
-	//
-	//    * io1: 4 - 16,384 GiB
-	//
-	//    * io2: 4 - 65,536 GiB
-	//
-	//    * st1 and sc1: 125 - 16,384 GiB
-	//
-	//    * standard: 1 - 1024 GiB
-	Size *int64 `json:"size,omitempty"`
-	// The snapshot from which to create the volume. You must specify either a snapshot
-	// ID or a volume size.
+	Size       *int64  `json:"size,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
-	SnapshotID *string `json:"snapshotID,omitempty"`
-	// The tags. The value parameter is required, but if you don't want the tag
-	// to have a value, specify the parameter with no value, and we set the value
-	// to an empty string.
-	Tags []*Tag `json:"tags,omitempty"`
-	// The throughput to provision for the volume, in MiB/s. Supported for gp3 volumes
-	// only. Omit for all other volume types.
-	//
-	// Valid Range: 125 - 2000 MiB/s
-	Throughput *int64 `json:"throughput,omitempty"`
-	// Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume
-	// initialization rate), in MiB/s, at which to download the snapshot blocks
-	// from Amazon S3 to the volume. This is also known as volume initialization.
-	// Specifying a volume initialization rate ensures that the volume is initialized
-	// at a predictable and consistent rate after creation.
-	//
-	// This parameter is supported only for volumes created from snapshots. Omit
-	// this parameter if:
-	//
-	//    * You want to create the volume using fast snapshot restore. You must
-	//    specify a snapshot that is enabled for fast snapshot restore. In this
-	//    case, the volume is fully initialized at creation. If you specify a snapshot
-	//    that is enabled for fast snapshot restore and a volume initialization
-	//    rate, the volume will be initialized at the specified rate instead of
-	//    fast snapshot restore.
-	//
-	//    * You want to create a volume that is initialized at the default rate.
-	//
-	// For more information, see Initialize Amazon EBS volumes (https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html)
-	// in the Amazon EC2 User Guide.
-	//
-	// Valid range: 100 - 300 MiB/s
-	VolumeInitializationRate *int64 `json:"volumeInitializationRate,omitempty"`
-	// The volume type. This parameter can be one of the following values:
-	//
-	//    * General Purpose SSD: gp2 | gp3
-	//
-	//    * Provisioned IOPS SSD: io1 | io2
-	//
-	//    * Throughput Optimized HDD: st1
-	//
-	//    * Cold HDD: sc1
-	//
-	//    * Magnetic: standard
-	//
-	// Throughput Optimized HDD (st1) and Cold HDD (sc1) volumes can't be used as
-	// boot volumes.
-	//
-	// For more information, see Amazon EBS volume types (https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html)
-	// in the Amazon EBS User Guide.
-	//
-	// Default: gp2
-	VolumeType *string `json:"volumeType,omitempty"`
+	SnapshotID               *string `json:"snapshotID,omitempty"`
+	Tags                     []*Tag  `json:"tags,omitempty"`
+	Throughput               *int64  `json:"throughput,omitempty"`
+	VolumeInitializationRate *int64  `json:"volumeInitializationRate,omitempty"`
+	VolumeType               *string `json:"volumeType,omitempty"`
 }
 
-// VolumeStatus defines the observed state of Volume
 type VolumeStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
-	// The time stamp when volume creation was initiated.
 	// +kubebuilder:validation:Optional
 	CreateTime *metav1.Time `json:"createTime,omitempty"`
-	//
-	// This parameter is not returned by CreateVolume.
-	//
-	// Indicates whether the volume was created using fast snapshot restore.
 	// +kubebuilder:validation:Optional
 	FastRestored *bool `json:"fastRestored,omitempty"`
-	// The service provider that manages the volume.
 	// +kubebuilder:validation:Optional
 	Operator *OperatorResponse `json:"operator,omitempty"`
-	// The ID of the source volume from which the volume copy was created. Only
-	// for volume copies.
 	// +kubebuilder:validation:Optional
 	SourceVolumeID *string `json:"sourceVolumeID,omitempty"`
-	//
-	// This parameter is not returned by CreateVolume.
-	//
-	// Reserved for future use.
 	// +kubebuilder:validation:Optional
 	SSEType *string `json:"sseType,omitempty"`
-	// The volume state.
 	// +kubebuilder:validation:Optional
 	State *string `json:"state,omitempty"`
-	// The ID of the volume.
 	// +kubebuilder:validation:Optional
 	VolumeID *string `json:"volumeID,omitempty"`
 }
 
-// Volume is the Schema for the Volumes API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:printcolumn:name="ID",type=string,priority=0,JSONPath=`.status.volumeID`
@@ -230,7 +74,6 @@ type Volume struct {
 	Status            VolumeStatus `json:"status,omitempty"`
 }
 
-// VolumeList contains a list of Volume
 // +kubebuilder:object:root=true
 type VolumeList struct {
 	metav1.TypeMeta `json:",inline"`

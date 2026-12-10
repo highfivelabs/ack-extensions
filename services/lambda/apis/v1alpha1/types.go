@@ -20,7 +20,6 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// Hack to avoid import errors during build...
 var (
 	_ = &metav1.Time{}
 	_ = ackv1alpha1.AWSAccountID("")

@@ -1,44 +1,60 @@
 {
-  "typeName" : "AWS::EC2::GatewayRouteTableAssociation",
-  "description" : "Associates a gateway with a route table. The gateway and route table must be in the same VPC. This association causes the incoming traffic to the gateway to be routed according to the routes in the route table.",
-  "sourceUrl" : "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-gatewayroutetableassociation.html",
-  "properties" : {
-    "RouteTableId" : {
-      "description" : "The ID of the route table.",
-      "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/GatewayId"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ec2:DescribeRouteTables",
+        "ec2:AssociateRouteTable"
+      ]
     },
-    "GatewayId" : {
-      "description" : "The ID of the gateway.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "ec2:DescribeRouteTables",
+        "ec2:DisassociateRouteTable"
+      ]
     },
-    "AssociationId" : {
-      "description" : "The route table association ID.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "ec2:DescribeRouteTables"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "ec2:DescribeRouteTables",
+        "ec2:ReplaceRouteTableAssociation"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  },
-  "additionalProperties" : false,
-  "required" : [ "RouteTableId", "GatewayId" ],
-  "primaryIdentifier" : [ "/properties/GatewayId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ec2:DescribeRouteTables", "ec2:AssociateRouteTable" ]
+  "primaryIdentifier": [
+    "/properties/GatewayId"
+  ],
+  "properties": {
+    "AssociationId": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "ec2:DescribeRouteTables" ]
+    "GatewayId": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "ec2:DescribeRouteTables", "ec2:ReplaceRouteTableAssociation" ]
-    },
-    "delete" : {
-      "permissions" : [ "ec2:DescribeRouteTables", "ec2:DisassociateRouteTable" ]
+    "RouteTableId": {
+      "type": "string"
     }
   },
-  "createOnlyProperties" : [ "/properties/GatewayId" ],
-  "readOnlyProperties" : [ "/properties/AssociationId" ]
+  "readOnlyProperties": [
+    "/properties/AssociationId"
+  ],
+  "required": [
+    "RouteTableId",
+    "GatewayId"
+  ],
+  "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-gatewayroutetableassociation.html",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::EC2::GatewayRouteTableAssociation"
 }

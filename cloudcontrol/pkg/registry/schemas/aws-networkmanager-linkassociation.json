@@ -1,51 +1,70 @@
 {
-  "typeName" : "AWS::NetworkManager::LinkAssociation",
-  "description" : "The AWS::NetworkManager::LinkAssociation type associates a link to a device. The device and link must be in the same global network and the same site.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-networkmanager.git",
-  "properties" : {
-    "GlobalNetworkId" : {
-      "description" : "The ID of the global network.",
-      "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/GlobalNetworkId",
+    "/properties/DeviceId",
+    "/properties/LinkId"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "networkmanager:GetLinkAssociations",
+        "networkmanager:AssociateLink"
+      ]
     },
-    "DeviceId" : {
-      "description" : "The ID of the device",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "networkmanager:DisassociateLink"
+      ]
     },
-    "LinkId" : {
-      "description" : "The ID of the link",
-      "type" : "string"
-    }
-  },
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  },
-  "additionalProperties" : false,
-  "required" : [ "GlobalNetworkId", "DeviceId", "LinkId" ],
-  "primaryIdentifier" : [ "/properties/GlobalNetworkId", "/properties/DeviceId", "/properties/LinkId" ],
-  "createOnlyProperties" : [ "/properties/GlobalNetworkId", "/properties/DeviceId", "/properties/LinkId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "networkmanager:GetLinkAssociations", "networkmanager:AssociateLink" ]
-    },
-    "read" : {
-      "permissions" : [ "networkmanager:GetLinkAssociations" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "GlobalNetworkId" : {
-            "$ref" : "resource-schema.json#/properties/GlobalNetworkId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "GlobalNetworkId": {
+            "$ref": "resource-schema.json#/properties/GlobalNetworkId"
           }
         },
-        "required" : [ "GlobalNetworkId" ]
+        "required": [
+          "GlobalNetworkId"
+        ]
       },
-      "permissions" : [ "networkmanager:GetLinkAssociations" ]
+      "permissions": [
+        "networkmanager:GetLinkAssociations"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "networkmanager:DisassociateLink" ]
+    "read": {
+      "permissions": [
+        "networkmanager:GetLinkAssociations"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/GlobalNetworkId",
+    "/properties/DeviceId",
+    "/properties/LinkId"
+  ],
+  "properties": {
+    "DeviceId": {
+      "type": "string"
+    },
+    "GlobalNetworkId": {
+      "type": "string"
+    },
+    "LinkId": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "GlobalNetworkId",
+    "DeviceId",
+    "LinkId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-networkmanager.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::NetworkManager::LinkAssociation"
 }

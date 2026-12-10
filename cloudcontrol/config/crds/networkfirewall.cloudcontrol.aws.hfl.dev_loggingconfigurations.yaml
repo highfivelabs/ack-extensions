@@ -51,7 +51,6 @@ spec:
               enableMonitoringDashboard:
                 type: boolean
               firewallArn:
-                description: A resource ARN.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -97,7 +96,6 @@ spec:
                             maxLength: 1024
                             minLength: 1
                             type: string
-                          description: A key-value pair to configure the logDestinations.
                           type: object
                         logDestinationType:
                           enum:

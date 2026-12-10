@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               key:
-                description: Metadata key
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -58,15 +57,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               schemaVersionId:
-                description: Represents the version ID associated with the schema
-                  version.
                 type: string
                 x-kubernetes-validations:
                 - message: 'schemaVersionId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               value:
-                description: Metadata value
                 maxLength: 256
                 minLength: 1
                 type: string

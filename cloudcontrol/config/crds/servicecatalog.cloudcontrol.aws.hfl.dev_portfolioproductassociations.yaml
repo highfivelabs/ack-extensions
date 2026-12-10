@@ -49,14 +49,12 @@ spec:
           spec:
             properties:
               acceptLanguage:
-                description: The language code.
                 type: string
                 x-kubernetes-validations:
                 - message: 'acceptLanguage is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               portfolioId:
-                description: The portfolio identifier.
                 type: string
                 x-kubernetes-validations:
                 - message: 'portfolioId is create-only (CloudFormation createOnlyProperties):
@@ -83,7 +81,6 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               productId:
-                description: The product identifier.
                 type: string
                 x-kubernetes-validations:
                 - message: 'productId is create-only (CloudFormation createOnlyProperties):
@@ -110,10 +107,6 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               sourcePortfolioId:
-                description: The identifier of the source portfolio. The source portfolio
-                  must be a portfolio imported from a different account than the one
-                  creating the association. This account must have previously shared
-                  this portfolio with the account creating the association.
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourcePortfolioId is create-only (CloudFormation createOnlyProperties):

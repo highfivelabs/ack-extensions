@@ -51,7 +51,6 @@ spec:
               resourcePolicy:
                 x-kubernetes-preserve-unknown-fields: true
               tableARN:
-                description: The Amazon Resource Name (ARN) of the specified table.
                 type: string
                 x-kubernetes-validations:
                 - message: 'tableARN is create-only (CloudFormation createOnlyProperties):
@@ -159,14 +158,10 @@ spec:
                   type: object
                 type: array
               namespace:
-                description: The namespace that the table belongs to.
                 type: string
               tableBucketARN:
-                description: The Amazon Resource Name (ARN) of the specified table
-                  bucket.
                 type: string
               tableName:
-                description: The name for the table.
                 type: string
             type: object
         required:

@@ -48,13 +48,9 @@ spec:
           spec:
             properties:
               additionalEmailAddresses:
-                description: The email addresses that agents can use when replying
-                  to or initiating email contacts
                 items:
-                  description: An email address configuration for the queue
                   properties:
                     emailAddressArn:
-                      description: The Amazon Resource Name (ARN) of the email address
                       type: string
                   required:
                   - emailAddressArn
@@ -63,87 +59,56 @@ spec:
                 minItems: 0
                 type: array
               description:
-                description: The description of the queue.
                 maxLength: 250
                 minLength: 1
                 type: string
               hoursOfOperationArn:
-                description: The identifier for the hours of operation.
                 type: string
               instanceArn:
-                description: The identifier of the Amazon Connect instance.
                 type: string
               maxContacts:
-                description: The maximum number of contacts that can be in the queue
-                  before it is considered full.
                 minimum: 0
                 type: integer
               name:
-                description: The name of the queue.
                 maxLength: 127
                 minLength: 1
                 type: string
               outboundCallerConfig:
-                description: The outbound caller ID name, number, and outbound whisper
-                  flow.
                 properties:
                   outboundCallerIdName:
-                    description: The caller ID name.
                     maxLength: 255
                     minLength: 1
                     type: string
                   outboundCallerIdNumberArn:
-                    description: The caller ID number.
                     type: string
                   outboundFlowArn:
-                    description: The outbound whisper flow to be used during an outbound
-                      call.
                     maxLength: 500
                     minLength: 1
                     type: string
                 type: object
               outboundEmailConfig:
-                description: The outbound email configuration for a specified queue.
                 properties:
                   outboundEmailAddressId:
-                    description: The email address connect resource ID.
                     type: string
                 type: object
               quickConnectArns:
-                description: The quick connects available to agents who are working
-                  the queue. To remove all quick connects from the queue, specify
-                  an empty list.
                 items:
-                  description: The Amazon Resource Name (ARN) for the quick connect.
                   type: string
                 minItems: 0
                 type: array
               status:
-                description: The status of the queue.
                 enum:
                 - ENABLED
                 - DISABLED
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -226,16 +191,12 @@ spec:
                   type: object
                 type: array
               lastModifiedRegion:
-                description: The AWS Region where this resource was last modified.
                 type: string
               lastModifiedTime:
-                description: The timestamp when this resource was last modified.
                 type: number
               queueArn:
-                description: The Amazon Resource Name (ARN) for the queue.
                 type: string
               type:
-                description: The type of queue.
                 type: string
             type: object
         required:

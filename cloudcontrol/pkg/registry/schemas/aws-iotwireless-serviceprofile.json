@@ -1,146 +1,183 @@
 {
-  "typeName" : "AWS::IoTWireless::ServiceProfile",
-  "description" : "An example resource schema demonstrating some basic constructs and validation rules.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "LoRaWANServiceProfile" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "UlRate" : {
-          "type" : "integer"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/LoRaWAN"
+  ],
+  "definitions": {
+    "LoRaWANServiceProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "AddGwMetadata": {
+          "type": "boolean"
         },
-        "UlBucketSize" : {
-          "type" : "integer"
+        "ChannelMask": {
+          "type": "string"
         },
-        "UlRatePolicy" : {
-          "type" : "string"
+        "DevStatusReqFreq": {
+          "type": "integer"
         },
-        "DlRate" : {
-          "type" : "integer"
+        "DlBucketSize": {
+          "type": "integer"
         },
-        "DlBucketSize" : {
-          "type" : "integer"
+        "DlRate": {
+          "type": "integer"
         },
-        "DlRatePolicy" : {
-          "type" : "string"
+        "DlRatePolicy": {
+          "type": "string"
         },
-        "AddGwMetadata" : {
-          "type" : "boolean"
+        "DrMax": {
+          "type": "integer"
         },
-        "DevStatusReqFreq" : {
-          "type" : "integer"
+        "DrMin": {
+          "type": "integer"
         },
-        "ReportDevStatusBattery" : {
-          "type" : "boolean"
+        "HrAllowed": {
+          "type": "boolean"
         },
-        "ReportDevStatusMargin" : {
-          "type" : "boolean"
+        "MinGwDiversity": {
+          "type": "integer"
         },
-        "DrMin" : {
-          "type" : "integer"
+        "NwkGeoLoc": {
+          "type": "boolean"
         },
-        "DrMax" : {
-          "type" : "integer"
+        "PrAllowed": {
+          "type": "boolean"
         },
-        "ChannelMask" : {
-          "type" : "string"
+        "RaAllowed": {
+          "type": "boolean"
         },
-        "PrAllowed" : {
-          "type" : "boolean"
+        "ReportDevStatusBattery": {
+          "type": "boolean"
         },
-        "HrAllowed" : {
-          "type" : "boolean"
+        "ReportDevStatusMargin": {
+          "type": "boolean"
         },
-        "RaAllowed" : {
-          "type" : "boolean"
+        "TargetPer": {
+          "type": "integer"
         },
-        "NwkGeoLoc" : {
-          "type" : "boolean"
+        "UlBucketSize": {
+          "type": "integer"
         },
-        "TargetPer" : {
-          "type" : "integer"
+        "UlRate": {
+          "type": "integer"
         },
-        "MinGwDiversity" : {
-          "type" : "integer"
-        }
-      }
-    },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 256
+        "UlRatePolicy": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "Name of service profile",
-      "type" : "string",
-      "maxLength" : 256
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iotwireless:CreateServiceProfile",
+        "iotwireless:TagResource"
+      ]
     },
-    "LoRaWAN" : {
-      "description" : "LoRaWAN supports all LoRa specific attributes for service profile for CreateServiceProfile operation",
-      "$ref" : "#/definitions/LoRaWANServiceProfile"
+    "delete": {
+      "permissions": [
+        "iotwireless:DeleteServiceProfile"
+      ]
     },
-    "Tags" : {
-      "description" : "A list of key-value pairs that contain metadata for the service profile.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "maxItems" : 200,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "list": {
+      "permissions": [
+        "iotwireless:ListServiceProfiles",
+        "iotwireless:ListTagsForResource"
+      ]
     },
-    "Arn" : {
-      "description" : "Service profile Arn. Returned after successful create.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "iotwireless:GetServiceProfile",
+        "iotwireless:ListTagsForResource"
+      ]
     },
-    "Id" : {
-      "description" : "Service profile Id. Returned after successful create.",
-      "type" : "string",
-      "maxLength" : 256
+    "update": {
+      "permissions": [
+        "iotwireless:GetServiceProfile",
+        "iotwireless:TagResource",
+        "iotwireless:UntagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ ],
-  "readOnlyProperties" : [ "/properties/Id", "/properties/Arn", "/properties/LoRaWAN/UlRate", "/properties/LoRaWAN/UlBucketSize", "/properties/LoRaWAN/UlRatePolicy", "/properties/LoRaWAN/DlRate", "/properties/LoRaWAN/DlBucketSize", "/properties/LoRaWAN/DlRatePolicy", "/properties/LoRaWAN/DevStatusReqFreq", "/properties/LoRaWAN/ReportDevStatusBattery", "/properties/LoRaWAN/ReportDevStatusMargin", "/properties/LoRaWAN/DrMin", "/properties/LoRaWAN/DrMax", "/properties/LoRaWAN/ChannelMask", "/properties/LoRaWAN/HrAllowed", "/properties/LoRaWAN/NwkGeoLoc", "/properties/LoRaWAN/TargetPer", "/properties/LoRaWAN/MinGwDiversity" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/LoRaWAN" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iotwireless:TagResource", "iotwireless:UntagResource", "iotwireless:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iotwireless:CreateServiceProfile", "iotwireless:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "iotwireless:GetServiceProfile", "iotwireless:TagResource", "iotwireless:UntagResource" ]
+    "Id": {
+      "maxLength": 256,
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "iotwireless:GetServiceProfile", "iotwireless:ListTagsForResource" ]
+    "LoRaWAN": {
+      "$ref": "#/definitions/LoRaWANServiceProfile"
     },
-    "delete" : {
-      "permissions" : [ "iotwireless:DeleteServiceProfile" ]
+    "Name": {
+      "maxLength": 256,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "iotwireless:ListServiceProfiles", "iotwireless:ListTagsForResource" ]
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Id",
+    "/properties/Arn",
+    "/properties/LoRaWAN/UlRate",
+    "/properties/LoRaWAN/UlBucketSize",
+    "/properties/LoRaWAN/UlRatePolicy",
+    "/properties/LoRaWAN/DlRate",
+    "/properties/LoRaWAN/DlBucketSize",
+    "/properties/LoRaWAN/DlRatePolicy",
+    "/properties/LoRaWAN/DevStatusReqFreq",
+    "/properties/LoRaWAN/ReportDevStatusBattery",
+    "/properties/LoRaWAN/ReportDevStatusMargin",
+    "/properties/LoRaWAN/DrMin",
+    "/properties/LoRaWAN/DrMax",
+    "/properties/LoRaWAN/ChannelMask",
+    "/properties/LoRaWAN/HrAllowed",
+    "/properties/LoRaWAN/NwkGeoLoc",
+    "/properties/LoRaWAN/TargetPer",
+    "/properties/LoRaWAN/MinGwDiversity"
+  ],
+  "required": [],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "iotwireless:TagResource",
+      "iotwireless:UntagResource",
+      "iotwireless:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::IoTWireless::ServiceProfile"
 }

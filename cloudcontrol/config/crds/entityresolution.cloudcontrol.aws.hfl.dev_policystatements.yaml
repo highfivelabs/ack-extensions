@@ -55,8 +55,6 @@ spec:
                   type: string
                 type: array
               arn:
-                description: Arn of the resource to which the policy statement is
-                  being attached.
                 type: string
                 x-kubernetes-validations:
                 - message: 'arn is create-only (CloudFormation createOnlyProperties):
@@ -78,8 +76,6 @@ spec:
                   type: string
                 type: array
               statementId:
-                description: The Statement Id of the policy statement that is being
-                  attached.
                 maxLength: 64
                 minLength: 1
                 type: string

@@ -23,7 +23,6 @@ import (
 // +kubebuilder:validation:XValidation:rule="[has(self.userName), has(self.userRef)].filter(x, x).size() == 1",message="exactly one of userName and userRef must be set"
 // +kubebuilder:validation:XValidation:rule="[has(self.groups), has(self.groupRefs)].filter(x, x).size() == 1",message="exactly one of groups and groupRefs must be set"
 type UserGroupMembershipSpec struct {
-	// The name of the IAM user. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	UserName *string `json:"userName,omitempty"`
 	// An ACK iam.services.k8s.aws User whose spec.name is the user.
@@ -49,7 +48,6 @@ type UserGroupMembershipStatus struct {
 	Groups []*string `json:"groups,omitempty"`
 }
 
-// UserGroupMembership is the Schema for the UserGroupMemberships API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hflusergroupmembership

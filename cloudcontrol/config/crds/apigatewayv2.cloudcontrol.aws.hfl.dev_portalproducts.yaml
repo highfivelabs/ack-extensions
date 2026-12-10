@@ -49,28 +49,21 @@ spec:
           spec:
             properties:
               description:
-                description: A description of the portal product.
                 maxLength: 1024
                 minLength: 0
                 type: string
               displayName:
-                description: The name of the portal product as it appears in a published
-                  portal.
                 maxLength: 255
                 minLength: 1
                 type: string
               tags:
-                description: The collection of tags associated with the portal product.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -150,13 +143,10 @@ spec:
                   type: object
                 type: array
               lastModified:
-                description: The timestamp when the portal product was last modified.
                 type: string
               portalProductArn:
-                description: The ARN of the portal product.
                 type: string
               portalProductId:
-                description: The portal product identifier.
                 type: string
             type: object
         required:

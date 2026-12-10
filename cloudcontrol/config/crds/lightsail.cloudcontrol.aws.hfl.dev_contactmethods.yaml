@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               contactEndpoint:
-                description: The destination of the contact method, such as an email
-                  address or a mobile phone number.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -59,8 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               protocol:
-                description: The protocol of the contact method, such as Email or
-                  SMS (text messaging).
                 enum:
                 - Email
                 - SMS
@@ -97,7 +93,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the contact method.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -151,19 +146,14 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the contact method was created.
                 type: string
               name:
-                description: The name of the contact method.
                 type: string
               resourceType:
-                description: The Lightsail resource type of the contact method.
                 type: string
               status:
-                description: The current status of the contact method.
                 type: string
               supportCode:
-                description: The support code for the contact method.
                 type: string
             type: object
         required:

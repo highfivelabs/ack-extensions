@@ -49,19 +49,15 @@ spec:
           spec:
             properties:
               associatedRuleList:
-                description: List of rules associated with this template.
                 items:
-                  description: An association between a template and a rule.
                   properties:
                     ruleArn:
-                      description: ARN of the associated rule.
                       type: string
                   required:
                   - ruleArn
                   type: object
                 type: array
               firewallType:
-                description: The type of firewall.
                 enum:
                 - WAF
                 - NETWORK_FIREWALL
@@ -73,9 +69,7 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags associated with the template.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       maxLength: 128
@@ -91,10 +85,8 @@ spec:
                   type: object
                 type: array
               templateDescription:
-                description: A description of the template.
                 type: string
               templateName:
-                description: The name of the template.
                 type: string
                 x-kubernetes-validations:
                 - message: 'templateName is create-only (CloudFormation createOnlyProperties):
@@ -178,20 +170,14 @@ spec:
                   type: object
                 type: array
               status:
-                description: The status of the template.
                 type: string
               templateArn:
-                description: The ARN of the template.
                 type: string
               templateId:
-                description: The unique identifier of the template.
                 type: string
               updatedAt:
-                description: An ISO 8601 timestamp indicating when the template was
-                  last modified.
                 type: string
               version:
-                description: The version number.
                 type: string
             type: object
         required:

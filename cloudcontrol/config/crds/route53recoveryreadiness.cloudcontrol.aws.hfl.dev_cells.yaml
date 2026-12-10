@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               cellName:
-                description: The name of the cell to create.
                 maxLength: 64
                 type: string
                 x-kubernetes-validations:
@@ -57,15 +56,11 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               cells:
-                description: A list of cell Amazon Resource Names (ARNs) contained
-                  within this cell, for use in nested cells. For example, Availability
-                  Zones within specific Regions.
                 items:
                   type: string
                 maxItems: 5
                 type: array
               tags:
-                description: A collection of tags associated with a resource
                 items:
                   properties:
                     key:
@@ -99,7 +94,6 @@ spec:
                 - region
                 type: object
               cellArn:
-                description: The Amazon Resource Name (ARN) of the cell.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -153,9 +147,6 @@ spec:
                   type: object
                 type: array
               parentReadinessScopes:
-                description: The readiness scope for the cell, which can be a cell
-                  Amazon Resource Name (ARN) or a recovery group ARN. This is a list
-                  but currently can have only one element.
                 items:
                   type: string
                 type: array

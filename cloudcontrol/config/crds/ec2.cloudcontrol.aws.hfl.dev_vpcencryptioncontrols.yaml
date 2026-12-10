@@ -49,61 +49,43 @@ spec:
           spec:
             properties:
               egressOnlyInternetGatewayExclusionInput:
-                description: Used to enable or disable EIGW exclusion
                 enum:
                 - enable
                 - disable
                 type: string
               elasticFileSystemExclusionInput:
-                description: Used to enable or disable EFS exclusion
                 enum:
                 - enable
                 - disable
                 type: string
               internetGatewayExclusionInput:
-                description: Used to enable or disable IGW exclusion
                 enum:
                 - enable
                 - disable
                 type: string
               lambdaExclusionInput:
-                description: Used to enable or disable Lambda exclusion
                 enum:
                 - enable
                 - disable
                 type: string
               mode:
-                description: The VPC encryption control mode, either monitor or enforce.
                 enum:
                 - monitor
                 - enforce
                 type: string
               natGatewayExclusionInput:
-                description: Used to enable or disable Nat gateway exclusion
                 enum:
                 - enable
                 - disable
                 type: string
               tags:
-                description: The tags to assign to the VPC encryption control.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -113,26 +95,22 @@ spec:
                   type: object
                 type: array
               virtualPrivateGatewayExclusionInput:
-                description: Used to enable or disable VGW exclusion
                 enum:
                 - enable
                 - disable
                 type: string
               vpcId:
-                description: The VPC on which this VPC encryption control is applied.
                 type: string
                 x-kubernetes-validations:
                 - message: 'vpcId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               vpcLatticeExclusionInput:
-                description: Used to enable or disable Vpc Lattice exclusion
                 enum:
                 - enable
                 - disable
                 type: string
               vpcPeeringExclusionInput:
-                description: Used to enable or disable VPC peering exclusion
                 enum:
                 - enable
                 - disable
@@ -269,14 +247,10 @@ spec:
                     type: object
                 type: object
               state:
-                description: The current state of the VPC encryption control.
                 type: string
               stateMessage:
-                description: Provides additional context on the state of the VPC encryption
-                  control.
                 type: string
               vpcEncryptionControlId:
-                description: The VPC encryption control resource id.
                 type: string
             type: object
         required:

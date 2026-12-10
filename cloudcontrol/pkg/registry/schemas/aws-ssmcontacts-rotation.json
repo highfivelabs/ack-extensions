@@ -1,237 +1,290 @@
 {
-  "typeName" : "AWS::SSMContacts::Rotation",
-  "description" : "Resource Type definition for AWS::SSMContacts::Rotation.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "description" : "The key name of the tag",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "definitions": {
+    "CoverageTime": {
+      "additionalProperties": false,
+      "properties": {
+        "EndTime": {
+          "$ref": "#/definitions/HandOffTime"
         },
-        "Value" : {
-          "description" : "The value for the tag.",
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "StartTime": {
+          "$ref": "#/definitions/HandOffTime"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "StartTime",
+        "EndTime"
+      ],
+      "type": "object"
     },
-    "HandOffTime" : {
-      "type" : "string",
-      "pattern" : "^([0-9]|0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$",
-      "description" : "Details about when an on-call rotation shift begins or ends. Time of the day in format HH:MM"
-    },
-    "CoverageTime" : {
-      "type" : "object",
-      "description" : "StartTime and EndTime for the Shift",
-      "properties" : {
-        "StartTime" : {
-          "$ref" : "#/definitions/HandOffTime"
-        },
-        "EndTime" : {
-          "$ref" : "#/definitions/HandOffTime"
+    "DailySetting": {
+      "additionalProperties": false,
+      "properties": {
+        "HandOffTime": {
+          "$ref": "#/definitions/HandOffTime"
         }
       },
-      "required" : [ "StartTime", "EndTime" ],
-      "additionalProperties" : false
+      "required": [
+        "HandOffTime"
+      ],
+      "type": "object"
     },
-    "ShiftCoverage" : {
-      "type" : "object",
-      "description" : "Information about the days of the week included in on-call rotation coverage.",
-      "properties" : {
-        "DayOfWeek" : {
-          "$ref" : "#/definitions/DayOfWeek"
+    "DayOfWeek": {
+      "enum": [
+        "MON",
+        "TUE",
+        "WED",
+        "THU",
+        "FRI",
+        "SAT",
+        "SUN"
+      ],
+      "type": "string"
+    },
+    "HandOffTime": {
+      "pattern": "^([0-9]|0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$",
+      "type": "string"
+    },
+    "MonthlySetting": {
+      "additionalProperties": false,
+      "properties": {
+        "DayOfMonth": {
+          "maximum": 31,
+          "minimum": 1,
+          "type": "integer"
         },
-        "CoverageTimes" : {
-          "description" : "Information about when an on-call shift begins and ends.",
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/CoverageTime"
-          }
+        "HandOffTime": {
+          "$ref": "#/definitions/HandOffTime"
         }
       },
-      "required" : [ "DayOfWeek", "CoverageTimes" ],
-      "additionalProperties" : false
+      "required": [
+        "DayOfMonth",
+        "HandOffTime"
+      ],
+      "type": "object"
     },
-    "DayOfWeek" : {
-      "description" : "The day of the week when weekly recurring on-call shift rotations begin. ",
-      "type" : "string",
-      "enum" : [ "MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN" ]
-    },
-    "MonthlySetting" : {
-      "type" : "object",
-      "description" : "DayOfWeek for Month and HandOff Time for Monthly Recurring Rotation.",
-      "properties" : {
-        "DayOfMonth" : {
-          "description" : "The day of the month when monthly recurring on-call rotations begin.",
-          "type" : "integer",
-          "minimum" : 1,
-          "maximum" : 31
+    "RecurrenceSettings": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "NumberOfOnCalls",
+            "RecurrenceMultiplier",
+            "WeeklySettings"
+          ]
         },
-        "HandOffTime" : {
-          "$ref" : "#/definitions/HandOffTime"
+        {
+          "required": [
+            "NumberOfOnCalls",
+            "RecurrenceMultiplier",
+            "MonthlySettings"
+          ]
+        },
+        {
+          "required": [
+            "NumberOfOnCalls",
+            "RecurrenceMultiplier",
+            "DailySettings"
+          ]
+        }
+      ],
+      "properties": {
+        "DailySettings": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/HandOffTime"
+          },
+          "type": "array"
+        },
+        "MonthlySettings": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/MonthlySetting"
+          },
+          "type": "array"
+        },
+        "NumberOfOnCalls": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "RecurrenceMultiplier": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "ShiftCoverages": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/ShiftCoverage"
+          },
+          "type": "array"
+        },
+        "WeeklySettings": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/WeeklySetting"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "DayOfMonth", "HandOffTime" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "WeeklySetting" : {
-      "type" : "object",
-      "description" : "DayOfWeek for Rotation and HandOff Time for Weekly Recurring Rotation.",
-      "properties" : {
-        "DayOfWeek" : {
-          "$ref" : "#/definitions/DayOfWeek"
+    "ShiftCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "CoverageTimes": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/CoverageTime"
+          },
+          "type": "array"
         },
-        "HandOffTime" : {
-          "$ref" : "#/definitions/HandOffTime"
+        "DayOfWeek": {
+          "$ref": "#/definitions/DayOfWeek"
         }
       },
-      "required" : [ "DayOfWeek", "HandOffTime" ],
-      "additionalProperties" : false
+      "required": [
+        "DayOfWeek",
+        "CoverageTimes"
+      ],
+      "type": "object"
     },
-    "DailySetting" : {
-      "type" : "object",
-      "description" : "Handoff time for Daily Recurring Rotation.",
-      "properties" : {
-        "HandOffTime" : {
-          "$ref" : "#/definitions/HandOffTime"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "HandOffTime" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "RecurrenceSettings" : {
-      "description" : "Information about when an on-call rotation is in effect and how long the rotation period lasts.",
-      "type" : "object",
-      "properties" : {
-        "MonthlySettings" : {
-          "description" : "Information about on-call rotations that recur monthly.",
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/MonthlySetting"
-          }
+    "WeeklySetting": {
+      "additionalProperties": false,
+      "properties": {
+        "DayOfWeek": {
+          "$ref": "#/definitions/DayOfWeek"
         },
-        "WeeklySettings" : {
-          "description" : "Information about on-call rotations that recur weekly.",
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/WeeklySetting"
-          }
-        },
-        "DailySettings" : {
-          "description" : "Information about on-call rotations that recur daily.",
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/HandOffTime"
-          }
-        },
-        "NumberOfOnCalls" : {
-          "type" : "integer",
-          "description" : "Number of Oncalls per shift.",
-          "minimum" : 1
-        },
-        "RecurrenceMultiplier" : {
-          "type" : "integer",
-          "description" : "The number of days, weeks, or months a single rotation lasts.",
-          "minimum" : 1,
-          "maximum" : 100
-        },
-        "ShiftCoverages" : {
-          "type" : "array",
-          "insertionOrder" : false,
-          "description" : "Information about the days of the week included in on-call rotation coverage.",
-          "items" : {
-            "$ref" : "#/definitions/ShiftCoverage"
-          }
+        "HandOffTime": {
+          "$ref": "#/definitions/HandOffTime"
         }
       },
-      "additionalProperties" : false,
-      "oneOf" : [ {
-        "required" : [ "NumberOfOnCalls", "RecurrenceMultiplier", "WeeklySettings" ]
-      }, {
-        "required" : [ "NumberOfOnCalls", "RecurrenceMultiplier", "MonthlySettings" ]
-      }, {
-        "required" : [ "NumberOfOnCalls", "RecurrenceMultiplier", "DailySettings" ]
-      } ]
+      "required": [
+        "DayOfWeek",
+        "HandOffTime"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "Name of the Rotation",
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9_]*$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ssm-contacts:CreateRotation",
+        "ssm-contacts:GetRotation",
+        "ssm-contacts:TagResource",
+        "ssm-contacts:ListTagsForResource"
+      ]
     },
-    "ContactIds" : {
-      "description" : "Members of the rotation",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
+    "delete": {
+      "permissions": [
+        "ssm-contacts:DeleteRotation",
+        "ssm-contacts:GetRotation",
+        "ssm-contacts:ListTagsForResource",
+        "ssm-contacts:UntagResource"
+      ]
     },
-    "StartTime" : {
-      "description" : "Start time of the first shift of Oncall Schedule",
-      "type" : "string",
-      "pattern" : "^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2})$"
+    "list": {
+      "permissions": [
+        "ssm-contacts:ListRotations",
+        "ssm-contacts:GetRotation",
+        "ssm-contacts:ListTagsForResource"
+      ]
     },
-    "TimeZoneId" : {
-      "description" : "TimeZone Identifier for the Oncall Schedule",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "ssm-contacts:GetRotation",
+        "ssm-contacts:ListTagsForResource"
+      ]
     },
-    "Recurrence" : {
-      "$ref" : "#/definitions/RecurrenceSettings"
-    },
-    "Tags" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "uniqueItems" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the rotation."
+    "update": {
+      "permissions": [
+        "ssm-contacts:UpdateRotation",
+        "ssm-contacts:GetRotation",
+        "ssm-contacts:TagResource",
+        "ssm-contacts:ListTagsForResource",
+        "ssm-contacts:UntagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name", "ContactIds", "StartTime", "TimeZoneId", "Recurrence" ],
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ssm-contacts:TagResource", "ssm-contacts:UntagResource", "ssm-contacts:ListTagsForResource" ]
-  },
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ssm-contacts:CreateRotation", "ssm-contacts:GetRotation", "ssm-contacts:TagResource", "ssm-contacts:ListTagsForResource" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "ssm-contacts:GetRotation", "ssm-contacts:ListTagsForResource" ]
+    "ContactIds": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
-    "update" : {
-      "permissions" : [ "ssm-contacts:UpdateRotation", "ssm-contacts:GetRotation", "ssm-contacts:TagResource", "ssm-contacts:ListTagsForResource", "ssm-contacts:UntagResource" ]
+    "Name": {
+      "pattern": "^[a-zA-Z0-9_]*$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "ssm-contacts:DeleteRotation", "ssm-contacts:GetRotation", "ssm-contacts:ListTagsForResource", "ssm-contacts:UntagResource" ]
+    "Recurrence": {
+      "$ref": "#/definitions/RecurrenceSettings"
     },
-    "list" : {
-      "permissions" : [ "ssm-contacts:ListRotations", "ssm-contacts:GetRotation", "ssm-contacts:ListTagsForResource" ]
+    "StartTime": {
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2})$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "TimeZoneId": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "required": [
+    "Name",
+    "ContactIds",
+    "StartTime",
+    "TimeZoneId",
+    "Recurrence"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "ssm-contacts:TagResource",
+      "ssm-contacts:UntagResource",
+      "ssm-contacts:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::SSMContacts::Rotation"
 }

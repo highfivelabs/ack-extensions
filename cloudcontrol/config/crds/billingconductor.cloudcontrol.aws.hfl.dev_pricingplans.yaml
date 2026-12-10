@@ -57,7 +57,6 @@ spec:
                 type: string
               pricingRuleArns:
                 items:
-                  description: Pricing Rule ARN
                   type: string
                 type: array
               tags:
@@ -96,7 +95,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Pricing Plan ARN
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -150,13 +148,10 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: Creation timestamp in UNIX epoch time format
                 type: integer
               lastModifiedTime:
-                description: Latest modified timestamp in UNIX epoch time format
                 type: integer
               size:
-                description: Number of associated pricing rules
                 type: integer
             type: object
         required:

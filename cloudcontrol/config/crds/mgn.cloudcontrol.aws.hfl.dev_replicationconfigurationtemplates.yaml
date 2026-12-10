@@ -49,58 +49,43 @@ spec:
           spec:
             properties:
               associateDefaultSecurityGroup:
-                description: Whether to associate the default Application Migration
-                  Service Security Group with the Replication Configuration Template.
                 type: boolean
               bandwidthThrottling:
-                description: Configure bandwidth throttling for the outbound data
-                  transfer rate of the Source Server in Mbps.
                 maximum: 10000
                 minimum: 0
                 type: integer
               createPublicIP:
-                description: Whether to create a Public IP for the Recovery Instance
-                  by default.
                 type: boolean
               dataPlaneRouting:
-                description: The data plane routing mechanism that will be used for
-                  replication.
                 enum:
                 - PRIVATE_IP
                 - PUBLIC_IP
                 type: string
               defaultLargeStagingDiskType:
-                description: The Staging Disk EBS volume type to be used during replication.
                 enum:
                 - GP2
                 - ST1
                 - GP3
                 type: string
               ebsEncryption:
-                description: The type of EBS encryption to be used during replication.
                 enum:
                 - DEFAULT
                 - CUSTOM
                 type: string
               ebsEncryptionKeyArn:
-                description: The ARN of the EBS encryption key to be used during replication.
                 maxLength: 2048
                 minLength: 20
                 type: string
               internetProtocol:
-                description: Which internet protocol to use for replication of data.
                 enum:
                 - IPV4
                 - IPV6
                 type: string
               replicationServerInstanceType:
-                description: The instance type to be used for the replication server.
                 maxLength: 255
                 minLength: 0
                 type: string
               replicationServersSecurityGroupsIDs:
-                description: The security group IDs that will be used by the replication
-                  server.
                 items:
                   maxLength: 255
                   minLength: 0
@@ -109,7 +94,6 @@ spec:
                 minItems: 0
                 type: array
               stagingAreaSubnetId:
-                description: The subnet to be used by the replication staging area.
                 maxLength: 255
                 minLength: 0
                 type: string
@@ -118,28 +102,17 @@ spec:
                   maxLength: 256
                   minLength: 0
                   type: string
-                description: 'A set of tags to be associated with all resources created
-                  in the replication staging area: EC2 replication server, EBS volumes,
-                  EBS snapshots, etc.'
                 type: object
               storeSnapshotOnLocalZone:
-                description: Whether to store the Snapshot in the Local Zone of the
-                  replication staging area subnet.
                 type: boolean
               tags:
-                description: A set of tags to be associated with the Replication Configuration
-                  Template resource.
                 items:
-                  description: A key-value pair to associate with the Replication
-                    Configuration Template.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -150,12 +123,8 @@ spec:
                 maxItems: 50
                 type: array
               useDedicatedReplicationServer:
-                description: Whether to use a dedicated Replication Server in the
-                  replication staging area.
                 type: boolean
               useFipsEndpoint:
-                description: Whether to use a FIPS endpoint when initiating the agent
-                  connection to the Application Migration Service service.
                 type: boolean
             required:
             - associateDefaultSecurityGroup
@@ -187,7 +156,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Replication Configuration Template ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -241,7 +209,6 @@ spec:
                   type: object
                 type: array
               replicationConfigurationTemplateID:
-                description: The Replication Configuration Template ID.
                 type: string
             type: object
         required:

@@ -1,232 +1,277 @@
 {
-  "typeName" : "AWS::LicenseManager::License",
-  "description" : "Resource Type definition for AWS::LicenseManager::License",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-licensemanager.git",
-  "definitions" : {
-    "ValidityDateFormat" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Begin" : {
-          "description" : "Validity begin date for the license.",
-          "type" : "string",
-          "format" : "date-time"
+  "additionalProperties": false,
+  "definitions": {
+    "Arn": {
+      "maxLength": 2048,
+      "type": "string"
+    },
+    "BorrowConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AllowEarlyCheckIn": {
+          "type": "boolean"
         },
-        "End" : {
-          "description" : "Validity begin date for the license.",
-          "type" : "string",
-          "format" : "date-time"
+        "MaxTimeToLiveInMinutes": {
+          "type": "integer"
         }
       },
-      "required" : [ "Begin", "End" ]
+      "required": [
+        "MaxTimeToLiveInMinutes",
+        "AllowEarlyCheckIn"
+      ],
+      "type": "object"
     },
-    "IssuerData" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string"
+    "ConsumptionConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "BorrowConfiguration": {
+          "$ref": "#/definitions/BorrowConfiguration"
         },
-        "SignKey" : {
-          "type" : "string"
+        "ProvisionalConfiguration": {
+          "$ref": "#/definitions/ProvisionalConfiguration"
+        },
+        "RenewType": {
+          "type": "string"
         }
       },
-      "required" : [ "Name" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Entitlement" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string"
+    "Entitlement": {
+      "additionalProperties": false,
+      "properties": {
+        "AllowCheckIn": {
+          "type": "boolean"
         },
-        "Value" : {
-          "type" : "string"
+        "MaxCount": {
+          "type": "integer"
         },
-        "MaxCount" : {
-          "type" : "integer"
+        "Name": {
+          "type": "string"
         },
-        "Overage" : {
-          "type" : "boolean"
+        "Overage": {
+          "type": "boolean"
         },
-        "Unit" : {
-          "type" : "string"
+        "Unit": {
+          "type": "string"
         },
-        "AllowCheckIn" : {
-          "type" : "boolean"
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Name", "Unit" ],
-      "additionalProperties" : false
+      "required": [
+        "Name",
+        "Unit"
+      ],
+      "type": "object"
     },
-    "ConsumptionConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "RenewType" : {
-          "type" : "string"
+    "IssuerData": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "type": "string"
         },
-        "ProvisionalConfiguration" : {
-          "$ref" : "#/definitions/ProvisionalConfiguration"
-        },
-        "BorrowConfiguration" : {
-          "$ref" : "#/definitions/BorrowConfiguration"
+        "SignKey": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Name"
+      ],
+      "type": "object"
     },
-    "ProvisionalConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "MaxTimeToLiveInMinutes" : {
-          "type" : "integer"
-        }
-      },
-      "required" : [ "MaxTimeToLiveInMinutes" ],
-      "additionalProperties" : false
+    "LicenseStatus": {
+      "type": "string"
     },
-    "BorrowConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "MaxTimeToLiveInMinutes" : {
-          "type" : "integer"
+    "Metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "type": "string"
         },
-        "AllowEarlyCheckIn" : {
-          "type" : "boolean"
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "MaxTimeToLiveInMinutes", "AllowEarlyCheckIn" ],
-      "additionalProperties" : false
+      "required": [
+        "Name",
+        "Value"
+      ],
+      "type": "object"
     },
-    "Metadata" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string"
+    "ProvisionalConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "MaxTimeToLiveInMinutes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "MaxTimeToLiveInMinutes"
+      ],
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Name", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "LicenseStatus" : {
-      "type" : "string"
-    },
-    "Arn" : {
-      "type" : "string",
-      "maxLength" : 2048
-    },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag."
+    "ValidityDateFormat": {
+      "additionalProperties": false,
+      "properties": {
+        "Begin": {
+          "format": "date-time",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag."
+        "End": {
+          "format": "date-time",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Begin",
+        "End"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "ProductSKU" : {
-      "description" : "ProductSKU of the license.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1024
+  "handlers": {
+    "create": {
+      "permissions": [
+        "license-manager:CreateLicense",
+        "license-manager:GetLicense",
+        "license-manager:TagResource",
+        "license-manager:ListTagsForResource",
+        "kms:CreateGrant"
+      ]
     },
-    "Issuer" : {
-      "$ref" : "#/definitions/IssuerData"
+    "delete": {
+      "permissions": [
+        "license-manager:DeleteLicense",
+        "license-manager:GetLicense",
+        "license-manager:ListTagsForResource"
+      ]
     },
-    "LicenseName" : {
-      "description" : "Name for the created license.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "license-manager:ListLicenses"
+      ]
     },
-    "ProductName" : {
-      "description" : "Product name for the created license.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "license-manager:GetLicense",
+        "license-manager:ListTagsForResource"
+      ]
     },
-    "HomeRegion" : {
-      "description" : "Home region for the created license.",
-      "type" : "string"
-    },
-    "Validity" : {
-      "$ref" : "#/definitions/ValidityDateFormat"
-    },
-    "Entitlements" : {
-      "type" : "array",
-      "uniqueItems" : true,
-      "items" : {
-        "$ref" : "#/definitions/Entitlement"
-      }
-    },
-    "Beneficiary" : {
-      "description" : "Beneficiary of the license.",
-      "type" : "string"
-    },
-    "ConsumptionConfiguration" : {
-      "$ref" : "#/definitions/ConsumptionConfiguration"
-    },
-    "LicenseMetadata" : {
-      "type" : "array",
-      "uniqueItems" : true,
-      "items" : {
-        "$ref" : "#/definitions/Metadata"
-      }
-    },
-    "LicenseArn" : {
-      "description" : "Amazon Resource Name is a unique name for each resource.",
-      "$ref" : "#/definitions/Arn"
-    },
-    "Status" : {
-      "$ref" : "#/definitions/LicenseStatus"
-    },
-    "Version" : {
-      "description" : "The version of the license.",
-      "type" : "string"
-    },
-    "Tags" : {
-      "description" : "A list of tags to attach.",
-      "type" : "array",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "license-manager:CreateLicenseVersion",
+        "license-manager:GetLicense",
+        "license-manager:TagResource",
+        "license-manager:UntagResource",
+        "license-manager:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "LicenseName", "ProductName", "Issuer", "HomeRegion", "Validity", "ConsumptionConfiguration", "Entitlements", "Beneficiary", "ProductSKU" ],
-  "readOnlyProperties" : [ "/properties/LicenseArn", "/properties/Version" ],
-  "primaryIdentifier" : [ "/properties/LicenseArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "license-manager:CreateLicense", "license-manager:GetLicense", "license-manager:TagResource", "license-manager:ListTagsForResource", "kms:CreateGrant" ]
+  "primaryIdentifier": [
+    "/properties/LicenseArn"
+  ],
+  "properties": {
+    "Beneficiary": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "license-manager:GetLicense", "license-manager:ListTagsForResource" ]
+    "ConsumptionConfiguration": {
+      "$ref": "#/definitions/ConsumptionConfiguration"
     },
-    "update" : {
-      "permissions" : [ "license-manager:CreateLicenseVersion", "license-manager:GetLicense", "license-manager:TagResource", "license-manager:UntagResource", "license-manager:ListTagsForResource" ]
+    "Entitlements": {
+      "items": {
+        "$ref": "#/definitions/Entitlement"
+      },
+      "type": "array",
+      "uniqueItems": true
     },
-    "delete" : {
-      "permissions" : [ "license-manager:DeleteLicense", "license-manager:GetLicense", "license-manager:ListTagsForResource" ]
+    "HomeRegion": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "license-manager:ListLicenses" ]
+    "Issuer": {
+      "$ref": "#/definitions/IssuerData"
+    },
+    "LicenseArn": {
+      "$ref": "#/definitions/Arn"
+    },
+    "LicenseMetadata": {
+      "items": {
+        "$ref": "#/definitions/Metadata"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "LicenseName": {
+      "type": "string"
+    },
+    "ProductName": {
+      "type": "string"
+    },
+    "ProductSKU": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Status": {
+      "$ref": "#/definitions/LicenseStatus"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Validity": {
+      "$ref": "#/definitions/ValidityDateFormat"
+    },
+    "Version": {
+      "type": "string"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "license-manager:TagResource", "license-manager:UntagResource", "license-manager:ListTagsForResource" ]
-  }
+  "readOnlyProperties": [
+    "/properties/LicenseArn",
+    "/properties/Version"
+  ],
+  "required": [
+    "LicenseName",
+    "ProductName",
+    "Issuer",
+    "HomeRegion",
+    "Validity",
+    "ConsumptionConfiguration",
+    "Entitlements",
+    "Beneficiary",
+    "ProductSKU"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-licensemanager.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "license-manager:TagResource",
+      "license-manager:UntagResource",
+      "license-manager:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::LicenseManager::License"
 }

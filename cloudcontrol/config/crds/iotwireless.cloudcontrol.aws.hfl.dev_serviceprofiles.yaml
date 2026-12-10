@@ -62,7 +62,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: Name of service profile
                 maxLength: 256
                 type: string
                 x-kubernetes-validations:
@@ -70,8 +69,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A list of key-value pairs that contain metadata for the
-                  service profile.
                 items:
                   properties:
                     key:
@@ -110,7 +107,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Service profile Arn. Returned after successful create.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -164,7 +160,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: Service profile Id. Returned after successful create.
                 type: string
             type: object
         required:

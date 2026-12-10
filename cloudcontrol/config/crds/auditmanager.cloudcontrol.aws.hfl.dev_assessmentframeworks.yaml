@@ -49,24 +49,16 @@ spec:
           spec:
             properties:
               complianceType:
-                description: The compliance type that the framework supports, such
-                  as CIS or HIPAA.
                 maxLength: 100
                 minLength: 0
                 type: string
               controlSets:
-                description: The control sets that are associated with the framework.
                 items:
-                  description: A control set entity that represents a collection of
-                    controls in Audit Manager.
                   properties:
                     controls:
-                      description: The list of controls within the control set.
                       items:
-                        description: A reference to an existing control by ID.
                         properties:
                           id:
-                            description: The unique identifier of the control.
                             maxLength: 36
                             minLength: 36
                             type: string
@@ -76,7 +68,6 @@ spec:
                       minItems: 1
                       type: array
                     name:
-                      description: The name of the control set.
                       maxLength: 300
                       minLength: 1
                       type: string
@@ -87,27 +78,21 @@ spec:
                 minItems: 1
                 type: array
               description:
-                description: The description of the framework.
                 maxLength: 1000
                 minLength: 1
                 type: string
               name:
-                description: The name of the framework.
                 maxLength: 300
                 minLength: 1
                 type: string
               tags:
-                description: The tags associated with the framework.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -138,7 +123,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the framework.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -192,23 +176,16 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time when the framework was created.
                 type: string
               createdBy:
-                description: The user or role that created the framework.
                 type: string
               frameworkId:
-                description: The unique identifier for the framework.
                 type: string
               lastUpdatedAt:
-                description: The time when the framework was most recently updated.
                 type: string
               lastUpdatedBy:
-                description: The user or role that most recently updated the framework.
                 type: string
               type:
-                description: The framework type, such as a standard framework or a
-                  custom framework.
                 type: string
             type: object
         required:

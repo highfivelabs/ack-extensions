@@ -48,14 +48,11 @@ spec:
           spec:
             properties:
               cacheBehavior:
-                description: The default cache behavior for runs using this cache.
                 enum:
                 - CACHE_ON_FAILURE
                 - CACHE_ALWAYS
                 type: string
               cacheBucketOwnerId:
-                description: The AWS account ID of the expected owner of the S3 bucket
-                  for the run cache.
                 maxLength: 12
                 minLength: 12
                 type: string
@@ -64,33 +61,27 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               cacheS3Location:
-                description: The S3 location for storing the cached task outputs.
                 type: string
                 x-kubernetes-validations:
                 - message: 'cacheS3Location is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: A description of the run cache.
                 maxLength: 256
                 minLength: 1
                 type: string
               name:
-                description: A name for the run cache.
                 maxLength: 128
                 minLength: 1
                 type: string
               tags:
-                description: Tags for the run cache.
                 items:
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -124,7 +115,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The run cache ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -178,14 +168,10 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: Creation time of the run cache (an ISO 8601 formatted
-                  string).
                 type: string
               id:
-                description: The run cache ID.
                 type: string
               status:
-                description: The run cache status.
                 type: string
             type: object
         required:

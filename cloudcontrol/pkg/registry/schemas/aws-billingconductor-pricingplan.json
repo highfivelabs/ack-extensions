@@ -1,102 +1,138 @@
 {
-  "typeName" : "AWS::BillingConductor::PricingPlan",
-  "description" : "Pricing Plan enables you to customize your billing details consistent with the usage that accrues in each of your billing groups.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-billing-conductor.git",
-  "definitions" : {
-    "PricingRuleArn" : {
-      "description" : "Pricing Rule ARN",
-      "type" : "string",
-      "pattern" : "arn:aws(-cn)?:billingconductor::[0-9]{12}:pricingrule/[a-zA-Z0-9]{10}"
+  "additionalProperties": false,
+  "definitions": {
+    "PricingRuleArn": {
+      "pattern": "arn:aws(-cn)?:billingconductor::[0-9]{12}:pricingrule/[a-zA-Z0-9]{10}",
+      "type": "string"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Key", "Value" ]
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "description" : "Pricing Plan ARN",
-      "type" : "string",
-      "pattern" : "arn:aws(-cn)?:billingconductor::(aws|[0-9]{12}):pricingplan/(BasicPricingPlan|Passthrough|[a-zA-Z0-9]{10})"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "billingconductor:CreatePricingPlan",
+        "billingconductor:AssociatePricingRules",
+        "billingconductor:ListPricingPlans",
+        "billingconductor:TagResource",
+        "billingconductor:ListTagsForResource"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128,
-      "pattern" : "[a-zA-Z0-9_\\+=\\.\\-@]+"
+    "delete": {
+      "permissions": [
+        "billingconductor:ListPricingPlans",
+        "billingconductor:DeletePricingPlan",
+        "billingconductor:UntagResource"
+      ]
     },
-    "PricingRuleArns" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/PricingRuleArn"
-      }
+    "list": {
+      "permissions": [
+        "billingconductor:ListPricingPlans",
+        "billingconductor:ListPricingRulesAssociatedToPricingPlan",
+        "billingconductor:ListTagsForResource"
+      ]
     },
-    "Size" : {
-      "type" : "integer",
-      "description" : "Number of associated pricing rules"
+    "read": {
+      "permissions": [
+        "billingconductor:ListPricingPlans",
+        "billingconductor:ListPricingRulesAssociatedToPricingPlan",
+        "billingconductor:ListTagsForResource"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 1024
-    },
-    "CreationTime" : {
-      "description" : "Creation timestamp in UNIX epoch time format",
-      "type" : "integer"
-    },
-    "LastModifiedTime" : {
-      "description" : "Latest modified timestamp in UNIX epoch time format",
-      "type" : "integer"
-    },
-    "Tags" : {
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "billingconductor:ListPricingPlans",
+        "billingconductor:UpdatePricingPlan",
+        "billingconductor:ListPricingRulesAssociatedToPricingPlan",
+        "billingconductor:AssociatePricingRules",
+        "billingconductor:DisassociatePricingRules",
+        "billingconductor:TagResource",
+        "billingconductor:UntagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "billingconductor:ListTagsForResource", "billingconductor:TagResource", "billingconductor:UntagResource" ]
-  },
-  "required" : [ "Name" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Size", "/properties/CreationTime", "/properties/LastModifiedTime" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "billingconductor:CreatePricingPlan", "billingconductor:AssociatePricingRules", "billingconductor:ListPricingPlans", "billingconductor:TagResource", "billingconductor:ListTagsForResource" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "arn:aws(-cn)?:billingconductor::(aws|[0-9]{12}):pricingplan/(BasicPricingPlan|Passthrough|[a-zA-Z0-9]{10})",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "billingconductor:ListPricingPlans", "billingconductor:ListPricingRulesAssociatedToPricingPlan", "billingconductor:ListTagsForResource" ]
+    "CreationTime": {
+      "type": "integer"
     },
-    "list" : {
-      "permissions" : [ "billingconductor:ListPricingPlans", "billingconductor:ListPricingRulesAssociatedToPricingPlan", "billingconductor:ListTagsForResource" ]
+    "Description": {
+      "maxLength": 1024,
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "billingconductor:ListPricingPlans", "billingconductor:UpdatePricingPlan", "billingconductor:ListPricingRulesAssociatedToPricingPlan", "billingconductor:AssociatePricingRules", "billingconductor:DisassociatePricingRules", "billingconductor:TagResource", "billingconductor:UntagResource" ]
+    "LastModifiedTime": {
+      "type": "integer"
     },
-    "delete" : {
-      "permissions" : [ "billingconductor:ListPricingPlans", "billingconductor:DeletePricingPlan", "billingconductor:UntagResource" ]
+    "Name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "[a-zA-Z0-9_\\+=\\.\\-@]+",
+      "type": "string"
+    },
+    "PricingRuleArns": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/PricingRuleArn"
+      },
+      "type": "array"
+    },
+    "Size": {
+      "type": "integer"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Size",
+    "/properties/CreationTime",
+    "/properties/LastModifiedTime"
+  ],
+  "required": [
+    "Name"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-billing-conductor.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "billingconductor:ListTagsForResource",
+      "billingconductor:TagResource",
+      "billingconductor:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::BillingConductor::PricingPlan"
 }

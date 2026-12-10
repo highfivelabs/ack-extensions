@@ -60,19 +60,13 @@ spec:
                 minLength: 1
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'Tag key (1-128 chars). No ''aws:'' prefix. Allows:
-                        [A-Za-z0-9 _.:/=+-]'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'Tag value (1-256 chars). No ''aws:'' prefix. Allows:
-                        [A-Za-z0-9 _.:/=+-]'
                       maxLength: 256
                       minLength: 1
                       type: string

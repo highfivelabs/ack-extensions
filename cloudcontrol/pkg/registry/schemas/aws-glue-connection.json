@@ -1,275 +1,278 @@
 {
-  "typeName" : "AWS::Glue::Connection",
-  "description" : "Resource Type definition for AWS::Glue::Connection",
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "glue:GetTags", "glue:TagResource", "glue:UntagResource" ]
-  },
-  "properties" : {
-    "ConnectionInput" : {
-      "$ref" : "#/definitions/ConnectionInput",
-      "description" : "The connection properties used for this connection."
-    },
-    "CatalogId" : {
-      "type" : "string",
-      "description" : "The ID of the data catalog to create the catalog object in. Currently, this should be the AWS account ID."
-    },
-    "Tags" : {
-      "type" : "object",
-      "description" : "The collection of tags. Each tag element is associated with a given resource."
-    },
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the connection."
-    }
-  },
-  "definitions" : {
-    "AuthorizationCodeProperties" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "description" : "A structure containing the authorization code used in the authentication configuration.",
-      "properties" : {
-        "AuthorizationCode" : {
-          "type" : "string",
-          "description" : "The authorization code used in the authentication configuration."
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/CatalogId",
+    "/properties/ConnectionInput/Name"
+  ],
+  "definitions": {
+    "AuthenticationConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AuthenticationType": {
+          "type": "string"
         },
-        "RedirectUri" : {
-          "type" : "string",
-          "description" : "The redirect URI where the user gets redirected to by authorization server when issuing an authorization code."
-        }
-      }
-    },
-    "AuthenticationConfiguration" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "AuthenticationType" : {
-          "type" : "string",
-          "description" : "A structure containing the authentication configuration in the CreateConnection request."
+        "BasicAuthenticationCredentials": {
+          "$ref": "#/definitions/BasicAuthenticationCredentials"
         },
-        "BasicAuthenticationCredentials" : {
-          "$ref" : "#/definitions/BasicAuthenticationCredentials",
-          "description" : "For supplying basic auth credentials when not providing a SecretArn value"
+        "CustomAuthenticationCredentials": {
+          "type": "object"
         },
-        "CustomAuthenticationCredentials" : {
-          "type" : "object",
-          "description" : "A structure containing the authentication credentials in the CreateConnection request."
+        "KmsKeyArn": {
+          "type": "string"
         },
-        "KmsKeyArn" : {
-          "type" : "string",
-          "description" : "The Amazon Resource Name (ARN) of the KMS key used in the authentication configuration."
+        "OAuth2Properties": {
+          "$ref": "#/definitions/OAuth2Properties"
         },
-        "OAuth2Properties" : {
-          "$ref" : "#/definitions/OAuth2Properties",
-          "description" : "A structure containing properties for OAuth2 in the CreateConnection request."
-        },
-        "SecretArn" : {
-          "type" : "string",
-          "description" : "The secret manager ARN to store credentials in the CreateConnection request."
+        "SecretArn": {
+          "type": "string"
         }
       },
-      "required" : [ "AuthenticationType" ]
+      "required": [
+        "AuthenticationType"
+      ],
+      "type": "object"
     },
-    "BasicAuthenticationCredentials" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "description" : "A structure containing the authentication credentials in the CreateConnection request.",
-      "properties" : {
-        "Password" : {
-          "type" : "string",
-          "description" : "The password used in the authentication configuration."
+    "AuthorizationCodeProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "AuthorizationCode": {
+          "type": "string"
         },
-        "Username" : {
-          "type" : "string",
-          "description" : "The username used in the authentication configuration."
-        }
-      }
-    },
-    "ConnectionInput" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "AthenaProperties" : {
-          "type" : "object",
-          "description" : "Connection properties specific to the Athena compute environment."
-        },
-        "AuthenticationConfiguration" : {
-          "$ref" : "#/definitions/AuthenticationConfiguration",
-          "description" : "The authentication configuration used to connect to the connection."
-        },
-        "ConnectionProperties" : {
-          "type" : "object",
-          "description" : "A map of key-value pairs used as parameters for this connection."
-        },
-        "ConnectionType" : {
-          "type" : "string",
-          "description" : "The type of the connection that needs to be created."
-        },
-        "Description" : {
-          "type" : "string",
-          "description" : "A description of the connection."
-        },
-        "MatchCriteria" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          },
-          "description" : "A list of criteria that can be used in selecting this connection."
-        },
-        "Name" : {
-          "type" : "string",
-          "description" : "The name of the connection."
-        },
-        "PhysicalConnectionRequirements" : {
-          "$ref" : "#/definitions/PhysicalConnectionRequirements",
-          "description" : "The physical connection requirements."
-        },
-        "PythonProperties" : {
-          "type" : "object",
-          "description" : "Connection properties specific to the Python compute environment."
-        },
-        "SparkProperties" : {
-          "type" : "object",
-          "description" : "Connection properties specific to the Spark compute environment."
-        },
-        "ValidateCredentials" : {
-          "type" : "boolean",
-          "description" : "A flag to validate the credentials during create connection. Default is true."
-        },
-        "ValidateForComputeEnvironments" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
-          }
+        "RedirectUri": {
+          "type": "string"
         }
       },
-      "required" : [ "ConnectionType" ]
+      "type": "object"
     },
-    "OAuth2ClientApplication" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "description" : "The OAuth2 client app used for the connection.",
-      "properties" : {
-        "AWSManagedClientApplicationReference" : {
-          "type" : "string",
-          "description" : "The reference to the SaaS-side client app that is AWS managed."
+    "BasicAuthenticationCredentials": {
+      "additionalProperties": false,
+      "properties": {
+        "Password": {
+          "type": "string"
         },
-        "UserManagedClientApplicationClientId" : {
-          "type" : "string",
-          "description" : "The client application clientID if the ClientAppType is USER_MANAGED."
+        "Username": {
+          "type": "string"
         }
-      }
+      },
+      "type": "object"
     },
-    "OAuth2Credentials" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "description" : "A structure containing the OAuth2 credentials used in the authentication configuration.",
-      "properties" : {
-        "AccessToken" : {
-          "type" : "string",
-          "description" : "The access token used in the authentication configuration."
+    "ConnectionInput": {
+      "additionalProperties": false,
+      "properties": {
+        "AthenaProperties": {
+          "type": "object"
         },
-        "JwtToken" : {
-          "type" : "string",
-          "description" : "The JSON Web Token (JWT) used when the authentication type is OAuth2."
+        "AuthenticationConfiguration": {
+          "$ref": "#/definitions/AuthenticationConfiguration"
         },
-        "RefreshToken" : {
-          "type" : "string",
-          "description" : "The refresh token used when the authentication type is OAuth2."
+        "ConnectionProperties": {
+          "type": "object"
         },
-        "UserManagedClientApplicationClientSecret" : {
-          "type" : "string",
-          "description" : "The client application client secret if the client application is user managed."
-        }
-      }
-    },
-    "OAuth2Properties" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "description" : "A structure containing the authentication credentials in the CreateConnection request.",
-      "properties" : {
-        "AuthorizationCodeProperties" : {
-          "$ref" : "#/definitions/AuthorizationCodeProperties",
-          "description" : "The set of properties required for the the OAuth2 AUTHORIZATION_CODE grant type workflow."
+        "ConnectionType": {
+          "type": "string"
         },
-        "OAuth2ClientApplication" : {
-          "$ref" : "#/definitions/OAuth2ClientApplication",
-          "description" : "The OAuth2 client app used for the connection."
+        "Description": {
+          "type": "string"
         },
-        "OAuth2Credentials" : {
-          "$ref" : "#/definitions/OAuth2Credentials",
-          "description" : "A structure containing the OAuth2 credentials used in the authentication configuration."
-        },
-        "OAuth2GrantType" : {
-          "type" : "string",
-          "description" : "The grant type used in the authentication configuration."
-        },
-        "TokenUrl" : {
-          "type" : "string",
-          "description" : "The URL used in the authentication configuration."
-        },
-        "TokenUrlParametersMap" : {
-          "type" : "object",
-          "description" : "A map of key-value pairs used in the authentication configuration."
-        }
-      }
-    },
-    "PhysicalConnectionRequirements" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "AvailabilityZone" : {
-          "type" : "string",
-          "description" : "The availability zone where the connection is located."
-        },
-        "SecurityGroupIdList" : {
-          "type" : "array",
-          "uniqueItems" : false,
-          "items" : {
-            "type" : "string"
+        "MatchCriteria": {
+          "items": {
+            "type": "string"
           },
-          "description" : "The security group ID list used by the connection."
+          "type": "array"
         },
-        "SubnetId" : {
-          "type" : "string",
-          "description" : "The subnet ID used by the connection."
+        "Name": {
+          "type": "string"
+        },
+        "PhysicalConnectionRequirements": {
+          "$ref": "#/definitions/PhysicalConnectionRequirements"
+        },
+        "PythonProperties": {
+          "type": "object"
+        },
+        "SparkProperties": {
+          "type": "object"
+        },
+        "ValidateCredentials": {
+          "type": "boolean"
+        },
+        "ValidateForComputeEnvironments": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
-      }
+      },
+      "required": [
+        "ConnectionType"
+      ],
+      "type": "object"
+    },
+    "OAuth2ClientApplication": {
+      "additionalProperties": false,
+      "properties": {
+        "AWSManagedClientApplicationReference": {
+          "type": "string"
+        },
+        "UserManagedClientApplicationClientId": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "OAuth2Credentials": {
+      "additionalProperties": false,
+      "properties": {
+        "AccessToken": {
+          "type": "string"
+        },
+        "JwtToken": {
+          "type": "string"
+        },
+        "RefreshToken": {
+          "type": "string"
+        },
+        "UserManagedClientApplicationClientSecret": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "OAuth2Properties": {
+      "additionalProperties": false,
+      "properties": {
+        "AuthorizationCodeProperties": {
+          "$ref": "#/definitions/AuthorizationCodeProperties"
+        },
+        "OAuth2ClientApplication": {
+          "$ref": "#/definitions/OAuth2ClientApplication"
+        },
+        "OAuth2Credentials": {
+          "$ref": "#/definitions/OAuth2Credentials"
+        },
+        "OAuth2GrantType": {
+          "type": "string"
+        },
+        "TokenUrl": {
+          "type": "string"
+        },
+        "TokenUrlParametersMap": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "PhysicalConnectionRequirements": {
+      "additionalProperties": false,
+      "properties": {
+        "AvailabilityZone": {
+          "type": "string"
+        },
+        "SecurityGroupIdList": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "SubnetId": {
+          "type": "string"
+        }
+      },
+      "type": "object"
     }
   },
-  "required" : [ "ConnectionInput", "CatalogId" ],
-  "createOnlyProperties" : [ "/properties/CatalogId", "/properties/ConnectionInput/Name" ],
-  "readOnlyProperties" : [ "/properties/Name" ],
-  "writeOnlyProperties" : [ "/properties/ConnectionInput/AuthenticationConfiguration", "/properties/ConnectionInput/AuthenticationConfiguration/AuthenticationType", "/properties/ConnectionInput/AuthenticationConfiguration/BasicAuthenticationCredentials", "/properties/ConnectionInput/AuthenticationConfiguration/CustomAuthenticationCredentials", "/properties/ConnectionInput/AuthenticationConfiguration/KmsKeyArn", "/properties/ConnectionInput/AuthenticationConfiguration/OAuth2Properties/AuthorizationCodeProperties", "/properties/ConnectionInput/AuthenticationConfiguration/OAuth2Properties/OAuth2Credentials", "/properties/ConnectionInput/ValidateCredentials", "/properties/ConnectionInput/ValidateForComputeEnvironments" ],
-  "primaryIdentifier" : [ "/properties/CatalogId", "/properties/Name" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "glue:GetConnection", "glue:CreateConnection", "glue:TagResource", "glue:GetTags" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "glue:GetConnection",
+        "glue:CreateConnection",
+        "glue:TagResource",
+        "glue:GetTags"
+      ]
     },
-    "read" : {
-      "permissions" : [ "glue:GetConnection", "glue:GetTags" ]
+    "delete": {
+      "permissions": [
+        "glue:DeleteConnection"
+      ]
     },
-    "update" : {
-      "permissions" : [ "glue:GetConnection", "glue:UpdateConnection", "glue:GetTags", "glue:TagResource", "glue:UntagResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "glue:DeleteConnection" ]
-    },
-    "list" : {
-      "permissions" : [ "glue:GetConnections" ],
-      "handlerSchema" : {
-        "properties" : {
-          "CatalogId" : {
-            "type" : "string"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "CatalogId": {
+            "type": "string"
           }
         },
-        "required" : [ "CatalogId" ]
-      }
+        "required": [
+          "CatalogId"
+        ]
+      },
+      "permissions": [
+        "glue:GetConnections"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "glue:GetConnection",
+        "glue:GetTags"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "glue:GetConnection",
+        "glue:UpdateConnection",
+        "glue:GetTags",
+        "glue:TagResource",
+        "glue:UntagResource"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/CatalogId",
+    "/properties/Name"
+  ],
+  "properties": {
+    "CatalogId": {
+      "type": "string"
+    },
+    "ConnectionInput": {
+      "$ref": "#/definitions/ConnectionInput"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "Tags": {
+      "type": "object"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Name"
+  ],
+  "required": [
+    "ConnectionInput",
+    "CatalogId"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "glue:GetTags",
+      "glue:TagResource",
+      "glue:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Glue::Connection",
+  "writeOnlyProperties": [
+    "/properties/ConnectionInput/AuthenticationConfiguration",
+    "/properties/ConnectionInput/AuthenticationConfiguration/AuthenticationType",
+    "/properties/ConnectionInput/AuthenticationConfiguration/BasicAuthenticationCredentials",
+    "/properties/ConnectionInput/AuthenticationConfiguration/CustomAuthenticationCredentials",
+    "/properties/ConnectionInput/AuthenticationConfiguration/KmsKeyArn",
+    "/properties/ConnectionInput/AuthenticationConfiguration/OAuth2Properties/AuthorizationCodeProperties",
+    "/properties/ConnectionInput/AuthenticationConfiguration/OAuth2Properties/OAuth2Credentials",
+    "/properties/ConnectionInput/ValidateCredentials",
+    "/properties/ConnectionInput/ValidateForComputeEnvironments"
+  ]
 }

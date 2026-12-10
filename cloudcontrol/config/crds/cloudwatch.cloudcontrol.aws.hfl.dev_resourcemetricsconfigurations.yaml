@@ -49,15 +49,9 @@ spec:
           spec:
             properties:
               metricSelections:
-                description: The metric selections that define which metrics are enabled
-                  for detailed monitoring on the resource.
                 items:
-                  description: Defines which metrics are enabled for detailed monitoring
-                    on the resource.
                   properties:
                     includeMetrics:
-                      description: The list of metric names to include in detailed
-                        monitoring for the resource.
                       items:
                         maxLength: 255
                         minLength: 1
@@ -72,8 +66,6 @@ spec:
                 minItems: 1
                 type: array
               resourceArn:
-                description: The Amazon Resource Name (ARN) of the resource for which
-                  the detailed monitoring metrics configuration is managed.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -156,12 +148,8 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time at which the resource metrics configuration
-                  was created.
                 type: string
               updatedAt:
-                description: The time at which the resource metrics configuration
-                  was last updated.
                 type: string
             type: object
         required:

@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               dataSetId:
-                description: The identifier of the analytics data set.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -58,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               instanceId:
-                description: The identifier of the Amazon Connect instance
                 maxLength: 100
                 minLength: 1
                 type: string
@@ -67,7 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               targetAccountId:
-                description: The identifier of the target account
                 maxLength: 12
                 minLength: 12
                 type: string
@@ -157,11 +154,8 @@ spec:
                   type: object
                 type: array
               resourceShareArn:
-                description: The Amazon Resource Name (ARN) of the AWS Resource Access
-                  Manager share
                 type: string
               resourceShareId:
-                description: The AWS Resource Access Manager share ID
                 type: string
             type: object
         required:

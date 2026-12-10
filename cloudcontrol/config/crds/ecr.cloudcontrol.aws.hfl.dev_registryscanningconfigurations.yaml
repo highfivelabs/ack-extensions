@@ -47,27 +47,14 @@ spec:
           spec:
             properties:
               rules:
-                description: The scanning rules associated with the registry. A registry
-                  scanning configuration may contain a maximum of 2 rules.
                 items:
-                  description: The scanning rules associated with the registry.
                   properties:
                     repositoryFilters:
-                      description: The details of a scanning repository filter. For
-                        more information on how to use filters, see [Using filters](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html#image-scanning-filters)
-                        in the *Amazon Elastic Container Registry User Guide*.
                       items:
-                        description: The filter settings used with image replication.
-                          Specifying a repository filter to a replication rule provides
-                          a method for controlling which repositories in a private
-                          registry are replicated. If no filters are added, the contents
-                          of all repositories are replicated.
                         properties:
                           filter:
-                            description: The filter to use when scanning.
                             type: string
                           filterType:
-                            description: The type associated with the filter.
                             enum:
                             - WILDCARD
                             type: string
@@ -79,7 +66,6 @@ spec:
                       minItems: 0
                       type: array
                     scanFrequency:
-                      description: The frequency that scans are performed.
                       enum:
                       - SCAN_ON_PUSH
                       - CONTINUOUS_SCAN
@@ -92,7 +78,6 @@ spec:
                 minItems: 0
                 type: array
               scanType:
-                description: The type of scanning configured for the registry.
                 enum:
                 - BASIC
                 - ENHANCED
@@ -169,7 +154,6 @@ spec:
                   type: object
                 type: array
               registryId:
-                description: The registry id.
                 type: string
             type: object
         required:

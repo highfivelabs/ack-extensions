@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               mrapName:
-                description: The name of the Multi Region Access Point to apply policy
                 maxLength: 50
                 minLength: 3
                 type: string
@@ -58,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               policy:
-                description: Policy document to apply to a Multi Region Access Point
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
             required:
@@ -137,11 +135,8 @@ spec:
                   type: object
                 type: array
               policyStatus:
-                description: The Policy Status associated with this Multi Region Access
-                  Point
                 properties:
                   isPublic:
-                    description: Specifies whether the policy is public or not.
                     type: string
                 type: object
             type: object

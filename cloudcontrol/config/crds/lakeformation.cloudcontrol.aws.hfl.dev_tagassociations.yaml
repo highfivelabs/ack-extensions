@@ -227,12 +227,8 @@ spec:
                   type: object
                 type: array
               resourceIdentifier:
-                description: Unique string identifying the resource. Used as primary
-                  identifier, which ideally should be a string
                 type: string
               tagsIdentifier:
-                description: Unique string identifying the resource's tags. Used as
-                  primary identifier, which ideally should be a string
                 type: string
             type: object
         required:

@@ -49,26 +49,21 @@ spec:
           spec:
             properties:
               associateWirelessDevice:
-                description: Wireless device to associate. Only for update request.
                 maxLength: 256
                 type: string
               description:
-                description: Multicast group description
                 maxLength: 2048
                 type: string
               disassociateWirelessDevice:
-                description: Wireless device to disassociate. Only for update request.
                 maxLength: 256
                 type: string
               loRaWAN:
                 properties:
                   dlClass:
-                    description: Multicast group LoRaWAN DL Class
                     maxLength: 64
                     minLength: 1
                     type: string
                   rfRegion:
-                    description: Multicast group LoRaWAN RF region
                     maxLength: 64
                     minLength: 1
                     type: string
@@ -77,12 +72,9 @@ spec:
                 - rfRegion
                 type: object
               name:
-                description: Name of Multicast group
                 maxLength: 256
                 type: string
               tags:
-                description: A list of key-value pairs that contain metadata for the
-                  Multicast group.
                 items:
                   properties:
                     key:
@@ -116,7 +108,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Multicast group arn. Returned after successful create.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -170,10 +161,8 @@ spec:
                   type: object
                 type: array
               id:
-                description: Multicast group id. Returned after successful create.
                 type: string
               status:
-                description: Multicast group status. Returned after successful read.
                 type: string
             type: object
         required:

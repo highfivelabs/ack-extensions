@@ -1,181 +1,235 @@
 {
-  "typeName" : "AWS::EC2::IPAMPrefixListResolver",
-  "description" : "Resource Type definition for AWS::EC2::IPAMPrefixListResolver",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ipam.git",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/IpamId",
+    "/properties/AddressFamily"
+  ],
+  "definitions": {
+    "IpamPrefixListResolverRule": {
+      "additionalProperties": false,
+      "properties": {
+        "Conditions": {
+          "items": {
+            "$ref": "#/definitions/IpamPrefixListResolverRuleCondition"
+          },
+          "type": "array"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "IpamScopeId": {
+          "type": "string"
+        },
+        "ResourceType": {
+          "enum": [
+            "vpc",
+            "subnet",
+            "eip",
+            "public-ipv4-pool"
+          ],
+          "type": "string"
+        },
+        "RuleType": {
+          "enum": [
+            "static-cidr",
+            "ipam-resource-cidr",
+            "ipam-pool-cidr"
+          ],
+          "type": "string"
+        },
+        "StaticCidr": {
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "RuleType"
+      ],
+      "type": "object"
     },
-    "IpamPrefixListResolverRuleCondition" : {
-      "description" : "Two of the rule types allow you to add conditions to the rules. (1) For IPAM Pool CIDR rules, you can specify an ipamPoolId; if not specified, the rule will apply to all IPAM Pool CIDRs in the scope.  (2) For IPAM Resource CIDR rules, you can specify resourceId, resourceOwner, resourceRegion, cidr, or resourceTag.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Operation" : {
-          "description" : "Equals, Not equals, or Subnet Of.  The subnet-of operation only applies to cidr conditions.",
-          "type" : "string",
-          "enum" : [ "equals", "not-equals", "subnet-of" ]
+    "IpamPrefixListResolverRuleCondition": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "Operation",
+            "IpamPoolId"
+          ]
         },
-        "IpamPoolId" : {
-          "description" : "Condition for the IPAM Pool CIDR rule type.  If not chosen, the resolver applies to all IPAM Pool CIDRs in the scope.",
-          "type" : "string"
+        {
+          "required": [
+            "Operation",
+            "ResourceId"
+          ]
         },
-        "ResourceId" : {
-          "description" : "Condition for the IPAM Resource CIDR rule type.  The unique ID of a resource (like vpc-1234567890abcdef0).",
-          "type" : "string"
+        {
+          "required": [
+            "Operation",
+            "ResourceOwner"
+          ]
         },
-        "ResourceOwner" : {
-          "description" : "Condition for the IPAM Resource CIDR rule type.  Resource owner (like 111122223333).",
-          "type" : "string"
+        {
+          "required": [
+            "Operation",
+            "ResourceRegion"
+          ]
         },
-        "ResourceRegion" : {
-          "description" : "Condition for the IPAM Resource CIDR rule type.  Resource region (like us-east-1).",
-          "type" : "string"
+        {
+          "required": [
+            "Operation",
+            "Cidr"
+          ]
         },
-        "Cidr" : {
-          "description" : "Condition for the IPAM Resource CIDR rule type.  CIDR (like 10.24.34.0/23).",
-          "type" : "string"
+        {
+          "required": [
+            "Operation",
+            "ResourceTag"
+          ]
+        }
+      ],
+      "properties": {
+        "Cidr": {
+          "type": "string"
         },
-        "ResourceTag" : {
-          "description" : "Condition for the IPAM Resource CIDR rule type.  Resource Tag (like dev-vpc-1).",
-          "$ref" : "#/definitions/Tag"
+        "IpamPoolId": {
+          "type": "string"
+        },
+        "Operation": {
+          "enum": [
+            "equals",
+            "not-equals",
+            "subnet-of"
+          ],
+          "type": "string"
+        },
+        "ResourceId": {
+          "type": "string"
+        },
+        "ResourceOwner": {
+          "type": "string"
+        },
+        "ResourceRegion": {
+          "type": "string"
+        },
+        "ResourceTag": {
+          "$ref": "#/definitions/Tag"
         }
       },
-      "oneOf" : [ {
-        "required" : [ "Operation", "IpamPoolId" ]
-      }, {
-        "required" : [ "Operation", "ResourceId" ]
-      }, {
-        "required" : [ "Operation", "ResourceOwner" ]
-      }, {
-        "required" : [ "Operation", "ResourceRegion" ]
-      }, {
-        "required" : [ "Operation", "Cidr" ]
-      }, {
-        "required" : [ "Operation", "ResourceTag" ]
-      } ]
+      "type": "object"
     },
-    "IpamPrefixListResolverRule" : {
-      "description" : "CIDR selection rules define the business logic for selecting CIDRs from IPAM.  If a CIDR matches any of the rules, it will be included. If a rule has multiple conditions, the CIDR has to match every condition of that rule. You can create a prefix list resolver without rules, but you'll need to add at least one rule before it can actually automate your prefix list updates.",
-      "type" : "object",
-      "properties" : {
-        "RuleType" : {
-          "description" : "There are three rule types: (1) Static CIDR: A fixed list of CIDRs that don't change (like a manual list replicated across Regions). (2) IPAM pool CIDR: CIDRs from specific IPAM pools (like all CIDRs from your IPAM production pool).  (3) IPAM resource CIDR: CIDRs for AWS resources like VPCs, subnets, and EIPs within a specific IPAM scope.",
-          "type" : "string",
-          "enum" : [ "static-cidr", "ipam-resource-cidr", "ipam-pool-cidr" ]
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "StaticCidr" : {
-          "description" : "A fixed CIDR that doesn't change",
-          "type" : "string"
-        },
-        "IpamScopeId" : {
-          "description" : "This rule will only match resources that are in this IPAM Scope.",
-          "type" : "string"
-        },
-        "ResourceType" : {
-          "description" : "The resourceType property only applies to ipam-resource-cidr rules; this property specifies what type of resources this rule will apply to, such as VPCs or Subnets.",
-          "type" : "string",
-          "enum" : [ "vpc", "subnet", "eip", "public-ipv4-pool" ]
-        },
-        "Conditions" : {
-          "description" : "Two of the rule types allow you to add conditions to the rules. (1) For IPAM Pool CIDR rules, you can specify an ipamPoolId; if not specified, the rule will apply to all IPAM Pool CIDRs in the scope.  (2) For IPAM Resource CIDR rules, you can specify resourceId, resourceOwner, resourceRegion, cidr, or resourceTag.",
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/IpamPrefixListResolverRuleCondition"
-          }
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "RuleType" ]
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "IpamId" : {
-      "description" : "The Id of the IPAM this Prefix List Resolver is a part of.",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ec2:CreateIpamPrefixListResolver",
+        "ec2:DescribeIpamPrefixListResolvers",
+        "ec2:GetIpamPrefixListResolverRules",
+        "ec2:CreateTags"
+      ]
     },
-    "IpamArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the IPAM this Prefix List Resolver is a part of.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "ec2:DeleteIpamPrefixListResolver",
+        "ec2:DescribeIpamPrefixListResolvers",
+        "ec2:DeleteTags"
+      ]
     },
-    "IpamPrefixListResolverId" : {
-      "description" : "Id of the IPAM Prefix List Resolver.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "ec2:DescribeIpamPrefixListResolvers"
+      ]
     },
-    "IpamPrefixListResolverArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the IPAM Prefix List Resolver",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "ec2:DescribeIpamPrefixListResolvers",
+        "ec2:GetIpamPrefixListResolverRules"
+      ]
     },
-    "AddressFamily" : {
-      "description" : "The address family of the address space in this Prefix List Resolver. Either IPv4 or IPv6.",
-      "type" : "string"
-    },
-    "Description" : {
-      "type" : "string"
-    },
-    "Rules" : {
-      "description" : "Rules define the business logic for selecting CIDRs from IPAM.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/IpamPrefixListResolverRule"
-      }
-    },
-    "Tags" : {
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "ec2:ModifyIpamPrefixListResolver",
+        "ec2:DescribeIpamPrefixListResolvers",
+        "ec2:GetIpamPrefixListResolverRules",
+        "ec2:CreateTags",
+        "ec2:DeleteTags"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "AddressFamily" ],
-  "primaryIdentifier" : [ "/properties/IpamPrefixListResolverId" ],
-  "readOnlyProperties" : [ "/properties/IpamArn", "/properties/IpamPrefixListResolverId", "/properties/IpamPrefixListResolverArn" ],
-  "createOnlyProperties" : [ "/properties/IpamId", "/properties/AddressFamily" ],
-  "writeOnlyProperties" : [ "/properties/IpamId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ec2:CreateIpamPrefixListResolver", "ec2:DescribeIpamPrefixListResolvers", "ec2:GetIpamPrefixListResolverRules", "ec2:CreateTags" ]
+  "primaryIdentifier": [
+    "/properties/IpamPrefixListResolverId"
+  ],
+  "properties": {
+    "AddressFamily": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "ec2:DescribeIpamPrefixListResolvers", "ec2:GetIpamPrefixListResolverRules" ]
+    "Description": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "ec2:ModifyIpamPrefixListResolver", "ec2:DescribeIpamPrefixListResolvers", "ec2:GetIpamPrefixListResolverRules", "ec2:CreateTags", "ec2:DeleteTags" ]
+    "IpamArn": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "ec2:DeleteIpamPrefixListResolver", "ec2:DescribeIpamPrefixListResolvers", "ec2:DeleteTags" ]
+    "IpamId": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "ec2:DescribeIpamPrefixListResolvers" ]
+    "IpamPrefixListResolverArn": {
+      "type": "string"
+    },
+    "IpamPrefixListResolverId": {
+      "type": "string"
+    },
+    "Rules": {
+      "items": {
+        "$ref": "#/definitions/IpamPrefixListResolverRule"
+      },
+      "type": "array"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ec2:DeleteTags", "ec2:CreateTags" ]
-  }
+  "readOnlyProperties": [
+    "/properties/IpamArn",
+    "/properties/IpamPrefixListResolverId",
+    "/properties/IpamPrefixListResolverArn"
+  ],
+  "required": [
+    "AddressFamily"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ipam.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ec2:DeleteTags",
+      "ec2:CreateTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::EC2::IPAMPrefixListResolver",
+  "writeOnlyProperties": [
+    "/properties/IpamId"
+  ]
 }

@@ -48,20 +48,15 @@ spec:
           spec:
             properties:
               artifactStoreUri:
-                description: The S3 URI for a general purpose bucket to use as the
-                  MLflow App artifact store.
                 maxLength: 1024
                 minLength: 0
                 type: string
               modelRegistrationMode:
-                description: Whether to enable or disable automatic registration of
-                  new MLflow models to the SageMaker Model Registry.
                 enum:
                 - AutoModelRegistrationEnabled
                 - AutoModelRegistrationDisabled
                 type: string
               name:
-                description: The name of the MLflow App.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -70,9 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: The Amazon Resource Name (ARN) for an IAM role in your
-                  account that the MLflow App uses to access the artifact store in
-                  Amazon S3.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -81,7 +73,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Tags to associate with the MLflow App.
                 items:
                   properties:
                     key:
@@ -100,9 +91,6 @@ spec:
                 minItems: 0
                 type: array
               weeklyMaintenanceWindowStart:
-                description: 'The day and time of the week in Coordinated Universal
-                  Time (UTC) 24-hour standard time that weekly maintenance updates
-                  are scheduled. For example: Tue:03:30.'
                 maxLength: 9
                 minLength: 0
                 type: string
@@ -135,7 +123,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the MLflow App.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -189,19 +176,14 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The date and time that the MLflow App was created.
                 type: string
               lastModifiedTime:
-                description: The date and time that the MLflow App was last modified.
                 type: string
               mlflowAppId:
-                description: The server-generated identifier of the MLflow App.
                 type: string
               mlflowVersion:
-                description: The MLflow version used by the MLflow App.
                 type: string
               status:
-                description: The status of the MLflow App.
                 type: string
             type: object
         required:

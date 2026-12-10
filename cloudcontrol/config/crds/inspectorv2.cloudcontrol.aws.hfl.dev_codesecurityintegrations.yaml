@@ -69,7 +69,6 @@ spec:
                     made'
                   rule: self == oldSelf
               name:
-                description: Code Security Integration name
                 maxLength: 60
                 minLength: 1
                 type: string
@@ -130,10 +129,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: Code Security Integration ARN
                 type: string
               authorizationUrl:
-                description: Authorization URL for OAuth flow
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -187,15 +184,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: Creation timestamp
                 type: string
               lastUpdatedAt:
-                description: Last update timestamp
                 type: string
               status:
                 type: string
               statusReason:
-                description: Reason for the current status
                 type: string
             type: object
         required:

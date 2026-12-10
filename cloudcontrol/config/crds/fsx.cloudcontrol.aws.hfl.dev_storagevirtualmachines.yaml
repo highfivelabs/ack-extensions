@@ -49,74 +49,42 @@ spec:
           spec:
             properties:
               activeDirectoryConfiguration:
-                description: Describes the self-managed Microsoft Active Directory
-                  to which you want to join the SVM.
                 properties:
                   netBiosName:
-                    description: 'The NetBIOS name of the Active Directory computer
-                      object that will be created for your SVM. Minimum values: 1.
-                      Maximum values: 15. Pattern: `^[^\u0000\u0085\u2028\u2029\r\n]{1,255}$`'
                     type: string
                   selfManagedActiveDirectoryConfiguration:
                     properties:
                       dnsIps:
-                        description: 'A list of IP addresses of DNS servers or domain
-                          controllers in the self-managed AD directory. Minimum: 1.
-                          Maximum: 3.'
                         items:
                           type: string
                         type: array
                       domainJoinServiceAccountSecret:
-                        description: 'The Amazon Resource Name (ARN) of the AWS Secrets
-                          Manager secret containing the self-managed Active Directory
-                          domain join service account credentials. Minimum: 64. Maximum:
-                          1024.'
                         type: string
                       domainName:
-                        description: 'The fully qualified domain name of the self-managed
-                          AD directory, such as corp.example.com. Minimum: 1. Maximum:
-                          255. Pattern: `^[^\u0000\u0085\u2028\u2029\r\n]{1,255}$`'
                         type: string
                       fileSystemAdministratorsGroup:
-                        description: 'The name of the domain group whose members are
-                          granted administrative privileges for the file system. Minimum:
-                          1. Maximum: 256. Pattern: `^[^\u0000\u0085\u2028\u2029\r\n]{1,256}$`'
                         type: string
                       organizationalUnitDistinguishedName:
-                        description: 'The fully qualified distinguished name of the
-                          organizational unit within your self-managed AD directory.
-                          Minimum: 1. Maximum: 2000. Pattern: `^[^\u0000\u0085\u2028\u2029\r\n]{1,2000}$`'
                         type: string
                       password:
-                        description: 'The password for the service account on your
-                          self-managed AD domain that Amazon FSx will use to join
-                          to your AD domain. Minimum: 1. Maximum: 256. Pattern: `^.{1,256}$`'
                         type: string
                       userName:
-                        description: 'The user name for the service account on your
-                          self-managed AD domain that Amazon FSx will use to join
-                          to your AD domain. Minimum: 1. Maximum: 256. Pattern: `^[^\u0000\u0085\u2028\u2029\r\n]{1,256}$`'
                         type: string
                     type: object
                 type: object
               fileSystemId:
-                description: Specifies the FSx for ONTAP file system on which to create
-                  the SVM.
                 type: string
                 x-kubernetes-validations:
                 - message: 'fileSystemId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: 'The name of the SVM. Pattern: `^[^\u0000\u0085\u2028\u2029\r\n]{1,47}$`'
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               rootVolumeSecurityStyle:
-                description: 'The security style of the root volume of the SVM. Allowed
-                  values: UNIX | NTFS | MIXED.'
                 type: string
                 x-kubernetes-validations:
                 - message: 'rootVolumeSecurityStyle is create-only (CloudFormation
@@ -124,12 +92,8 @@ spec:
                     made'
                   rule: self == oldSelf
               svmAdminPassword:
-                description: Specifies the password to use when logging on to the
-                  SVM using a secure shell (SSH) connection to the SVM's management
-                  endpoint.
                 type: string
               tags:
-                description: A list of Tag values, with a maximum of 50 elements.
                 items:
                   properties:
                     key:
@@ -223,14 +187,10 @@ spec:
                   type: object
                 type: array
               resourceARN:
-                description: 'The Amazon Resource Name (ARN) for a given resource.
-                  Min Length: 8, Max Length 512'
                 type: string
               storageVirtualMachineId:
-                description: The SVM's system generated unique ID.
                 type: string
               uuid:
-                description: The SVM's UUID (universally unique identifier).
                 type: string
             type: object
         required:

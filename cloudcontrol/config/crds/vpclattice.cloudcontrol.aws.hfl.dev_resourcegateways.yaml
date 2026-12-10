@@ -59,8 +59,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               ipv4AddressesPerEni:
-                description: The number of IPv4 addresses to allocate per ENI for
-                  the resource gateway
                 type: integer
               name:
                 maxLength: 40
@@ -81,14 +79,10 @@ spec:
                     made'
                   rule: self == oldSelf
               securityGroupIds:
-                description: The ID of one or more security groups to associate with
-                  the endpoint network interface.
                 items:
                   type: string
                 type: array
               subnetIds:
-                description: The ID of one or more subnets in which to create an endpoint
-                  network interface.
                 items:
                   type: string
                 type: array

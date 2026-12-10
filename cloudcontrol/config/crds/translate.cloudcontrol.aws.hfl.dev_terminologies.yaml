@@ -49,21 +49,16 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the custom terminology.
                 maxLength: 256
                 minLength: 0
                 type: string
               encryptionKey:
-                description: The encryption key for the custom terminology.
                 properties:
                   id:
-                    description: The Amazon Resource Name (ARN) of the encryption
-                      key.
                     maxLength: 400
                     minLength: 1
                     type: string
                   type:
-                    description: The type of encryption key.
                     enum:
                     - KMS
                     type: string
@@ -76,13 +71,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               mergeStrategy:
-                description: The merge strategy for the custom terminology. Currently
-                  only OVERWRITE is supported.
                 enum:
                 - OVERWRITE
                 type: string
               name:
-                description: The name of the custom terminology.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -91,16 +83,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Tags associated with the terminology.
                 items:
                   properties:
                     key:
-                      description: The key of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -111,21 +100,15 @@ spec:
                 maxItems: 200
                 type: array
               terminologyData:
-                description: The terminology data for the custom terminology being
-                  imported.
                 properties:
                   directionality:
-                    description: The directionality of the terminology resource.
                     enum:
                     - UNI
                     - MULTI
                     type: string
                   file:
-                    description: The file containing the custom terminology data,
-                      base64-encoded.
                     type: string
                   format:
-                    description: The data format of the custom terminology.
                     enum:
                     - CSV
                     - TMX
@@ -162,7 +145,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the custom terminology.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -216,30 +198,22 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time the terminology was created.
                 type: string
               directionality:
-                description: The directionality of the terminology.
                 type: string
               format:
-                description: The format of the terminology data.
                 type: string
               lastUpdatedAt:
-                description: The time the terminology was last updated.
                 type: string
               sizeBytes:
-                description: The size of the terminology file in bytes.
                 type: integer
               sourceLanguageCode:
-                description: The source language code for the custom terminology.
                 type: string
               targetLanguageCodes:
-                description: The target language codes for the custom terminology.
                 items:
                   type: string
                 type: array
               termCount:
-                description: The number of terms in the custom terminology.
                 type: integer
             type: object
         required:

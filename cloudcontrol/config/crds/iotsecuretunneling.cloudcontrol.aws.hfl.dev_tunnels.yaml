@@ -49,18 +49,14 @@ spec:
           spec:
             properties:
               description:
-                description: A short text description of the tunnel.
                 type: string
                 x-kubernetes-validations:
                 - message: 'description is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               destinationConfig:
-                description: The destination configuration.
                 properties:
                   services:
-                    description: A list of service names that identify the target
-                      application.
                     items:
                       maxLength: 128
                       minLength: 1
@@ -68,7 +64,6 @@ spec:
                     minItems: 1
                     type: array
                   thingName:
-                    description: The name of the IoT thing to which you want to connect.
                     maxLength: 128
                     minLength: 1
                     type: string
@@ -80,17 +75,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A collection of tag metadata.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -100,11 +91,8 @@ spec:
                   type: object
                 type: array
               timeoutConfig:
-                description: Tunnel timeout configuration.
                 properties:
                   maxLifetimeTimeoutMinutes:
-                    description: The maximum amount of time (in minutes) a tunnel
-                      can remain open.
                     maximum: 720
                     minimum: 1
                     type: integer
@@ -192,13 +180,10 @@ spec:
                   type: object
                 type: array
               status:
-                description: The status of the tunnel. Valid values are OPEN and CLOSED.
                 type: string
               tunnelArn:
-                description: The Amazon Resource Name (ARN) of the tunnel.
                 type: string
               tunnelId:
-                description: A unique alpha-numeric tunnel ID.
                 type: string
             type: object
         required:

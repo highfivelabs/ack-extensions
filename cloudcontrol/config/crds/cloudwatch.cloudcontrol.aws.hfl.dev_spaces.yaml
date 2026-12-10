@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               agentCoreEvaluationRoleArn:
-                description: The ARN of the IAM role used by AgentCore online evaluation.
-                  Absent when the space was created without one.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -59,7 +57,6 @@ spec:
                     made'
                   rule: self == oldSelf
               dataAccessRoleArn:
-                description: The ARN of the IAM role used for data access.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -68,26 +65,19 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               domainId:
-                description: The ID of the domain to create the space in.
                 type: string
                 x-kubernetes-validations:
                 - message: 'domainId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               encryptionConfiguration:
-                description: The encryption configuration for the space.
                 properties:
                   encryptionStrategy:
-                    description: Which kind of key to use. Required.
                     enum:
                     - AWS_OWNED
                     - CUSTOMER_MANAGED
                     type: string
                   kmsKeyArn:
-                    description: Customer managed KMS key ARN. Required when encryptionStrategy
-                      is CUSTOMER_MANAGED, and must be omitted when it is AWS_OWNED.
-                      Must be a symmetric ENCRYPT_DECRYPT key in the caller's account
-                      and region.
                     maxLength: 2048
                     minLength: 1
                     type: string
@@ -95,22 +85,17 @@ spec:
                 - encryptionStrategy
                 type: object
               name:
-                description: A name that identifies the space.
                 maxLength: 64
                 minLength: 3
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -153,7 +138,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the space.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -207,22 +191,16 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the space was created.
                 type: string
               ownerAccountId:
-                description: AWS account ID that owns this space.
                 type: string
               region:
-                description: The region where this space was created.
                 type: string
               spaceId:
-                description: The unique ID of the space.
                 type: string
               status:
-                description: The status of the space.
                 type: string
               updatedAt:
-                description: The timestamp when the space was last updated.
                 type: string
             type: object
         required:

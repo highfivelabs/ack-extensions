@@ -49,9 +49,6 @@ spec:
           spec:
             properties:
               outputFormat:
-                description: The format of the exported capacity manager data. Choose
-                  'csv' for comma-separated values or 'parquet' for optimized columnar
-                  storage format.
                 enum:
                 - csv
                 - parquet
@@ -61,27 +58,18 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               s3BucketName:
-                description: The name of the Amazon S3 bucket where the capacity manager
-                  data export will be stored. The bucket must exist and be accessible
-                  by EC2 Capacity Manager service.
                 type: string
                 x-kubernetes-validations:
                 - message: 's3BucketName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               s3BucketPrefix:
-                description: The prefix for the S3 bucket location where exported
-                  files will be placed. If not specified, files will be placed in
-                  the root of the bucket.
                 type: string
                 x-kubernetes-validations:
                 - message: 's3BucketPrefix is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               schedule:
-                description: The schedule for the capacity manager data export. Currently
-                  supports hourly exports that provide periodic snapshots of capacity
-                  manager data.
                 enum:
                 - hourly
                 type: string
@@ -90,26 +78,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to the capacity
-                  manager data export.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -153,7 +128,6 @@ spec:
                 - region
                 type: object
               capacityManagerDataExportId:
-                description: The unique identifier of the capacity manager data export.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

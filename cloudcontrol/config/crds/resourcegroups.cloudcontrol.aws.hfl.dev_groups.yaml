@@ -66,11 +66,9 @@ spec:
                   type: object
                 type: array
               description:
-                description: The description of the resource group
                 maxLength: 512
                 type: string
               name:
-                description: The name of the resource group
                 maxLength: 128
                 type: string
                 x-kubernetes-validations:
@@ -142,7 +140,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Resource Group ARN.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

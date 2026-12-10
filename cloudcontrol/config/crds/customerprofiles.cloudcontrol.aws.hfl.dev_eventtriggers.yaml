@@ -49,12 +49,10 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the event trigger.
                 maxLength: 1000
                 minLength: 1
                 type: string
               domainName:
-                description: The unique name of the domain.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -63,26 +61,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               eventTriggerConditions:
-                description: A list of conditions that determine when an event should
-                  trigger the destination.
                 items:
-                  description: Specifies the circumstances under which the event should
-                    trigger the destination.
                   properties:
                     eventTriggerDimensions:
-                      description: A list of dimensions to be evaluated for the event.
                       items:
-                        description: A specific event dimension to be assessed.
                         properties:
                           objectAttributes:
-                            description: A list of object attributes to be evaluated.
                             items:
-                              description: The criteria that a specific object attribute
-                                must meet to trigger the destination.
                               properties:
                                 comparisonOperator:
-                                  description: The operator used to compare an attribute
-                                    against a list of values.
                                   enum:
                                   - INCLUSIVE
                                   - EXCLUSIVE
@@ -101,19 +88,14 @@ spec:
                                   - NOT_BETWEEN
                                   type: string
                                 fieldName:
-                                  description: A field defined within an object type.
                                   maxLength: 64
                                   minLength: 1
                                   type: string
                                 source:
-                                  description: An attribute contained within a source
-                                    object.
                                   maxLength: 1000
                                   minLength: 1
                                   type: string
                                 values:
-                                  description: A list of attribute values used for
-                                    comparison.
                                   items:
                                     maxLength: 255
                                     minLength: 1
@@ -135,7 +117,6 @@ spec:
                       minItems: 1
                       type: array
                     logicalOperator:
-                      description: The operator used to combine multiple dimensions.
                       enum:
                       - ANY
                       - ALL
@@ -149,28 +130,17 @@ spec:
                 minItems: 1
                 type: array
               eventTriggerLimits:
-                description: Defines limits controlling whether an event triggers
-                  the destination, based on ingestion latency and the number of invocations
-                  per profile over specific time periods.
                 properties:
                   eventExpiration:
-                    description: Specifies that an event will only trigger the destination
-                      if it is processed within a certain latency period.
                     type: integer
                   periods:
-                    description: A list of time periods during which the limits apply.
                     items:
-                      description: Defines a limit and the time period during which
-                        it is enforced.
                       properties:
                         maxInvocationsPerProfile:
-                          description: The maximum allowed number of destination invocations
-                            per profile.
                           maximum: 1000
                           minimum: 1
                           type: integer
                         unit:
-                          description: The unit of time.
                           enum:
                           - MINUTES
                           - HOURS
@@ -179,12 +149,8 @@ spec:
                           - MONTHS
                           type: string
                         unlimited:
-                          description: If set to true, there is no limit on the number
-                            of destination invocations per profile. The default is
-                            false.
                           type: boolean
                         value:
-                          description: The amount of time of the specified unit.
                           maximum: 60
                           minimum: 1
                           type: integer
@@ -197,7 +163,6 @@ spec:
                     type: array
                 type: object
               eventTriggerName:
-                description: The unique name of the event trigger.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -206,25 +171,14 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               intentFilterDefinition:
-                description: Filters the destination to profiles whose predicted intents
-                  meet the specified conditions.
                 properties:
                   groups:
-                    description: A list of intent filter groups combined by the definition's
-                      logical operator.
                     items:
-                      description: A group of intent filter conditions combined by
-                        the group's logical operator.
                       properties:
                         conditions:
-                          description: A list of intent filter conditions.
                           items:
-                            description: The criteria that a predicted intent must
-                              meet.
                             properties:
                               comparisonOperator:
-                                description: The operator used to compare the predicted
-                                  intent against a list of values.
                                 enum:
                                 - INCLUSIVE
                                 - EXCLUSIVE
@@ -236,16 +190,12 @@ spec:
                                 - EQUAL
                                 type: string
                               intent:
-                                description: Identifies a predicted intent by domain
-                                  and type.
                                 properties:
                                   intentDomain:
-                                    description: The domain of the intent.
                                     enum:
                                     - DEFAULT
                                     type: string
                                   type:
-                                    description: The type of the intent.
                                     enum:
                                     - PRICE_SENSITIVITY
                                     - UPGRADE_UPSELL_PROPENSITY
@@ -256,7 +206,6 @@ spec:
                                 - type
                                 type: object
                               values:
-                                description: A list of intent values used for comparison.
                                 items:
                                   maxLength: 255
                                   minLength: 1
@@ -273,7 +222,6 @@ spec:
                           minItems: 1
                           type: array
                         logicalOperator:
-                          description: The operator used to combine multiple dimensions.
                           enum:
                           - ANY
                           - ALL
@@ -287,7 +235,6 @@ spec:
                     minItems: 1
                     type: array
                   logicalOperator:
-                    description: The operator used to combine multiple dimensions.
                     enum:
                     - ANY
                     - ALL
@@ -298,36 +245,21 @@ spec:
                 - logicalOperator
                 type: object
               objectTypeName:
-                description: The unique name of the object type.
                 maxLength: 255
                 minLength: 1
                 type: string
               segmentFilter:
-                description: The destination is triggered only for profiles that meet
-                  the criteria of a segment definition.
                 maxLength: 64
                 minLength: 1
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -419,11 +351,8 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp of when the event trigger was created.
                 type: string
               lastUpdatedAt:
-                description: The timestamp of when the event trigger was most recently
-                  updated.
                 type: string
             type: object
         required:

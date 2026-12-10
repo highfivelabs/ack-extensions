@@ -80,10 +80,8 @@ spec:
                   timeRange:
                     properties:
                       beginDateInclusive:
-                        description: The time in ISO 8601 format, UTC time (YYYY-MM-DDTHH:MM:SSZ).
                         type: string
                       endDateInclusive:
-                        description: The time in ISO 8601 format, UTC time (YYYY-MM-DDTHH:MM:SSZ).
                         type: string
                     type: object
                 type: object
@@ -103,31 +101,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceViews:
-                description: An array of strings that define the billing view's source.
                 items:
                   type: string
                 type: array
               tags:
-                description: An array of key-value pairs associated to the billing
-                  view being created.
                 items:
-                  description: A key-value pair to associate with a Billing View.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -220,12 +204,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time when the billing view was created.
                 type: number
               ownerAccountId:
                 type: string
               updatedAt:
-                description: The time when the billing view was last updated.
                 type: number
             type: object
         required:

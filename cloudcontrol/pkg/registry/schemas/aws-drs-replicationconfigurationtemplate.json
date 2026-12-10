@@ -1,203 +1,261 @@
 {
-  "typeName" : "AWS::DRS::ReplicationConfigurationTemplate",
-  "description" : "A replication configuration template for AWS Elastic Disaster Recovery Service.",
-  "definitions" : {
-    "PITPolicyRule" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "RuleID" : {
-          "type" : "integer",
-          "description" : "The ID of the rule.",
-          "minimum" : 0
+  "additionalIdentifiers": [
+    [
+      "/properties/ReplicationConfigurationTemplateID"
+    ]
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "PITPolicyRule": {
+      "additionalProperties": false,
+      "properties": {
+        "Enabled": {
+          "type": "boolean"
         },
-        "Units" : {
-          "type" : "string",
-          "description" : "The units used to measure the interval and retentionDuration.",
-          "enum" : [ "MINUTE", "HOUR", "DAY" ]
+        "Interval": {
+          "minimum": 1,
+          "type": "integer"
         },
-        "Interval" : {
-          "type" : "integer",
-          "description" : "How often, in the chosen units, a snapshot should be taken.",
-          "minimum" : 1
+        "RetentionDuration": {
+          "minimum": 1,
+          "type": "integer"
         },
-        "RetentionDuration" : {
-          "type" : "integer",
-          "description" : "The duration to retain a snapshot for, in the chosen units.",
-          "minimum" : 1
+        "RuleID": {
+          "minimum": 0,
+          "type": "integer"
         },
-        "Enabled" : {
-          "type" : "boolean",
-          "description" : "Whether this rule is enabled or not."
+        "Units": {
+          "enum": [
+            "MINUTE",
+            "HOUR",
+            "DAY"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "Units", "Interval", "RetentionDuration" ]
+      "required": [
+        "Units",
+        "Interval",
+        "RetentionDuration"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key of the tag.",
-          "minLength" : 0,
-          "maxLength" : 256
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value of the tag.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ]
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Replication Configuration Template ARN.",
-      "minLength" : 20,
-      "maxLength" : 2048,
-      "pattern" : "^arn:.{16,2044}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "drs:CreateReplicationConfigurationTemplate",
+        "drs:DescribeReplicationConfigurationTemplates",
+        "drs:TagResource",
+        "drs:ListTagsForResource",
+        "ec2:CreateSecurityGroup",
+        "ec2:CreateTags",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeInstanceTypes",
+        "ec2:DescribeInstanceTypeOfferings",
+        "ec2:GetEbsEncryptionByDefault",
+        "ec2:GetEbsDefaultKmsKeyId",
+        "kms:CreateGrant",
+        "kms:DescribeKey"
+      ]
     },
-    "ReplicationConfigurationTemplateID" : {
-      "type" : "string",
-      "description" : "The Replication Configuration Template ID.",
-      "minLength" : 21,
-      "maxLength" : 21,
-      "pattern" : "^rct-[0-9a-zA-Z]{17}$"
+    "delete": {
+      "permissions": [
+        "drs:DeleteReplicationConfigurationTemplate"
+      ]
     },
-    "StagingAreaSubnetId" : {
-      "type" : "string",
-      "description" : "The subnet to be used by the replication staging area.",
-      "maxLength" : 255,
-      "pattern" : "^subnet-[0-9a-fA-F]{8,}$"
+    "list": {
+      "permissions": [
+        "drs:DescribeReplicationConfigurationTemplates"
+      ]
     },
-    "AssociateDefaultSecurityGroup" : {
-      "type" : "boolean",
-      "description" : "Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration Template."
+    "read": {
+      "permissions": [
+        "drs:DescribeReplicationConfigurationTemplates",
+        "drs:ListTagsForResource"
+      ]
     },
-    "ReplicationServersSecurityGroupsIDs" : {
-      "type" : "array",
-      "description" : "The security group IDs that will be used by the replication server.",
-      "items" : {
-        "type" : "string",
-        "maxLength" : 255,
-        "pattern" : "^sg-[0-9a-fA-F]{8,}$"
+    "update": {
+      "permissions": [
+        "drs:UpdateReplicationConfigurationTemplate",
+        "drs:DescribeReplicationConfigurationTemplates",
+        "drs:TagResource",
+        "drs:UntagResource",
+        "drs:ListTagsForResource",
+        "ec2:CreateSecurityGroup",
+        "ec2:CreateTags",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeInstanceTypes",
+        "ec2:DescribeInstanceTypeOfferings",
+        "ec2:GetEbsEncryptionByDefault",
+        "ec2:GetEbsDefaultKmsKeyId",
+        "kms:CreateGrant",
+        "kms:DescribeKey"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:.{16,2044}$",
+      "type": "string"
+    },
+    "AssociateDefaultSecurityGroup": {
+      "type": "boolean"
+    },
+    "AutoReplicateNewDisks": {
+      "type": "boolean"
+    },
+    "BandwidthThrottling": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "CreatePublicIP": {
+      "type": "boolean"
+    },
+    "DataPlaneRouting": {
+      "enum": [
+        "PRIVATE_IP",
+        "PUBLIC_IP"
+      ],
+      "type": "string"
+    },
+    "DefaultLargeStagingDiskType": {
+      "enum": [
+        "GP2",
+        "GP3",
+        "ST1",
+        "AUTO"
+      ],
+      "type": "string"
+    },
+    "EbsEncryption": {
+      "enum": [
+        "DEFAULT",
+        "CUSTOM",
+        "NONE"
+      ],
+      "type": "string"
+    },
+    "EbsEncryptionKeyArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:.{16,2044}$",
+      "type": "string"
+    },
+    "InternetProtocol": {
+      "enum": [
+        "IPV4",
+        "IPV6"
+      ],
+      "type": "string"
+    },
+    "PitPolicy": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/PITPolicyRule"
       },
-      "insertionOrder" : false,
-      "minItems" : 0,
-      "maxItems" : 32
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
     },
-    "ReplicationServerInstanceType" : {
-      "type" : "string",
-      "description" : "The instance type to be used for the replication server.",
-      "maxLength" : 255
+    "ReplicationConfigurationTemplateID": {
+      "maxLength": 21,
+      "minLength": 21,
+      "pattern": "^rct-[0-9a-zA-Z]{17}$",
+      "type": "string"
     },
-    "UseDedicatedReplicationServer" : {
-      "type" : "boolean",
-      "description" : "Whether to use a dedicated Replication Server in the replication staging area."
+    "ReplicationServerInstanceType": {
+      "maxLength": 255,
+      "type": "string"
     },
-    "DefaultLargeStagingDiskType" : {
-      "type" : "string",
-      "description" : "The Staging Disk EBS volume type to be used during replication.",
-      "enum" : [ "GP2", "GP3", "ST1", "AUTO" ]
+    "ReplicationServersSecurityGroupsIDs": {
+      "insertionOrder": false,
+      "items": {
+        "maxLength": 255,
+        "pattern": "^sg-[0-9a-fA-F]{8,}$",
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "type": "array"
     },
-    "EbsEncryption" : {
-      "type" : "string",
-      "description" : "The type of EBS encryption to be used during replication.",
-      "enum" : [ "DEFAULT", "CUSTOM", "NONE" ]
+    "StagingAreaSubnetId": {
+      "maxLength": 255,
+      "pattern": "^subnet-[0-9a-fA-F]{8,}$",
+      "type": "string"
     },
-    "EbsEncryptionKeyArn" : {
-      "type" : "string",
-      "description" : "The ARN of the EBS encryption key to be used during replication.",
-      "minLength" : 20,
-      "maxLength" : 2048,
-      "pattern" : "^arn:.{16,2044}$"
-    },
-    "BandwidthThrottling" : {
-      "type" : "integer",
-      "description" : "Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.",
-      "minimum" : 0
-    },
-    "DataPlaneRouting" : {
-      "type" : "string",
-      "description" : "The data plane routing mechanism that will be used for replication.",
-      "enum" : [ "PRIVATE_IP", "PUBLIC_IP" ]
-    },
-    "CreatePublicIP" : {
-      "type" : "boolean",
-      "description" : "Whether to create a Public IP for the Recovery Instance by default."
-    },
-    "StagingAreaTags" : {
-      "type" : "object",
-      "description" : "A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.",
-      "patternProperties" : {
-        "^.{0,256}$" : {
-          "type" : "string",
-          "maxLength" : 256
+    "StagingAreaTags": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^.{0,256}$": {
+          "maxLength": 256,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "PitPolicy" : {
-      "type" : "array",
-      "description" : "The Point in time (PIT) policy to manage snapshots taken during replication.",
-      "items" : {
-        "$ref" : "#/definitions/PITPolicyRule"
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "insertionOrder" : false,
-      "minItems" : 1,
-      "maxItems" : 10
+      "type": "array",
+      "uniqueItems": true
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "A set of tags to be associated with the Replication Configuration Template resource.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "insertionOrder" : false,
-      "uniqueItems" : true
-    },
-    "AutoReplicateNewDisks" : {
-      "type" : "boolean",
-      "description" : "Whether to allow the AWS replication agent to automatically replicate newly added disks."
-    },
-    "InternetProtocol" : {
-      "type" : "string",
-      "description" : "Which version of the Internet Protocol to use for replication of data.",
-      "enum" : [ "IPV4", "IPV6" ]
+    "UseDedicatedReplicationServer": {
+      "type": "boolean"
     }
   },
-  "required" : [ "StagingAreaSubnetId", "ReplicationServersSecurityGroupsIDs", "EbsEncryption", "BandwidthThrottling", "StagingAreaTags", "PitPolicy" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/ReplicationConfigurationTemplateID" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/ReplicationConfigurationTemplateID" ] ],
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "drs:TagResource", "drs:UntagResource", "drs:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/ReplicationConfigurationTemplateID"
+  ],
+  "required": [
+    "StagingAreaSubnetId",
+    "ReplicationServersSecurityGroupsIDs",
+    "EbsEncryption",
+    "BandwidthThrottling",
+    "StagingAreaTags",
+    "PitPolicy"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "drs:TagResource",
+      "drs:UntagResource",
+      "drs:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "drs:CreateReplicationConfigurationTemplate", "drs:DescribeReplicationConfigurationTemplates", "drs:TagResource", "drs:ListTagsForResource", "ec2:CreateSecurityGroup", "ec2:CreateTags", "ec2:DescribeSecurityGroups", "ec2:DescribeSubnets", "ec2:DescribeInstanceTypes", "ec2:DescribeInstanceTypeOfferings", "ec2:GetEbsEncryptionByDefault", "ec2:GetEbsDefaultKmsKeyId", "kms:CreateGrant", "kms:DescribeKey" ]
-    },
-    "read" : {
-      "permissions" : [ "drs:DescribeReplicationConfigurationTemplates", "drs:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "drs:UpdateReplicationConfigurationTemplate", "drs:DescribeReplicationConfigurationTemplates", "drs:TagResource", "drs:UntagResource", "drs:ListTagsForResource", "ec2:CreateSecurityGroup", "ec2:CreateTags", "ec2:DescribeSecurityGroups", "ec2:DescribeSubnets", "ec2:DescribeInstanceTypes", "ec2:DescribeInstanceTypeOfferings", "ec2:GetEbsEncryptionByDefault", "ec2:GetEbsDefaultKmsKeyId", "kms:CreateGrant", "kms:DescribeKey" ]
-    },
-    "delete" : {
-      "permissions" : [ "drs:DeleteReplicationConfigurationTemplate" ]
-    },
-    "list" : {
-      "permissions" : [ "drs:DescribeReplicationConfigurationTemplates" ]
-    }
-  }
+  "typeName": "AWS::DRS::ReplicationConfigurationTemplate"
 }

@@ -49,9 +49,6 @@ spec:
           spec:
             properties:
               notificationConfigurationArn:
-                description: |-
-                  ARN identifier of the NotificationConfiguration.
-                  Example: arn:aws:notifications::123456789012:configuration/a01jes88qxwkbj05xv9c967pgm1
                 type: string
                 x-kubernetes-validations:
                 - message: 'notificationConfigurationArn is create-only (CloudFormation
@@ -59,7 +56,6 @@ spec:
                     made'
                   rule: self == oldSelf
               organizationalUnitId:
-                description: The ID of the organizational unit.
                 type: string
                 x-kubernetes-validations:
                 - message: 'organizationalUnitId is create-only (CloudFormation createOnlyProperties):

@@ -49,26 +49,15 @@ spec:
           spec:
             properties:
               endpointConfigurations:
-                description: The list of endpoint objects.
                 items:
-                  description: The configuration for a given endpoint
                   properties:
                     attachmentArn:
-                      description: Attachment ARN that provides access control to
-                        the cross account endpoint. Not required for resources hosted
-                        in the same account as the endpoint group.
                       type: string
                     clientIPPreservationEnabled:
-                      description: true if client ip should be preserved
                       type: boolean
                     endpointId:
-                      description: Id of the endpoint. For Network/Application Load
-                        Balancer this value is the ARN.  For EIP, this value is the
-                        allocation ID.  For EC2 instances, this is the EC2 instance
-                        ID
                       type: string
                     weight:
-                      description: The weight for the endpoint.
                       maximum: 255
                       minimum: 0
                       type: integer
@@ -77,35 +66,26 @@ spec:
                   type: object
                 type: array
               endpointGroupRegion:
-                description: The name of the AWS Region where the endpoint group is
-                  located
                 type: string
                 x-kubernetes-validations:
                 - message: 'endpointGroupRegion is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               healthCheckIntervalSeconds:
-                description: The time in seconds between each health check for an
-                  endpoint. Must be a value of 10 or 30
                 type: integer
               healthCheckPath:
                 type: string
               healthCheckPort:
-                description: The port that AWS Global Accelerator uses to check the
-                  health of endpoints in this endpoint group.
                 maximum: 65535
                 minimum: -1
                 type: integer
               healthCheckProtocol:
-                description: The protocol that AWS Global Accelerator uses to check
-                  the health of endpoints in this endpoint group.
                 enum:
                 - TCP
                 - HTTP
                 - HTTPS
                 type: string
               listenerArn:
-                description: The Amazon Resource Name (ARN) of the listener
                 type: string
                 x-kubernetes-validations:
                 - message: 'listenerArn is create-only (CloudFormation createOnlyProperties):
@@ -113,15 +93,12 @@ spec:
                   rule: self == oldSelf
               portOverrides:
                 items:
-                  description: listener to endpoint port mapping.
                   properties:
                     endpointPort:
-                      description: A network port number
                       maximum: 65535
                       minimum: 0
                       type: integer
                     listenerPort:
-                      description: A network port number
                       maximum: 65535
                       minimum: 0
                       type: integer
@@ -131,11 +108,8 @@ spec:
                   type: object
                 type: array
               thresholdCount:
-                description: The number of consecutive health checks required to set
-                  the state of the endpoint to unhealthy.
                 type: integer
               trafficDialPercentage:
-                description: The percentage of traffic to sent to an AWS Region
                 maximum: 100
                 minimum: 0
                 type: number
@@ -218,7 +192,6 @@ spec:
                   type: object
                 type: array
               endpointGroupArn:
-                description: The Amazon Resource Name (ARN) of the endpoint group
                 type: string
             type: object
         required:

@@ -1,177 +1,227 @@
 {
-  "typeName" : "AWS::InspectorV2::CodeSecurityIntegration",
-  "description" : "Inspector CodeSecurityIntegration resource schema",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-inspector.git",
-  "definitions" : {
-    "TagMap" : {
-      "type" : "object",
-      "patternProperties" : {
-        "^.{2,127}$" : {
-          "type" : "string",
-          "pattern" : "^.{1,255}$"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/CreateIntegrationDetails"
+  ],
+  "definitions": {
+    "CreateDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "gitlabSelfManaged": {
+          "$ref": "#/definitions/CreateGitLabSelfManagedIntegrationDetail"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "gitlabSelfManaged"
+      ],
+      "type": "object"
     },
-    "IntegrationType" : {
-      "type" : "string",
-      "enum" : [ "GITLAB_SELF_MANAGED", "GITHUB" ]
-    },
-    "IntegrationStatus" : {
-      "type" : "string",
-      "enum" : [ "PENDING", "IN_PROGRESS", "ACTIVE", "INACTIVE", "DISABLING" ]
-    },
-    "CreateGitLabSelfManagedIntegrationDetail" : {
-      "type" : "object",
-      "required" : [ "instanceUrl", "accessToken" ],
-      "properties" : {
-        "instanceUrl" : {
-          "type" : "string",
-          "pattern" : "^https://[-a-zA-Z0-9()@:%_+.~#?&//=]{1,1024}$"
+    "CreateGitLabSelfManagedIntegrationDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "accessToken": {
+          "type": "string"
         },
-        "accessToken" : {
-          "type" : "string"
+        "instanceUrl": {
+          "pattern": "^https://[-a-zA-Z0-9()@:%_+.~#?&//=]{1,1024}$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "instanceUrl",
+        "accessToken"
+      ],
+      "type": "object"
     },
-    "CreateDetails" : {
-      "type" : "object",
-      "properties" : {
-        "gitlabSelfManaged" : {
-          "$ref" : "#/definitions/CreateGitLabSelfManagedIntegrationDetail"
+    "IntegrationStatus": {
+      "enum": [
+        "PENDING",
+        "IN_PROGRESS",
+        "ACTIVE",
+        "INACTIVE",
+        "DISABLING"
+      ],
+      "type": "string"
+    },
+    "IntegrationType": {
+      "enum": [
+        "GITLAB_SELF_MANAGED",
+        "GITHUB"
+      ],
+      "type": "string"
+    },
+    "TagMap": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^.{2,127}$": {
+          "pattern": "^.{1,255}$",
+          "type": "string"
         }
       },
-      "required" : [ "gitlabSelfManaged" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "UpdateGitLabSelfManagedIntegrationDetail" : {
-      "type" : "object",
-      "required" : [ "authCode" ],
-      "properties" : {
-        "authCode" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 1024
-        }
-      },
-      "additionalProperties" : false
-    },
-    "UpdateGitHubIntegrationDetail" : {
-      "type" : "object",
-      "required" : [ "code", "installationId" ],
-      "properties" : {
-        "code" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 1024
+    "UpdateDetails": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "gitlabSelfManaged"
+          ]
         },
-        "installationId" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 1024
+        {
+          "required": [
+            "github"
+          ]
         }
-      },
-      "additionalProperties" : false
-    },
-    "UpdateDetails" : {
-      "type" : "object",
-      "properties" : {
-        "gitlabSelfManaged" : {
-          "$ref" : "#/definitions/UpdateGitLabSelfManagedIntegrationDetail"
+      ],
+      "properties": {
+        "github": {
+          "$ref": "#/definitions/UpdateGitHubIntegrationDetail"
         },
-        "github" : {
-          "$ref" : "#/definitions/UpdateGitHubIntegrationDetail"
+        "gitlabSelfManaged": {
+          "$ref": "#/definitions/UpdateGitLabSelfManagedIntegrationDetail"
         }
       },
-      "additionalProperties" : false,
-      "oneOf" : [ {
-        "required" : [ "gitlabSelfManaged" ]
-      }, {
-        "required" : [ "github" ]
-      } ]
+      "type": "object"
+    },
+    "UpdateGitHubIntegrationDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "type": "string"
+        },
+        "installationId": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "installationId"
+      ],
+      "type": "object"
+    },
+    "UpdateGitLabSelfManagedIntegrationDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "authCode": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "authCode"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "Code Security Integration name",
-      "type" : "string",
-      "maxLength" : 60,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9-_$:.]*$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "inspector2:CreateCodeSecurityIntegration",
+        "inspector2:GetCodeSecurityIntegration",
+        "inspector2:TagResource"
+      ]
     },
-    "Type" : {
-      "description" : "Integration Type",
-      "$ref" : "#/definitions/IntegrationType"
+    "delete": {
+      "permissions": [
+        "inspector2:DeleteCodeSecurityIntegration",
+        "inspector2:GetCodeSecurityIntegration"
+      ]
     },
-    "CreateIntegrationDetails" : {
-      "description" : "Create Integration Details",
-      "$ref" : "#/definitions/CreateDetails"
+    "list": {
+      "permissions": [
+        "inspector2:ListCodeSecurityIntegrations"
+      ]
     },
-    "UpdateIntegrationDetails" : {
-      "description" : "Update Integration Details",
-      "$ref" : "#/definitions/UpdateDetails"
+    "read": {
+      "permissions": [
+        "inspector2:GetCodeSecurityIntegration",
+        "inspector2:ListTagsForResource"
+      ]
     },
-    "Status" : {
-      "description" : "Integration Status",
-      "$ref" : "#/definitions/IntegrationStatus"
-    },
-    "StatusReason" : {
-      "description" : "Reason for the current status",
-      "type" : "string"
-    },
-    "Arn" : {
-      "description" : "Code Security Integration ARN",
-      "type" : "string",
-      "pattern" : "^arn:(aws[a-zA-Z-]*)?:inspector2:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:codesecurity-integration/[a-f0-9-]{36}$"
-    },
-    "AuthorizationUrl" : {
-      "description" : "Authorization URL for OAuth flow",
-      "type" : "string",
-      "pattern" : "^https://[-a-zA-Z0-9()@:%_+.~#?&//=]{1,1024}$"
-    },
-    "CreatedAt" : {
-      "description" : "Creation timestamp",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "LastUpdatedAt" : {
-      "description" : "Last update timestamp",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "Tags" : {
-      "$ref" : "#/definitions/TagMap"
+    "update": {
+      "permissions": [
+        "inspector2:UpdateCodeSecurityIntegration",
+        "inspector2:GetCodeSecurityIntegration",
+        "inspector2:ListTagsForResource",
+        "inspector2:TagResource",
+        "inspector2:UntagResource"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "inspector2:TagResource", "inspector2:UntagResource" ]
-  },
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Status", "/properties/StatusReason", "/properties/AuthorizationUrl", "/properties/CreatedAt", "/properties/LastUpdatedAt" ],
-  "writeOnlyProperties" : [ "/properties/CreateIntegrationDetails", "/properties/UpdateIntegrationDetails" ],
-  "createOnlyProperties" : [ "/properties/CreateIntegrationDetails" ],
-  "additionalProperties" : false,
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "inspector2:CreateCodeSecurityIntegration", "inspector2:GetCodeSecurityIntegration", "inspector2:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "^arn:(aws[a-zA-Z-]*)?:inspector2:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:codesecurity-integration/[a-f0-9-]{36}$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "inspector2:GetCodeSecurityIntegration", "inspector2:ListTagsForResource" ]
+    "AuthorizationUrl": {
+      "pattern": "^https://[-a-zA-Z0-9()@:%_+.~#?&//=]{1,1024}$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "inspector2:UpdateCodeSecurityIntegration", "inspector2:GetCodeSecurityIntegration", "inspector2:ListTagsForResource", "inspector2:TagResource", "inspector2:UntagResource" ]
+    "CreateIntegrationDetails": {
+      "$ref": "#/definitions/CreateDetails"
     },
-    "delete" : {
-      "permissions" : [ "inspector2:DeleteCodeSecurityIntegration", "inspector2:GetCodeSecurityIntegration" ]
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "inspector2:ListCodeSecurityIntegrations" ]
+    "LastUpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 60,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9-_$:.]*$",
+      "type": "string"
+    },
+    "Status": {
+      "$ref": "#/definitions/IntegrationStatus"
+    },
+    "StatusReason": {
+      "type": "string"
+    },
+    "Tags": {
+      "$ref": "#/definitions/TagMap"
+    },
+    "Type": {
+      "$ref": "#/definitions/IntegrationType"
+    },
+    "UpdateIntegrationDetails": {
+      "$ref": "#/definitions/UpdateDetails"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Status",
+    "/properties/StatusReason",
+    "/properties/AuthorizationUrl",
+    "/properties/CreatedAt",
+    "/properties/LastUpdatedAt"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-inspector.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "inspector2:TagResource",
+      "inspector2:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::InspectorV2::CodeSecurityIntegration",
+  "writeOnlyProperties": [
+    "/properties/CreateIntegrationDetails",
+    "/properties/UpdateIntegrationDetails"
+  ]
 }

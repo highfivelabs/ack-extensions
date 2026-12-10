@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               defaultValue:
-                description: The default value for the cost category
                 maxLength: 50
                 minLength: 1
                 type: string
@@ -65,25 +64,17 @@ spec:
                 - CostCategoryExpression.v1
                 type: string
               rules:
-                description: JSON array format of Expression in Billing and Cost Management
-                  API
                 type: string
               splitChargeRules:
-                description: Json array format of CostCategorySplitChargeRule in Billing
-                  and Cost Management API
                 type: string
               tags:
-                description: Tags to assign to the cost category.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name for the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -120,7 +111,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Cost category ARN
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -174,7 +164,6 @@ spec:
                   type: object
                 type: array
               effectiveStart:
-                description: ISO 8601 date time with offset format
                 type: string
             type: object
         required:

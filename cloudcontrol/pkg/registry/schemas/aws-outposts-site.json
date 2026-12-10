@@ -1,219 +1,320 @@
 {
-  "typeName" : "AWS::Outposts::Site",
-  "description" : "Definition of AWS::Outposts::Site Resource Type",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-outposts",
-  "definitions" : {
-    "Address" : {
-      "type" : "object",
-      "properties" : {
-        "ContactName" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 255,
-          "pattern" : "^\\S[\\S ]*$"
+  "additionalIdentifiers": [
+    [
+      "/properties/SiteId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/OperatingAddress",
+    "/properties/ShippingAddress"
+  ],
+  "definitions": {
+    "Address": {
+      "additionalProperties": false,
+      "properties": {
+        "AddressLine1": {
+          "maxLength": 180,
+          "minLength": 1,
+          "pattern": "^\\S[\\S ]*$",
+          "type": "string"
         },
-        "ContactPhoneNumber" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 20,
-          "pattern" : "^[\\S ]+$"
+        "AddressLine2": {
+          "maxLength": 60,
+          "minLength": 0,
+          "pattern": "^\\S[\\S ]*$",
+          "type": "string"
         },
-        "AddressLine1" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 180,
-          "pattern" : "^\\S[\\S ]*$"
+        "AddressLine3": {
+          "maxLength": 60,
+          "minLength": 0,
+          "pattern": "^\\S[\\S ]*$",
+          "type": "string"
         },
-        "AddressLine2" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 60,
-          "pattern" : "^\\S[\\S ]*$"
+        "City": {
+          "maxLength": 50,
+          "minLength": 1,
+          "pattern": "^\\S[\\S ]*$",
+          "type": "string"
         },
-        "AddressLine3" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 60,
-          "pattern" : "^\\S[\\S ]*$"
+        "ContactName": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^\\S[\\S ]*$",
+          "type": "string"
         },
-        "City" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 50,
-          "pattern" : "^\\S[\\S ]*$"
+        "ContactPhoneNumber": {
+          "maxLength": 20,
+          "minLength": 1,
+          "pattern": "^[\\S ]+$",
+          "type": "string"
         },
-        "StateOrRegion" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 50,
-          "pattern" : "^\\S[\\S ]*$"
+        "CountryCode": {
+          "maxLength": 2,
+          "minLength": 2,
+          "pattern": "^[A-Z]{2}$",
+          "type": "string"
         },
-        "DistrictOrCounty" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 60,
-          "pattern" : "^\\S[\\S ]*$"
+        "DistrictOrCounty": {
+          "maxLength": 60,
+          "minLength": 1,
+          "pattern": "^\\S[\\S ]*$",
+          "type": "string"
         },
-        "PostalCode" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 20,
-          "pattern" : "^[a-zA-Z0-9 -]+$"
+        "Municipality": {
+          "maxLength": 180,
+          "minLength": 0,
+          "pattern": "^\\S[\\S ]*$",
+          "type": "string"
         },
-        "CountryCode" : {
-          "type" : "string",
-          "minLength" : 2,
-          "maxLength" : 2,
-          "pattern" : "^[A-Z]{2}$"
+        "PostalCode": {
+          "maxLength": 20,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9 -]+$",
+          "type": "string"
         },
-        "Municipality" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 180,
-          "pattern" : "^\\S[\\S ]*$"
+        "StateOrRegion": {
+          "maxLength": 50,
+          "minLength": 1,
+          "pattern": "^\\S[\\S ]*$",
+          "type": "string"
         }
       },
-      "required" : [ "ContactName", "ContactPhoneNumber", "AddressLine1", "City", "StateOrRegion", "PostalCode", "CountryCode" ],
-      "additionalProperties" : false
+      "required": [
+        "ContactName",
+        "ContactPhoneNumber",
+        "AddressLine1",
+        "City",
+        "StateOrRegion",
+        "PostalCode",
+        "CountryCode"
+      ],
+      "type": "object"
     },
-    "RackPhysicalProperties" : {
-      "type" : "object",
-      "properties" : {
-        "PowerDrawKva" : {
-          "type" : "string",
-          "enum" : [ "POWER_5_KVA", "POWER_10_KVA", "POWER_15_KVA", "POWER_30_KVA" ]
+    "RackPhysicalProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "FiberOpticCableType": {
+          "enum": [
+            "SINGLE_MODE",
+            "MULTI_MODE"
+          ],
+          "type": "string"
         },
-        "PowerPhase" : {
-          "type" : "string",
-          "enum" : [ "SINGLE_PHASE", "THREE_PHASE" ]
+        "MaximumSupportedWeightLbs": {
+          "enum": [
+            "NO_LIMIT",
+            "MAX_1400_LBS",
+            "MAX_1600_LBS",
+            "MAX_1800_LBS",
+            "MAX_2000_LBS"
+          ],
+          "type": "string"
         },
-        "PowerConnector" : {
-          "type" : "string",
-          "enum" : [ "L6_30P", "IEC309", "AH530P7W", "AH532P6W", "CS8365C" ]
+        "OpticalStandard": {
+          "enum": [
+            "OPTIC_10GBASE_SR",
+            "OPTIC_10GBASE_IR",
+            "OPTIC_10GBASE_LR",
+            "OPTIC_40GBASE_SR",
+            "OPTIC_40GBASE_ESR",
+            "OPTIC_40GBASE_IR4_LR4L",
+            "OPTIC_40GBASE_LR4",
+            "OPTIC_100GBASE_SR4",
+            "OPTIC_100GBASE_CWDM4",
+            "OPTIC_100GBASE_LR4",
+            "OPTIC_100G_PSM4_MSA",
+            "OPTIC_1000BASE_LX",
+            "OPTIC_1000BASE_SX"
+          ],
+          "type": "string"
         },
-        "PowerFeedDrop" : {
-          "type" : "string",
-          "enum" : [ "ABOVE_RACK", "BELOW_RACK" ]
+        "PowerConnector": {
+          "enum": [
+            "L6_30P",
+            "IEC309",
+            "AH530P7W",
+            "AH532P6W",
+            "CS8365C"
+          ],
+          "type": "string"
         },
-        "UplinkGbps" : {
-          "type" : "string",
-          "enum" : [ "UPLINK_1G", "UPLINK_10G", "UPLINK_40G", "UPLINK_100G" ]
+        "PowerDrawKva": {
+          "enum": [
+            "POWER_5_KVA",
+            "POWER_10_KVA",
+            "POWER_15_KVA",
+            "POWER_30_KVA"
+          ],
+          "type": "string"
         },
-        "UplinkCount" : {
-          "type" : "string",
-          "enum" : [ "UPLINK_COUNT_1", "UPLINK_COUNT_2", "UPLINK_COUNT_3", "UPLINK_COUNT_4", "UPLINK_COUNT_5", "UPLINK_COUNT_6", "UPLINK_COUNT_7", "UPLINK_COUNT_8", "UPLINK_COUNT_12", "UPLINK_COUNT_16" ]
+        "PowerFeedDrop": {
+          "enum": [
+            "ABOVE_RACK",
+            "BELOW_RACK"
+          ],
+          "type": "string"
         },
-        "FiberOpticCableType" : {
-          "type" : "string",
-          "enum" : [ "SINGLE_MODE", "MULTI_MODE" ]
+        "PowerPhase": {
+          "enum": [
+            "SINGLE_PHASE",
+            "THREE_PHASE"
+          ],
+          "type": "string"
         },
-        "OpticalStandard" : {
-          "type" : "string",
-          "enum" : [ "OPTIC_10GBASE_SR", "OPTIC_10GBASE_IR", "OPTIC_10GBASE_LR", "OPTIC_40GBASE_SR", "OPTIC_40GBASE_ESR", "OPTIC_40GBASE_IR4_LR4L", "OPTIC_40GBASE_LR4", "OPTIC_100GBASE_SR4", "OPTIC_100GBASE_CWDM4", "OPTIC_100GBASE_LR4", "OPTIC_100G_PSM4_MSA", "OPTIC_1000BASE_LX", "OPTIC_1000BASE_SX" ]
+        "UplinkCount": {
+          "enum": [
+            "UPLINK_COUNT_1",
+            "UPLINK_COUNT_2",
+            "UPLINK_COUNT_3",
+            "UPLINK_COUNT_4",
+            "UPLINK_COUNT_5",
+            "UPLINK_COUNT_6",
+            "UPLINK_COUNT_7",
+            "UPLINK_COUNT_8",
+            "UPLINK_COUNT_12",
+            "UPLINK_COUNT_16"
+          ],
+          "type": "string"
         },
-        "MaximumSupportedWeightLbs" : {
-          "type" : "string",
-          "enum" : [ "NO_LIMIT", "MAX_1400_LBS", "MAX_1600_LBS", "MAX_1800_LBS", "MAX_2000_LBS" ]
+        "UplinkGbps": {
+          "enum": [
+            "UPLINK_1G",
+            "UPLINK_10G",
+            "UPLINK_40G",
+            "UPLINK_100G"
+          ],
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256,
-          "pattern" : "^[\\S \\n]+$"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^[\\S \\n]+$",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "SiteId" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255,
-      "pattern" : "^(arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:site/)?(os-[a-f0-9]{17})$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "outposts:CreateSite",
+        "outposts:GetSite",
+        "outposts:TagResource"
+      ]
     },
-    "SiteArn" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255,
-      "pattern" : "^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:site/(os-[a-f0-9]{17})$"
+    "delete": {
+      "permissions": [
+        "outposts:DeleteSite"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1000,
-      "pattern" : "^[\\S ]+$"
+    "list": {
+      "permissions": [
+        "outposts:ListSites"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1001,
-      "pattern" : "^[\\S ]+$"
+    "read": {
+      "permissions": [
+        "outposts:GetSite",
+        "outposts:GetSiteAddress"
+      ]
     },
-    "Notes" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 2000,
-      "pattern" : "^[\\S \\n]+$"
-    },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "OperatingAddress" : {
-      "$ref" : "#/definitions/Address"
-    },
-    "ShippingAddress" : {
-      "$ref" : "#/definitions/Address"
-    },
-    "RackPhysicalProperties" : {
-      "$ref" : "#/definitions/RackPhysicalProperties"
+    "update": {
+      "permissions": [
+        "outposts:UpdateSite",
+        "outposts:GetSite",
+        "outposts:UpdateSiteRackPhysicalProperties",
+        "outposts:TagResource",
+        "outposts:UntagResource"
+      ]
     }
   },
-  "required" : [ "Name" ],
-  "readOnlyProperties" : [ "/properties/SiteId", "/properties/SiteArn" ],
-  "createOnlyProperties" : [ "/properties/OperatingAddress", "/properties/ShippingAddress" ],
-  "primaryIdentifier" : [ "/properties/SiteArn" ],
-  "additionalIdentifiers" : [ [ "/properties/SiteId" ] ],
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "outposts:TagResource", "outposts:UntagResource", "outposts:GetSite" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "outposts:CreateSite", "outposts:GetSite", "outposts:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/SiteArn"
+  ],
+  "properties": {
+    "Description": {
+      "maxLength": 1001,
+      "minLength": 1,
+      "pattern": "^[\\S ]+$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "outposts:GetSite", "outposts:GetSiteAddress" ]
+    "Name": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "pattern": "^[\\S ]+$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "outposts:UpdateSite", "outposts:GetSite", "outposts:UpdateSiteRackPhysicalProperties", "outposts:TagResource", "outposts:UntagResource" ]
+    "Notes": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "^[\\S \\n]+$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "outposts:DeleteSite" ]
+    "OperatingAddress": {
+      "$ref": "#/definitions/Address"
     },
-    "list" : {
-      "permissions" : [ "outposts:ListSites" ]
+    "RackPhysicalProperties": {
+      "$ref": "#/definitions/RackPhysicalProperties"
+    },
+    "ShippingAddress": {
+      "$ref": "#/definitions/Address"
+    },
+    "SiteArn": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:site/(os-[a-f0-9]{17})$",
+      "type": "string"
+    },
+    "SiteId": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^(arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:site/)?(os-[a-f0-9]{17})$",
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/SiteId",
+    "/properties/SiteArn"
+  ],
+  "required": [
+    "Name"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-outposts",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "outposts:TagResource",
+      "outposts:UntagResource",
+      "outposts:GetSite"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Outposts::Site"
 }

@@ -47,15 +47,12 @@ spec:
           spec:
             properties:
               authorizedAccountId:
-                description: The 12-digit account ID of the account authorized to
-                  aggregate data.
                 type: string
                 x-kubernetes-validations:
                 - message: 'authorizedAccountId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               authorizedAwsRegion:
-                description: The region authorized to collect aggregated data.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -64,25 +61,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags for the AggregationAuthorization.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 127 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 1 to 255 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -120,7 +105,6 @@ spec:
                 - region
                 type: object
               aggregationAuthorizationArn:
-                description: The ARN of the AggregationAuthorization.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

@@ -1,141 +1,187 @@
 {
-  "typeName" : "AWS::ImageBuilder::Component",
-  "description" : "Resource Type definition for AWS::ImageBuilder::Component",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-imagebuilder",
-  "properties" : {
-    "Arn" : {
-      "description" : "The Amazon Resource Name (ARN) of the component.",
-      "type" : "string",
-      "pattern" : "^arn:[^:]+:imagebuilder:[^:]+:[^:]+:component/.+$"
-    },
-    "Name" : {
-      "description" : "The name of the component.",
-      "type" : "string"
-    },
-    "Version" : {
-      "description" : "The version of the component.",
-      "type" : "string"
-    },
-    "Description" : {
-      "description" : "The description of the component.",
-      "type" : "string"
-    },
-    "ChangeDescription" : {
-      "description" : "The change description of the component.",
-      "type" : "string"
-    },
-    "Type" : {
-      "description" : "The type of the component denotes whether the component is used to build the image or only to test it. ",
-      "type" : "string",
-      "enum" : [ "BUILD", "TEST" ]
-    },
-    "Platform" : {
-      "description" : "The platform of the component.",
-      "type" : "string",
-      "enum" : [ "Windows", "Linux", "macOS" ]
-    },
-    "Data" : {
-      "description" : "The data of the component.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 16000
-    },
-    "KmsKeyId" : {
-      "description" : "The KMS key identifier used to encrypt the component.",
-      "type" : "string"
-    },
-    "Encrypted" : {
-      "description" : "The encryption status of the component.",
-      "type" : "boolean"
-    },
-    "Tags" : {
-      "description" : "The tags associated with the component.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "patternProperties" : {
-        ".{1,}" : {
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/Version",
+    "/properties/ChangeDescription",
+    "/properties/Description",
+    "/properties/Platform",
+    "/properties/Data",
+    "/properties/Uri",
+    "/properties/KmsKeyId",
+    "/properties/SupportedOsVersions"
+  ],
+  "definitions": {
+    "LatestVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "Arn": {
+          "type": "string"
+        },
+        "Major": {
+          "type": "string"
+        },
+        "Minor": {
+          "type": "string"
+        },
+        "Patch": {
+          "type": "string"
         }
-      }
-    },
-    "Uri" : {
-      "description" : "The uri of the component.",
-      "type" : "string"
-    },
-    "SupportedOsVersions" : {
-      "description" : "The operating system (OS) version supported by the component.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "LatestVersion" : {
-      "description" : "The latest version references of the component.",
-      "$ref" : "#/definitions/LatestVersion"
+      },
+      "type": "object"
     }
   },
-  "definitions" : {
-    "LatestVersion" : {
-      "description" : "The latest version references of the component.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Arn" : {
-          "description" : "The latest version ARN of the created component.",
-          "type" : "string"
-        },
-        "Major" : {
-          "description" : "The latest version ARN of the created component, with the same major version.",
-          "type" : "string"
-        },
-        "Minor" : {
-          "description" : "The latest version ARN of the created component, with the same minor version.",
-          "type" : "string"
-        },
-        "Patch" : {
-          "description" : "The latest version ARN of the created component, with the same patch version.",
-          "type" : "string"
-        }
-      }
-    }
-  },
-  "additionalProperties" : false,
-  "required" : [ "Name", "Platform", "Version" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Type", "/properties/Encrypted", "/properties/LatestVersion", "/properties/LatestVersion/Arn", "/properties/LatestVersion/Major", "/properties/LatestVersion/Minor", "/properties/LatestVersion/Patch" ],
-  "writeOnlyProperties" : [ "/properties/Data", "/properties/Uri" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/Version", "/properties/ChangeDescription", "/properties/Description", "/properties/Platform", "/properties/Data", "/properties/Uri", "/properties/KmsKeyId", "/properties/SupportedOsVersions" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "imagebuilder:TagResource", "imagebuilder:UntagResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iam:CreateServiceLinkedRole", "iam:GetRole", "kms:GenerateDataKey", "kms:GenerateDataKeyPair", "kms:GenerateDataKeyPairWithoutPlaintext", "kms:GenerateDataKeyWithoutPlaintext", "kms:Encrypt", "kms:Decrypt", "s3:GetObject", "s3:HeadBucket", "s3:GetBucketLocation", "imagebuilder:TagResource", "imagebuilder:GetComponent", "imagebuilder:CreateComponent" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iam:CreateServiceLinkedRole",
+        "iam:GetRole",
+        "kms:GenerateDataKey",
+        "kms:GenerateDataKeyPair",
+        "kms:GenerateDataKeyPairWithoutPlaintext",
+        "kms:GenerateDataKeyWithoutPlaintext",
+        "kms:Encrypt",
+        "kms:Decrypt",
+        "s3:GetObject",
+        "s3:HeadBucket",
+        "s3:GetBucketLocation",
+        "imagebuilder:TagResource",
+        "imagebuilder:GetComponent",
+        "imagebuilder:CreateComponent"
+      ]
     },
-    "update" : {
-      "permissions" : [ "imagebuilder:TagResource", "imagebuilder:UntagResource" ]
+    "delete": {
+      "permissions": [
+        "imagebuilder:GetComponent",
+        "imagebuilder:UntagResource",
+        "imagebuilder:DeleteComponent"
+      ]
     },
-    "read" : {
-      "permissions" : [ "imagebuilder:GetComponent", "kms:Decrypt" ]
-    },
-    "delete" : {
-      "permissions" : [ "imagebuilder:GetComponent", "imagebuilder:UntagResource", "imagebuilder:DeleteComponent" ]
-    },
-    "list" : {
-      "permissions" : [ "imagebuilder:ListComponents", "imagebuilder:ListComponentBuildVersions" ],
-      "handlerSchema" : {
-        "properties" : {
-          "Arn" : {
-            "$ref" : "resource-schema.json#/properties/Arn"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "Arn": {
+            "$ref": "resource-schema.json#/properties/Arn"
           }
         }
-      }
+      },
+      "permissions": [
+        "imagebuilder:ListComponents",
+        "imagebuilder:ListComponentBuildVersions"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "imagebuilder:GetComponent",
+        "kms:Decrypt"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "imagebuilder:TagResource",
+        "imagebuilder:UntagResource"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "^arn:[^:]+:imagebuilder:[^:]+:[^:]+:component/.+$",
+      "type": "string"
+    },
+    "ChangeDescription": {
+      "type": "string"
+    },
+    "Data": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Description": {
+      "type": "string"
+    },
+    "Encrypted": {
+      "type": "boolean"
+    },
+    "KmsKeyId": {
+      "type": "string"
+    },
+    "LatestVersion": {
+      "$ref": "#/definitions/LatestVersion"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "Platform": {
+      "enum": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "type": "string"
+    },
+    "SupportedOsVersions": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "Tags": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".{1,}": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Type": {
+      "enum": [
+        "BUILD",
+        "TEST"
+      ],
+      "type": "string"
+    },
+    "Uri": {
+      "type": "string"
+    },
+    "Version": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Type",
+    "/properties/Encrypted",
+    "/properties/LatestVersion",
+    "/properties/LatestVersion/Arn",
+    "/properties/LatestVersion/Major",
+    "/properties/LatestVersion/Minor",
+    "/properties/LatestVersion/Patch"
+  ],
+  "required": [
+    "Name",
+    "Platform",
+    "Version"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-imagebuilder",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "imagebuilder:TagResource",
+      "imagebuilder:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::ImageBuilder::Component",
+  "writeOnlyProperties": [
+    "/properties/Data",
+    "/properties/Uri"
+  ]
 }

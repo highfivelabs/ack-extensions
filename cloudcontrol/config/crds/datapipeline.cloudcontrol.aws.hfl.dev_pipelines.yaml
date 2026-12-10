@@ -49,36 +49,28 @@ spec:
           spec:
             properties:
               activate:
-                description: Indicates whether to validate and start the pipeline
-                  or stop an active pipeline. By default, the value is set to true.
                 type: boolean
               description:
-                description: A description of the pipeline.
                 type: string
                 x-kubernetes-validations:
                 - message: 'description is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the pipeline.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               parameterObjects:
-                description: The parameter objects used with the pipeline.
                 items:
                   properties:
                     attributes:
-                      description: The attributes of the parameter object.
                       items:
                         properties:
                           key:
-                            description: The field identifier.
                             type: string
                           stringValue:
-                            description: The field value, expressed as a String.
                             type: string
                         required:
                         - key
@@ -86,7 +78,6 @@ spec:
                         type: object
                       type: array
                     id:
-                      description: The ID of the parameter object.
                       type: string
                   required:
                   - attributes
@@ -94,14 +85,11 @@ spec:
                   type: object
                 type: array
               parameterValues:
-                description: The parameter values used with the pipeline.
                 items:
                   properties:
                     id:
-                      description: The ID of the parameter value.
                       type: string
                     stringValue:
-                      description: The field value, expressed as a String.
                       type: string
                   required:
                   - id
@@ -109,42 +97,24 @@ spec:
                   type: object
                 type: array
               pipelineObjects:
-                description: The objects that define the pipeline. These objects overwrite
-                  the existing pipeline definition. Not all objects, fields, and values
-                  can be updated. For information about restrictions, see Editing
-                  Your Pipeline in the AWS Data Pipeline Developer Guide.
                 items:
                   properties:
                     fields:
-                      description: Key-value pairs that define the properties of the
-                        object.
                       items:
                         properties:
                           key:
-                            description: Specifies the name of a field for a particular
-                              object. To view valid values for a particular field,
-                              see Pipeline Object Reference in the AWS Data Pipeline
-                              Developer Guide.
                             type: string
                           refValue:
-                            description: A field value that you specify as an identifier
-                              of another object in the same pipeline definition.
                             type: string
                           stringValue:
-                            description: A field value that you specify as a string.
-                              To view valid values for a particular field, see Pipeline
-                              Object Reference in the AWS Data Pipeline Developer
-                              Guide.
                             type: string
                         required:
                         - key
                         type: object
                       type: array
                     id:
-                      description: The ID of the object.
                       type: string
                     name:
-                      description: The name of the object.
                       type: string
                   required:
                   - fields
@@ -153,17 +123,11 @@ spec:
                   type: object
                 type: array
               pipelineTags:
-                description: A list of arbitrary tags (key-value pairs) to associate
-                  with the pipeline, which you can use to control permissions. For
-                  more information, see Controlling Access to Pipelines and Resources
-                  in the AWS Data Pipeline Developer Guide.
                 items:
                   properties:
                     key:
-                      description: The key name of a tag.
                       type: string
                     value:
-                      description: The value to associate with the key name.
                       type: string
                   required:
                   - key

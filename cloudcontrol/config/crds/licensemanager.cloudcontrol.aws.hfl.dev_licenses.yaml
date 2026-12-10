@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               beneficiary:
-                description: Beneficiary of the license.
                 type: string
               consumptionConfiguration:
                 properties:
@@ -94,7 +93,6 @@ spec:
                   type: object
                 type: array
               homeRegion:
-                description: Home region for the created license.
                 type: string
               issuer:
                 properties:
@@ -118,28 +116,21 @@ spec:
                   type: object
                 type: array
               licenseName:
-                description: Name for the created license.
                 type: string
               productName:
-                description: Product name for the created license.
                 type: string
               productSKU:
-                description: ProductSKU of the license.
                 maxLength: 1024
                 minLength: 1
                 type: string
               status:
                 type: string
               tags:
-                description: A list of tags to attach.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       type: string
                     value:
-                      description: The value for the tag.
                       type: string
                   required:
                   - key
@@ -149,10 +140,8 @@ spec:
               validity:
                 properties:
                   begin:
-                    description: Validity begin date for the license.
                     type: string
                   end:
-                    description: Validity begin date for the license.
                     type: string
                 required:
                 - begin
@@ -239,7 +228,6 @@ spec:
               licenseArn:
                 type: string
               version:
-                description: The version of the license.
                 type: string
             type: object
         required:

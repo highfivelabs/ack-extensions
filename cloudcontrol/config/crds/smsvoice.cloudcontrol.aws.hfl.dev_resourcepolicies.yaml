@@ -49,12 +49,9 @@ spec:
           spec:
             properties:
               policyDocument:
-                description: The JSON formatted resource-based policy to attach.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               resourceArn:
-                description: The Amazon Resource Name (ARN) of the AWS End User Messaging
-                  SMS and Voice resource to attach the resource-based policy to.
                 type: string
                 x-kubernetes-validations:
                 - message: 'resourceArn is create-only (CloudFormation createOnlyProperties):

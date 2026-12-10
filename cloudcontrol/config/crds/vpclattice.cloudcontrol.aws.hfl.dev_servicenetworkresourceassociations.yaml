@@ -73,7 +73,6 @@ spec:
                   rule: self == oldSelf
               tags:
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       maxLength: 128

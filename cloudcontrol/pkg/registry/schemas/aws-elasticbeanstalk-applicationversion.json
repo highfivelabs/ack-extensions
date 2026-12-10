@@ -1,175 +1,213 @@
 {
-  "typeName" : "AWS::ElasticBeanstalk::ApplicationVersion",
-  "description" : "Resource Type definition for AWS::ElasticBeanstalk::ApplicationVersion",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-elasticbeanstalk.git",
-  "properties" : {
-    "Id" : {
-      "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/SourceBundle",
+    "/properties/ApplicationName",
+    "/properties/ImageConfiguration",
+    "/properties/BuildConfiguration",
+    "/properties/Process"
+  ],
+  "definitions": {
+    "BuildConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ArtifactName": {
+          "type": "string"
+        },
+        "CodeBuildServiceRole": {
+          "type": "string"
+        },
+        "ComputeType": {
+          "enum": [
+            "BUILD_GENERAL1_SMALL",
+            "BUILD_GENERAL1_MEDIUM",
+            "BUILD_GENERAL1_LARGE"
+          ],
+          "type": "string"
+        },
+        "Image": {
+          "type": "string"
+        },
+        "TimeoutInMinutes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "CodeBuildServiceRole",
+        "Image"
+      ],
+      "type": "object"
     },
-    "ApplicationName" : {
-      "description" : "The name of the Elastic Beanstalk application that is associated with this application version. ",
-      "type" : "string"
+    "ImageBuildConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Architecture": {
+          "enum": [
+            "amd64",
+            "arm64"
+          ],
+          "type": "string"
+        },
+        "Buildpack": {
+          "type": "string"
+        },
+        "CodeBuildServiceRole": {
+          "type": "string"
+        },
+        "ComputeType": {
+          "enum": [
+            "BUILD_GENERAL1_SMALL",
+            "BUILD_GENERAL1_MEDIUM",
+            "BUILD_GENERAL1_LARGE"
+          ],
+          "type": "string"
+        },
+        "DockerfileLocation": {
+          "type": "string"
+        },
+        "TimeoutInMinutes": {
+          "type": "integer"
+        },
+        "Type": {
+          "enum": [
+            "docker",
+            "buildpack"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "Type",
+        "CodeBuildServiceRole"
+      ],
+      "type": "object"
     },
-    "Description" : {
-      "description" : "A description of this application version.",
-      "type" : "string"
+    "ImageConfiguration": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "Source"
+          ]
+        },
+        {
+          "required": [
+            "Build"
+          ]
+        }
+      ],
+      "properties": {
+        "Build": {
+          "$ref": "#/definitions/ImageBuildConfiguration"
+        },
+        "Source": {
+          "$ref": "#/definitions/ImageSource"
+        }
+      },
+      "type": "object"
     },
-    "Process" : {
-      "description" : "Pre-process and validate the environment manifest (`env.yaml`) and configuration files in the source bundle. Leave unset for the service default.",
-      "type" : "boolean"
+    "ImageSource": {
+      "additionalProperties": false,
+      "properties": {
+        "Uri": {
+          "type": "string"
+        }
+      },
+      "type": "object"
     },
-    "SourceBundle" : {
-      "description" : "The Amazon S3 bucket and key that identify the location of the source bundle for this version. ",
-      "$ref" : "#/definitions/SourceBundle"
-    },
-    "BuildConfiguration" : {
-      "description" : "Settings for an AWS CodeBuild build that packages and builds an application version from source code.",
-      "$ref" : "#/definitions/BuildConfiguration"
-    },
-    "ImageConfiguration" : {
-      "description" : "Configuration for image-based application versions.",
-      "$ref" : "#/definitions/ImageConfiguration"
+    "SourceBundle": {
+      "additionalProperties": false,
+      "properties": {
+        "S3Bucket": {
+          "type": "string"
+        },
+        "S3Key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "S3Bucket",
+        "S3Key"
+      ],
+      "type": "object"
     }
   },
-  "definitions" : {
-    "SourceBundle" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "S3Bucket" : {
-          "description" : "The Amazon S3 bucket where the data is located.",
-          "type" : "string"
-        },
-        "S3Key" : {
-          "description" : "The Amazon S3 key where the data is located.",
-          "type" : "string"
-        }
-      },
-      "required" : [ "S3Bucket", "S3Key" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "elasticbeanstalk:CreateApplicationVersion",
+        "elasticbeanstalk:DescribeApplicationVersions",
+        "s3:GetObject",
+        "s3:PutObject"
+      ]
     },
-    "ImageSource" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Uri" : {
-          "description" : "The URI of the container image, e.g. an ECR image URI.",
-          "type" : "string"
-        }
-      }
+    "delete": {
+      "permissions": [
+        "elasticbeanstalk:DeleteApplicationVersion",
+        "elasticbeanstalk:DescribeApplicationVersions"
+      ]
     },
-    "BuildConfiguration" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "CodeBuildServiceRole" : {
-          "description" : "The ARN of the IAM role that AWS CodeBuild assumes to build the application version.",
-          "type" : "string"
-        },
-        "Image" : {
-          "description" : "The CodeBuild image used for the build environment.",
-          "type" : "string"
-        },
-        "ComputeType" : {
-          "description" : "The compute type for the CodeBuild build environment.",
-          "type" : "string",
-          "enum" : [ "BUILD_GENERAL1_SMALL", "BUILD_GENERAL1_MEDIUM", "BUILD_GENERAL1_LARGE" ]
-        },
-        "TimeoutInMinutes" : {
-          "description" : "The timeout for the CodeBuild build, in minutes.",
-          "type" : "integer"
-        },
-        "ArtifactName" : {
-          "description" : "The name of the build artifact.",
-          "type" : "string"
-        }
-      },
-      "required" : [ "CodeBuildServiceRole", "Image" ]
+    "list": {
+      "permissions": [
+        "elasticbeanstalk:DescribeApplicationVersions"
+      ]
     },
-    "ImageConfiguration" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Source" : {
-          "description" : "The container image source for this version, as an ECR image URI.",
-          "$ref" : "#/definitions/ImageSource"
-        },
-        "Build" : {
-          "description" : "Configuration for building a container image from source code.",
-          "$ref" : "#/definitions/ImageBuildConfiguration"
-        }
-      },
-      "oneOf" : [ {
-        "required" : [ "Source" ]
-      }, {
-        "required" : [ "Build" ]
-      } ]
+    "read": {
+      "permissions": [
+        "elasticbeanstalk:DescribeApplicationVersions"
+      ]
     },
-    "ImageBuildConfiguration" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Type" : {
-          "description" : "The type of image build: docker or buildpack.",
-          "type" : "string",
-          "enum" : [ "docker", "buildpack" ]
-        },
-        "DockerfileLocation" : {
-          "description" : "The path to the Dockerfile, relative to the source root.",
-          "type" : "string"
-        },
-        "Buildpack" : {
-          "description" : "The buildpack to use for building the image.",
-          "type" : "string"
-        },
-        "Architecture" : {
-          "description" : "The target architecture for the built container image.",
-          "type" : "string",
-          "enum" : [ "amd64", "arm64" ]
-        },
-        "CodeBuildServiceRole" : {
-          "description" : "The ARN of the IAM role that AWS CodeBuild assumes to build the application version.",
-          "type" : "string"
-        },
-        "ComputeType" : {
-          "description" : "The compute type for the CodeBuild build environment.",
-          "type" : "string",
-          "enum" : [ "BUILD_GENERAL1_SMALL", "BUILD_GENERAL1_MEDIUM", "BUILD_GENERAL1_LARGE" ]
-        },
-        "TimeoutInMinutes" : {
-          "description" : "The timeout for the CodeBuild build, in minutes.",
-          "type" : "integer"
-        }
-      },
-      "required" : [ "Type", "CodeBuildServiceRole" ]
+    "update": {
+      "permissions": [
+        "elasticbeanstalk:UpdateApplicationVersion",
+        "elasticbeanstalk:DescribeApplicationVersions"
+      ]
     }
   },
-  "required" : [ "ApplicationName" ],
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  },
-  "createOnlyProperties" : [ "/properties/SourceBundle", "/properties/ApplicationName", "/properties/ImageConfiguration", "/properties/BuildConfiguration", "/properties/Process" ],
-  "primaryIdentifier" : [ "/properties/ApplicationName", "/properties/Id" ],
-  "readOnlyProperties" : [ "/properties/Id" ],
-  "writeOnlyProperties" : [ "/properties/BuildConfiguration", "/properties/ImageConfiguration", "/properties/Process" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "elasticbeanstalk:CreateApplicationVersion", "elasticbeanstalk:DescribeApplicationVersions", "s3:GetObject", "s3:PutObject" ]
+  "primaryIdentifier": [
+    "/properties/ApplicationName",
+    "/properties/Id"
+  ],
+  "properties": {
+    "ApplicationName": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "elasticbeanstalk:DescribeApplicationVersions" ]
+    "BuildConfiguration": {
+      "$ref": "#/definitions/BuildConfiguration"
     },
-    "update" : {
-      "permissions" : [ "elasticbeanstalk:UpdateApplicationVersion", "elasticbeanstalk:DescribeApplicationVersions" ]
+    "Description": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "elasticbeanstalk:DeleteApplicationVersion", "elasticbeanstalk:DescribeApplicationVersions" ]
+    "Id": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "elasticbeanstalk:DescribeApplicationVersions" ]
+    "ImageConfiguration": {
+      "$ref": "#/definitions/ImageConfiguration"
+    },
+    "Process": {
+      "type": "boolean"
+    },
+    "SourceBundle": {
+      "$ref": "#/definitions/SourceBundle"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Id"
+  ],
+  "required": [
+    "ApplicationName"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-elasticbeanstalk.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::ElasticBeanstalk::ApplicationVersion",
+  "writeOnlyProperties": [
+    "/properties/BuildConfiguration",
+    "/properties/ImageConfiguration",
+    "/properties/Process"
+  ]
 }

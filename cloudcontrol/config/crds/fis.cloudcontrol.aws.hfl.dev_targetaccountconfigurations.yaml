@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               accountId:
-                description: The AWS account ID of the target account.
                 maxLength: 512
                 type: string
                 x-kubernetes-validations:
@@ -57,19 +56,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: The description of the target account.
                 maxLength: 512
                 type: string
               experimentTemplateId:
-                description: The ID of the experiment template.
                 type: string
                 x-kubernetes-validations:
                 - message: 'experimentTemplateId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: The Amazon Resource Name (ARN) of an IAM role for the
-                  target account.
                 maxLength: 1224
                 type: string
             required:

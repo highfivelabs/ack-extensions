@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               description:
-                description: An optional description of the workflow definition's
-                  purpose and functionality.
                 maxLength: 4000
                 minLength: 1
                 type: string
@@ -59,18 +57,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               exportConfig:
-                description: Configuration settings for exporting workflow execution
-                  data and logs to Amazon S3.
                 properties:
                   s3BucketName:
-                    description: The name of the Amazon S3 bucket for exporting workflow
-                      data.
                     maxLength: 63
                     minLength: 3
                     type: string
                   s3KeyPrefix:
-                    description: An optional prefix for Amazon S3 object keys to organize
-                      exported data.
                     maxLength: 100
                     minLength: 1
                     type: string
@@ -82,8 +74,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the workflow definition. Must be unique within
-                  your account and region.
                 maxLength: 40
                 minLength: 1
                 type: string
@@ -121,7 +111,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the workflow definition.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -175,10 +164,8 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the workflow definition was created.
                 type: string
               status:
-                description: The current status of the workflow definition.
                 type: string
             type: object
         required:

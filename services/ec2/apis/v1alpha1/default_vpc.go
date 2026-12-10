@@ -55,7 +55,6 @@ type DefaultVPCStatus struct {
 	OwnerID *string `json:"ownerID,omitempty"`
 }
 
-// DefaultVPC is the Schema for the DefaultVPCs API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hfldefaultvpc

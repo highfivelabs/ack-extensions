@@ -49,17 +49,14 @@ spec:
           spec:
             properties:
               additionalPeerNetworkCidrs:
-                description: The additional CIDR blocks for the ODB peering connection.
                 items:
                   type: string
                 type: array
               displayName:
-                description: The name of the ODB peering connection.
                 maxLength: 255
                 minLength: 1
                 type: string
               odbNetworkId:
-                description: The unique identifier of the ODB network.
                 maxLength: 2048
                 minLength: 6
                 type: string
@@ -68,7 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               peerNetworkId:
-                description: The unique identifier of the peer network.
                 maxLength: 2048
                 minLength: 6
                 type: string
@@ -77,9 +73,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               peerNetworkRouteTableIds:
-                description: The unique identifier of the VPC route table for which
-                  a route to the ODB network is automatically created during peering
-                  connection establishment.
                 items:
                   type: string
                 type: array
@@ -89,24 +82,13 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: Tags to assign to the Odb peering connection.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that''s 1 to 128 Unicode characters in length and can''t be
-                        prefixed with aws:. You can use any of the following characters:
-                        Unicode letters, digits, whitespace, _, ., :, /, =, +, @,
-                        -, and ".'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that''s 1 to 256 characters in length. You can use any of
-                        the following characters: Unicode letters, digits, whitespace,
-                        _, ., /, =, +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -193,19 +175,14 @@ spec:
                   type: object
                 type: array
               odbNetworkArn:
-                description: The Amazon Resource Name (ARN) of the ODB network.
                 type: string
               odbPeeringConnectionArn:
-                description: The Amazon Resource Name (ARN) of the ODB peering connection.
                 type: string
               odbPeeringConnectionId:
-                description: The unique identifier of the ODB peering connection.
                 type: string
               peerNetworkArn:
-                description: The Amazon Resource Name (ARN) of the peer network.
                 type: string
               peerNetworkCidrs:
-                description: The CIDR blocks for the ODB peering connection.
                 items:
                   type: string
                 type: array

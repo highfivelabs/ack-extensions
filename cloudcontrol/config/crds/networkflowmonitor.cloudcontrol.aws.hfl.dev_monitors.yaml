@@ -49,15 +49,11 @@ spec:
           spec:
             properties:
               localResources:
-                description: The local resources to monitor.
                 items:
-                  description: A local resource is the host where the agent is installed.
                   properties:
                     identifier:
-                      description: The identifier of the local resource.
                       type: string
                     type:
-                      description: The type of the local resource.
                       enum:
                       - AWS::EC2::VPC
                       - AWS::AvailabilityZone
@@ -72,7 +68,6 @@ spec:
                 minItems: 1
                 type: array
               monitorName:
-                description: The name of the monitor.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -81,16 +76,11 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               remoteResources:
-                description: The remote resources to monitor.
                 items:
-                  description: A remote resource is the other endpoint in a network
-                    flow.
                   properties:
                     identifier:
-                      description: The identifier of the remote resource.
                       type: string
                     type:
-                      description: The type of the remote resource.
                       enum:
                       - AWS::EC2::VPC
                       - AWS::AvailabilityZone
@@ -104,7 +94,6 @@ spec:
                   type: object
                 type: array
               scopeArn:
-                description: The Amazon Resource Name (ARN) of the scope for the monitor.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -113,7 +102,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags for the monitor.
                 items:
                   properties:
                     key:
@@ -158,7 +146,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the monitor.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -212,13 +199,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The date and time when the monitor was created.
                 type: string
               modifiedAt:
-                description: The date and time when the monitor was last modified.
                 type: string
               monitorStatus:
-                description: The status of the monitor.
                 type: string
             type: object
         required:

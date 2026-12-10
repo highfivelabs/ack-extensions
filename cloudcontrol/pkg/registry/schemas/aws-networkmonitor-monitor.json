@@ -1,99 +1,138 @@
 {
-  "typeName" : "AWS::NetworkMonitor::Monitor",
-  "description" : "An Amazon CloudWatch Network Monitor resource that monitors network traffic between a source VPC subnet and a destination IP address.",
-  "properties" : {
-    "MonitorArn" : {
-      "type" : "string",
-      "description" : "The ARN of the monitor.",
-      "minLength" : 20,
-      "maxLength" : 512,
-      "pattern" : "^arn:.*$"
-    },
-    "MonitorName" : {
-      "type" : "string",
-      "description" : "The name identifying the monitor. It can contain only letters, underscores (_), or dashes (-), and can be up to 200 characters.",
-      "minLength" : 1,
-      "maxLength" : 200,
-      "pattern" : "^[a-zA-Z0-9_-]+$"
-    },
-    "AggregationPeriod" : {
-      "type" : "integer",
-      "description" : "The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.",
-      "minimum" : 30
-    },
-    "State" : {
-      "type" : "string",
-      "description" : "The state of the monitor.",
-      "enum" : [ "PENDING", "ACTIVE", "INACTIVE", "ERROR", "DELETING" ]
-    },
-    "CreatedAt" : {
-      "type" : "string",
-      "description" : "The time and date when the monitor was created.",
-      "format" : "date-time"
-    },
-    "ModifiedAt" : {
-      "type" : "string",
-      "description" : "The time and date when the monitor was last modified.",
-      "format" : "date-time"
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "The tags for the monitor.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "maxItems" : 200,
-      "insertionOrder" : false
-    }
-  },
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalIdentifiers": [
+    [
+      "/properties/MonitorName"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/MonitorName"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "required" : [ "MonitorName" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/MonitorArn", "/properties/State", "/properties/CreatedAt", "/properties/ModifiedAt" ],
-  "createOnlyProperties" : [ "/properties/MonitorName" ],
-  "primaryIdentifier" : [ "/properties/MonitorArn" ],
-  "additionalIdentifiers" : [ [ "/properties/MonitorName" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "networkmonitor:TagResource", "networkmonitor:UntagResource", "networkmonitor:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "networkmonitor:CreateMonitor", "networkmonitor:GetMonitor", "networkmonitor:TagResource", "iam:CreateServiceLinkedRole" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "networkmonitor:CreateMonitor",
+        "networkmonitor:GetMonitor",
+        "networkmonitor:TagResource",
+        "iam:CreateServiceLinkedRole"
+      ]
     },
-    "read" : {
-      "permissions" : [ "networkmonitor:GetMonitor", "networkmonitor:ListTagsForResource" ]
+    "delete": {
+      "permissions": [
+        "networkmonitor:DeleteMonitor",
+        "networkmonitor:GetMonitor"
+      ]
     },
-    "update" : {
-      "permissions" : [ "networkmonitor:UpdateMonitor", "networkmonitor:GetMonitor", "networkmonitor:TagResource", "networkmonitor:UntagResource", "networkmonitor:ListTagsForResource" ]
+    "list": {
+      "permissions": [
+        "networkmonitor:ListMonitors"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "networkmonitor:DeleteMonitor", "networkmonitor:GetMonitor" ]
+    "read": {
+      "permissions": [
+        "networkmonitor:GetMonitor",
+        "networkmonitor:ListTagsForResource"
+      ]
     },
-    "list" : {
-      "permissions" : [ "networkmonitor:ListMonitors" ]
+    "update": {
+      "permissions": [
+        "networkmonitor:UpdateMonitor",
+        "networkmonitor:GetMonitor",
+        "networkmonitor:TagResource",
+        "networkmonitor:UntagResource",
+        "networkmonitor:ListTagsForResource"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/MonitorArn"
+  ],
+  "properties": {
+    "AggregationPeriod": {
+      "minimum": 30,
+      "type": "integer"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "ModifiedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "MonitorArn": {
+      "maxLength": 512,
+      "minLength": 20,
+      "pattern": "^arn:.*$",
+      "type": "string"
+    },
+    "MonitorName": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
+    },
+    "State": {
+      "enum": [
+        "PENDING",
+        "ACTIVE",
+        "INACTIVE",
+        "ERROR",
+        "DELETING"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/MonitorArn",
+    "/properties/State",
+    "/properties/CreatedAt",
+    "/properties/ModifiedAt"
+  ],
+  "required": [
+    "MonitorName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "networkmonitor:TagResource",
+      "networkmonitor:UntagResource",
+      "networkmonitor:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::NetworkMonitor::Monitor"
 }

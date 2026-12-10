@@ -48,27 +48,19 @@ spec:
           spec:
             properties:
               attributes:
-                description: Union of field attributes
                 properties:
                   text:
-                    description: Field attributes for Text field type
                     properties:
                       isMultiline:
-                        description: Attribute that defines rendering component and
-                          validation
                         type: boolean
                     required:
                     - isMultiline
                     type: object
                 type: object
               description:
-                description: A description explaining the purpose and usage of this
-                  field in cases. Helps agents and administrators understand what
-                  information should be captured in this field.
                 maxLength: 255
                 type: string
               domainId:
-                description: The unique identifier of the Cases domain.
                 maxLength: 500
                 minLength: 1
                 type: string
@@ -77,31 +69,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The display name of the field as it appears to agents
-                  in the case interface. Should be descriptive and user-friendly (e.g.,
-                  'Customer Priority Level', 'Issue Category').
                 maxLength: 100
                 minLength: 1
                 type: string
               tags:
-                description: The tags that you attach to this field.
                 items:
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -111,11 +89,6 @@ spec:
                   type: object
                 type: array
               type:
-                description: 'The data type of the field, which determines validation
-                  rules, input constraints, and display format. Each type has specific
-                  constraints: Text (string input), Number (numeric values), Boolean
-                  (true/false), DateTime (date/time picker), SingleSelect (dropdown
-                  options), Url (URL validation), User (Amazon Connect user selection).'
                 enum:
                 - Text
                 - Number
@@ -208,21 +181,14 @@ spec:
                   type: object
                 type: array
               createdTime:
-                description: The time at which the field was created.
                 type: string
               fieldArn:
-                description: The Amazon Resource Name (ARN) of the field.
                 type: string
               fieldId:
-                description: The unique identifier of a field.
                 type: string
               lastModifiedTime:
-                description: The time at which the field was created or last modified.
                 type: string
               namespace:
-                description: Indicates whether this is a System field (predefined
-                  by AWS) or a Custom field (created by your organization). System
-                  fields cannot be modified or deleted.
                 type: string
             type: object
         required:

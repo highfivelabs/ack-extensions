@@ -49,11 +49,9 @@ spec:
           spec:
             properties:
               comment:
-                description: Any comments to include about the traffic policy.
                 maxLength: 1024
                 type: string
               document:
-                description: The definition of the traffic policy in JSON format.
                 maxLength: 102400
                 type: string
                 x-kubernetes-validations:
@@ -61,7 +59,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the traffic policy.
                 maxLength: 512
                 type: string
                 x-kubernetes-validations:
@@ -96,7 +93,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the traffic policy.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -150,17 +146,10 @@ spec:
                   type: object
                 type: array
               id:
-                description: The ID that Amazon Route 53 assigned to the traffic policy
-                  when it was created.
                 type: string
               type:
-                description: The DNS type of the resource record sets that Amazon
-                  Route 53 creates when the traffic policy is used to create a traffic
-                  policy instance.
                 type: string
               version:
-                description: The version number that Amazon Route 53 assigned to the
-                  traffic policy.
                 type: integer
             type: object
         required:

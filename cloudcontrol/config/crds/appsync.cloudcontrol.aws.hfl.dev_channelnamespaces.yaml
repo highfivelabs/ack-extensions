@@ -49,26 +49,22 @@ spec:
           spec:
             properties:
               apiId:
-                description: AppSync Api Id that this Channel Namespace belongs to.
                 type: string
                 x-kubernetes-validations:
                 - message: 'apiId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               codeHandlers:
-                description: String of APPSYNC_JS code to be used by the handlers.
                 maxLength: 32768
                 minLength: 1
                 type: string
               codeS3Location:
-                description: The Amazon S3 endpoint where the code is located.
                 type: string
               handlerConfigs:
                 properties:
                   onPublish:
                     properties:
                       behavior:
-                        description: Integration behavior for a handler configuration.
                         enum:
                         - CODE
                         - DIRECT
@@ -76,14 +72,12 @@ spec:
                       integration:
                         properties:
                           dataSourceName:
-                            description: Data source to invoke for this integration.
                             maxLength: 512
                             minLength: 1
                             type: string
                           lambdaConfig:
                             properties:
                               invokeType:
-                                description: Invocation type for direct lambda integrations.
                                 enum:
                                 - REQUEST_RESPONSE
                                 - EVENT
@@ -101,7 +95,6 @@ spec:
                   onSubscribe:
                     properties:
                       behavior:
-                        description: Integration behavior for a handler configuration.
                         enum:
                         - CODE
                         - DIRECT
@@ -109,14 +102,12 @@ spec:
                       integration:
                         properties:
                           dataSourceName:
-                            description: Data source to invoke for this integration.
                             maxLength: 512
                             minLength: 1
                             type: string
                           lambdaConfig:
                             properties:
                               invokeType:
-                                description: Invocation type for direct lambda integrations.
                                 enum:
                                 - REQUEST_RESPONSE
                                 - EVENT
@@ -133,7 +124,6 @@ spec:
                     type: object
                 type: object
               name:
-                description: Namespace indentifier.
                 maxLength: 50
                 minLength: 1
                 type: string
@@ -143,10 +133,8 @@ spec:
                   rule: self == oldSelf
               publishAuthModes:
                 items:
-                  description: An auth mode.
                   properties:
                     authType:
-                      description: Security configuration for your AppSync API.
                       enum:
                       - AMAZON_COGNITO_USER_POOLS
                       - AWS_IAM
@@ -158,10 +146,8 @@ spec:
                 type: array
               subscribeAuthModes:
                 items:
-                  description: An auth mode.
                   properties:
                     authType:
-                      description: Security configuration for your AppSync API.
                       enum:
                       - AMAZON_COGNITO_USER_POOLS
                       - AWS_IAM
@@ -172,21 +158,13 @@ spec:
                   type: object
                 type: array
               tags:
-                description: An arbitrary set of tags (key-value pairs) for this AppSync
-                  API.
                 items:
-                  description: An arbitrary set of tags (key-value pairs) for this
-                    AppSync API.
                   properties:
                     key:
-                      description: A string used to identify this tag. You can specify
-                        a maximum of 128 characters for a tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: A string containing the value for this tag. You
-                        can specify a maximum of 256 characters for a tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -223,7 +201,6 @@ spec:
                 - region
                 type: object
               channelNamespaceArn:
-                description: The Amazon Resource Name (ARN) for the Channel Namespace.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

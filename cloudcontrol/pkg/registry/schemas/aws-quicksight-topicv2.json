@@ -1,239 +1,286 @@
 {
-  "typeName" : "AWS::QuickSight::TopicV2",
-  "description" : "Definition of the AWS::QuickSight::TopicV2 Resource Type.",
-  "definitions" : {
-    "CustomInstructions" : {
-      "type" : "object",
-      "properties" : {
-        "CustomInstructionsString" : {
-          "type" : "string",
-          "maxLength" : 5000,
-          "minLength" : 0
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AwsAccountId",
+    "/properties/FolderArns",
+    "/properties/TopicId",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "CustomInstructions": {
+      "additionalProperties": false,
+      "properties": {
+        "CustomInstructionsString": {
+          "maxLength": 5000,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "CustomInstructionsString" ],
-      "additionalProperties" : false
+      "required": [
+        "CustomInstructionsString"
+      ],
+      "type": "object"
     },
-    "DataSetReference" : {
-      "type" : "object",
-      "description" : "A dataset reference used by a V2 (SEMANTIC_VIEW) topic.",
-      "properties" : {
-        "DataSetArn" : {
-          "type" : "string"
+    "DataSetReference": {
+      "additionalProperties": false,
+      "properties": {
+        "DataSetArn": {
+          "type": "string"
         },
-        "DataSetName" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "DataSetName": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "DataSetArn" ],
-      "additionalProperties" : false
+      "required": [
+        "DataSetArn"
+      ],
+      "type": "object"
     },
-    "DataSetRelation" : {
-      "type" : "object",
-      "description" : "A relation between two datasets referenced by a V2 (SEMANTIC_VIEW) topic.",
-      "properties" : {
-        "Left" : {
-          "$ref" : "#/definitions/DataSetRelationEndpoint"
+    "DataSetRelation": {
+      "additionalProperties": false,
+      "properties": {
+        "Left": {
+          "$ref": "#/definitions/DataSetRelationEndpoint"
         },
-        "Right" : {
-          "$ref" : "#/definitions/DataSetRelationEndpoint"
+        "Right": {
+          "$ref": "#/definitions/DataSetRelationEndpoint"
         }
       },
-      "required" : [ "Left", "Right" ],
-      "additionalProperties" : false
+      "required": [
+        "Left",
+        "Right"
+      ],
+      "type": "object"
     },
-    "DataSetRelationEndpoint" : {
-      "type" : "object",
-      "properties" : {
-        "DataSetArn" : {
-          "type" : "string"
-        },
-        "ColumnNames" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
+    "DataSetRelationEndpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "ColumnNames": {
+          "items": {
+            "type": "string"
           },
-          "maxItems" : 5,
-          "minItems" : 1
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        "DataSetArn": {
+          "type": "string"
         }
       },
-      "required" : [ "DataSetArn", "ColumnNames" ],
-      "additionalProperties" : false
+      "required": [
+        "DataSetArn",
+        "ColumnNames"
+      ],
+      "type": "object"
     },
-    "ResourcePermission" : {
-      "type" : "object",
-      "properties" : {
-        "Principal" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1
-        },
-        "Actions" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
+    "ResourcePermission": {
+      "additionalProperties": false,
+      "properties": {
+        "Actions": {
+          "items": {
+            "type": "string"
           },
-          "maxItems" : 20,
-          "minItems" : 1
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array"
+        },
+        "Principal": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Actions", "Principal" ],
-      "additionalProperties" : false
+      "required": [
+        "Actions",
+        "Principal"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "description" : "<p>The key or keys of the key-value pairs for the resource tag or tags assigned to the\n            resource.</p>",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1,
-          "description" : "<p>Tag key.</p>"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1,
-          "description" : "<p>Tag value.</p>"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "TopicV2Details" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1
-        },
-        "Description" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
-        },
-        "DataSets" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/DataSetReference"
+    "TopicV2Details": {
+      "additionalProperties": false,
+      "properties": {
+        "DataSetRelations": {
+          "items": {
+            "$ref": "#/definitions/DataSetRelation"
           },
-          "maxItems" : 32,
-          "minItems" : 1
+          "maxItems": 32,
+          "minItems": 0,
+          "type": "array"
         },
-        "DataSetRelations" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/DataSetRelation"
+        "DataSets": {
+          "items": {
+            "$ref": "#/definitions/DataSetReference"
           },
-          "maxItems" : 32,
-          "minItems" : 0
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "Description": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        },
+        "Name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Name" ],
-      "additionalProperties" : false
+      "required": [
+        "Name"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "quicksight:CreateTopic",
+        "quicksight:PassDataSet",
+        "quicksight:CreateFolderMembership",
+        "quicksight:ListFoldersForResource",
+        "quicksight:TagResource",
+        "quicksight:UpdateTopicPermissions"
+      ]
     },
-    "AwsAccountId" : {
-      "type" : "string",
-      "maxLength" : 12,
-      "minLength" : 12,
-      "pattern" : "^[0-9]{12}$"
+    "delete": {
+      "permissions": [
+        "quicksight:DeleteTopic"
+      ]
     },
-    "CustomInstructions" : {
-      "$ref" : "#/definitions/CustomInstructions"
+    "list": {
+      "permissions": [
+        "quicksight:ListTopics"
+      ]
     },
-    "DataSets" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/DataSetReference"
-      },
-      "maxItems" : 32,
-      "minItems" : 1
+    "read": {
+      "permissions": [
+        "quicksight:DescribeTopic",
+        "quicksight:DescribeTopicPermissions",
+        "quicksight:ListTagsForResource"
+      ]
     },
-    "DataSetRelations" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/DataSetRelation"
-      },
-      "maxItems" : 32,
-      "minItems" : 0
-    },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 0
-    },
-    "FolderArns" : {
-      "type" : "array",
-      "items" : {
-        "type" : "string"
-      },
-      "maxItems" : 20,
-      "minItems" : 0
-    },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 128,
-      "minLength" : 1
-    },
-    "Permissions" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ResourcePermission"
-      },
-      "maxItems" : 64,
-      "minItems" : 1
-    },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "maxItems" : 200,
-      "minItems" : 1
-    },
-    "TopicId" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 0,
-      "pattern" : "^[A-Za-z0-9-_.\\\\+]*$"
+    "update": {
+      "permissions": [
+        "quicksight:UpdateTopic",
+        "quicksight:PassDataSet",
+        "quicksight:CreateFolderMembership",
+        "quicksight:DeleteFolderMembership",
+        "quicksight:ListFoldersForResource",
+        "quicksight:DescribeTopicPermissions",
+        "quicksight:UpdateTopicPermissions"
+      ]
     }
   },
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "writeOnlyProperties" : [ "/properties/FolderArns" ],
-  "createOnlyProperties" : [ "/properties/AwsAccountId", "/properties/FolderArns", "/properties/TopicId", "/properties/Tags" ],
-  "primaryIdentifier" : [ "/properties/AwsAccountId", "/properties/TopicId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "quicksight:CreateTopic", "quicksight:PassDataSet", "quicksight:CreateFolderMembership", "quicksight:ListFoldersForResource", "quicksight:TagResource", "quicksight:UpdateTopicPermissions" ]
+  "primaryIdentifier": [
+    "/properties/AwsAccountId",
+    "/properties/TopicId"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "quicksight:DescribeTopic", "quicksight:DescribeTopicPermissions", "quicksight:ListTagsForResource" ]
+    "AwsAccountId": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "^[0-9]{12}$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "quicksight:UpdateTopic", "quicksight:PassDataSet", "quicksight:CreateFolderMembership", "quicksight:DeleteFolderMembership", "quicksight:ListFoldersForResource", "quicksight:DescribeTopicPermissions", "quicksight:UpdateTopicPermissions" ]
+    "CustomInstructions": {
+      "$ref": "#/definitions/CustomInstructions"
     },
-    "delete" : {
-      "permissions" : [ "quicksight:DeleteTopic" ]
+    "DataSetRelations": {
+      "items": {
+        "$ref": "#/definitions/DataSetRelation"
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "type": "array"
     },
-    "list" : {
-      "permissions" : [ "quicksight:ListTopics" ]
+    "DataSets": {
+      "items": {
+        "$ref": "#/definitions/DataSetReference"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "type": "array"
+    },
+    "Description": {
+      "maxLength": 256,
+      "minLength": 0,
+      "type": "string"
+    },
+    "FolderArns": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 0,
+      "type": "array"
+    },
+    "Name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Permissions": {
+      "items": {
+        "$ref": "#/definitions/ResourcePermission"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "type": "array"
+    },
+    "TopicId": {
+      "maxLength": 256,
+      "minLength": 0,
+      "pattern": "^[A-Za-z0-9-_.\\\\+]*$",
+      "type": "string"
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ ]
-  }
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
+  },
+  "typeName": "AWS::QuickSight::TopicV2",
+  "writeOnlyProperties": [
+    "/properties/FolderArns"
+  ]
 }

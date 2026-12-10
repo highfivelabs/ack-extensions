@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               accountIds:
-                description: The list of Amazon Web Services account IDs associated
-                  with the workload.
                 items:
                   maxLength: 12
                   minLength: 12
@@ -59,12 +57,9 @@ spec:
                 minItems: 0
                 type: array
               architecturalDesign:
-                description: The URL of the architectural design for the workload.
                 maxLength: 2048
                 type: string
               awsRegions:
-                description: The list of Amazon Web Services Regions associated with
-                  the workload.
                 items:
                   maxLength: 100
                   type: string
@@ -72,23 +67,17 @@ spec:
                 minItems: 0
                 type: array
               description:
-                description: The description for the workload.
                 maxLength: 250
                 minLength: 3
                 type: string
               discoveryConfig:
-                description: Discovery configuration associated to the workload.
                 properties:
                   trustedAdvisorIntegrationStatus:
-                    description: Discovery integration status in respect to Trusted
-                      Advisor for the workload.
                     enum:
                     - ENABLED
                     - DISABLED
                     type: string
                   workloadResourceDefinition:
-                    description: The mode to use for identifying resources associated
-                      with the workload.
                     items:
                       enum:
                       - WORKLOAD_METADATA
@@ -97,21 +86,17 @@ spec:
                     type: array
                 type: object
               environment:
-                description: The environment for the workload.
                 enum:
                 - PRODUCTION
                 - PREPRODUCTION
                 type: string
               industry:
-                description: The industry for the workload.
                 maxLength: 100
                 type: string
               industryType:
-                description: The industry type for the workload.
                 maxLength: 100
                 type: string
               lenses:
-                description: The list of lenses associated with the workload.
                 items:
                   maxLength: 128
                   minLength: 1
@@ -122,8 +107,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               nonAwsRegions:
-                description: The list of non-Amazon Web Services Regions associated
-                  with the workload.
                 items:
                   maxLength: 25
                   minLength: 3
@@ -132,16 +115,13 @@ spec:
                 minItems: 0
                 type: array
               notes:
-                description: The notes associated with the workload.
                 maxLength: 2084
                 type: string
               reviewOwner:
-                description: The review owner of the workload.
                 maxLength: 255
                 minLength: 3
                 type: string
               tags:
-                description: The tags associated with the workload.
                 items:
                   properties:
                     key:
@@ -159,7 +139,6 @@ spec:
                 maxItems: 50
                 type: array
               workloadName:
-                description: The name of the workload.
                 maxLength: 100
                 minLength: 3
                 type: string
@@ -241,13 +220,10 @@ spec:
                   type: object
                 type: array
               improvementStatus:
-                description: The improvement status for a workload.
                 type: string
               workloadArn:
-                description: The ARN for the workload.
                 type: string
               workloadId:
-                description: The ID assigned to the workload.
                 type: string
             type: object
         required:

@@ -1,141 +1,165 @@
 {
-  "typeName" : "AWS::IoTWireless::FuotaTask",
-  "description" : "Create and manage FUOTA tasks.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iotwireless:TagResource", "iotwireless:UntagResource", "iotwireless:ListTagsForResource" ]
-  },
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "definitions": {
+    "LoRaWAN": {
+      "additionalProperties": false,
+      "properties": {
+        "RfRegion": {
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "StartTime": {
+          "maxLength": 64,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "RfRegion"
+      ],
+      "type": "object"
     },
-    "LoRaWAN" : {
-      "type" : "object",
-      "properties" : {
-        "StartTime" : {
-          "description" : "FUOTA task LoRaWAN start time",
-          "type" : "string",
-          "maxLength" : 64
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "RfRegion" : {
-          "description" : "FUOTA task LoRaWAN RF region",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 64
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "RfRegion" ]
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "Name of FUOTA task",
-      "type" : "string",
-      "maxLength" : 256
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iotwireless:CreateFuotaTask",
+        "iotwireless:TagResource",
+        "iam:GetRole",
+        "iam:PassRole"
+      ]
     },
-    "Description" : {
-      "description" : "FUOTA task description",
-      "type" : "string",
-      "maxLength" : 2048
+    "delete": {
+      "permissions": [
+        "iotwireless:DeleteFuotaTask"
+      ]
     },
-    "LoRaWAN" : {
-      "description" : "FUOTA task LoRaWAN",
-      "$ref" : "#/definitions/LoRaWAN"
+    "list": {
+      "permissions": [
+        "iotwireless:ListFuotaTasks",
+        "iotwireless:ListTagsForResource"
+      ]
     },
-    "FirmwareUpdateImage" : {
-      "description" : "FUOTA task firmware update image binary S3 link",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 2048
+    "read": {
+      "permissions": [
+        "iotwireless:GetFuotaTask",
+        "iotwireless:ListTagsForResource"
+      ]
     },
-    "FirmwareUpdateRole" : {
-      "description" : "FUOTA task firmware IAM role for reading S3",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 256
-    },
-    "Arn" : {
-      "description" : "FUOTA task arn. Returned after successful create.",
-      "type" : "string"
-    },
-    "Id" : {
-      "description" : "FUOTA task id. Returned after successful create.",
-      "type" : "string",
-      "maxLength" : 256
-    },
-    "Tags" : {
-      "description" : "A list of key-value pairs that contain metadata for the FUOTA task.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "maxItems" : 200,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "FuotaTaskStatus" : {
-      "description" : "FUOTA task status. Returned after successful read.",
-      "type" : "string"
-    },
-    "AssociateWirelessDevice" : {
-      "description" : "Wireless device to associate. Only for update request.",
-      "type" : "string",
-      "maxLength" : 256
-    },
-    "DisassociateWirelessDevice" : {
-      "description" : "Wireless device to disassociate. Only for update request.",
-      "type" : "string",
-      "maxLength" : 256
-    },
-    "AssociateMulticastGroup" : {
-      "description" : "Multicast group to associate. Only for update request.",
-      "type" : "string",
-      "maxLength" : 256
-    },
-    "DisassociateMulticastGroup" : {
-      "description" : "Multicast group to disassociate. Only for update request.",
-      "type" : "string",
-      "maxLength" : 256
+    "update": {
+      "permissions": [
+        "iam:PassRole",
+        "iotwireless:UpdateFuotaTask",
+        "iotwireless:GetFuotaTask",
+        "iotwireless:TagResource",
+        "iotwireless:UntagResource",
+        "iotwireless:AssociateMulticastGroupWithFuotaTask",
+        "iotwireless:DisassociateMulticastGroupFromFuotaTask",
+        "iotwireless:AssociateWirelessDeviceWithFuotaTask",
+        "iotwireless:DisassociateWirelessDeviceFromFuotaTask"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "LoRaWAN", "FirmwareUpdateImage", "FirmwareUpdateRole" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Id", "/properties/FuotaTaskStatus", "/properties/LoRaWAN/StartTime" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iotwireless:CreateFuotaTask", "iotwireless:TagResource", "iam:GetRole", "iam:PassRole" ]
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "iotwireless:GetFuotaTask", "iotwireless:ListTagsForResource" ]
+    "AssociateMulticastGroup": {
+      "maxLength": 256,
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "iam:PassRole", "iotwireless:UpdateFuotaTask", "iotwireless:GetFuotaTask", "iotwireless:TagResource", "iotwireless:UntagResource", "iotwireless:AssociateMulticastGroupWithFuotaTask", "iotwireless:DisassociateMulticastGroupFromFuotaTask", "iotwireless:AssociateWirelessDeviceWithFuotaTask", "iotwireless:DisassociateWirelessDeviceFromFuotaTask" ]
+    "AssociateWirelessDevice": {
+      "maxLength": 256,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "iotwireless:DeleteFuotaTask" ]
+    "Description": {
+      "maxLength": 2048,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "iotwireless:ListFuotaTasks", "iotwireless:ListTagsForResource" ]
+    "DisassociateMulticastGroup": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "DisassociateWirelessDevice": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "FirmwareUpdateImage": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "type": "string"
+    },
+    "FirmwareUpdateRole": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "FuotaTaskStatus": {
+      "type": "string"
+    },
+    "Id": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "LoRaWAN": {
+      "$ref": "#/definitions/LoRaWAN"
+    },
+    "Name": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Id",
+    "/properties/FuotaTaskStatus",
+    "/properties/LoRaWAN/StartTime"
+  ],
+  "required": [
+    "LoRaWAN",
+    "FirmwareUpdateImage",
+    "FirmwareUpdateRole"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "iotwireless:TagResource",
+      "iotwireless:UntagResource",
+      "iotwireless:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::IoTWireless::FuotaTask"
 }

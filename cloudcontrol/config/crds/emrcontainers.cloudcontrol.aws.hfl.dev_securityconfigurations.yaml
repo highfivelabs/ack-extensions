@@ -49,24 +49,18 @@ spec:
           spec:
             properties:
               containerProvider:
-                description: Container provider information.
                 properties:
                   id:
-                    description: The container provider ID.
                     type: string
                   info:
-                    description: Container information.
                     properties:
                       eksInfo:
-                        description: EKS information.
                         properties:
                           namespace:
-                            description: The EKS namespace.
                             type: string
                         type: object
                     type: object
                   type:
-                    description: The container provider type.
                     enum:
                     - EKS
                     type: string
@@ -79,7 +73,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the security configuration.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -88,62 +81,43 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               securityConfigurationData:
-                description: Security configuration data containing encryption and
-                  authorization settings.
                 properties:
                   authenticationConfiguration:
-                    description: Authentication configuration for the security configuration.
                     properties:
                       iamConfiguration:
-                        description: IAM configuration.
                         properties:
                           systemRole:
-                            description: The system role ARN.
                             type: string
                         type: object
                       identityCenterConfiguration:
-                        description: Identity Center configuration.
                         properties:
                           enableIdentityCenter:
-                            description: Whether to enable Identity Center integration.
                             type: boolean
                           identityCenterApplicationAssignmentRequired:
-                            description: Whether Identity Center application assignment
-                              is required.
                             type: boolean
                           identityCenterInstanceARN:
-                            description: The ARN of the Identity Center instance.
                             type: string
                         type: object
                     type: object
                   authorizationConfiguration:
-                    description: Authorization configuration for the security configuration.
                     properties:
                       lakeFormationConfiguration:
-                        description: Lake Formation configuration.
                         properties:
                           authorizedSessionTagValue:
-                            description: The session tag to authorize Lake Formation
-                              access.
                             maxLength: 256
                             minLength: 1
                             type: string
                           queryAccessControlEnabled:
-                            description: Whether query access control is enabled.
                             type: boolean
                           queryEngineRoleArn:
-                            description: The ARN of the query engine role.
                             type: string
                           secureNamespaceInfo:
-                            description: Secure namespace information for Lake Formation.
                             properties:
                               clusterId:
-                                description: The ID of the cluster.
                                 maxLength: 100
                                 minLength: 1
                                 type: string
                               namespace:
-                                description: The namespace.
                                 maxLength: 63
                                 minLength: 1
                                 type: string
@@ -151,57 +125,41 @@ spec:
                         type: object
                     type: object
                   encryptionConfiguration:
-                    description: Encryption configuration for the security configuration.
                     properties:
                       atRestEncryptionConfiguration:
-                        description: At-rest encryption configuration.
                         properties:
                           localDiskEncryptionConfiguration:
-                            description: Local disk encryption configuration.
                             properties:
                               awsKmsKeyId:
-                                description: The AWS KMS key ID.
                                 type: string
                               encryptionKeyProviderType:
-                                description: The encryption key provider type.
                                 enum:
                                 - AwsKms
                                 type: string
                             type: object
                           s3EncryptionConfiguration:
-                            description: S3 encryption configuration.
                             properties:
                               encryptionOption:
-                                description: The S3 encryption option.
                                 enum:
                                 - SSE-S3
                                 - SSE-KMS
                                 - CSE-KMS
                                 type: string
                               kmsKeyId:
-                                description: The KMS key ID for encryption.
                                 type: string
                             type: object
                         type: object
                       inTransitEncryptionConfiguration:
-                        description: In-transit encryption configuration.
                         properties:
                           tlsCertificateConfiguration:
-                            description: TLS certificate configuration for in-transit
-                              encryption.
                             properties:
                               certificateProviderType:
-                                description: The certificate provider type.
                                 enum:
                                 - PEM
                                 type: string
                               privateKeySecretArn:
-                                description: The ARN of the secret containing the
-                                  private key.
                                 type: string
                               publicKeySecretArn:
-                                description: The ARN of the secret containing the
-                                  public key.
                                 type: string
                             type: object
                         type: object
@@ -213,17 +171,11 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this security
-                  configuration.
                 items:
-                  description: An arbitrary set of tags (key-value pairs) for this
-                    security configuration.
                   properties:
                     key:
-                      description: The key name of the tag.
                       type: string
                     value:
-                      description: The value for the tag.
                       type: string
                   required:
                   - key
@@ -260,7 +212,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the security configuration.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -314,7 +265,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The ID of the security configuration.
                 type: string
             type: object
         required:

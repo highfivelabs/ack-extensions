@@ -49,21 +49,15 @@ spec:
           spec:
             properties:
               awsRegion:
-                description: The AWS Region in which the SIP media application is
-                  created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'awsRegion is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               endpoints:
-                description: List of endpoints (Lambda ARNs) specified for the SIP
-                  media application.
                 items:
                   properties:
                     lambdaArn:
-                      description: Valid Amazon Resource Name (ARN) of the Lambda
-                        function.
                       maxLength: 10000
                       minLength: 0
                       type: string
@@ -74,21 +68,17 @@ spec:
                 minItems: 1
                 type: array
               name:
-                description: The name of the SIP media application.
                 maxLength: 256
                 minLength: 1
                 type: string
               tags:
-                description: Tags assigned to the SIP media application.
                 items:
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -176,17 +166,12 @@ spec:
                   type: object
                 type: array
               createdTimestamp:
-                description: The SIP media application creation timestamp, in ISO
-                  8601 format.
                 type: string
               sipMediaApplicationArn:
-                description: The ARN of the SIP media application.
                 type: string
               sipMediaApplicationId:
-                description: The SIP media application ID.
                 type: string
               updatedTimestamp:
-                description: The time at which the SIP media application was updated.
                 type: string
             type: object
         required:

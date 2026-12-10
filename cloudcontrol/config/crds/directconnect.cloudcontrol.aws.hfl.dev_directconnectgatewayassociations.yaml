@@ -49,9 +49,6 @@ spec:
           spec:
             properties:
               acceptDirectConnectGatewayAssociationProposalRoleArn:
-                description: The Amazon Resource Name (ARN) of the role to accept
-                  the Direct Connect Gateway association proposal. Needs directconnect:AcceptDirectConnectGatewayAssociationProposal
-                  permissions.
                 type: string
                 x-kubernetes-validations:
                 - message: 'acceptDirectConnectGatewayAssociationProposalRoleArn is
@@ -59,25 +56,17 @@ spec:
                     after the resource is made'
                   rule: self == oldSelf
               allowedPrefixesToDirectConnectGateway:
-                description: The Amazon VPC prefixes to advertise to the Direct Connect
-                  gateway. This parameter is required when you create an association
-                  to a transit gateway.
                 items:
-                  description: A CIDR block for the advertised route. An IPv6 CIDR
-                    must use /64 or shorter.
                   type: string
                 minItems: 1
                 type: array
               associatedGatewayId:
-                description: The ID or ARN of the virtual private gateway or transit
-                  gateway.
                 type: string
                 x-kubernetes-validations:
                 - message: 'associatedGatewayId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               directConnectGatewayId:
-                description: The ID or ARN of the Direct Connect gateway.
                 type: string
                 x-kubernetes-validations:
                 - message: 'directConnectGatewayId is create-only (CloudFormation
@@ -117,7 +106,6 @@ spec:
                 - region
                 type: object
               associationId:
-                description: The ID of the Direct Connect gateway association.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

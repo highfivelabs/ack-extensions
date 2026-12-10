@@ -1,111 +1,147 @@
 {
-  "tagging" : {
-    "taggable" : false
-  },
-  "typeName" : "AWS::DirectConnect::DirectConnectGatewayAssociation",
-  "readOnlyProperties" : [ "/properties/AssociationId" ],
-  "description" : "Resource Type definition for AWS::DirectConnect::DirectConnectGatewayAssociation",
-  "createOnlyProperties" : [ "/properties/AcceptDirectConnectGatewayAssociationProposalRoleArn", "/properties/AssociatedGatewayId", "/properties/DirectConnectGatewayId" ],
-  "primaryIdentifier" : [ "/properties/AssociationId" ],
-  "required" : [ "DirectConnectGatewayId", "AssociatedGatewayId" ],
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-directconnect",
-  "propertyTransform" : {
-    "/properties/AssociatedGatewayId" : "$lowercase($substringAfter(AssociatedGatewayId, \"/\"))",
-    "/properties/DirectConnectGatewayId" : "$substringAfter(DirectConnectGatewayId, \"/\")"
-  },
-  "handlers" : {
-    "read" : {
-      "permissions" : [ "directconnect:DescribeDirectConnectGatewayAssociations" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AcceptDirectConnectGatewayAssociationProposalRoleArn",
+    "/properties/AssociatedGatewayId",
+    "/properties/DirectConnectGatewayId"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "directconnect:CreateDirectConnectGatewayAssociationProposal",
+        "directconnect:CreateDirectConnectGatewayAssociation",
+        "directconnect:DescribeDirectConnectGatewayAssociations",
+        "sts:AssumeRole"
+      ]
     },
-    "create" : {
-      "permissions" : [ "directconnect:CreateDirectConnectGatewayAssociationProposal", "directconnect:CreateDirectConnectGatewayAssociation", "directconnect:DescribeDirectConnectGatewayAssociations", "sts:AssumeRole" ]
+    "delete": {
+      "permissions": [
+        "directconnect:DeleteDirectConnectGatewayAssociation",
+        "directconnect:DescribeDirectConnectGatewayAssociations"
+      ]
     },
-    "update" : {
-      "permissions" : [ "directconnect:DescribeDirectConnectGatewayAssociations", "directconnect:UpdateDirectConnectGatewayAssociation", "sts:AssumeRole" ]
-    },
-    "list" : {
-      "permissions" : [ "directconnect:DescribeDirectConnectGatewayAssociations" ],
-      "handlerSchema" : {
-        "oneOf" : [ {
-          "required" : [ "AssociatedGatewayId" ]
-        }, {
-          "required" : [ "DirectConnectGatewayId" ]
-        } ],
-        "properties" : {
-          "DirectConnectGatewayId" : {
-            "$ref" : "resource-schema.json#/properties/DirectConnectGatewayId"
+    "list": {
+      "handlerSchema": {
+        "oneOf": [
+          {
+            "required": [
+              "AssociatedGatewayId"
+            ]
           },
-          "AssociatedGatewayId" : {
-            "$ref" : "resource-schema.json#/properties/AssociatedGatewayId"
+          {
+            "required": [
+              "DirectConnectGatewayId"
+            ]
+          }
+        ],
+        "properties": {
+          "AssociatedGatewayId": {
+            "$ref": "resource-schema.json#/properties/AssociatedGatewayId"
+          },
+          "DirectConnectGatewayId": {
+            "$ref": "resource-schema.json#/properties/DirectConnectGatewayId"
           }
         }
-      }
+      },
+      "permissions": [
+        "directconnect:DescribeDirectConnectGatewayAssociations"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "directconnect:DeleteDirectConnectGatewayAssociation", "directconnect:DescribeDirectConnectGatewayAssociations" ]
+    "read": {
+      "permissions": [
+        "directconnect:DescribeDirectConnectGatewayAssociations"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "directconnect:DescribeDirectConnectGatewayAssociations",
+        "directconnect:UpdateDirectConnectGatewayAssociation",
+        "sts:AssumeRole"
+      ]
     }
   },
-  "writeOnlyProperties" : [ "/properties/AcceptDirectConnectGatewayAssociationProposalRoleArn" ],
-  "additionalProperties" : false,
-  "properties" : {
-    "AcceptDirectConnectGatewayAssociationProposalRoleArn" : {
-      "pattern" : "^arn:aws[a-z-]*:iam::[0-9]{12}:role/.+$",
-      "description" : "The Amazon Resource Name (ARN) of the role to accept the Direct Connect Gateway association proposal. Needs directconnect:AcceptDirectConnectGatewayAssociationProposal permissions.",
-      "type" : "string"
+  "primaryIdentifier": [
+    "/properties/AssociationId"
+  ],
+  "properties": {
+    "AcceptDirectConnectGatewayAssociationProposalRoleArn": {
+      "pattern": "^arn:aws[a-z-]*:iam::[0-9]{12}:role/.+$",
+      "type": "string"
     },
-    "DirectConnectGatewayId" : {
-      "pattern" : "^(arn:aws[a-z-]*:directconnect::[0-9]{12}:dx-gateway/)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-      "description" : "The ID or ARN of the Direct Connect gateway.",
-      "anyOf" : [ {
-        "relationshipRef" : {
-          "typeName" : "AWS::DirectConnect::DirectConnectGateway",
-          "propertyPath" : "/properties/DirectConnectGatewayId"
-        }
-      }, {
-        "relationshipRef" : {
-          "typeName" : "AWS::DirectConnect::DirectConnectGateway",
-          "propertyPath" : "/properties/DirectConnectGatewayArn"
-        }
-      } ],
-      "type" : "string"
+    "AllowedPrefixesToDirectConnectGateway": {
+      "insertionOrder": false,
+      "items": {
+        "pattern": "^[0-9a-fA-F:.]+/[0-9]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
     },
-    "AssociatedGatewayId" : {
-      "pattern" : "^((arn:aws[a-z-]*:ec2:[a-z0-9-]+:[0-9]{12}:(vpn-gateway/vgw|transit-gateway/tgw))|(vgw|tgw))-[a-zA-Z0-9]{8,32}$",
-      "description" : "The ID or ARN of the virtual private gateway or transit gateway.",
-      "anyOf" : [ {
-        "relationshipRef" : {
-          "typeName" : "AWS::EC2::VPNGateway",
-          "propertyPath" : "/properties/VPNGatewayId"
+    "AssociatedGatewayId": {
+      "anyOf": [
+        {
+          "relationshipRef": {
+            "propertyPath": "/properties/VPNGatewayId",
+            "typeName": "AWS::EC2::VPNGateway"
+          }
+        },
+        {
+          "relationshipRef": {
+            "propertyPath": "/properties/Id",
+            "typeName": "AWS::EC2::TransitGateway"
+          }
+        },
+        {
+          "relationshipRef": {
+            "propertyPath": "/properties/TransitGatewayArn",
+            "typeName": "AWS::EC2::TransitGateway"
+          }
         }
-      }, {
-        "relationshipRef" : {
-          "typeName" : "AWS::EC2::TransitGateway",
-          "propertyPath" : "/properties/Id"
-        }
-      }, {
-        "relationshipRef" : {
-          "typeName" : "AWS::EC2::TransitGateway",
-          "propertyPath" : "/properties/TransitGatewayArn"
-        }
-      } ],
-      "type" : "string"
+      ],
+      "pattern": "^((arn:aws[a-z-]*:ec2:[a-z0-9-]+:[0-9]{12}:(vpn-gateway/vgw|transit-gateway/tgw))|(vgw|tgw))-[a-zA-Z0-9]{8,32}$",
+      "type": "string"
     },
-    "AllowedPrefixesToDirectConnectGateway" : {
-      "minItems" : 1,
-      "uniqueItems" : true,
-      "description" : "The Amazon VPC prefixes to advertise to the Direct Connect gateway. This parameter is required when you create an association to a transit gateway.",
-      "insertionOrder" : false,
-      "type" : "array",
-      "items" : {
-        "pattern" : "^[0-9a-fA-F:.]+/[0-9]+$",
-        "description" : "A CIDR block for the advertised route. An IPv6 CIDR must use /64 or shorter.",
-        "type" : "string"
-      }
+    "AssociationId": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
     },
-    "AssociationId" : {
-      "pattern" : "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-      "description" : "The ID of the Direct Connect gateway association.",
-      "type" : "string"
+    "DirectConnectGatewayId": {
+      "anyOf": [
+        {
+          "relationshipRef": {
+            "propertyPath": "/properties/DirectConnectGatewayId",
+            "typeName": "AWS::DirectConnect::DirectConnectGateway"
+          }
+        },
+        {
+          "relationshipRef": {
+            "propertyPath": "/properties/DirectConnectGatewayArn",
+            "typeName": "AWS::DirectConnect::DirectConnectGateway"
+          }
+        }
+      ],
+      "pattern": "^(arn:aws[a-z-]*:directconnect::[0-9]{12}:dx-gateway/)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
     }
-  }
+  },
+  "propertyTransform": {
+    "/properties/AssociatedGatewayId": "$lowercase($substringAfter(AssociatedGatewayId, \"/\"))",
+    "/properties/DirectConnectGatewayId": "$substringAfter(DirectConnectGatewayId, \"/\")"
+  },
+  "readOnlyProperties": [
+    "/properties/AssociationId"
+  ],
+  "required": [
+    "DirectConnectGatewayId",
+    "AssociatedGatewayId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-directconnect",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::DirectConnect::DirectConnectGatewayAssociation",
+  "writeOnlyProperties": [
+    "/properties/AcceptDirectConnectGatewayAssociationProposalRoleArn"
+  ]
 }

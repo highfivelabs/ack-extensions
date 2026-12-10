@@ -1,158 +1,198 @@
 {
-  "typeName" : "AWS::SES::Tenant",
-  "description" : "Resource Type definition for AWS::SES::Tenant",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ses.git",
-  "definitions" : {
-    "Tag" : {
-      "description" : "An object that defines the tags (keys and values) that you want to associate with the tenant.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "description" : "The key of the key-value tag.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/TenantName"
+  ],
+  "definitions": {
+    "ReputationEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "Policy": {
+          "$ref": "#/definitions/ReputationPolicy"
+        }
+      },
+      "required": [
+        "Policy"
+      ],
+      "type": "object"
+    },
+    "ReputationPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "ReputationEntityPolicy": {
+          "pattern": "^arn:[a-z0-9-]+:ses:[a-z0-9-]+:aws:reputation-policy/(none|standard|strict)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ReputationEntityPolicy"
+      ],
+      "type": "object"
+    },
+    "ResourceAssociation": {
+      "additionalProperties": false,
+      "properties": {
+        "ResourceArn": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "ResourceArn"
+      ],
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "description" : "The value of the key-value tag.",
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "ResourceAssociation" : {
-      "description" : "The resource to associate with the tenant",
-      "type" : "object",
-      "properties" : {
-        "ResourceArn" : {
-          "description" : "The ARN of the resource to associate with the tenant",
-          "type" : "string",
-          "minLength" : 1
-        }
-      },
-      "required" : [ "ResourceArn" ],
-      "additionalProperties" : false
-    },
-    "TenantSuppressionAttributes" : {
-      "description" : "The suppression attributes for the tenant.",
-      "type" : "object",
-      "properties" : {
-        "SuppressionScope" : {
-          "description" : "The scope of the suppression list for the tenant.",
-          "type" : "string",
-          "enum" : [ "ACCOUNT", "TENANT" ]
+    "TenantSuppressionAttributes": {
+      "additionalProperties": false,
+      "properties": {
+        "SuppressedReasons": {
+          "insertionOrder": false,
+          "items": {
+            "enum": [
+              "BOUNCE",
+              "COMPLAINT"
+            ],
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
         },
-        "SuppressedReasons" : {
-          "description" : "The reasons that cause messages to be added to the suppression list.",
-          "type" : "array",
-          "insertionOrder" : false,
-          "uniqueItems" : true,
-          "items" : {
-            "type" : "string",
-            "enum" : [ "BOUNCE", "COMPLAINT" ]
-          }
+        "SuppressionScope": {
+          "enum": [
+            "ACCOUNT",
+            "TENANT"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "SuppressionScope", "SuppressedReasons" ],
-      "additionalProperties" : false
-    },
-    "ReputationPolicy" : {
-      "description" : "The reputation policy for the tenant.",
-      "type" : "object",
-      "properties" : {
-        "ReputationEntityPolicy" : {
-          "description" : "The ARN of an SES-managed reputation policy.",
-          "type" : "string",
-          "pattern" : "^arn:[a-z0-9-]+:ses:[a-z0-9-]+:aws:reputation-policy/(none|standard|strict)$"
-        }
-      },
-      "required" : [ "ReputationEntityPolicy" ],
-      "additionalProperties" : false
-    },
-    "ReputationEntity" : {
-      "description" : "The reputation configuration for the tenant.",
-      "type" : "object",
-      "properties" : {
-        "Policy" : {
-          "$ref" : "#/definitions/ReputationPolicy"
-        }
-      },
-      "required" : [ "Policy" ],
-      "additionalProperties" : false
+      "required": [
+        "SuppressionScope",
+        "SuppressedReasons"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "description" : "Amazon Resource Name (ARN) of the tenant.",
-      "type" : "string",
-      "minLength" : 1
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ses:CreateTenant",
+        "ses:GetTenant",
+        "ses:GetReputationEntity",
+        "ses:UpdateReputationEntityPolicy",
+        "ses:CreateTenantResourceAssociation",
+        "ses:ListTenantResources",
+        "ses:UntagResource",
+        "ses:TagResource"
+      ]
     },
-    "TenantName" : {
-      "description" : "The name of the tenant.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 64,
-      "pattern" : "^[\\w\\-_]+$"
+    "delete": {
+      "permissions": [
+        "ses:GetTenant",
+        "ses:DeleteTenant"
+      ]
     },
-    "ResourceAssociations" : {
-      "description" : "The list of resources to associate with the tenant.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/ResourceAssociation"
-      },
-      "minItems" : 0
+    "list": {
+      "permissions": [
+        "ses:ListTenants"
+      ]
     },
-    "Tags" : {
-      "description" : "The tags (keys and values) associated with the tenant.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "minItems" : 0,
-      "maxItems" : 50
+    "read": {
+      "permissions": [
+        "ses:GetTenant",
+        "ses:GetReputationEntity",
+        "ses:ListTenantResources"
+      ]
     },
-    "SuppressionAttributes" : {
-      "description" : "The suppression attributes for the tenant.",
-      "$ref" : "#/definitions/TenantSuppressionAttributes"
-    },
-    "ReputationEntity" : {
-      "description" : "The reputation configuration for the tenant. Sending status remains managed by SES.",
-      "$ref" : "#/definitions/ReputationEntity"
+    "update": {
+      "permissions": [
+        "ses:GetTenant",
+        "ses:GetReputationEntity",
+        "ses:PutTenantSuppressionAttributes",
+        "ses:UpdateReputationEntityPolicy",
+        "ses:CreateTenantResourceAssociation",
+        "ses:DeleteTenantResourceAssociation",
+        "ses:ListTenantResources",
+        "ses:TagResource",
+        "ses:UntagResource"
+      ]
     }
   },
-  "required" : [ "TenantName" ],
-  "createOnlyProperties" : [ "/properties/TenantName" ],
-  "primaryIdentifier" : [ "/properties/TenantName" ],
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ses:TagResource", "ses:UntagResource", "ses:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ses:CreateTenant", "ses:GetTenant", "ses:GetReputationEntity", "ses:UpdateReputationEntityPolicy", "ses:CreateTenantResourceAssociation", "ses:ListTenantResources", "ses:UntagResource", "ses:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/TenantName"
+  ],
+  "properties": {
+    "Arn": {
+      "minLength": 1,
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "ses:GetTenant", "ses:GetReputationEntity", "ses:ListTenantResources" ]
+    "ReputationEntity": {
+      "$ref": "#/definitions/ReputationEntity"
     },
-    "update" : {
-      "permissions" : [ "ses:GetTenant", "ses:GetReputationEntity", "ses:PutTenantSuppressionAttributes", "ses:UpdateReputationEntityPolicy", "ses:CreateTenantResourceAssociation", "ses:DeleteTenantResourceAssociation", "ses:ListTenantResources", "ses:TagResource", "ses:UntagResource" ]
+    "ResourceAssociations": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/ResourceAssociation"
+      },
+      "minItems": 0,
+      "type": "array"
     },
-    "delete" : {
-      "permissions" : [ "ses:GetTenant", "ses:DeleteTenant" ]
+    "SuppressionAttributes": {
+      "$ref": "#/definitions/TenantSuppressionAttributes"
     },
-    "list" : {
-      "permissions" : [ "ses:ListTenants" ]
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "minItems": 0,
+      "type": "array"
+    },
+    "TenantName": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[\\w\\-_]+$",
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "required": [
+    "TenantName"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ses.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ses:TagResource",
+      "ses:UntagResource",
+      "ses:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::SES::Tenant"
 }

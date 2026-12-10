@@ -1,113 +1,171 @@
 {
-  "typeName" : "AWS::BackupGateway::Hypervisor",
-  "description" : "Definition of AWS::BackupGateway::Hypervisor Resource Type",
-  "definitions" : {
-    "HypervisorState" : {
-      "type" : "string",
-      "enum" : [ "PENDING", "ONLINE", "OFFLINE", "ERROR" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/KmsKeyArn",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "HypervisorState": {
+      "enum": [
+        "PENDING",
+        "ONLINE",
+        "OFFLINE",
+        "ERROR"
+      ],
+      "type": "string"
     },
-    "SyncMetadataStatus" : {
-      "type" : "string",
-      "enum" : [ "PENDING", "IN_PROGRESS", "FAILED", "SUCCEEDED" ]
+    "SyncMetadataStatus": {
+      "enum": [
+        "PENDING",
+        "IN_PROGRESS",
+        "FAILED",
+        "SUCCEEDED"
+      ],
+      "type": "string"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0,
-          "pattern" : "^[^\\x00]*$"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^[^\\x00]*$",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Host" : {
-      "type" : "string",
-      "maxLength" : 128,
-      "minLength" : 3,
-      "pattern" : "^.+$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "backup-gateway:ListTagsForResource",
+        "backup-gateway:ImportHypervisorConfiguration",
+        "backup-gateway:GetHypervisor",
+        "backup-gateway:ListHypervisors",
+        "backup-gateway:TagResource",
+        "kms:CreateGrant",
+        "kms:Encrypt",
+        "kms:Decrypt"
+      ]
     },
-    "HypervisorArn" : {
-      "type" : "string",
-      "maxLength" : 500,
-      "minLength" : 50,
-      "pattern" : "^arn:(aws|aws-cn|aws-us-gov):backup-gateway(:[a-zA-Z-0-9]+){3}\\/[a-zA-Z-0-9]+$"
+    "delete": {
+      "permissions": [
+        "backup-gateway:DeleteHypervisor",
+        "backup-gateway:GetHypervisor",
+        "backup-gateway:ListHypervisors"
+      ]
     },
-    "KmsKeyArn" : {
-      "type" : "string",
-      "maxLength" : 500,
-      "minLength" : 50,
-      "pattern" : "^(^arn:(aws|aws-cn|aws-us-gov):kms:([a-zA-Z0-9-]+):([0-9]+):(key|alias)/(\\S+)$)|(^alias/(\\S+)$)$"
+    "list": {
+      "permissions": [
+        "backup-gateway:ListHypervisors"
+      ]
     },
-    "LogGroupArn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 0,
-      "pattern" : "^$|^arn:(aws|aws-cn|aws-us-gov):logs:([a-zA-Z0-9-]+):([0-9]+):log-group:[a-zA-Z0-9_\\-\\/\\.]+:\\*$"
+    "read": {
+      "permissions": [
+        "backup-gateway:GetHypervisor",
+        "backup-gateway:ListHypervisors",
+        "backup-gateway:ListTagsForResource"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 100,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9-]*$"
-    },
-    "Password" : {
-      "type" : "string",
-      "maxLength" : 100,
-      "minLength" : 1,
-      "pattern" : "^[ -~]+$"
-    },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "Username" : {
-      "type" : "string",
-      "maxLength" : 100,
-      "minLength" : 1,
-      "pattern" : "^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$"
+    "update": {
+      "permissions": [
+        "backup-gateway:UpdateHypervisor",
+        "backup-gateway:GetHypervisor",
+        "backup-gateway:ListHypervisors",
+        "backup-gateway:ImportHypervisorConfiguration",
+        "backup-gateway:DeleteHypervisor",
+        "backup-gateway:ListTagsForResource",
+        "kms:CreateGrant",
+        "kms:Encrypt",
+        "kms:Decrypt"
+      ]
     }
   },
-  "readOnlyProperties" : [ "/properties/HypervisorArn" ],
-  "writeOnlyProperties" : [ "/properties/KmsKeyArn", "/properties/LogGroupArn", "/properties/Name", "/properties/Password", "/properties/Username" ],
-  "createOnlyProperties" : [ "/properties/KmsKeyArn", "/properties/Tags" ],
-  "primaryIdentifier" : [ "/properties/HypervisorArn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "backup-gateway:UntagResource", "backup-gateway:TagResource", "backup-gateway:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "backup-gateway:ListTagsForResource", "backup-gateway:ImportHypervisorConfiguration", "backup-gateway:GetHypervisor", "backup-gateway:ListHypervisors", "backup-gateway:TagResource", "kms:CreateGrant", "kms:Encrypt", "kms:Decrypt" ]
+  "primaryIdentifier": [
+    "/properties/HypervisorArn"
+  ],
+  "properties": {
+    "Host": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^.+$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "backup-gateway:GetHypervisor", "backup-gateway:ListHypervisors", "backup-gateway:ListTagsForResource" ]
+    "HypervisorArn": {
+      "maxLength": 500,
+      "minLength": 50,
+      "pattern": "^arn:(aws|aws-cn|aws-us-gov):backup-gateway(:[a-zA-Z-0-9]+){3}\\/[a-zA-Z-0-9]+$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "backup-gateway:UpdateHypervisor", "backup-gateway:GetHypervisor", "backup-gateway:ListHypervisors", "backup-gateway:ImportHypervisorConfiguration", "backup-gateway:DeleteHypervisor", "backup-gateway:ListTagsForResource", "kms:CreateGrant", "kms:Encrypt", "kms:Decrypt" ]
+    "KmsKeyArn": {
+      "maxLength": 500,
+      "minLength": 50,
+      "pattern": "^(^arn:(aws|aws-cn|aws-us-gov):kms:([a-zA-Z0-9-]+):([0-9]+):(key|alias)/(\\S+)$)|(^alias/(\\S+)$)$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "backup-gateway:DeleteHypervisor", "backup-gateway:GetHypervisor", "backup-gateway:ListHypervisors" ]
+    "LogGroupArn": {
+      "maxLength": 2048,
+      "minLength": 0,
+      "pattern": "^$|^arn:(aws|aws-cn|aws-us-gov):logs:([a-zA-Z0-9-]+):([0-9]+):log-group:[a-zA-Z0-9_\\-\\/\\.]+:\\*$",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "backup-gateway:ListHypervisors" ]
+    "Name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9-]*$",
+      "type": "string"
+    },
+    "Password": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[ -~]+$",
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    },
+    "Username": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$",
+      "type": "string"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/HypervisorArn"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "backup-gateway:UntagResource",
+      "backup-gateway:TagResource",
+      "backup-gateway:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
+  },
+  "typeName": "AWS::BackupGateway::Hypervisor",
+  "writeOnlyProperties": [
+    "/properties/KmsKeyArn",
+    "/properties/LogGroupArn",
+    "/properties/Name",
+    "/properties/Password",
+    "/properties/Username"
+  ]
 }

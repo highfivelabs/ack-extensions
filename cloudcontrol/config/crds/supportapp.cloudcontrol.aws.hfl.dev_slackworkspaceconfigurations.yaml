@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               teamId:
-                description: The team ID in Slack, which uniquely identifies a workspace.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -58,8 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               versionId:
-                description: An identifier used to update an existing Slack workspace
-                  configuration in AWS CloudFormation.
                 maxLength: 256
                 minLength: 1
                 type: string

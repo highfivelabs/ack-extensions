@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               awsLocation:
-                description: AWS Location of project
                 properties:
                   accessRole:
                     maxLength: 2048
@@ -63,12 +62,9 @@ spec:
                     type: string
                 type: object
               configurations:
-                description: The configurations of the connection.
                 items:
-                  description: A configuration of the connection.
                   properties:
                     classification:
-                      description: The classification of the connection configuration.
                       maxLength: 64
                       type: string
                     properties:
@@ -76,25 +72,19 @@ spec:
                         maxLength: 2048
                         minLength: 1
                         type: string
-                      description: Property Map
                       type: object
                   type: object
                 type: array
               description:
-                description: The description of the connection.
                 maxLength: 128
                 type: string
               domainIdentifier:
-                description: The identifier of the domain in which the connection
-                  is created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'domainIdentifier is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               enableTrustedIdentityPropagation:
-                description: Specifies whether the trusted identity propagation is
-                  enabled
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'enableTrustedIdentityPropagation is create-only (CloudFormation
@@ -102,15 +92,12 @@ spec:
                     made'
                   rule: self == oldSelf
               environmentIdentifier:
-                description: The identifier of the environment in which the connection
-                  is created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'environmentIdentifier is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the connection.
                 maxLength: 64
                 type: string
                 x-kubernetes-validations:
@@ -118,8 +105,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               projectIdentifier:
-                description: The identifier of the project in which the connection
-                  should be created. If
                 type: string
                 x-kubernetes-validations:
                 - message: 'projectIdentifier is create-only (CloudFormation createOnlyProperties):
@@ -128,17 +113,12 @@ spec:
               props:
                 properties:
                   amazonQProperties:
-                    description: Amazon Q properties of the connection.
                     properties:
                       authMode:
-                        description: The authentication mode of the connection's AmazonQ
-                          properties
                         maxLength: 128
                         minLength: 0
                         type: string
                       isEnabled:
-                        description: Specifies whether Amazon Q is enabled for the
-                          connection
                         type: boolean
                       profileArn:
                         maxLength: 2048
@@ -146,7 +126,6 @@ spec:
                         type: string
                     type: object
                   athenaProperties:
-                    description: Athena Properties Input
                     properties:
                       workgroupName:
                         maxLength: 128
@@ -155,30 +134,24 @@ spec:
                     - workgroupName
                     type: object
                   glueProperties:
-                    description: Glue Properties Input
                     properties:
                       glueConnectionInput:
-                        description: Glue Connection Input
                         properties:
                           athenaProperties:
                             additionalProperties:
                               maxLength: 2048
                               minLength: 1
                               type: string
-                            description: Property Map
                             type: object
                           authenticationConfiguration:
-                            description: Authentication Configuration Input
                             properties:
                               authenticationType:
-                                description: Authentication Type
                                 enum:
                                 - BASIC
                                 - OAUTH2
                                 - CUSTOM
                                 type: string
                               basicAuthenticationCredentials:
-                                description: Basic Authentication Credentials
                                 properties:
                                   password:
                                     maxLength: 512
@@ -192,15 +165,12 @@ spec:
                                   maxLength: 2048
                                   minLength: 1
                                   type: string
-                                description: Credential Map
                                 type: object
                               kmsKeyArn:
                                 type: string
                               oAuth2Properties:
-                                description: OAuth2 Properties
                                 properties:
                                   authorizationCodeProperties:
-                                    description: Authorization Code Properties
                                     properties:
                                       authorizationCode:
                                         maxLength: 4096
@@ -211,7 +181,6 @@ spec:
                                         type: string
                                     type: object
                                   oAuth2ClientApplication:
-                                    description: OAuth2 Client Application
                                     properties:
                                       awsManagedClientApplicationReference:
                                         maxLength: 2048
@@ -221,7 +190,6 @@ spec:
                                         type: string
                                     type: object
                                   oAuth2Credentials:
-                                    description: Glue OAuth2 Credentials
                                     properties:
                                       accessToken:
                                         maxLength: 4096
@@ -237,7 +205,6 @@ spec:
                                         type: string
                                     type: object
                                   oAuth2GrantType:
-                                    description: OAuth2 Grant Type
                                     enum:
                                     - AUTHORIZATION_CODE
                                     - CLIENT_CREDENTIALS
@@ -251,7 +218,6 @@ spec:
                                       maxLength: 512
                                       minLength: 1
                                       type: string
-                                    description: The token URL parameters.
                                     type: object
                                 type: object
                               secretArn:
@@ -262,10 +228,8 @@ spec:
                               maxLength: 2048
                               minLength: 1
                               type: string
-                            description: Connection Properties
                             type: object
                           connectionType:
-                            description: Glue Connection Type
                             type: string
                           description:
                             maxLength: 2048
@@ -279,7 +243,6 @@ spec:
                             minLength: 1
                             type: string
                           physicalConnectionRequirements:
-                            description: Physical Connection Requirements
                             properties:
                               availabilityZone:
                                 maxLength: 255
@@ -309,20 +272,17 @@ spec:
                               maxLength: 2048
                               minLength: 1
                               type: string
-                            description: Property Map
                             type: object
                           sparkProperties:
                             additionalProperties:
                               maxLength: 2048
                               minLength: 1
                               type: string
-                            description: Property Map
                             type: object
                           validateCredentials:
                             type: boolean
                           validateForComputeEnvironments:
                             items:
-                              description: Compute Environments
                               type: string
                             maxItems: 50
                             minItems: 1
@@ -330,7 +290,6 @@ spec:
                         type: object
                     type: object
                   hyperPodProperties:
-                    description: HyperPod Properties Input
                     properties:
                       clusterName:
                         maxLength: 63
@@ -340,33 +299,24 @@ spec:
                     - clusterName
                     type: object
                   iamProperties:
-                    description: IAM Properties Input
                     properties:
                       glueLineageSyncEnabled:
                         type: boolean
                       roleArn:
-                        description: The ARN of the IAM role to associate with the
-                          connection as the project user role.
                         maxLength: 2048
                         type: string
                     type: object
                   lakehouseProperties:
-                    description: Lakehouse Properties Input
                     properties:
                       glueLineageSyncEnabled:
-                        description: Specifies whether Glue lineage sync is enabled
-                          for the lakehouse connection.
                         type: boolean
                     type: object
                   mlflowProperties:
-                    description: MLflow Properties Input
                     properties:
                       trackingServerArn:
-                        description: The ARN of the MLflow tracking server
                         type: string
                     type: object
                   redshiftProperties:
-                    description: Redshift Properties Input
                     properties:
                       credentials:
                         properties:
@@ -374,8 +324,6 @@ spec:
                             maxLength: 2048
                             type: string
                           usernamePassword:
-                            description: The username and password to be used for
-                              authentication.
                             properties:
                               password:
                                 maxLength: 64
@@ -397,12 +345,10 @@ spec:
                         maxLength: 256
                         type: string
                       lineageSync:
-                        description: Redshift Lineage Sync Configuration Input
                         properties:
                           enabled:
                             type: boolean
                           schedule:
-                            description: Lineage Sync Schedule
                             properties:
                               schedule:
                                 type: string
@@ -425,21 +371,14 @@ spec:
                         type: object
                     type: object
                   s3Properties:
-                    description: S3 Properties Input
                     properties:
                       registerS3AccessGrantLocation:
-                        description: Specifies whether to register the S3 Access Grant
-                          location.
                         type: boolean
                       s3AccessGrantLocationId:
-                        description: The Amazon S3 Access Grant location ID that's
-                          part of the Amazon S3 properties of a connection.
                         maxLength: 64
                         minLength: 0
                         type: string
                       s3Uri:
-                        description: The Amazon S3 URI that's part of the Amazon S3
-                          properties of a connection.
                         maxLength: 2048
                         minLength: 0
                         type: string
@@ -447,7 +386,6 @@ spec:
                     - s3Uri
                     type: object
                   sparkEmrProperties:
-                    description: Spark EMR Properties Input.
                     properties:
                       computeArn:
                         maxLength: 2048
@@ -475,10 +413,8 @@ spec:
                         type: string
                     type: object
                   sparkGlueProperties:
-                    description: Spark Glue Properties Input.
                     properties:
                       additionalArgs:
-                        description: Spark Glue Args.
                         properties:
                           connection:
                             maxLength: 128
@@ -510,19 +446,15 @@ spec:
                         type: string
                     type: object
                   workflowsMwaaProperties:
-                    description: Workflows MWAA Properties Input
                     properties:
                       mwaaEnvironmentName:
-                        description: The name of the MWAA environment.
                         type: string
                     type: object
                   workflowsServerlessProperties:
-                    description: Workflows Serverless Properties Input
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
                 type: object
               scope:
-                description: The scope of the connection.
                 enum:
                 - DOMAIN
                 - PROJECT
@@ -623,27 +555,18 @@ spec:
                   type: object
                 type: array
               connectionId:
-                description: The ID of the connection.
                 type: string
               domainId:
-                description: The ID of the domain in which the connection is created.
                 type: string
               domainUnitId:
-                description: The ID of the domain unit in which the connection is
-                  created.
                 type: string
               environmentId:
-                description: The ID of the environment in which the connection is
-                  created.
                 type: string
               environmentUserRole:
-                description: The role of the user in the environment.
                 type: string
               projectId:
-                description: The ID of the project in which the connection is created.
                 type: string
               type:
-                description: Connection Type
                 type: string
             type: object
         required:

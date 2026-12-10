@@ -32,8 +32,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: TrafficSourceAttachment is the Schema for the TrafficSourceAttachments
-          API.
         properties:
           apiVersion:
             description: |-
@@ -61,7 +59,6 @@ spec:
               AttachTrafficSources / DescribeTrafficSources / DetachTrafficSources.
             properties:
               autoScalingGroupName:
-                description: The name of the Auto Scaling group. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -82,16 +79,11 @@ spec:
                     type: object
                 type: object
               skipZonalShiftValidation:
-                description: |-
-                  If you enable zonal shift with cross-zone disabled load balancers, capacity
-                  could become imbalanced across Availability Zones. To skip the validation,
-                  specify true.
                 type: boolean
               trafficSources:
                 description: The unique identifiers of one or more traffic sources
                   (up to 10).
                 items:
-                  description: Identifying information for a traffic source.
                   properties:
                     identifier:
                       type: string
@@ -180,7 +172,6 @@ spec:
               trafficSources:
                 description: Observed state of each attached traffic source from DescribeTrafficSources.
                 items:
-                  description: Describes the state of a traffic source.
                   properties:
                     identifier:
                       type: string

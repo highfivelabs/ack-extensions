@@ -48,12 +48,10 @@ spec:
           spec:
             properties:
               datasetName:
-                description: Dataset name
                 maxLength: 255
                 minLength: 1
                 type: string
               name:
-                description: Project name
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -62,21 +60,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               recipeName:
-                description: Recipe name
                 maxLength: 255
                 minLength: 1
                 type: string
               roleArn:
-                description: Role arn
                 type: string
               sample:
                 properties:
                   size:
-                    description: Sample size
                     minimum: 1
                     type: integer
                   type:
-                    description: Sample type
                     enum:
                     - FIRST_N
                     - LAST_N
@@ -87,7 +81,6 @@ spec:
                 type: object
               tags:
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       maxLength: 128

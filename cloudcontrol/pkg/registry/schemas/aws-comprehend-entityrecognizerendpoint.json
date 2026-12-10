@@ -1,123 +1,162 @@
 {
-  "typeName" : "AWS::Comprehend::EntityRecognizerEndpoint",
-  "description" : "An Amazon Comprehend endpoint that hosts a custom entity recognizer model for real-time inference.",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The initial part of a key-value pair that forms a tag associated with a given resource.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalIdentifiers": [
+    [
+      "/properties/EndpointName"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/EndpointName",
+    "/properties/FlywheelArn"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The second part of a key-value pair that forms a tag associated with a given resource.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the entity recognizer endpoint.",
-      "maxLength" : 256,
-      "pattern" : "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:entity-recognizer-endpoint/[a-zA-Z0-9](-*[a-zA-Z0-9])*$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "comprehend:CreateEndpoint",
+        "comprehend:DescribeEndpoint",
+        "comprehend:TagResource",
+        "comprehend:ListTagsForResource",
+        "iam:PassRole"
+      ]
     },
-    "EndpointName" : {
-      "type" : "string",
-      "description" : "The name of the endpoint. The name must be unique within the AWS Region and account.",
-      "minLength" : 1,
-      "maxLength" : 40,
-      "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$"
+    "delete": {
+      "permissions": [
+        "comprehend:DeleteEndpoint",
+        "comprehend:DescribeEndpoint",
+        "comprehend:ListTagsForResource"
+      ]
     },
-    "ModelArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the entity recognizer model to which the endpoint is attached.",
-      "maxLength" : 256,
-      "pattern" : "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:entity-recognizer/[a-zA-Z0-9](-*[a-zA-Z0-9])*(/version/[a-zA-Z0-9](-*[a-zA-Z0-9])*)?$"
+    "list": {
+      "permissions": [
+        "comprehend:ListEndpoints"
+      ]
     },
-    "DesiredInferenceUnits" : {
-      "type" : "integer",
-      "description" : "The desired number of inference units to be used by the model. Each inference unit represents throughput of 100 characters per second.",
-      "minimum" : 1
+    "read": {
+      "permissions": [
+        "comprehend:DescribeEndpoint",
+        "comprehend:ListTagsForResource"
+      ]
     },
-    "CurrentInferenceUnits" : {
-      "type" : "integer",
-      "description" : "The number of inference units currently used by the model using this endpoint.",
-      "minimum" : 1
+    "update": {
+      "permissions": [
+        "comprehend:UpdateEndpoint",
+        "comprehend:DescribeEndpoint",
+        "comprehend:TagResource",
+        "comprehend:UntagResource",
+        "comprehend:ListTagsForResource",
+        "iam:PassRole"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 256,
+      "pattern": "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:entity-recognizer-endpoint/[a-zA-Z0-9](-*[a-zA-Z0-9])*$",
+      "type": "string"
     },
-    "EndpointStatus" : {
-      "type" : "string",
-      "description" : "The current status of the endpoint. Because the endpoint updates and creation are asynchronous, wait for the endpoint to be IN_SERVICE before making inference requests.",
-      "enum" : [ "CREATING", "DELETING", "FAILED", "IN_SERVICE", "UPDATING" ]
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "DataAccessRoleArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the IAM role that grants Amazon Comprehend read access to trained custom models encrypted with a customer managed key (ModelKmsKeyId).",
-      "minLength" : 20,
-      "maxLength" : 2048,
-      "pattern" : "^arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+$"
+    "CurrentInferenceUnits": {
+      "minimum": 1,
+      "type": "integer"
     },
-    "FlywheelArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the flywheel to which the endpoint is attached.",
-      "maxLength" : 256,
-      "pattern" : "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:flywheel/[a-zA-Z0-9](-*[a-zA-Z0-9])*$"
+    "DataAccessRoleArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+$",
+      "type": "string"
     },
-    "CreationTime" : {
-      "type" : "string",
-      "description" : "The creation date and time of the endpoint.",
-      "format" : "date-time"
+    "DesiredInferenceUnits": {
+      "minimum": 1,
+      "type": "integer"
     },
-    "LastModifiedTime" : {
-      "type" : "string",
-      "description" : "The date and time that the endpoint was last modified.",
-      "format" : "date-time"
+    "EndpointName": {
+      "maxLength": 40,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$",
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Tags associated with the endpoint being created.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "EndpointStatus": {
+      "enum": [
+        "CREATING",
+        "DELETING",
+        "FAILED",
+        "IN_SERVICE",
+        "UPDATING"
+      ],
+      "type": "string"
+    },
+    "FlywheelArn": {
+      "maxLength": 256,
+      "pattern": "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:flywheel/[a-zA-Z0-9](-*[a-zA-Z0-9])*$",
+      "type": "string"
+    },
+    "LastModifiedTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "ModelArn": {
+      "maxLength": 256,
+      "pattern": "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:entity-recognizer/[a-zA-Z0-9](-*[a-zA-Z0-9])*(/version/[a-zA-Z0-9](-*[a-zA-Z0-9])*)?$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "insertionOrder" : false
+      "type": "array"
     }
   },
-  "required" : [ "EndpointName", "DesiredInferenceUnits" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CurrentInferenceUnits", "/properties/EndpointStatus", "/properties/CreationTime", "/properties/LastModifiedTime" ],
-  "createOnlyProperties" : [ "/properties/EndpointName", "/properties/FlywheelArn" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/EndpointName" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "comprehend:TagResource", "comprehend:UntagResource", "comprehend:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CurrentInferenceUnits",
+    "/properties/EndpointStatus",
+    "/properties/CreationTime",
+    "/properties/LastModifiedTime"
+  ],
+  "required": [
+    "EndpointName",
+    "DesiredInferenceUnits"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "comprehend:TagResource",
+      "comprehend:UntagResource",
+      "comprehend:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "comprehend:CreateEndpoint", "comprehend:DescribeEndpoint", "comprehend:TagResource", "comprehend:ListTagsForResource", "iam:PassRole" ]
-    },
-    "read" : {
-      "permissions" : [ "comprehend:DescribeEndpoint", "comprehend:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "comprehend:UpdateEndpoint", "comprehend:DescribeEndpoint", "comprehend:TagResource", "comprehend:UntagResource", "comprehend:ListTagsForResource", "iam:PassRole" ]
-    },
-    "delete" : {
-      "permissions" : [ "comprehend:DeleteEndpoint", "comprehend:DescribeEndpoint", "comprehend:ListTagsForResource" ]
-    },
-    "list" : {
-      "permissions" : [ "comprehend:ListEndpoints" ]
-    }
-  }
+  "typeName": "AWS::Comprehend::EntityRecognizerEndpoint"
 }

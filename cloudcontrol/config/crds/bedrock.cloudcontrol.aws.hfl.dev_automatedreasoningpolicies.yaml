@@ -52,16 +52,8 @@ spec:
                 maxLength: 1024
                 type: string
               forceDelete:
-                description: Specifies whether to force delete the automated reasoning
-                  policy even if it has active resources. When false , Amazon Bedrock
-                  validates if all artifacts have been deleted (e.g. policy version,
-                  test case, test result) for a policy before deletion. When true
-                  , Amazon Bedrock will delete the policy and all its artifacts without
-                  validation. Default is false
                 type: boolean
               kmsKeyId:
-                description: The KMS key with which the Policy's assets will be encrypted
-                  at rest.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -79,15 +71,12 @@ spec:
                     items:
                       properties:
                         alternateExpression:
-                          description: An alternate expression for this rule
                           maxLength: 2048
                           type: string
                         expression:
-                          description: The SMT expression for this rule
                           maxLength: 2048
                           type: string
                         id:
-                          description: A unique id within the PolicyDefinition
                           maxLength: 12
                           minLength: 12
                           type: string
@@ -101,11 +90,9 @@ spec:
                     items:
                       properties:
                         description:
-                          description: A natural language description of this type.
                           maxLength: 1024
                           type: string
                         name:
-                          description: A name for this type.
                           maxLength: 64
                           minLength: 1
                           type: string
@@ -113,12 +100,9 @@ spec:
                           items:
                             properties:
                               description:
-                                description: A natural language description of the
-                                  type's value.
                                 maxLength: 1024
                                 type: string
                               value:
-                                description: The value of the type value.
                                 maxLength: 64
                                 minLength: 1
                                 type: string
@@ -138,16 +122,13 @@ spec:
                     items:
                       properties:
                         description:
-                          description: A natural language description of this variable.
                           maxLength: 1024
                           type: string
                         name:
-                          description: A name from this variable.
                           maxLength: 64
                           minLength: 1
                           type: string
                         type:
-                          description: A type for this variable.
                           maxLength: 64
                           minLength: 1
                           type: string
@@ -159,20 +140,16 @@ spec:
                     maxItems: 200
                     type: array
                   version:
-                    description: The policy format version.
                     type: string
                 type: object
               tags:
                 items:
-                  description: Definition of the key/value pair for a tag
                   properties:
                     key:
-                      description: Tag Key
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Tag Value
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -256,26 +233,18 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: Time this policy was created
                 type: string
               definitionHash:
-                description: The hash for this version
                 type: string
               kmsKeyArn:
-                description: The KMS key with which the Policy's assets will be encrypted
-                  at rest.
                 type: string
               policyArn:
                 type: string
               policyId:
-                description: The id of the policy
                 type: string
               updatedAt:
-                description: Time this policy was last updated
                 type: string
               version:
-                description: Version of the policy that was created. This will always
-                  be `DRAFT`
                 type: string
             type: object
         required:

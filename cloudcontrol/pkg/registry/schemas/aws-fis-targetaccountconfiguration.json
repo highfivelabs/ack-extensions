@@ -1,75 +1,92 @@
 {
-  "typeName" : "AWS::FIS::TargetAccountConfiguration",
-  "description" : "Resource schema for AWS::FIS::TargetAccountConfiguration",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-fis.git",
-  "definitions" : {
-    "TargetExperimentTemplateId" : {
-      "type" : "string",
-      "description" : "The ID of the experiment template."
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ExperimentTemplateId",
+    "/properties/AccountId"
+  ],
+  "definitions": {
+    "TargetAccountConfigurationDescription": {
+      "maxLength": 512,
+      "type": "string"
     },
-    "TargetAccountId" : {
-      "type" : "string",
-      "description" : "The AWS account ID of the target account.",
-      "maxLength" : 512
+    "TargetAccountId": {
+      "maxLength": 512,
+      "type": "string"
     },
-    "TargetAccountRoleArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of an IAM role for the target account.",
-      "maxLength" : 1224
+    "TargetAccountRoleArn": {
+      "maxLength": 1224,
+      "type": "string"
     },
-    "TargetAccountConfigurationDescription" : {
-      "type" : "string",
-      "description" : "The description of the target account.",
-      "maxLength" : 512
+    "TargetExperimentTemplateId": {
+      "type": "string"
     }
   },
-  "properties" : {
-    "ExperimentTemplateId" : {
-      "$ref" : "#/definitions/TargetExperimentTemplateId"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "fis:CreateTargetAccountConfiguration"
+      ]
     },
-    "AccountId" : {
-      "$ref" : "#/definitions/TargetAccountId"
+    "delete": {
+      "permissions": [
+        "fis:DeleteTargetAccountConfiguration"
+      ]
     },
-    "RoleArn" : {
-      "$ref" : "#/definitions/TargetAccountRoleArn"
-    },
-    "Description" : {
-      "$ref" : "#/definitions/TargetAccountConfigurationDescription"
-    }
-  },
-  "additionalProperties" : false,
-  "required" : [ "ExperimentTemplateId", "AccountId", "RoleArn" ],
-  "createOnlyProperties" : [ "/properties/ExperimentTemplateId", "/properties/AccountId" ],
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  },
-  "primaryIdentifier" : [ "/properties/ExperimentTemplateId", "/properties/AccountId" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "fis:CreateTargetAccountConfiguration" ]
-    },
-    "read" : {
-      "permissions" : [ "fis:GetTargetAccountConfiguration" ]
-    },
-    "update" : {
-      "permissions" : [ "fis:UpdateTargetAccountConfiguration" ]
-    },
-    "delete" : {
-      "permissions" : [ "fis:DeleteTargetAccountConfiguration" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "ExperimentTemplateId" : {
-            "$ref" : "resource-schema.json#/properties/ExperimentTemplateId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ExperimentTemplateId": {
+            "$ref": "resource-schema.json#/properties/ExperimentTemplateId"
           }
         },
-        "required" : [ "ExperimentTemplateId" ]
+        "required": [
+          "ExperimentTemplateId"
+        ]
       },
-      "permissions" : [ "fis:ListTargetAccountConfigurations" ]
+      "permissions": [
+        "fis:ListTargetAccountConfigurations"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "fis:GetTargetAccountConfiguration"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "fis:UpdateTargetAccountConfiguration"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/ExperimentTemplateId",
+    "/properties/AccountId"
+  ],
+  "properties": {
+    "AccountId": {
+      "$ref": "#/definitions/TargetAccountId"
+    },
+    "Description": {
+      "$ref": "#/definitions/TargetAccountConfigurationDescription"
+    },
+    "ExperimentTemplateId": {
+      "$ref": "#/definitions/TargetExperimentTemplateId"
+    },
+    "RoleArn": {
+      "$ref": "#/definitions/TargetAccountRoleArn"
+    }
+  },
+  "required": [
+    "ExperimentTemplateId",
+    "AccountId",
+    "RoleArn"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-fis.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::FIS::TargetAccountConfiguration"
 }

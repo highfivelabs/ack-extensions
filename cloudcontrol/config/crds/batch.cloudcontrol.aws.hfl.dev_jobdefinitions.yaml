@@ -54,8 +54,6 @@ spec:
                     items:
                       properties:
                         consumableResource:
-                          description: The ARN of the consumable resource the job
-                            definition should consume.
                           type: string
                         quantity:
                           type: integer
@@ -788,8 +786,6 @@ spec:
                               items:
                                 properties:
                                   consumableResource:
-                                    description: The ARN of the consumable resource
-                                      the job definition should consume.
                                     type: string
                                   quantity:
                                     type: integer
@@ -1528,7 +1524,6 @@ spec:
               tags:
                 additionalProperties:
                   type: string
-                description: A key-value pair to associate with a resource.
                 type: object
               timeout:
                 properties:

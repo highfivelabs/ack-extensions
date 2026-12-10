@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               storageTier:
-                description: The storage tier to apply. Only INTELLIGENT_TIERING is
-                  accepted for creation.
                 enum:
                 - INTELLIGENT_TIERING
                 type: string
@@ -60,7 +58,6 @@ spec:
           status:
             properties:
               accountId:
-                description: The AWS account ID that owns this storage tier policy.
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and
@@ -128,8 +125,6 @@ spec:
                   type: object
                 type: array
               lastUpdatedTime:
-                description: Timestamp (milliseconds after Jan 1, 1970 00:00:00 UTC)
-                  when the storage tier policy was last updated.
                 type: number
             type: object
         required:

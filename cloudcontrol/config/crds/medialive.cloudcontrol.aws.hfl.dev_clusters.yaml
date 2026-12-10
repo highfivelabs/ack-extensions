@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               clusterType:
-                description: The hardware type for the cluster.
                 enum:
                 - ON_PREMISES
                 - OUTPOSTS_RACK
@@ -60,42 +59,29 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               instanceRoleArn:
-                description: The IAM role your nodes will use.
                 type: string
                 x-kubernetes-validations:
                 - message: 'instanceRoleArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The user-specified name of the Cluster to be created.
                 type: string
               networkSettings:
-                description: On premises settings which will have the interface network
-                  mappings and default Output logical interface
                 properties:
                   defaultRoute:
-                    description: Default value if the customer does not define it
-                      in channel Output API
                     type: string
                   interfaceMappings:
-                    description: Network mappings for the cluster
                     items:
-                      description: Network mappings for the cluster
                       properties:
                         logicalInterfaceName:
-                          description: logical interface name, unique in the list
                           type: string
                         networkId:
-                          description: Network Id to be associated with the logical
-                            interface name, can be duplicated in list
                           type: string
                       type: object
                     type: array
                 type: object
               tags:
-                description: A collection of key-value pairs.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       type: string
@@ -128,13 +114,9 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the Cluster.
                 type: string
               channelIds:
-                description: The MediaLive Channels that are currently running on
-                  Nodes in this Cluster.
                 items:
-                  description: MediaLive Channel Ids
                   type: string
                 type: array
               cloudControl:
@@ -189,10 +171,8 @@ spec:
                   type: object
                 type: array
               id:
-                description: The unique ID of the Cluster.
                 type: string
               state:
-                description: The current state of the Cluster.
                 type: string
             type: object
         required:

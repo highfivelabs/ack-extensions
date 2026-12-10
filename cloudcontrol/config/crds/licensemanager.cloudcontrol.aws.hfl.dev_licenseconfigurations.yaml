@@ -49,21 +49,14 @@ spec:
           spec:
             properties:
               description:
-                description: Description of the license configuration.
                 type: string
               disassociateWhenNotFound:
-                description: When true, disassociates a resource when software is
-                  uninstalled.
                 type: boolean
               licenseCount:
-                description: Number of licenses managed by the license configuration.
                 type: integer
               licenseCountHardLimit:
-                description: Indicates whether hard or soft license enforcement is
-                  used. Exceeding a hard limit blocks the launch of new instances.
                 type: boolean
               licenseCountingType:
-                description: Dimension used to track the license inventory.
                 enum:
                 - vCPU
                 - Instance
@@ -75,12 +68,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               licenseExpiry:
-                description: License configuration expiry as an epoch timestamp (seconds
-                  since 1970-01-01T00:00:00Z).
                 type: integer
               licenseRules:
-                description: 'License rules. The syntax is #name=value (for example,
-                  #allowedTenancy=EC2-DedicatedHost).'
                 items:
                   type: string
                 type: array
@@ -89,26 +78,18 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: Name of the license configuration.
                 type: string
               productInformationList:
-                description: Product information.
                 items:
-                  description: Describes product information for a license configuration.
                   properties:
                     productInformationFilterList:
-                      description: A product information filter list.
                       items:
-                        description: Describes a product information filter.
                         properties:
                           productInformationFilterComparator:
-                            description: Logical operator.
                             type: string
                           productInformationFilterName:
-                            description: Filter name.
                             type: string
                           productInformationFilterValue:
-                            description: Filter value.
                             items:
                               type: string
                             type: array
@@ -118,8 +99,6 @@ spec:
                         type: object
                       type: array
                     resourceType:
-                      description: Resource type. The possible values are SSM_MANAGED
-                        | RDS.
                       type: string
                   required:
                   - productInformationFilterList
@@ -127,7 +106,6 @@ spec:
                   type: object
                 type: array
               tags:
-                description: Tags to add to the license configuration.
                 items:
                   properties:
                     key:
@@ -222,16 +200,12 @@ spec:
                   type: object
                 type: array
               licenseConfigurationArn:
-                description: Amazon Resource Name (ARN) of the license configuration.
                 type: string
               licenseConfigurationId:
-                description: Unique ID of the license configuration.
                 type: string
               ownerAccountId:
-                description: Account ID of the owner of the license configuration.
                 type: string
               status:
-                description: License configuration status.
                 type: string
             type: object
         required:

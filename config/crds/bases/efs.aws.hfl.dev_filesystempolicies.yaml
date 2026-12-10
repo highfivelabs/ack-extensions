@@ -17,7 +17,6 @@ spec:
   - name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: FileSystemPolicy is the Schema for the FileSystemPolicies API
         properties:
           apiVersion:
             description: |-
@@ -37,24 +36,10 @@ spec:
           metadata:
             type: object
           spec:
-            description: FileSystemPolicySpec defines the desired state of FileSystemPolicy.
             properties:
               bypassPolicyLockoutSafetyCheck:
-                description: |-
-                  (Optional) A boolean that specifies whether or not to bypass the FileSystemPolicy
-                  lockout safety check. The lockout safety check determines whether the policy
-                  in the request will lock out, or prevent, the IAM principal that is making
-                  the request from making future PutFileSystemPolicy requests on this file
-                  system. Set BypassPolicyLockoutSafetyCheck to True only when you intend to
-                  prevent the IAM principal that is making the request from making subsequent
-                  PutFileSystemPolicy requests on this file system. The default value is False.
                 type: boolean
               fileSystemID:
-                description: |-
-                  The ID of the EFS file system that you want to create or update the FileSystemPolicy
-                  for.
-
-                  Regex Pattern: `^(arn:aws[-a-z]*:elasticfilesystem:[0-9a-z-:]+:file-system/fs-[0-9a-f]{8,40}|fs-[0-9a-f]{8,40})$`
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -77,25 +62,18 @@ spec:
                     type: object
                 type: object
               policy:
-                description: |-
-                  The FileSystemPolicy that you're creating. Accepts a JSON formatted policy
-                  definition. EFS file system policies have a 20,000 character limit. To find
-                  out more about the elements that make up a file system policy, see Resource-based
-                  policies within Amazon EFS (https://docs.aws.amazon.com/efs/latest/ug/security_iam_service-with-iam.html#security_iam_service-with-iam-resource-based-policies).
-
-                  Regex Pattern: `^[\s\S]+$`
                 type: string
             required:
             - policy
             type: object
           status:
-            description: FileSystemPolicyStatus defines the observed state of FileSystemPolicy
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -125,11 +103,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service

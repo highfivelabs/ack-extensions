@@ -49,24 +49,12 @@ spec:
           spec:
             properties:
               autoScalingPolicy:
-                description: Configuration settings to define a scaling policy for
-                  the Auto Scaling group that is optimized for game hosting. Updating
-                  this game server group property will not take effect for the created
-                  EC2 Auto Scaling group, please update the EC2 Auto Scaling group
-                  directly after creating the resource.
                 properties:
                   estimatedInstanceWarmup:
-                    description: Length of time, in seconds, it takes for a new instance
-                      to start new game server processes and register with GameLift
-                      FleetIQ.
                     type: number
                   targetTrackingConfiguration:
-                    description: Settings for a target-based scaling policy applied
-                      to Auto Scaling group.
                     properties:
                       targetValue:
-                        description: Desired value to use with a game server group
-                          target-based scaling policy.
                         type: number
                     required:
                     - targetValue
@@ -75,46 +63,32 @@ spec:
                 - targetTrackingConfiguration
                 type: object
               balancingStrategy:
-                description: The fallback balancing method to use for the game server
-                  group when Spot Instances in a Region become unavailable or are
-                  not viable for game hosting.
                 enum:
                 - SPOT_ONLY
                 - SPOT_PREFERRED
                 - ON_DEMAND_ONLY
                 type: string
               deleteOption:
-                description: The type of delete to perform.
                 enum:
                 - SAFE_DELETE
                 - FORCE_DELETE
                 - RETAIN
                 type: string
               gameServerGroupName:
-                description: An identifier for the new game server group.
                 maxLength: 128
                 minLength: 1
                 type: string
               gameServerProtectionPolicy:
-                description: A flag that indicates whether instances in the game server
-                  group are protected from early termination.
                 enum:
                 - NO_PROTECTION
                 - FULL_PROTECTION
                 type: string
               instanceDefinitions:
-                description: A set of EC2 instance types to use when creating instances
-                  in the group.
                 items:
-                  description: An allowed instance type for your game server group.
                   properties:
                     instanceType:
-                      description: An EC2 instance type designation.
                       type: string
                     weightedCapacity:
-                      description: Instance weighting that indicates how much this
-                        instance type contributes to the total capacity of a game
-                        server group.
                       type: string
                   required:
                   - instanceType
@@ -123,40 +97,21 @@ spec:
                 minItems: 2
                 type: array
               launchTemplate:
-                description: The EC2 launch template that contains configuration settings
-                  and game server code to be deployed to all instances in the game
-                  server group. Updating this game server group property will not
-                  take effect for the created EC2 Auto Scaling group, please update
-                  the EC2 Auto Scaling group directly after creating the resource.
                 properties:
                   launchTemplateId:
-                    description: A unique identifier for an existing EC2 launch template.
                     type: string
                   launchTemplateName:
-                    description: A readable identifier for an existing EC2 launch
-                      template.
                     type: string
                   version:
-                    description: The version of the EC2 launch template to use.
                     type: string
                 type: object
               maxSize:
-                description: The maximum number of instances allowed in the EC2 Auto
-                  Scaling group. Updating this game server group property will not
-                  take effect for the created EC2 Auto Scaling group, please update
-                  the EC2 Auto Scaling group directly after creating the resource.
                 minimum: 1
                 type: number
               minSize:
-                description: The minimum number of instances allowed in the EC2 Auto
-                  Scaling group. Updating this game server group property will not
-                  take effect for the created EC2 Auto Scaling group, please update
-                  the EC2 Auto Scaling group directly after creating the resource.
                 minimum: 0
                 type: number
               roleArn:
-                description: The Amazon Resource Name (ARN) for an IAM role that allows
-                  Amazon GameLift to access your EC2 Auto Scaling groups.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -176,28 +131,17 @@ spec:
                     type: object
                 type: object
               tags:
-                description: A list of labels to assign to the new game server group
-                  resource.
                 items:
                   properties:
                     key:
-                      description: The key for a developer-defined key:value pair
-                        for tagging an AWS resource.
                       type: string
                     value:
-                      description: The value for a developer-defined key:value pair
-                        for tagging an AWS resource.
                       type: string
                   type: object
                 maxItems: 200
                 minItems: 0
                 type: array
               vpcSubnets:
-                description: A list of virtual private cloud (VPC) subnets to use
-                  with instances in the game server group. Updating this game server
-                  group property will not take effect for the created EC2 Auto Scaling
-                  group, please update the EC2 Auto Scaling group directly after creating
-                  the resource.
                 items:
                   maxLength: 24
                   minLength: 15
@@ -231,8 +175,6 @@ spec:
                 - region
                 type: object
               autoScalingGroupArn:
-                description: A generated unique ID for the EC2 Auto Scaling group
-                  that is associated with this game server group.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -286,7 +228,6 @@ spec:
                   type: object
                 type: array
               gameServerGroupArn:
-                description: A generated unique ID for the game server group.
                 type: string
             type: object
         required:

@@ -258,37 +258,30 @@ spec:
                     type: array
                 type: object
               description:
-                description: The description of the automation rule.
                 maxLength: 1024
                 minLength: 0
                 type: string
               name:
-                description: The name of the automation rule.
                 maxLength: 128
                 minLength: 0
                 type: string
               organizationConfiguration:
                 properties:
                   accountIds:
-                    description: List of account IDs where the organization rule applies
                     items:
                       type: string
                     maxItems: 50
                     minItems: 1
                     type: array
                   ruleApplyOrder:
-                    description: When the rule should be applied relative to account
-                      rules
                     enum:
                     - BeforeAccountRules
                     - AfterAccountRules
                     type: string
                 type: object
               priority:
-                description: Rule priority within its group
                 type: string
               recommendedActionTypes:
-                description: The types of recommended actions this rule will implement.
                 items:
                   enum:
                   - SnapshotAndDeleteUnattachedEbsVolume
@@ -297,7 +290,6 @@ spec:
                 minItems: 1
                 type: array
               ruleType:
-                description: The type of automation rule.
                 enum:
                 - AccountRule
                 - OrganizationRule
@@ -305,25 +297,20 @@ spec:
               schedule:
                 properties:
                   executionWindowInMinutes:
-                    description: Execution window duration in minutes
                     maximum: 1440
                     minimum: 60
                     type: integer
                   scheduleExpression:
-                    description: Schedule expression (e.g., cron or rate expression)
                     type: string
                   scheduleExpressionTimezone:
-                    description: IANA timezone identifier
                     type: string
                 type: object
               status:
-                description: The status of the automation rule.
                 enum:
                 - Active
                 - Inactive
                 type: string
               tags:
-                description: Tags associated with the automation rule.
                 items:
                   properties:
                     key:
@@ -349,7 +336,6 @@ spec:
           status:
             properties:
               accountId:
-                description: The AWS account ID that owns the automation rule.
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and
@@ -417,19 +403,14 @@ spec:
                   type: object
                 type: array
               createdTimestamp:
-                description: The timestamp when the automation rule was created.
                 type: string
               lastUpdatedTimestamp:
-                description: The timestamp when the automation rule was last updated.
                 type: string
               ruleArn:
-                description: The Amazon Resource Name (ARN) of the automation rule.
                 type: string
               ruleId:
-                description: The unique identifier of the automation rule.
                 type: string
               ruleRevision:
-                description: The revision number of the automation rule.
                 type: string
             type: object
         required:

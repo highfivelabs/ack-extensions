@@ -1,178 +1,201 @@
 {
-  "typeName" : "AWS::AuditManager::AssessmentFramework",
-  "description" : "Creates a custom framework in AWS Audit Manager.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-auditmanager",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag.",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$"
-        },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag.",
-          "minLength" : 0,
-          "maxLength" : 256
-        }
-      },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
-    },
-    "ControlSetControl" : {
-      "description" : "A reference to an existing control by ID.",
-      "type" : "object",
-      "properties" : {
-        "Id" : {
-          "description" : "The unique identifier of the control.",
-          "type" : "string",
-          "minLength" : 36,
-          "maxLength" : 36,
-          "pattern" : "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
-        }
-      },
-      "required" : [ "Id" ],
-      "additionalProperties" : false
-    },
-    "ControlSet" : {
-      "description" : "A control set entity that represents a collection of controls in Audit Manager.",
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "description" : "The name of the control set.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 300,
-          "pattern" : "^[^\\\\_]*$"
-        },
-        "Controls" : {
-          "description" : "The list of controls within the control set.",
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/ControlSetControl"
+  "additionalIdentifiers": [
+    [
+      "/properties/FrameworkId"
+    ]
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "ControlSet": {
+      "additionalProperties": false,
+      "properties": {
+        "Controls": {
+          "items": {
+            "$ref": "#/definitions/ControlSetControl"
           },
-          "minItems" : 1
+          "minItems": 1,
+          "type": "array"
+        },
+        "Name": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\\\_]*$",
+          "type": "string"
         }
       },
-      "required" : [ "Name", "Controls" ],
-      "additionalProperties" : false
-    }
-  },
-  "properties" : {
-    "Arn" : {
-      "description" : "The Amazon Resource Name (ARN) of the framework.",
-      "type" : "string",
-      "minLength" : 20,
-      "maxLength" : 2048,
-      "pattern" : "^arn:.*:auditmanager:"
+      "required": [
+        "Name",
+        "Controls"
+      ],
+      "type": "object"
     },
-    "FrameworkId" : {
-      "description" : "The unique identifier for the framework.",
-      "type" : "string",
-      "minLength" : 36,
-      "maxLength" : 36,
-      "pattern" : "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
-    },
-    "Name" : {
-      "description" : "The name of the framework.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 300,
-      "pattern" : "^[^\\\\]*$"
-    },
-    "Description" : {
-      "description" : "The description of the framework.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1000,
-      "pattern" : "^[\\w\\W\\s\\S]*$"
-    },
-    "ComplianceType" : {
-      "description" : "The compliance type that the framework supports, such as CIS or HIPAA.",
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 100,
-      "pattern" : "^[\\w\\W\\s\\S]*$"
-    },
-    "Type" : {
-      "description" : "The framework type, such as a standard framework or a custom framework.",
-      "type" : "string",
-      "enum" : [ "Standard", "Custom" ]
-    },
-    "ControlSets" : {
-      "description" : "The control sets that are associated with the framework.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ControlSet"
+    "ControlSetControl": {
+      "additionalProperties": false,
+      "properties": {
+        "Id": {
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
+          "type": "string"
+        }
       },
-      "minItems" : 1
+      "required": [
+        "Id"
+      ],
+      "type": "object"
     },
-    "CreatedAt" : {
-      "description" : "The time when the framework was created.",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "LastUpdatedAt" : {
-      "description" : "The time when the framework was most recently updated.",
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "CreatedBy" : {
-      "description" : "The user or role that created the framework.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 100,
-      "pattern" : "^[a-zA-Z0-9\\s-_()\\[\\]]+$"
-    },
-    "LastUpdatedBy" : {
-      "description" : "The user or role that most recently updated the framework.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 100,
-      "pattern" : "^[a-zA-Z0-9\\s-_()\\[\\]]+$"
-    },
-    "Tags" : {
-      "description" : "The tags associated with the framework.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
       },
-      "maxItems" : 50
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name", "ControlSets" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/FrameworkId", "/properties/Type", "/properties/CreatedAt", "/properties/LastUpdatedAt", "/properties/CreatedBy", "/properties/LastUpdatedBy" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/FrameworkId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "auditmanager:TagResource", "auditmanager:UntagResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "auditmanager:CreateAssessmentFramework", "auditmanager:TagResource" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "auditmanager:CreateAssessmentFramework",
+        "auditmanager:TagResource"
+      ]
     },
-    "read" : {
-      "permissions" : [ "auditmanager:GetAssessmentFramework" ]
+    "delete": {
+      "permissions": [
+        "auditmanager:DeleteAssessmentFramework"
+      ]
     },
-    "update" : {
-      "permissions" : [ "auditmanager:UpdateAssessmentFramework", "auditmanager:TagResource", "auditmanager:UntagResource" ]
+    "list": {
+      "permissions": [
+        "auditmanager:ListAssessmentFrameworks"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "auditmanager:DeleteAssessmentFramework" ]
+    "read": {
+      "permissions": [
+        "auditmanager:GetAssessmentFramework"
+      ]
     },
-    "list" : {
-      "permissions" : [ "auditmanager:ListAssessmentFrameworks" ]
+    "update": {
+      "permissions": [
+        "auditmanager:UpdateAssessmentFramework",
+        "auditmanager:TagResource",
+        "auditmanager:UntagResource"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:.*:auditmanager:",
+      "type": "string"
+    },
+    "ComplianceType": {
+      "maxLength": 100,
+      "minLength": 0,
+      "pattern": "^[\\w\\W\\s\\S]*$",
+      "type": "string"
+    },
+    "ControlSets": {
+      "items": {
+        "$ref": "#/definitions/ControlSet"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "CreatedBy": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\s-_()\\[\\]]+$",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "pattern": "^[\\w\\W\\s\\S]*$",
+      "type": "string"
+    },
+    "FrameworkId": {
+      "maxLength": 36,
+      "minLength": 36,
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
+      "type": "string"
+    },
+    "LastUpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "LastUpdatedBy": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\s-_()\\[\\]]+$",
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 300,
+      "minLength": 1,
+      "pattern": "^[^\\\\]*$",
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array"
+    },
+    "Type": {
+      "enum": [
+        "Standard",
+        "Custom"
+      ],
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/FrameworkId",
+    "/properties/Type",
+    "/properties/CreatedAt",
+    "/properties/LastUpdatedAt",
+    "/properties/CreatedBy",
+    "/properties/LastUpdatedBy"
+  ],
+  "required": [
+    "Name",
+    "ControlSets"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-auditmanager",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "auditmanager:TagResource",
+      "auditmanager:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::AuditManager::AssessmentFramework"
 }

@@ -49,14 +49,12 @@ spec:
           spec:
             properties:
               domainId:
-                description: The ID of the organization domain the grant belongs to.
                 type: string
                 x-kubernetes-validations:
                 - message: 'domainId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: A name that identifies the access grant.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -65,7 +63,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               permission:
-                description: The permission granted.
                 enum:
                 - ADMIN
                 type: string
@@ -74,22 +71,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               principal:
-                description: The principal the grant is issued to. Supply PrincipalId,
-                  or PrincipalAttributes for an attribute-based grant.
                 properties:
                   principalAttributes:
-                    description: Attribute key-value pairs that select the principals
-                      the grant applies to.
                     items:
-                      description: An attribute key-value pair used to select principals.
                       properties:
                         key:
-                          description: The attribute name.
                           maxLength: 128
                           minLength: 1
                           type: string
                         value:
-                          description: The attribute value.
                           maxLength: 512
                           minLength: 1
                           type: string
@@ -100,13 +90,10 @@ spec:
                     maxItems: 10
                     type: array
                   principalId:
-                    description: The identifier of the principal, such as an IAM role
-                      ARN or an Identity Center user ID.
                     maxLength: 2048
                     minLength: 1
                     type: string
                   principalType:
-                    description: The type of principal the grant is issued to.
                     enum:
                     - IDC_USER
                     - IDC_GROUP
@@ -122,17 +109,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -185,7 +168,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the access grant.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -239,19 +221,14 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the grant was created.
                 type: string
               createdBy:
-                description: The principal that created the grant.
                 type: string
               grantId:
-                description: The unique ID of the access grant.
                 type: string
               grantType:
-                description: Who manages the grant.
                 type: string
               updatedAt:
-                description: The timestamp when the grant was last updated.
                 type: string
             type: object
         required:

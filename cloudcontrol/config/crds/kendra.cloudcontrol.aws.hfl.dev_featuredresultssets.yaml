@@ -49,33 +49,23 @@ spec:
           spec:
             properties:
               description:
-                description: A description for the set of featured results.
                 maxLength: 1000
                 minLength: 0
                 type: string
               featuredDocuments:
-                description: A list of document IDs for the documents you want to
-                  feature at the top of the search results page.
                 items:
-                  description: A featured document. This document is displayed at
-                    the top of the search results page.
                   properties:
                     id:
-                      description: The identifier of the document to feature in the
-                        search results.
                       maxLength: 2048
                       minLength: 1
                       type: string
                   type: object
                 type: array
               featuredResultsSetName:
-                description: A name for the set of featured results.
                 maxLength: 1000
                 minLength: 1
                 type: string
               indexId:
-                description: The identifier of the index that you want to use for
-                  featuring results.
                 maxLength: 36
                 minLength: 36
                 type: string
@@ -84,32 +74,24 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               queryTexts:
-                description: A list of queries for featuring results.
                 items:
                   type: string
                 maxItems: 49
                 minItems: 0
                 type: array
               status:
-                description: The current status of the set of featured results. When
-                  the value is ACTIVE, featured results are ready for use.
                 enum:
                 - ACTIVE
                 - INACTIVE
                 type: string
               tags:
-                description: A list of key-value pairs that identify or categorize
-                  the featured results set.
                 items:
-                  description: A key-value pair that identifies or categorizes a resource.
                   properties:
                     key:
-                      description: The key for the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value associated with the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -145,8 +127,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the featured results
-                  set.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -200,7 +180,6 @@ spec:
                   type: object
                 type: array
               featuredResultsSetId:
-                description: The identifier of the set of featured results.
                 type: string
             type: object
         required:

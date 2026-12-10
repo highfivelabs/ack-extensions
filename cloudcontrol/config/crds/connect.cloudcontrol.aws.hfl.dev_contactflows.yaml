@@ -49,50 +49,33 @@ spec:
           spec:
             properties:
               content:
-                description: The content of the contact flow in JSON format.
                 maxLength: 256000
                 minLength: 1
                 type: string
               description:
-                description: The description of the contact flow.
                 maxLength: 500
                 type: string
               instanceArn:
-                description: The identifier of the Amazon Connect instance (ARN).
                 maxLength: 256
                 minLength: 1
                 type: string
               name:
-                description: The name of the contact flow.
                 maxLength: 127
                 minLength: 1
                 type: string
               state:
-                description: The state of the contact flow.
                 enum:
                 - ACTIVE
                 - ARCHIVED
                 type: string
               tags:
-                description: One or more tags.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. . You can specify a value
-                        that is maximum of 256 Unicode characters in length and cannot
-                        be prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       type: string
                   required:
@@ -102,7 +85,6 @@ spec:
                 maxItems: 50
                 type: array
               type:
-                description: The type of the contact flow.
                 enum:
                 - CONTACT_FLOW
                 - CUSTOMER_QUEUE
@@ -197,7 +179,6 @@ spec:
                   type: object
                 type: array
               contactFlowArn:
-                description: The identifier of the contact flow (ARN).
                 type: string
             type: object
         required:

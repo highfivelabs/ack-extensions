@@ -48,24 +48,18 @@ spec:
           spec:
             properties:
               backupId:
-                description: Specifies the ID of the volume backup to use to create
-                  a new volume.
                 type: string
                 x-kubernetes-validations:
                 - message: 'backupId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the volume.
                 type: string
               ontapConfiguration:
                 properties:
                   aggregateConfiguration:
                     properties:
                       aggregates:
-                        description: The list of aggregates that this volume resides
-                          on. Aggregates are storage pools which make up your primary
-                          storage tier.
                         items:
                           type: string
                         type: array
@@ -75,11 +69,6 @@ spec:
                             it cannot change after the resource is made'
                           rule: self == oldSelf
                       constituentsPerAggregate:
-                        description: Used to explicitly set the number of constituents
-                          within the FlexGroup per storage aggregate. This field is
-                          optional when creating a FlexGroup volume. If unspecified,
-                          the default value will be 8. This field cannot be provided
-                          when creating a FlexVol volume.
                         type: integer
                         x-kubernetes-validations:
                         - message: 'ontapConfiguration.aggregateConfiguration.constituentsPerAggregate
@@ -101,17 +90,10 @@ spec:
                         be added or removed after the resource is made'
                       rule: has(self.constituentsPerAggregate) == has(oldSelf.constituentsPerAggregate)
                   copyTagsToBackups:
-                    description: A boolean flag indicating whether tags for the volume
-                      should be copied to backups.
                     type: string
                   junctionPath:
-                    description: Specifies the location in the SVM's namespace where
-                      the volume is mounted. This parameter is required. The JunctionPath
-                      must have a leading forward slash, such as /vol3.
                     type: string
                   ontapVolumeType:
-                    description: 'Specifies the type of volume you are creating. Valid
-                      values are the following: RW or DP'
                     type: string
                     x-kubernetes-validations:
                     - message: 'ontapConfiguration.ontapVolumeType is create-only
@@ -119,58 +101,33 @@ spec:
                         the resource is made'
                       rule: self == oldSelf
                   securityStyle:
-                    description: Specifies the security style for the volume. If a
-                      volume's security style is not specified, it is automatically
-                      set to the root volume's security style.
                     type: string
                   sizeInBytes:
-                    description: Specifies the configured size of the volume, in bytes.
                     type: string
                   sizeInMegabytes:
-                    description: Use SizeInBytes instead. Specifies the size of the
-                      volume, in megabytes (MB), that you are creating
                     type: string
                   snaplockConfiguration:
                     properties:
                       auditLogVolume:
-                        description: Enables or disables the audit log volume for
-                          an FSx for ONTAP SnapLock volume
                         type: string
                       autocommitPeriod:
                         properties:
                           type:
-                            description: Defines the type of time for the autocommit
-                              period of a file in an FSx for ONTAP SnapLock volume.
-                              Setting this value to NONE disables autocommit. The
-                              default value is NONE.
                             type: string
                           value:
-                            description: Defines the amount of time for the autocommit
-                              period of a file in an FSx for ONTAP SnapLock volume.
                             type: integer
                         required:
                         - type
                         type: object
                       privilegedDelete:
-                        description: Enables, disables, or permanently disables privileged
-                          delete on an FSx for ONTAP SnapLock Enterprise volume.
                         type: string
                       retentionPeriod:
                         properties:
                           defaultRetention:
                             properties:
                               type:
-                                description: Defines the type of time for the retention
-                                  period of an FSx for ONTAP SnapLock volume. Set
-                                  it to one of the valid types. If you set it to INFINITE,
-                                  the files are retained forever. If you set it to
-                                  UNSPECIFIED, the files are retained until you set
-                                  an explicit retention period.
                                 type: string
                               value:
-                                description: Defines the amount of time for the retention
-                                  period of an FSx for ONTAP SnapLock volume. You
-                                  can't set a value for INFINITE or UNSPECIFIED.
                                 type: integer
                             required:
                             - type
@@ -178,17 +135,8 @@ spec:
                           maximumRetention:
                             properties:
                               type:
-                                description: Defines the type of time for the retention
-                                  period of an FSx for ONTAP SnapLock volume. Set
-                                  it to one of the valid types. If you set it to INFINITE,
-                                  the files are retained forever. If you set it to
-                                  UNSPECIFIED, the files are retained until you set
-                                  an explicit retention period.
                                 type: string
                               value:
-                                description: Defines the amount of time for the retention
-                                  period of an FSx for ONTAP SnapLock volume. You
-                                  can't set a value for INFINITE or UNSPECIFIED.
                                 type: integer
                             required:
                             - type
@@ -196,17 +144,8 @@ spec:
                           minimumRetention:
                             properties:
                               type:
-                                description: Defines the type of time for the retention
-                                  period of an FSx for ONTAP SnapLock volume. Set
-                                  it to one of the valid types. If you set it to INFINITE,
-                                  the files are retained forever. If you set it to
-                                  UNSPECIFIED, the files are retained until you set
-                                  an explicit retention period.
                                 type: string
                               value:
-                                description: Defines the amount of time for the retention
-                                  period of an FSx for ONTAP SnapLock volume. You
-                                  can't set a value for INFINITE or UNSPECIFIED.
                                 type: integer
                             required:
                             - type
@@ -217,8 +156,6 @@ spec:
                         - minimumRetention
                         type: object
                       snaplockType:
-                        description: Specifies the retention mode of an FSx for ONTAP
-                          SnapLock volume. After it is set, it can't be changed.
                         type: string
                         x-kubernetes-validations:
                         - message: 'ontapConfiguration.snaplockConfiguration.snaplockType
@@ -226,8 +163,6 @@ spec:
                             it cannot change after the resource is made'
                           rule: self == oldSelf
                       volumeAppendModeEnabled:
-                        description: Enables or disables volume-append mode on an
-                          FSx for ONTAP SnapLock volume.
                         type: string
                     required:
                     - snaplockType
@@ -238,17 +173,10 @@ spec:
                         be added or removed after the resource is made'
                       rule: has(self.snaplockType) == has(oldSelf.snaplockType)
                   snapshotPolicy:
-                    description: 'Specifies the snapshot policy for the volume. There
-                      are three built-in snapshot policies: default, default-1weekly,
-                      none.'
                     type: string
                   storageEfficiencyEnabled:
-                    description: Set to true to enable deduplication, compression,
-                      and compaction storage efficiency features on the volume, or
-                      set to false to disable them.
                     type: string
                   storageVirtualMachineId:
-                    description: Specifies the ONTAP SVM in which to create the volume.
                     type: string
                     x-kubernetes-validations:
                     - message: 'ontapConfiguration.storageVirtualMachineId is create-only
@@ -256,23 +184,13 @@ spec:
                         the resource is made'
                       rule: self == oldSelf
                   tieringPolicy:
-                    description: Describes the data tiering policy for an ONTAP volume.
-                      When enabled, Amazon FSx for ONTAP's intelligent tiering automatically
-                      transitions a volume's data between the file system's primary
-                      storage and capacity pool storage based on your access patterns.
                     properties:
                       coolingPeriod:
-                        description: Specifies the number of days that user data in
-                          a volume must remain inactive before it is considered "cold"
-                          and moved to the capacity pool.
                         type: integer
                       name:
-                        description: Specifies the tiering policy used to transition
-                          data. Default value is SNAPSHOT_ONLY.
                         type: string
                     type: object
                   volumeStyle:
-                    description: Use to specify the style of an ONTAP volume.
                     type: string
                     x-kubernetes-validations:
                     - message: 'ontapConfiguration.volumeStyle is create-only (CloudFormation
@@ -302,40 +220,18 @@ spec:
               openZFSConfiguration:
                 properties:
                   copyTagsToSnapshots:
-                    description: A Boolean value indicating whether tags for the volume
-                      should be copied to snapshots. This value defaults to false.
-                      If this value is set to true, and you do not specify any tags,
-                      all tags for the original volume are copied over to snapshots.
-                      If this value is set to true, and you do specify one or more
-                      tags, only the specified tags for the original volume are copied
-                      over to snapshots. If you specify one or more tags when creating
-                      a new snapshot, no tags are copied over from the original volume,
-                      regardless of this value.
                     type: boolean
                   dataCompressionType:
-                    description: Specifies the method used to compress the data on
-                      the volume
                     type: string
                   nfsExports:
-                    description: The configuration object for mounting a Network File
-                      System (NFS) file system.
                     items:
                       properties:
                         clientConfigurations:
-                          description: The configuration object for mounting a Network
-                            File System (NFS) file system.
                           items:
                             properties:
                               clients:
-                                description: A value that specifies who can mount
-                                  the file system. You can provide a wildcard character
-                                  (*), an IP address (0.0.0.0), or a CIDR address
-                                  (192.0.2.0/24). By default, Amazon FSx uses the
-                                  wildcard character when specifying the client.
                                 type: string
                               options:
-                                description: The configuration object for mounting
-                                  a Network File System (NFS) file system.
                                 items:
                                   type: string
                                 type: array
@@ -349,16 +245,12 @@ spec:
                       type: object
                     type: array
                   options:
-                    description: The configuration object for mounting a Network File
-                      System (NFS) file system.
                     items:
                       type: string
                     type: array
                   originSnapshot:
                     properties:
                       copyStrategy:
-                        description: The configuration object for mounting a Network
-                          File System (NFS) file system.
                         type: string
                         x-kubernetes-validations:
                         - message: 'openZFSConfiguration.originSnapshot.copyStrategy
@@ -366,8 +258,6 @@ spec:
                             it cannot change after the resource is made'
                           rule: self == oldSelf
                       snapshotARN:
-                        description: Specifies the snapshot to use when creating an
-                          OpenZFS volume from a snapshot.
                         type: string
                         x-kubernetes-validations:
                         - message: 'openZFSConfiguration.originSnapshot.snapshotARN
@@ -392,8 +282,6 @@ spec:
                         be added or removed after the resource is made'
                       rule: has(self.snapshotARN) == has(oldSelf.snapshotARN)
                   parentVolumeId:
-                    description: The ID of the volume to use as the parent volume
-                      of the volume that you are creating.
                     type: string
                     x-kubernetes-validations:
                     - message: 'openZFSConfiguration.parentVolumeId is create-only
@@ -401,49 +289,21 @@ spec:
                         the resource is made'
                       rule: self == oldSelf
                   readOnly:
-                    description: A Boolean value indicating whether the volume is
-                      read-only.
                     type: boolean
                   recordSizeKiB:
-                    description: Specifies the suggested block size for a volume in
-                      a ZFS dataset, in kibibytes (KiB).
                     type: integer
                   storageCapacityQuotaGiB:
-                    description: Sets the maximum storage size in gibibytes (GiB)
-                      for the volume. You can specify a quota that is larger than
-                      the storage on the parent volume. A volume quota limits the
-                      amount of storage that the volume can consume to the configured
-                      amount, but does not guarantee the space will be available on
-                      the parent volume. To guarantee quota space, you must also set
-                      StorageCapacityReservationGiB. To not specify a storage capacity
-                      quota, set this to -1.
                     type: integer
                   storageCapacityReservationGiB:
-                    description: Specifies the amount of storage in gibibytes (GiB)
-                      to reserve from the parent volume. Setting StorageCapacityReservationGiB
-                      guarantees that the specified amount of storage space on the
-                      parent volume will always be available for the volume. You can't
-                      reserve more storage than the parent volume has. To not specify
-                      a storage capacity reservation, set this to 0 or -1. For more
-                      information, see Volume properties in the Amazon FSx for OpenZFS
-                      User Guide.
                     type: integer
                   userAndGroupQuotas:
-                    description: Configures how much storage users and groups can
-                      use on the volume.
                     items:
                       properties:
                         id:
-                          description: The ID of the user or group that the quota
-                            applies to.
                           type: integer
                         storageCapacityQuotaGiB:
-                          description: The user or group's storage quota, in gibibytes
-                            (GiB).
                           type: integer
                         type:
-                          description: Specifies whether the quota applies to a user
-                            or group.
                           type: string
                       required:
                       - id
@@ -464,20 +324,11 @@ spec:
                     resource is made'
                   rule: has(self.parentVolumeId) == has(oldSelf.parentVolumeId)
               tags:
-                description: One or more tags.
                 items:
                   properties:
                     key:
-                      description: A value that specifies the TagKey, the name of
-                        the tag. Tag keys must be unique for the resource to which
-                        they are attached.
                       type: string
                     value:
-                      description: 'A value that specifies the TagValue, the value
-                        assigned to the corresponding tag key. Tag values can be null
-                        and don''t have to be unique in a tag set. For example, you
-                        can have a key-value pair in a tag set of finances : April
-                        and also of payroll : April.'
                       type: string
                   required:
                   - key
@@ -485,7 +336,6 @@ spec:
                   type: object
                 type: array
               volumeType:
-                description: The type of the volume.
                 type: string
                 x-kubernetes-validations:
                 - message: 'volumeType is create-only (CloudFormation createOnlyProperties):
@@ -569,13 +419,10 @@ spec:
                   type: object
                 type: array
               resourceARN:
-                description: Returns the volume's Amazon Resource Name (ARN).
                 type: string
               uuid:
-                description: Returns the volume's ID.
                 type: string
               volumeId:
-                description: Returns the volume's universally unique identifier (UUID).
                 type: string
             type: object
         required:

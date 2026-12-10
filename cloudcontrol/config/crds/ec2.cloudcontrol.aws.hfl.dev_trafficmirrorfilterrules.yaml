@@ -49,52 +49,38 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the Traffic Mirror Filter rule.
                 type: string
               destinationCidrBlock:
-                description: The destination CIDR block to assign to the Traffic Mirror
-                  rule.
                 type: string
               destinationPortRange:
                 properties:
                   fromPort:
-                    description: The first port in the Traffic Mirror port range.
                     type: integer
                   toPort:
-                    description: The last port in the Traffic Mirror port range.
                     type: integer
                 required:
                 - fromPort
                 - toPort
                 type: object
               protocol:
-                description: The number of protocol, for example 17 (UDP), to assign
-                  to the Traffic Mirror rule.
                 type: integer
               ruleAction:
-                description: The action to take on the filtered traffic.
                 type: string
               ruleNumber:
-                description: The number of the Traffic Mirror rule.
                 type: integer
               sourceCidrBlock:
-                description: The source CIDR block to assign to the Traffic Mirror
-                  Filter rule.
                 type: string
               sourcePortRange:
                 properties:
                   fromPort:
-                    description: The first port in the Traffic Mirror port range.
                     type: integer
                   toPort:
-                    description: The last port in the Traffic Mirror port range.
                     type: integer
                 required:
                 - fromPort
                 - toPort
                 type: object
               tags:
-                description: Any tags assigned to the Traffic Mirror Filter rule.
                 items:
                   properties:
                     key:
@@ -107,10 +93,8 @@ spec:
                   type: object
                 type: array
               trafficDirection:
-                description: The type of traffic.
                 type: string
               trafficMirrorFilterId:
-                description: The ID of the filter that this rule is associated with.
                 type: string
                 x-kubernetes-validations:
                 - message: 'trafficMirrorFilterId is create-only (CloudFormation createOnlyProperties):
@@ -223,7 +207,6 @@ spec:
                   type: object
                 type: array
               trafficMirrorFilterRuleId:
-                description: The ID of the Traffic Mirror Filter rule.
                 type: string
             type: object
         required:

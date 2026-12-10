@@ -20,50 +20,22 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// FileSystemPolicySpec defines the desired state of FileSystemPolicy.
 type FileSystemPolicySpec struct {
-
-	// (Optional) A boolean that specifies whether or not to bypass the FileSystemPolicy
-	// lockout safety check. The lockout safety check determines whether the policy
-	// in the request will lock out, or prevent, the IAM principal that is making
-	// the request from making future PutFileSystemPolicy requests on this file
-	// system. Set BypassPolicyLockoutSafetyCheck to True only when you intend to
-	// prevent the IAM principal that is making the request from making subsequent
-	// PutFileSystemPolicy requests on this file system. The default value is False.
 	BypassPolicyLockoutSafetyCheck *bool `json:"bypassPolicyLockoutSafetyCheck,omitempty"`
-	// The ID of the EFS file system that you want to create or update the FileSystemPolicy
-	// for.
-	//
-	// Regex Pattern: `^(arn:aws[-a-z]*:elasticfilesystem:[0-9a-z-:]+:file-system/fs-[0-9a-f]{8,40}|fs-[0-9a-f]{8,40})$`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	FileSystemID  *string                                  `json:"fileSystemID,omitempty"`
 	FileSystemRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"fileSystemRef,omitempty"`
-	// The FileSystemPolicy that you're creating. Accepts a JSON formatted policy
-	// definition. EFS file system policies have a 20,000 character limit. To find
-	// out more about the elements that make up a file system policy, see Resource-based
-	// policies within Amazon EFS (https://docs.aws.amazon.com/efs/latest/ug/security_iam_service-with-iam.html#security_iam_service-with-iam-resource-based-policies).
-	//
-	// Regex Pattern: `^[\s\S]+$`
 	// +kubebuilder:validation:Required
 	Policy *string `json:"policy"`
 }
 
-// FileSystemPolicyStatus defines the observed state of FileSystemPolicy
 type FileSystemPolicyStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
 }
 
-// FileSystemPolicy is the Schema for the FileSystemPolicies API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 type FileSystemPolicy struct {
@@ -73,7 +45,6 @@ type FileSystemPolicy struct {
 	Status            FileSystemPolicyStatus `json:"status,omitempty"`
 }
 
-// FileSystemPolicyList contains a list of FileSystemPolicy
 // +kubebuilder:object:root=true
 type FileSystemPolicyList struct {
 	metav1.TypeMeta `json:",inline"`

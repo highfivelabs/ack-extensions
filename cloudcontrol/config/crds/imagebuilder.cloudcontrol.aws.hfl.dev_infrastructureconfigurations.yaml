@@ -49,27 +49,18 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the infrastructure configuration.
                 type: string
               instanceMetadataOptions:
-                description: The instance metadata option settings for the infrastructure
-                  configuration.
                 properties:
                   httpPutResponseHopLimit:
-                    description: Limit the number of hops that an instance metadata
-                      request can traverse to reach its destination.
                     type: integer
                   httpTokens:
-                    description: 'Indicates whether a signed token header is required
-                      for instance metadata retrieval requests. The values affect
-                      the response as follows:'
                     enum:
                     - required
                     - optional
                     type: string
                 type: object
               instanceProfileName:
-                description: The instance profile of the infrastructure configuration.
                 type: string
               instanceProfileRef:
                 description: 'A reference to a InstanceProfile (iam.services.k8s.aws)
@@ -88,55 +79,36 @@ spec:
                     type: object
                 type: object
               instanceTypes:
-                description: The instance types of the infrastructure configuration.
                 items:
                   type: string
                 type: array
               keyPair:
-                description: The EC2 key pair of the infrastructure configuration..
                 type: string
               logging:
-                description: The logging configuration of the infrastructure configuration.
                 properties:
                   s3Logs:
-                    description: The S3 path in which to store the logs.
                     properties:
                       s3BucketName:
-                        description: S3BucketName
                         type: string
                       s3KeyPrefix:
-                        description: S3KeyPrefix
                         type: string
                     type: object
                 type: object
               name:
-                description: The name of the infrastructure configuration.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               parentInstance:
-                description: Settings for building on an instance that is already
-                  running, instead of an instance that Image Builder launches for
-                  the build.
                 properties:
                   autoScalingGroup:
-                    description: Identifies the Amazon EC2 Auto Scaling group that
-                      Image Builder takes the build instance from, and how long Image
-                      Builder waits when the group has no instance available.
                     properties:
                       capacityWaitTimeoutSeconds:
-                        description: The number of seconds that Image Builder waits
-                          for an instance to become available in the group before
-                          the build fails. If you set this value to 0 or omit it,
-                          the build fails as soon as the group has no instance available.
                         maximum: 3600
                         minimum: 0
                         type: integer
                       name:
-                        description: The name of the Auto Scaling group, in the same
-                          account and AWS Region as the infrastructure configuration.
                         maxLength: 1024
                         minLength: 1
                         type: string
@@ -147,19 +119,14 @@ spec:
                 - autoScalingGroup
                 type: object
               placement:
-                description: The placement options
                 properties:
                   availabilityZone:
-                    description: AvailabilityZone
                     type: string
                   hostId:
-                    description: HostId
                     type: string
                   hostResourceGroupArn:
-                    description: HostResourceGroupArn
                     type: string
                   tenancy:
-                    description: Tenancy
                     enum:
                     - default
                     - dedicated
@@ -169,16 +136,12 @@ spec:
               resourceTags:
                 additionalProperties:
                   type: string
-                description: The tags attached to the resource created by Image Builder.
                 type: object
               securityGroupIds:
-                description: The security group IDs of the infrastructure configuration.
                 items:
                   type: string
                 type: array
               snsTopicArn:
-                description: The SNS Topic Amazon Resource Name (ARN) of the infrastructure
-                  configuration.
                 type: string
               snsTopicRef:
                 description: 'A reference to a Topic (sns.services.k8s.aws) whose
@@ -197,7 +160,6 @@ spec:
                     type: object
                 type: object
               subnetId:
-                description: The subnet ID of the infrastructure configuration.
                 type: string
               subnetRef:
                 description: 'A reference to a Subnet (ec2.services.k8s.aws) whose
@@ -218,17 +180,10 @@ spec:
               tags:
                 additionalProperties:
                   type: string
-                description: The tags associated with the component.
                 type: object
               terminateInstanceOnCompletion:
-                description: Specifies whether Image Builder terminates build and
-                  test instances that are still running when image creation ends without
-                  a failure. A TerminateInstance step in a workflow runs even when
-                  this is false.
                 type: boolean
               terminateInstanceOnFailure:
-                description: The terminate instance on failure configuration of the
-                  infrastructure configuration.
                 type: boolean
             required:
             - name
@@ -262,8 +217,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the infrastructure
-                  configuration.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

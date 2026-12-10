@@ -49,12 +49,6 @@ spec:
           spec:
             properties:
               aiWorkloadConfigName:
-                description: 'The name of the AI workload configuration. The name
-                  must be unique within your AWS account in the current AWS Region.
-                  Only lowercase letters and digits are accepted: DeleteAIWorkloadConfig
-                  lowercases the name before looking it up, so a name containing an
-                  uppercase letter produces a configuration that can be created and
-                  read but never deleted.'
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -63,16 +57,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               aiWorkloadConfigs:
-                description: The benchmark tool configuration for an AI workload.
                 properties:
                   workloadSpec:
-                    description: The workload specification for benchmark tool configuration.
                     properties:
                       inline:
-                        description: 'An inline YAML or JSON string that defines benchmark
-                          parameters. The service validates the document against its
-                          own benchmark schema: it must declare a benchmark object
-                          whose type member matches the pattern ^(aiperf)$.'
                         type: string
                     required:
                     - inline
@@ -85,28 +73,19 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               datasetConfig:
-                description: The dataset configuration for an AI workload.
                 properties:
                   inputDataConfig:
-                    description: An array of input data channel configurations for
-                      the workload.
                     items:
-                      description: A channel of input data for an AI workload configuration.
                       properties:
                         channelName:
-                          description: The logical name for the data channel.
                           maxLength: 64
                           minLength: 1
                           type: string
                         dataSource:
-                          description: The data source for an AI workload input data
-                            channel.
                           properties:
                             s3DataSource:
-                              description: The Amazon S3 data source for an AI workload.
                               properties:
                                 s3Uri:
-                                  description: The Amazon S3 URI of the data.
                                   maxLength: 1024
                                   type: string
                               required:
@@ -126,18 +105,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The metadata that you apply to the AI workload configuration
-                  to help you categorize and organize it.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The tag key. Tag keys must be unique per resource.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       type: string
                   required:
@@ -176,11 +150,6 @@ spec:
                 - region
                 type: object
               aiWorkloadConfigArn:
-                description: 'The Amazon Resource Name (ARN) of the AI workload configuration.
-                  The name segment is restricted to lowercase for the same reason
-                  as AIWorkloadConfigName: the engine derives that property from this
-                  ARN, so a permissive ARN would yield a derived name the schema itself
-                  rejects.'
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -234,8 +203,6 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: A timestamp that indicates when the AI workload configuration
-                  was created.
                 type: string
             type: object
         required:

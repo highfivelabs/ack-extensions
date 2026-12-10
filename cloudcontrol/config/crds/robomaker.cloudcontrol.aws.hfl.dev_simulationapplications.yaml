@@ -49,13 +49,10 @@ spec:
           spec:
             properties:
               currentRevisionId:
-                description: The current revision id.
                 type: string
               environment:
-                description: The URI of the Docker image for the robot application.
                 type: string
               name:
-                description: The name of the simulation application.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -64,32 +61,26 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               renderingEngine:
-                description: Information about a rendering engine.
                 properties:
                   name:
-                    description: The name of the rendering engine.
                     enum:
                     - OGRE
                     type: string
                   version:
-                    description: The version of the rendering engine.
                     type: string
                 required:
                 - name
                 - version
                 type: object
               robotSoftwareSuite:
-                description: Information about a robot software suite.
                 properties:
                   name:
-                    description: The name of the robot software suite.
                     enum:
                     - ROS
                     - ROS2
                     - General
                     type: string
                   version:
-                    description: The version of the robot software suite.
                     enum:
                     - Kinetic
                     - Melodic
@@ -100,17 +91,14 @@ spec:
                 - name
                 type: object
               simulationSoftwareSuite:
-                description: Information about a simulation software suite.
                 properties:
                   name:
-                    description: The name of the simulation software suite.
                     enum:
                     - Gazebo
                     - RosbagPlay
                     - SimulationRuntime
                     type: string
                   version:
-                    description: The version of the simulation software suite.
                     enum:
                     - "7"
                     - "9"
@@ -124,22 +112,17 @@ spec:
                 - name
                 type: object
               sources:
-                description: The sources of the simulation application.
                 items:
-                  description: Information about a source configuration.
                   properties:
                     architecture:
-                      description: The target processor architecture for the application.
                       enum:
                       - X86_64
                       - ARM64
                       - ARMHF
                       type: string
                     s3Bucket:
-                      description: The Amazon S3 bucket name.
                       type: string
                     s3Key:
-                      description: The s3 object key.
                       maxLength: 1024
                       minLength: 1
                       type: string
@@ -151,14 +134,9 @@ spec:
                 type: array
               tags:
                 additionalProperties:
-                  description: 'The value for the tag. You can specify a value that
-                    is 1 to 255 Unicode characters in length and cannot be prefixed
-                    with aws:. You can use any of the following characters: the set
-                    of Unicode letters, digits, whitespace, _, ., /, =, +, and -.'
                   maxLength: 256
                   minLength: 1
                   type: string
-                description: A key-value pair to associate with a resource.
                 type: object
             required:
             - robotSoftwareSuite

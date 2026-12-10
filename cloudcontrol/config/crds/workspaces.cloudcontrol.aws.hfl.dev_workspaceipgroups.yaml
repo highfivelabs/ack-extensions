@@ -49,29 +49,23 @@ spec:
           spec:
             properties:
               groupDesc:
-                description: The description of the group.
                 type: string
                 x-kubernetes-validations:
                 - message: 'groupDesc is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               groupName:
-                description: The name of the group.
                 type: string
                 x-kubernetes-validations:
                 - message: 'groupName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags for the IP access control group.
                 items:
-                  description: Describes a tag.
                   properties:
                     key:
-                      description: The key of the tag.
                       type: string
                     value:
-                      description: The value of the tag.
                       type: string
                   required:
                   - key
@@ -79,15 +73,11 @@ spec:
                   type: object
                 type: array
               userRules:
-                description: The rules for the IP access control group.
                 items:
-                  description: Describes a rule for an IP access control group.
                   properties:
                     ipRule:
-                      description: The IP address range, in CIDR notation.
                       type: string
                     ruleDesc:
-                      description: The description of the rule.
                       type: string
                   required:
                   - ipRule
@@ -120,8 +110,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the IP access control
-                  group.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -175,7 +163,6 @@ spec:
                   type: object
                 type: array
               groupId:
-                description: The identifier of the IP access control group.
                 type: string
             type: object
         required:

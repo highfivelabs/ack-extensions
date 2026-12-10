@@ -49,11 +49,8 @@ spec:
           spec:
             properties:
               policyDocument:
-                description: The JSON to use as the Resource-based Policy.
                 type: string
               workspaceArn:
-                description: The Arn of an APS Workspace that the PolicyDocument will
-                  be attached to.
                 type: string
                 x-kubernetes-validations:
                 - message: 'workspaceArn is create-only (CloudFormation createOnlyProperties):

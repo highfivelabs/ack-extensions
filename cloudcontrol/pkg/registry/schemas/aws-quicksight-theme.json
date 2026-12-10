@@ -1,621 +1,650 @@
 {
-  "typeName" : "AWS::QuickSight::Theme",
-  "description" : "Definition of the AWS::QuickSight::Theme Resource Type.",
-  "definitions" : {
-    "BorderStyle" : {
-      "type" : "object",
-      "description" : "<p>The display options for tile borders for visuals.</p>",
-      "properties" : {
-        "Color" : {
-          "type" : "string",
-          "description" : "String to encapsulate the most generic way Color can be formatted (words, hexStrings etc)"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AwsAccountId",
+    "/properties/ThemeId"
+  ],
+  "definitions": {
+    "BorderStyle": {
+      "additionalProperties": false,
+      "properties": {
+        "Color": {
+          "type": "string"
         },
-        "Show" : {
-          "type" : "boolean",
-          "default" : null,
-          "description" : "<p>The option to enable display of borders for visuals.</p>"
+        "Show": {
+          "default": null,
+          "type": "boolean"
         },
-        "Width" : {
-          "type" : "string",
-          "maxLength" : 50,
-          "minLength" : 0,
-          "description" : "String to encapsulate the most generic way Width can be formatted with whatever units (px, em etc)"
+        "Width": {
+          "maxLength": 50,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "DataColorPalette" : {
-      "type" : "object",
-      "description" : "<p>The theme colors that are used for data colors in charts. The colors description is a\n            hexadecimal color code that consists of six alphanumerical characters, prefixed with\n                <code>#</code>, for example #37BFF5. </p>",
-      "properties" : {
-        "Colors" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "pattern" : "^#[A-F0-9]{6}$"
+    "DataColorPalette": {
+      "additionalProperties": false,
+      "properties": {
+        "Colors": {
+          "items": {
+            "pattern": "^#[A-F0-9]{6}$",
+            "type": "string"
           },
-          "maxItems" : 100,
-          "minItems" : 0,
-          "description" : "<p>The hexadecimal codes for the colors.</p>"
+          "maxItems": 100,
+          "minItems": 0,
+          "type": "array"
         },
-        "MinMaxGradient" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "pattern" : "^#[A-F0-9]{6}$"
+        "EmptyFillColor": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
+        },
+        "MinMaxGradient": {
+          "items": {
+            "pattern": "^#[A-F0-9]{6}$",
+            "type": "string"
           },
-          "maxItems" : 100,
-          "minItems" : 0,
-          "description" : "<p>The minimum and maximum hexadecimal codes that describe a color gradient. </p>"
-        },
-        "EmptyFillColor" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The hexadecimal code of a color that applies to charts where a lack of data is\n            highlighted.</p>"
+          "maxItems": 100,
+          "minItems": 0,
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Font" : {
-      "type" : "object",
-      "properties" : {
-        "FontFamily" : {
-          "type" : "string"
+    "Font": {
+      "additionalProperties": false,
+      "properties": {
+        "FontFamily": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "FontConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "FontSize" : {
-          "$ref" : "#/definitions/FontSize"
+    "FontConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "FontColor": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "FontDecoration" : {
-          "$ref" : "#/definitions/FontDecoration"
+        "FontDecoration": {
+          "$ref": "#/definitions/FontDecoration"
         },
-        "FontColor" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$"
+        "FontFamily": {
+          "type": "string"
         },
-        "FontWeight" : {
-          "$ref" : "#/definitions/FontWeight"
+        "FontSize": {
+          "$ref": "#/definitions/FontSize"
         },
-        "FontStyle" : {
-          "$ref" : "#/definitions/FontStyle"
+        "FontStyle": {
+          "$ref": "#/definitions/FontStyle"
         },
-        "FontFamily" : {
-          "type" : "string",
-          "description" : "<p>The font family that you want to use.</p>"
+        "FontWeight": {
+          "$ref": "#/definitions/FontWeight"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "FontDecoration" : {
-      "type" : "string",
-      "enum" : [ "UNDERLINE", "NONE" ]
+    "FontDecoration": {
+      "enum": [
+        "UNDERLINE",
+        "NONE"
+      ],
+      "type": "string"
     },
-    "FontSize" : {
-      "type" : "object",
-      "properties" : {
-        "Absolute" : {
-          "type" : "string",
-          "description" : "<p>The font size that you want to use in px.</p>"
+    "FontSize": {
+      "additionalProperties": false,
+      "properties": {
+        "Absolute": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "FontStyle" : {
-      "type" : "string",
-      "enum" : [ "NORMAL", "ITALIC" ]
+    "FontStyle": {
+      "enum": [
+        "NORMAL",
+        "ITALIC"
+      ],
+      "type": "string"
     },
-    "FontWeight" : {
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "$ref" : "#/definitions/FontWeightName"
+    "FontWeight": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "$ref": "#/definitions/FontWeightName"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "FontWeightName" : {
-      "type" : "string",
-      "enum" : [ "NORMAL", "BOLD" ]
+    "FontWeightName": {
+      "enum": [
+        "NORMAL",
+        "BOLD"
+      ],
+      "type": "string"
     },
-    "GutterStyle" : {
-      "type" : "object",
-      "description" : "<p>The display options for gutter spacing between tiles on a sheet.</p>",
-      "properties" : {
-        "Show" : {
-          "type" : "boolean",
-          "default" : null,
-          "description" : "<p>This Boolean value controls whether to display a gutter space between sheet tiles.\n        </p>"
+    "GutterStyle": {
+      "additionalProperties": false,
+      "properties": {
+        "Show": {
+          "default": null,
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "HorizontalTextAlignment" : {
-      "type" : "string",
-      "enum" : [ "LEFT", "CENTER", "RIGHT", "AUTO" ]
+    "HorizontalTextAlignment": {
+      "enum": [
+        "LEFT",
+        "CENTER",
+        "RIGHT",
+        "AUTO"
+      ],
+      "type": "string"
     },
-    "MarginStyle" : {
-      "type" : "object",
-      "description" : "<p>The display options for margins around the outside edge of sheets.</p>",
-      "properties" : {
-        "Show" : {
-          "type" : "boolean",
-          "default" : null,
-          "description" : "<p>This Boolean value controls whether to display sheet margins.</p>"
+    "MarginStyle": {
+      "additionalProperties": false,
+      "properties": {
+        "Show": {
+          "default": null,
+          "type": "boolean"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ResourcePermission" : {
-      "type" : "object",
-      "description" : "<p>Permission for the resource.</p>",
-      "properties" : {
-        "Principal" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1,
-          "description" : "<p>The Amazon Resource Name (ARN) of the principal. This can be one of the\n            following:</p>\n         <ul>\n            <li>\n               <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>\n            </li>\n            <li>\n               <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>\n            </li>\n            <li>\n               <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight\n                    ARN. Use this option only to share resources (templates) across Amazon Web Services accounts.\n                    (This is less common.) </p>\n            </li>\n         </ul>"
-        },
-        "Actions" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
+    "ResourcePermission": {
+      "additionalProperties": false,
+      "properties": {
+        "Actions": {
+          "items": {
+            "type": "string"
           },
-          "maxItems" : 30,
-          "minItems" : 1,
-          "description" : "<p>The IAM action to grant or revoke permissions on.</p>"
+          "maxItems": 30,
+          "minItems": 1,
+          "type": "array"
+        },
+        "Principal": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Actions", "Principal" ],
-      "additionalProperties" : false
+      "required": [
+        "Actions",
+        "Principal"
+      ],
+      "type": "object"
     },
-    "ResourceStatus" : {
-      "type" : "string",
-      "enum" : [ "CREATION_IN_PROGRESS", "CREATION_SUCCESSFUL", "CREATION_FAILED", "UPDATE_IN_PROGRESS", "UPDATE_SUCCESSFUL", "UPDATE_FAILED", "PENDING_UPDATE", "DELETED" ]
+    "ResourceStatus": {
+      "enum": [
+        "CREATION_IN_PROGRESS",
+        "CREATION_SUCCESSFUL",
+        "CREATION_FAILED",
+        "UPDATE_IN_PROGRESS",
+        "UPDATE_SUCCESSFUL",
+        "UPDATE_FAILED",
+        "PENDING_UPDATE",
+        "DELETED"
+      ],
+      "type": "string"
     },
-    "SheetBackgroundStyle" : {
-      "type" : "object",
-      "properties" : {
-        "Color" : {
-          "type" : "string",
-          "description" : "String to encapsulate the most generic way Color can be formatted (words, hexStrings etc)"
+    "SheetBackgroundStyle": {
+      "additionalProperties": false,
+      "properties": {
+        "Color": {
+          "type": "string"
         },
-        "Gradient" : {
-          "type" : "string"
+        "Gradient": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SheetStyle" : {
-      "type" : "object",
-      "description" : "<p>The theme display options for sheets. </p>",
-      "properties" : {
-        "Tile" : {
-          "$ref" : "#/definitions/TileStyle"
+    "SheetStyle": {
+      "additionalProperties": false,
+      "properties": {
+        "Background": {
+          "$ref": "#/definitions/SheetBackgroundStyle"
         },
-        "TileLayout" : {
-          "$ref" : "#/definitions/TileLayoutStyle"
+        "Tile": {
+          "$ref": "#/definitions/TileStyle"
         },
-        "Background" : {
-          "$ref" : "#/definitions/SheetBackgroundStyle"
+        "TileLayout": {
+          "$ref": "#/definitions/TileLayoutStyle"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "description" : "<p>The key or keys of the key-value pairs for the resource tag or tags assigned to the\n            resource.</p>",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1,
-          "description" : "<p>Tag key.</p>"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1,
-          "description" : "<p>Tag value.</p>"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "TextTransform" : {
-      "type" : "string",
-      "enum" : [ "CAPITALIZE" ]
+    "TextTransform": {
+      "enum": [
+        "CAPITALIZE"
+      ],
+      "type": "string"
     },
-    "ThemeConfiguration" : {
-      "type" : "object",
-      "description" : "<p>The theme configuration. This configuration contains all of the display properties for\n            a theme.</p>",
-      "properties" : {
-        "DataColorPalette" : {
-          "$ref" : "#/definitions/DataColorPalette"
+    "ThemeConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DataColorPalette": {
+          "$ref": "#/definitions/DataColorPalette"
         },
-        "UIColorPalette" : {
-          "$ref" : "#/definitions/UIColorPalette"
+        "Sheet": {
+          "$ref": "#/definitions/SheetStyle"
         },
-        "Sheet" : {
-          "$ref" : "#/definitions/SheetStyle"
+        "Typography": {
+          "$ref": "#/definitions/Typography"
         },
-        "Typography" : {
-          "$ref" : "#/definitions/Typography"
+        "UIColorPalette": {
+          "$ref": "#/definitions/UIColorPalette"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ThemeError" : {
-      "type" : "object",
-      "description" : "<p>Theme error.</p>",
-      "properties" : {
-        "Type" : {
-          "$ref" : "#/definitions/ThemeErrorType"
+    "ThemeError": {
+      "additionalProperties": false,
+      "properties": {
+        "Message": {
+          "pattern": "\\S",
+          "type": "string"
         },
-        "Message" : {
-          "type" : "string",
-          "pattern" : "\\S",
-          "description" : "<p>The error message.</p>"
+        "Type": {
+          "$ref": "#/definitions/ThemeErrorType"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ThemeErrorType" : {
-      "type" : "string",
-      "enum" : [ "INTERNAL_FAILURE" ]
+    "ThemeErrorType": {
+      "enum": [
+        "INTERNAL_FAILURE"
+      ],
+      "type": "string"
     },
-    "ThemeType" : {
-      "type" : "string",
-      "enum" : [ "QUICKSIGHT", "CUSTOM", "ALL" ]
+    "ThemeType": {
+      "enum": [
+        "QUICKSIGHT",
+        "CUSTOM",
+        "ALL"
+      ],
+      "type": "string"
     },
-    "ThemeVersion" : {
-      "type" : "object",
-      "description" : "<p>A version of a theme.</p>",
-      "properties" : {
-        "VersionNumber" : {
-          "type" : "number",
-          "minimum" : 1,
-          "description" : "<p>The version number of the theme.</p>"
+    "ThemeVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "Arn": {
+          "type": "string"
         },
-        "Arn" : {
-          "type" : "string",
-          "description" : "<p>The Amazon Resource Name (ARN) of the resource.</p>"
+        "BaseThemeId": {
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "^[\\w\\-]+$",
+          "type": "string"
         },
-        "Description" : {
-          "type" : "string",
-          "maxLength" : 512,
-          "minLength" : 1,
-          "description" : "<p>The description of the theme.</p>"
+        "Configuration": {
+          "$ref": "#/definitions/ThemeConfiguration"
         },
-        "BaseThemeId" : {
-          "type" : "string",
-          "maxLength" : 512,
-          "minLength" : 1,
-          "pattern" : "^[\\w\\-]+$",
-          "description" : "<p>The Amazon Quick-defined ID of the theme that a custom theme inherits from. All\n            themes initially inherit from a default Quick theme.</p>"
+        "CreatedTime": {
+          "format": "date-time",
+          "type": "string"
         },
-        "CreatedTime" : {
-          "type" : "string",
-          "description" : "<p>The date and time that this theme version was created.</p>",
-          "format" : "date-time"
+        "Description": {
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
         },
-        "Configuration" : {
-          "$ref" : "#/definitions/ThemeConfiguration"
-        },
-        "Errors" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/ThemeError"
+        "Errors": {
+          "items": {
+            "$ref": "#/definitions/ThemeError"
           },
-          "minItems" : 1,
-          "description" : "<p>Errors associated with the theme.</p>"
+          "minItems": 1,
+          "type": "array"
         },
-        "Status" : {
-          "$ref" : "#/definitions/ResourceStatus"
+        "Status": {
+          "$ref": "#/definitions/ResourceStatus"
+        },
+        "VersionNumber": {
+          "minimum": 1,
+          "type": "number"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TileLayoutStyle" : {
-      "type" : "object",
-      "description" : "<p>The display options for the layout of tiles on a sheet.</p>",
-      "properties" : {
-        "Gutter" : {
-          "$ref" : "#/definitions/GutterStyle"
+    "TileLayoutStyle": {
+      "additionalProperties": false,
+      "properties": {
+        "Gutter": {
+          "$ref": "#/definitions/GutterStyle"
         },
-        "Margin" : {
-          "$ref" : "#/definitions/MarginStyle"
+        "Margin": {
+          "$ref": "#/definitions/MarginStyle"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "TileStyle" : {
-      "type" : "object",
-      "description" : "<p>Display options related to tiles on a sheet.</p>",
-      "properties" : {
-        "BackgroundColor" : {
-          "type" : "string",
-          "description" : "String to encapsulate the most generic way Color can be formatted (words, hexStrings etc)"
+    "TileStyle": {
+      "additionalProperties": false,
+      "properties": {
+        "BackgroundColor": {
+          "type": "string"
         },
-        "Border" : {
-          "$ref" : "#/definitions/BorderStyle"
+        "Border": {
+          "$ref": "#/definitions/BorderStyle"
         },
-        "BorderRadius" : {
-          "type" : "string",
-          "maxLength" : 50,
-          "minLength" : 0
+        "BorderRadius": {
+          "maxLength": 50,
+          "minLength": 0,
+          "type": "string"
         },
-        "Padding" : {
-          "type" : "string",
-          "maxLength" : 200,
-          "minLength" : 0
+        "Padding": {
+          "maxLength": 200,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Typography" : {
-      "type" : "object",
-      "properties" : {
-        "FontFamilies" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/Font"
+    "Typography": {
+      "additionalProperties": false,
+      "properties": {
+        "AxisLabelFontConfiguration": {
+          "$ref": "#/definitions/FontConfiguration"
+        },
+        "AxisTitleFontConfiguration": {
+          "$ref": "#/definitions/FontConfiguration"
+        },
+        "DataLabelFontConfiguration": {
+          "$ref": "#/definitions/FontConfiguration"
+        },
+        "FontFamilies": {
+          "items": {
+            "$ref": "#/definitions/Font"
           },
-          "maxItems" : 5,
-          "minItems" : 0
+          "maxItems": 5,
+          "minItems": 0,
+          "type": "array"
         },
-        "AxisTitleFontConfiguration" : {
-          "$ref" : "#/definitions/FontConfiguration"
+        "LegendTitleFontConfiguration": {
+          "$ref": "#/definitions/FontConfiguration"
         },
-        "AxisLabelFontConfiguration" : {
-          "$ref" : "#/definitions/FontConfiguration"
+        "LegendValueFontConfiguration": {
+          "$ref": "#/definitions/FontConfiguration"
         },
-        "LegendTitleFontConfiguration" : {
-          "$ref" : "#/definitions/FontConfiguration"
+        "VisualSubtitleFontConfiguration": {
+          "$ref": "#/definitions/VisualSubtitleFontConfiguration"
         },
-        "LegendValueFontConfiguration" : {
-          "$ref" : "#/definitions/FontConfiguration"
-        },
-        "DataLabelFontConfiguration" : {
-          "$ref" : "#/definitions/FontConfiguration"
-        },
-        "VisualTitleFontConfiguration" : {
-          "$ref" : "#/definitions/VisualTitleFontConfiguration"
-        },
-        "VisualSubtitleFontConfiguration" : {
-          "$ref" : "#/definitions/VisualSubtitleFontConfiguration"
+        "VisualTitleFontConfiguration": {
+          "$ref": "#/definitions/VisualTitleFontConfiguration"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "UIColorPalette" : {
-      "type" : "object",
-      "description" : "<p>The theme colors that apply to UI and to charts, excluding data colors. The colors\n            description is a hexadecimal color code that consists of six alphanumerical characters,\n            prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href=\"https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html\">Using Themes in Amazon Quick</a> in the <i>Amazon Quick User\n                Guide.</i>\n         </p>",
-      "properties" : {
-        "PrimaryForeground" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The color of text and other foreground elements that appear over the primary\n            background regions, such as grid lines, borders, table banding, icons, and so on.</p>"
+    "UIColorPalette": {
+      "additionalProperties": false,
+      "properties": {
+        "Accent": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "PrimaryBackground" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The background color that applies to visuals and other high emphasis UI.</p>"
+        "AccentForeground": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "SecondaryForeground" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The foreground color that applies to any sheet title, sheet control text, or UI that\n            appears over the secondary background.</p>"
+        "Danger": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "SecondaryBackground" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The background color that applies to the sheet background and sheet controls.</p>"
+        "DangerForeground": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "Accent" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>This color is that applies to selected states and buttons.</p>"
+        "Dimension": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "AccentForeground" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The foreground color that applies to any text or other elements that appear over the\n            accent color.</p>"
+        "DimensionForeground": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "Danger" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The color that applies to error messages.</p>"
+        "Measure": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "DangerForeground" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The foreground color that applies to any text or other elements that appear over the\n            error color.</p>"
+        "MeasureForeground": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "Warning" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>This color that applies to warning and informational messages.</p>"
+        "PrimaryBackground": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "WarningForeground" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The foreground color that applies to any text or other elements that appear over the\n            warning color.</p>"
+        "PrimaryForeground": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "Success" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The color that applies to success messages, for example the check mark for a\n            successful download.</p>"
+        "SecondaryBackground": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "SuccessForeground" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The foreground color that applies to any text or other elements that appear over the\n            success color.</p>"
+        "SecondaryForeground": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "Dimension" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The color that applies to the names of fields that are identified as\n            dimensions.</p>"
+        "Success": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "DimensionForeground" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The foreground color that applies to any text or other elements that appear over the\n            dimension color.</p>"
+        "SuccessForeground": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "Measure" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The color that applies to the names of fields that are identified as measures.</p>"
+        "Warning": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "MeasureForeground" : {
-          "type" : "string",
-          "pattern" : "^#[A-F0-9]{6}$",
-          "description" : "<p>The foreground color that applies to any text or other elements that appear over the\n            measure color.</p>"
+        "WarningForeground": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "VisualSubtitleFontConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "FontConfiguration" : {
-          "$ref" : "#/definitions/FontConfiguration"
+    "VisualSubtitleFontConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "FontConfiguration": {
+          "$ref": "#/definitions/FontConfiguration"
         },
-        "TextAlignment" : {
-          "$ref" : "#/definitions/HorizontalTextAlignment"
+        "TextAlignment": {
+          "$ref": "#/definitions/HorizontalTextAlignment"
         },
-        "TextTransform" : {
-          "$ref" : "#/definitions/TextTransform"
+        "TextTransform": {
+          "$ref": "#/definitions/TextTransform"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "VisualTitleFontConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "FontConfiguration" : {
-          "$ref" : "#/definitions/FontConfiguration"
+    "VisualTitleFontConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "FontConfiguration": {
+          "$ref": "#/definitions/FontConfiguration"
         },
-        "TextAlignment" : {
-          "$ref" : "#/definitions/HorizontalTextAlignment"
+        "TextAlignment": {
+          "$ref": "#/definitions/HorizontalTextAlignment"
         },
-        "TextTransform" : {
-          "$ref" : "#/definitions/TextTransform"
+        "TextTransform": {
+          "$ref": "#/definitions/TextTransform"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "<p>The Amazon Resource Name (ARN) of the theme.</p>"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "quicksight:DescribeTheme",
+        "quicksight:DescribeThemePermissions",
+        "quicksight:CreateTheme",
+        "quicksight:TagResource",
+        "quicksight:UntagResource",
+        "quicksight:ListTagsForResource"
+      ]
     },
-    "AwsAccountId" : {
-      "type" : "string",
-      "maxLength" : 12,
-      "minLength" : 12,
-      "pattern" : "^[0-9]{12}$"
+    "delete": {
+      "permissions": [
+        "quicksight:DescribeTheme",
+        "quicksight:DeleteTheme"
+      ]
     },
-    "BaseThemeId" : {
-      "type" : "string",
-      "maxLength" : 512,
-      "minLength" : 1,
-      "pattern" : "^[\\w\\-]+$"
-    },
-    "Configuration" : {
-      "$ref" : "#/definitions/ThemeConfiguration"
-    },
-    "CreatedTime" : {
-      "type" : "string",
-      "description" : "<p>The date and time that the theme was created.</p>",
-      "format" : "date-time"
-    },
-    "LastUpdatedTime" : {
-      "type" : "string",
-      "description" : "<p>The date and time that the theme was last updated.</p>",
-      "format" : "date-time"
-    },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 1
-    },
-    "Permissions" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ResourcePermission"
-      },
-      "maxItems" : 64,
-      "minItems" : 1
-    },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "maxItems" : 200,
-      "minItems" : 1
-    },
-    "ThemeId" : {
-      "type" : "string",
-      "maxLength" : 512,
-      "minLength" : 1,
-      "pattern" : "^[\\w\\-]+$"
-    },
-    "Type" : {
-      "$ref" : "#/definitions/ThemeType"
-    },
-    "Version" : {
-      "$ref" : "#/definitions/ThemeVersion"
-    },
-    "VersionDescription" : {
-      "type" : "string",
-      "maxLength" : 512,
-      "minLength" : 1
-    }
-  },
-  "required" : [ "AwsAccountId", "ThemeId", "BaseThemeId", "Configuration", "Name" ],
-  "readOnlyProperties" : [ "/properties/CreatedTime", "/properties/Version", "/properties/LastUpdatedTime", "/properties/Arn", "/properties/Type" ],
-  "createOnlyProperties" : [ "/properties/AwsAccountId", "/properties/ThemeId" ],
-  "primaryIdentifier" : [ "/properties/ThemeId", "/properties/AwsAccountId" ],
-  "handlers" : {
-    "read" : {
-      "permissions" : [ "quicksight:DescribeTheme", "quicksight:DescribeThemePermissions", "quicksight:ListTagsForResource" ]
-    },
-    "create" : {
-      "permissions" : [ "quicksight:DescribeTheme", "quicksight:DescribeThemePermissions", "quicksight:CreateTheme", "quicksight:TagResource", "quicksight:UntagResource", "quicksight:ListTagsForResource" ]
-    },
-    "list" : {
-      "permissions" : [ "quicksight:ListThemes" ],
-      "handlerSchema" : {
-        "properties" : {
-          "AwsAccountId" : {
-            "$ref" : "resource-schema.json#/properties/AwsAccountId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "AwsAccountId": {
+            "$ref": "resource-schema.json#/properties/AwsAccountId"
           }
         },
-        "required" : [ "AwsAccountId" ]
-      }
+        "required": [
+          "AwsAccountId"
+        ]
+      },
+      "permissions": [
+        "quicksight:ListThemes"
+      ]
     },
-    "update" : {
-      "permissions" : [ "quicksight:DescribeTheme", "quicksight:DescribeThemePermissions", "quicksight:UpdateTheme", "quicksight:UpdateThemePermissions", "quicksight:TagResource", "quicksight:UntagResource", "quicksight:ListTagsForResource" ]
+    "read": {
+      "permissions": [
+        "quicksight:DescribeTheme",
+        "quicksight:DescribeThemePermissions",
+        "quicksight:ListTagsForResource"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "quicksight:DescribeTheme", "quicksight:DeleteTheme" ]
+    "update": {
+      "permissions": [
+        "quicksight:DescribeTheme",
+        "quicksight:DescribeThemePermissions",
+        "quicksight:UpdateTheme",
+        "quicksight:UpdateThemePermissions",
+        "quicksight:TagResource",
+        "quicksight:UntagResource",
+        "quicksight:ListTagsForResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-quicksight",
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "quicksight:TagResource", "quicksight:UntagResource", "quicksight:ListTagsForResource" ]
-  }
+  "primaryIdentifier": [
+    "/properties/ThemeId",
+    "/properties/AwsAccountId"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
+    },
+    "AwsAccountId": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "^[0-9]{12}$",
+      "type": "string"
+    },
+    "BaseThemeId": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^[\\w\\-]+$",
+      "type": "string"
+    },
+    "Configuration": {
+      "$ref": "#/definitions/ThemeConfiguration"
+    },
+    "CreatedTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "LastUpdatedTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Permissions": {
+      "items": {
+        "$ref": "#/definitions/ResourcePermission"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "type": "array"
+    },
+    "ThemeId": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^[\\w\\-]+$",
+      "type": "string"
+    },
+    "Type": {
+      "$ref": "#/definitions/ThemeType"
+    },
+    "Version": {
+      "$ref": "#/definitions/ThemeVersion"
+    },
+    "VersionDescription": {
+      "maxLength": 512,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/CreatedTime",
+    "/properties/Version",
+    "/properties/LastUpdatedTime",
+    "/properties/Arn",
+    "/properties/Type"
+  ],
+  "required": [
+    "AwsAccountId",
+    "ThemeId",
+    "BaseThemeId",
+    "Configuration",
+    "Name"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-quicksight",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "quicksight:TagResource",
+      "quicksight:UntagResource",
+      "quicksight:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::QuickSight::Theme"
 }

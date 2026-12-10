@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               automaticStopTimeMinutes:
-                description: The number of minutes until the running instance is shut
-                  down after the environment was last used.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'automaticStopTimeMinutes is create-only (CloudFormation
@@ -58,59 +56,44 @@ spec:
                     made'
                   rule: self == oldSelf
               connectionType:
-                description: The connection type used for connecting to an Amazon
-                  EC2 environment.
                 type: string
                 x-kubernetes-validations:
                 - message: 'connectionType is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: The description of the environment.
                 maxLength: 200
                 minLength: 1
                 type: string
               imageId:
-                description: The identifier for the Amazon Machine Image (AMI) that's
-                  used to create the EC2 instance.
                 type: string
                 x-kubernetes-validations:
                 - message: 'imageId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               instanceType:
-                description: The type of instance to connect to the environment.
                 type: string
                 x-kubernetes-validations:
                 - message: 'instanceType is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the environment.
                 maxLength: 60
                 minLength: 1
                 type: string
               ownerArn:
-                description: The Amazon Resource Name (ARN) of the environment owner.
                 type: string
                 x-kubernetes-validations:
                 - message: 'ownerArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               repositories:
-                description: Any AWS CodeCommit source code repositories to be cloned
-                  into the development environment.
                 items:
                   properties:
                     pathComponent:
-                      description: The path within the development environment's default
-                        file system location to clone the AWS CodeCommit repository
-                        into.
                       maxLength: 1000
                       type: string
                     repositoryUrl:
-                      description: The clone URL of the AWS CodeCommit repository
-                        to be cloned.
                       maxLength: 1000
                       type: string
                   required:
@@ -123,8 +106,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               subnetId:
-                description: The ID of the subnet in Amazon VPC that AWS Cloud9 will
-                  use.
                 type: string
                 x-kubernetes-validations:
                 - message: 'subnetId is create-only (CloudFormation createOnlyProperties):
@@ -151,8 +132,6 @@ spec:
                     after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs that will be associated with
-                  the new AWS Cloud9 development environment.
                 items:
                   properties:
                     key:
@@ -213,7 +192,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the development environment.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -267,7 +245,6 @@ spec:
                   type: object
                 type: array
               environmentId:
-                description: The ID of the environment.
                 type: string
             type: object
         required:

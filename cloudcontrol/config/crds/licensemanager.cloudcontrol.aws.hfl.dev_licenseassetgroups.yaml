@@ -49,17 +49,14 @@ spec:
           spec:
             properties:
               associatedLicenseAssetRulesetARNs:
-                description: ARNs of associated license asset rulesets.
                 items:
                   maxLength: 2048
                   type: string
                 type: array
               description:
-                description: License asset group description.
                 maxLength: 1024
                 type: string
               licenseAssetGroupConfigurations:
-                description: License asset group configurations.
                 items:
                   properties:
                     usageDimension:
@@ -72,11 +69,9 @@ spec:
                     made'
                   rule: self == oldSelf
               name:
-                description: License asset group name.
                 maxLength: 128
                 type: string
               properties:
-                description: License asset group properties.
                 items:
                   properties:
                     key:
@@ -86,7 +81,6 @@ spec:
                   type: object
                 type: array
               tags:
-                description: Tags to add to the license asset group.
                 items:
                   properties:
                     key:
@@ -180,7 +174,6 @@ spec:
                   type: object
                 type: array
               licenseAssetGroupArn:
-                description: Amazon Resource Name (ARN) of the license asset group.
                 type: string
             type: object
         required:

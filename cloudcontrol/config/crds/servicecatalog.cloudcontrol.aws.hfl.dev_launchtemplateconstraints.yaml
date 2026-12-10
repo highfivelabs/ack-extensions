@@ -49,13 +49,10 @@ spec:
           spec:
             properties:
               acceptLanguage:
-                description: The language code.
                 type: string
               description:
-                description: The description of the constraint.
                 type: string
               portfolioId:
-                description: The portfolio identifier.
                 type: string
                 x-kubernetes-validations:
                 - message: 'portfolioId is create-only (CloudFormation createOnlyProperties):
@@ -82,7 +79,6 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               productId:
-                description: The product identifier.
                 type: string
                 x-kubernetes-validations:
                 - message: 'productId is create-only (CloudFormation createOnlyProperties):
@@ -109,7 +105,6 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               rules:
-                description: A json encoded string of the template constraint rules
                 type: string
             required:
             - rules
@@ -203,7 +198,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: Unique identifier for the constraint
                 type: string
             type: object
         required:

@@ -49,7 +49,6 @@ type AccountPasswordPolicyStatus struct {
 	ExpirePasswords *bool `json:"expirePasswords,omitempty"`
 }
 
-// AccountPasswordPolicy is the Schema for the AccountPasswordPolicies API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hflaccountpasswordpolicy

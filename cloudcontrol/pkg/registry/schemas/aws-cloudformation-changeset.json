@@ -1,158 +1,203 @@
 {
-  "typeName" : "AWS::CloudFormation::ChangeSet",
-  "description" : "Resource type definition for AWS::CloudFormation::ChangeSet",
-  "properties" : {
-    "ChangeSetId" : {
-      "description" : "The ARN of the change set.",
-      "type" : "string",
-      "pattern" : "^arn:[-a-zA-Z0-9:/]*$",
-      "minLength" : 1
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ChangeSetName",
+    "/properties/StackName",
+    "/properties/TemplateBody",
+    "/properties/TemplateURL",
+    "/properties/UsePreviousTemplate",
+    "/properties/Description",
+    "/properties/ChangeSetType",
+    "/properties/Capabilities",
+    "/properties/RoleARN",
+    "/properties/NotificationARNs",
+    "/properties/IncludeNestedStacks",
+    "/properties/OnStackFailure",
+    "/properties/ImportExistingResources",
+    "/properties/DeploymentMode",
+    "/properties/Tags"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cloudformation:CreateChangeSet",
+        "cloudformation:DescribeChangeSet",
+        "iam:PassRole",
+        "s3:GetObject"
+      ]
     },
-    "ChangeSetName" : {
-      "description" : "The name of the change set. Must be unique among all change sets associated with the specified stack.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128,
-      "pattern" : "^[a-zA-Z][-a-zA-Z0-9]*$"
+    "delete": {
+      "permissions": [
+        "cloudformation:DeleteChangeSet",
+        "cloudformation:DescribeChangeSet"
+      ]
     },
-    "StackName" : {
-      "description" : "The name or unique ID of the stack for which you are creating a change set.",
-      "type" : "string",
-      "minLength" : 1
-    },
-    "TemplateBody" : {
-      "description" : "A structure that contains the body of the revised template.",
-      "type" : "string",
-      "minLength" : 1
-    },
-    "TemplateURL" : {
-      "description" : "The URL of the file that contains the revised template.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 5120
-    },
-    "UsePreviousTemplate" : {
-      "description" : "Whether to reuse the template associated with the stack to create the change set.",
-      "type" : "boolean"
-    },
-    "Description" : {
-      "description" : "A description to help you identify this change set.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1024
-    },
-    "ChangeSetType" : {
-      "description" : "The type of change set operation.",
-      "type" : "string",
-      "enum" : [ "CREATE", "UPDATE", "IMPORT" ]
-    },
-    "Capabilities" : {
-      "description" : "The capabilities that are allowed in the stack.",
-      "type" : "array",
-      "items" : {
-        "type" : "string",
-        "enum" : [ "CAPABILITY_IAM", "CAPABILITY_NAMED_IAM", "CAPABILITY_AUTO_EXPAND" ]
-      }
-    },
-    "RoleARN" : {
-      "description" : "The ARN of an IAM role that CloudFormation assumes when executing the change set.",
-      "type" : "string",
-      "minLength" : 20,
-      "maxLength" : 2048
-    },
-    "NotificationARNs" : {
-      "description" : "The ARNs of Amazon SNS topics that CloudFormation associates with the stack.",
-      "type" : "array",
-      "items" : {
-        "type" : "string"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "StackName": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "StackName"
+        ]
       },
-      "maxItems" : 5
+      "permissions": [
+        "cloudformation:ListChangeSets"
+      ]
     },
-    "IncludeNestedStacks" : {
-      "description" : "Creates a change set for all nested stacks specified in the template.",
-      "type" : "boolean"
+    "read": {
+      "permissions": [
+        "cloudformation:DescribeChangeSet"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ChangeSetId"
+  ],
+  "properties": {
+    "Capabilities": {
+      "items": {
+        "enum": [
+          "CAPABILITY_IAM",
+          "CAPABILITY_NAMED_IAM",
+          "CAPABILITY_AUTO_EXPAND"
+        ],
+        "type": "string"
+      },
+      "type": "array"
     },
-    "OnStackFailure" : {
-      "description" : "Determines what action will be taken if stack creation fails.",
-      "type" : "string",
-      "enum" : [ "DO_NOTHING", "ROLLBACK", "DELETE" ]
+    "ChangeSetId": {
+      "minLength": 1,
+      "pattern": "^arn:[-a-zA-Z0-9:/]*$",
+      "type": "string"
     },
-    "ImportExistingResources" : {
-      "description" : "Indicates if the change set imports resources that already exist.",
-      "type" : "boolean"
+    "ChangeSetName": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z][-a-zA-Z0-9]*$",
+      "type": "string"
     },
-    "DeploymentMode" : {
-      "description" : "Determines how CloudFormation handles configuration drift during deployment.",
-      "type" : "string",
-      "enum" : [ "REVERT_DRIFT" ]
+    "ChangeSetType": {
+      "enum": [
+        "CREATE",
+        "UPDATE",
+        "IMPORT"
+      ],
+      "type": "string"
     },
-    "StackId" : {
-      "description" : "The unique ID of the stack.",
-      "type" : "string"
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "CreationTime" : {
-      "description" : "The time the change set was created.",
-      "type" : "string",
-      "format" : "date-time"
+    "DeploymentMode": {
+      "enum": [
+        "REVERT_DRIFT"
+      ],
+      "type": "string"
     },
-    "Tags" : {
-      "description" : "Key-value pairs to associate with the change set.",
-      "type" : "array",
-      "items" : {
-        "type" : "object",
-        "properties" : {
-          "Key" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 128
+    "Description": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ImportExistingResources": {
+      "type": "boolean"
+    },
+    "IncludeNestedStacks": {
+      "type": "boolean"
+    },
+    "NotificationARNs": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5,
+      "type": "array"
+    },
+    "OnStackFailure": {
+      "enum": [
+        "DO_NOTHING",
+        "ROLLBACK",
+        "DELETE"
+      ],
+      "type": "string"
+    },
+    "RoleARN": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "type": "string"
+    },
+    "StackId": {
+      "type": "string"
+    },
+    "StackName": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "Key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
           },
-          "Value" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 256
+          "Value": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
           }
         },
-        "required" : [ "Key", "Value" ],
-        "additionalProperties" : false
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
       },
-      "maxItems" : 50
+      "maxItems": 50,
+      "type": "array"
+    },
+    "TemplateBody": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "TemplateURL": {
+      "maxLength": 5120,
+      "minLength": 1,
+      "type": "string"
+    },
+    "UsePreviousTemplate": {
+      "type": "boolean"
     }
   },
-  "required" : [ "ChangeSetName", "StackName" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/ChangeSetId", "/properties/StackId", "/properties/CreationTime" ],
-  "createOnlyProperties" : [ "/properties/ChangeSetName", "/properties/StackName", "/properties/TemplateBody", "/properties/TemplateURL", "/properties/UsePreviousTemplate", "/properties/Description", "/properties/ChangeSetType", "/properties/Capabilities", "/properties/RoleARN", "/properties/NotificationARNs", "/properties/IncludeNestedStacks", "/properties/OnStackFailure", "/properties/ImportExistingResources", "/properties/DeploymentMode", "/properties/Tags" ],
-  "writeOnlyProperties" : [ "/properties/TemplateBody", "/properties/TemplateURL", "/properties/UsePreviousTemplate", "/properties/ChangeSetType", "/properties/RoleARN" ],
-  "primaryIdentifier" : [ "/properties/ChangeSetId" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "cloudformation:CreateChangeSet" ]
+  "readOnlyProperties": [
+    "/properties/ChangeSetId",
+    "/properties/StackId",
+    "/properties/CreationTime"
+  ],
+  "required": [
+    "ChangeSetName",
+    "StackName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "cloudformation:CreateChangeSet"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "cloudformation:CreateChangeSet", "cloudformation:DescribeChangeSet", "iam:PassRole", "s3:GetObject" ]
-    },
-    "read" : {
-      "permissions" : [ "cloudformation:DescribeChangeSet" ]
-    },
-    "delete" : {
-      "permissions" : [ "cloudformation:DeleteChangeSet", "cloudformation:DescribeChangeSet" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "StackName" : {
-            "type" : "string",
-            "minLength" : 1
-          }
-        },
-        "required" : [ "StackName" ]
-      },
-      "permissions" : [ "cloudformation:ListChangeSets" ]
-    }
-  }
+  "typeName": "AWS::CloudFormation::ChangeSet",
+  "writeOnlyProperties": [
+    "/properties/TemplateBody",
+    "/properties/TemplateURL",
+    "/properties/UsePreviousTemplate",
+    "/properties/ChangeSetType",
+    "/properties/RoleARN"
+  ]
 }

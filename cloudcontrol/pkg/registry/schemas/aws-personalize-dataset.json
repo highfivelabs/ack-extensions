@@ -1,148 +1,186 @@
 {
-  "typeName" : "AWS::Personalize::Dataset",
-  "description" : "Resource schema for AWS::Personalize::Dataset.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-personalize",
-  "definitions" : {
-    "DatasetImportJob" : {
-      "description" : "Initial DatasetImportJob for the created dataset",
-      "type" : "object",
-      "properties" : {
-        "JobName" : {
-          "description" : "The name for the dataset import job.",
-          "type" : "string",
-          "pattern" : "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*",
-          "minLength" : 1,
-          "maxLength" : 63
-        },
-        "DatasetImportJobArn" : {
-          "description" : "The ARN of the dataset import job",
-          "type" : "string",
-          "pattern" : "arn:([a-z\\d-]+):personalize:.*:.*:.+",
-          "maxLength" : 256
-        },
-        "DatasetArn" : {
-          "description" : "The ARN of the dataset that receives the imported data",
-          "type" : "string",
-          "pattern" : "arn:([a-z\\d-]+):personalize:.*:.*:.+",
-          "maxLength" : 256
-        },
-        "DataSource" : {
-          "type" : "object",
-          "description" : "The Amazon S3 bucket that contains the training data to import.",
-          "properties" : {
-            "DataLocation" : {
-              "description" : "The path to the Amazon S3 bucket where the data that you want to upload to your dataset is stored.",
-              "type" : "string",
-              "maxLength" : 256,
-              "pattern" : "(s3|http|https)://.+"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/DatasetType",
+    "/properties/DatasetGroupArn",
+    "/properties/SchemaArn",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "DatasetImportJob": {
+      "additionalProperties": false,
+      "properties": {
+        "DataSource": {
+          "additionalProperties": false,
+          "properties": {
+            "DataLocation": {
+              "maxLength": 256,
+              "pattern": "(s3|http|https)://.+",
+              "type": "string"
             }
           },
-          "additionalProperties" : false
+          "type": "object"
         },
-        "RoleArn" : {
-          "description" : "The ARN of the IAM role that has permissions to read from the Amazon S3 data source.",
-          "type" : "string",
-          "maxLength" : 256,
-          "pattern" : "arn:([a-z\\d-]+):iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        "DatasetArn": {
+          "maxLength": 256,
+          "pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+",
+          "type": "string"
+        },
+        "DatasetImportJobArn": {
+          "maxLength": 256,
+          "pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+",
+          "type": "string"
+        },
+        "JobName": {
+          "maxLength": 63,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*",
+          "type": "string"
+        },
+        "RoleArn": {
+          "maxLength": 256,
+          "pattern": "arn:([a-z\\d-]+):iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+",
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "The name for the dataset",
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*",
-      "minLength" : 1,
-      "maxLength" : 63
+  "handlers": {
+    "create": {
+      "permissions": [
+        "personalize:CreateDataset",
+        "personalize:DescribeDataset",
+        "personalize:CreateDatasetImportJob",
+        "personalize:DescribeDatasetImportJob",
+        "iam:PassRole",
+        "personalize:ListTagsForResource",
+        "personalize:TagResource",
+        "personalize:ListDatasetImportJobs"
+      ],
+      "timeoutInMinutes": 2160
     },
-    "DatasetArn" : {
-      "description" : "The ARN of the dataset",
-      "type" : "string",
-      "pattern" : "arn:([a-z\\d-]+):personalize:.*:.*:.+",
-      "maxLength" : 256
+    "delete": {
+      "permissions": [
+        "personalize:DeleteDataset",
+        "personalize:DescribeDataset"
+      ]
     },
-    "DatasetType" : {
-      "description" : "The type of dataset",
-      "type" : "string",
-      "enum" : [ "Interactions", "Items", "Users" ],
-      "maxLength" : 256
+    "list": {
+      "permissions": [
+        "personalize:ListDatasets"
+      ]
     },
-    "DatasetGroupArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the dataset group to add the dataset to",
-      "type" : "string",
-      "maxLength" : 256,
-      "pattern" : "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+    "read": {
+      "permissions": [
+        "personalize:DescribeDataset",
+        "personalize:ListTagsForResource",
+        "personalize:ListDatasetImportJobs",
+        "personalize:DescribeDatasetImportJob"
+      ]
     },
-    "SchemaArn" : {
-      "description" : "The ARN of the schema to associate with the dataset. The schema defines the dataset fields.",
-      "type" : "string",
-      "maxLength" : 256,
-      "pattern" : "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+    "update": {
+      "permissions": [
+        "personalize:DescribeDataset",
+        "personalize:CreateDatasetImportJob",
+        "personalize:DescribeDatasetImportJob",
+        "personalize:ListTagsForResource",
+        "iam:PassRole",
+        "personalize:ListDatasetImportJobs"
+      ],
+      "timeoutInMinutes": 2160
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/DatasetArn"
+  ],
+  "properties": {
+    "DatasetArn": {
+      "maxLength": 256,
+      "pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+",
+      "type": "string"
     },
-    "DatasetImportJob" : {
-      "$ref" : "#/definitions/DatasetImportJob"
+    "DatasetGroupArn": {
+      "maxLength": 256,
+      "pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+",
+      "type": "string"
     },
-    "Tags" : {
-      "description" : "The tags used to organize, track, or control access for this resource.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "DatasetImportJob": {
+      "$ref": "#/definitions/DatasetImportJob"
+    },
+    "DatasetType": {
+      "enum": [
+        "Interactions",
+        "Items",
+        "Users"
+      ],
+      "maxLength": 256,
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 63,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*",
+      "type": "string"
+    },
+    "SchemaArn": {
+      "maxLength": 256,
+      "pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+",
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "minItems" : 0,
-      "maxItems" : 50
+      "maxItems": 50,
+      "minItems": 0,
+      "type": "array"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "Name", "DatasetType", "DatasetGroupArn", "SchemaArn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "personalize:TagResource", "personalize:UntagResource", "personalize:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/DatasetArn"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "Name",
+    "DatasetType",
+    "DatasetGroupArn",
+    "SchemaArn"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-personalize",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "personalize:TagResource",
+      "personalize:UntagResource",
+      "personalize:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
   },
-  "createOnlyProperties" : [ "/properties/Name", "/properties/DatasetType", "/properties/DatasetGroupArn", "/properties/SchemaArn", "/properties/Tags" ],
-  "replacementStrategy" : "delete_then_create",
-  "readOnlyProperties" : [ "/properties/DatasetArn" ],
-  "primaryIdentifier" : [ "/properties/DatasetArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "personalize:CreateDataset", "personalize:DescribeDataset", "personalize:CreateDatasetImportJob", "personalize:DescribeDatasetImportJob", "iam:PassRole", "personalize:ListTagsForResource", "personalize:TagResource", "personalize:ListDatasetImportJobs" ],
-      "timeoutInMinutes" : 2160
-    },
-    "read" : {
-      "permissions" : [ "personalize:DescribeDataset", "personalize:ListTagsForResource", "personalize:ListDatasetImportJobs", "personalize:DescribeDatasetImportJob" ]
-    },
-    "update" : {
-      "permissions" : [ "personalize:DescribeDataset", "personalize:CreateDatasetImportJob", "personalize:DescribeDatasetImportJob", "personalize:ListTagsForResource", "iam:PassRole", "personalize:ListDatasetImportJobs" ],
-      "timeoutInMinutes" : 2160
-    },
-    "delete" : {
-      "permissions" : [ "personalize:DeleteDataset", "personalize:DescribeDataset" ]
-    },
-    "list" : {
-      "permissions" : [ "personalize:ListDatasets" ]
-    }
-  }
+  "typeName": "AWS::Personalize::Dataset"
 }

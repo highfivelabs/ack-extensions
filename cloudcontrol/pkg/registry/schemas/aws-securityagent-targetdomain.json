@@ -1,155 +1,189 @@
 {
-  "typeName" : "AWS::SecurityAgent::TargetDomain",
-  "description" : "Resource Type definition for AWS::SecurityAgent::TargetDomain",
-  "additionalProperties" : false,
-  "properties" : {
-    "TargetDomainId" : {
-      "type" : "string",
-      "description" : "Unique identifier of the target domain"
-    },
-    "TargetDomainName" : {
-      "type" : "string",
-      "description" : "Domain name of the target domain"
-    },
-    "VerificationMethod" : {
-      "type" : "string",
-      "description" : "Verification method for the target domain",
-      "enum" : [ "DNS_TXT", "HTTP_ROUTE", "PRIVATE_VPC" ]
-    },
-    "VerificationStatus" : {
-      "type" : "string",
-      "description" : "Current verification status of the registered target domain",
-      "enum" : [ "PENDING", "VERIFIED", "FAILED", "UNREACHABLE" ]
-    },
-    "VerificationStatusReason" : {
-      "type" : "string",
-      "description" : "Reason for the current target domain verification status"
-    },
-    "VerificationDetails" : {
-      "$ref" : "#/definitions/VerificationDetails"
-    },
-    "CreatedAt" : {
-      "type" : "string",
-      "description" : "Timestamp when the target domain was registered",
-      "format" : "date-time"
-    },
-    "VerifiedAt" : {
-      "type" : "string",
-      "description" : "Timestamp when the target domain was last successfully verified",
-      "format" : "date-time"
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Tags for the target domain",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    }
-  },
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "description" : "A key-value pair to associate with a resource",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/TargetDomainName"
+  ],
+  "definitions": {
+    "DnsVerification": {
+      "additionalProperties": false,
+      "properties": {
+        "DnsRecordName": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag",
-          "minLength" : 0,
-          "maxLength" : 256
+        "DnsRecordType": {
+          "enum": [
+            "TXT"
+          ],
+          "type": "string"
+        },
+        "Token": {
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ]
+      "type": "object"
     },
-    "VerificationDetails" : {
-      "type" : "object",
-      "description" : "Verification details to verify registered target domain",
-      "additionalProperties" : false,
-      "properties" : {
-        "Method" : {
-          "type" : "string",
-          "description" : "Type of domain ownership verification method",
-          "enum" : [ "DNS_TXT", "HTTP_ROUTE", "PRIVATE_VPC" ]
+    "HttpVerification": {
+      "additionalProperties": false,
+      "properties": {
+        "RoutePath": {
+          "type": "string"
         },
-        "DnsTxt" : {
-          "$ref" : "#/definitions/DnsVerification"
-        },
-        "HttpRoute" : {
-          "$ref" : "#/definitions/HttpVerification"
+        "Token": {
+          "type": "string"
         }
-      }
+      },
+      "type": "object"
     },
-    "DnsVerification" : {
-      "type" : "object",
-      "description" : "Represents DNS TXT verification details",
-      "additionalProperties" : false,
-      "properties" : {
-        "Token" : {
-          "type" : "string",
-          "description" : "Token used to verify domain ownership"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "DnsRecordName" : {
-          "type" : "string",
-          "description" : "Record name to be added in DNS for target domain"
-        },
-        "DnsRecordType" : {
-          "type" : "string",
-          "description" : "Type of record to be added in DNS for target domain",
-          "enum" : [ "TXT" ]
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
-      }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "HttpVerification" : {
-      "type" : "object",
-      "description" : "Represents HTTP route verification details",
-      "additionalProperties" : false,
-      "properties" : {
-        "Token" : {
-          "type" : "string",
-          "description" : "Token used to verify domain ownership"
+    "VerificationDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "DnsTxt": {
+          "$ref": "#/definitions/DnsVerification"
         },
-        "RoutePath" : {
-          "type" : "string",
-          "description" : "Route path where verification token should be placed"
+        "HttpRoute": {
+          "$ref": "#/definitions/HttpVerification"
+        },
+        "Method": {
+          "enum": [
+            "DNS_TXT",
+            "HTTP_ROUTE",
+            "PRIVATE_VPC"
+          ],
+          "type": "string"
         }
-      }
+      },
+      "type": "object"
     }
   },
-  "required" : [ "TargetDomainName", "VerificationMethod" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "securityagent:TagResource", "securityagent:UntagResource", "securityagent:ListTagsForResource" ]
-  },
-  "primaryIdentifier" : [ "/properties/TargetDomainId" ],
-  "readOnlyProperties" : [ "/properties/TargetDomainId", "/properties/VerificationStatus", "/properties/VerificationStatusReason", "/properties/VerificationDetails", "/properties/CreatedAt", "/properties/VerifiedAt" ],
-  "createOnlyProperties" : [ "/properties/TargetDomainName" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "securityagent:CreateTargetDomain", "securityagent:BatchGetTargetDomains", "securityagent:TagResource", "securityagent:ListTagsForResource" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "securityagent:CreateTargetDomain",
+        "securityagent:BatchGetTargetDomains",
+        "securityagent:TagResource",
+        "securityagent:ListTagsForResource"
+      ]
     },
-    "read" : {
-      "permissions" : [ "securityagent:BatchGetTargetDomains", "securityagent:ListTagsForResource" ]
+    "delete": {
+      "permissions": [
+        "securityagent:DeleteTargetDomain",
+        "securityagent:BatchGetTargetDomains"
+      ]
     },
-    "update" : {
-      "permissions" : [ "securityagent:UpdateTargetDomain", "securityagent:BatchGetTargetDomains", "securityagent:TagResource", "securityagent:UntagResource", "securityagent:ListTagsForResource" ]
+    "list": {
+      "permissions": [
+        "securityagent:ListTargetDomains"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "securityagent:DeleteTargetDomain", "securityagent:BatchGetTargetDomains" ]
+    "read": {
+      "permissions": [
+        "securityagent:BatchGetTargetDomains",
+        "securityagent:ListTagsForResource"
+      ]
     },
-    "list" : {
-      "permissions" : [ "securityagent:ListTargetDomains" ]
+    "update": {
+      "permissions": [
+        "securityagent:UpdateTargetDomain",
+        "securityagent:BatchGetTargetDomains",
+        "securityagent:TagResource",
+        "securityagent:UntagResource",
+        "securityagent:ListTagsForResource"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/TargetDomainId"
+  ],
+  "properties": {
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "TargetDomainId": {
+      "type": "string"
+    },
+    "TargetDomainName": {
+      "type": "string"
+    },
+    "VerificationDetails": {
+      "$ref": "#/definitions/VerificationDetails"
+    },
+    "VerificationMethod": {
+      "enum": [
+        "DNS_TXT",
+        "HTTP_ROUTE",
+        "PRIVATE_VPC"
+      ],
+      "type": "string"
+    },
+    "VerificationStatus": {
+      "enum": [
+        "PENDING",
+        "VERIFIED",
+        "FAILED",
+        "UNREACHABLE"
+      ],
+      "type": "string"
+    },
+    "VerificationStatusReason": {
+      "type": "string"
+    },
+    "VerifiedAt": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/TargetDomainId",
+    "/properties/VerificationStatus",
+    "/properties/VerificationStatusReason",
+    "/properties/VerificationDetails",
+    "/properties/CreatedAt",
+    "/properties/VerifiedAt"
+  ],
+  "required": [
+    "TargetDomainName",
+    "VerificationMethod"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "securityagent:TagResource",
+      "securityagent:UntagResource",
+      "securityagent:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::SecurityAgent::TargetDomain"
 }

@@ -35,7 +35,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: Permission is the Schema for the Permissions API.
         properties:
           apiVersion:
             description: |-
@@ -65,22 +64,16 @@ spec:
               field is immutable.
             properties:
               action:
-                description: |-
-                  The action the principal may use: lambda:InvokeFunction or
-                  lambda:GetFunction, for example. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               eventSourceToken:
-                description: 'For an Alexa Smart Home function: the event source token.
-                  Immutable.'
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               functionName:
-                description: The function's name, ARN or partial ARN. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -102,9 +95,6 @@ spec:
                     type: object
                 type: object
               functionURLAuthType:
-                description: |-
-                  For lambda:InvokeFunctionUrl: the function URL's auth type.
-                  Immutable.
                 enum:
                 - NONE
                 - AWS_IAM
@@ -113,50 +103,31 @@ spec:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               principal:
-                description: |-
-                  The service (s3.amazonaws.com, elasticloadbalancing.amazonaws.com,
-                  events.amazonaws.com, sns.amazonaws.com) or account that may invoke
-                  the function. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               principalOrgID:
-                description: The organization whose accounts may invoke the function.
-                  Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               qualifier:
-                description: |-
-                  A version or alias, to add the statement to that version's or
-                  alias's policy instead of the function's. Do not name an alias that
-                  an ACK Alias manages: ACK's Alias owns that alias's whole policy and
-                  removes statements it does not list (use its spec.permissions).
-                  Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               sourceARN:
-                description: |-
-                  For a service principal: the ARN of the resource that may invoke the
-                  function (the bucket, target group, rule or topic). Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               sourceAccount:
-                description: |-
-                  For a service principal: the account that owns the resource.
-                  Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               statementID:
-                description: The statement's identifier, unique in the policy. Immutable.
                 maxLength: 100
                 pattern: ^[a-zA-Z0-9-_]+$
                 type: string
@@ -164,12 +135,10 @@ spec:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               targetGroupRef:
-                description: |-
-                  An ACK elbv2.services.k8s.aws TargetGroup whose ARN
-                  (status.ackResourceMetadata.arn) is the source: an Application Load
-                  Balancer's lambda target group, with principal
-                  elasticloadbalancing.amazonaws.com. Read once the TargetGroup is
-                  synced. Give this or sourceARN, not both. Immutable.
+                description: "AWSResourceReferenceWrapper provides a wrapper around
+                  *AWSResourceReference\ntype to provide more user friendly syntax
+                  for references using 'from' field\nEx:\nAPIIDRef:\n\n\tfrom:\n\t
+                  \ name: my-api"
                 properties:
                   from:
                     description: |-

@@ -48,30 +48,15 @@ spec:
           spec:
             properties:
               domainEntries:
-                description: An array of key-value pairs containing information about
-                  the domain entries.
                 items:
-                  description: Describes the domain recordset entry (e.g., A record,
-                    CNAME record, TXT record, etc.)
                   properties:
                     isAlias:
-                      description: When true, specifies whether the domain entry is
-                        an alias used by the Lightsail load balancer, Lightsail container
-                        service, Lightsail content delivery network (CDN) distribution,
-                        or another AWS resource. You can include an alias (A type)
-                        record in your request, which points to the DNS name of a
-                        load balancer, container service, CDN distribution, or other
-                        AWS resource and routes traffic to that resource.
                       type: boolean
                     name:
-                      description: The name of the domain entry.
                       type: string
                     target:
-                      description: The target AWS name server (e.g., ns-111.awsdns-11.com).
                       type: string
                     type:
-                      description: The type of domain entry (e.g., A, CNAME, MX, NS,
-                        SOA, SRV, TXT).
                       enum:
                       - A
                       - AAAA
@@ -89,22 +74,17 @@ spec:
                   type: object
                 type: array
               domainName:
-                description: The name of the domain to manage in Lightsail.
                 type: string
                 x-kubernetes-validations:
                 - message: 'domainName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       type: string
                     value:
-                      description: The value for the tag.
                       type: string
                   required:
                   - key
@@ -134,7 +114,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the domain (read-only).
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -188,25 +167,17 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the domain was created (read-only).
                 type: string
               location:
-                description: The AWS Region and Availability Zone where the domain
-                  was created (read-only).
                 properties:
                   availabilityZone:
-                    description: The Availability Zone.
                     type: string
                   regionName:
-                    description: The AWS Region name.
                     type: string
                 type: object
               resourceType:
-                description: The Lightsail resource type (read-only).
                 type: string
               supportCode:
-                description: The support code. Include this code in your email to
-                  support when you have questions (read-only).
                 type: string
             type: object
         required:

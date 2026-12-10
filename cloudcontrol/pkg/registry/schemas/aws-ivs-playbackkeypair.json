@@ -1,88 +1,115 @@
 {
-  "typeName" : "AWS::IVS::PlaybackKeyPair",
-  "description" : "Resource Type definition for AWS::IVS::PlaybackKeyPair",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/PublicKeyMaterial",
+    "/properties/Name"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "An arbitrary string (a nickname) assigned to a playback key pair that helps the customer identify that resource. The value does not need to be unique.",
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9-_]*$",
-      "minLength" : 0,
-      "maxLength" : 128
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ivs:ImportPlaybackKeyPair",
+        "ivs:TagResource"
+      ]
     },
-    "PublicKeyMaterial" : {
-      "description" : "The public portion of a customer-generated key pair. This field is required to create the AWS::IVS::PlaybackKeyPair resource.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "ivs:DeletePlaybackKeyPair",
+        "ivs:UntagResource"
+      ]
     },
-    "Fingerprint" : {
-      "description" : "Key-pair identifier.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "ivs:ListPlaybackKeyPairs",
+        "ivs:ListTagsForResource"
+      ]
     },
-    "Arn" : {
-      "description" : "Key-pair identifier.",
-      "type" : "string",
-      "pattern" : "^arn:aws:ivs:[a-z0-9-]+:[0-9]+:playback-key/[a-zA-Z0-9-]+$",
-      "minLength" : 1,
-      "maxLength" : 128
+    "read": {
+      "permissions": [
+        "ivs:GetPlaybackKeyPair"
+      ]
     },
-    "Tags" : {
-      "description" : "A list of key-value pairs that contain metadata for the asset model.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "maxItems" : 50,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "ivs:GetPlaybackKeyPair",
+        "ivs:ListTagsForResource",
+        "ivs:UntagResource",
+        "ivs:TagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ivs:TagResource", "ivs:UntagResource", "ivs:ListTagsForResource" ]
-  },
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Fingerprint" ],
-  "writeOnlyProperties" : [ "/properties/PublicKeyMaterial" ],
-  "createOnlyProperties" : [ "/properties/PublicKeyMaterial", "/properties/Name" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ivs:ImportPlaybackKeyPair", "ivs:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^arn:aws:ivs:[a-z0-9-]+:[0-9]+:playback-key/[a-zA-Z0-9-]+$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "ivs:GetPlaybackKeyPair" ]
+    "Fingerprint": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "ivs:GetPlaybackKeyPair", "ivs:ListTagsForResource", "ivs:UntagResource", "ivs:TagResource" ]
+    "Name": {
+      "maxLength": 128,
+      "minLength": 0,
+      "pattern": "^[a-zA-Z0-9-_]*$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "ivs:DeletePlaybackKeyPair", "ivs:UntagResource" ]
+    "PublicKeyMaterial": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "ivs:ListPlaybackKeyPairs", "ivs:ListTagsForResource" ]
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Fingerprint"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ivs:TagResource",
+      "ivs:UntagResource",
+      "ivs:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::IVS::PlaybackKeyPair",
+  "writeOnlyProperties": [
+    "/properties/PublicKeyMaterial"
+  ]
 }

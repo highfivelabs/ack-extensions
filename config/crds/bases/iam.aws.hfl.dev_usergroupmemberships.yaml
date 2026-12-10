@@ -35,8 +35,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: UserGroupMembership is the Schema for the UserGroupMemberships
-          API.
         properties:
           apiVersion:
             description: |-
@@ -98,7 +96,6 @@ spec:
                 minItems: 1
                 type: array
               userName:
-                description: The name of the IAM user. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set

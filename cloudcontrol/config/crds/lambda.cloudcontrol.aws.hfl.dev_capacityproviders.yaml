@@ -57,38 +57,25 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               capacityProviderScalingConfig:
-                description: Configuration that defines how the capacity provider
-                  scales compute instances based on demand and policies.
                 properties:
                   maxVCpuCount:
-                    description: The maximum number of vCPUs that the capacity provider
-                      can provision across all compute instances.
                     maximum: 15000
                     minimum: 2
                     type: integer
                   scalingMode:
-                    description: The scaling mode for the capacity provider.
                     enum:
                     - Auto
                     - Manual
                     type: string
                   scalingPolicies:
-                    description: A list of target tracking scaling policies for the
-                      capacity provider.
                     items:
-                      description: A scaling policy for the capacity provider that
-                        automatically adjusts capacity to maintain a target value
-                        for a specific metric.
                       properties:
                         predefinedMetricType:
-                          description: The predefined metric for target tracking.
                           enum:
                           - LambdaCapacityProviderAverageCPUUtilization
                           - LambdaCapacityProviderAverageGPUUtilization
                           type: string
                         targetValue:
-                          description: The target value for the metric that the scaling
-                            policy attempts to maintain through scaling actions.
                           minimum: 0
                           type: number
                       required:
@@ -100,13 +87,8 @@ spec:
                     type: array
                 type: object
               instanceRequirements:
-                description: Specifications that define the characteristics and constraints
-                  for compute instances used by the capacity provider.
                 properties:
                   allowedInstanceTypes:
-                    description: A list of EC2 instance types that the capacity provider
-                      is allowed to use. If not specified, all compatible instance
-                      types are allowed.
                     items:
                       maxLength: 30
                       minLength: 1
@@ -115,11 +97,7 @@ spec:
                     minItems: 0
                     type: array
                   architectures:
-                    description: A list of supported CPU architectures for compute
-                      instances. Valid values include ``x86_64`` and ``arm64``.
                     items:
-                      description: Specifications for the types of EC2 instances that
-                        the capacity provider can use.
                       enum:
                       - x86_64
                       - arm64
@@ -128,8 +106,6 @@ spec:
                     minItems: 1
                     type: array
                   excludedInstanceTypes:
-                    description: A list of EC2 instance types that the capacity provider
-                      should not use, even if they meet other requirements.
                     items:
                       maxLength: 30
                       minLength: 1
@@ -143,8 +119,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kmsKeyArn:
-                description: The ARN of the KMS key used to encrypt the capacity provider's
-                  resources.
                 maxLength: 10000
                 minLength: 0
                 type: string
@@ -153,12 +127,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               permissionsConfig:
-                description: Configuration that specifies the permissions required
-                  for the capacity provider to manage compute resources.
                 properties:
                   capacityProviderOperatorRoleArn:
-                    description: The ARN of the IAM role that the capacity provider
-                      uses to manage compute instances and other AWS resources.
                     maxLength: 10000
                     minLength: 0
                     type: string
@@ -170,23 +140,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               propagateTags:
-                description: Configuration that defines how tags are propagated to
-                  managed resources.
                 properties:
                   explicitTags:
-                    description: A list of tags to explicitly propagate to managed
-                      resources. Maximum of 40 tags.
                     items:
-                      description: A key-value pair that provides metadata for the
-                        capacity provider.
                       properties:
                         key:
-                          description: The key name of the tag.
                           maxLength: 128
                           minLength: 1
                           type: string
                         value:
-                          description: The value for the tag.
                           maxLength: 256
                           minLength: 0
                           type: string
@@ -197,26 +159,19 @@ spec:
                     minItems: 0
                     type: array
                   mode:
-                    description: The mode for tag propagation.
                     enum:
                     - None
                     - Explicit
                     type: string
                 type: object
               tags:
-                description: A key-value pair that provides metadata for the capacity
-                  provider.
                 items:
-                  description: A key-value pair that provides metadata for the capacity
-                    provider.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -225,28 +180,14 @@ spec:
                   type: object
                 type: array
               telemetryConfig:
-                description: Configuration that specifies the telemetry collection
-                  for the capacity provider.
                 properties:
                   loggingConfig:
-                    description: The capacity provider's Amazon CloudWatch Logs configuration
-                      settings.
                     properties:
                       logGroup:
-                        description: The name of the Amazon CloudWatch log group the
-                          capacity provider sends logs to. By default, Lambda capacity
-                          providers send logs to a default log group named ``/aws/lambda/capacity-provider/<capacity
-                          provider name>``. To use a different log group, enter an
-                          existing log group or enter a new log group name.
                         maxLength: 512
                         minLength: 1
                         type: string
                       systemLogLevel:
-                        description: Set this property to filter the system logs for
-                          your capacity provider that Lambda sends to CloudWatch.
-                          Lambda only sends system logs at the selected level of detail
-                          and lower, where ``DEBUG`` is the highest level and ``WARN``
-                          is the lowest.
                         enum:
                         - DEBUG
                         - INFO
@@ -255,12 +196,8 @@ spec:
                     type: object
                 type: object
               vpcConfig:
-                description: VPC configuration that specifies the network settings
-                  for compute instances managed by the capacity provider.
                 properties:
                   securityGroupIds:
-                    description: A list of security group IDs that control network
-                      access for compute instances managed by the capacity provider.
                     items:
                       maxLength: 1024
                       minLength: 0
@@ -269,8 +206,6 @@ spec:
                     minItems: 0
                     type: array
                   subnetIds:
-                    description: A list of subnet IDs where the capacity provider
-                      launches compute instances.
                     items:
                       maxLength: 1024
                       minLength: 0
@@ -376,9 +311,6 @@ spec:
                   type: object
                 type: array
               state:
-                description: The current state of the capacity provider. Indicates
-                  whether the provider is being created, is active and ready for use,
-                  has failed, or is being deleted.
                 type: string
             type: object
         required:

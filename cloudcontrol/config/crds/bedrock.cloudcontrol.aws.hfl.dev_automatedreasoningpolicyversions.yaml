@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               lastUpdatedDefinitionHash:
-                description: The hash for this version
                 maxLength: 128
                 minLength: 128
                 type: string
@@ -59,7 +58,6 @@ spec:
                     made'
                   rule: self == oldSelf
               policyArn:
-                description: Arn of the policy
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -69,15 +67,12 @@ spec:
                   rule: self == oldSelf
               tags:
                 items:
-                  description: Definition of the key/value pair for a tag
                   properties:
                     key:
-                      description: Tag Key
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Tag Value
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -171,25 +166,18 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: Time this policy version was created
                 type: string
               definitionHash:
-                description: The hash for this version
                 type: string
               description:
-                description: The description inherited from the policy
                 type: string
               name:
-                description: The name inherited from the policy
                 type: string
               policyId:
-                description: The id of the associated policy
                 type: string
               updatedAt:
-                description: Time this policy was last updated
                 type: string
               version:
-                description: The version of the policy
                 type: string
             type: object
         required:

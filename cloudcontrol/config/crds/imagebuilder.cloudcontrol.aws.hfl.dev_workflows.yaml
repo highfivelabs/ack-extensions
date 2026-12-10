@@ -49,14 +49,12 @@ spec:
           spec:
             properties:
               changeDescription:
-                description: The change description of the workflow.
                 type: string
                 x-kubernetes-validations:
                 - message: 'changeDescription is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               data:
-                description: The data of the workflow.
                 maxLength: 16000
                 minLength: 1
                 type: string
@@ -65,21 +63,18 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: The description of the workflow.
                 type: string
                 x-kubernetes-validations:
                 - message: 'description is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kmsKeyId:
-                description: The KMS key identifier used to encrypt the workflow.
                 type: string
                 x-kubernetes-validations:
                 - message: 'kmsKeyId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the workflow.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
@@ -88,11 +83,8 @@ spec:
               tags:
                 additionalProperties:
                   type: string
-                description: The tags associated with the workflow.
                 type: object
               type:
-                description: The type of the workflow denotes whether the workflow
-                  is used to build, test, or distribute.
                 enum:
                 - BUILD
                 - TEST
@@ -103,14 +95,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               uri:
-                description: The uri of the workflow.
                 type: string
                 x-kubernetes-validations:
                 - message: 'uri is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               version:
-                description: The version of the workflow.
                 type: string
                 x-kubernetes-validations:
                 - message: 'version is create-only (CloudFormation createOnlyProperties):
@@ -163,7 +153,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the workflow.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -217,22 +206,14 @@ spec:
                   type: object
                 type: array
               latestVersion:
-                description: The latest version references of the workflow.
                 properties:
                   arn:
-                    description: The latest version ARN of the created workflow.
                     type: string
                   major:
-                    description: The latest version ARN of the created workflow, with
-                      the same major version.
                     type: string
                   minor:
-                    description: The latest version ARN of the created workflow, with
-                      the same minor version.
                     type: string
                   patch:
-                    description: The latest version ARN of the created workflow, with
-                      the same patch version.
                     type: string
                 type: object
             type: object

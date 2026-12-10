@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               applicationName:
-                description: The name of the Elastic Beanstalk application that is
-                  associated with this application version.
                 type: string
                 x-kubernetes-validations:
                 - message: 'applicationName is create-only (CloudFormation createOnlyProperties):
@@ -59,24 +57,18 @@ spec:
               buildConfiguration:
                 properties:
                   artifactName:
-                    description: The name of the build artifact.
                     type: string
                   codeBuildServiceRole:
-                    description: The ARN of the IAM role that AWS CodeBuild assumes
-                      to build the application version.
                     type: string
                   computeType:
-                    description: The compute type for the CodeBuild build environment.
                     enum:
                     - BUILD_GENERAL1_SMALL
                     - BUILD_GENERAL1_MEDIUM
                     - BUILD_GENERAL1_LARGE
                     type: string
                   image:
-                    description: The CodeBuild image used for the build environment.
                     type: string
                   timeoutInMinutes:
-                    description: The timeout for the CodeBuild build, in minutes.
                     type: integer
                 required:
                 - codeBuildServiceRole
@@ -87,42 +79,31 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: A description of this application version.
                 type: string
               imageConfiguration:
                 properties:
                   build:
                     properties:
                       architecture:
-                        description: The target architecture for the built container
-                          image.
                         enum:
                         - amd64
                         - arm64
                         type: string
                       buildpack:
-                        description: The buildpack to use for building the image.
                         type: string
                       codeBuildServiceRole:
-                        description: The ARN of the IAM role that AWS CodeBuild assumes
-                          to build the application version.
                         type: string
                       computeType:
-                        description: The compute type for the CodeBuild build environment.
                         enum:
                         - BUILD_GENERAL1_SMALL
                         - BUILD_GENERAL1_MEDIUM
                         - BUILD_GENERAL1_LARGE
                         type: string
                       dockerfileLocation:
-                        description: The path to the Dockerfile, relative to the source
-                          root.
                         type: string
                       timeoutInMinutes:
-                        description: The timeout for the CodeBuild build, in minutes.
                         type: integer
                       type:
-                        description: 'The type of image build: docker or buildpack.'
                         enum:
                         - docker
                         - buildpack
@@ -134,8 +115,6 @@ spec:
                   source:
                     properties:
                       uri:
-                        description: The URI of the container image, e.g. an ECR image
-                          URI.
                         type: string
                     type: object
                 type: object
@@ -144,9 +123,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               process:
-                description: Pre-process and validate the environment manifest (`env.yaml`)
-                  and configuration files in the source bundle. Leave unset for the
-                  service default.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'process is create-only (CloudFormation createOnlyProperties):
@@ -155,10 +131,8 @@ spec:
               sourceBundle:
                 properties:
                   s3Bucket:
-                    description: The Amazon S3 bucket where the data is located.
                     type: string
                   s3Key:
-                    description: The Amazon S3 key where the data is located.
                     type: string
                 required:
                 - s3Bucket

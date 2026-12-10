@@ -20,101 +20,41 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// MountTargetSpec defines the desired state of MountTarget.
 type MountTargetSpec struct {
-
-	// The ID of the file system for which to create the mount target.
-	//
-	// Regex Pattern: `^(arn:aws[-a-z]*:elasticfilesystem:[0-9a-z-:]+:file-system/fs-[0-9a-f]{8,40}|fs-[0-9a-f]{8,40})$`
 	FileSystemID  *string                                  `json:"fileSystemID,omitempty"`
 	FileSystemRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"fileSystemRef,omitempty"`
-	// If the IP address type for the mount target is IPv4, then specify the IPv4
-	// address within the address range of the specified subnet.
-	//
-	// Regex Pattern: `^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$`
-	IPAddress *string `json:"ipAddress,omitempty"`
-	// Specify the type of IP address of the mount target you are creating. Options
-	// are IPv4, dual stack, or IPv6. If you don’t specify an IpAddressType, then
-	// IPv4 is used.
-	//
-	//    * IPV4_ONLY – Create mount target with IPv4 only subnet or dual-stack
-	//    subnet.
-	//
-	//    * DUAL_STACK – Create mount target with dual-stack subnet.
-	//
-	//    * IPV6_ONLY – Create mount target with IPv6 only subnet.
-	//
-	// Creating IPv6 mount target only ENI in dual-stack subnet is not supported.
+	IPAddress     *string                                  `json:"ipAddress,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	IPAddressType *string `json:"ipAddressType,omitempty"`
-	// If the IP address type for the mount target is IPv6, then specify the IPv6
-	// address within the address range of the specified subnet.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	IPv6Address       *string                                    `json:"ipv6Address,omitempty"`
 	SecurityGroupRefs []*ackv1alpha1.AWSResourceReferenceWrapper `json:"securityGroupRefs,omitempty"`
-	// VPC security group IDs, of the form sg-xxxxxxxx. These must be for the same
-	// VPC as the subnet specified. The maximum number of security groups depends
-	// on account quota. For more information, see Amazon VPC Quotas (https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html)
-	// in the Amazon VPC User Guide (see the Security Groups table).
-	SecurityGroups []*string `json:"securityGroups,omitempty"`
-	// The ID of the subnet to add the mount target in. For One Zone file systems,
-	// use the subnet that is associated with the file system's Availability Zone.
-	//
-	// Regex Pattern: `^subnet-[0-9a-f]{8,40}$`
-	SubnetID  *string                                  `json:"subnetID,omitempty"`
-	SubnetRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"subnetRef,omitempty"`
+	SecurityGroups    []*string                                  `json:"securityGroups,omitempty"`
+	SubnetID          *string                                    `json:"subnetID,omitempty"`
+	SubnetRef         *ackv1alpha1.AWSResourceReferenceWrapper   `json:"subnetRef,omitempty"`
 }
 
-// MountTargetStatus defines the observed state of MountTarget
 type MountTargetStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
-	// The unique and consistent identifier of the Availability Zone that the mount
-	// target resides in. For example, use1-az1 is an AZ ID for the us-east-1 Region
-	// and it has the same location in every Amazon Web Services account.
 	// +kubebuilder:validation:Optional
 	AvailabilityZoneID *string `json:"availabilityZoneID,omitempty"`
-	// The name of the Availability Zone in which the mount target is located. Availability
-	// Zones are independently mapped to names for each Amazon Web Services account.
-	// For example, the Availability Zone us-east-1a for your Amazon Web Services
-	// account might not be the same location as us-east-1a for another Amazon Web
-	// Services account.
-	//
-	// Regex Pattern: `^.+$`
 	// +kubebuilder:validation:Optional
 	AvailabilityZoneName *string `json:"availabilityZoneName,omitempty"`
-	// Lifecycle state of the mount target.
 	// +kubebuilder:validation:Optional
 	LifeCycleState *string `json:"lifeCycleState,omitempty"`
-	// System-assigned mount target ID.
-	//
-	// Regex Pattern: `^fsmt-[0-9a-f]{8,40}$`
 	// +kubebuilder:validation:Optional
 	MountTargetID *string `json:"mountTargetID,omitempty"`
-	// The ID of the network interface that Amazon EFS created when it created the
-	// mount target.
 	// +kubebuilder:validation:Optional
 	NetworkInterfaceID *string `json:"networkInterfaceID,omitempty"`
-	// Amazon Web Services account ID that owns the resource.
-	//
-	// Regex Pattern: `^(\d{12})|(\d{4}-\d{4}-\d{4})$`
 	// +kubebuilder:validation:Optional
 	OwnerID *string `json:"ownerID,omitempty"`
-	// The virtual private cloud (VPC) ID that the mount target is configured in.
 	// +kubebuilder:validation:Optional
 	VPCID *string `json:"vpcID,omitempty"`
 }
 
-// MountTarget is the Schema for the MountTargets API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:printcolumn:name="FILESYSTEMID",type=string,priority=0,JSONPath=`.spec.fileSystemID`
@@ -134,7 +74,6 @@ type MountTarget struct {
 	Status            MountTargetStatus `json:"status,omitempty"`
 }
 
-// MountTargetList contains a list of MountTarget
 // +kubebuilder:object:root=true
 type MountTargetList struct {
 	metav1.TypeMeta `json:",inline"`

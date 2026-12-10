@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               identityCenterArn:
-                description: The Amazon Resource Name (ARN) of the specified AWS Identity
-                  Center.
                 type: string
               tags:
                 items:
@@ -76,11 +74,8 @@ spec:
           status:
             properties:
               accessGrantsInstanceArn:
-                description: The Amazon Resource Name (ARN) of the specified Access
-                  Grants instance.
                 type: string
               accessGrantsInstanceId:
-                description: A unique identifier for the specified access grants instance.
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and

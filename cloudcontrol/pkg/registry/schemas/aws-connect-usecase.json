@@ -1,110 +1,144 @@
 {
-  "typeName" : "AWS::Connect::UseCase",
-  "description" : "Resource Type definition for a use case associated with an Amazon Connect integration association.",
-  "properties" : {
-    "UseCaseArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the use case."
-    },
-    "UseCaseId" : {
-      "type" : "string",
-      "description" : "The identifier of the use case.",
-      "minLength" : 1,
-      "maxLength" : 200
-    },
-    "InstanceId" : {
-      "type" : "string",
-      "description" : "The identifier of the Amazon Connect instance.",
-      "minLength" : 1,
-      "maxLength" : 100
-    },
-    "IntegrationAssociationId" : {
-      "type" : "string",
-      "description" : "The identifier for the integration association.",
-      "minLength" : 1,
-      "maxLength" : 200
-    },
-    "UseCaseType" : {
-      "type" : "string",
-      "description" : "The type of use case to associate to the integration association.",
-      "enum" : [ "RULES_EVALUATION", "CONNECT_CAMPAIGNS" ]
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "The tags used to organize, track, or control access for this resource.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "maxItems" : 50,
-      "insertionOrder" : false
-    }
-  },
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag.",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^(?!aws:)[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/InstanceId",
+    "/properties/IntegrationAssociationId",
+    "/properties/UseCaseType"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag.",
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "required" : [ "InstanceId", "IntegrationAssociationId", "UseCaseType" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/UseCaseArn", "/properties/UseCaseId" ],
-  "createOnlyProperties" : [ "/properties/InstanceId", "/properties/IntegrationAssociationId", "/properties/UseCaseType" ],
-  "primaryIdentifier" : [ "/properties/InstanceId", "/properties/IntegrationAssociationId", "/properties/UseCaseId" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "connect:TagResource", "connect:UntagResource", "connect:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "connect:CreateUseCase", "connect:TagResource" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "connect:CreateUseCase",
+        "connect:TagResource"
+      ]
     },
-    "read" : {
-      "permissions" : [ "connect:ListUseCases", "connect:ListTagsForResource" ]
+    "delete": {
+      "permissions": [
+        "connect:DeleteUseCase",
+        "connect:ListUseCases",
+        "connect:ListTagsForResource"
+      ]
     },
-    "update" : {
-      "permissions" : [ "connect:TagResource", "connect:UntagResource", "connect:ListTagsForResource", "connect:ListUseCases" ]
-    },
-    "delete" : {
-      "permissions" : [ "connect:DeleteUseCase", "connect:ListUseCases", "connect:ListTagsForResource" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "InstanceId" : {
-            "type" : "string",
-            "description" : "The identifier of the Amazon Connect instance.",
-            "minLength" : 1,
-            "maxLength" : 100
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "InstanceId": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
           },
-          "IntegrationAssociationId" : {
-            "type" : "string",
-            "description" : "The identifier for the integration association.",
-            "minLength" : 1,
-            "maxLength" : 200
+          "IntegrationAssociationId": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
           }
         },
-        "required" : [ "InstanceId", "IntegrationAssociationId" ]
+        "required": [
+          "InstanceId",
+          "IntegrationAssociationId"
+        ]
       },
-      "permissions" : [ "connect:ListUseCases" ]
+      "permissions": [
+        "connect:ListUseCases"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "connect:ListUseCases",
+        "connect:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "connect:TagResource",
+        "connect:UntagResource",
+        "connect:ListTagsForResource",
+        "connect:ListUseCases"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/InstanceId",
+    "/properties/IntegrationAssociationId",
+    "/properties/UseCaseId"
+  ],
+  "properties": {
+    "InstanceId": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "IntegrationAssociationId": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array"
+    },
+    "UseCaseArn": {
+      "type": "string"
+    },
+    "UseCaseId": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "UseCaseType": {
+      "enum": [
+        "RULES_EVALUATION",
+        "CONNECT_CAMPAIGNS"
+      ],
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/UseCaseArn",
+    "/properties/UseCaseId"
+  ],
+  "required": [
+    "InstanceId",
+    "IntegrationAssociationId",
+    "UseCaseType"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "connect:TagResource",
+      "connect:UntagResource",
+      "connect:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Connect::UseCase"
 }

@@ -49,91 +49,64 @@ spec:
           spec:
             properties:
               instanceArn:
-                description: The identifier of the Amazon Connect instance.
                 type: string
                 x-kubernetes-validations:
                 - message: 'instanceArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               userHierarchyStructure:
-                description: Information about the hierarchy structure.
                 properties:
                   levelFive:
-                    description: Information about level five.
                     properties:
                       hierarchyLevelArn:
-                        description: The Amazon Resource Name (ARN) of the hierarchy
-                          level.
                         type: string
                       hierarchyLevelId:
-                        description: The identifier of the hierarchy level.
                         type: string
                       name:
-                        description: The name of the hierarchy level.
                         type: string
                     required:
                     - name
                     type: object
                   levelFour:
-                    description: Information about level four.
                     properties:
                       hierarchyLevelArn:
-                        description: The Amazon Resource Name (ARN) of the hierarchy
-                          level.
                         type: string
                       hierarchyLevelId:
-                        description: The identifier of the hierarchy level.
                         type: string
                       name:
-                        description: The name of the hierarchy level.
                         type: string
                     required:
                     - name
                     type: object
                   levelOne:
-                    description: Information about level one.
                     properties:
                       hierarchyLevelArn:
-                        description: The Amazon Resource Name (ARN) of the hierarchy
-                          level.
                         type: string
                       hierarchyLevelId:
-                        description: The identifier of the hierarchy level.
                         type: string
                       name:
-                        description: The name of the hierarchy level.
                         type: string
                     required:
                     - name
                     type: object
                   levelThree:
-                    description: Information about level three.
                     properties:
                       hierarchyLevelArn:
-                        description: The Amazon Resource Name (ARN) of the hierarchy
-                          level.
                         type: string
                       hierarchyLevelId:
-                        description: The identifier of the hierarchy level.
                         type: string
                       name:
-                        description: The name of the hierarchy level.
                         type: string
                     required:
                     - name
                     type: object
                   levelTwo:
-                    description: Information about level two.
                     properties:
                       hierarchyLevelArn:
-                        description: The Amazon Resource Name (ARN) of the hierarchy
-                          level.
                         type: string
                       hierarchyLevelId:
-                        description: The identifier of the hierarchy level.
                         type: string
                       name:
-                        description: The name of the hierarchy level.
                         type: string
                     required:
                     - name
@@ -214,7 +187,6 @@ spec:
                   type: object
                 type: array
               userHierarchyStructureArn:
-                description: The identifier of the User Hierarchy Structure.
                 type: string
             type: object
         required:

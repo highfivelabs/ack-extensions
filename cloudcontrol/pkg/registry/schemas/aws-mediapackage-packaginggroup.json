@@ -1,111 +1,142 @@
 {
-  "typeName" : "AWS::MediaPackage::PackagingGroup",
-  "description" : "Resource schema for AWS::MediaPackage::PackagingGroup",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-mediapackage.git",
-  "properties" : {
-    "Id" : {
-      "description" : "The ID of the PackagingGroup.",
-      "type" : "string",
-      "pattern" : "\\A[0-9a-zA-Z-_]+\\Z",
-      "minLength" : 1,
-      "maxLength" : 256
-    },
-    "Arn" : {
-      "description" : "The ARN of the PackagingGroup.",
-      "type" : "string"
-    },
-    "DomainName" : {
-      "description" : "The fully qualified domain name for Assets in the PackagingGroup.",
-      "type" : "string"
-    },
-    "Authorization" : {
-      "description" : "CDN Authorization",
-      "$ref" : "#/definitions/Authorization"
-    },
-    "Tags" : {
-      "description" : "A collection of tags associated with a resource",
-      "type" : "array",
-      "uniqueItems" : true,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "EgressAccessLogs" : {
-      "description" : "The configuration parameters for egress access logging.",
-      "$ref" : "#/definitions/LogConfiguration"
-    }
-  },
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Id",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "Authorization": {
+      "additionalProperties": false,
+      "properties": {
+        "CdnIdentifierSecret": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "SecretsRoleArn": {
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "required": [
+        "CdnIdentifierSecret",
+        "SecretsRoleArn"
+      ],
+      "type": "object"
     },
-    "Authorization" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "CdnIdentifierSecret" : {
-          "description" : "The Amazon Resource Name (ARN) for the secret in AWS Secrets Manager that is used for CDN authorization.",
-          "type" : "string"
-        },
-        "SecretsRoleArn" : {
-          "description" : "The Amazon Resource Name (ARN) for the IAM role that allows MediaPackage to communicate with AWS Secrets Manager.",
-          "type" : "string"
+    "LogConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "LogGroupName": {
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "\\A\\/aws\\/MediaPackage\\/[0-9a-zA-Z-_\\/\\.#]+\\Z",
+          "type": "string"
         }
       },
-      "required" : [ "CdnIdentifierSecret", "SecretsRoleArn" ]
+      "type": "object"
     },
-    "LogConfiguration" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "LogGroupName" : {
-          "description" : "Sets a custom AWS CloudWatch log group name for egress logs. If a log group name isn't specified, the default name is used: /aws/MediaPackage/VodEgressAccessLogs.",
-          "type" : "string",
-          "pattern" : "\\A\\/aws\\/MediaPackage\\/[0-9a-zA-Z-_\\/\\.#]+\\Z",
-          "minLength" : 1,
-          "maxLength" : 512
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
         }
-      }
+      },
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "mediapackage-vod:TagResource", "mediapackage-vod:UntagResource", "mediapackage-vod:ListTagsForResource" ]
-  },
-  "additionalProperties" : false,
-  "required" : [ "Id" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/DomainName" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "createOnlyProperties" : [ "/properties/Id", "/properties/Tags" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "mediapackage-vod:CreatePackagingGroup", "mediapackage-vod:DescribePackagingGroup", "mediapackage-vod:TagResource", "mediapackage-vod:ConfigureLogs", "iam:PassRole", "iam:CreateServiceLinkedRole" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "mediapackage-vod:CreatePackagingGroup",
+        "mediapackage-vod:DescribePackagingGroup",
+        "mediapackage-vod:TagResource",
+        "mediapackage-vod:ConfigureLogs",
+        "iam:PassRole",
+        "iam:CreateServiceLinkedRole"
+      ]
     },
-    "read" : {
-      "permissions" : [ "mediapackage-vod:DescribePackagingGroup" ]
+    "delete": {
+      "permissions": [
+        "mediapackage-vod:DescribePackagingGroup",
+        "mediapackage-vod:DeletePackagingGroup"
+      ]
     },
-    "update" : {
-      "permissions" : [ "mediapackage-vod:DescribePackagingGroup", "mediapackage-vod:UpdatePackagingGroup", "mediapackage-vod:ConfigureLogs", "mediapackage-vod:TagResource", "iam:PassRole", "iam:CreateServiceLinkedRole" ]
+    "list": {
+      "permissions": [
+        "mediapackage-vod:ListPackagingGroups"
+      ]
     },
-    "list" : {
-      "permissions" : [ "mediapackage-vod:ListPackagingGroups" ]
+    "read": {
+      "permissions": [
+        "mediapackage-vod:DescribePackagingGroup"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "mediapackage-vod:DescribePackagingGroup", "mediapackage-vod:DeletePackagingGroup" ]
+    "update": {
+      "permissions": [
+        "mediapackage-vod:DescribePackagingGroup",
+        "mediapackage-vod:UpdatePackagingGroup",
+        "mediapackage-vod:ConfigureLogs",
+        "mediapackage-vod:TagResource",
+        "iam:PassRole",
+        "iam:CreateServiceLinkedRole"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
+    },
+    "Authorization": {
+      "$ref": "#/definitions/Authorization"
+    },
+    "DomainName": {
+      "type": "string"
+    },
+    "EgressAccessLogs": {
+      "$ref": "#/definitions/LogConfiguration"
+    },
+    "Id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "\\A[0-9a-zA-Z-_]+\\Z",
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/DomainName"
+  ],
+  "required": [
+    "Id"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-mediapackage.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "mediapackage-vod:TagResource",
+      "mediapackage-vod:UntagResource",
+      "mediapackage-vod:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
+  },
+  "typeName": "AWS::MediaPackage::PackagingGroup"
 }

@@ -20,15 +20,11 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// Hack to avoid import errors during build...
 var (
 	_ = &metav1.Time{}
 	_ = ackv1alpha1.AWSAccountID("")
 )
 
-// Contains the status about a CreateAccount or CreateGovCloudAccount request
-// to create an Amazon Web Services account or an Amazon Web Services GovCloud
-// (US) account in an organization.
 type CreateAccountStatus struct {
 	AccountID          *string      `json:"accountID,omitempty"`
 	CompletedTimestamp *metav1.Time `json:"completedTimestamp,omitempty"`
@@ -36,7 +32,6 @@ type CreateAccountStatus struct {
 	RequestedTimestamp *metav1.Time `json:"requestedTimestamp,omitempty"`
 }
 
-// Contains information about the delegated administrator.
 type DelegatedAdministrator_SDK struct {
 	ARN                   *string      `json:"arn,omitempty"`
 	DelegationEnabledDate *metav1.Time `json:"delegationEnabledDate,omitempty"`
@@ -48,46 +43,27 @@ type DelegatedAdministrator_SDK struct {
 	Status                *string      `json:"status,omitempty"`
 }
 
-// Contains information about the Amazon Web Services service for which the
-// account is a delegated administrator.
 type DelegatedService struct {
 	DelegationEnabledDate *metav1.Time `json:"delegationEnabledDate,omitempty"`
 	ServicePrincipal      *string      `json:"servicePrincipal,omitempty"`
 }
 
-// Contains rules to be applied to the affected accounts. The effective policy
-// is the aggregation of any policies the account inherits, plus any policy
-// directly attached to the account.
 type EffectivePolicy struct {
 	LastUpdatedTimestamp *metav1.Time `json:"lastUpdatedTimestamp,omitempty"`
 	PolicyContent        *string      `json:"policyContent,omitempty"`
 	TargetID             *string      `json:"targetID,omitempty"`
 }
 
-// A structure that contains details of a service principal that represents
-// an Amazon Web Services service that is enabled to integrate with Organizations.
 type EnabledServicePrincipal struct {
 	DateEnabled      *metav1.Time `json:"dateEnabled,omitempty"`
 	ServicePrincipal *string      `json:"servicePrincipal,omitempty"`
 }
 
-// Contains information that must be exchanged to securely establish a relationship
-// between two accounts (an originator and a recipient). For example, when a
-// management account (the originator) invites another account (the recipient)
-// to join its organization, the two accounts exchange information as a series
-// of handshake requests and responses.
-//
-// Note: Handshakes that are CANCELED, ACCEPTED, DECLINED, or EXPIRED show up
-// in lists for only 30 days after entering that state After that they are deleted.
 type Handshake struct {
 	ExpirationTimestamp *metav1.Time `json:"expirationTimestamp,omitempty"`
 	RequestedTimestamp  *metav1.Time `json:"requestedTimestamp,omitempty"`
 }
 
-// Contains details about an organization. An organization is a collection of
-// accounts that are centrally managed together using consolidated billing,
-// organized hierarchically with organizational units (OUs), and controlled
-// with policies .
 type Organization_SDK struct {
 	ARN                *string `json:"arn,omitempty"`
 	FeatureSet         *string `json:"featureSet,omitempty"`
@@ -97,8 +73,6 @@ type Organization_SDK struct {
 	MasterAccountID    *string `json:"masterAccountID,omitempty"`
 }
 
-// Contains information about a policy, but does not include the content. To
-// see the content of a policy, see DescribePolicy.
 type PolicySummary struct {
 	ARN         *string `json:"arn,omitempty"`
 	AWSManaged  *bool   `json:"awsManaged,omitempty"`
@@ -108,8 +82,6 @@ type PolicySummary struct {
 	Type        *string `json:"type_,omitempty"`
 }
 
-// Contains information about a root, OU, or account that a policy is attached
-// to.
 type PolicyTargetSummary struct {
 	ARN      *string `json:"arn,omitempty"`
 	Name     *string `json:"name,omitempty"`
@@ -117,33 +89,15 @@ type PolicyTargetSummary struct {
 	Type     *string `json:"type_,omitempty"`
 }
 
-// Contains information about a policy type and its status in the associated
-// root.
 type PolicyTypeSummary struct {
 	Type *string `json:"type_,omitempty"`
 }
 
-// Contains rules to be applied to the affected accounts. Policies can be attached
-// directly to accounts, or to roots and OUs to affect all accounts in those
-// hierarchies.
 type Policy_SDK struct {
-	Content *string `json:"content,omitempty"`
-	// Contains information about a policy, but does not include the content. To
-	// see the content of a policy, see DescribePolicy.
+	Content       *string        `json:"content,omitempty"`
 	PolicySummary *PolicySummary `json:"policySummary,omitempty"`
 }
 
-// A custom key-value pair associated with a resource within your organization.
-//
-// You can attach tags to any of the following organization resources.
-//
-//   - Amazon Web Services account
-//
-//   - Organizational unit (OU)
-//
-//   - Organization root
-//
-//   - Policy
 type Tag struct {
 	Key   *string `json:"key,omitempty"`
 	Value *string `json:"value,omitempty"`

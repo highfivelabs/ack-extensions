@@ -49,46 +49,31 @@ spec:
           spec:
             properties:
               branch:
-                description: The name of the branch of the repository from which resources
-                  are to be synchronized,
                 type: string
               configFile:
-                description: The source provider repository path of the sync configuration
-                  file of the respective SyncType.
                 type: string
               publishDeploymentStatus:
-                description: Whether to enable or disable publishing of deployment
-                  status to source providers.
                 enum:
                 - ENABLED
                 - DISABLED
                 type: string
               repositoryLinkId:
-                description: A UUID that uniquely identifies the RepositoryLink that
-                  the SyncConfig is associated with.
                 type: string
               resourceName:
-                description: The name of the resource that is being synchronized to
-                  the repository.
                 type: string
                 x-kubernetes-validations:
                 - message: 'resourceName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: The IAM Role that allows AWS to update CloudFormation
-                  stacks based on content in the specified repository.
                 type: string
               syncType:
-                description: The type of resource synchronization service that is
-                  to be configured, for example, CFN_STACK_SYNC.
                 type: string
                 x-kubernetes-validations:
                 - message: 'syncType is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               triggerResourceUpdateOn:
-                description: When to trigger Git sync to begin the stack update.
                 enum:
                 - ANY_CHANGE
                 - FILE_CHANGE
@@ -176,14 +161,10 @@ spec:
                   type: object
                 type: array
               ownerId:
-                description: the ID of the entity that owns the repository.
                 type: string
               providerType:
-                description: The name of the external provider where your third-party
-                  code repository is configured.
                 type: string
               repositoryName:
-                description: The name of the repository that is being synced to.
                 type: string
             type: object
         required:

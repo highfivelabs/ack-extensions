@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               resourceArn:
-                description: The ARN of the AWS CloudTrail resource to which the policy
-                  applies.
                 type: string
                 x-kubernetes-validations:
                 - message: 'resourceArn is create-only (CloudFormation createOnlyProperties):

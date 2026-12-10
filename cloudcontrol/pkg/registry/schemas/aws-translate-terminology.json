@@ -1,167 +1,226 @@
 {
-  "typeName" : "AWS::Translate::Terminology",
-  "description" : "A custom terminology resource for Amazon Translate that enables customized translations.",
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the custom terminology.",
-      "minLength" : 1,
-      "maxLength" : 512
+  "additionalIdentifiers": [
+    [
+      "/properties/Name"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/EncryptionKey"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "translate:ImportTerminology",
+        "translate:GetTerminology",
+        "translate:TagResource",
+        "translate:ListTagsForResource",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:CreateGrant"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the custom terminology.",
-      "minLength" : 1,
-      "maxLength" : 256,
-      "pattern" : "^([A-Za-z0-9-]_?)+$"
+    "delete": {
+      "permissions": [
+        "translate:DeleteTerminology",
+        "translate:GetTerminology"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "description" : "The description of the custom terminology.",
-      "minLength" : 0,
-      "maxLength" : 256
+    "list": {
+      "permissions": [
+        "translate:ListTerminologies"
+      ]
     },
-    "MergeStrategy" : {
-      "type" : "string",
-      "description" : "The merge strategy for the custom terminology. Currently only OVERWRITE is supported.",
-      "enum" : [ "OVERWRITE" ]
+    "read": {
+      "permissions": [
+        "translate:GetTerminology",
+        "translate:ListTagsForResource",
+        "kms:Decrypt",
+        "kms:DescribeKey"
+      ]
     },
-    "TerminologyData" : {
-      "type" : "object",
-      "description" : "The terminology data for the custom terminology being imported.",
-      "properties" : {
-        "File" : {
-          "type" : "string",
-          "description" : "The file containing the custom terminology data, base64-encoded."
+    "update": {
+      "permissions": [
+        "translate:ImportTerminology",
+        "translate:GetTerminology",
+        "translate:ListTagsForResource",
+        "translate:TagResource",
+        "translate:UntagResource",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:CreateGrant"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 512,
+      "minLength": 1,
+      "type": "string"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 256,
+      "minLength": 0,
+      "type": "string"
+    },
+    "Directionality": {
+      "enum": [
+        "UNI",
+        "MULTI"
+      ],
+      "type": "string"
+    },
+    "EncryptionKey": {
+      "additionalProperties": false,
+      "properties": {
+        "Id": {
+          "maxLength": 400,
+          "minLength": 1,
+          "pattern": "^(arn:aws((-us-gov)|(-iso)|(-iso-b)|(-cn))?:kms:)?([a-z]{2}-[a-z]+(-[a-z]+)?-\\d:)?(\\d{12}:)?(((key/)?[a-zA-Z0-9-_]+)|(alias/[a-zA-Z0-9:/_-]+))$",
+          "type": "string"
         },
-        "Format" : {
-          "type" : "string",
-          "description" : "The data format of the custom terminology.",
-          "enum" : [ "CSV", "TMX", "TSV" ]
-        },
-        "Directionality" : {
-          "type" : "string",
-          "description" : "The directionality of the terminology resource.",
-          "enum" : [ "UNI", "MULTI" ]
+        "Type": {
+          "enum": [
+            "KMS"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "File", "Format" ],
-      "additionalProperties" : false
+      "required": [
+        "Type",
+        "Id"
+      ],
+      "type": "object"
     },
-    "EncryptionKey" : {
-      "type" : "object",
-      "description" : "The encryption key for the custom terminology.",
-      "properties" : {
-        "Type" : {
-          "type" : "string",
-          "description" : "The type of encryption key.",
-          "enum" : [ "KMS" ]
-        },
-        "Id" : {
-          "type" : "string",
-          "description" : "The Amazon Resource Name (ARN) of the encryption key.",
-          "minLength" : 1,
-          "maxLength" : 400,
-          "pattern" : "^(arn:aws((-us-gov)|(-iso)|(-iso-b)|(-cn))?:kms:)?([a-z]{2}-[a-z]+(-[a-z]+)?-\\d:)?(\\d{12}:)?(((key/)?[a-zA-Z0-9-_]+)|(alias/[a-zA-Z0-9:/_-]+))$"
-        }
-      },
-      "required" : [ "Type", "Id" ],
-      "additionalProperties" : false
+    "Format": {
+      "enum": [
+        "CSV",
+        "TMX",
+        "TSV"
+      ],
+      "type": "string"
     },
-    "SourceLanguageCode" : {
-      "type" : "string",
-      "description" : "The source language code for the custom terminology."
+    "LastUpdatedAt": {
+      "format": "date-time",
+      "type": "string"
     },
-    "TargetLanguageCodes" : {
-      "type" : "array",
-      "description" : "The target language codes for the custom terminology.",
-      "items" : {
-        "type" : "string"
-      }
+    "MergeStrategy": {
+      "enum": [
+        "OVERWRITE"
+      ],
+      "type": "string"
     },
-    "SizeBytes" : {
-      "type" : "integer",
-      "description" : "The size of the terminology file in bytes."
+    "Name": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^([A-Za-z0-9-]_?)+$",
+      "type": "string"
     },
-    "TermCount" : {
-      "type" : "integer",
-      "description" : "The number of terms in the custom terminology."
+    "SizeBytes": {
+      "type": "integer"
     },
-    "CreatedAt" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The time the terminology was created."
+    "SourceLanguageCode": {
+      "type": "string"
     },
-    "LastUpdatedAt" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The time the terminology was last updated."
-    },
-    "Directionality" : {
-      "type" : "string",
-      "description" : "The directionality of the terminology.",
-      "enum" : [ "UNI", "MULTI" ]
-    },
-    "Format" : {
-      "type" : "string",
-      "description" : "The format of the terminology data.",
-      "enum" : [ "CSV", "TMX", "TSV" ]
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Tags associated with the terminology.",
-      "items" : {
-        "type" : "object",
-        "properties" : {
-          "Key" : {
-            "type" : "string",
-            "description" : "The key of the tag.",
-            "minLength" : 1,
-            "maxLength" : 128
+    "Tags": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "Key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
           },
-          "Value" : {
-            "type" : "string",
-            "description" : "The value of the tag.",
-            "minLength" : 0,
-            "maxLength" : 256
+          "Value": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
           }
         },
-        "required" : [ "Key", "Value" ],
-        "additionalProperties" : false
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
       },
-      "maxItems" : 200
+      "maxItems": 200,
+      "type": "array"
+    },
+    "TargetLanguageCodes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "TermCount": {
+      "type": "integer"
+    },
+    "TerminologyData": {
+      "additionalProperties": false,
+      "properties": {
+        "Directionality": {
+          "enum": [
+            "UNI",
+            "MULTI"
+          ],
+          "type": "string"
+        },
+        "File": {
+          "type": "string"
+        },
+        "Format": {
+          "enum": [
+            "CSV",
+            "TMX",
+            "TSV"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "File",
+        "Format"
+      ],
+      "type": "object"
     }
   },
-  "required" : [ "Name" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/SourceLanguageCode", "/properties/TargetLanguageCodes", "/properties/SizeBytes", "/properties/TermCount", "/properties/CreatedAt", "/properties/LastUpdatedAt", "/properties/Directionality", "/properties/Format" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/EncryptionKey" ],
-  "writeOnlyProperties" : [ "/properties/TerminologyData", "/properties/MergeStrategy" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/Name" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "translate:TagResource", "translate:UntagResource", "translate:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/SourceLanguageCode",
+    "/properties/TargetLanguageCodes",
+    "/properties/SizeBytes",
+    "/properties/TermCount",
+    "/properties/CreatedAt",
+    "/properties/LastUpdatedAt",
+    "/properties/Directionality",
+    "/properties/Format"
+  ],
+  "required": [
+    "Name"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "translate:TagResource",
+      "translate:UntagResource",
+      "translate:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "translate:ImportTerminology", "translate:GetTerminology", "translate:TagResource", "translate:ListTagsForResource", "kms:Decrypt", "kms:DescribeKey", "kms:CreateGrant" ]
-    },
-    "read" : {
-      "permissions" : [ "translate:GetTerminology", "translate:ListTagsForResource", "kms:Decrypt", "kms:DescribeKey" ]
-    },
-    "update" : {
-      "permissions" : [ "translate:ImportTerminology", "translate:GetTerminology", "translate:ListTagsForResource", "translate:TagResource", "translate:UntagResource", "kms:Decrypt", "kms:DescribeKey", "kms:CreateGrant" ]
-    },
-    "delete" : {
-      "permissions" : [ "translate:DeleteTerminology", "translate:GetTerminology" ]
-    },
-    "list" : {
-      "permissions" : [ "translate:ListTerminologies" ]
-    }
-  }
+  "typeName": "AWS::Translate::Terminology",
+  "writeOnlyProperties": [
+    "/properties/TerminologyData",
+    "/properties/MergeStrategy"
+  ]
 }

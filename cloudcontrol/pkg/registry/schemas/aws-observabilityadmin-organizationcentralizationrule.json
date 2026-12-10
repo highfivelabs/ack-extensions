@@ -1,299 +1,367 @@
 {
-  "typeName" : "AWS::ObservabilityAdmin::OrganizationCentralizationRule",
-  "description" : "Resource schema for AWS:ObservabilityAdmin:OrganizationCentralizationRule",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalIdentifiers": [
+    [
+      "/properties/RuleName"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/RuleName"
+  ],
+  "definitions": {
+    "AccountIdentifier": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "^[0-9]{12}$",
+      "type": "string"
+    },
+    "CentralizationRule": {
+      "additionalProperties": false,
+      "properties": {
+        "Destination": {
+          "$ref": "#/definitions/CentralizationRuleDestination"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Source": {
+          "$ref": "#/definitions/CentralizationRuleSource"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Source",
+        "Destination"
+      ],
+      "type": "object"
     },
-    "ResourceArn" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1011,
-      "pattern" : "^arn:aws([a-z0-9\\-]+)?:([a-zA-Z0-9\\-]+):([a-z0-9\\-]+)?:([0-9]{12})?:(.+)$"
-    },
-    "AccountIdentifier" : {
-      "type" : "string",
-      "minLength" : 12,
-      "maxLength" : 12,
-      "pattern" : "^[0-9]{12}$"
-    },
-    "Region" : {
-      "type" : "string",
-      "minLength" : 1
-    },
-    "Regions" : {
-      "type" : "array",
-      "minItems" : 1,
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Region"
-      }
-    },
-    "CentralizationRule" : {
-      "type" : "object",
-      "properties" : {
-        "Source" : {
-          "$ref" : "#/definitions/CentralizationRuleSource"
+    "CentralizationRuleDestination": {
+      "additionalProperties": false,
+      "properties": {
+        "Account": {
+          "$ref": "#/definitions/AccountIdentifier"
         },
-        "Destination" : {
-          "$ref" : "#/definitions/CentralizationRuleDestination"
+        "DestinationLogsConfiguration": {
+          "$ref": "#/definitions/DestinationLogsConfiguration"
+        },
+        "DestinationMetricsConfiguration": {
+          "$ref": "#/definitions/DestinationMetricsConfiguration"
+        },
+        "Region": {
+          "$ref": "#/definitions/Region"
         }
       },
-      "required" : [ "Source", "Destination" ],
-      "additionalProperties" : false
+      "required": [
+        "Region"
+      ],
+      "type": "object"
     },
-    "CentralizationRuleSource" : {
-      "type" : "object",
-      "properties" : {
-        "Regions" : {
-          "$ref" : "#/definitions/Regions"
+    "CentralizationRuleSource": {
+      "additionalProperties": false,
+      "properties": {
+        "Regions": {
+          "$ref": "#/definitions/Regions"
         },
-        "Scope" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 2000
+        "Scope": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "type": "string"
         },
-        "SourceLogsConfiguration" : {
-          "$ref" : "#/definitions/SourceLogsConfiguration"
+        "SourceLogsConfiguration": {
+          "$ref": "#/definitions/SourceLogsConfiguration"
         },
-        "SourceMetricsConfiguration" : {
-          "$ref" : "#/definitions/SourceMetricsConfiguration"
+        "SourceMetricsConfiguration": {
+          "$ref": "#/definitions/SourceMetricsConfiguration"
         }
       },
-      "required" : [ "Regions" ],
-      "additionalProperties" : false
+      "required": [
+        "Regions"
+      ],
+      "type": "object"
     },
-    "SourceLogsConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "LogGroupSelectionCriteria" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 2000
+    "DestinationLogsConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "BackupConfiguration": {
+          "$ref": "#/definitions/LogsBackupConfiguration"
         },
-        "DataSourceSelectionCriteria" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 2000
+        "LogGroupNameConfiguration": {
+          "$ref": "#/definitions/LogGroupNameConfiguration"
         },
-        "EncryptedLogGroupStrategy" : {
-          "type" : "string",
-          "enum" : [ "ALLOW", "SKIP" ]
+        "LogsEncryptionConfiguration": {
+          "$ref": "#/definitions/LogsEncryptionConfiguration"
+        },
+        "TagPropagationConfiguration": {
+          "$ref": "#/definitions/TagPropagationConfiguration"
         }
       },
-      "required" : [ "EncryptedLogGroupStrategy" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SourceMetricsConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "MetricsSelectionCriteria" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 2000
+    "DestinationMetricsConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "BackupConfiguration": {
+          "$ref": "#/definitions/MetricsBackupConfiguration"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CentralizationRuleDestination" : {
-      "type" : "object",
-      "properties" : {
-        "Region" : {
-          "$ref" : "#/definitions/Region"
-        },
-        "Account" : {
-          "$ref" : "#/definitions/AccountIdentifier"
-        },
-        "DestinationLogsConfiguration" : {
-          "$ref" : "#/definitions/DestinationLogsConfiguration"
-        },
-        "DestinationMetricsConfiguration" : {
-          "$ref" : "#/definitions/DestinationMetricsConfiguration"
+    "LogGroupNameConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "LogGroupNamePattern": {
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "^(?:[\\._\\-/#A-Za-z0-9]+|\\$\\{[A-Za-z]+(?:\\.[A-Za-z]+){1,2}\\})+$",
+          "type": "string"
         }
       },
-      "required" : [ "Region" ],
-      "additionalProperties" : false
+      "required": [
+        "LogGroupNamePattern"
+      ],
+      "type": "object"
     },
-    "DestinationLogsConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "LogsEncryptionConfiguration" : {
-          "$ref" : "#/definitions/LogsEncryptionConfiguration"
+    "LogsBackupConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "KmsKeyArn": {
+          "$ref": "#/definitions/ResourceArn"
         },
-        "BackupConfiguration" : {
-          "$ref" : "#/definitions/LogsBackupConfiguration"
-        },
-        "LogGroupNameConfiguration" : {
-          "$ref" : "#/definitions/LogGroupNameConfiguration"
-        },
-        "TagPropagationConfiguration" : {
-          "$ref" : "#/definitions/TagPropagationConfiguration"
+        "Region": {
+          "$ref": "#/definitions/Region"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Region"
+      ],
+      "type": "object"
     },
-    "TagPropagationConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "DestinationRoleArn" : {
-          "type" : "string",
-          "description" : "The ARN of the destination account IAM role used for tag propagation.",
-          "minLength" : 20,
-          "maxLength" : 2048,
-          "pattern" : "^arn:aws[a-zA-Z-]*:iam::\\d{12}:role/[\\w+=,.@/-]+$"
+    "LogsEncryptionConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EncryptionConflictResolutionStrategy": {
+          "enum": [
+            "ALLOW",
+            "SKIP"
+          ],
+          "type": "string"
         },
-        "TagConflictResolutionStrategy" : {
-          "type" : "string",
-          "description" : "The strategy to resolve tag conflicts during propagation.",
-          "enum" : [ "IN_SYNC", "ADD_ONLY", "UPDATE_SYNC" ]
-        }
-      },
-      "required" : [ "DestinationRoleArn" ],
-      "additionalProperties" : false
-    },
-    "DestinationMetricsConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "BackupConfiguration" : {
-          "$ref" : "#/definitions/MetricsBackupConfiguration"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "MetricsBackupConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Region" : {
-          "$ref" : "#/definitions/Region"
-        }
-      },
-      "required" : [ "Region" ],
-      "additionalProperties" : false
-    },
-    "LogsEncryptionConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "EncryptionStrategy" : {
-          "type" : "string",
-          "enum" : [ "CUSTOMER_MANAGED", "AWS_OWNED" ]
+        "EncryptionScope": {
+          "enum": [
+            "ENCRYPTED_SOURCE_ONLY",
+            "NEW_DESTINATION_LOG_GROUPS"
+          ],
+          "type": "string"
         },
-        "KmsKeyArn" : {
-          "$ref" : "#/definitions/ResourceArn"
+        "EncryptionStrategy": {
+          "enum": [
+            "CUSTOMER_MANAGED",
+            "AWS_OWNED"
+          ],
+          "type": "string"
         },
-        "EncryptionConflictResolutionStrategy" : {
-          "type" : "string",
-          "enum" : [ "ALLOW", "SKIP" ]
-        },
-        "EncryptionScope" : {
-          "type" : "string",
-          "enum" : [ "ENCRYPTED_SOURCE_ONLY", "NEW_DESTINATION_LOG_GROUPS" ]
+        "KmsKeyArn": {
+          "$ref": "#/definitions/ResourceArn"
         }
       },
-      "required" : [ "EncryptionStrategy" ],
-      "additionalProperties" : false
+      "required": [
+        "EncryptionStrategy"
+      ],
+      "type": "object"
     },
-    "LogsBackupConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Region" : {
-          "$ref" : "#/definitions/Region"
-        },
-        "KmsKeyArn" : {
-          "$ref" : "#/definitions/ResourceArn"
+    "MetricsBackupConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Region": {
+          "$ref": "#/definitions/Region"
         }
       },
-      "required" : [ "Region" ],
-      "additionalProperties" : false
+      "required": [
+        "Region"
+      ],
+      "type": "object"
     },
-    "LogGroupNameConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "LogGroupNamePattern" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 512,
-          "pattern" : "^(?:[\\._\\-/#A-Za-z0-9]+|\\$\\{[A-Za-z]+(?:\\.[A-Za-z]+){1,2}\\})+$"
+    "Region": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "Regions": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Region"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "ResourceArn": {
+      "maxLength": 1011,
+      "minLength": 1,
+      "pattern": "^arn:aws([a-z0-9\\-]+)?:([a-zA-Z0-9\\-]+):([a-z0-9\\-]+)?:([0-9]{12})?:(.+)$",
+      "type": "string"
+    },
+    "SourceLogsConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DataSourceSelectionCriteria": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "EncryptedLogGroupStrategy": {
+          "enum": [
+            "ALLOW",
+            "SKIP"
+          ],
+          "type": "string"
+        },
+        "LogGroupSelectionCriteria": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "LogGroupNamePattern" ],
-      "additionalProperties" : false
+      "required": [
+        "EncryptedLogGroupStrategy"
+      ],
+      "type": "object"
+    },
+    "SourceMetricsConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "MetricsSelectionCriteria": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "TagPropagationConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DestinationRoleArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "^arn:aws[a-zA-Z-]*:iam::\\d{12}:role/[\\w+=,.@/-]+$",
+          "type": "string"
+        },
+        "TagConflictResolutionStrategy": {
+          "enum": [
+            "IN_SYNC",
+            "ADD_ONLY",
+            "UPDATE_SYNC"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "DestinationRoleArn"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "RuleName" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 100,
-      "pattern" : "^[0-9A-Za-z-]+$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "observabilityadmin:CreateCentralizationRuleForOrganization",
+        "observabilityadmin:GetCentralizationRuleForOrganization",
+        "observabilityadmin:ListTagsForResource",
+        "observabilityadmin:TagResource",
+        "iam:PassRole"
+      ],
+      "timeoutInMinutes": 90
     },
-    "Rule" : {
-      "$ref" : "#/definitions/CentralizationRule"
+    "delete": {
+      "permissions": [
+        "observabilityadmin:DeleteCentralizationRuleForOrganization"
+      ]
     },
-    "RuleArn" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1011,
-      "pattern" : "^arn:aws([a-z0-9\\-]+)?:([a-zA-Z0-9\\-]+):([a-z0-9\\-]+)?:([0-9]{12})?:(.+)$"
+    "list": {
+      "permissions": [
+        "observabilityadmin:ListCentralizationRulesForOrganization"
+      ]
     },
-    "Tags" : {
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "read": {
+      "permissions": [
+        "observabilityadmin:GetCentralizationRuleForOrganization",
+        "observabilityadmin:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "observabilityadmin:UpdateCentralizationRuleForOrganization",
+        "observabilityadmin:GetCentralizationRuleForOrganization",
+        "observabilityadmin:ListTagsForResource",
+        "observabilityadmin:TagResource",
+        "observabilityadmin:UntagResource",
+        "iam:PassRole"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "RuleName", "Rule" ],
-  "createOnlyProperties" : [ "/properties/RuleName" ],
-  "readOnlyProperties" : [ "/properties/RuleArn" ],
-  "primaryIdentifier" : [ "/properties/RuleArn" ],
-  "additionalIdentifiers" : [ [ "/properties/RuleName" ] ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "observabilityadmin:CreateCentralizationRuleForOrganization", "observabilityadmin:GetCentralizationRuleForOrganization", "observabilityadmin:ListTagsForResource", "observabilityadmin:TagResource", "iam:PassRole" ],
-      "timeoutInMinutes" : 90
+  "primaryIdentifier": [
+    "/properties/RuleArn"
+  ],
+  "properties": {
+    "Rule": {
+      "$ref": "#/definitions/CentralizationRule"
     },
-    "read" : {
-      "permissions" : [ "observabilityadmin:GetCentralizationRuleForOrganization", "observabilityadmin:ListTagsForResource" ]
+    "RuleArn": {
+      "maxLength": 1011,
+      "minLength": 1,
+      "pattern": "^arn:aws([a-z0-9\\-]+)?:([a-zA-Z0-9\\-]+):([a-z0-9\\-]+)?:([0-9]{12})?:(.+)$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "observabilityadmin:UpdateCentralizationRuleForOrganization", "observabilityadmin:GetCentralizationRuleForOrganization", "observabilityadmin:ListTagsForResource", "observabilityadmin:TagResource", "observabilityadmin:UntagResource", "iam:PassRole" ]
+    "RuleName": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[0-9A-Za-z-]+$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "observabilityadmin:DeleteCentralizationRuleForOrganization" ]
-    },
-    "list" : {
-      "permissions" : [ "observabilityadmin:ListCentralizationRulesForOrganization" ]
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "observabilityadmin:TagResource", "observabilityadmin:UntagResource", "observabilityadmin:ListTagsForResource" ]
-  }
+  "readOnlyProperties": [
+    "/properties/RuleArn"
+  ],
+  "required": [
+    "RuleName",
+    "Rule"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "observabilityadmin:TagResource",
+      "observabilityadmin:UntagResource",
+      "observabilityadmin:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::ObservabilityAdmin::OrganizationCentralizationRule"
 }

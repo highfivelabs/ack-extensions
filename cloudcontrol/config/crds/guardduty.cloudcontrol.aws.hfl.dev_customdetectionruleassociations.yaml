@@ -49,15 +49,11 @@ spec:
           spec:
             properties:
               mode:
-                description: Whether the rule runs in LIVE mode (generates findings)
-                  or DRY_RUN mode (evaluates without generating findings).
                 enum:
                 - LIVE
                 - DRY_RUN
                 type: string
               ruleId:
-                description: The catalog identifier of the custom detection rule to
-                  associate.
                 maxLength: 100
                 minLength: 1
                 type: string
@@ -66,7 +62,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags applied to the association.
                 items:
                   properties:
                     key:
@@ -93,7 +88,6 @@ spec:
           status:
             properties:
               accountId:
-                description: The AWS account ID the association applies to.
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and
@@ -110,10 +104,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the association.
                 type: string
               associationId:
-                description: The service-generated unique identifier of the association.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -167,10 +159,8 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The time the association was created.
                 type: string
               updatedAt:
-                description: The time the association was last updated.
                 type: string
             type: object
         required:

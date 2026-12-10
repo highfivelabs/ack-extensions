@@ -49,15 +49,12 @@ spec:
           spec:
             properties:
               groupIpAddress:
-                description: The IP address assigned to the transit gateway multicast
-                  group.
                 type: string
                 x-kubernetes-validations:
                 - message: 'groupIpAddress is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               networkInterfaceId:
-                description: The ID of the transit gateway attachment.
                 type: string
                 x-kubernetes-validations:
                 - message: 'networkInterfaceId is create-only (CloudFormation createOnlyProperties):
@@ -84,7 +81,6 @@ spec:
                     is: it cannot change after the resource is made'
                   rule: self == oldSelf
               transitGatewayMulticastDomainId:
-                description: The ID of the transit gateway multicast domain.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayMulticastDomainId is create-only (CloudFormation
@@ -210,27 +206,18 @@ spec:
                   type: object
                 type: array
               groupMember:
-                description: Indicates that the resource is a transit gateway multicast
-                  group member.
                 type: boolean
               groupSource:
-                description: Indicates that the resource is a transit gateway multicast
-                  group member.
                 type: boolean
               resourceId:
-                description: The ID of the resource.
                 type: string
               resourceType:
-                description: The type of resource, for example a VPC attachment.
                 type: string
               sourceType:
-                description: The source type.
                 type: string
               subnetId:
-                description: The ID of the subnet.
                 type: string
               transitGatewayAttachmentId:
-                description: The ID of the transit gateway attachment.
                 type: string
             type: object
         required:

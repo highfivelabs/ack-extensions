@@ -49,29 +49,18 @@ spec:
           spec:
             properties:
               cidr:
-                description: 'The IPv4 or IPv6 CIDR range to reserve. Must lie inside
-                  the subnet''s CIDR block and must not overlap an existing reservation.
-                  Supply an IPv6 range exactly as the service returns it: Amazon EC2
-                  stores an IPv6 CIDR in RFC 5952 compressed form, and a noncanonical
-                  spelling of the same range is reported as drift because this property
-                  is create-only and read back.'
                 type: string
                 x-kubernetes-validations:
                 - message: 'cidr is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: The description of the subnet CIDR reservation.
                 type: string
                 x-kubernetes-validations:
                 - message: 'description is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               reservationType:
-                description: The type of reservation. A prefix reservation is used
-                  for an IPv6 prefix delegated to a network interface; an explicit
-                  reservation is used for a range that Amazon EC2 must not assign
-                  automatically.
                 enum:
                 - prefix
                 - explicit
@@ -81,8 +70,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               subnetId:
-                description: The identifier of the subnet the CIDR range is reserved
-                  in.
                 type: string
                 x-kubernetes-validations:
                 - message: 'subnetId is create-only (CloudFormation createOnlyProperties):
@@ -109,19 +96,13 @@ spec:
                     after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags assigned to the subnet CIDR reservation.
                 items:
                   properties:
                     key:
-                      description: The key of the tag. Amazon EC2 reserves keys beginning
-                        with 'aws:' for internal use and rejects them for this resource.
-                        Amazon EC2 accepts a maximum of 128 Unicode characters.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag. Amazon EC2 accepts a maximum
-                        of 256 Unicode characters.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -171,7 +152,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the subnet CIDR reservation.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -225,11 +205,8 @@ spec:
                   type: object
                 type: array
               ownerId:
-                description: The identifier of the AWS account that owns the subnet
-                  CIDR reservation.
                 type: string
               subnetCidrReservationId:
-                description: The identifier of the subnet CIDR reservation.
                 type: string
             type: object
         required:

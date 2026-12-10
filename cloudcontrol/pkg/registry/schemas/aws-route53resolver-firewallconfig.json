@@ -1,59 +1,90 @@
 {
-  "typeName" : "AWS::Route53Resolver::FirewallConfig",
-  "description" : "Resource Type definition for AWS::Route53Resolver::FirewallConfig. Configuration of the firewall behavior provided by DNS Firewall for a single VPC from Amazon Virtual Private Cloud (Amazon VPC).",
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The ARN of the firewall configuration."
+  "additionalIdentifiers": [
+    [
+      "/properties/ResourceId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ResourceId"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "route53resolver:UpdateFirewallConfig",
+        "route53resolver:GetFirewallConfig",
+        "ec2:DescribeVpcs"
+      ]
     },
-    "Id" : {
-      "type" : "string",
-      "description" : "The ID of the firewall configuration.",
-      "minLength" : 1,
-      "maxLength" : 64
+    "delete": {
+      "permissions": [
+        "route53resolver:UpdateFirewallConfig",
+        "route53resolver:GetFirewallConfig",
+        "ec2:DescribeVpcs"
+      ]
     },
-    "ResourceId" : {
-      "type" : "string",
-      "description" : "The ID of the VPC that this firewall configuration applies to.",
-      "minLength" : 1,
-      "maxLength" : 64
+    "list": {
+      "permissions": [
+        "route53resolver:ListFirewallConfigs",
+        "ec2:DescribeVpcs"
+      ]
     },
-    "OwnerId" : {
-      "type" : "string",
-      "description" : "The Amazon Web Services account ID of the owner of the VPC that this firewall configuration applies to.",
-      "minLength" : 12,
-      "maxLength" : 32
+    "read": {
+      "permissions": [
+        "route53resolver:GetFirewallConfig",
+        "ec2:DescribeVpcs"
+      ]
     },
-    "FirewallFailOpen" : {
-      "type" : "string",
-      "description" : "Determines how DNS Firewall operates during failures. By default, fail open is disabled, which means the failure mode is closed. If you enable this option, the failure mode is open. This behavior is only enforced for VPCs that have at least one DNS Firewall rule group association.",
-      "enum" : [ "ENABLED", "DISABLED", "USE_LOCAL_RESOURCE_SETTING" ]
+    "update": {
+      "permissions": [
+        "route53resolver:UpdateFirewallConfig",
+        "route53resolver:GetFirewallConfig",
+        "ec2:DescribeVpcs"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "ResourceId", "FirewallFailOpen" ],
-  "createOnlyProperties" : [ "/properties/ResourceId" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Id", "/properties/OwnerId" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/ResourceId" ] ],
-  "tagging" : {
-    "taggable" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "route53resolver:UpdateFirewallConfig", "route53resolver:GetFirewallConfig", "ec2:DescribeVpcs" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "route53resolver:GetFirewallConfig", "ec2:DescribeVpcs" ]
+    "FirewallFailOpen": {
+      "enum": [
+        "ENABLED",
+        "DISABLED",
+        "USE_LOCAL_RESOURCE_SETTING"
+      ],
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "route53resolver:UpdateFirewallConfig", "route53resolver:GetFirewallConfig", "ec2:DescribeVpcs" ]
+    "Id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "route53resolver:UpdateFirewallConfig", "route53resolver:GetFirewallConfig", "ec2:DescribeVpcs" ]
+    "OwnerId": {
+      "maxLength": 32,
+      "minLength": 12,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "route53resolver:ListFirewallConfigs", "ec2:DescribeVpcs" ]
+    "ResourceId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/Id",
+    "/properties/OwnerId"
+  ],
+  "required": [
+    "ResourceId",
+    "FirewallFailOpen"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::Route53Resolver::FirewallConfig"
 }

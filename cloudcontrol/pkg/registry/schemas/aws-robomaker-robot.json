@@ -1,77 +1,100 @@
 {
-  "typeName" : "AWS::RoboMaker::Robot",
-  "description" : "AWS::RoboMaker::Robot resource creates an AWS RoboMaker Robot.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-robomaker.git",
-  "additionalProperties" : false,
-  "definitions" : {
-    "Arn" : {
-      "type" : "string",
-      "pattern" : "arn:[\\w+=/,.@-]+:[\\w+=/,.@-]+:[\\w+=/,.@-]*:[0-9]*:[\\w+=,.@-]+(/[\\w+=,.@-]+)*"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/GreengrassGroupId",
+    "/properties/Name",
+    "/properties/Architecture",
+    "/properties/Fleet"
+  ],
+  "definitions": {
+    "Arn": {
+      "pattern": "arn:[\\w+=/,.@-]+:[\\w+=/,.@-]+:[\\w+=/,.@-]*:[0-9]*:[\\w+=,.@-]+(/[\\w+=,.@-]+)*",
+      "type": "string"
     },
-    "Tags" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "patternProperties" : {
-        "^[a-zA-Z0-9-]{1,128}$" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 256
+    "Tags": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-zA-Z0-9-]{1,128}$": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
-      }
+      },
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "$ref" : "#/definitions/Arn"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "robomaker:CreateRobot",
+        "robomaker:RegisterRobot"
+      ]
     },
-    "Fleet" : {
-      "description" : "The Amazon Resource Name (ARN) of the fleet.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1224
+    "delete": {
+      "permissions": [
+        "robomaker:DescribeRobot",
+        "robomaker:DeleteRobot",
+        "robomaker:DeregisterRobot"
+      ]
     },
-    "Architecture" : {
-      "description" : "The target architecture of the robot.",
-      "type" : "string",
-      "enum" : [ "X86_64", "ARM64", "ARMHF" ]
+    "list": {
+      "permissions": [
+        "robomaker:ListRobots"
+      ]
     },
-    "GreengrassGroupId" : {
-      "description" : "The Greengrass group id.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1224
+    "read": {
+      "permissions": [
+        "robomaker:DescribeRobot"
+      ]
     },
-    "Tags" : {
-      "$ref" : "#/definitions/Tags"
-    },
-    "Name" : {
-      "description" : "The name for the robot.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+    "update": {
+      "permissions": [
+        "robomaker:TagResource",
+        "robomaker:UntagResource"
+      ]
     }
   },
-  "required" : [ "GreengrassGroupId", "Architecture" ],
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "createOnlyProperties" : [ "/properties/GreengrassGroupId", "/properties/Name", "/properties/Architecture", "/properties/Fleet" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "robomaker:CreateRobot", "robomaker:RegisterRobot" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Architecture": {
+      "enum": [
+        "X86_64",
+        "ARM64",
+        "ARMHF"
+      ],
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "robomaker:DescribeRobot" ]
+    "Arn": {
+      "$ref": "#/definitions/Arn"
     },
-    "delete" : {
-      "permissions" : [ "robomaker:DescribeRobot", "robomaker:DeleteRobot", "robomaker:DeregisterRobot" ]
+    "Fleet": {
+      "maxLength": 1224,
+      "minLength": 1,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "robomaker:ListRobots" ]
+    "GreengrassGroupId": {
+      "maxLength": 1224,
+      "minLength": 1,
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "robomaker:TagResource", "robomaker:UntagResource" ]
+    "Name": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Tags": {
+      "$ref": "#/definitions/Tags"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "required": [
+    "GreengrassGroupId",
+    "Architecture"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-robomaker.git",
+  "typeName": "AWS::RoboMaker::Robot"
 }

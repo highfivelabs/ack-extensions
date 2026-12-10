@@ -48,35 +48,21 @@ spec:
           spec:
             properties:
               description:
-                description: A user-defined, long-form description text for the machine
-                  learning transform.
                 type: string
               glueVersion:
-                description: The version of AWS Glue this machine learning transform
-                  is compatible with.
                 type: string
               inputRecordTables:
-                description: A list of AWS Glue table definitions used by the transform.
                 properties:
                   glueTables:
-                    description: The database and table in the AWS Glue Data Catalog
-                      that is used for input or output data.
                     items:
-                      description: The database and table in the AWS Glue Data Catalog
-                        that is used for input or output data.
                       properties:
                         catalogId:
-                          description: A unique identifier for the AWS Glue Data Catalog.
                           type: string
                         connectionName:
-                          description: The name of the connection to the AWS Glue
-                            Data Catalog.
                           type: string
                         databaseName:
-                          description: A database name in the AWS Glue Data Catalog.
                           type: string
                         tableName:
-                          description: A table name in the AWS Glue Data Catalog.
                           type: string
                       required:
                       - databaseName
@@ -89,50 +75,33 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               maxCapacity:
-                description: The number of AWS Glue DPUs allocated to task runs for
-                  this transform.
                 type: number
               maxRetries:
-                description: The maximum number of times to retry after an MLTaskRun
-                  fails.
                 type: integer
               name:
-                description: A user-defined name for the machine learning transform.
                 type: string
               numberOfWorkers:
-                description: The number of workers of a defined workerType that are
-                  allocated when a task runs.
                 type: integer
               role:
-                description: The name or ARN of the IAM role with the required permissions.
                 type: string
               tags:
                 additionalProperties:
                   type: string
-                description: The tags to use with this machine learning transform.
                 type: object
               timeout:
-                description: The timeout in minutes of the machine learning transform.
                 type: integer
               transformEncryption:
-                description: The encryption-at-rest settings of the transform that
-                  apply to accessing user data.
                 properties:
                   mlUserDataEncryption:
-                    description: The encryption-at-rest settings of the transform
-                      that apply to accessing user data.
                     properties:
                       kmsKeyId:
-                        description: The ID for the customer-provided KMS key.
                         type: string
                       mlUserDataEncryptionMode:
-                        description: The encryption mode applied to user data.
                         type: string
                     required:
                     - mlUserDataEncryptionMode
                     type: object
                   taskRunSecurityConfigurationName:
-                    description: The name of the security configuration.
                     type: string
                 type: object
                 x-kubernetes-validations:
@@ -140,27 +109,16 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               transformParameters:
-                description: The algorithm-specific parameters that are associated
-                  with the machine learning transform.
                 properties:
                   findMatchesParameters:
-                    description: The parameters to configure the find matches transform.
                     properties:
                       accuracyCostTradeoff:
-                        description: The value for accuracy and cost tradeoff. A value
-                          of 0.5 means balance.
                         type: number
                       enforceProvidedLabels:
-                        description: If true, forces the output to match the provided
-                          labels.
                         type: boolean
                       precisionRecallTradeoff:
-                        description: The value for precision and recall tradeoff.
-                          A value of 0.5 means no preference.
                         type: number
                       primaryKeyColumnName:
-                        description: The name of a column that uniquely identifies
-                          rows in the source table.
                         type: string
                         x-kubernetes-validations:
                         - message: 'transformParameters.findMatchesParameters.primaryKeyColumnName
@@ -176,14 +134,11 @@ spec:
                         be added or removed after the resource is made'
                       rule: has(self.primaryKeyColumnName) == has(oldSelf.primaryKeyColumnName)
                   transformType:
-                    description: The type of machine learning transform.
                     type: string
                 required:
                 - transformType
                 type: object
               workerType:
-                description: The type of predefined worker that is allocated when
-                  a task runs.
                 type: string
             required:
             - inputRecordTables
@@ -265,7 +220,6 @@ spec:
                   type: object
                 type: array
               transformId:
-                description: The unique identifier for the transform.
                 type: string
             type: object
         required:

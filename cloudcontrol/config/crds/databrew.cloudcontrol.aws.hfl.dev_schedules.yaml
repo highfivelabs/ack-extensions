@@ -48,19 +48,16 @@ spec:
           spec:
             properties:
               cronExpression:
-                description: Schedule cron
                 maxLength: 512
                 minLength: 1
                 type: string
               jobNames:
                 items:
-                  description: Job name
                   maxLength: 255
                   minLength: 1
                   type: string
                 type: array
               name:
-                description: Schedule Name
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -70,7 +67,6 @@ spec:
                   rule: self == oldSelf
               tags:
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
                       maxLength: 128

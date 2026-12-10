@@ -48,22 +48,16 @@ spec:
           spec:
             properties:
               as2Id:
-                description: AS2 identifier agreed with a trading partner.
                 maxLength: 128
                 minLength: 1
                 type: string
               certificateIds:
-                description: List of the certificate IDs associated with this profile
-                  to be used for encryption and signing of AS2 messages.
                 items:
-                  description: A unique identifier for the certificate.
                   maxLength: 22
                   minLength: 22
                   type: string
                 type: array
               profileType:
-                description: Enum specifying whether the profile is local or associated
-                  with a trading partner.
                 enum:
                 - LOCAL
                 - PARTNER
@@ -73,18 +67,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: Creates a key-value pair for a specific resource.
                   properties:
                     key:
-                      description: The name assigned to the tag that you create.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Contains one or more values that you assigned to
-                        the key name you create.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -119,8 +108,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Specifies the unique Amazon Resource Name (ARN) for the
-                  profile.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -174,7 +161,6 @@ spec:
                   type: object
                 type: array
               profileId:
-                description: A unique identifier for the profile
                 type: string
             type: object
         required:

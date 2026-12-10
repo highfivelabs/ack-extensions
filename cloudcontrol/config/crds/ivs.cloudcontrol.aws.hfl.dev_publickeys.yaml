@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               name:
-                description: Name of the public key to be imported. The value does
-                  not need to be unique.
                 maxLength: 128
                 minLength: 0
                 type: string
@@ -58,16 +56,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               publicKeyMaterial:
-                description: The public portion of a customer-generated key pair.
-                  This field is required to create the AWS::IVS::PublicKey resource.
                 type: string
                 x-kubernetes-validations:
                 - message: 'publicKeyMaterial is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A list of key-value pairs that contain metadata for the
-                  asset model.
                 items:
                   properties:
                     key:
@@ -109,7 +103,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Key-pair identifier.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -163,7 +156,6 @@ spec:
                   type: object
                 type: array
               fingerprint:
-                description: Key-pair identifier.
                 type: string
             type: object
         required:

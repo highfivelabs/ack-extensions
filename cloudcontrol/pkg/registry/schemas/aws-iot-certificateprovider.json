@@ -1,98 +1,134 @@
 {
-  "typeName" : "AWS::IoT::CertificateProvider",
-  "description" : "Use the AWS::IoT::CertificateProvider resource to declare an AWS IoT Certificate Provider.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 127
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/CertificateProviderName"
+  ],
+  "definitions": {
+    "CertificateProviderOperation": {
+      "enum": [
+        "CreateCertificateFromCsr"
+      ],
+      "type": "string"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 127,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 255
+        "Value": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
-    },
-    "CertificateProviderOperation" : {
-      "type" : "string",
-      "enum" : [ "CreateCertificateFromCsr" ]
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "CertificateProviderName" : {
-      "type" : "string",
-      "pattern" : "[\\w=,@-]+",
-      "minLength" : 1,
-      "maxLength" : 128
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iot:CreateCertificateProvider",
+        "iot:DescribeCertificateProvider",
+        "iot:TagResource",
+        "iot:ListTagsForResource",
+        "kms:Decrypt"
+      ]
     },
-    "LambdaFunctionArn" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 170
+    "delete": {
+      "permissions": [
+        "iot:DeleteCertificateProvider",
+        "iot:DescribeCertificateProvider",
+        "kms:Decrypt"
+      ]
     },
-    "AccountDefaultForOperations" : {
-      "type" : "array",
-      "minItems" : 1,
-      "maxItems" : 1,
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/CertificateProviderOperation"
-      }
+    "list": {
+      "permissions": [
+        "iot:ListCertificateProviders"
+      ]
     },
-    "Tags" : {
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "type" : "array",
-      "maxItems" : 50,
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "read": {
+      "permissions": [
+        "iot:DescribeCertificateProvider",
+        "iot:ListTagsForResource",
+        "kms:Decrypt"
+      ]
     },
-    "Arn" : {
-      "type" : "string"
+    "update": {
+      "permissions": [
+        "iot:UpdateCertificateProvider",
+        "iot:DescribeCertificateProvider",
+        "iot:TagResource",
+        "iot:UntagResource",
+        "iot:ListTagsForResource",
+        "kms:Decrypt"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iot:ListTagsForResource", "iot:TagResource", "iot:UntagResource" ]
-  },
-  "replacementStrategy" : "delete_then_create",
-  "additionalProperties" : false,
-  "required" : [ "LambdaFunctionArn", "AccountDefaultForOperations" ],
-  "readOnlyProperties" : [ "/properties/Arn" ],
-  "createOnlyProperties" : [ "/properties/CertificateProviderName" ],
-  "primaryIdentifier" : [ "/properties/CertificateProviderName" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iot:CreateCertificateProvider", "iot:DescribeCertificateProvider", "iot:TagResource", "iot:ListTagsForResource", "kms:Decrypt" ]
+  "primaryIdentifier": [
+    "/properties/CertificateProviderName"
+  ],
+  "properties": {
+    "AccountDefaultForOperations": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/CertificateProviderOperation"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
     },
-    "read" : {
-      "permissions" : [ "iot:DescribeCertificateProvider", "iot:ListTagsForResource", "kms:Decrypt" ]
+    "Arn": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "iot:UpdateCertificateProvider", "iot:DescribeCertificateProvider", "iot:TagResource", "iot:UntagResource", "iot:ListTagsForResource", "kms:Decrypt" ]
+    "CertificateProviderName": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "[\\w=,@-]+",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "iot:DeleteCertificateProvider", "iot:DescribeCertificateProvider", "kms:Decrypt" ]
+    "LambdaFunctionArn": {
+      "maxLength": 170,
+      "minLength": 1,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "iot:ListCertificateProviders" ]
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "LambdaFunctionArn",
+    "AccountDefaultForOperations"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "iot:ListTagsForResource",
+      "iot:TagResource",
+      "iot:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::IoT::CertificateProvider"
 }

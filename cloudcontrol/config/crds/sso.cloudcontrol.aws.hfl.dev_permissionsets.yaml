@@ -63,14 +63,12 @@ spec:
                 maxItems: 25
                 type: array
               description:
-                description: The permission set description.
                 maxLength: 700
                 minLength: 1
                 type: string
               inlinePolicy:
                 x-kubernetes-preserve-unknown-fields: true
               instanceArn:
-                description: The sso instance arn that the permission set is owned.
                 maxLength: 1224
                 minLength: 10
                 type: string
@@ -80,14 +78,12 @@ spec:
                   rule: self == oldSelf
               managedPolicies:
                 items:
-                  description: The managed policy to attach.
                   maxLength: 2048
                   minLength: 20
                   type: string
                 maxItems: 25
                 type: array
               name:
-                description: The name you want to assign to this permission set.
                 maxLength: 32
                 minLength: 1
                 type: string
@@ -111,27 +107,20 @@ spec:
                     - name
                     type: object
                   managedPolicyArn:
-                    description: The managed policy to attach.
                     maxLength: 2048
                     minLength: 20
                     type: string
                 type: object
               relayStateType:
-                description: The relay state URL that redirect links to any service
-                  in the AWS Management Console.
                 maxLength: 240
                 minLength: 1
                 type: string
               sessionDuration:
-                description: The length of time that a user can be signed in to an
-                  AWS account.
                 maxLength: 100
                 minLength: 1
                 type: string
               tags:
                 items:
-                  description: The metadata that you apply to the permission set to
-                    help you categorize and organize them.
                   properties:
                     key:
                       maxLength: 128
@@ -226,7 +215,6 @@ spec:
                   type: object
                 type: array
               permissionSetArn:
-                description: The permission set that the policy will be attached to
                 type: string
             type: object
         required:

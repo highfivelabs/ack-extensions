@@ -47,7 +47,6 @@ spec:
           spec:
             properties:
               allocationId:
-                description: The allocation ID. This is required.
                 type: string
                 x-kubernetes-validations:
                 - message: 'allocationId is create-only (CloudFormation createOnlyProperties):
@@ -80,9 +79,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               instanceId:
-                description: The ID of the instance. The instance must have exactly
-                  one attached network interface. You can specify either the instance
-                  ID or the network interface ID, but not both.
                 type: string
                 x-kubernetes-validations:
                 - message: 'instanceId is create-only (CloudFormation createOnlyProperties):
@@ -109,9 +105,6 @@ spec:
                     change after the resource is made'
                   rule: self == oldSelf
               networkInterfaceId:
-                description: |-
-                  The ID of the network interface. If the instance has more than one network interface, you must specify a network interface ID.
-                   You can specify either the instance ID or the network interface ID, but not both.
                 type: string
                 x-kubernetes-validations:
                 - message: 'networkInterfaceId is create-only (CloudFormation createOnlyProperties):
@@ -138,10 +131,6 @@ spec:
                     is: it cannot change after the resource is made'
                   rule: self == oldSelf
               privateIpAddress:
-                description: The primary or secondary private IP address to associate
-                  with the Elastic IP address. If no private IP address is specified,
-                  the Elastic IP address is associated with the primary private IP
-                  address.
                 type: string
                 x-kubernetes-validations:
                 - message: 'privateIpAddress is create-only (CloudFormation createOnlyProperties):

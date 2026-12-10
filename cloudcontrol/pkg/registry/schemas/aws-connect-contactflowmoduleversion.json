@@ -1,74 +1,92 @@
 {
-  "typeName" : "AWS::Connect::ContactFlowModuleVersion",
-  "description" : "Resource Type definition for ContactFlowModuleVersion",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-connect",
-  "definitions" : { },
-  "properties" : {
-    "ContactFlowModuleVersionARN" : {
-      "description" : "The identifier of the contact flow module version (ARN).",
-      "type" : "string",
-      "pattern" : "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]+:[0-9]{12}:instance/[-a-zA-Z0-9]+/flow-module/[-a-zA-Z0-9]+:[0-9]+$",
-      "minLength" : 1,
-      "maxLength" : 500
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ContactFlowModuleId",
+    "/properties/Description"
+  ],
+  "definitions": {},
+  "handlers": {
+    "create": {
+      "permissions": [
+        "connect:CreateContactFlowModuleVersion",
+        "connect:DescribeContactFlowModule"
+      ]
     },
-    "ContactFlowModuleId" : {
-      "description" : "The identifier of the contact flow module (ARN) this version is tied to.",
-      "type" : "string",
-      "pattern" : "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]+:[0-9]{12}:instance/[-a-zA-Z0-9]+/flow-module/[-a-zA-Z0-9]+$",
-      "minLength" : 1,
-      "maxLength" : 500
+    "delete": {
+      "permissions": [
+        "connect:DeleteContactFlowModuleVersion"
+      ]
     },
-    "Version" : {
-      "description" : "The version number of this revision",
-      "type" : "integer"
-    },
-    "Description" : {
-      "description" : "The description of the version.",
-      "type" : "string",
-      "maxLength" : 500
-    },
-    "FlowModuleContentSha256" : {
-      "description" : "Indicates the checksum value of the latest published flow module content",
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9]{64}$",
-      "minLength" : 1,
-      "maxLength" : 64
-    }
-  },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  },
-  "required" : [ "ContactFlowModuleId" ],
-  "primaryIdentifier" : [ "/properties/ContactFlowModuleVersionARN" ],
-  "readOnlyProperties" : [ "/properties/ContactFlowModuleVersionARN", "/properties/Version", "/properties/FlowModuleContentSha256" ],
-  "createOnlyProperties" : [ "/properties/ContactFlowModuleId", "/properties/Description" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "connect:CreateContactFlowModuleVersion", "connect:DescribeContactFlowModule" ]
-    },
-    "read" : {
-      "permissions" : [ "connect:DescribeContactFlowModule" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "ContactFlowModuleId" : {
-            "$ref" : "resource-schema.json#/properties/ContactFlowModuleId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ContactFlowModuleId": {
+            "$ref": "resource-schema.json#/properties/ContactFlowModuleId"
           }
         },
-        "required" : [ "ContactFlowModuleId" ]
+        "required": [
+          "ContactFlowModuleId"
+        ]
       },
-      "permissions" : [ "connect:ListContactFlowModuleVersions" ]
+      "permissions": [
+        "connect:ListContactFlowModuleVersions"
+      ]
     },
-    "update" : {
-      "permissions" : [ "connect:DescribeContactFlowModule" ]
+    "read": {
+      "permissions": [
+        "connect:DescribeContactFlowModule"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "connect:DeleteContactFlowModuleVersion" ]
+    "update": {
+      "permissions": [
+        "connect:DescribeContactFlowModule"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/ContactFlowModuleVersionARN"
+  ],
+  "properties": {
+    "ContactFlowModuleId": {
+      "maxLength": 500,
+      "minLength": 1,
+      "pattern": "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]+:[0-9]{12}:instance/[-a-zA-Z0-9]+/flow-module/[-a-zA-Z0-9]+$",
+      "type": "string"
+    },
+    "ContactFlowModuleVersionARN": {
+      "maxLength": 500,
+      "minLength": 1,
+      "pattern": "^arn:aws[-a-z0-9]*:connect:[-a-z0-9]+:[0-9]{12}:instance/[-a-zA-Z0-9]+/flow-module/[-a-zA-Z0-9]+:[0-9]+$",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 500,
+      "type": "string"
+    },
+    "FlowModuleContentSha256": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9]{64}$",
+      "type": "string"
+    },
+    "Version": {
+      "type": "integer"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/ContactFlowModuleVersionARN",
+    "/properties/Version",
+    "/properties/FlowModuleContentSha256"
+  ],
+  "required": [
+    "ContactFlowModuleId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-connect",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::Connect::ContactFlowModuleVersion"
 }

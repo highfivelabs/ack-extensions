@@ -51,7 +51,6 @@ spec:
               options:
                 properties:
                   protocol:
-                    description: The tunnel protocol.
                     type: string
                 type: object
                 x-kubernetes-validations:
@@ -59,23 +58,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags for the attachment.
                 items:
                   properties:
                     key:
-                      description: 'The key of the tag. Constraints: Tag keys are
-                        case-sensitive and accept a maximum of 127 Unicode characters.
-                        May not begin with aws:.'
                       type: string
                     value:
-                      description: 'The value of the tag. Constraints: Tag values
-                        are case-sensitive and accept a maximum of 255 Unicode characters.'
                       type: string
                   type: object
                 type: array
               transportTransitGatewayAttachmentId:
-                description: The ID of the attachment from which the Connect attachment
-                  was created.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transportTransitGatewayAttachmentId is create-only (CloudFormation
@@ -162,16 +153,12 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The creation time.
                 type: string
               state:
-                description: The state of the attachment.
                 type: string
               transitGatewayAttachmentId:
-                description: The ID of the Connect attachment.
                 type: string
               transitGatewayId:
-                description: The ID of the transit gateway.
                 type: string
             type: object
         required:

@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               instanceId:
-                description: The Amazon Web Services Supply Chain instance identifier.
                 maxLength: 36
                 minLength: 36
                 type: string
@@ -58,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the DataIntegrationFlow.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -67,46 +65,30 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sources:
-                description: The source configurations for the DataIntegrationFlow.
                 items:
-                  description: The DataIntegrationFlow source parameters.
                   properties:
                     datasetSource:
-                      description: The dataset source configuration parameters.
                       properties:
                         datasetIdentifier:
-                          description: The ARN of the dataset.
                           maxLength: 1011
                           minLength: 1
                           type: string
                         options:
-                          description: The dataset options.
                           properties:
                             dedupeRecords:
-                              description: The option to perform deduplication on
-                                data records sharing same primary key values.
                               type: boolean
                             dedupeStrategy:
-                              description: The deduplication strategy.
                               properties:
                                 fieldPriority:
-                                  description: The field priority deduplication strategy
-                                    configuration.
                                   properties:
                                     fields:
-                                      description: The list of field names and their
-                                        sort order for deduplication.
                                       items:
-                                        description: A deduplication field.
                                         properties:
                                           name:
-                                            description: The name of the deduplication
-                                              field.
                                             maxLength: 100
                                             minLength: 1
                                             type: string
                                           sortOrder:
-                                            description: The sort order.
                                             enum:
                                             - ASC
                                             - DESC
@@ -122,7 +104,6 @@ spec:
                                   - fields
                                   type: object
                                 type:
-                                  description: The deduplication strategy type.
                                   enum:
                                   - FIELD_PRIORITY
                                   type: string
@@ -130,7 +111,6 @@ spec:
                               - type
                               type: object
                             loadType:
-                              description: The load type.
                               enum:
                               - INCREMENTAL
                               - REPLACE
@@ -140,18 +120,14 @@ spec:
                       - datasetIdentifier
                       type: object
                     s3Source:
-                      description: The S3 source configuration parameters.
                       properties:
                         bucketName:
-                          description: The S3 bucket name.
                           maxLength: 63
                           minLength: 3
                           type: string
                         options:
-                          description: The Amazon S3 options.
                           properties:
                             fileType:
-                              description: The file type.
                               enum:
                               - CSV
                               - PARQUET
@@ -159,7 +135,6 @@ spec:
                               type: string
                           type: object
                         prefix:
-                          description: The S3 prefix.
                           maxLength: 700
                           minLength: 0
                           type: string
@@ -168,13 +143,10 @@ spec:
                       - prefix
                       type: object
                     sourceName:
-                      description: The source name that can be used as table alias
-                        in SQL transformation query.
                       maxLength: 256
                       minLength: 1
                       type: string
                     sourceType:
-                      description: The source type.
                       enum:
                       - S3
                       - DATASET
@@ -187,17 +159,13 @@ spec:
                 minItems: 1
                 type: array
               tags:
-                description: The tags for the DataIntegrationFlow.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -208,44 +176,29 @@ spec:
                 maxItems: 200
                 type: array
               target:
-                description: The DataIntegrationFlow target parameters.
                 properties:
                   datasetTarget:
-                    description: The dataset target configuration parameters.
                     properties:
                       datasetIdentifier:
-                        description: The dataset ARN.
                         maxLength: 1011
                         minLength: 1
                         type: string
                       options:
-                        description: The dataset options.
                         properties:
                           dedupeRecords:
-                            description: The option to perform deduplication on data
-                              records sharing same primary key values.
                             type: boolean
                           dedupeStrategy:
-                            description: The deduplication strategy.
                             properties:
                               fieldPriority:
-                                description: The field priority deduplication strategy
-                                  configuration.
                                 properties:
                                   fields:
-                                    description: The list of field names and their
-                                      sort order for deduplication.
                                     items:
-                                      description: A deduplication field.
                                       properties:
                                         name:
-                                          description: The name of the deduplication
-                                            field.
                                           maxLength: 100
                                           minLength: 1
                                           type: string
                                         sortOrder:
-                                          description: The sort order.
                                           enum:
                                           - ASC
                                           - DESC
@@ -261,7 +214,6 @@ spec:
                                 - fields
                                 type: object
                               type:
-                                description: The deduplication strategy type.
                                 enum:
                                 - FIELD_PRIORITY
                                 type: string
@@ -269,7 +221,6 @@ spec:
                             - type
                             type: object
                           loadType:
-                            description: The load type.
                             enum:
                             - INCREMENTAL
                             - REPLACE
@@ -279,7 +230,6 @@ spec:
                     - datasetIdentifier
                     type: object
                   targetType:
-                    description: The target type.
                     enum:
                     - DATASET
                     type: string
@@ -287,13 +237,10 @@ spec:
                 - targetType
                 type: object
               transformation:
-                description: The DataIntegrationFlow transformation parameters.
                 properties:
                   sqlTransformation:
-                    description: The SQL transformation configuration parameters.
                     properties:
                       query:
-                        description: The transformation SQL query body based on SparkSQL.
                         maxLength: 65535
                         minLength: 1
                         type: string
@@ -301,7 +248,6 @@ spec:
                     - query
                     type: object
                   transformationType:
-                    description: The transformation type.
                     enum:
                     - SQL
                     - NONE
@@ -340,7 +286,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the DataIntegrationFlow.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -394,10 +339,8 @@ spec:
                   type: object
                 type: array
               createdTime:
-                description: The creation time of the DataIntegrationFlow.
                 type: string
               lastModifiedTime:
-                description: The last modified time of the DataIntegrationFlow.
                 type: string
             type: object
         required:

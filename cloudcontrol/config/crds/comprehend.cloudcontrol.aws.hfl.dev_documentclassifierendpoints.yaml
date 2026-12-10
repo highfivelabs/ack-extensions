@@ -49,14 +49,9 @@ spec:
           spec:
             properties:
               desiredInferenceUnits:
-                description: The desired number of inference units to be used by the
-                  model. Each inference unit represents throughput of 100 characters
-                  per second.
                 minimum: 1
                 type: integer
               endpointName:
-                description: The name of the endpoint. The name must be unique within
-                  the AWS Region and account.
                 maxLength: 40
                 minLength: 1
                 type: string
@@ -65,23 +60,16 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               modelArn:
-                description: The Amazon Resource Name (ARN) of the document classifier
-                  model to which the endpoint is attached.
                 maxLength: 256
                 type: string
               tags:
-                description: Tags associated with the endpoint being created.
                 items:
                   properties:
                     key:
-                      description: The initial part of a key-value pair that forms
-                        a tag associated with a given resource.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The second part of a key-value pair that forms
-                        a tag associated with a given resource.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -116,8 +104,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the document classifier
-                  endpoint.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -171,14 +157,10 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The creation date and time of the endpoint.
                 type: string
               currentInferenceUnits:
-                description: The number of inference units currently used by the model
-                  using this endpoint.
                 type: integer
               lastModifiedTime:
-                description: The date and time that the endpoint was last modified.
                 type: string
             type: object
         required:

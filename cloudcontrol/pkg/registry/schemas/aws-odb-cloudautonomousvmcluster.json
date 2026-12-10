@@ -1,340 +1,399 @@
 {
-  "typeName" : "AWS::ODB::CloudAutonomousVmCluster",
-  "description" : "The AWS::ODB::CloudAutonomousVmCluster resource creates a Cloud Autonomous VM Cluster",
-  "definitions" : {
-    "MaintenanceWindow" : {
-      "description" : "The scheduling details for the maintenance window. Patching and system updates take place during the maintenance window.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "DaysOfWeek" : {
-          "type" : "array",
-          "description" : "The days of the week when maintenance can be performed.",
-          "uniqueItems" : false,
-          "items" : {
-            "type" : "string",
-            "enum" : [ "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY" ]
-          }
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/OdbNetworkId",
+    "/properties/CloudExadataInfrastructureId",
+    "/properties/DbServers",
+    "/properties/IsMtlsEnabledVmCluster",
+    "/properties/MemoryPerOracleComputeUnitInGBs",
+    "/properties/ScanListenerPortNonTls",
+    "/properties/ScanListenerPortTls",
+    "/properties/TimeZone",
+    "/properties/AutonomousDataStorageSizeInTBs",
+    "/properties/DisplayName",
+    "/properties/CpuCoreCountPerNode",
+    "/properties/Description",
+    "/properties/LicenseModel",
+    "/properties/MaintenanceWindow",
+    "/properties/TotalContainerDatabases"
+  ],
+  "definitions": {
+    "IamRole": {
+      "additionalProperties": false,
+      "properties": {
+        "AwsIntegration": {
+          "type": "string"
         },
-        "HoursOfDay" : {
-          "type" : "array",
-          "description" : "The hours of the day when maintenance can be performed.",
-          "uniqueItems" : false,
-          "items" : {
-            "type" : "integer"
-          }
+        "IamRoleArn": {
+          "type": "string"
         },
-        "LeadTimeInWeeks" : {
-          "type" : "integer",
-          "description" : "The lead time in weeks before the maintenance window.",
-          "minLength" : 1,
-          "maxLength" : 4
-        },
-        "Months" : {
-          "type" : "array",
-          "description" : "The months when maintenance can be performed.",
-          "uniqueItems" : false,
-          "items" : {
-            "type" : "string",
-            "enum" : [ "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER" ]
-          }
-        },
-        "Preference" : {
-          "type" : "string",
-          "description" : "The preference for the maintenance window scheduling.",
-          "enum" : [ "NO_PREFERENCE", "CUSTOM_PREFERENCE" ]
-        },
-        "WeeksOfMonth" : {
-          "type" : "array",
-          "description" : "The weeks of the month when maintenance can be performed.",
-          "uniqueItems" : false,
-          "items" : {
-            "type" : "integer"
-          }
-        }
-      }
-    },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and \".",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Status": {
+          "type": "string"
         }
       },
-      "required" : [ "Key" ]
+      "type": "object"
     },
-    "IamRole" : {
-      "description" : "An AWS Identity and Access Management (IAM) service role associated with the Autonomous VM cluster.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "AwsIntegration" : {
-          "description" : "The AWS integration configuration settings for the AWS Identity and Access Management (IAM) service role.",
-          "type" : "string"
+    "MaintenanceWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "DaysOfWeek": {
+          "items": {
+            "enum": [
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY",
+              "SATURDAY",
+              "SUNDAY"
+            ],
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
         },
-        "IamRoleArn" : {
-          "description" : "The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) service role.",
-          "type" : "string"
+        "HoursOfDay": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array",
+          "uniqueItems": false
         },
-        "Status" : {
-          "description" : "The current status of the AWS Identity and Access Management (IAM) service role.",
-          "type" : "string"
+        "LeadTimeInWeeks": {
+          "maxLength": 4,
+          "minLength": 1,
+          "type": "integer"
+        },
+        "Months": {
+          "items": {
+            "enum": [
+              "JANUARY",
+              "FEBRUARY",
+              "MARCH",
+              "APRIL",
+              "MAY",
+              "JUNE",
+              "JULY",
+              "AUGUST",
+              "SEPTEMBER",
+              "OCTOBER",
+              "NOVEMBER",
+              "DECEMBER"
+            ],
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "Preference": {
+          "enum": [
+            "NO_PREFERENCE",
+            "CUSTOM_PREFERENCE"
+          ],
+          "type": "string"
+        },
+        "WeeksOfMonth": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array",
+          "uniqueItems": false
         }
-      }
+      },
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "CloudAutonomousVmClusterId" : {
-      "type" : "string",
-      "description" : "The unique identifier of the Autonomous VM cluster."
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ec2:DescribeAvailabilityZones",
+        "iam:CreateServiceLinkedRole",
+        "iam:PassRole",
+        "odb:CreateCloudAutonomousVmCluster",
+        "odb:GetCloudAutonomousVmCluster",
+        "odb:ListCloudAutonomousVmClusters",
+        "odb:ListTagsForResource",
+        "odb:TagResource",
+        "odb:AssociateIamRoleToResource",
+        "sts:GetCallerIdentity"
+      ],
+      "timeoutInMinutes": 2160
     },
-    "CloudAutonomousVmClusterArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) for the Autonomous VM cluster."
+    "delete": {
+      "permissions": [
+        "odb:DeleteCloudAutonomousVmCluster",
+        "odb:GetCloudAutonomousVmCluster",
+        "odb:ListCloudAutonomousVmClusters",
+        "odb:ListTagsForResource",
+        "sts:GetCallerIdentity"
+      ],
+      "timeoutInMinutes": 2160
     },
-    "OdbNetworkId" : {
-      "type" : "string",
-      "description" : "The unique identifier of the ODB network associated with this Autonomous VM cluster."
+    "list": {
+      "permissions": [
+        "odb:ListCloudAutonomousVmClusters",
+        "odb:ListTagsForResource",
+        "sts:GetCallerIdentity"
+      ]
     },
-    "OciResourceAnchorName" : {
-      "type" : "string",
-      "description" : "The name of the OCI resource anchor associated with this Autonomous VM cluster."
+    "read": {
+      "permissions": [
+        "odb:GetCloudAutonomousVmCluster",
+        "odb:ListTagsForResource",
+        "sts:GetCallerIdentity"
+      ]
     },
-    "DisplayName" : {
-      "type" : "string",
-      "description" : "The display name of the Autonomous VM cluster.",
-      "pattern" : "^[a-zA-Z_](?!.*--)[a-zA-Z0-9_-]*$",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "CloudExadataInfrastructureId" : {
-      "type" : "string",
-      "description" : "The unique identifier of the Cloud Exadata Infrastructure containing this Autonomous VM cluster."
-    },
-    "AutonomousDataStoragePercentage" : {
-      "type" : "number",
-      "description" : "The percentage of data storage currently in use for Autonomous Databases in the Autonomous VM cluster."
-    },
-    "AutonomousDataStorageSizeInTBs" : {
-      "type" : "number",
-      "description" : "The data storage size allocated for Autonomous Databases in the Autonomous VM cluster, in TB."
-    },
-    "AvailableAutonomousDataStorageSizeInTBs" : {
-      "type" : "number",
-      "description" : "The available data storage space for Autonomous Databases in the Autonomous VM cluster, in TB."
-    },
-    "AvailableContainerDatabases" : {
-      "type" : "integer",
-      "description" : "The number of Autonomous CDBs that you can create with the currently available storage."
-    },
-    "AvailableCpus" : {
-      "type" : "number",
-      "description" : "The number of CPU cores available for allocation to Autonomous Databases."
-    },
-    "ComputeModel" : {
-      "type" : "string",
-      "description" : "The compute model of the Autonomous VM cluster: ECPU or OCPU.",
-      "enum" : [ "ECPU", "OCPU" ]
-    },
-    "CpuCoreCount" : {
-      "type" : "integer",
-      "description" : "The total number of CPU cores in the Autonomous VM cluster."
-    },
-    "CpuCoreCountPerNode" : {
-      "type" : "integer",
-      "description" : "The number of CPU cores enabled per node in the Autonomous VM cluster."
-    },
-    "CpuPercentage" : {
-      "type" : "number",
-      "description" : "The percentage of total CPU cores currently in use in the Autonomous VM cluster."
-    },
-    "DataStorageSizeInGBs" : {
-      "type" : "number",
-      "description" : "The total data storage allocated to the Autonomous VM cluster, in GB."
-    },
-    "DataStorageSizeInTBs" : {
-      "type" : "number",
-      "description" : "The total data storage allocated to the Autonomous VM cluster, in TB."
-    },
-    "DbNodeStorageSizeInGBs" : {
-      "type" : "integer",
-      "description" : "The local node storage allocated to the Autonomous VM cluster, in gigabytes (GB)."
-    },
-    "DbServers" : {
-      "type" : "array",
-      "description" : "The list of database servers associated with the Autonomous VM cluster.",
-      "uniqueItems" : false,
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "Description" : {
-      "type" : "string",
-      "description" : "The user-provided description of the Autonomous VM cluster."
-    },
-    "Domain" : {
-      "type" : "string",
-      "description" : "The domain name for the Autonomous VM cluster."
-    },
-    "ExadataStorageInTBsLowestScaledValue" : {
-      "type" : "number",
-      "description" : "The minimum value to which you can scale down the Exadata storage, in TB."
-    },
-    "Hostname" : {
-      "type" : "string",
-      "description" : "The hostname for the Autonomous VM cluster."
-    },
-    "Ocid" : {
-      "type" : "string",
-      "description" : "The Oracle Cloud Identifier (OCID) of the Autonomous VM cluster."
-    },
-    "OciUrl" : {
-      "type" : "string",
-      "description" : "The URL for accessing the OCI console page for this Autonomous VM cluster."
-    },
-    "IsMtlsEnabledVmCluster" : {
-      "type" : "boolean",
-      "description" : "Indicates whether mutual TLS (mTLS) authentication is enabled for the Autonomous VM cluster."
-    },
-    "LicenseModel" : {
-      "type" : "string",
-      "description" : "The Oracle license model that applies to the Autonomous VM cluster. Valid values are LICENSE_INCLUDED or BRING_YOUR_OWN_LICENSE.",
-      "enum" : [ "BRING_YOUR_OWN_LICENSE", "LICENSE_INCLUDED" ]
-    },
-    "MaintenanceWindow" : {
-      "$ref" : "#/definitions/MaintenanceWindow",
-      "description" : "The scheduling details for the maintenance window. Patching and system updates take place during the maintenance window."
-    },
-    "MaxAcdsLowestScaledValue" : {
-      "type" : "integer",
-      "description" : "The minimum value to which you can scale down the maximum number of Autonomous CDBs."
-    },
-    "MemoryPerOracleComputeUnitInGBs" : {
-      "type" : "integer",
-      "description" : "The amount of memory allocated per Oracle Compute Unit, in GB."
-    },
-    "MemorySizeInGBs" : {
-      "type" : "integer",
-      "description" : "The total amount of memory allocated to the Autonomous VM cluster, in gigabytes (GB)."
-    },
-    "NodeCount" : {
-      "type" : "integer",
-      "description" : "The number of database server nodes in the Autonomous VM cluster."
-    },
-    "NonProvisionableAutonomousContainerDatabases" : {
-      "type" : "integer",
-      "description" : "The number of Autonomous CDBs that can't be provisioned because of resource constraints."
-    },
-    "ProvisionableAutonomousContainerDatabases" : {
-      "type" : "integer",
-      "description" : "The number of Autonomous CDBs that can be provisioned in the Autonomous VM cluster."
-    },
-    "ProvisionedAutonomousContainerDatabases" : {
-      "type" : "integer",
-      "description" : "The number of Autonomous CDBs currently provisioned in the Autonomous VM cluster."
-    },
-    "ProvisionedCpus" : {
-      "type" : "number",
-      "description" : "The number of CPU cores currently provisioned in the Autonomous VM cluster."
-    },
-    "ReclaimableCpus" : {
-      "type" : "number",
-      "description" : "The number of CPU cores that can be reclaimed from terminated or scaled-down Autonomous Databases."
-    },
-    "ReservedCpus" : {
-      "type" : "number",
-      "description" : "The number of CPU cores reserved for system operations and redundancy."
-    },
-    "ScanListenerPortNonTls" : {
-      "type" : "integer",
-      "description" : "The SCAN listener port for non-TLS (TCP) protocol. The default is 1521.",
-      "minimum" : 1024,
-      "maximum" : 8999
-    },
-    "ScanListenerPortTls" : {
-      "type" : "integer",
-      "description" : "The SCAN listener port for TLS (TCP) protocol. The default is 2484.",
-      "minimum" : 1024,
-      "maximum" : 8999
-    },
-    "Shape" : {
-      "type" : "string",
-      "description" : "The shape of the Exadata infrastructure for the Autonomous VM cluster."
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "The tags associated with the Autonomous VM cluster.",
-      "insertionOrder" : false,
-      "uniqueItems" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "TimeZone" : {
-      "type" : "string",
-      "description" : "The time zone of the Autonomous VM cluster.",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "TotalContainerDatabases" : {
-      "type" : "integer",
-      "description" : "The total number of Autonomous Container Databases that can be created with the allocated local storage."
-    },
-    "IamRoles" : {
-      "type" : "array",
-      "description" : "The AWS Identity and Access Management (IAM) service roles associated with the Autonomous VM cluster.",
-      "insertionOrder" : false,
-      "uniqueItems" : true,
-      "items" : {
-        "$ref" : "#/definitions/IamRole"
-      }
+    "update": {
+      "permissions": [
+        "iam:PassRole",
+        "odb:TagResource",
+        "odb:UntagResource",
+        "odb:GetCloudAutonomousVmCluster",
+        "odb:ListCloudAutonomousVmClusters",
+        "odb:ListTagsForResource",
+        "odb:AssociateIamRoleToResource",
+        "odb:DisassociateIamRoleFromResource",
+        "sts:GetCallerIdentity"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "createOnlyProperties" : [ "/properties/OdbNetworkId", "/properties/CloudExadataInfrastructureId", "/properties/DbServers", "/properties/IsMtlsEnabledVmCluster", "/properties/MemoryPerOracleComputeUnitInGBs", "/properties/ScanListenerPortNonTls", "/properties/ScanListenerPortTls", "/properties/TimeZone", "/properties/AutonomousDataStorageSizeInTBs", "/properties/DisplayName", "/properties/CpuCoreCountPerNode", "/properties/Description", "/properties/LicenseModel", "/properties/MaintenanceWindow", "/properties/TotalContainerDatabases" ],
-  "readOnlyProperties" : [ "/properties/CloudAutonomousVmClusterId", "/properties/CloudAutonomousVmClusterArn", "/properties/OciResourceAnchorName", "/properties/AutonomousDataStoragePercentage", "/properties/AvailableAutonomousDataStorageSizeInTBs", "/properties/AvailableContainerDatabases", "/properties/AvailableCpus", "/properties/ComputeModel", "/properties/CpuCoreCount", "/properties/CpuPercentage", "/properties/DataStorageSizeInGBs", "/properties/DataStorageSizeInTBs", "/properties/DbNodeStorageSizeInGBs", "/properties/Domain", "/properties/ExadataStorageInTBsLowestScaledValue", "/properties/Hostname", "/properties/Ocid", "/properties/OciUrl", "/properties/MaxAcdsLowestScaledValue", "/properties/MemorySizeInGBs", "/properties/NodeCount", "/properties/NonProvisionableAutonomousContainerDatabases", "/properties/ProvisionableAutonomousContainerDatabases", "/properties/ProvisionedAutonomousContainerDatabases", "/properties/ProvisionedCpus", "/properties/ReclaimableCpus", "/properties/ReservedCpus", "/properties/Shape", "/properties/IamRoles/*/Status" ],
-  "primaryIdentifier" : [ "/properties/CloudAutonomousVmClusterArn" ],
-  "propertyTransform" : {
-    "/properties/CloudExadataInfrastructureId" : "$split(CloudExadataInfrastructureId, \"cloud-exadata-infrastructure/\")[-1] $OR CloudExadataInfrastructureId",
-    "/properties/OdbNetworkId" : "$split(OdbNetworkId, \"odb-network/\")[-1] $OR OdbNetworkId"
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ec2:DescribeAvailabilityZones", "iam:CreateServiceLinkedRole", "iam:PassRole", "odb:CreateCloudAutonomousVmCluster", "odb:GetCloudAutonomousVmCluster", "odb:ListCloudAutonomousVmClusters", "odb:ListTagsForResource", "odb:TagResource", "odb:AssociateIamRoleToResource", "sts:GetCallerIdentity" ],
-      "timeoutInMinutes" : 2160
+  "primaryIdentifier": [
+    "/properties/CloudAutonomousVmClusterArn"
+  ],
+  "properties": {
+    "AutonomousDataStoragePercentage": {
+      "type": "number"
     },
-    "read" : {
-      "permissions" : [ "odb:GetCloudAutonomousVmCluster", "odb:ListTagsForResource", "sts:GetCallerIdentity" ]
+    "AutonomousDataStorageSizeInTBs": {
+      "type": "number"
     },
-    "update" : {
-      "permissions" : [ "iam:PassRole", "odb:TagResource", "odb:UntagResource", "odb:GetCloudAutonomousVmCluster", "odb:ListCloudAutonomousVmClusters", "odb:ListTagsForResource", "odb:AssociateIamRoleToResource", "odb:DisassociateIamRoleFromResource", "sts:GetCallerIdentity" ]
+    "AvailableAutonomousDataStorageSizeInTBs": {
+      "type": "number"
     },
-    "delete" : {
-      "permissions" : [ "odb:DeleteCloudAutonomousVmCluster", "odb:GetCloudAutonomousVmCluster", "odb:ListCloudAutonomousVmClusters", "odb:ListTagsForResource", "sts:GetCallerIdentity" ],
-      "timeoutInMinutes" : 2160
+    "AvailableContainerDatabases": {
+      "type": "integer"
     },
-    "list" : {
-      "permissions" : [ "odb:ListCloudAutonomousVmClusters", "odb:ListTagsForResource", "sts:GetCallerIdentity" ]
+    "AvailableCpus": {
+      "type": "number"
+    },
+    "CloudAutonomousVmClusterArn": {
+      "type": "string"
+    },
+    "CloudAutonomousVmClusterId": {
+      "type": "string"
+    },
+    "CloudExadataInfrastructureId": {
+      "type": "string"
+    },
+    "ComputeModel": {
+      "enum": [
+        "ECPU",
+        "OCPU"
+      ],
+      "type": "string"
+    },
+    "CpuCoreCount": {
+      "type": "integer"
+    },
+    "CpuCoreCountPerNode": {
+      "type": "integer"
+    },
+    "CpuPercentage": {
+      "type": "number"
+    },
+    "DataStorageSizeInGBs": {
+      "type": "number"
+    },
+    "DataStorageSizeInTBs": {
+      "type": "number"
+    },
+    "DbNodeStorageSizeInGBs": {
+      "type": "integer"
+    },
+    "DbServers": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Description": {
+      "type": "string"
+    },
+    "DisplayName": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z_](?!.*--)[a-zA-Z0-9_-]*$",
+      "type": "string"
+    },
+    "Domain": {
+      "type": "string"
+    },
+    "ExadataStorageInTBsLowestScaledValue": {
+      "type": "number"
+    },
+    "Hostname": {
+      "type": "string"
+    },
+    "IamRoles": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/IamRole"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "IsMtlsEnabledVmCluster": {
+      "type": "boolean"
+    },
+    "LicenseModel": {
+      "enum": [
+        "BRING_YOUR_OWN_LICENSE",
+        "LICENSE_INCLUDED"
+      ],
+      "type": "string"
+    },
+    "MaintenanceWindow": {
+      "$ref": "#/definitions/MaintenanceWindow"
+    },
+    "MaxAcdsLowestScaledValue": {
+      "type": "integer"
+    },
+    "MemoryPerOracleComputeUnitInGBs": {
+      "type": "integer"
+    },
+    "MemorySizeInGBs": {
+      "type": "integer"
+    },
+    "NodeCount": {
+      "type": "integer"
+    },
+    "NonProvisionableAutonomousContainerDatabases": {
+      "type": "integer"
+    },
+    "OciResourceAnchorName": {
+      "type": "string"
+    },
+    "OciUrl": {
+      "type": "string"
+    },
+    "Ocid": {
+      "type": "string"
+    },
+    "OdbNetworkId": {
+      "type": "string"
+    },
+    "ProvisionableAutonomousContainerDatabases": {
+      "type": "integer"
+    },
+    "ProvisionedAutonomousContainerDatabases": {
+      "type": "integer"
+    },
+    "ProvisionedCpus": {
+      "type": "number"
+    },
+    "ReclaimableCpus": {
+      "type": "number"
+    },
+    "ReservedCpus": {
+      "type": "number"
+    },
+    "ScanListenerPortNonTls": {
+      "maximum": 8999,
+      "minimum": 1024,
+      "type": "integer"
+    },
+    "ScanListenerPortTls": {
+      "maximum": 8999,
+      "minimum": 1024,
+      "type": "integer"
+    },
+    "Shape": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "TimeZone": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "TotalContainerDatabases": {
+      "type": "integer"
     }
   },
-  "replacementStrategy" : "delete_then_create",
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "odb:TagResource", "odb:UntagResource", "odb:ListTagsForResource" ]
-  }
+  "propertyTransform": {
+    "/properties/CloudExadataInfrastructureId": "$split(CloudExadataInfrastructureId, \"cloud-exadata-infrastructure/\")[-1] $OR CloudExadataInfrastructureId",
+    "/properties/OdbNetworkId": "$split(OdbNetworkId, \"odb-network/\")[-1] $OR OdbNetworkId"
+  },
+  "readOnlyProperties": [
+    "/properties/CloudAutonomousVmClusterId",
+    "/properties/CloudAutonomousVmClusterArn",
+    "/properties/OciResourceAnchorName",
+    "/properties/AutonomousDataStoragePercentage",
+    "/properties/AvailableAutonomousDataStorageSizeInTBs",
+    "/properties/AvailableContainerDatabases",
+    "/properties/AvailableCpus",
+    "/properties/ComputeModel",
+    "/properties/CpuCoreCount",
+    "/properties/CpuPercentage",
+    "/properties/DataStorageSizeInGBs",
+    "/properties/DataStorageSizeInTBs",
+    "/properties/DbNodeStorageSizeInGBs",
+    "/properties/Domain",
+    "/properties/ExadataStorageInTBsLowestScaledValue",
+    "/properties/Hostname",
+    "/properties/Ocid",
+    "/properties/OciUrl",
+    "/properties/MaxAcdsLowestScaledValue",
+    "/properties/MemorySizeInGBs",
+    "/properties/NodeCount",
+    "/properties/NonProvisionableAutonomousContainerDatabases",
+    "/properties/ProvisionableAutonomousContainerDatabases",
+    "/properties/ProvisionedAutonomousContainerDatabases",
+    "/properties/ProvisionedCpus",
+    "/properties/ReclaimableCpus",
+    "/properties/ReservedCpus",
+    "/properties/Shape",
+    "/properties/IamRoles/*/Status"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "odb:TagResource",
+      "odb:UntagResource",
+      "odb:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::ODB::CloudAutonomousVmCluster"
 }

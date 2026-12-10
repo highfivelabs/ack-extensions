@@ -1,137 +1,190 @@
 {
-  "typeName" : "AWS::AppStream::AppBlock",
-  "description" : "Resource Type definition for AWS::AppStream::AppBlock",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-appstream.git",
-  "definitions" : {
-    "S3Location" : {
-      "type" : "object",
-      "properties" : {
-        "S3Bucket" : {
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/DisplayName",
+    "/properties/Description",
+    "/properties/SourceS3Location",
+    "/properties/SetupScriptDetails",
+    "/properties/PackagingType",
+    "/properties/PostSetupScriptDetails"
+  ],
+  "definitions": {
+    "Arn": {
+      "type": "string"
+    },
+    "PackagingType": {
+      "type": "string"
+    },
+    "S3Location": {
+      "additionalProperties": false,
+      "properties": {
+        "S3Bucket": {
+          "type": "string"
         },
-        "S3Key" : {
-          "type" : "string"
+        "S3Key": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "S3Bucket" ]
+      "required": [
+        "S3Bucket"
+      ],
+      "type": "object"
     },
-    "ScriptDetails" : {
-      "type" : "object",
-      "properties" : {
-        "ScriptS3Location" : {
-          "$ref" : "#/definitions/S3Location"
+    "ScriptDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "ExecutableParameters": {
+          "type": "string"
         },
-        "ExecutablePath" : {
-          "type" : "string"
+        "ExecutablePath": {
+          "type": "string"
         },
-        "ExecutableParameters" : {
-          "type" : "string"
+        "ScriptS3Location": {
+          "$ref": "#/definitions/S3Location"
         },
-        "TimeoutInSeconds" : {
-          "type" : "integer"
+        "TimeoutInSeconds": {
+          "type": "integer"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "ScriptS3Location", "ExecutablePath", "TimeoutInSeconds" ]
+      "required": [
+        "ScriptS3Location",
+        "ExecutablePath",
+        "TimeoutInSeconds"
+      ],
+      "type": "object"
     },
-    "Arn" : {
-      "type" : "string"
-    },
-    "Tag" : {
-      "oneOf" : [ {
-        "type" : "object",
-        "properties" : {
-          "Key" : {
-            "type" : "string"
+    "Tag": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Key": {
+              "type": "string"
+            },
+            "Value": {
+              "type": "string"
+            }
           },
-          "Value" : {
-            "type" : "string"
-          }
+          "required": [
+            "Key",
+            "Value"
+          ],
+          "type": "object"
         },
-        "required" : [ "Key", "Value" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "properties" : {
-          "TagKey" : {
-            "type" : "string"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "TagKey": {
+              "type": "string"
+            },
+            "TagValue": {
+              "type": "string"
+            }
           },
-          "TagValue" : {
-            "type" : "string"
-          }
-        },
-        "required" : [ "TagKey", "TagValue" ],
-        "additionalProperties" : false
-      } ]
-    },
-    "PackagingType" : {
-      "type" : "string"
+          "required": [
+            "TagKey",
+            "TagValue"
+          ],
+          "type": "object"
+        }
+      ]
     }
   },
-  "properties" : {
-    "Name" : {
-      "type" : "string"
+  "deprecatedProperties": [
+    "/properties/Tags/TagKey",
+    "/properties/Tags/TagValue"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "appstream:CreateAppBlock",
+        "appstream:TagResource",
+        "s3:GetObject",
+        "s3:ListBucket",
+        "s3:GetBucketOwnershipControls"
+      ]
     },
-    "Arn" : {
-      "$ref" : "#/definitions/Arn"
+    "delete": {
+      "permissions": [
+        "appstream:DeleteAppBlock",
+        "appstream:DescribeAppBlocks"
+      ]
     },
-    "Description" : {
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "appstream:DescribeAppBlocks",
+        "appstream:ListTagsForResource"
+      ]
     },
-    "DisplayName" : {
-      "type" : "string"
-    },
-    "SourceS3Location" : {
-      "$ref" : "#/definitions/S3Location"
-    },
-    "SetupScriptDetails" : {
-      "$ref" : "#/definitions/ScriptDetails"
-    },
-    "Tags" : {
-      "type" : "array",
-      "insertionOrder" : false,
-      "uniqueItems" : true,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "CreatedTime" : {
-      "type" : "string"
-    },
-    "PackagingType" : {
-      "$ref" : "#/definitions/PackagingType"
-    },
-    "PostSetupScriptDetails" : {
-      "$ref" : "#/definitions/ScriptDetails"
+    "update": {
+      "permissions": [
+        "appstream:DescribeAppBlocks",
+        "appstream:TagResource",
+        "appstream:UntagResource"
+      ]
     }
   },
-  "required" : [ "Name", "SourceS3Location" ],
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "appstream:TagResource", "appstream:ListTagsForResource", "appstream:UntagResource" ]
-  },
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/DisplayName", "/properties/Description", "/properties/SourceS3Location", "/properties/SetupScriptDetails", "/properties/PackagingType", "/properties/PostSetupScriptDetails" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/CreatedTime" ],
-  "deprecatedProperties" : [ "/properties/Tags/TagKey", "/properties/Tags/TagValue" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "appstream:CreateAppBlock", "appstream:TagResource", "s3:GetObject", "s3:ListBucket", "s3:GetBucketOwnershipControls" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "$ref": "#/definitions/Arn"
     },
-    "read" : {
-      "permissions" : [ "appstream:DescribeAppBlocks", "appstream:ListTagsForResource" ]
+    "CreatedTime": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "appstream:DeleteAppBlock", "appstream:DescribeAppBlocks" ]
+    "Description": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "appstream:DescribeAppBlocks", "appstream:TagResource", "appstream:UntagResource" ]
+    "DisplayName": {
+      "type": "string"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "PackagingType": {
+      "$ref": "#/definitions/PackagingType"
+    },
+    "PostSetupScriptDetails": {
+      "$ref": "#/definitions/ScriptDetails"
+    },
+    "SetupScriptDetails": {
+      "$ref": "#/definitions/ScriptDetails"
+    },
+    "SourceS3Location": {
+      "$ref": "#/definitions/S3Location"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/CreatedTime"
+  ],
+  "required": [
+    "Name",
+    "SourceS3Location"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-appstream.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "appstream:TagResource",
+      "appstream:ListTagsForResource",
+      "appstream:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::AppStream::AppBlock"
 }

@@ -48,27 +48,22 @@ spec:
           spec:
             properties:
               content:
-                description: The source of the schema definition.
                 type: string
               description:
-                description: A description of the schema.
                 type: string
               registryName:
-                description: The name of the schema registry.
                 type: string
                 x-kubernetes-validations:
                 - message: 'registryName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               schemaName:
-                description: The name of the schema.
                 type: string
                 x-kubernetes-validations:
                 - message: 'schemaName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Tags associated with the resource.
                 items:
                   properties:
                     key:
@@ -81,8 +76,6 @@ spec:
                   type: object
                 type: array
               type:
-                description: The type of schema. Valid types include OpenApi3 and
-                  JSONSchemaDraft4.
                 type: string
             required:
             - content
@@ -164,16 +157,12 @@ spec:
                   type: object
                 type: array
               lastModified:
-                description: The last modified time of the schema.
                 type: string
               schemaArn:
-                description: The ARN of the schema.
                 type: string
               schemaVersion:
-                description: The version number of the schema.
                 type: string
               versionCreatedDate:
-                description: The date the schema version was created.
                 type: string
             type: object
         required:

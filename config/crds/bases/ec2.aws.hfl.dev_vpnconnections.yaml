@@ -21,7 +21,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: VPNConnection is the Schema for the VPNConnections API
         properties:
           apiVersion:
             description: |-
@@ -41,13 +40,8 @@ spec:
           metadata:
             type: object
           spec:
-            description: |-
-              VpnConnectionSpec defines the desired state of VpnConnection.
-
-              Describes a VPN connection.
             properties:
               customerGatewayID:
-                description: The ID of the customer gateway.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -70,7 +64,6 @@ spec:
                     type: object
                 type: object
               options:
-                description: The options for the VPN connection.
                 properties:
                   enableAcceleration:
                     type: boolean
@@ -94,7 +87,6 @@ spec:
                     type: string
                   tunnelOptions:
                     items:
-                      description: The tunnel options for a single VPN tunnel.
                       properties:
                         dpdTimeoutAction:
                           type: string
@@ -105,19 +97,14 @@ spec:
                           type: boolean
                         iKEVersions:
                           items:
-                            description: The IKE version that is permitted for the
-                              VPN tunnel.
                             properties:
                               value:
                                 type: string
                             type: object
                           type: array
                         logOptions:
-                          description: Options for logging VPN tunnel activity.
                           properties:
                             cloudWatchLogOptions:
-                              description: Options for sending VPN tunnel logs to
-                                CloudWatch.
                               properties:
                                 bgpLogEnabled:
                                   type: boolean
@@ -135,9 +122,6 @@ spec:
                           type: object
                         phase1DHGroupNumbers:
                           items:
-                            description: |-
-                              Specifies a Diffie-Hellman group number for the VPN tunnel for phase 1 IKE
-                              negotiations.
                             properties:
                               value:
                                 format: int64
@@ -146,8 +130,6 @@ spec:
                           type: array
                         phase1EncryptionAlgorithms:
                           items:
-                            description: Specifies the encryption algorithm for the
-                              VPN tunnel for phase 1 IKE negotiations.
                             properties:
                               value:
                                 type: string
@@ -155,8 +137,6 @@ spec:
                           type: array
                         phase1IntegrityAlgorithms:
                           items:
-                            description: Specifies the integrity algorithm for the
-                              VPN tunnel for phase 1 IKE negotiations.
                             properties:
                               value:
                                 type: string
@@ -167,9 +147,6 @@ spec:
                           type: integer
                         phase2DHGroupNumbers:
                           items:
-                            description: |-
-                              Specifies a Diffie-Hellman group number for the VPN tunnel for phase 2 IKE
-                              negotiations.
                             properties:
                               value:
                                 format: int64
@@ -178,8 +155,6 @@ spec:
                           type: array
                         phase2EncryptionAlgorithms:
                           items:
-                            description: Specifies the encryption algorithm for the
-                              VPN tunnel for phase 2 IKE negotiations.
                             properties:
                               value:
                                 type: string
@@ -187,8 +162,6 @@ spec:
                           type: array
                         phase2IntegrityAlgorithms:
                           items:
-                            description: Specifies the integrity algorithm for the
-                              VPN tunnel for phase 2 IKE negotiations.
                             properties:
                               value:
                                 type: string
@@ -236,22 +209,13 @@ spec:
                     type: array
                 type: object
               preSharedKeyStorage:
-                description: |-
-                  Specifies the storage mode for the pre-shared key (PSK). Valid values are
-                  Standard" (stored in the Site-to-Site VPN service) or SecretsManager (stored
-                  in Amazon Web Services Secrets Manager).
                 type: string
               staticRoutes:
                 items:
                   type: string
                 type: array
               tags:
-                description: |-
-                  The tags. The value parameter is required, but if you don't want the tag
-                  to have a value, specify the parameter with no value, and we set the value
-                  to an empty string.
                 items:
-                  description: Describes a tag.
                   properties:
                     key:
                       type: string
@@ -260,9 +224,6 @@ spec:
                   type: object
                 type: array
               transitGatewayID:
-                description: |-
-                  The ID of the transit gateway. If you specify a transit gateway, you cannot
-                  specify a virtual private gateway.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -285,19 +246,13 @@ spec:
                     type: object
                 type: object
               type_:
-                description: The type of VPN connection (ipsec.1).
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               vpnConcentratorID:
-                description: The ID of the VPN concentrator to associate with the
-                  VPN connection.
                 type: string
               vpnGatewayID:
-                description: |-
-                  The ID of the virtual private gateway. If you specify a virtual private gateway,
-                  you cannot specify a transit gateway.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -323,13 +278,13 @@ spec:
             - type_
             type: object
           status:
-            description: VPNConnectionStatus defines the observed state of VPNConnection
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -359,17 +314,8 @@ spec:
                 - region
                 type: object
               category:
-                description: |-
-                  The category of the VPN connection. A value of VPN indicates an Amazon Web
-                  Services VPN connection. A value of VPN-Classic indicates an Amazon Web Services
-                  Classic VPN connection.
                 type: string
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service
@@ -400,23 +346,15 @@ spec:
                   type: object
                 type: array
               coreNetworkARN:
-                description: The ARN of the core network.
                 type: string
               coreNetworkAttachmentARN:
-                description: The ARN of the core network attachment.
                 type: string
               gatewayAssociationState:
-                description: The current state of the gateway association.
                 type: string
               preSharedKeyARN:
-                description: |-
-                  The Amazon Resource Name (ARN) of the Secrets Manager secret storing the
-                  pre-shared key(s) for the VPN connection.
                 type: string
               routes:
-                description: The static routes associated with the VPN connection.
                 items:
-                  description: Describes a static route for a VPN connection.
                   properties:
                     destinationCIDRBlock:
                       type: string
@@ -427,12 +365,9 @@ spec:
                   type: object
                 type: array
               state:
-                description: The current state of the VPN connection.
                 type: string
               vgwTelemetry:
-                description: Information about the VPN tunnel.
                 items:
-                  description: Describes telemetry for a VPN tunnel.
                   properties:
                     acceptedRouteCount:
                       format: int64
@@ -451,7 +386,6 @@ spec:
                   type: object
                 type: array
               vpnConnectionID:
-                description: The ID of the VPN connection.
                 type: string
             type: object
         type: object

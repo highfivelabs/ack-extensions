@@ -49,41 +49,32 @@ spec:
           spec:
             properties:
               bridgeArn:
-                description: The Amazon Resource Number (ARN) of the bridge.
                 type: string
                 x-kubernetes-validations:
                 - message: 'bridgeArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The network output name.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               networkOutput:
-                description: The output of the bridge. A network output is delivered
-                  to your premises.
                 properties:
                   ipAddress:
-                    description: The network output IP Address.
                     type: string
                   networkName:
-                    description: The network output's gateway network name.
                     type: string
                   port:
-                    description: The network output port.
                     type: integer
                   protocol:
-                    description: The network output protocol.
                     enum:
                     - rtp-fec
                     - rtp
                     - udp
                     type: string
                   ttl:
-                    description: The network output TTL.
                     type: integer
                 required:
                 - ipAddress

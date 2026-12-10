@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               database:
-                description: The database to which the query belongs.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -57,7 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: The query description.
                 maxLength: 1024
                 minLength: 1
                 type: string
@@ -66,7 +64,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The query name.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -75,7 +72,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               queryString:
-                description: The contents of the query with all query statements.
                 maxLength: 262144
                 minLength: 1
                 type: string
@@ -84,7 +80,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               workGroup:
-                description: The name of the workgroup that contains the named query.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -180,7 +175,6 @@ spec:
                   type: object
                 type: array
               namedQueryId:
-                description: The unique ID of the query.
                 type: string
             type: object
         required:

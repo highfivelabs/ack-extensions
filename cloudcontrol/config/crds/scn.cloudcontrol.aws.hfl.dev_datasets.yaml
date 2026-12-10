@@ -48,12 +48,10 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the dataset.
                 maxLength: 500
                 minLength: 1
                 type: string
               instanceId:
-                description: The Amazon Web Services Supply Chain instance identifier.
                 maxLength: 36
                 minLength: 36
                 type: string
@@ -62,7 +60,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the dataset.
                 maxLength: 75
                 minLength: 1
                 type: string
@@ -71,7 +68,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               namespace:
-                description: The namespace of the dataset.
                 maxLength: 50
                 minLength: 1
                 type: string
@@ -80,23 +76,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               partitionSpec:
-                description: The partition specification of the dataset.
                 properties:
                   fields:
-                    description: The partition fields.
                     items:
-                      description: The partition field details.
                       properties:
                         name:
-                          description: The name of the partition field.
                           maxLength: 100
                           minLength: 1
                           type: string
                         transform:
-                          description: The transformation of the partition field.
                           properties:
                             type:
-                              description: The type of partitioning transformation.
                               enum:
                               - YEAR
                               - MONTH
@@ -122,23 +112,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               schema:
-                description: The schema of the dataset.
                 properties:
                   fields:
-                    description: The list of field details of the dataset schema.
                     items:
-                      description: The dataset field details.
                       properties:
                         isRequired:
-                          description: Indicate if the field is required or not.
                           type: boolean
                         name:
-                          description: The dataset field name.
                           maxLength: 100
                           minLength: 1
                           type: string
                         type:
-                          description: The dataset field type.
                           enum:
                           - INT
                           - DOUBLE
@@ -155,17 +139,13 @@ spec:
                     minItems: 1
                     type: array
                   name:
-                    description: The name of the dataset schema.
                     maxLength: 100
                     minLength: 1
                     type: string
                   primaryKeys:
-                    description: The list of primary key fields for the dataset.
                     items:
-                      description: The primary key field details.
                       properties:
                         name:
-                          description: The name of the primary key field.
                           maxLength: 100
                           minLength: 1
                           type: string
@@ -184,17 +164,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags for the dataset.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -242,7 +218,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the dataset.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -296,10 +271,8 @@ spec:
                   type: object
                 type: array
               createdTime:
-                description: The creation time of the dataset.
                 type: string
               lastModifiedTime:
-                description: The last modified time of the dataset.
                 type: string
             type: object
         required:

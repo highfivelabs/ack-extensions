@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               assignmentName:
-                description: The name of the assignment, also called a rule. The name
-                  must be unique within the AWS account.
                 minLength: 1
                 type: string
                 x-kubernetes-validations:
@@ -58,7 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               assignmentStatus:
-                description: The status of the assignment.
                 enum:
                 - ENABLED
                 - DRAFT
@@ -69,12 +66,8 @@ spec:
                   items:
                     type: string
                   type: array
-                description: The QuickSight users, groups, or both that you want to
-                  assign the policy to. This maps identity type to a list of identity
-                  names.
                 type: object
               namespace:
-                description: The namespace that contains the assignment.
                 maxLength: 64
                 type: string
                 x-kubernetes-validations:
@@ -82,8 +75,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               policyArn:
-                description: The ARN for the IAM policy to apply to the QuickSight
-                  users and groups specified in this assignment.
                 type: string
             required:
             - assignmentName
@@ -114,12 +105,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the IAM policy assignment.
-                  This is a synthesized identifier composed of the namespace and assignment
-                  name.
                 type: string
               assignmentId:
-                description: The ID for the IAM policy assignment.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

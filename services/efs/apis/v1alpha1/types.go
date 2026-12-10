@@ -20,13 +20,11 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// Hack to avoid import errors during build...
 var (
 	_ = &metav1.Time{}
 	_ = ackv1alpha1.AWSAccountID("")
 )
 
-// Provides a description of an EFS file system access point.
 type AccessPointDescription struct {
 	AccessPointID  *string `json:"accessPointID,omitempty"`
 	FileSystemID   *string `json:"fileSystemID,omitempty"`
@@ -35,14 +33,10 @@ type AccessPointDescription struct {
 	Tags           []*Tag  `json:"tags,omitempty"`
 }
 
-// The backup policy for the file system used to create automatic daily backups.
-// If status has a value of ENABLED, the file system is being automatically
-// backed up. For more information, see Automatic backups (https://docs.aws.amazon.com/efs/latest/ug/awsbackup.html#automatic-backups).
 type BackupPolicy struct {
 	Status *string `json:"status,omitempty"`
 }
 
-// Describes the destination file system in the replication configuration.
 type Destination struct {
 	FileSystemID            *string      `json:"fileSystemID,omitempty"`
 	LastReplicatedTimestamp *metav1.Time `json:"lastReplicatedTimestamp,omitempty"`
@@ -53,56 +47,25 @@ type Destination struct {
 	StatusMessage           *string      `json:"statusMessage,omitempty"`
 }
 
-// Describes the new or existing destination file system for the replication
-// configuration.
-//
-//   - If you want to replicate to a new file system, do not specify the File
-//     System ID for the destination file system. Amazon EFS creates a new, empty
-//     file system. For One Zone storage, specify the Availability Zone to create
-//     the file system in. To use an Key Management Service key other than the
-//     default KMS key, then specify it. For more information, see Configuring
-//     replication to new Amazon EFS file system (https://docs.aws.amazon.com/efs/latest/ug/create-replication.html)
-//     in the Amazon EFS User Guide. After the file system is created, you cannot
-//     change the KMS key or the performance mode.
-//
-//   - If you want to replicate to an existing file system that's in the same
-//     account as the source file system, then you need to provide the ID or
-//     Amazon Resource Name (ARN) of the file system to which to replicate. The
-//     file system's replication overwrite protection must be disabled. For more
-//     information, see Replicating to an existing file system (https://docs.aws.amazon.com/efs/latest/ug/efs-replication#replicate-existing-destination)
-//     in the Amazon EFS User Guide.
-//
-//   - If you are replicating the file system to a file system that's in a
-//     different account than the source file system (cross-account replication),
-//     you need to provide the ARN for the file system and the IAM role that
-//     allows Amazon EFS to perform replication on the destination account. The
-//     file system's replication overwrite protection must be disabled. For more
-//     information, see Replicating across Amazon Web Services accounts (https://docs.aws.amazon.com/efs/latest/ug/cross-account-replication.html)
-//     in the Amazon EFS User Guide.
 type DestinationToCreate struct {
-	AvailabilityZoneName *string `json:"availabilityZoneName,omitempty"`
-	FileSystemID         *string `json:"fileSystemID,omitempty"`
-	// Reference field for FileSystemID
-	FileSystemRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"fileSystemRef,omitempty"`
-	KMSKeyID      *string                                  `json:"kmsKeyID,omitempty"`
-	// Reference field for KMSKeyID
-	KMSKeyRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"kmsKeyRef,omitempty"`
-	Region    *string                                  `json:"region,omitempty"`
-	RoleARN   *string                                  `json:"roleARN,omitempty"`
-	// Reference field for RoleARN
-	RoleRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"roleRef,omitempty"`
+	AvailabilityZoneName *string                                  `json:"availabilityZoneName,omitempty"`
+	FileSystemID         *string                                  `json:"fileSystemID,omitempty"`
+	FileSystemRef        *ackv1alpha1.AWSResourceReferenceWrapper `json:"fileSystemRef,omitempty"`
+	KMSKeyID             *string                                  `json:"kmsKeyID,omitempty"`
+	KMSKeyRef            *ackv1alpha1.AWSResourceReferenceWrapper `json:"kmsKeyRef,omitempty"`
+	Region               *string                                  `json:"region,omitempty"`
+	RoleARN              *string                                  `json:"roleARN,omitempty"`
+	RoleRef              *ackv1alpha1.AWSResourceReferenceWrapper `json:"roleRef,omitempty"`
 }
 
-// A description of the file system.
 type FileSystemDescription struct {
-	AvailabilityZoneID   *string      `json:"availabilityZoneID,omitempty"`
-	AvailabilityZoneName *string      `json:"availabilityZoneName,omitempty"`
-	CreationTime         *metav1.Time `json:"creationTime,omitempty"`
-	CreationToken        *string      `json:"creationToken,omitempty"`
-	Encrypted            *bool        `json:"encrypted,omitempty"`
-	FileSystemARN        *string      `json:"fileSystemARN,omitempty"`
-	FileSystemID         *string      `json:"fileSystemID,omitempty"`
-	// Describes the protection on a file system.
+	AvailabilityZoneID           *string                          `json:"availabilityZoneID,omitempty"`
+	AvailabilityZoneName         *string                          `json:"availabilityZoneName,omitempty"`
+	CreationTime                 *metav1.Time                     `json:"creationTime,omitempty"`
+	CreationToken                *string                          `json:"creationToken,omitempty"`
+	Encrypted                    *bool                            `json:"encrypted,omitempty"`
+	FileSystemARN                *string                          `json:"fileSystemARN,omitempty"`
+	FileSystemID                 *string                          `json:"fileSystemID,omitempty"`
 	FileSystemProtection         *FileSystemProtectionDescription `json:"fileSystemProtection,omitempty"`
 	KMSKeyID                     *string                          `json:"kmsKeyID,omitempty"`
 	LifeCycleState               *string                          `json:"lifeCycleState,omitempty"`
@@ -111,32 +74,15 @@ type FileSystemDescription struct {
 	OwnerID                      *string                          `json:"ownerID,omitempty"`
 	PerformanceMode              *string                          `json:"performanceMode,omitempty"`
 	ProvisionedThroughputInMiBps *float64                         `json:"provisionedThroughputInMiBps,omitempty"`
-	// The latest known metered size (in bytes) of data stored in the file system,
-	// in its Value field, and the time at which that size was determined in its
-	// Timestamp field. The value doesn't represent the size of a consistent snapshot
-	// of the file system, but it is eventually consistent when there are no writes
-	// to the file system. That is, the value represents the actual size only if
-	// the file system is not modified for a period longer than a couple of hours.
-	// Otherwise, the value is not necessarily the exact size the file system was
-	// at any instant in time.
-	SizeInBytes    *FileSystemSize `json:"sizeInBytes,omitempty"`
-	Tags           []*Tag          `json:"tags,omitempty"`
-	ThroughputMode *string         `json:"throughputMode,omitempty"`
+	SizeInBytes                  *FileSystemSize                  `json:"sizeInBytes,omitempty"`
+	Tags                         []*Tag                           `json:"tags,omitempty"`
+	ThroughputMode               *string                          `json:"throughputMode,omitempty"`
 }
 
-// Describes the protection on a file system.
 type FileSystemProtectionDescription struct {
 	ReplicationOverwriteProtection *string `json:"replicationOverwriteProtection,omitempty"`
 }
 
-// The latest known metered size (in bytes) of data stored in the file system,
-// in its Value field, and the time at which that size was determined in its
-// Timestamp field. The value doesn't represent the size of a consistent snapshot
-// of the file system, but it is eventually consistent when there are no writes
-// to the file system. That is, the value represents the actual size only if
-// the file system is not modified for a period longer than a couple of hours.
-// Otherwise, the value is not necessarily the exact size the file system was
-// at any instant in time.
 type FileSystemSize struct {
 	Timestamp       *metav1.Time `json:"timestamp,omitempty"`
 	Value           *int64       `json:"value,omitempty"`
@@ -145,22 +91,12 @@ type FileSystemSize struct {
 	ValueInStandard *int64       `json:"valueInStandard,omitempty"`
 }
 
-// Describes a policy used by lifecycle management that specifies when to transition
-// files into and out of storage classes. For more information, see Managing
-// file system storage (https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html).
-//
-// When using the put-lifecycle-configuration CLI command or the PutLifecycleConfiguration
-// API action, Amazon EFS requires that each LifecyclePolicy object have only
-// a single transition. This means that in a request body, LifecyclePolicies
-// must be structured as an array of LifecyclePolicy objects, one object for
-// each transition. For more information, see the request examples in PutLifecycleConfiguration.
 type LifecyclePolicy struct {
 	TransitionToArchive             *string `json:"transitionToArchive,omitempty"`
 	TransitionToIA                  *string `json:"transitionToIA,omitempty"`
 	TransitionToPrimaryStorageClass *string `json:"transitionToPrimaryStorageClass,omitempty"`
 }
 
-// Provides a description of a mount target.
 type MountTargetDescription struct {
 	AvailabilityZoneID   *string `json:"availabilityZoneID,omitempty"`
 	AvailabilityZoneName *string `json:"availabilityZoneName,omitempty"`
@@ -175,7 +111,6 @@ type MountTargetDescription struct {
 	VPCID                *string `json:"vpcID,omitempty"`
 }
 
-// Describes the replication configuration for a specific file system.
 type ReplicationConfigurationDescription struct {
 	CreationTime                *metav1.Time   `json:"creationTime,omitempty"`
 	Destinations                []*Destination `json:"destinations,omitempty"`
@@ -186,9 +121,6 @@ type ReplicationConfigurationDescription struct {
 	SourceFileSystemRegion      *string        `json:"sourceFileSystemRegion,omitempty"`
 }
 
-// A tag is a key-value pair. Allowed characters are letters, white space, and
-// numbers that can be represented in UTF-8, and the following characters:+
-// - = . _ : /.
 type Tag struct {
 	Key   *string `json:"key,omitempty"`
 	Value *string `json:"value,omitempty"`

@@ -48,11 +48,9 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the system.
                 maxLength: 500
                 type: string
               kmsKeyId:
-                description: The KMS key ID for encrypting system data.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -61,28 +59,21 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the system.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sharingEnabled:
-                description: Whether the system is enabled to be shared with other
-                  members of the Organization. Only applicable if the system owner
-                  is a management account or delegated admin.
                 type: boolean
               tags:
-                description: Tags assigned to the system.
                 items:
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -170,16 +161,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the system was created.
                 type: string
               systemArn:
-                description: The ARN of the system.
                 type: string
               systemId:
-                description: The system ID.
                 type: string
               updatedAt:
-                description: The timestamp when the system was last updated.
                 type: string
             type: object
         required:

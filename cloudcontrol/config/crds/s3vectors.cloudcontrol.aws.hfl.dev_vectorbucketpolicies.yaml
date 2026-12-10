@@ -51,14 +51,12 @@ spec:
               policy:
                 x-kubernetes-preserve-unknown-fields: true
               vectorBucketArn:
-                description: The Amazon Resource Name (ARN) of the vector bucket.
                 type: string
                 x-kubernetes-validations:
                 - message: 'vectorBucketArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               vectorBucketName:
-                description: The name of the vector bucket
                 maxLength: 63
                 minLength: 3
                 type: string

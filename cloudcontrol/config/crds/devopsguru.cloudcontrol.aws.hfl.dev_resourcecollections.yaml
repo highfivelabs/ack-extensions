@@ -49,14 +49,10 @@ spec:
           spec:
             properties:
               resourceCollectionFilter:
-                description: Information about a filter used to specify which AWS
-                  resources are analyzed for anomalous behavior by DevOps Guru.
                 properties:
                   cloudFormation:
-                    description: CloudFormation resource for DevOps Guru to monitor
                     properties:
                       stackNames:
-                        description: An array of CloudFormation stack names.
                         items:
                           maxLength: 128
                           minLength: 1
@@ -66,17 +62,13 @@ spec:
                         type: array
                     type: object
                   tags:
-                    description: Tagged resources for DevOps Guru to monitor
                     items:
-                      description: Tagged resource for DevOps Guru to monitor
                       properties:
                         appBoundaryKey:
-                          description: A Tag key for DevOps Guru app boundary.
                           maxLength: 128
                           minLength: 1
                           type: string
                         tagValues:
-                          description: Tag values of DevOps Guru app boundary.
                           items:
                             maxLength: 256
                             minLength: 1
@@ -158,7 +150,6 @@ spec:
                   type: object
                 type: array
               resourceCollectionType:
-                description: The type of ResourceCollection
                 type: string
             type: object
         required:

@@ -49,12 +49,6 @@ spec:
           spec:
             properties:
               autoScalingConfigurationName:
-                description: The customer-provided auto scaling configuration name.  When
-                  you use it for the first time in an AWS Region, App Runner creates
-                  revision number 1 of this name. When you use the same name in subsequent
-                  calls, App Runner creates incremental revisions of the configuration.
-                  The auto scaling configuration name can be used in multiple revisions
-                  of a configuration.
                 maxLength: 32
                 minLength: 4
                 type: string
@@ -64,40 +58,24 @@ spec:
                     made'
                   rule: self == oldSelf
               maxConcurrency:
-                description: The maximum number of concurrent requests that an instance
-                  processes. If the number of concurrent requests exceeds this limit,
-                  App Runner scales the service up to use more instances to process
-                  the requests.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'maxConcurrency is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               maxSize:
-                description: The maximum number of instances that an App Runner service
-                  scales up to. At most MaxSize instances actively serve traffic for
-                  your service.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'maxSize is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               minSize:
-                description: The minimum number of instances that App Runner provisions
-                  for a service. The service always has at least MinSize provisioned
-                  instances. Some of them actively serve traffic. The rest of them
-                  (provisioned and inactive instances) are a cost-effective compute
-                  capacity reserve and are ready to be quickly activated. You pay
-                  for memory usage of all the provisioned instances. You pay for CPU
-                  usage of only the active subset.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'minSize is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A list of metadata items that you can associate with
-                  your auto scaling configuration resource. A tag is a key-value pair.
                 items:
                   properties:
                     key:
@@ -145,12 +123,8 @@ spec:
                 - region
                 type: object
               autoScalingConfigurationArn:
-                description: The Amazon Resource Name (ARN) of this auto scaling configuration.
                 type: string
               autoScalingConfigurationRevision:
-                description: 'The revision of this auto scaling configuration. It''s
-                  unique among all the active configurations ("Status": "ACTIVE")
-                  that share the same AutoScalingConfigurationName.'
                 type: integer
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -204,11 +178,6 @@ spec:
                   type: object
                 type: array
               latest:
-                description: It's set to true for the configuration with the highest
-                  Revision among all configurations that share the same AutoScalingConfigurationName.
-                  It's set to false otherwise. App Runner temporarily doubles the
-                  number of provisioned instances during deployments, to maintain
-                  the same capacity for both old and new code.
                 type: boolean
             type: object
         required:

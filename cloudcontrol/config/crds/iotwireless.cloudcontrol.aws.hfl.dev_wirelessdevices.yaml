@@ -49,15 +49,12 @@ spec:
           spec:
             properties:
               description:
-                description: Wireless device description
                 maxLength: 2048
                 type: string
               destinationName:
-                description: Wireless device destination name
                 maxLength: 128
                 type: string
               lastUplinkReceivedAt:
-                description: The date and time when the most recent uplink was received.
                 type: string
               loRaWAN:
                 properties:
@@ -111,28 +108,16 @@ spec:
                   fPorts:
                     properties:
                       applications:
-                        description: A list of optional LoRaWAN application information,
-                          which can be used for geolocation.
                         items:
-                          description: LoRaWAN application configuration, which can
-                            be used to perform geolocation.
                           properties:
                             destinationName:
-                              description: The name of the position data destination
-                                that describes the AWS IoT rule that processes the
-                                device's position data for use by AWS IoT Core for
-                                LoRaWAN.
                               maxLength: 128
                               type: string
                             fPort:
-                              description: The Fport value.
                               maximum: 223
                               minimum: 1
                               type: integer
                             type:
-                              description: Application type, which can be specified
-                                to obtain real-time position information of your LoRaWAN
-                                device.
                               enum:
                               - SemtechGeolocation
                               - SemtechGNSS
@@ -170,19 +155,14 @@ spec:
                     type: string
                 type: object
               name:
-                description: Wireless device name
                 maxLength: 256
                 type: string
               positioning:
-                description: FPort values for the GNSS, stream, and ClockSync functions
-                  of the positioning information.
                 enum:
                 - Enabled
                 - Disabled
                 type: string
               tags:
-                description: A list of key-value pairs that contain metadata for the
-                  device. Currently not supported, will not create if tags are passed.
                 items:
                   properties:
                     key:
@@ -197,11 +177,8 @@ spec:
                 maxItems: 200
                 type: array
               thingArn:
-                description: Thing arn. Passed into update to associate Thing with
-                  Wireless device.
                 type: string
               type:
-                description: Wireless device type, currently only Sidewalk and LoRa
                 enum:
                 - Sidewalk
                 - LoRaWAN
@@ -227,7 +204,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Wireless device arn. Returned after successful create.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -281,11 +257,8 @@ spec:
                   type: object
                 type: array
               id:
-                description: Wireless device Id. Returned after successful create.
                 type: string
               thingName:
-                description: Thing Arn. If there is a Thing created, this can be returned
-                  with a Get call.
                 type: string
             type: object
         required:

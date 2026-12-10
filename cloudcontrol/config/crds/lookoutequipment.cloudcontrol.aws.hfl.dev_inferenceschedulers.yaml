@@ -49,38 +49,23 @@ spec:
           spec:
             properties:
               dataDelayOffsetInMinutes:
-                description: A period of time (in minutes) by which inference on the
-                  data is delayed after the data starts.
                 maximum: 60
                 minimum: 0
                 type: integer
               dataInputConfiguration:
-                description: Specifies configuration information for the input data
-                  for the inference scheduler, including delimiter, format, and dataset
-                  location.
                 properties:
                   inferenceInputNameConfiguration:
-                    description: Specifies configuration information for the input
-                      data for the inference, including timestamp format and delimiter.
                     properties:
                       componentTimestampDelimiter:
-                        description: Indicates the delimiter character used between
-                          items in the data.
                         maxLength: 1
                         minLength: 0
                         type: string
                       timestampFormat:
-                        description: The format of the timestamp, whether Epoch time,
-                          or standard, with or without hyphens (-).
                         type: string
                     type: object
                   inputTimeZoneOffset:
-                    description: Indicates the difference between your time zone and
-                      Greenwich Mean Time (GMT).
                     type: string
                   s3InputConfiguration:
-                    description: Specifies configuration information for the input
-                      data for the inference, including input data S3 location.
                     properties:
                       bucket:
                         maxLength: 63
@@ -97,18 +82,12 @@ spec:
                 - s3InputConfiguration
                 type: object
               dataOutputConfiguration:
-                description: Specifies configuration information for the output results
-                  for the inference scheduler, including the S3 location for the output.
                 properties:
                   kmsKeyId:
-                    description: The ID number for the AWS KMS key used to encrypt
-                      the inference output.
                     maxLength: 2048
                     minLength: 1
                     type: string
                   s3OutputConfiguration:
-                    description: Specifies configuration information for the output
-                      results from the inference, including output S3 location.
                     properties:
                       bucket:
                         maxLength: 63
@@ -125,8 +104,6 @@ spec:
                 - s3OutputConfiguration
                 type: object
               dataUploadFrequency:
-                description: How often data is uploaded to the source S3 bucket for
-                  the input data.
                 enum:
                 - PT5M
                 - PT10M
@@ -135,7 +112,6 @@ spec:
                 - PT1H
                 type: string
               inferenceSchedulerName:
-                description: The name of the inference scheduler being created.
                 maxLength: 200
                 minLength: 1
                 type: string
@@ -145,8 +121,6 @@ spec:
                     made'
                   rule: self == oldSelf
               modelName:
-                description: The name of the previously trained ML model being used
-                  to create the inference scheduler.
                 maxLength: 200
                 minLength: 1
                 type: string
@@ -155,15 +129,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: The Amazon Resource Name (ARN) of a role with permission
-                  to access the data source being used for the inference.
                 maxLength: 2048
                 minLength: 20
                 type: string
               serverSideKmsKeyId:
-                description: Provides the identifier of the AWS KMS customer master
-                  key (CMK) used to encrypt inference scheduler data by Amazon Lookout
-                  for Equipment.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -172,18 +141,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Any tags associated with the inference scheduler.
                 items:
-                  description: A tag is a key-value pair that can be added to a resource
-                    as metadata.
                   properties:
                     key:
-                      description: The key for the specified tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the specified tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -278,8 +242,6 @@ spec:
                   type: object
                 type: array
               inferenceSchedulerArn:
-                description: The Amazon Resource Name (ARN) of the inference scheduler
-                  being created.
                 type: string
             type: object
         required:

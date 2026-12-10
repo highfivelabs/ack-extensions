@@ -1,719 +1,697 @@
 {
-  "typeName" : "AWS::MediaLive::Input",
-  "description" : "Resource Type definition for AWS::MediaLive::Input Resource Type",
-  "definitions" : {
-    "Algorithm" : {
-      "type" : "string",
-      "description" : "Placeholder documentation for Algorithm",
-      "enum" : [ "AES128", "AES192", "AES256" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/InputNetworkLocation",
+    "/properties/Type",
+    "/properties/Vpc",
+    "/properties/RouterSettings"
+  ],
+  "definitions": {
+    "Algorithm": {
+      "enum": [
+        "AES128",
+        "AES192",
+        "AES256"
+      ],
+      "type": "string"
     },
-    "InputClass" : {
-      "type" : "string",
-      "description" : "A standard input has two sources and a single pipeline input only has one.",
-      "enum" : [ "STANDARD", "SINGLE_PIPELINE" ]
+    "InputClass": {
+      "enum": [
+        "STANDARD",
+        "SINGLE_PIPELINE"
+      ],
+      "type": "string"
     },
-    "InputDestination" : {
-      "type" : "object",
-      "description" : "The settings for a PUSH type input.",
-      "properties" : {
-        "Ip" : {
-          "type" : "string",
-          "description" : "The system-generated static IP address of endpoint.\nIt remains fixed for the lifetime of the input."
+    "InputDestination": {
+      "additionalProperties": false,
+      "properties": {
+        "Ip": {
+          "type": "string"
         },
-        "Port" : {
-          "type" : "string",
-          "description" : "The port number for the input."
+        "Network": {
+          "type": "string"
         },
-        "Url" : {
-          "type" : "string",
-          "description" : "This represents the endpoint that the customer stream will be\npushed to."
+        "NetworkRoutes": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/InputDestinationRoute"
+          },
+          "type": "array"
         },
-        "Vpc" : {
-          "description" : "The properties for a VPC type input destination.",
-          "$ref" : "#/definitions/InputDestinationVpc"
+        "Port": {
+          "type": "string"
         },
-        "Network" : {
-          "type" : "string",
-          "description" : "The ID of the attached network."
+        "StaticIpAddress": {
+          "type": "string"
         },
-        "NetworkRoutes" : {
-          "type" : "array",
-          "description" : "If the push input has an input location of ON-PREM it's a requirement to specify what the route of the input\nis going to be on the customer local network.",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/InputDestinationRoute"
-          }
+        "StreamName": {
+          "type": "string"
         },
-        "StreamName" : {
-          "type" : "string",
-          "description" : "The stream name for the input destination."
+        "Url": {
+          "type": "string"
         },
-        "StaticIpAddress" : {
-          "type" : "string",
-          "description" : "The static IP address for the input destination."
+        "Vpc": {
+          "$ref": "#/definitions/InputDestinationVpc"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "InputDestinationRoute" : {
-      "type" : "object",
-      "description" : "A network route configuration.",
-      "properties" : {
-        "Cidr" : {
-          "type" : "string",
-          "description" : "The CIDR of the route."
+    "InputDestinationRoute": {
+      "additionalProperties": false,
+      "properties": {
+        "Cidr": {
+          "type": "string"
         },
-        "Gateway" : {
-          "type" : "string",
-          "description" : "An optional gateway for the route."
+        "Gateway": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "InputDestinationVpc" : {
-      "type" : "object",
-      "description" : "The properties for a VPC type input destination.",
-      "properties" : {
-        "AvailabilityZone" : {
-          "type" : "string",
-          "description" : "The availability zone of the Input destination."
+    "InputDestinationVpc": {
+      "additionalProperties": false,
+      "properties": {
+        "AvailabilityZone": {
+          "type": "string"
         },
-        "NetworkInterfaceId" : {
-          "type" : "string",
-          "description" : "The network interface ID of the Input destination in the VPC."
+        "NetworkInterfaceId": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "InputDeviceSettings" : {
-      "type" : "object",
-      "description" : "Settings for an input device.",
-      "properties" : {
-        "Id" : {
-          "type" : "string",
-          "description" : "The unique ID for the device."
+    "InputDeviceSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "Id": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "InputNetworkLocation" : {
-      "type" : "string",
-      "description" : "With the introduction of MediaLive Anywhere, a MediaLive input can now exist in two different places: AWS or\ninside an on-premises datacenter. By default all inputs will continue to be AWS inputs.",
-      "enum" : [ "AWS", "ON_PREMISES" ]
+    "InputNetworkLocation": {
+      "enum": [
+        "AWS",
+        "ON_PREMISES"
+      ],
+      "type": "string"
     },
-    "InputRequestDestinationRoute" : {
-      "type" : "object",
-      "description" : "A network route configuration.",
-      "properties" : {
-        "Cidr" : {
-          "type" : "string",
-          "description" : "The CIDR of the route."
+    "InputRequestDestinationRoute": {
+      "additionalProperties": false,
+      "properties": {
+        "Cidr": {
+          "type": "string"
         },
-        "Gateway" : {
-          "type" : "string",
-          "description" : "An optional gateway for the route."
+        "Gateway": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "InputSdpLocation" : {
-      "type" : "object",
-      "description" : "The location of the SDP file for one of the SMPTE 2110 streams in a receiver group.",
-      "properties" : {
-        "MediaIndex" : {
-          "type" : "integer",
-          "description" : "The index of the media stream in the SDP file for one SMPTE 2110 stream."
+    "InputSdpLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "MediaIndex": {
+          "type": "integer"
         },
-        "SdpUrl" : {
-          "type" : "string",
-          "description" : "The URL of the SDP file for one SMPTE 2110 stream."
+        "SdpUrl": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "InputSource" : {
-      "type" : "object",
-      "description" : "The settings for a PULL type input.",
-      "properties" : {
-        "PasswordParam" : {
-          "type" : "string",
-          "description" : "The key used to extract the password from EC2 Parameter store."
+    "InputSource": {
+      "additionalProperties": false,
+      "properties": {
+        "PasswordParam": {
+          "type": "string"
         },
-        "Url" : {
-          "type" : "string",
-          "description" : "This represents the customer's source URL where stream is\npulled from."
+        "Url": {
+          "type": "string"
         },
-        "Username" : {
-          "type" : "string",
-          "description" : "The username for the input source."
+        "Username": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "InputSourceType" : {
-      "type" : "string",
-      "description" : "There are two types of input sources, static and dynamic. If an input source is dynamic you can\nchange the source url of the input dynamically using an input switch action. Currently, two input types\nsupport a dynamic url at this time, MP4_FILE and TS_FILE. By default all input sources are static.",
-      "enum" : [ "STATIC", "DYNAMIC" ]
+    "InputSourceType": {
+      "enum": [
+        "STATIC",
+        "DYNAMIC"
+      ],
+      "type": "string"
     },
-    "InputState" : {
-      "type" : "string",
-      "description" : "Placeholder documentation for InputState",
-      "enum" : [ "CREATING", "DETACHED", "ATTACHED", "DELETING", "DELETED" ]
+    "InputState": {
+      "enum": [
+        "CREATING",
+        "DETACHED",
+        "ATTACHED",
+        "DELETING",
+        "DELETED"
+      ],
+      "type": "string"
     },
-    "InputType" : {
-      "type" : "string",
-      "description" : "The different types of inputs that AWS Elemental MediaLive supports.",
-      "enum" : [ "UDP_PUSH", "RTP_PUSH", "RTMP_PUSH", "RTMP_PULL", "URL_PULL", "MP4_FILE", "MEDIACONNECT", "INPUT_DEVICE", "AWS_CDI", "TS_FILE", "SRT_CALLER", "MULTICAST", "SMPTE_2110_RECEIVER_GROUP", "SDI", "MEDIACONNECT_ROUTER", "SRT_LISTENER" ]
+    "InputType": {
+      "enum": [
+        "UDP_PUSH",
+        "RTP_PUSH",
+        "RTMP_PUSH",
+        "RTMP_PULL",
+        "URL_PULL",
+        "MP4_FILE",
+        "MEDIACONNECT",
+        "INPUT_DEVICE",
+        "AWS_CDI",
+        "TS_FILE",
+        "SRT_CALLER",
+        "MULTICAST",
+        "SMPTE_2110_RECEIVER_GROUP",
+        "SDI",
+        "MEDIACONNECT_ROUTER",
+        "SRT_LISTENER"
+      ],
+      "type": "string"
     },
-    "InputVpcRequest" : {
-      "type" : "object",
-      "description" : "Settings for a private VPC Input.\nWhen this property is specified, the input destination addresses will be created in a VPC rather than with public Internet addresses.\nThis property requires setting the roleArn property on Input creation.\nNot compatible with the inputSecurityGroups property.",
-      "properties" : {
-        "SecurityGroupIds" : {
-          "type" : "array",
-          "description" : "A list of up to 5 EC2 VPC security group IDs to attach to the Input VPC network interfaces.\nRequires subnetIds. If none are specified then the VPC default security group will be used.",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string"
-          }
+    "InputVpcRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "SecurityGroupIds": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "SubnetIds" : {
-          "type" : "array",
-          "description" : "A list of 2 VPC subnet IDs from the same VPC.\nSubnet IDs must be mapped to two unique availability zones (AZ).",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string"
-          }
+        "SubnetIds": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "MediaConnectFlow" : {
-      "type" : "object",
-      "description" : "The settings for a MediaConnect Flow.",
-      "properties" : {
-        "FlowArn" : {
-          "type" : "string",
-          "description" : "The unique ARN of the MediaConnect Flow being used as a source."
+    "MediaConnectFlow": {
+      "additionalProperties": false,
+      "properties": {
+        "FlowArn": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "MulticastSettings" : {
-      "type" : "object",
-      "description" : "Settings for a Multicast input. Contains a list of multicast Urls and optional source ip addresses.",
-      "properties" : {
-        "Sources" : {
-          "type" : "array",
-          "description" : "Placeholder documentation for __listOfMulticastSource",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/MulticastSource"
-          }
+    "MulticastSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "Sources": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/MulticastSource"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "MulticastSource" : {
-      "type" : "object",
-      "description" : "Pair of multicast url and source ip address (optional) that make up a multicast source.",
-      "properties" : {
-        "SourceIp" : {
-          "type" : "string",
-          "description" : "This represents the ip address of the device sending the multicast stream."
+    "MulticastSource": {
+      "additionalProperties": false,
+      "properties": {
+        "SourceIp": {
+          "type": "string"
         },
-        "Url" : {
-          "type" : "string",
-          "description" : "This represents the customer's source URL where multicast stream is pulled from."
+        "Url": {
+          "type": "string"
         }
       },
-      "required" : [ "Url" ],
-      "additionalProperties" : false
+      "required": [
+        "Url"
+      ],
+      "type": "object"
     },
-    "MulticastSourceCreateRequest" : {
-      "type" : "object",
-      "description" : "Pair of multicast url and source ip address (optional) that make up a multicast source.",
-      "properties" : {
-        "SourceIp" : {
-          "type" : "string",
-          "description" : "This represents the ip address of the device sending the multicast stream."
+    "MulticastSourceCreateRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "SourceIp": {
+          "type": "string"
         },
-        "Url" : {
-          "type" : "string",
-          "description" : "This represents the customer's source URL where multicast stream is pulled from."
+        "Url": {
+          "type": "string"
         }
       },
-      "required" : [ "Url" ],
-      "additionalProperties" : false
+      "required": [
+        "Url"
+      ],
+      "type": "object"
     },
-    "MulticastSourceUpdateRequest" : {
-      "type" : "object",
-      "description" : "Pair of multicast url and source ip address (optional) that make up a multicast source.",
-      "properties" : {
-        "SourceIp" : {
-          "type" : "string",
-          "description" : "This represents the ip address of the device sending the multicast stream."
+    "MulticastSourceUpdateRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "SourceIp": {
+          "type": "string"
         },
-        "Url" : {
-          "type" : "string",
-          "description" : "This represents the customer's source URL where multicast stream is pulled from."
+        "Url": {
+          "type": "string"
         }
       },
-      "required" : [ "Url" ],
-      "additionalProperties" : false
+      "required": [
+        "Url"
+      ],
+      "type": "object"
     },
-    "RouterDestinationSettings" : {
-      "type" : "object",
-      "description" : "A MediaConnect Router destination associated with a MediaLive Input. RouterOutputArn is server-assigned.",
-      "properties" : {
-        "AvailabilityZoneName" : {
-          "type" : "string",
-          "description" : "The Availability Zone (AZ) name this destination is created in."
+    "RouterDestinationSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "AvailabilityZoneName": {
+          "type": "string"
         },
-        "RouterOutputArn" : {
-          "type" : "string",
-          "description" : "The ARN of the MediaConnect Router output currently connected to this input."
+        "RouterOutputArn": {
+          "type": "string"
         }
       },
-      "required" : [ "AvailabilityZoneName" ],
-      "additionalProperties" : false
+      "required": [
+        "AvailabilityZoneName"
+      ],
+      "type": "object"
     },
-    "RouterSettings" : {
-      "type" : "object",
-      "description" : "Information about the MediaConnect Router association for this input.",
-      "properties" : {
-        "SecretArn" : {
-          "type" : "string",
-          "description" : "The ARN of the Secrets Manager secret used to encrypt this input. Required when EncryptionType is SECRETS_MANAGER."
+    "RouterSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "Destinations": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/RouterDestinationSettings"
+          },
+          "type": "array"
         },
-        "EncryptionType" : {
-          "type" : "string",
-          "description" : "Encryption configuration for the MediaConnect Router association. AUTOMATIC uses a service-managed secret; SECRETS_MANAGER requires SecretArn.",
-          "enum" : [ "AUTOMATIC", "SECRETS_MANAGER" ]
+        "EncryptionType": {
+          "enum": [
+            "AUTOMATIC",
+            "SECRETS_MANAGER"
+          ],
+          "type": "string"
         },
-        "Destinations" : {
-          "type" : "array",
-          "description" : "MediaConnect Router destinations associated with this input.",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/RouterDestinationSettings"
-          }
+        "SecretArn": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Smpte2110ReceiverGroup" : {
-      "type" : "object",
-      "description" : "A receiver group is a collection of video, audio, and ancillary streams that you want to group together and attach to one input.",
-      "properties" : {
-        "SdpSettings" : {
-          "description" : "The single Smpte2110ReceiverGroupSdpSettings that identify the video, audio, and ancillary streams for this receiver group.",
-          "$ref" : "#/definitions/Smpte2110ReceiverGroupSdpSettings"
+    "Smpte2110ReceiverGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "SdpSettings": {
+          "$ref": "#/definitions/Smpte2110ReceiverGroupSdpSettings"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Smpte2110ReceiverGroupSdpSettings" : {
-      "type" : "object",
-      "description" : "Information about the SDP files that describe the SMPTE 2110 streams that go into one SMPTE 2110 receiver group.",
-      "properties" : {
-        "AncillarySdps" : {
-          "type" : "array",
-          "description" : "A list of InputSdpLocations. Each item in the list specifies the SDP file and index for one ancillary SMPTE 2110 stream.\nEach stream encapsulates one captions stream (out of any number you can include) or the single SCTE 35 stream that you can include.",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/InputSdpLocation"
-          }
+    "Smpte2110ReceiverGroupSdpSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "AncillarySdps": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/InputSdpLocation"
+          },
+          "type": "array"
         },
-        "AudioSdps" : {
-          "type" : "array",
-          "description" : "A list of InputSdpLocations. Each item in the list specifies the SDP file and index for one audio SMPTE 2110 stream.",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/InputSdpLocation"
-          }
+        "AudioSdps": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/InputSdpLocation"
+          },
+          "type": "array"
         },
-        "VideoSdp" : {
-          "description" : "The InputSdpLocation that specifies the SDP file and index for the single video SMPTE 2110 stream for this 2110 input.",
-          "$ref" : "#/definitions/InputSdpLocation"
+        "VideoSdp": {
+          "$ref": "#/definitions/InputSdpLocation"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Smpte2110ReceiverGroupSettings" : {
-      "type" : "object",
-      "description" : "Configures the sources for the SMPTE 2110 Receiver Group input.",
-      "properties" : {
-        "Smpte2110ReceiverGroups" : {
-          "type" : "array",
-          "description" : "Placeholder documentation for __listOfSmpte2110ReceiverGroup",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/Smpte2110ReceiverGroup"
-          }
+    "Smpte2110ReceiverGroupSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "Smpte2110ReceiverGroups": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/Smpte2110ReceiverGroup"
+          },
+          "type": "array"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SrtCallerDecryption" : {
-      "type" : "object",
-      "description" : "The decryption settings for the SRT caller source. Present only if the source has decryption enabled.",
-      "properties" : {
-        "Algorithm" : {
-          "description" : "The algorithm used to encrypt content.",
-          "$ref" : "#/definitions/Algorithm"
+    "SrtCallerDecryption": {
+      "additionalProperties": false,
+      "properties": {
+        "Algorithm": {
+          "$ref": "#/definitions/Algorithm"
         },
-        "PassphraseSecretArn" : {
-          "type" : "string",
-          "description" : "The ARN for the secret in Secrets Manager. Someone in your organization must create a secret and provide you with its ARN. The secret holds the passphrase that MediaLive uses to decrypt the source content."
+        "PassphraseSecretArn": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SrtCallerDecryptionRequest" : {
-      "type" : "object",
-      "description" : "Complete these parameters only if the content is encrypted.",
-      "properties" : {
-        "Algorithm" : {
-          "description" : "The algorithm used to encrypt content.",
-          "$ref" : "#/definitions/Algorithm"
+    "SrtCallerDecryptionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "Algorithm": {
+          "$ref": "#/definitions/Algorithm"
         },
-        "PassphraseSecretArn" : {
-          "type" : "string",
-          "description" : "The ARN for the secret in Secrets Manager. Someone in your organization must create a secret and provide you with its ARN. This secret holds the passphrase that MediaLive will use to decrypt the source content."
+        "PassphraseSecretArn": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SrtCallerSource" : {
-      "type" : "object",
-      "description" : "The configuration for a source that uses SRT as the connection protocol. In terms of establishing the connection, MediaLive is always caller and the upstream system is always the listener. In terms of transmission of the source content, MediaLive is always the receiver and the upstream system is always the sender.",
-      "properties" : {
-        "Decryption" : {
-          "description" : "The decryption settings for the SRT caller source. Present only if the source has decryption enabled.",
-          "$ref" : "#/definitions/SrtCallerDecryption"
+    "SrtCallerSource": {
+      "additionalProperties": false,
+      "properties": {
+        "Decryption": {
+          "$ref": "#/definitions/SrtCallerDecryption"
         },
-        "MinimumLatency" : {
-          "type" : "integer",
-          "description" : "The preferred latency (in milliseconds) for implementing packet loss and recovery. Packet recovery is a key feature of SRT."
+        "MinimumLatency": {
+          "type": "integer"
         },
-        "SrtListenerAddress" : {
-          "type" : "string",
-          "description" : "The IP address at the upstream system (the listener) that MediaLive (the caller) connects to."
+        "SrtListenerAddress": {
+          "type": "string"
         },
-        "SrtListenerPort" : {
-          "type" : "string",
-          "description" : "The port at the upstream system (the listener) that MediaLive (the caller) connects to."
+        "SrtListenerPort": {
+          "type": "string"
         },
-        "StreamId" : {
-          "type" : "string",
-          "description" : "The stream ID, if the upstream system uses this identifier."
+        "StreamId": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SrtCallerSourceRequest" : {
-      "type" : "object",
-      "description" : "Configures the connection for a source that uses SRT as the connection protocol. In terms of establishing the connection, MediaLive is always the caller and the upstream system is always the listener. In terms of transmission of the source content, MediaLive is always the receiver and the upstream system is always the sender.",
-      "properties" : {
-        "Decryption" : {
-          "description" : "Complete these parameters only if the content is encrypted.",
-          "$ref" : "#/definitions/SrtCallerDecryptionRequest"
+    "SrtCallerSourceRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "Decryption": {
+          "$ref": "#/definitions/SrtCallerDecryptionRequest"
         },
-        "MinimumLatency" : {
-          "type" : "integer",
-          "description" : "The preferred latency (in milliseconds) for implementing packet loss and recovery. Packet recovery is a key feature of SRT. Obtain this value from the operator at the upstream system."
+        "MinimumLatency": {
+          "type": "integer"
         },
-        "SrtListenerAddress" : {
-          "type" : "string",
-          "description" : "The IP address at the upstream system (the listener) that MediaLive (the caller) will connect to."
+        "SrtListenerAddress": {
+          "type": "string"
         },
-        "SrtListenerPort" : {
-          "type" : "string",
-          "description" : "The port at the upstream system (the listener) that MediaLive (the caller) will connect to."
+        "SrtListenerPort": {
+          "type": "string"
         },
-        "StreamId" : {
-          "type" : "string",
-          "description" : "This value is required if the upstream system uses this identifier because without it, the SRT handshake between MediaLive (the caller) and the upstream system (the listener) might fail."
+        "StreamId": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SrtListenerDecryption" : {
-      "type" : "object",
-      "description" : "The decryption settings for the SRT listener source. Present only if the source has decryption enabled.",
-      "properties" : {
-        "Algorithm" : {
-          "description" : "The algorithm used to encrypt content.",
-          "$ref" : "#/definitions/Algorithm"
+    "SrtListenerDecryption": {
+      "additionalProperties": false,
+      "properties": {
+        "Algorithm": {
+          "$ref": "#/definitions/Algorithm"
         },
-        "PassphraseSecretArn" : {
-          "type" : "string",
-          "description" : "The ARN for the secret in Secrets Manager. Someone in your organization must create a secret and provide you with its ARN. The secret holds the passphrase that MediaLive uses to decrypt the source content."
+        "PassphraseSecretArn": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SrtListenerDecryptionRequest" : {
-      "type" : "object",
-      "description" : "Complete these parameters only if the content is encrypted.",
-      "properties" : {
-        "Algorithm" : {
-          "description" : "The algorithm used to encrypt content.",
-          "$ref" : "#/definitions/Algorithm"
+    "SrtListenerDecryptionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "Algorithm": {
+          "$ref": "#/definitions/Algorithm"
         },
-        "PassphraseSecretArn" : {
-          "type" : "string",
-          "description" : "The ARN for the secret in Secrets Manager. Someone in your organization must create a secret and provide you with its ARN. This secret holds the passphrase that MediaLive will use to decrypt the source content."
+        "PassphraseSecretArn": {
+          "type": "string"
         }
       },
-      "required" : [ "Algorithm", "PassphraseSecretArn" ],
-      "additionalProperties" : false
+      "required": [
+        "Algorithm",
+        "PassphraseSecretArn"
+      ],
+      "type": "object"
     },
-    "SrtListenerSettings" : {
-      "type" : "object",
-      "description" : "The configuration for a source that uses SRT as the connection protocol. In terms of establishing the connection, MediaLive is the listener and the upstream system is the caller.",
-      "properties" : {
-        "Decryption" : {
-          "description" : "The decryption settings for the SRT listener source. Present only if the source has decryption enabled.",
-          "$ref" : "#/definitions/SrtListenerDecryption"
+    "SrtListenerSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "Decryption": {
+          "$ref": "#/definitions/SrtListenerDecryption"
         },
-        "MinimumLatency" : {
-          "type" : "integer",
-          "description" : "The preferred latency (in milliseconds) for implementing packet loss and recovery. Packet recovery is a key feature of SRT."
+        "MinimumLatency": {
+          "type": "integer"
         },
-        "StreamId" : {
-          "type" : "string",
-          "description" : "The stream ID, if the upstream system uses this identifier."
+        "StreamId": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SrtListenerSettingsRequest" : {
-      "type" : "object",
-      "description" : "Configures the connection for a source that uses SRT as the connection protocol. In terms of establishing the connection, MediaLive is the listener and the upstream system is the caller.",
-      "properties" : {
-        "Decryption" : {
-          "description" : "Complete these parameters only if the content is encrypted.",
-          "$ref" : "#/definitions/SrtListenerDecryptionRequest"
+    "SrtListenerSettingsRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "Decryption": {
+          "$ref": "#/definitions/SrtListenerDecryptionRequest"
         },
-        "MinimumLatency" : {
-          "type" : "integer",
-          "description" : "The preferred latency (in milliseconds) for implementing packet loss and recovery. Packet recovery is a key feature of SRT. Obtain this value from the operator at the upstream system."
+        "MinimumLatency": {
+          "type": "integer"
         },
-        "StreamId" : {
-          "type" : "string",
-          "description" : "This value is required if the upstream system uses this identifier because without it, the SRT handshake between MediaLive (the listener) and the upstream system (the caller) might fail."
+        "StreamId": {
+          "type": "string"
         }
       },
-      "required" : [ "Decryption", "MinimumLatency" ],
-      "additionalProperties" : false
+      "required": [
+        "Decryption",
+        "MinimumLatency"
+      ],
+      "type": "object"
     },
-    "SrtSettings" : {
-      "type" : "object",
-      "description" : "The configured sources for this SRT input.",
-      "properties" : {
-        "SrtCallerSources" : {
-          "type" : "array",
-          "description" : "Placeholder documentation for __listOfSrtCallerSource",
-          "insertionOrder" : false,
-          "items" : {
-            "$ref" : "#/definitions/SrtCallerSource"
-          }
+    "SrtSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "SrtCallerSources": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/SrtCallerSource"
+          },
+          "type": "array"
         },
-        "SrtListenerSettings" : {
-          "description" : "Settings for an SRT listener input. Configured only when the input uses the SRT_LISTENER input type.",
-          "$ref" : "#/definitions/SrtListenerSettings"
+        "SrtListenerSettings": {
+          "$ref": "#/definitions/SrtListenerSettings"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Unique ARN of the input (generated, immutable)."
+  "handlers": {
+    "create": {
+      "permissions": [
+        "medialive:CreateInput",
+        "medialive:DescribeInput",
+        "medialive:ListTagsForResource",
+        "medialive:CreateTags",
+        "iam:PassRole"
+      ]
     },
-    "AttachedChannels" : {
-      "type" : "array",
-      "description" : "A list of channel IDs that that input is attached to (currently an input can only be attached to one channel).",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
+    "delete": {
+      "permissions": [
+        "medialive:DeleteInput",
+        "medialive:DescribeInput"
+      ]
     },
-    "Destinations" : {
-      "type" : "array",
-      "description" : "A list of the destinations of the input (PUSH-type).",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/InputDestination"
-      }
+    "list": {
+      "permissions": [
+        "medialive:ListInputs"
+      ]
     },
-    "DestinationUrls" : {
-      "type" : "array",
-      "description" : "A list of destination URLs of the input (PUSH-type).",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
+    "read": {
+      "permissions": [
+        "medialive:DescribeInput",
+        "medialive:ListTagsForResource"
+      ]
     },
-    "Id" : {
-      "type" : "string",
-      "description" : "The generated ID of the input (unique for user account, immutable)."
+    "update": {
+      "permissions": [
+        "medialive:UpdateInput",
+        "medialive:DescribeInput",
+        "medialive:CreateTags",
+        "medialive:DeleteTags",
+        "iam:PassRole"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "InputClass" : {
-      "description" : "STANDARD - MediaLive expects two sources to be connected to this input. If the channel is also STANDARD, both sources will be ingested. If the channel is SINGLE_PIPELINE, only the first source will be ingested; the second source will always be ignored, even if the first source fails.\nSINGLE_PIPELINE - You can connect only one source to this input. If the ChannelClass is also SINGLE_PIPELINE, this value is valid. If the ChannelClass is STANDARD, this value is not valid because the channel requires two sources in the input.",
-      "$ref" : "#/definitions/InputClass"
+    "AttachedChannels": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
-    "InputDevices" : {
-      "type" : "array",
-      "description" : "Settings for the input devices.",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/InputDeviceSettings"
-      }
+    "DestinationUrls": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
-    "InputNetworkLocation" : {
-      "description" : "The location of this input. AWS, for an input existing in the AWS Cloud, On-Prem for\nan input in a customer network.",
-      "$ref" : "#/definitions/InputNetworkLocation"
+    "Destinations": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/InputDestination"
+      },
+      "type": "array"
     },
-    "InputPartnerIds" : {
-      "type" : "array",
-      "description" : "A list of IDs for all Inputs which are partners of this one.",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
+    "Id": {
+      "type": "string"
     },
-    "InputSecurityGroups" : {
-      "type" : "array",
-      "description" : "A list of security groups referenced by IDs to attach to the input.",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
+    "InputClass": {
+      "$ref": "#/definitions/InputClass"
     },
-    "InputSourceType" : {
-      "description" : "Certain pull input sources can be dynamic, meaning that they can have their URL's dynamically changes\nduring input switch actions. Presently, this functionality only works with MP4_FILE and TS_FILE inputs.",
-      "$ref" : "#/definitions/InputSourceType"
+    "InputDevices": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/InputDeviceSettings"
+      },
+      "type": "array"
     },
-    "MediaConnectFlows" : {
-      "type" : "array",
-      "description" : "A list of MediaConnect Flows for this input.",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/MediaConnectFlow"
-      }
+    "InputNetworkLocation": {
+      "$ref": "#/definitions/InputNetworkLocation"
     },
-    "MulticastSettings" : {
-      "description" : "Multicast Input settings.",
-      "$ref" : "#/definitions/MulticastSettings"
+    "InputPartnerIds": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
-    "Name" : {
-      "type" : "string",
-      "description" : "The user-assigned name (This is a mutable value)."
+    "InputSecurityGroups": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
-    "RoleArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the role this input assumes during and after creation."
+    "InputSourceType": {
+      "$ref": "#/definitions/InputSourceType"
     },
-    "RouterSettings" : {
-      "description" : "Information about the MediaConnect Router association for this input.",
-      "$ref" : "#/definitions/RouterSettings"
+    "MediaConnectFlows": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/MediaConnectFlow"
+      },
+      "type": "array"
     },
-    "SdiSources" : {
-      "type" : "array",
-      "description" : "SDI Sources for this Input.",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
+    "MulticastSettings": {
+      "$ref": "#/definitions/MulticastSettings"
     },
-    "SecurityGroups" : {
-      "type" : "array",
-      "description" : "A list of IDs for all the Input Security Groups attached to the input.",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
+    "Name": {
+      "type": "string"
     },
-    "Smpte2110ReceiverGroupSettings" : {
-      "description" : "Include this parameter if the input is a SMPTE 2110 input, to identify the stream sources for this input.",
-      "$ref" : "#/definitions/Smpte2110ReceiverGroupSettings"
+    "RoleArn": {
+      "type": "string"
     },
-    "Sources" : {
-      "type" : "array",
-      "description" : "A list of the sources of the input (PULL-type).",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/InputSource"
-      }
+    "RouterSettings": {
+      "$ref": "#/definitions/RouterSettings"
     },
-    "SourceUrls" : {
-      "type" : "array",
-      "description" : "A list of source URLs of the input (PULL-type).",
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
+    "SdiSources": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
-    "SrtSettings" : {
-      "description" : "The settings associated with an SRT input.",
-      "$ref" : "#/definitions/SrtSettings"
+    "SecurityGroups": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
-    "State" : {
-      "description" : "Placeholder documentation for InputState",
-      "$ref" : "#/definitions/InputState"
+    "Smpte2110ReceiverGroupSettings": {
+      "$ref": "#/definitions/Smpte2110ReceiverGroupSettings"
     },
-    "Tags" : {
-      "type" : "object",
-      "description" : "A collection of key-value pairs.",
-      "patternProperties" : {
-        ".+" : {
-          "type" : "string",
-          "description" : "Placeholder documentation for __string"
+    "SourceUrls": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "Sources": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/InputSource"
+      },
+      "type": "array"
+    },
+    "SrtSettings": {
+      "$ref": "#/definitions/SrtSettings"
+    },
+    "State": {
+      "$ref": "#/definitions/InputState"
+    },
+    "Tags": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Type" : {
-      "description" : "The different types of inputs that AWS Elemental MediaLive supports.",
-      "$ref" : "#/definitions/InputType"
+    "Type": {
+      "$ref": "#/definitions/InputType"
     },
-    "Vpc" : {
-      "description" : "Settings for a private VPC Input.\nWhen this property is specified, the input destination addresses will be created in a VPC rather than with public Internet addresses.\nThis property requires setting the roleArn property on Input creation.\nNot compatible with the inputSecurityGroups property.",
-      "$ref" : "#/definitions/InputVpcRequest"
+    "Vpc": {
+      "$ref": "#/definitions/InputVpcRequest"
     }
   },
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/AttachedChannels", "/properties/Id", "/properties/InputClass", "/properties/InputPartnerIds", "/properties/InputSourceType", "/properties/SecurityGroups", "/properties/SourceUrls", "/properties/State", "/properties/Destinations/*/Ip", "/properties/Destinations/*/Port", "/properties/Destinations/*/Url", "/properties/Destinations/*/Vpc", "/properties/Destinations/*/Vpc/AvailabilityZone", "/properties/Destinations/*/Vpc/NetworkInterfaceId", "/properties/DestinationUrls", "/properties/RouterSettings/Destinations/*/RouterOutputArn" ],
-  "writeOnlyProperties" : [ "/properties/InputSecurityGroups", "/properties/Vpc", "/properties/Destinations/*/StaticIpAddress" ],
-  "createOnlyProperties" : [ "/properties/InputNetworkLocation", "/properties/Type", "/properties/Vpc", "/properties/RouterSettings" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "medialive:CreateTags", "medialive:DeleteTags" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/AttachedChannels",
+    "/properties/Id",
+    "/properties/InputClass",
+    "/properties/InputPartnerIds",
+    "/properties/InputSourceType",
+    "/properties/SecurityGroups",
+    "/properties/SourceUrls",
+    "/properties/State",
+    "/properties/Destinations/*/Ip",
+    "/properties/Destinations/*/Port",
+    "/properties/Destinations/*/Url",
+    "/properties/Destinations/*/Vpc",
+    "/properties/Destinations/*/Vpc/AvailabilityZone",
+    "/properties/Destinations/*/Vpc/NetworkInterfaceId",
+    "/properties/DestinationUrls",
+    "/properties/RouterSettings/Destinations/*/RouterOutputArn"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "medialive:CreateTags",
+      "medialive:DeleteTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "medialive:CreateInput", "medialive:DescribeInput", "medialive:ListTagsForResource", "medialive:CreateTags", "iam:PassRole" ]
-    },
-    "read" : {
-      "permissions" : [ "medialive:DescribeInput", "medialive:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "medialive:UpdateInput", "medialive:DescribeInput", "medialive:CreateTags", "medialive:DeleteTags", "iam:PassRole" ]
-    },
-    "delete" : {
-      "permissions" : [ "medialive:DeleteInput", "medialive:DescribeInput" ]
-    },
-    "list" : {
-      "permissions" : [ "medialive:ListInputs" ]
-    }
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::MediaLive::Input",
+  "writeOnlyProperties": [
+    "/properties/InputSecurityGroups",
+    "/properties/Vpc",
+    "/properties/Destinations/*/StaticIpAddress"
+  ]
 }

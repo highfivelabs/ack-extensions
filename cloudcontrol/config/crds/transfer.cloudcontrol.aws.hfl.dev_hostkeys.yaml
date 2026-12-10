@@ -48,13 +48,10 @@ spec:
           spec:
             properties:
               description:
-                description: The text description for this host key.
                 maxLength: 200
                 minLength: 0
                 type: string
               hostKeyBody:
-                description: The private key portion of an SSH key pair. Transfer
-                  Family accepts RSA, ECDSA, and ED25519 keys.
                 maxLength: 4096
                 type: string
                 x-kubernetes-validations:
@@ -62,15 +59,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kmsKey:
-                description: The Amazon Resource Name (ARN) of a customer managed
-                  key used to encrypt the Secrets Manager secret that holds the host
-                  key. Applies only when StorageType is SECRETS_MANAGER. If omitted,
-                  the AWS managed key is used.
                 maxLength: 1600
                 minLength: 20
                 type: string
               serverId:
-                description: The identifier of the server that contains the host key.
                 maxLength: 19
                 minLength: 19
                 type: string
@@ -79,26 +71,18 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               storageType:
-                description: The type of storage used for the host key. SERVICE_MANAGED
-                  keys are stored within the Transfer Family service. SECRETS_MANAGER
-                  keys are stored in an AWS Secrets Manager secret in your account.
                 enum:
                 - SERVICE_MANAGED
                 - SECRETS_MANAGER
                 type: string
               tags:
-                description: Key-value pairs that can be used to group and search
-                  for host keys.
                 items:
                   properties:
                     key:
-                      description: The name assigned to the tag that you create.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Contains one or more values that you assigned to
-                        the key name you create.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -135,7 +119,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The unique Amazon Resource Name (ARN) for the host key.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -189,22 +172,14 @@ spec:
                   type: object
                 type: array
               dateImported:
-                description: The date on which the host key was added to the server.
                 type: string
               hostKeyFingerprint:
-                description: The public key fingerprint, which is a short sequence
-                  of bytes used to identify the longer public key.
                 type: string
               hostKeyId:
-                description: A unique identifier for the host key.
                 type: string
               secretId:
-                description: The Amazon Resource Name (ARN) of the Secrets Manager
-                  secret that holds the host key. Returned only when StorageType is
-                  SECRETS_MANAGER.
                 type: string
               type:
-                description: The encryption algorithm that is used for the host key.
                 type: string
             type: object
         required:

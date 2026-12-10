@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               actions:
-                description: The actions of the view in an array.
                 items:
                   maxLength: 255
                   minLength: 1
@@ -56,34 +55,25 @@ spec:
                 maxItems: 1000
                 type: array
               description:
-                description: The description of the view.
                 maxLength: 4096
                 minLength: 0
                 type: string
               instanceArn:
-                description: The Amazon Resource Name (ARN) of the instance.
                 maxLength: 100
                 minLength: 1
                 type: string
               name:
-                description: The name of the view.
                 maxLength: 512
                 minLength: 1
                 type: string
               tags:
-                description: One or more tags.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag. . You can specify a value
-                        that is maximum of 256 Unicode characters
                       maxLength: 256
                       type: string
                   required:
@@ -93,7 +83,6 @@ spec:
                 maxItems: 50
                 type: array
               template:
-                description: The template of the view as JSON.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
             required:
@@ -170,13 +159,10 @@ spec:
                   type: object
                 type: array
               viewArn:
-                description: The Amazon Resource Name (ARN) of the view.
                 type: string
               viewContentSha256:
-                description: The view content hash.
                 type: string
               viewId:
-                description: The view id of the view.
                 type: string
             type: object
         required:

@@ -1,205 +1,232 @@
 {
-  "typeName" : "AWS::LookoutEquipment::InferenceScheduler",
-  "description" : "Resource schema for LookoutEquipment InferenceScheduler.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Bucket" : {
-      "type" : "string",
-      "pattern" : "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$",
-      "minLength" : 3,
-      "maxLength" : 63
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/InferenceSchedulerName",
+    "/properties/ModelName",
+    "/properties/ServerSideKmsKeyId"
+  ],
+  "definitions": {
+    "Bucket": {
+      "maxLength": 63,
+      "minLength": 3,
+      "pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$",
+      "type": "string"
     },
-    "Prefix" : {
-      "type" : "string",
-      "minLength" : 0,
-      "maxLength" : 1024
-    },
-    "S3InputConfiguration" : {
-      "description" : "Specifies configuration information for the input data for the inference, including input data S3 location.",
-      "type" : "object",
-      "properties" : {
-        "Bucket" : {
-          "$ref" : "#/definitions/Bucket"
+    "InputNameConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ComponentTimestampDelimiter": {
+          "maxLength": 1,
+          "minLength": 0,
+          "pattern": "^(\\-|\\_|\\s)?$",
+          "type": "string"
         },
-        "Prefix" : {
-          "$ref" : "#/definitions/Prefix"
+        "TimestampFormat": {
+          "pattern": "^EPOCH|yyyy-MM-dd-HH-mm-ss|yyyyMMddHHmmss$",
+          "type": "string"
         }
       },
-      "required" : [ "Bucket" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "S3OutputConfiguration" : {
-      "description" : "Specifies configuration information for the output results from the inference, including output S3 location.",
-      "type" : "object",
-      "properties" : {
-        "Bucket" : {
-          "$ref" : "#/definitions/Bucket"
+    "Prefix": {
+      "maxLength": 1024,
+      "minLength": 0,
+      "type": "string"
+    },
+    "S3InputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Bucket": {
+          "$ref": "#/definitions/Bucket"
         },
-        "Prefix" : {
-          "$ref" : "#/definitions/Prefix"
+        "Prefix": {
+          "$ref": "#/definitions/Prefix"
         }
       },
-      "required" : [ "Bucket" ],
-      "additionalProperties" : false
+      "required": [
+        "Bucket"
+      ],
+      "type": "object"
     },
-    "InputNameConfiguration" : {
-      "description" : "Specifies configuration information for the input data for the inference, including timestamp format and delimiter.",
-      "type" : "object",
-      "properties" : {
-        "ComponentTimestampDelimiter" : {
-          "description" : "Indicates the delimiter character used between items in the data.",
-          "type" : "string",
-          "pattern" : "^(\\-|\\_|\\s)?$",
-          "minLength" : 0,
-          "maxLength" : 1
+    "S3OutputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Bucket": {
+          "$ref": "#/definitions/Bucket"
         },
-        "TimestampFormat" : {
-          "description" : "The format of the timestamp, whether Epoch time, or standard, with or without hyphens (-).",
-          "type" : "string",
-          "pattern" : "^EPOCH|yyyy-MM-dd-HH-mm-ss|yyyyMMddHHmmss$"
+        "Prefix": {
+          "$ref": "#/definitions/Prefix"
         }
       },
-      "additionalProperties" : false
+      "required": [
+        "Bucket"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "description" : "A tag is a key-value pair that can be added to a resource as metadata.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "description" : "The key for the specified tag.",
-          "type" : "string",
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
         },
-        "Value" : {
-          "description" : "The value for the specified tag.",
-          "type" : "string",
-          "pattern" : "[\\s\\w+-=\\.:/@]*",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "[\\s\\w+-=\\.:/@]*",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "DataDelayOffsetInMinutes" : {
-      "description" : "A period of time (in minutes) by which inference on the data is delayed after the data starts.",
-      "type" : "integer",
-      "minimum" : 0,
-      "maximum" : 60
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iam:PassRole",
+        "lookoutequipment:CreateInferenceScheduler",
+        "lookoutequipment:DescribeInferenceScheduler"
+      ]
     },
-    "DataInputConfiguration" : {
-      "description" : "Specifies configuration information for the input data for the inference scheduler, including delimiter, format, and dataset location.",
-      "type" : "object",
-      "properties" : {
-        "InputTimeZoneOffset" : {
-          "description" : "Indicates the difference between your time zone and Greenwich Mean Time (GMT).",
-          "type" : "string",
-          "pattern" : "^(\\+|\\-)[0-9]{2}\\:[0-9]{2}$"
-        },
-        "InferenceInputNameConfiguration" : {
-          "$ref" : "#/definitions/InputNameConfiguration"
-        },
-        "S3InputConfiguration" : {
-          "$ref" : "#/definitions/S3InputConfiguration"
-        }
-      },
-      "required" : [ "S3InputConfiguration" ],
-      "additionalProperties" : false
+    "delete": {
+      "permissions": [
+        "lookoutequipment:DeleteInferenceScheduler",
+        "lookoutequipment:StopInferenceScheduler",
+        "lookoutequipment:DescribeInferenceScheduler"
+      ]
     },
-    "DataOutputConfiguration" : {
-      "description" : "Specifies configuration information for the output results for the inference scheduler, including the S3 location for the output.",
-      "type" : "object",
-      "properties" : {
-        "KmsKeyId" : {
-          "description" : "The ID number for the AWS KMS key used to encrypt the inference output.",
-          "type" : "string",
-          "pattern" : "^[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,2048}$",
-          "minLength" : 1,
-          "maxLength" : 2048
-        },
-        "S3OutputConfiguration" : {
-          "$ref" : "#/definitions/S3OutputConfiguration"
-        }
-      },
-      "required" : [ "S3OutputConfiguration" ],
-      "additionalProperties" : false
+    "list": {
+      "permissions": [
+        "lookoutequipment:ListInferenceSchedulers"
+      ]
     },
-    "DataUploadFrequency" : {
-      "description" : "How often data is uploaded to the source S3 bucket for the input data.",
-      "type" : "string",
-      "enum" : [ "PT5M", "PT10M", "PT15M", "PT30M", "PT1H" ]
+    "read": {
+      "permissions": [
+        "lookoutequipment:DescribeInferenceScheduler"
+      ]
     },
-    "InferenceSchedulerName" : {
-      "description" : "The name of the inference scheduler being created.",
-      "type" : "string",
-      "pattern" : "^[0-9a-zA-Z_-]{1,200}$",
-      "minLength" : 1,
-      "maxLength" : 200
-    },
-    "ModelName" : {
-      "description" : "The name of the previously trained ML model being used to create the inference scheduler.",
-      "type" : "string",
-      "pattern" : "^[0-9a-zA-Z_-]{1,200}$",
-      "minLength" : 1,
-      "maxLength" : 200
-    },
-    "RoleArn" : {
-      "description" : "The Amazon Resource Name (ARN) of a role with permission to access the data source being used for the inference.",
-      "type" : "string",
-      "pattern" : "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+",
-      "minLength" : 20,
-      "maxLength" : 2048
-    },
-    "ServerSideKmsKeyId" : {
-      "description" : "Provides the identifier of the AWS KMS customer master key (CMK) used to encrypt inference scheduler data by Amazon Lookout for Equipment.",
-      "type" : "string",
-      "pattern" : "^[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,2048}$",
-      "minLength" : 1,
-      "maxLength" : 2048
-    },
-    "Tags" : {
-      "description" : "Any tags associated with the inference scheduler.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "maxItems" : 200,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "InferenceSchedulerArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the inference scheduler being created.",
-      "type" : "string",
-      "pattern" : "arn:aws(-[^:]+)?:lookoutequipment:[a-zA-Z0-9\\-]*:[0-9]{12}:inference-scheduler\\/.+",
-      "minLength" : 1,
-      "maxLength" : 200
+    "update": {
+      "permissions": [
+        "lookoutequipment:UpdateInferenceScheduler",
+        "lookoutequipment:DescribeInferenceScheduler",
+        "lookoutequipment:StopInferenceScheduler",
+        "lookoutequipment:StartInferenceScheduler"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "DataInputConfiguration", "DataOutputConfiguration", "DataUploadFrequency", "ModelName", "RoleArn" ],
-  "readOnlyProperties" : [ "/properties/InferenceSchedulerArn" ],
-  "createOnlyProperties" : [ "/properties/InferenceSchedulerName", "/properties/ModelName", "/properties/ServerSideKmsKeyId" ],
-  "primaryIdentifier" : [ "/properties/InferenceSchedulerName" ],
-  "taggable" : true,
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iam:PassRole", "lookoutequipment:CreateInferenceScheduler", "lookoutequipment:DescribeInferenceScheduler" ]
+  "primaryIdentifier": [
+    "/properties/InferenceSchedulerName"
+  ],
+  "properties": {
+    "DataDelayOffsetInMinutes": {
+      "maximum": 60,
+      "minimum": 0,
+      "type": "integer"
     },
-    "read" : {
-      "permissions" : [ "lookoutequipment:DescribeInferenceScheduler" ]
+    "DataInputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "InferenceInputNameConfiguration": {
+          "$ref": "#/definitions/InputNameConfiguration"
+        },
+        "InputTimeZoneOffset": {
+          "pattern": "^(\\+|\\-)[0-9]{2}\\:[0-9]{2}$",
+          "type": "string"
+        },
+        "S3InputConfiguration": {
+          "$ref": "#/definitions/S3InputConfiguration"
+        }
+      },
+      "required": [
+        "S3InputConfiguration"
+      ],
+      "type": "object"
     },
-    "delete" : {
-      "permissions" : [ "lookoutequipment:DeleteInferenceScheduler", "lookoutequipment:StopInferenceScheduler", "lookoutequipment:DescribeInferenceScheduler" ]
+    "DataOutputConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "KmsKeyId": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,2048}$",
+          "type": "string"
+        },
+        "S3OutputConfiguration": {
+          "$ref": "#/definitions/S3OutputConfiguration"
+        }
+      },
+      "required": [
+        "S3OutputConfiguration"
+      ],
+      "type": "object"
     },
-    "update" : {
-      "permissions" : [ "lookoutequipment:UpdateInferenceScheduler", "lookoutequipment:DescribeInferenceScheduler", "lookoutequipment:StopInferenceScheduler", "lookoutequipment:StartInferenceScheduler" ]
+    "DataUploadFrequency": {
+      "enum": [
+        "PT5M",
+        "PT10M",
+        "PT15M",
+        "PT30M",
+        "PT1H"
+      ],
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "lookoutequipment:ListInferenceSchedulers" ]
+    "InferenceSchedulerArn": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "arn:aws(-[^:]+)?:lookoutequipment:[a-zA-Z0-9\\-]*:[0-9]{12}:inference-scheduler\\/.+",
+      "type": "string"
+    },
+    "InferenceSchedulerName": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^[0-9a-zA-Z_-]{1,200}$",
+      "type": "string"
+    },
+    "ModelName": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^[0-9a-zA-Z_-]{1,200}$",
+      "type": "string"
+    },
+    "RoleArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+",
+      "type": "string"
+    },
+    "ServerSideKmsKeyId": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,2048}$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array",
+      "uniqueItems": true
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/InferenceSchedulerArn"
+  ],
+  "required": [
+    "DataInputConfiguration",
+    "DataOutputConfiguration",
+    "DataUploadFrequency",
+    "ModelName",
+    "RoleArn"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "taggable": true,
+  "typeName": "AWS::LookoutEquipment::InferenceScheduler"
 }

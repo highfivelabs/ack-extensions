@@ -47,19 +47,14 @@ spec:
           spec:
             properties:
               connectorConfiguration:
-                description: The configuration for the connector. Specify the third-party
-                  cloud provider configuration.
                 properties:
                   azure:
-                    description: Configuration for connecting to Microsoft Azure.
                     properties:
                       clientIdentifier:
-                        description: The Azure client (application) identifier.
                         maxLength: 128
                         minLength: 1
                         type: string
                       tenantIdentifier:
-                        description: The Azure tenant identifier.
                         maxLength: 128
                         minLength: 1
                         type: string
@@ -74,21 +69,13 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: The tags for the connector.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -122,7 +109,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the connector.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -176,11 +162,8 @@ spec:
                   type: object
                 type: array
               createdTime:
-                description: The time at which the connector was created.
                 type: string
               name:
-                description: The name of the connector. AWS Config automatically assigns
-                  the name when creating the Connector.
                 type: string
             type: object
         required:

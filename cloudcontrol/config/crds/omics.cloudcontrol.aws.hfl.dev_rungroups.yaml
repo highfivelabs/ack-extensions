@@ -69,11 +69,9 @@ spec:
                 type: string
               tags:
                 additionalProperties:
-                  description: Resource tag value
                   maxLength: 256
                   minLength: 0
                   type: string
-                description: A map of resource tags
                 type: object
             type: object
           status:

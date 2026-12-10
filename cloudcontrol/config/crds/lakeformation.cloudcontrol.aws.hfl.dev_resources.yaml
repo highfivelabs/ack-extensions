@@ -49,19 +49,14 @@ spec:
           spec:
             properties:
               hybridAccessEnabled:
-                description: Indicates whether the data access of tables pointing
-                  to the location can be managed by both Lake Formation permissions
-                  as well as Amazon S3 bucket policies.
                 type: boolean
               resourceArn:
-                description: The Amazon Resource Name (ARN) of the Data Source.
                 type: string
                 x-kubernetes-validations:
                 - message: 'resourceArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: The IAM role that registered a resource.
                 type: string
               roleRef:
                 description: 'A reference to a Role (iam.services.k8s.aws) whose status.ackResourceMetadata.arn
@@ -79,12 +74,8 @@ spec:
                     type: object
                 type: object
               useServiceLinkedRole:
-                description: Designates a trusted caller, an IAM principal, by registering
-                  this caller with the Data Catalog.
                 type: boolean
               withFederation:
-                description: Allows Lake Formation to assume a role to access tables
-                  in a federated database.
                 type: boolean
             required:
             - resourceArn
@@ -164,9 +155,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The CloudFormation primary identifier for the LakeFormation::Resource.
-                  Mirrors ResourceArn once the resource exists; populated by the handler.
-                  Customers should reference the LakeFormation::Resource by ResourceArn.
                 type: string
             type: object
         required:

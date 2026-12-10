@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               capabilities:
-                description: A list of capabilities that the scene uses to render.
                 items:
                   maxLength: 256
                   minLength: 0
@@ -57,18 +56,14 @@ spec:
                 minItems: 0
                 type: array
               contentLocation:
-                description: The relative path that specifies the location of the
-                  content definition file.
                 maxLength: 256
                 minLength: 0
                 type: string
               description:
-                description: The description of the scene.
                 maxLength: 512
                 minLength: 0
                 type: string
               sceneId:
-                description: The ID of the scene.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -81,17 +76,14 @@ spec:
                   maxLength: 2048
                   minLength: 0
                   type: string
-                description: A key-value pair of scene metadata for the scene.
                 type: object
               tags:
                 additionalProperties:
                   maxLength: 256
                   minLength: 1
                   type: string
-                description: A key-value pair to associate with a resource.
                 type: object
               workspaceId:
-                description: The ID of the scene.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -128,7 +120,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the scene.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -186,8 +177,6 @@ spec:
               generatedSceneMetadata:
                 additionalProperties:
                   type: string
-                description: A key-value pair of generated scene metadata for the
-                  scene.
                 type: object
               updateDateTime:
                 type: string

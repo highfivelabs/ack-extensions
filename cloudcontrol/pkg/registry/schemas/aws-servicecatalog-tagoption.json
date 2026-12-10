@@ -1,47 +1,63 @@
 {
-  "typeName" : "AWS::ServiceCatalog::TagOption",
-  "description" : "Resource type definition for AWS::ServiceCatalog::TagOption",
-  "additionalProperties" : false,
-  "properties" : {
-    "Id" : {
-      "type" : "string",
-      "description" : "The TagOption identifier."
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Value",
+    "/properties/Key"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "servicecatalog:CreateTagOption"
+      ]
     },
-    "Active" : {
-      "type" : "boolean",
-      "description" : "The TagOption active state."
+    "delete": {
+      "permissions": [
+        "servicecatalog:DeleteTagOption"
+      ]
     },
-    "Value" : {
-      "type" : "string",
-      "description" : "The TagOption value."
+    "list": {
+      "permissions": [
+        "servicecatalog:ListTagOptions"
+      ]
     },
-    "Key" : {
-      "type" : "string",
-      "description" : "The TagOption key."
+    "read": {
+      "permissions": [
+        "servicecatalog:DescribeTagOption"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "servicecatalog:UpdateTagOption",
+        "servicecatalog:DescribeTagOption"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : false
-  },
-  "required" : [ "Value", "Key" ],
-  "createOnlyProperties" : [ "/properties/Value", "/properties/Key" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "readOnlyProperties" : [ "/properties/Id" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "servicecatalog:CreateTagOption" ]
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Active": {
+      "type": "boolean"
     },
-    "read" : {
-      "permissions" : [ "servicecatalog:DescribeTagOption" ]
+    "Id": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "servicecatalog:UpdateTagOption", "servicecatalog:DescribeTagOption" ]
+    "Key": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "servicecatalog:DeleteTagOption" ]
-    },
-    "list" : {
-      "permissions" : [ "servicecatalog:ListTagOptions" ]
+    "Value": {
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Id"
+  ],
+  "required": [
+    "Value",
+    "Key"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::ServiceCatalog::TagOption"
 }

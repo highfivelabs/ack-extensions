@@ -60,31 +60,18 @@ spec:
                 minLength: 1
                 type: string
               configuration:
-                description: |-
-                  <p>The theme configuration. This configuration contains all of the display properties for
-                              a theme.</p>
                 properties:
                   dataColorPalette:
-                    description: |-
-                      <p>The theme colors that are used for data colors in charts. The colors description is a
-                                  hexadecimal color code that consists of six alphanumerical characters, prefixed with
-                                      <code>#</code>, for example #37BFF5. </p>
                     properties:
                       colors:
-                        description: <p>The hexadecimal codes for the colors.</p>
                         items:
                           type: string
                         maxItems: 100
                         minItems: 0
                         type: array
                       emptyFillColor:
-                        description: |-
-                          <p>The hexadecimal code of a color that applies to charts where a lack of data is
-                                      highlighted.</p>
                         type: string
                       minMaxGradient:
-                        description: <p>The minimum and maximum hexadecimal codes
-                          that describe a color gradient. </p>
                         items:
                           type: string
                         maxItems: 100
@@ -92,40 +79,25 @@ spec:
                         type: array
                     type: object
                   sheet:
-                    description: <p>The theme display options for sheets. </p>
                     properties:
                       background:
                         properties:
                           color:
-                            description: String to encapsulate the most generic way
-                              Color can be formatted (words, hexStrings etc)
                             type: string
                           gradient:
                             type: string
                         type: object
                       tile:
-                        description: <p>Display options related to tiles on a sheet.</p>
                         properties:
                           backgroundColor:
-                            description: String to encapsulate the most generic way
-                              Color can be formatted (words, hexStrings etc)
                             type: string
                           border:
-                            description: <p>The display options for tile borders for
-                              visuals.</p>
                             properties:
                               color:
-                                description: String to encapsulate the most generic
-                                  way Color can be formatted (words, hexStrings etc)
                                 type: string
                               show:
-                                description: <p>The option to enable display of borders
-                                  for visuals.</p>
                                 type: boolean
                               width:
-                                description: String to encapsulate the most generic
-                                  way Width can be formatted with whatever units (px,
-                                  em etc)
                                 maxLength: 50
                                 minLength: 0
                                 type: string
@@ -140,26 +112,15 @@ spec:
                             type: string
                         type: object
                       tileLayout:
-                        description: <p>The display options for the layout of tiles
-                          on a sheet.</p>
                         properties:
                           gutter:
-                            description: <p>The display options for gutter spacing
-                              between tiles on a sheet.</p>
                             properties:
                               show:
-                                description: |-
-                                  <p>This Boolean value controls whether to display a gutter space between sheet tiles.
-                                          </p>
                                 type: boolean
                             type: object
                           margin:
-                            description: <p>The display options for margins around
-                              the outside edge of sheets.</p>
                             properties:
                               show:
-                                description: <p>This Boolean value controls whether
-                                  to display sheet margins.</p>
                                 type: boolean
                             type: object
                         type: object
@@ -176,13 +137,10 @@ spec:
                             - NONE
                             type: string
                           fontFamily:
-                            description: <p>The font family that you want to use.</p>
                             type: string
                           fontSize:
                             properties:
                               absolute:
-                                description: <p>The font size that you want to use
-                                  in px.</p>
                                 type: string
                             type: object
                           fontStyle:
@@ -209,13 +167,10 @@ spec:
                             - NONE
                             type: string
                           fontFamily:
-                            description: <p>The font family that you want to use.</p>
                             type: string
                           fontSize:
                             properties:
                               absolute:
-                                description: <p>The font size that you want to use
-                                  in px.</p>
                                 type: string
                             type: object
                           fontStyle:
@@ -242,13 +197,10 @@ spec:
                             - NONE
                             type: string
                           fontFamily:
-                            description: <p>The font family that you want to use.</p>
                             type: string
                           fontSize:
                             properties:
                               absolute:
-                                description: <p>The font size that you want to use
-                                  in px.</p>
                                 type: string
                             type: object
                           fontStyle:
@@ -284,13 +236,10 @@ spec:
                             - NONE
                             type: string
                           fontFamily:
-                            description: <p>The font family that you want to use.</p>
                             type: string
                           fontSize:
                             properties:
                               absolute:
-                                description: <p>The font size that you want to use
-                                  in px.</p>
                                 type: string
                             type: object
                           fontStyle:
@@ -317,13 +266,10 @@ spec:
                             - NONE
                             type: string
                           fontFamily:
-                            description: <p>The font family that you want to use.</p>
                             type: string
                           fontSize:
                             properties:
                               absolute:
-                                description: <p>The font size that you want to use
-                                  in px.</p>
                                 type: string
                             type: object
                           fontStyle:
@@ -352,13 +298,10 @@ spec:
                                 - NONE
                                 type: string
                               fontFamily:
-                                description: <p>The font family that you want to use.</p>
                                 type: string
                               fontSize:
                                 properties:
                                   absolute:
-                                    description: <p>The font size that you want to
-                                      use in px.</p>
                                     type: string
                                 type: object
                               fontStyle:
@@ -399,13 +342,10 @@ spec:
                                 - NONE
                                 type: string
                               fontFamily:
-                                description: <p>The font family that you want to use.</p>
                                 type: string
                               fontSize:
                                 properties:
                                   absolute:
-                                    description: <p>The font size that you want to
-                                      use in px.</p>
                                     type: string
                                 type: object
                               fontStyle:
@@ -436,85 +376,38 @@ spec:
                         type: object
                     type: object
                   uiColorPalette:
-                    description: |-
-                      <p>The theme colors that apply to UI and to charts, excluding data colors. The colors
-                                  description is a hexadecimal color code that consists of six alphanumerical characters,
-                                  prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Amazon Quick</a> in the <i>Amazon Quick User
-                                      Guide.</i>
-                               </p>
                     properties:
                       accent:
-                        description: <p>This color is that applies to selected states
-                          and buttons.</p>
                         type: string
                       accentForeground:
-                        description: |-
-                          <p>The foreground color that applies to any text or other elements that appear over the
-                                      accent color.</p>
                         type: string
                       danger:
-                        description: <p>The color that applies to error messages.</p>
                         type: string
                       dangerForeground:
-                        description: |-
-                          <p>The foreground color that applies to any text or other elements that appear over the
-                                      error color.</p>
                         type: string
                       dimension:
-                        description: |-
-                          <p>The color that applies to the names of fields that are identified as
-                                      dimensions.</p>
                         type: string
                       dimensionForeground:
-                        description: |-
-                          <p>The foreground color that applies to any text or other elements that appear over the
-                                      dimension color.</p>
                         type: string
                       measure:
-                        description: <p>The color that applies to the names of fields
-                          that are identified as measures.</p>
                         type: string
                       measureForeground:
-                        description: |-
-                          <p>The foreground color that applies to any text or other elements that appear over the
-                                      measure color.</p>
                         type: string
                       primaryBackground:
-                        description: <p>The background color that applies to visuals
-                          and other high emphasis UI.</p>
                         type: string
                       primaryForeground:
-                        description: |-
-                          <p>The color of text and other foreground elements that appear over the primary
-                                      background regions, such as grid lines, borders, table banding, icons, and so on.</p>
                         type: string
                       secondaryBackground:
-                        description: <p>The background color that applies to the sheet
-                          background and sheet controls.</p>
                         type: string
                       secondaryForeground:
-                        description: |-
-                          <p>The foreground color that applies to any sheet title, sheet control text, or UI that
-                                      appears over the secondary background.</p>
                         type: string
                       success:
-                        description: |-
-                          <p>The color that applies to success messages, for example the check mark for a
-                                      successful download.</p>
                         type: string
                       successForeground:
-                        description: |-
-                          <p>The foreground color that applies to any text or other elements that appear over the
-                                      success color.</p>
                         type: string
                       warning:
-                        description: <p>This color that applies to warning and informational
-                          messages.</p>
                         type: string
                       warningForeground:
-                        description: |-
-                          <p>The foreground color that applies to any text or other elements that appear over the
-                                      warning color.</p>
                         type: string
                     type: object
                 type: object
@@ -524,33 +417,14 @@ spec:
                 type: string
               permissions:
                 items:
-                  description: <p>Permission for the resource.</p>
                   properties:
                     actions:
-                      description: <p>The IAM action to grant or revoke permissions
-                        on.</p>
                       items:
                         type: string
                       maxItems: 30
                       minItems: 1
                       type: array
                     principal:
-                      description: |-
-                        <p>The Amazon Resource Name (ARN) of the principal. This can be one of the
-                                    following:</p>
-                                 <ul>
-                                    <li>
-                                       <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
-                                    </li>
-                                    <li>
-                                       <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
-                                    </li>
-                                    <li>
-                                       <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
-                                            ARN. Use this option only to share resources (templates) across Amazon Web Services accounts.
-                                            (This is less common.) </p>
-                                    </li>
-                                 </ul>
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -563,17 +437,12 @@ spec:
                 type: array
               tags:
                 items:
-                  description: |-
-                    <p>The key or keys of the key-value pairs for the resource tag or tags assigned to the
-                                resource.</p>
                   properties:
                     key:
-                      description: <p>Tag key.</p>
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: <p>Tag value.</p>
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -627,7 +496,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: <p>The Amazon Resource Name (ARN) of the theme.</p>
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -681,89 +549,52 @@ spec:
                   type: object
                 type: array
               createdTime:
-                description: <p>The date and time that the theme was created.</p>
                 type: string
               lastUpdatedTime:
-                description: <p>The date and time that the theme was last updated.</p>
                 type: string
               type:
                 type: string
               version:
-                description: <p>A version of a theme.</p>
                 properties:
                   arn:
-                    description: <p>The Amazon Resource Name (ARN) of the resource.</p>
                     type: string
                   baseThemeId:
-                    description: |-
-                      <p>The Amazon Quick-defined ID of the theme that a custom theme inherits from. All
-                                  themes initially inherit from a default Quick theme.</p>
                     type: string
                   configuration:
-                    description: |-
-                      <p>The theme configuration. This configuration contains all of the display properties for
-                                  a theme.</p>
                     properties:
                       dataColorPalette:
-                        description: |-
-                          <p>The theme colors that are used for data colors in charts. The colors description is a
-                                      hexadecimal color code that consists of six alphanumerical characters, prefixed with
-                                          <code>#</code>, for example #37BFF5. </p>
                         properties:
                           colors:
-                            description: <p>The hexadecimal codes for the colors.</p>
                             items:
                               type: string
                             type: array
                           emptyFillColor:
-                            description: |-
-                              <p>The hexadecimal code of a color that applies to charts where a lack of data is
-                                          highlighted.</p>
                             type: string
                           minMaxGradient:
-                            description: <p>The minimum and maximum hexadecimal codes
-                              that describe a color gradient. </p>
                             items:
                               type: string
                             type: array
                         type: object
                       sheet:
-                        description: <p>The theme display options for sheets. </p>
                         properties:
                           background:
                             properties:
                               color:
-                                description: String to encapsulate the most generic
-                                  way Color can be formatted (words, hexStrings etc)
                                 type: string
                               gradient:
                                 type: string
                             type: object
                           tile:
-                            description: <p>Display options related to tiles on a
-                              sheet.</p>
                             properties:
                               backgroundColor:
-                                description: String to encapsulate the most generic
-                                  way Color can be formatted (words, hexStrings etc)
                                 type: string
                               border:
-                                description: <p>The display options for tile borders
-                                  for visuals.</p>
                                 properties:
                                   color:
-                                    description: String to encapsulate the most generic
-                                      way Color can be formatted (words, hexStrings
-                                      etc)
                                     type: string
                                   show:
-                                    description: <p>The option to enable display of
-                                      borders for visuals.</p>
                                     type: boolean
                                   width:
-                                    description: String to encapsulate the most generic
-                                      way Width can be formatted with whatever units
-                                      (px, em etc)
                                     type: string
                                 type: object
                               borderRadius:
@@ -772,26 +603,15 @@ spec:
                                 type: string
                             type: object
                           tileLayout:
-                            description: <p>The display options for the layout of
-                              tiles on a sheet.</p>
                             properties:
                               gutter:
-                                description: <p>The display options for gutter spacing
-                                  between tiles on a sheet.</p>
                                 properties:
                                   show:
-                                    description: |-
-                                      <p>This Boolean value controls whether to display a gutter space between sheet tiles.
-                                              </p>
                                     type: boolean
                                 type: object
                               margin:
-                                description: <p>The display options for margins around
-                                  the outside edge of sheets.</p>
                                 properties:
                                   show:
-                                    description: <p>This Boolean value controls whether
-                                      to display sheet margins.</p>
                                     type: boolean
                                 type: object
                             type: object
@@ -805,13 +625,10 @@ spec:
                               fontDecoration:
                                 type: string
                               fontFamily:
-                                description: <p>The font family that you want to use.</p>
                                 type: string
                               fontSize:
                                 properties:
                                   absolute:
-                                    description: <p>The font size that you want to
-                                      use in px.</p>
                                     type: string
                                 type: object
                               fontStyle:
@@ -829,13 +646,10 @@ spec:
                               fontDecoration:
                                 type: string
                               fontFamily:
-                                description: <p>The font family that you want to use.</p>
                                 type: string
                               fontSize:
                                 properties:
                                   absolute:
-                                    description: <p>The font size that you want to
-                                      use in px.</p>
                                     type: string
                                 type: object
                               fontStyle:
@@ -853,13 +667,10 @@ spec:
                               fontDecoration:
                                 type: string
                               fontFamily:
-                                description: <p>The font family that you want to use.</p>
                                 type: string
                               fontSize:
                                 properties:
                                   absolute:
-                                    description: <p>The font size that you want to
-                                      use in px.</p>
                                     type: string
                                 type: object
                               fontStyle:
@@ -884,13 +695,10 @@ spec:
                               fontDecoration:
                                 type: string
                               fontFamily:
-                                description: <p>The font family that you want to use.</p>
                                 type: string
                               fontSize:
                                 properties:
                                   absolute:
-                                    description: <p>The font size that you want to
-                                      use in px.</p>
                                     type: string
                                 type: object
                               fontStyle:
@@ -908,13 +716,10 @@ spec:
                               fontDecoration:
                                 type: string
                               fontFamily:
-                                description: <p>The font family that you want to use.</p>
                                 type: string
                               fontSize:
                                 properties:
                                   absolute:
-                                    description: <p>The font size that you want to
-                                      use in px.</p>
                                     type: string
                                 type: object
                               fontStyle:
@@ -934,14 +739,10 @@ spec:
                                   fontDecoration:
                                     type: string
                                   fontFamily:
-                                    description: <p>The font family that you want
-                                      to use.</p>
                                     type: string
                                   fontSize:
                                     properties:
                                       absolute:
-                                        description: <p>The font size that you want
-                                          to use in px.</p>
                                         type: string
                                     type: object
                                   fontStyle:
@@ -966,14 +767,10 @@ spec:
                                   fontDecoration:
                                     type: string
                                   fontFamily:
-                                    description: <p>The font family that you want
-                                      to use.</p>
                                     type: string
                                   fontSize:
                                     properties:
                                       absolute:
-                                        description: <p>The font size that you want
-                                          to use in px.</p>
                                         type: string
                                     type: object
                                   fontStyle:
@@ -991,102 +788,49 @@ spec:
                             type: object
                         type: object
                       uiColorPalette:
-                        description: |-
-                          <p>The theme colors that apply to UI and to charts, excluding data colors. The colors
-                                      description is a hexadecimal color code that consists of six alphanumerical characters,
-                                      prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Amazon Quick</a> in the <i>Amazon Quick User
-                                          Guide.</i>
-                                   </p>
                         properties:
                           accent:
-                            description: <p>This color is that applies to selected
-                              states and buttons.</p>
                             type: string
                           accentForeground:
-                            description: |-
-                              <p>The foreground color that applies to any text or other elements that appear over the
-                                          accent color.</p>
                             type: string
                           danger:
-                            description: <p>The color that applies to error messages.</p>
                             type: string
                           dangerForeground:
-                            description: |-
-                              <p>The foreground color that applies to any text or other elements that appear over the
-                                          error color.</p>
                             type: string
                           dimension:
-                            description: |-
-                              <p>The color that applies to the names of fields that are identified as
-                                          dimensions.</p>
                             type: string
                           dimensionForeground:
-                            description: |-
-                              <p>The foreground color that applies to any text or other elements that appear over the
-                                          dimension color.</p>
                             type: string
                           measure:
-                            description: <p>The color that applies to the names of
-                              fields that are identified as measures.</p>
                             type: string
                           measureForeground:
-                            description: |-
-                              <p>The foreground color that applies to any text or other elements that appear over the
-                                          measure color.</p>
                             type: string
                           primaryBackground:
-                            description: <p>The background color that applies to visuals
-                              and other high emphasis UI.</p>
                             type: string
                           primaryForeground:
-                            description: |-
-                              <p>The color of text and other foreground elements that appear over the primary
-                                          background regions, such as grid lines, borders, table banding, icons, and so on.</p>
                             type: string
                           secondaryBackground:
-                            description: <p>The background color that applies to the
-                              sheet background and sheet controls.</p>
                             type: string
                           secondaryForeground:
-                            description: |-
-                              <p>The foreground color that applies to any sheet title, sheet control text, or UI that
-                                          appears over the secondary background.</p>
                             type: string
                           success:
-                            description: |-
-                              <p>The color that applies to success messages, for example the check mark for a
-                                          successful download.</p>
                             type: string
                           successForeground:
-                            description: |-
-                              <p>The foreground color that applies to any text or other elements that appear over the
-                                          success color.</p>
                             type: string
                           warning:
-                            description: <p>This color that applies to warning and
-                              informational messages.</p>
                             type: string
                           warningForeground:
-                            description: |-
-                              <p>The foreground color that applies to any text or other elements that appear over the
-                                          warning color.</p>
                             type: string
                         type: object
                     type: object
                   createdTime:
-                    description: <p>The date and time that this theme version was
-                      created.</p>
                     type: string
                   description:
-                    description: <p>The description of the theme.</p>
                     type: string
                   errors:
-                    description: <p>Errors associated with the theme.</p>
                     items:
-                      description: <p>Theme error.</p>
                       properties:
                         message:
-                          description: <p>The error message.</p>
                           type: string
                         type:
                           type: string
@@ -1095,7 +839,6 @@ spec:
                   status:
                     type: string
                   versionNumber:
-                    description: <p>The version number of the theme.</p>
                     type: number
                 type: object
             type: object

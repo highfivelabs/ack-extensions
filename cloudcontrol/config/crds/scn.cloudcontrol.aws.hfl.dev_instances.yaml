@@ -48,27 +48,21 @@ spec:
           spec:
             properties:
               instanceDescription:
-                description: The instance description.
                 maxLength: 501
                 minLength: 0
                 type: string
               instanceName:
-                description: The instance name.
                 maxLength: 63
                 minLength: 0
                 type: string
               tags:
-                description: Tags for the instance.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -79,7 +73,6 @@ spec:
                 maxItems: 200
                 type: array
               webAppDnsDomain:
-                description: The WebApp DNS domain name of the instance.
                 type: string
                 x-kubernetes-validations:
                 - message: 'webAppDnsDomain is create-only (CloudFormation createOnlyProperties):
@@ -107,10 +100,8 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the instance.
                 type: string
               awsAccountId:
-                description: The AWS account ID that owns the instance.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -164,19 +155,14 @@ spec:
                   type: object
                 type: array
               createdTime:
-                description: The instance creation timestamp.
                 type: string
               instanceId:
-                description: The instance identifier.
                 type: string
               lastModifiedTime:
-                description: The instance last modified timestamp.
                 type: string
               state:
-                description: The state of the instance.
                 type: string
               versionNumber:
-                description: The version number of the instance.
                 type: number
             type: object
         required:

@@ -1,65 +1,85 @@
 {
-  "typeName" : "AWS::ServiceCatalog::ResourceUpdateConstraint",
-  "description" : "Resource type definition for AWS::ServiceCatalog::ResourceUpdateConstraint",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-servicecatalog/tree/master/aws-servicecatalog-resourceupdateconstraint.git",
-  "additionalProperties" : false,
-  "properties" : {
-    "Id" : {
-      "type" : "string",
-      "description" : "Unique identifier for the constraint"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/PortfolioId",
+    "/properties/ProductId"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "servicecatalog:CreateConstraint",
+        "servicecatalog:DescribeConstraint"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "description" : "The description of the constraint"
+    "delete": {
+      "permissions": [
+        "servicecatalog:DeleteConstraint"
+      ]
     },
-    "AcceptLanguage" : {
-      "type" : "string",
-      "description" : "The language code"
-    },
-    "TagUpdateOnProvisionedProduct" : {
-      "type" : "string",
-      "description" : "ALLOWED or NOT_ALLOWED, to permit or prevent changes to the tags on provisioned instances of the specified portfolio / product combination"
-    },
-    "PortfolioId" : {
-      "type" : "string",
-      "description" : "The portfolio identifier"
-    },
-    "ProductId" : {
-      "type" : "string",
-      "description" : "The product identifier"
-    }
-  },
-  "required" : [ "TagUpdateOnProvisionedProduct", "PortfolioId", "ProductId" ],
-  "createOnlyProperties" : [ "/properties/PortfolioId", "/properties/ProductId" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "readOnlyProperties" : [ "/properties/Id" ],
-  "writeOnlyProperties" : [ "/properties/AcceptLanguage" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "servicecatalog:CreateConstraint", "servicecatalog:DescribeConstraint" ]
-    },
-    "read" : {
-      "permissions" : [ "servicecatalog:DescribeConstraint" ]
-    },
-    "update" : {
-      "permissions" : [ "servicecatalog:UpdateConstraint", "servicecatalog:DescribeConstraint" ]
-    },
-    "delete" : {
-      "permissions" : [ "servicecatalog:DeleteConstraint" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "PortfolioId" : {
-            "$ref" : "resource-schema.json#/properties/PortfolioId"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "PortfolioId": {
+            "$ref": "resource-schema.json#/properties/PortfolioId"
           }
         },
-        "required" : [ "PortfolioId" ]
+        "required": [
+          "PortfolioId"
+        ]
       },
-      "permissions" : [ "servicecatalog:ListConstraintsForPortfolio" ]
+      "permissions": [
+        "servicecatalog:ListConstraintsForPortfolio"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "servicecatalog:DescribeConstraint"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "servicecatalog:UpdateConstraint",
+        "servicecatalog:DescribeConstraint"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : false
-  }
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "AcceptLanguage": {
+      "type": "string"
+    },
+    "Description": {
+      "type": "string"
+    },
+    "Id": {
+      "type": "string"
+    },
+    "PortfolioId": {
+      "type": "string"
+    },
+    "ProductId": {
+      "type": "string"
+    },
+    "TagUpdateOnProvisionedProduct": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Id"
+  ],
+  "required": [
+    "TagUpdateOnProvisionedProduct",
+    "PortfolioId",
+    "ProductId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-servicecatalog/tree/master/aws-servicecatalog-resourceupdateconstraint.git",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::ServiceCatalog::ResourceUpdateConstraint",
+  "writeOnlyProperties": [
+    "/properties/AcceptLanguage"
+  ]
 }

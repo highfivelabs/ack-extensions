@@ -48,27 +48,21 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the application.
                 maxLength: 600
                 minLength: 0
                 type: string
               name:
-                description: The name of the application.
                 maxLength: 256
                 minLength: 1
                 type: string
               tags:
-                description: A set of tags to associate with the application.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -98,10 +92,8 @@ spec:
                 - region
                 type: object
               applicationID:
-                description: The ID of the application.
                 type: string
               arn:
-                description: The ARN of the application.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -155,13 +147,10 @@ spec:
                   type: object
                 type: array
               creationDateTime:
-                description: The date and time the application was created.
                 type: string
               isArchived:
-                description: Whether the application is archived.
                 type: boolean
               lastModifiedDateTime:
-                description: The date and time the application was last modified.
                 type: string
             type: object
         required:

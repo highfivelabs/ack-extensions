@@ -41,7 +41,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: DBRoleAssociation is the Schema for the DBRoleAssociations API.
         properties:
           apiVersion:
             description: |-
@@ -76,7 +75,6 @@ spec:
               instead).
             properties:
               dbClusterIdentifier:
-                description: The identifier of an Aurora DB cluster. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -98,7 +96,6 @@ spec:
                     type: object
                 type: object
               dbInstanceIdentifier:
-                description: The identifier of an RDS DB instance. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -120,17 +117,11 @@ spec:
                     type: object
                 type: object
               featureName:
-                description: |-
-                  The feature the role is for, as RDS names it for the engine
-                  (DescribeDBEngineVersions, SupportedFeatureNames): for example
-                  s3Import, s3Export, Lambda, S3_INTEGRATION. Required for a DB
-                  instance. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               roleARN:
-                description: The ARN of the IAM role. Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set

@@ -49,17 +49,12 @@ spec:
           spec:
             properties:
               attributes:
-                description: Attributes that are related to the media stream.
                 properties:
                   fmtp:
-                    description: A set of parameters that define the media stream.
                     properties:
                       channelOrder:
-                        description: The format of the audio channel. Can only be
-                          specified for an audio media stream.
                         type: string
                       colorimetry:
-                        description: The format used for the representation of color.
                         enum:
                         - BT601
                         - BT709
@@ -70,30 +65,22 @@ spec:
                         - XYZ
                         type: string
                       exactFramerate:
-                        description: 'The frame rate for the video stream, in frames/second.
-                          For example: 60000/1001.'
                         type: string
                       par:
-                        description: The pixel aspect ratio (PAR) of the video.
                         type: string
                       range:
-                        description: The encoding range of the video.
                         enum:
                         - NARROW
                         - FULL
                         - FULLPROTECT
                         type: string
                       scanMode:
-                        description: The type of compression that was used to smooth
-                          the video's appearance.
                         enum:
                         - progressive
                         - interlace
                         - progressive-segmented-frame
                         type: string
                       tcs:
-                        description: The transfer characteristic system (TCS) that
-                          is used in the video.
                         enum:
                         - SDR
                         - PQ
@@ -107,63 +94,44 @@ spec:
                         type: string
                     type: object
                   lang:
-                    description: The audio language, in a format that is recognized
-                      by the receiver. Can only be specified for an audio media stream.
                     type: string
                 type: object
               clockRate:
-                description: The sample rate (in Hz) for the stream. If the media
-                  stream type is video or ancillary data, set this value to 90000.
-                  If the media stream type is audio, set this value to either 48000
-                  or 96000.
                 type: integer
               description:
-                description: A description that can help you quickly identify what
-                  your media stream is used for.
                 type: string
               flowArn:
-                description: The Amazon Resource Name (ARN) of the flow that the media
-                  stream belongs to.
                 type: string
                 x-kubernetes-validations:
                 - message: 'flowArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               mediaStreamId:
-                description: A unique identifier for the media stream.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'mediaStreamId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               mediaStreamName:
-                description: A name that helps you distinguish one media stream from
-                  another.
                 type: string
                 x-kubernetes-validations:
                 - message: 'mediaStreamName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               mediaStreamType:
-                description: The type of media stream.
                 enum:
                 - video
                 - audio
                 - ancillary-data
                 type: string
               tags:
-                description: The key-value pairs that can be used to tag and organize
-                  the media stream.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -173,8 +141,6 @@ spec:
                   type: object
                 type: array
               videoFormat:
-                description: The resolution of the video. Required for a video media
-                  stream and rejected for other media stream types.
                 type: string
             required:
             - flowArn
@@ -209,8 +175,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the media stream, composed
-                  of the flow ARN followed by /mediaStream/ and the media stream name.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -264,9 +228,6 @@ spec:
                   type: object
                 type: array
               fmt:
-                description: The format type number (sometimes referred to as RTP
-                  payload type) of the media stream. MediaConnect assigns this value
-                  to the media stream.
                 type: integer
             type: object
         required:

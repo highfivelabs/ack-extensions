@@ -1,101 +1,150 @@
 {
-  "typeName" : "AWS::IoT::ProvisioningTemplate",
-  "description" : "Creates a fleet provisioning template.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "ProvisioningHook" : {
-      "type" : "object",
-      "properties" : {
-        "TargetArn" : {
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/TemplateName",
+    "/properties/TemplateType"
+  ],
+  "definitions": {
+    "ProvisioningHook": {
+      "additionalProperties": false,
+      "properties": {
+        "PayloadVersion": {
+          "type": "string"
         },
-        "PayloadVersion" : {
-          "type" : "string"
+        "TargetArn": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "Key", "Value" ]
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "TemplateArn" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iam:GetRole",
+        "iam:PassRole",
+        "iot:CreateProvisioningTemplate",
+        "iot:DescribeProvisioningTemplate",
+        "iot:TagResource",
+        "iot:ListTagsForResource",
+        "kms:Decrypt"
+      ]
     },
-    "TemplateName" : {
-      "type" : "string",
-      "pattern" : "^[0-9A-Za-z_-]+$",
-      "minLength" : 1,
-      "maxLength" : 36
+    "delete": {
+      "permissions": [
+        "iot:DeleteProvisioningTemplate",
+        "iot:DescribeProvisioningTemplate",
+        "kms:Decrypt"
+      ]
     },
-    "Description" : {
-      "type" : "string",
-      "maxLength" : 500
+    "list": {
+      "permissions": [
+        "iot:ListProvisioningTemplates"
+      ]
     },
-    "Enabled" : {
-      "type" : "boolean"
+    "read": {
+      "permissions": [
+        "iot:DescribeProvisioningTemplate",
+        "iot:ListTagsForResource",
+        "kms:Decrypt"
+      ]
     },
-    "ProvisioningRoleArn" : {
-      "type" : "string"
-    },
-    "TemplateBody" : {
-      "type" : "string"
-    },
-    "TemplateType" : {
-      "type" : "string",
-      "enum" : [ "FLEET_PROVISIONING", "JITP" ]
-    },
-    "PreProvisioningHook" : {
-      "$ref" : "#/definitions/ProvisioningHook"
-    },
-    "Tags" : {
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "iam:GetRole",
+        "iam:PassRole",
+        "iot:UpdateProvisioningTemplate",
+        "iot:CreateProvisioningTemplateVersion",
+        "iot:ListProvisioningTemplateVersions",
+        "iot:DeleteProvisioningTemplateVersion",
+        "iot:DescribeProvisioningTemplate",
+        "iot:TagResource",
+        "iot:UntagResource",
+        "iot:ListTagsForResource",
+        "kms:Decrypt"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iot:ListTagsForResource", "iot:TagResource", "iot:UntagResource" ]
-  },
-  "additionalProperties" : false,
-  "required" : [ "ProvisioningRoleArn", "TemplateBody" ],
-  "createOnlyProperties" : [ "/properties/TemplateName", "/properties/TemplateType" ],
-  "readOnlyProperties" : [ "/properties/TemplateArn" ],
-  "primaryIdentifier" : [ "/properties/TemplateName" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iam:GetRole", "iam:PassRole", "iot:CreateProvisioningTemplate", "iot:DescribeProvisioningTemplate", "iot:TagResource", "iot:ListTagsForResource", "kms:Decrypt" ]
+  "primaryIdentifier": [
+    "/properties/TemplateName"
+  ],
+  "properties": {
+    "Description": {
+      "maxLength": 500,
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "iot:DescribeProvisioningTemplate", "iot:ListTagsForResource", "kms:Decrypt" ]
+    "Enabled": {
+      "type": "boolean"
     },
-    "update" : {
-      "permissions" : [ "iam:GetRole", "iam:PassRole", "iot:UpdateProvisioningTemplate", "iot:CreateProvisioningTemplateVersion", "iot:ListProvisioningTemplateVersions", "iot:DeleteProvisioningTemplateVersion", "iot:DescribeProvisioningTemplate", "iot:TagResource", "iot:UntagResource", "iot:ListTagsForResource", "kms:Decrypt" ]
+    "PreProvisioningHook": {
+      "$ref": "#/definitions/ProvisioningHook"
     },
-    "delete" : {
-      "permissions" : [ "iot:DeleteProvisioningTemplate", "iot:DescribeProvisioningTemplate", "kms:Decrypt" ]
+    "ProvisioningRoleArn": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "iot:ListProvisioningTemplates" ]
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "TemplateArn": {
+      "type": "string"
+    },
+    "TemplateBody": {
+      "type": "string"
+    },
+    "TemplateName": {
+      "maxLength": 36,
+      "minLength": 1,
+      "pattern": "^[0-9A-Za-z_-]+$",
+      "type": "string"
+    },
+    "TemplateType": {
+      "enum": [
+        "FLEET_PROVISIONING",
+        "JITP"
+      ],
+      "type": "string"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/TemplateArn"
+  ],
+  "required": [
+    "ProvisioningRoleArn",
+    "TemplateBody"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "iot:ListTagsForResource",
+      "iot:TagResource",
+      "iot:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::IoT::ProvisioningTemplate"
 }

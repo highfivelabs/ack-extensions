@@ -14,13 +14,10 @@ import (
 //
 // +kubebuilder:validation:XValidation:rule="[has(self.userName), has(self.userRef)].filter(x, x).size() == 1",message="exactly one of userName and userRef must be set"
 type SSHPublicKeySpec struct {
-	// The name of the IAM user. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	UserName *string `json:"userName,omitempty"`
 	// An ACK iam.services.k8s.aws User whose spec.name is the user.
 	UserRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"userRef,omitempty"`
-	// The public key, in ssh-rsa or PEM form. Immutable: another key is
-	// another object.
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	SSHPublicKeyBody *string `json:"sshPublicKeyBody"`
@@ -46,7 +43,6 @@ type SSHPublicKeyStatus struct {
 	UploadDate *metav1.Time `json:"uploadDate,omitempty"`
 }
 
-// SSHPublicKey is the Schema for the SSHPublicKeys API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hflsshpublickey

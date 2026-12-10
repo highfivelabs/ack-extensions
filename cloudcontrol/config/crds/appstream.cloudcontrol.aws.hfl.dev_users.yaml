@@ -48,39 +48,30 @@ spec:
           spec:
             properties:
               authenticationType:
-                description: The authentication type for the user.
                 type: string
                 x-kubernetes-validations:
                 - message: 'authenticationType is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               firstName:
-                description: The first name, or given name, of the user.
                 type: string
                 x-kubernetes-validations:
                 - message: 'firstName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               lastName:
-                description: The last name, or surname, of the user.
                 type: string
                 x-kubernetes-validations:
                 - message: 'lastName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               messageAction:
-                description: The action to take for the welcome email that is sent
-                  to a user after the user is created in the user pool. If you specify
-                  SUPPRESS, no email is sent. If you specify RESEND, do not specify
-                  the first name or last name of the user. If the value is null, the
-                  email is sent.
                 type: string
                 x-kubernetes-validations:
                 - message: 'messageAction is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               userName:
-                description: The email address of the user.
                 type: string
                 x-kubernetes-validations:
                 - message: 'userName is create-only (CloudFormation createOnlyProperties):
@@ -123,8 +114,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Returns the Amazon Resource Name (ARN) for the Amazon
-                  AppStream User resource.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

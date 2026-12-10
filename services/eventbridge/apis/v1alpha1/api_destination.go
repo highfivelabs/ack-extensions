@@ -20,65 +20,33 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// ApiDestinationSpec defines the desired state of ApiDestination.
-//
-// Contains details about an API destination.
 type APIDestinationSpec struct {
-
-	// The ARN of the connection to use for the API destination. The destination
-	// endpoint must support the authorization type specified for the connection.
-	//
-	// Regex Pattern: `^arn:aws([a-z]|\-)*:events:([a-z]|\d|\-)*:([0-9]{12})?:connection\/[\.\-_A-Za-z0-9]+\/[\-A-Za-z0-9]+$`
 	ConnectionARN *string                                  `json:"connectionARN,omitempty"`
 	ConnectionRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"connectionRef,omitempty"`
-	// A description for the API destination to create.
-	//
-	// Regex Pattern: `.*`
-	Description *string `json:"description,omitempty"`
-	// The method to use for the request to the HTTP invocation endpoint.
+	Description   *string                                  `json:"description,omitempty"`
 	// +kubebuilder:validation:Required
 	HTTPMethod *string `json:"httpMethod"`
-	// The URL to the HTTP invocation endpoint for the API destination.
-	//
-	// Regex Pattern: `^((%[0-9A-Fa-f]{2}|[-()_.!~*';/?:@\x26=+$,A-Za-z0-9])+)([).!';/?:,])?$`
 	// +kubebuilder:validation:Required
-	InvocationEndpoint *string `json:"invocationEndpoint"`
-	// The maximum number of requests per second to send to the HTTP invocation
-	// endpoint.
-	InvocationRateLimitPerSecond *int64 `json:"invocationRateLimitPerSecond,omitempty"`
-	// The name for the API destination to create.
-	//
-	// Regex Pattern: `^[\.\-_A-Za-z0-9]+$`
+	InvocationEndpoint           *string `json:"invocationEndpoint"`
+	InvocationRateLimitPerSecond *int64  `json:"invocationRateLimitPerSecond,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	// +kubebuilder:validation:Required
 	Name *string `json:"name"`
 }
 
-// APIDestinationStatus defines the observed state of APIDestination
 type APIDestinationStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
-	// The state of the API destination that was created by the request.
 	// +kubebuilder:validation:Optional
 	APIDestinationState *string `json:"apiDestinationState,omitempty"`
-	// A time stamp indicating the time that the API destination was created.
 	// +kubebuilder:validation:Optional
 	CreationTime *metav1.Time `json:"creationTime,omitempty"`
-	// A time stamp indicating the time that the API destination was last modified.
 	// +kubebuilder:validation:Optional
 	LastModifiedTime *metav1.Time `json:"lastModifiedTime,omitempty"`
 }
 
-// APIDestination is the Schema for the APIDestinations API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 type APIDestination struct {
@@ -88,7 +56,6 @@ type APIDestination struct {
 	Status            APIDestinationStatus `json:"status,omitempty"`
 }
 
-// APIDestinationList contains a list of APIDestination
 // +kubebuilder:object:root=true
 type APIDestinationList struct {
 	metav1.TypeMeta `json:",inline"`

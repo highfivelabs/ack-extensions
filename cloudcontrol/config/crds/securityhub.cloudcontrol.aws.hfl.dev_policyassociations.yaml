@@ -49,21 +49,14 @@ spec:
           spec:
             properties:
               configurationPolicyId:
-                description: The universally unique identifier (UUID) of the configuration
-                  policy or a value of SELF_MANAGED_SECURITY_HUB for a self-managed
-                  configuration
                 type: string
               targetId:
-                description: The identifier of the target account, organizational
-                  unit, or the root
                 type: string
                 x-kubernetes-validations:
                 - message: 'targetId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               targetType:
-                description: Indicates whether the target is an AWS account, organizational
-                  unit, or the organization root
                 enum:
                 - ACCOUNT
                 - ORGANIZATIONAL_UNIT
@@ -102,20 +95,12 @@ spec:
                 - region
                 type: object
               associationIdentifier:
-                description: A unique identifier to indicates if the target has an
-                  association
                 type: string
               associationStatus:
-                description: The current status of the association between the specified
-                  target and the configuration
                 type: string
               associationStatusMessage:
-                description: An explanation for a FAILED value for AssociationStatus
                 type: string
               associationType:
-                description: Indicates whether the association between the specified
-                  target and the configuration was directly applied by the Security
-                  Hub delegated administrator or inherited from a parent
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -169,8 +154,6 @@ spec:
                   type: object
                 type: array
               updatedAt:
-                description: The date and time, in UTC and ISO 8601 format, that the
-                  configuration policy association was last updated
                 type: string
             type: object
         required:

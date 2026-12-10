@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               commandId:
-                description: The unique identifier for the command.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -57,20 +56,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               createdAt:
-                description: The date and time when the command was created.
                 type: string
               deprecated:
-                description: A flag indicating whether the command is deprecated.
                 type: boolean
               description:
-                description: The description of the command.
                 maxLength: 2028
                 type: string
               displayName:
-                description: The display name for the command.
                 type: string
               lastUpdatedAt:
-                description: The date and time when the command was last updated.
                 type: string
               mandatoryParameters:
                 items:
@@ -195,7 +189,6 @@ spec:
                 minItems: 1
                 type: array
               namespace:
-                description: The namespace to which the command belongs.
                 enum:
                 - AWS-IoT
                 - AWS-IoT-FleetWise
@@ -209,7 +202,6 @@ spec:
                     type: string
                 type: object
               payloadTemplate:
-                description: The payload template associated with the command.
                 maxLength: 32768
                 type: string
                 x-kubernetes-validations:
@@ -217,7 +209,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               pendingDeletion:
-                description: A flag indicating whether the command is pending deletion.
                 type: boolean
               preprocessor:
                 properties:
@@ -237,22 +228,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               roleArn:
-                description: The customer role associated with the command.
                 maxLength: 2028
                 minLength: 20
                 type: string
               tags:
-                description: The tags to be associated with the command.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The tag's key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag's value.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -321,7 +307,6 @@ spec:
                     type: string
                 type: object
               commandArn:
-                description: The Amazon Resource Name (ARN) of the command.
                 type: string
               conditions:
                 description: 'ACK''s conditions: ACK.ResourceSynced, Ready, ACK.Terminal,

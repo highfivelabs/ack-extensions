@@ -49,35 +49,26 @@ spec:
           spec:
             properties:
               clientToken:
-                description: A unique token for idempotency.
                 type: string
               description:
-                description: A description of the data quality ruleset.
                 type: string
               name:
-                description: A unique name for the data quality ruleset.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               ruleset:
-                description: A Data Quality Definition Language (DQDL) ruleset.
                 type: string
               tags:
                 additionalProperties:
                   type: string
-                description: A map of key-value pairs to apply to this resource.
                 type: object
               targetTable:
-                description: An object representing an AWS Glue table.
                 properties:
                   databaseName:
-                    description: The name of the database where the AWS Glue table
-                      exists.
                     type: string
                   tableName:
-                    description: The name of the AWS Glue table.
                     type: string
                 required:
                 - databaseName

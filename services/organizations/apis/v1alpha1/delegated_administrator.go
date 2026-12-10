@@ -20,43 +20,23 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// DelegatedAdministratorSpec defines the desired state of DelegatedAdministrator.
-//
-// Contains information about the delegated administrator.
 type DelegatedAdministratorSpec struct {
 
-	// The account ID number of the member account in the organization to register
-	// as a delegated administrator.
-	//
-	// Regex Pattern: `^\d{12}$`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	AccountID  *string                                  `json:"accountID,omitempty"`
 	AccountRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"accountRef,omitempty"`
-	// The service principal of the Amazon Web Services service for which you want
-	// to make the member account a delegated administrator.
-	//
-	// Regex Pattern: `^[\w+=,.@-]*$`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	// +kubebuilder:validation:Required
 	ServicePrincipal *string `json:"servicePrincipal"`
 }
 
-// DelegatedAdministratorStatus defines the observed state of DelegatedAdministrator
 type DelegatedAdministratorStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
 }
 
-// DelegatedAdministrator is the Schema for the DelegatedAdministrators API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 type DelegatedAdministrator struct {
@@ -66,7 +46,6 @@ type DelegatedAdministrator struct {
 	Status            DelegatedAdministratorStatus `json:"status,omitempty"`
 }
 
-// DelegatedAdministratorList contains a list of DelegatedAdministrator
 // +kubebuilder:object:root=true
 type DelegatedAdministratorList struct {
 	metav1.TypeMeta `json:",inline"`

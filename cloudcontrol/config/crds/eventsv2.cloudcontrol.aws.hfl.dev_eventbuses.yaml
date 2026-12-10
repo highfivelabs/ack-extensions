@@ -48,25 +48,15 @@ spec:
           spec:
             properties:
               description:
-                description: A description of the event bus. Control characters and
-                  Unicode line separators are not allowed.
                 maxLength: 512
                 type: string
               encryptionConfiguration:
-                description: Encryption configuration for an event bus.
                 properties:
                   kmsKeyIdentifier:
-                    description: The identifier of the AWS KMS customer managed key
-                      that the event bus uses to encrypt events. You can specify the
-                      key ARN, key ID, alias name, or alias ARN. If you do not specify
-                      a key, EventBridge uses an AWS owned key.
                     maxLength: 2048
                     type: string
                 type: object
               name:
-                description: The name of the event bus. The first character must be
-                  alphanumeric; the remaining characters may also include '.', '-',
-                  and '_'.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -75,32 +65,20 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               storageConfiguration:
-                description: Storage (retention) configuration for the event bus.
                 properties:
                   retentionPeriodInDays:
-                    description: The number of days events are retained on the event
-                      bus for replay, 1-365.
                     maximum: 365
                     minimum: 1
                     type: integer
                 type: object
               tags:
-                description: The tags assigned to the event bus.
                 items:
-                  description: A key-value pair to associate with the resource.
                   properties:
                     key:
-                      description: The tag key. For each resource, each tag key must
-                        be unique and each key can have only one value; keys are case
-                        sensitive. A key cannot begin or end with a whitespace character;
-                        whitespace inside the key is allowed.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value. May be empty. A value cannot begin
-                        or end with a whitespace character; whitespace inside the
-                        value is allowed.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -185,18 +163,12 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The time the event bus was created, as an ISO 8601 timestamp.
                 type: string
               eventBusArn:
-                description: The Amazon Resource Name (ARN) of the event bus.
                 type: string
               lastModifiedTime:
-                description: The time the event bus was last modified, as an ISO 8601
-                  timestamp.
                 type: string
               state:
-                description: The lifecycle state of the event bus. The settled operational
-                  state is ACTIVE.
                 type: string
             type: object
         required:

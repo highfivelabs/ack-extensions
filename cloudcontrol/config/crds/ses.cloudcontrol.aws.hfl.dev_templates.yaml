@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               tags:
-                description: The tags (keys and values) associated with the email
-                  template.
                 items:
                   properties:
                     key:
@@ -68,17 +66,12 @@ spec:
                 minItems: 0
                 type: array
               template:
-                description: The content of the email, composed of a subject line,
-                  an HTML part, and a text-only part
                 properties:
                   htmlPart:
-                    description: The HTML body of the email.
                     type: string
                   subjectPart:
-                    description: The subject line of the email.
                     type: string
                   templateName:
-                    description: The name of the template.
                     maxLength: 64
                     minLength: 1
                     type: string
@@ -88,8 +81,6 @@ spec:
                         is made'
                       rule: self == oldSelf
                   textPart:
-                    description: The email body that is visible to recipients whose
-                      email clients do not display HTML content.
                     type: string
                 required:
                 - subjectPart

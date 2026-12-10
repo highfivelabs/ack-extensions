@@ -20,59 +20,34 @@ import (
 // +kubebuilder:validation:XValidation:rule="!(has(self.sourceARN) && has(self.targetGroupRef))",message="sourceARN and targetGroupRef cannot both be set"
 // +kubebuilder:validation:XValidation:rule="has(self.targetGroupRef) == has(oldSelf.targetGroupRef)",message="targetGroupRef cannot be added or removed once set"
 type PermissionSpec struct {
-	// The function's name, ARN or partial ARN. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	FunctionName *string `json:"functionName,omitempty"`
 	// An ACK lambda.services.k8s.aws Function whose spec.name is the
 	// function.
 	FunctionRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"functionRef,omitempty"`
-	// A version or alias, to add the statement to that version's or
-	// alias's policy instead of the function's. Do not name an alias that
-	// an ACK Alias manages: ACK's Alias owns that alias's whole policy and
-	// removes statements it does not list (use its spec.permissions).
-	// Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	Qualifier *string `json:"qualifier,omitempty"`
-	// The statement's identifier, unique in the policy. Immutable.
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:Pattern=`^[a-zA-Z0-9-_]+$`
 	// +kubebuilder:validation:MaxLength=100
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	StatementID *string `json:"statementID"`
-	// The action the principal may use: lambda:InvokeFunction or
-	// lambda:GetFunction, for example. Immutable.
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	Action *string `json:"action"`
-	// The service (s3.amazonaws.com, elasticloadbalancing.amazonaws.com,
-	// events.amazonaws.com, sns.amazonaws.com) or account that may invoke
-	// the function. Immutable.
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	Principal *string `json:"principal"`
-	// For a service principal: the ARN of the resource that may invoke the
-	// function (the bucket, target group, rule or topic). Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	SourceARN *string `json:"sourceARN,omitempty"`
-	// An ACK elbv2.services.k8s.aws TargetGroup whose ARN
-	// (status.ackResourceMetadata.arn) is the source: an Application Load
-	// Balancer's lambda target group, with principal
-	// elasticloadbalancing.amazonaws.com. Read once the TargetGroup is
-	// synced. Give this or sourceARN, not both. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	TargetGroupRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"targetGroupRef,omitempty"`
-	// For a service principal: the account that owns the resource.
-	// Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	SourceAccount *string `json:"sourceAccount,omitempty"`
-	// For an Alexa Smart Home function: the event source token. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	EventSourceToken *string `json:"eventSourceToken,omitempty"`
-	// The organization whose accounts may invoke the function. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	PrincipalOrgID *string `json:"principalOrgID,omitempty"`
-	// For lambda:InvokeFunctionUrl: the function URL's auth type.
-	// Immutable.
 	// +kubebuilder:validation:Enum=NONE;AWS_IAM
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	FunctionURLAuthType *string `json:"functionURLAuthType,omitempty"`
@@ -89,7 +64,6 @@ type PermissionStatus struct {
 	Statement *string `json:"statement,omitempty"`
 }
 
-// Permission is the Schema for the Permissions API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hfllambdapermission

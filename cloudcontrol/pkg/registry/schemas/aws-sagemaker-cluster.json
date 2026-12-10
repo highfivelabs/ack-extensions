@@ -1,938 +1,1018 @@
 {
-  "tagging" : {
-    "permissions" : [ "sagemaker:AddTags", "sagemaker:ListTags", "sagemaker:DeleteTags" ],
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "tagProperty" : "/properties/Tags",
-    "cloudFormationSystemTags" : true
-  },
-  "typeName" : "AWS::SageMaker::Cluster",
-  "readOnlyProperties" : [ "/properties/ClusterArn", "/properties/CreationTime", "/properties/ClusterStatus", "/properties/FailureMessage", "/properties/InstanceGroups/*/CurrentCount", "/properties/RestrictedInstanceGroups/*/CurrentCount", "/properties/InstanceGroups/*/AutoPatchConfig/PatchSchedule/NextPatchDate" ],
-  "description" : "Resource Type definition for AWS::SageMaker::Cluster",
-  "createOnlyProperties" : [ "/properties/ClusterName", "/properties/VpcConfig", "/properties/Orchestrator/Eks" ],
-  "primaryIdentifier" : [ "/properties/ClusterArn" ],
-  "required" : [ ],
-  "conditionalCreateOnlyProperties" : [ "/properties/InstanceGroups/*/CustomMetadata", "/properties/RestrictedInstanceGroups/*/CustomMetadata" ],
-  "handlers" : {
-    "read" : {
-      "permissions" : [ "sagemaker:DescribeCluster", "sagemaker:ListTags" ]
+  "additionalIdentifiers": [
+    [
+      "/properties/ClusterName"
+    ]
+  ],
+  "additionalProperties": false,
+  "conditionalCreateOnlyProperties": [
+    "/properties/InstanceGroups/*/CustomMetadata",
+    "/properties/RestrictedInstanceGroups/*/CustomMetadata"
+  ],
+  "createOnlyProperties": [
+    "/properties/ClusterName",
+    "/properties/VpcConfig",
+    "/properties/Orchestrator/Eks"
+  ],
+  "definitions": {
+    "AlarmDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "AlarmName": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "(?!\\s*$).+",
+          "type": "string"
+        }
+      },
+      "required": [
+        "AlarmName"
+      ],
+      "type": "object"
     },
-    "create" : {
-      "permissions" : [ "sagemaker:CreateCluster", "sagemaker:DescribeCluster", "sagemaker:UpdateClusterSoftware", "sagemaker:AddTags", "sagemaker:ListTags", "sagemaker:BatchAddClusterNodes", "sagemaker:BatchDeleteClusterNodes", "eks:DescribeAccessEntry", "eks:DescribeCluster", "eks:CreateAccessEntry", "eks:DeleteAccessEntry", "eks:AssociateAccessPolicy", "iam:CreateServiceLinkedRole", "iam:PassRole", "kms:DescribeKey", "kms:CreateGrant", "ec2:DescribeImages", "ec2:DescribeSnapshots", "ec2:ModifyImageAttribute", "ec2:ModifySnapshotAttribute" ],
-      "timeoutInMinutes" : 720
+    "AutoPatchConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "DeploymentConfig": {
+          "$ref": "#/definitions/DeploymentConfig"
+        },
+        "PatchSchedule": {
+          "$ref": "#/definitions/PatchSchedule"
+        },
+        "PatchingStrategy": {
+          "enum": [
+            "WhenIdle",
+            "WhenAllIdle"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "PatchingStrategy"
+      ],
+      "type": "object"
     },
-    "update" : {
-      "permissions" : [ "sagemaker:UpdateCluster", "sagemaker:UpdateClusterSoftware", "sagemaker:DescribeCluster", "sagemaker:ListTags", "sagemaker:AddTags", "sagemaker:DeleteTags", "sagemaker:BatchAddClusterNodes", "sagemaker:BatchDeleteClusterNodes", "eks:DescribeAccessEntry", "eks:DescribeCluster", "eks:CreateAccessEntry", "eks:DeleteAccessEntry", "eks:AssociateAccessPolicy", "iam:PassRole", "kms:DescribeKey", "kms:CreateGrant", "sagemaker:BatchAddClusterNodes", "sagemaker:BatchDeleteClusterNodes", "ec2:DescribeImages", "ec2:DescribeSnapshots", "ec2:ModifyImageAttribute", "ec2:ModifySnapshotAttribute" ],
-      "timeoutInMinutes" : 720
+    "AutoRollbackConfiguration": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/AlarmDetails"
+      },
+      "type": "array"
     },
-    "list" : {
-      "permissions" : [ "sagemaker:ListClusters" ]
+    "CapacitySizeConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "Type": {
+          "pattern": "INSTANCE_COUNT|CAPACITY_PERCENTAGE",
+          "type": "string"
+        },
+        "Value": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "Type",
+        "Value"
+      ],
+      "type": "object"
     },
-    "delete" : {
-      "permissions" : [ "sagemaker:DeleteCluster", "sagemaker:DescribeCluster", "eks:DescribeAccessEntry", "eks:DeleteAccessEntry" ],
-      "timeoutInMinutes" : 720
+    "ClusterAccountingDatabase": {
+      "additionalProperties": false,
+      "properties": {
+        "Endpoint": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^(?=.{1,255}$)([a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?)(\\.[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?)*$",
+          "type": "string"
+        },
+        "Name": {
+          "default": "slurm_acct_db",
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9$_]+$",
+          "type": "string"
+        },
+        "Port": {
+          "default": 3306,
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "SecretArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Endpoint",
+        "SecretArn"
+      ],
+      "type": "object"
+    },
+    "ClusterAutoScalingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "AutoScalerType": {
+          "default": "Karpenter",
+          "enum": [
+            "Karpenter"
+          ],
+          "type": "string"
+        },
+        "Mode": {
+          "enum": [
+            "Enable",
+            "Disable"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "Mode"
+      ],
+      "type": "object"
+    },
+    "ClusterCapacityRequirements": {
+      "additionalProperties": false,
+      "properties": {
+        "OnDemand": {
+          "$ref": "#/definitions/ClusterOnDemandOptions"
+        },
+        "Spot": {
+          "$ref": "#/definitions/ClusterSpotOptions"
+        }
+      },
+      "type": "object"
+    },
+    "ClusterEbsVolumeConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "RootVolume": {
+          "type": "boolean"
+        },
+        "VolumeKmsKeyId": {
+          "maxLength": 2048,
+          "minLength": 0,
+          "pattern": "^[a-zA-Z0-9:/_-]*$",
+          "type": "string"
+        },
+        "VolumeSizeInGB": {
+          "maximum": 16384,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ClusterFsxLustreConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "DnsName": {
+          "maxLength": 275,
+          "minLength": 16,
+          "pattern": "^((fs|fc)i?-[0-9a-f]{8,}\\..{4,253})$",
+          "type": "string"
+        },
+        "MountName": {
+          "maxLength": 8,
+          "minLength": 1,
+          "pattern": "^([A-Za-z0-9_-]{1,8})$",
+          "type": "string"
+        },
+        "MountPath": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "pattern": "^/(?!/)(?!.*/$)[a-zA-Z0-9._-]+(/[a-zA-Z0-9._-]+)*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "DnsName",
+        "MountName"
+      ],
+      "type": "object"
+    },
+    "ClusterFsxOpenZfsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "DnsName": {
+          "maxLength": 275,
+          "minLength": 16,
+          "pattern": "^((fs|fc)i?-[0-9a-f]{8,}\\..{4,253})$",
+          "type": "string"
+        },
+        "MountPath": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "pattern": "^/(?!/)(?!.*/$)[a-zA-Z0-9._-]+(/[a-zA-Z0-9._-]+)*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "DnsName"
+      ],
+      "type": "object"
+    },
+    "ClusterInstanceGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "AutoPatchConfig": {
+          "$ref": "#/definitions/AutoPatchConfig"
+        },
+        "CapacityRequirements": {
+          "$ref": "#/definitions/ClusterCapacityRequirements"
+        },
+        "CurrentCount": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ExecutionRole": {
+          "$ref": "#/definitions/ExecutionRole"
+        },
+        "ImageId": {
+          "$ref": "#/definitions/ImageId"
+        },
+        "ImageReleaseVersion": {
+          "maxLength": 64,
+          "minLength": 5,
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "type": "string"
+        },
+        "InstanceCount": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "InstanceGroupName": {
+          "$ref": "#/definitions/InstanceGroupName"
+        },
+        "InstanceRequirements": {
+          "$ref": "#/definitions/InstanceRequirements"
+        },
+        "InstanceStorageConfigs": {
+          "$ref": "#/definitions/ClusterInstanceStorageConfigs"
+        },
+        "InstanceType": {
+          "$ref": "#/definitions/InstanceType"
+        },
+        "KubernetesConfig": {
+          "$ref": "#/definitions/ClusterKubernetesConfig"
+        },
+        "LifeCycleConfig": {
+          "$ref": "#/definitions/ClusterLifeCycleConfig"
+        },
+        "MinInstanceCount": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "NetworkInterface": {
+          "$ref": "#/definitions/ClusterNetworkInterface"
+        },
+        "OnStartDeepHealthChecks": {
+          "$ref": "#/definitions/OnStartDeepHealthChecks"
+        },
+        "OverrideVpcConfig": {
+          "$ref": "#/definitions/VpcConfig"
+        },
+        "ScheduledUpdateConfig": {
+          "$ref": "#/definitions/ScheduledUpdateConfig"
+        },
+        "SlurmConfig": {
+          "$ref": "#/definitions/ClusterSlurmConfig"
+        },
+        "ThreadsPerCore": {
+          "maximum": 2,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "TrainingPlanArn": {
+          "maxLength": 2048,
+          "minLength": 50,
+          "pattern": "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:training-plan/.*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ExecutionRole",
+        "InstanceCount",
+        "InstanceGroupName"
+      ],
+      "type": "object"
+    },
+    "ClusterInstanceGroupsList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/ClusterInstanceGroup"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "ClusterInstanceStorageConfig": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "EbsVolumeConfig": {
+              "$ref": "#/definitions/ClusterEbsVolumeConfig"
+            }
+          },
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "FsxLustreConfig": {
+              "$ref": "#/definitions/ClusterFsxLustreConfig"
+            }
+          },
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "FsxOpenZfsConfig": {
+              "$ref": "#/definitions/ClusterFsxOpenZfsConfig"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "ClusterInstanceStorageConfigs": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/ClusterInstanceStorageConfig"
+      },
+      "maxItems": 4,
+      "type": "array"
+    },
+    "ClusterKubernetesConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "Labels": {
+          "$ref": "#/definitions/ClusterKubernetesLabels"
+        },
+        "Taints": {
+          "$ref": "#/definitions/ClusterKubernetesTaints"
+        }
+      },
+      "type": "object"
+    },
+    "ClusterKubernetesLabels": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^.+$": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ClusterKubernetesTaint": {
+      "additionalProperties": false,
+      "properties": {
+        "Effect": {
+          "enum": [
+            "NoSchedule",
+            "PreferNoSchedule",
+            "NoExecute"
+          ],
+          "type": "string"
+        },
+        "Key": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Effect"
+      ],
+      "type": "object"
+    },
+    "ClusterKubernetesTaints": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/ClusterKubernetesTaint"
+      },
+      "maxItems": 50,
+      "type": "array"
+    },
+    "ClusterLifeCycleConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "OnCreate": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[\\S\\s]+$",
+          "type": "string"
+        },
+        "OnInitComplete": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[\\S\\s]+$",
+          "type": "string"
+        },
+        "SourceS3Uri": {
+          "maxLength": 1024,
+          "pattern": "^(https|s3)://([^/]+)/?(.*)$",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ClusterNetworkInterface": {
+      "additionalProperties": false,
+      "properties": {
+        "InterfaceType": {
+          "enum": [
+            "efa",
+            "efa-only"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "InterfaceType"
+      ],
+      "type": "object"
+    },
+    "ClusterOnDemandOptions": {
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "ClusterOrchestratorEksConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "ClusterArn": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ClusterArn"
+      ],
+      "type": "object"
+    },
+    "ClusterOrchestratorSlurmConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "AccountingDatabase": {
+          "$ref": "#/definitions/ClusterAccountingDatabase"
+        },
+        "SlurmConfigStrategy": {
+          "enum": [
+            "Overwrite",
+            "Managed",
+            "Merge"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ClusterRestrictedInstanceGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "CurrentCount": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "EnvironmentConfig": {
+          "$ref": "#/definitions/EnvironmentConfig"
+        },
+        "ExecutionRole": {
+          "$ref": "#/definitions/ExecutionRole"
+        },
+        "InstanceCount": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "InstanceGroupName": {
+          "$ref": "#/definitions/InstanceGroupName"
+        },
+        "InstanceStorageConfigs": {
+          "$ref": "#/definitions/ClusterInstanceStorageConfigs"
+        },
+        "InstanceType": {
+          "$ref": "#/definitions/InstanceType"
+        },
+        "OnStartDeepHealthChecks": {
+          "$ref": "#/definitions/OnStartDeepHealthChecks"
+        },
+        "OverrideVpcConfig": {
+          "$ref": "#/definitions/VpcConfig"
+        },
+        "ThreadsPerCore": {
+          "maximum": 2,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "TrainingPlanArn": {
+          "maxLength": 2048,
+          "minLength": 50,
+          "pattern": "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:training-plan/.*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ExecutionRole",
+        "InstanceCount",
+        "InstanceGroupName",
+        "InstanceType"
+      ],
+      "type": "object"
+    },
+    "ClusterRestrictedInstanceGroupsList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/ClusterRestrictedInstanceGroup"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "ClusterSlurmConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "NodeType": {
+          "enum": [
+            "Controller",
+            "Login",
+            "Compute"
+          ],
+          "type": "string"
+        },
+        "PartitionNames": {
+          "insertionOrder": false,
+          "items": {
+            "maxLength": 1024,
+            "minLength": 0,
+            "pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$",
+            "type": "string"
+          },
+          "maxItems": 1,
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "required": [
+        "NodeType"
+      ],
+      "type": "object"
+    },
+    "ClusterSpotOptions": {
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "DeepHealthCheckType": {
+      "enum": [
+        "InstanceStress",
+        "InstanceConnectivity"
+      ],
+      "type": "string"
+    },
+    "DeploymentConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "AutoRollbackConfiguration": {
+          "$ref": "#/definitions/AutoRollbackConfiguration"
+        },
+        "RollingUpdatePolicy": {
+          "$ref": "#/definitions/RollingUpdatePolicy"
+        },
+        "WaitIntervalInSeconds": {
+          "maximum": 3600,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "EnvironmentConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "FSxLustreConfig": {
+          "$ref": "#/definitions/FSxLustreConfig"
+        }
+      },
+      "type": "object"
+    },
+    "ExecutionRole": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$",
+      "type": "string"
+    },
+    "FSxLustreConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "PerUnitStorageThroughput": {
+          "maximum": 1000,
+          "minimum": 125,
+          "type": "integer"
+        },
+        "SizeInGiB": {
+          "maximum": 100800,
+          "minimum": 1200,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "SizeInGiB",
+        "PerUnitStorageThroughput"
+      ],
+      "type": "object"
+    },
+    "ImageId": {
+      "maxLength": 21,
+      "minLength": 7,
+      "pattern": "^ami-[0-9a-fA-F]{8,17}|default$",
+      "type": "string"
+    },
+    "InstanceGroupName": {
+      "maxLength": 63,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$",
+      "type": "string"
+    },
+    "InstanceRequirements": {
+      "additionalProperties": false,
+      "properties": {
+        "InstanceTypes": {
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/InstanceType"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "InstanceTypes"
+      ],
+      "type": "object"
+    },
+    "InstanceType": {
+      "type": "string"
+    },
+    "OnStartDeepHealthChecks": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/DeepHealthCheckType"
+      },
+      "type": "array"
+    },
+    "Orchestrator": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Eks": {
+              "$ref": "#/definitions/ClusterOrchestratorEksConfig"
+            }
+          },
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Slurm": {
+              "$ref": "#/definitions/ClusterOrchestratorSlurmConfig"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "PatchSchedule": {
+      "additionalProperties": false,
+      "properties": {
+        "NextPatchDate": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RestrictedInstanceGroupsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "SharedEnvironmentConfig": {
+          "$ref": "#/definitions/SharedEnvironmentConfig"
+        }
+      },
+      "required": [
+        "SharedEnvironmentConfig"
+      ],
+      "type": "object"
+    },
+    "RollingUpdatePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "MaximumBatchSize": {
+          "$ref": "#/definitions/CapacitySizeConfig"
+        },
+        "RollbackMaximumBatchSize": {
+          "$ref": "#/definitions/CapacitySizeConfig"
+        }
+      },
+      "required": [
+        "MaximumBatchSize"
+      ],
+      "type": "object"
+    },
+    "ScheduledUpdateConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "DeploymentConfig": {
+          "$ref": "#/definitions/DeploymentConfig"
+        },
+        "ScheduleExpression": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "cron\\((?:[0-5][0-9]|[0-9]|) (?:[01][0-9]|2[0-3]|[0-9]) (?:[1-9]|0[1-9]|[12][0-9]|3[01]|\\?) (?:[1-9]|0[1-9]|1[0-2]|\\*|\\*/(?:[1-9]|1[0-2])|) (?:MON|TUE|WED|THU|FRI|SAT|SUN|[1-7]|\\?|L|(?:[1-7]#[1-5])|(?:[1-7]L)) (?:20[2-9][0-9]|\\*|)\\)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ScheduleExpression"
+      ],
+      "type": "object"
+    },
+    "SharedEnvironmentConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "FSxLustreConfig": {
+          "$ref": "#/definitions/FSxLustreConfig"
+        },
+        "FSxLustreDeletionPolicy": {
+          "enum": [
+            "Keep",
+            "DeleteIfNotUsed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "FSxLustreDeletionPolicy"
+      ],
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "TieredStorageConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "InstanceMemoryAllocationPercentage": {
+          "type": "integer"
+        },
+        "Mode": {
+          "enum": [
+            "Enable",
+            "Disable"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "Mode"
+      ],
+      "type": "object"
+    },
+    "VpcConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "SecurityGroupIds": {
+          "insertionOrder": false,
+          "items": {
+            "maxLength": 32,
+            "pattern": "[-0-9a-zA-Z]+",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        "Subnets": {
+          "insertionOrder": false,
+          "items": {
+            "maxLength": 32,
+            "pattern": "[-0-9a-zA-Z]+",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "SecurityGroupIds",
+        "Subnets"
+      ],
+      "type": "object"
     }
   },
-  "additionalIdentifiers" : [ [ "/properties/ClusterName" ] ],
-  "additionalProperties" : false,
-  "definitions" : {
-    "ClusterOrchestratorEksConfig" : {
-      "description" : "Specifies parameter(s) related to EKS as orchestrator, e.g. the EKS cluster nodes will attach to,",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "ClusterArn" : {
-          "description" : "The ARN of the EKS cluster, such as arn:aws:eks:us-west-2:123456789012:cluster/my-eks-cluster",
-          "type" : "string"
-        }
-      },
-      "required" : [ "ClusterArn" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "sagemaker:CreateCluster",
+        "sagemaker:DescribeCluster",
+        "sagemaker:UpdateClusterSoftware",
+        "sagemaker:AddTags",
+        "sagemaker:ListTags",
+        "sagemaker:BatchAddClusterNodes",
+        "sagemaker:BatchDeleteClusterNodes",
+        "eks:DescribeAccessEntry",
+        "eks:DescribeCluster",
+        "eks:CreateAccessEntry",
+        "eks:DeleteAccessEntry",
+        "eks:AssociateAccessPolicy",
+        "iam:CreateServiceLinkedRole",
+        "iam:PassRole",
+        "kms:DescribeKey",
+        "kms:CreateGrant",
+        "ec2:DescribeImages",
+        "ec2:DescribeSnapshots",
+        "ec2:ModifyImageAttribute",
+        "ec2:ModifySnapshotAttribute"
+      ],
+      "timeoutInMinutes": 720
     },
-    "ClusterAccountingDatabase" : {
-      "description" : "External MySQL-compatible accounting database that a Slurm cluster's slurmdbd connects to. Database credentials are supplied out-of-band through the referenced Secrets Manager secret. Supported only with Continuous node provisioning.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "SecretArn" : {
-          "minLength" : 20,
-          "description" : "ARN of the Secrets Manager secret holding the database credentials.",
-          "type" : "string",
-          "maxLength" : 2048
-        },
-        "Endpoint" : {
-          "minLength" : 1,
-          "pattern" : "^(?=.{1,255}$)([a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?)(\\.[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?)*$",
-          "description" : "Hostname or endpoint of the accounting database, such as an RDS endpoint.",
-          "type" : "string",
-          "maxLength" : 255
-        },
-        "Port" : {
-          "default" : 3306,
-          "description" : "TCP port of the accounting database. Defaults to 3306 when omitted.",
-          "maximum" : 65535,
-          "type" : "integer",
-          "minimum" : 1
-        },
-        "Name" : {
-          "default" : "slurm_acct_db",
-          "minLength" : 1,
-          "pattern" : "^[a-zA-Z0-9$_]+$",
-          "description" : "Name of the accounting database schema. Defaults to slurm_acct_db when omitted.",
-          "type" : "string",
-          "maxLength" : 64
-        }
-      },
-      "required" : [ "Endpoint", "SecretArn" ]
+    "delete": {
+      "permissions": [
+        "sagemaker:DeleteCluster",
+        "sagemaker:DescribeCluster",
+        "eks:DescribeAccessEntry",
+        "eks:DeleteAccessEntry"
+      ],
+      "timeoutInMinutes": 720
     },
-    "RollingUpdatePolicy" : {
-      "description" : "The policy that SageMaker uses when updating the AMI versions of the cluster.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "MaximumBatchSize" : {
-          "$ref" : "#/definitions/CapacitySizeConfig"
-        },
-        "RollbackMaximumBatchSize" : {
-          "$ref" : "#/definitions/CapacitySizeConfig"
-        }
-      },
-      "required" : [ "MaximumBatchSize" ]
+    "list": {
+      "permissions": [
+        "sagemaker:ListClusters"
+      ]
     },
-    "AlarmDetails" : {
-      "description" : "The details of the alarm to monitor during the AMI update.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "AlarmName" : {
-          "minLength" : 1,
-          "pattern" : "(?!\\s*$).+",
-          "description" : "The name of the alarm.",
-          "type" : "string",
-          "maxLength" : 256
-        }
-      },
-      "required" : [ "AlarmName" ]
+    "read": {
+      "permissions": [
+        "sagemaker:DescribeCluster",
+        "sagemaker:ListTags"
+      ]
     },
-    "ClusterInstanceStorageConfig" : {
-      "oneOf" : [ {
-        "additionalProperties" : false,
-        "type" : "object",
-        "properties" : {
-          "EbsVolumeConfig" : {
-            "$ref" : "#/definitions/ClusterEbsVolumeConfig"
-          }
-        }
-      }, {
-        "additionalProperties" : false,
-        "type" : "object",
-        "properties" : {
-          "FsxLustreConfig" : {
-            "$ref" : "#/definitions/ClusterFsxLustreConfig"
-          }
-        }
-      }, {
-        "additionalProperties" : false,
-        "type" : "object",
-        "properties" : {
-          "FsxOpenZfsConfig" : {
-            "$ref" : "#/definitions/ClusterFsxOpenZfsConfig"
-          }
-        }
-      } ],
-      "description" : "Defines the configuration for attaching additional storage to the instances in the SageMaker HyperPod cluster instance group.",
-      "type" : "object"
-    },
-    "ClusterKubernetesLabels" : {
-      "patternProperties" : {
-        "^.+$" : {
-          "type" : "string"
-        }
-      },
-      "description" : "A map of Kubernetes labels to apply to cluster nodes.",
-      "additionalProperties" : false,
-      "type" : "object"
-    },
-    "VpcConfig" : {
-      "description" : "Specifies an Amazon Virtual Private Cloud (VPC) that your SageMaker jobs, hosted models, and compute resources have access to. You can control access to and from your resources by configuring a VPC.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "Subnets" : {
-          "minItems" : 1,
-          "maxItems" : 16,
-          "description" : "The ID of the subnets in the VPC to which you want to connect your training job or model.",
-          "insertionOrder" : false,
-          "type" : "array",
-          "items" : {
-            "pattern" : "[-0-9a-zA-Z]+",
-            "type" : "string",
-            "maxLength" : 32
-          }
-        },
-        "SecurityGroupIds" : {
-          "minItems" : 1,
-          "maxItems" : 5,
-          "description" : "The VPC security group IDs, in the form sg-xxxxxxxx. Specify the security groups for the VPC that is specified in the Subnets field.",
-          "insertionOrder" : false,
-          "type" : "array",
-          "items" : {
-            "pattern" : "[-0-9a-zA-Z]+",
-            "type" : "string",
-            "maxLength" : 32
-          }
-        }
-      },
-      "required" : [ "SecurityGroupIds", "Subnets" ]
-    },
-    "PatchSchedule" : {
-      "description" : "The schedule configuration for automatic patching.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "NextPatchDate" : {
-          "description" : "The date and time of the next scheduled patch, set by the system when a patch AMI is detected.",
-          "type" : "string"
-        }
-      }
-    },
-    "ClusterKubernetesTaint" : {
-      "description" : "A Kubernetes taint to apply to cluster nodes.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "Value" : {
-          "description" : "The value of the taint.",
-          "type" : "string"
-        },
-        "Effect" : {
-          "description" : "The effect of the taint.",
-          "type" : "string",
-          "enum" : [ "NoSchedule", "PreferNoSchedule", "NoExecute" ]
-        },
-        "Key" : {
-          "description" : "The key of the taint.",
-          "type" : "string"
-        }
-      },
-      "required" : [ "Key", "Effect" ]
-    },
-    "ClusterRestrictedInstanceGroup" : {
-      "description" : "Details of a restricted instance group in a SageMaker HyperPod cluster.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "OverrideVpcConfig" : {
-          "$ref" : "#/definitions/VpcConfig"
-        },
-        "InstanceCount" : {
-          "description" : "The number of instances you specified to add to the restricted instance group of a SageMaker HyperPod cluster.",
-          "type" : "integer",
-          "minimum" : 0
-        },
-        "OnStartDeepHealthChecks" : {
-          "$ref" : "#/definitions/OnStartDeepHealthChecks"
-        },
-        "EnvironmentConfig" : {
-          "$ref" : "#/definitions/EnvironmentConfig"
-        },
-        "InstanceGroupName" : {
-          "$ref" : "#/definitions/InstanceGroupName"
-        },
-        "InstanceStorageConfigs" : {
-          "$ref" : "#/definitions/ClusterInstanceStorageConfigs"
-        },
-        "CurrentCount" : {
-          "description" : "The number of instances that are currently in the restricted instance group of a SageMaker HyperPod cluster.",
-          "type" : "integer",
-          "minimum" : 0
-        },
-        "TrainingPlanArn" : {
-          "minLength" : 50,
-          "pattern" : "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:training-plan/.*$",
-          "description" : "The Amazon Resource Name (ARN) of the training plan to use for this cluster restricted instance group. For more information about how to reserve GPU capacity for your SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see CreateTrainingPlan.",
-          "type" : "string",
-          "maxLength" : 2048
-        },
-        "InstanceType" : {
-          "$ref" : "#/definitions/InstanceType"
-        },
-        "ThreadsPerCore" : {
-          "description" : "The number you specified to TreadsPerCore in CreateCluster for enabling or disabling multithreading. For instance types that support multithreading, you can specify 1 for disabling multithreading and 2 for enabling multithreading.",
-          "maximum" : 2,
-          "type" : "integer",
-          "minimum" : 1
-        },
-        "ExecutionRole" : {
-          "$ref" : "#/definitions/ExecutionRole"
-        }
-      },
-      "required" : [ "ExecutionRole", "InstanceCount", "InstanceGroupName", "InstanceType" ]
-    },
-    "AutoRollbackConfiguration" : {
-      "description" : "An array that contains the alarms that SageMaker monitors to know whether to roll back the AMI update.",
-      "insertionOrder" : false,
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/AlarmDetails"
-      }
-    },
-    "RestrictedInstanceGroupsConfig" : {
-      "description" : "The cluster-level configuration for restricted instance groups, including shared environment settings for inter-RIG communication and FSx Lustre sharing.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "SharedEnvironmentConfig" : {
-          "$ref" : "#/definitions/SharedEnvironmentConfig"
-        }
-      },
-      "required" : [ "SharedEnvironmentConfig" ]
-    },
-    "ClusterCapacityRequirements" : {
-      "description" : "Specifies the capacity requirements configuration for an instance group",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "Spot" : {
-          "$ref" : "#/definitions/ClusterSpotOptions"
-        },
-        "OnDemand" : {
-          "$ref" : "#/definitions/ClusterOnDemandOptions"
-        }
-      }
-    },
-    "ImageId" : {
-      "minLength" : 7,
-      "pattern" : "^ami-[0-9a-fA-F]{8,17}|default$",
-      "description" : "AMI Id to be used for launching EC2 instances - HyperPodPublicAmiId or CustomAmiId",
-      "type" : "string",
-      "maxLength" : 21
-    },
-    "ClusterSpotOptions" : {
-      "description" : "Options for Spot capacity",
-      "additionalProperties" : false,
-      "type" : "object"
-    },
-    "CapacitySizeConfig" : {
-      "description" : "The configuration of the size measurements of the AMI update. Using this configuration, you can specify whether SageMaker should update your instance group by an amount or percentage of instances.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "Type" : {
-          "pattern" : "INSTANCE_COUNT|CAPACITY_PERCENTAGE",
-          "description" : "Specifies whether SageMaker should process the update by amount or percentage of instances.",
-          "type" : "string"
-        },
-        "Value" : {
-          "description" : "Specifies the amount or percentage of instances SageMaker updates at a time.",
-          "type" : "integer",
-          "minimum" : 1
-        }
-      },
-      "required" : [ "Type", "Value" ]
-    },
-    "ClusterFsxLustreConfig" : {
-      "description" : "Configuration for mounting an Amazon FSx Lustre file system to the instances in the SageMaker HyperPod cluster instance group.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "MountPath" : {
-          "minLength" : 1,
-          "pattern" : "^/(?!/)(?!.*/$)[a-zA-Z0-9._-]+(/[a-zA-Z0-9._-]+)*$",
-          "description" : "The mount path for the FSx for Lustre file system.",
-          "type" : "string",
-          "maxLength" : 1024
-        },
-        "DnsName" : {
-          "minLength" : 16,
-          "pattern" : "^((fs|fc)i?-[0-9a-f]{8,}\\..{4,253})$",
-          "description" : "The DNS name of the FSx for Lustre file system.",
-          "type" : "string",
-          "maxLength" : 275
-        },
-        "MountName" : {
-          "minLength" : 1,
-          "pattern" : "^([A-Za-z0-9_-]{1,8})$",
-          "description" : "The mount name of the FSx for Lustre file system.",
-          "type" : "string",
-          "maxLength" : 8
-        }
-      },
-      "required" : [ "DnsName", "MountName" ]
-    },
-    "InstanceType" : {
-      "description" : "The instance type of the instance group of a SageMaker HyperPod cluster.",
-      "type" : "string"
-    },
-    "AutoPatchConfig" : {
-      "description" : "The configuration for automatic patching of the instance group. Enables workload-aware, patch-level AMI updates.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "PatchingStrategy" : {
-          "description" : "The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.",
-          "type" : "string",
-          "enum" : [ "WhenIdle", "WhenAllIdle" ]
-        },
-        "PatchSchedule" : {
-          "$ref" : "#/definitions/PatchSchedule"
-        },
-        "DeploymentConfig" : {
-          "$ref" : "#/definitions/DeploymentConfig"
-        }
-      },
-      "required" : [ "PatchingStrategy" ]
-    },
-    "ClusterOrchestratorSlurmConfig" : {
-      "description" : "Specifies parameter(s) related to Slurm as orchestrator.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "SlurmConfigStrategy" : {
-          "description" : "The strategy for managing Slurm configuration on the cluster.",
-          "type" : "string",
-          "enum" : [ "Overwrite", "Managed", "Merge" ]
-        },
-        "AccountingDatabase" : {
-          "$ref" : "#/definitions/ClusterAccountingDatabase"
-        }
-      }
-    },
-    "ExecutionRole" : {
-      "minLength" : 20,
-      "pattern" : "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$",
-      "description" : "The execution role for the instance group to assume.",
-      "type" : "string",
-      "maxLength" : 2048
-    },
-    "DeepHealthCheckType" : {
-      "description" : "The type of deep health check(s) to be performed on the instances in the SageMaker HyperPod cluster instance group.",
-      "type" : "string",
-      "enum" : [ "InstanceStress", "InstanceConnectivity" ]
-    },
-    "SharedEnvironmentConfig" : {
-      "description" : "The shared environment configuration for restricted instance groups that use cluster-level shared FSx Lustre storage.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "FSxLustreDeletionPolicy" : {
-          "description" : "The deletion policy for the shared FSx Lustre file system. Keep retains the FSx when RIGs are deleted. DeleteIfNotUsed deletes the FSx when no RIGs reference it.",
-          "type" : "string",
-          "enum" : [ "Keep", "DeleteIfNotUsed" ]
-        },
-        "FSxLustreConfig" : {
-          "$ref" : "#/definitions/FSxLustreConfig"
-        }
-      },
-      "required" : [ "FSxLustreDeletionPolicy" ]
-    },
-    "ClusterSlurmConfig" : {
-      "description" : "Slurm configuration for the instance group.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "PartitionNames" : {
-          "minItems" : 0,
-          "maxItems" : 1,
-          "description" : "The Slurm partitions that this instance group belongs to. Maximum of 1 partition.",
-          "insertionOrder" : false,
-          "type" : "array",
-          "items" : {
-            "minLength" : 0,
-            "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$",
-            "description" : "The name of a Slurm partition.",
-            "type" : "string",
-            "maxLength" : 1024
-          }
-        },
-        "NodeType" : {
-          "description" : "The type of Slurm node for this instance group.",
-          "type" : "string",
-          "enum" : [ "Controller", "Login", "Compute" ]
-        }
-      },
-      "required" : [ "NodeType" ]
-    },
-    "EnvironmentConfig" : {
-      "description" : "The configuration for the restricted instance groups (RIG) environment.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "FSxLustreConfig" : {
-          "$ref" : "#/definitions/FSxLustreConfig"
-        }
-      }
-    },
-    "InstanceGroupName" : {
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$",
-      "description" : "The name of the instance group of a SageMaker HyperPod cluster.",
-      "type" : "string",
-      "maxLength" : 63
-    },
-    "ClusterOnDemandOptions" : {
-      "description" : "Options for OnDemand capacity",
-      "additionalProperties" : false,
-      "type" : "object"
-    },
-    "ClusterInstanceGroupsList" : {
-      "minItems" : 1,
-      "description" : "The instance groups of the SageMaker HyperPod cluster.",
-      "insertionOrder" : false,
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ClusterInstanceGroup"
-      }
-    },
-    "ClusterRestrictedInstanceGroupsList" : {
-      "minItems" : 1,
-      "description" : "The restricted instance groups of the SageMaker HyperPod cluster.",
-      "insertionOrder" : false,
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ClusterRestrictedInstanceGroup"
-      }
-    },
-    "ClusterKubernetesConfig" : {
-      "description" : "Kubernetes configuration for cluster nodes including labels and taints.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "Labels" : {
-          "$ref" : "#/definitions/ClusterKubernetesLabels"
-        },
-        "Taints" : {
-          "$ref" : "#/definitions/ClusterKubernetesTaints"
-        }
-      }
-    },
-    "Orchestrator" : {
-      "oneOf" : [ {
-        "additionalProperties" : false,
-        "type" : "object",
-        "properties" : {
-          "Eks" : {
-            "$ref" : "#/definitions/ClusterOrchestratorEksConfig"
-          }
-        }
-      }, {
-        "additionalProperties" : false,
-        "type" : "object",
-        "properties" : {
-          "Slurm" : {
-            "$ref" : "#/definitions/ClusterOrchestratorSlurmConfig"
-          }
-        }
-      } ],
-      "description" : "Specifies parameter(s) specific to the orchestrator, e.g. specify the EKS cluster or Slurm configuration.",
-      "type" : "object"
-    },
-    "ClusterEbsVolumeConfig" : {
-      "description" : "Defines the configuration for attaching additional Amazon Elastic Block Store (EBS) volumes to the instances in the SageMaker HyperPod cluster instance group. The additional EBS volume is attached to each instance within the SageMaker HyperPod cluster instance group and mounted to /opt/sagemaker.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "VolumeSizeInGB" : {
-          "description" : "The size in gigabytes (GB) of the additional EBS volume to be attached to the instances in the SageMaker HyperPod cluster instance group. The additional EBS volume is attached to each instance within the SageMaker HyperPod cluster instance group and mounted to /opt/sagemaker.",
-          "maximum" : 16384,
-          "type" : "integer",
-          "minimum" : 1
-        },
-        "VolumeKmsKeyId" : {
-          "minLength" : 0,
-          "pattern" : "^[a-zA-Z0-9:/_-]*$",
-          "type" : "string",
-          "maxLength" : 2048
-        },
-        "RootVolume" : {
-          "type" : "boolean"
-        }
-      }
-    },
-    "ClusterNetworkInterface" : {
-      "description" : "Specifies the network interface configuration for the instance group.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "InterfaceType" : {
-          "description" : "The type of network interface.",
-          "type" : "string",
-          "enum" : [ "efa", "efa-only" ]
-        }
-      },
-      "required" : [ "InterfaceType" ]
-    },
-    "ClusterLifeCycleConfig" : {
-      "description" : "The lifecycle configuration for a SageMaker HyperPod cluster. When omitted, the instance group uses Bootstrap mode. When provided with SourceS3Uri and OnCreate, uses Customer Managed mode. When provided with SourceS3Uri and OnInitComplete, uses Extended mode.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "OnInitComplete" : {
-          "minLength" : 1,
-          "pattern" : "^[\\S\\s]+$",
-          "description" : "The file name of the extension script under SourceS3Uri. This script runs after HyperPod configures the default software on the instance. Mutually exclusive with OnCreate.",
-          "type" : "string",
-          "maxLength" : 128
-        },
-        "SourceS3Uri" : {
-          "pattern" : "^(https|s3)://([^/]+)/?(.*)$",
-          "description" : "An Amazon S3 bucket path where your lifecycle scripts are stored.",
-          "type" : "string",
-          "maxLength" : 1024
-        },
-        "OnCreate" : {
-          "minLength" : 1,
-          "pattern" : "^[\\S\\s]+$",
-          "description" : "The file name of the entrypoint script of lifecycle scripts under SourceS3Uri. This entrypoint script runs during cluster creation. Mutually exclusive with OnInitComplete.",
-          "type" : "string",
-          "maxLength" : 128
-        }
-      }
-    },
-    "OnStartDeepHealthChecks" : {
-      "description" : "Nodes will undergo advanced stress test to detect and replace faulty instances, based on the type of deep health check(s) passed in.",
-      "insertionOrder" : false,
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/DeepHealthCheckType"
-      }
-    },
-    "ClusterFsxOpenZfsConfig" : {
-      "description" : "Configuration for mounting an Amazon FSx OpenZFS file system to the instances in the SageMaker HyperPod cluster instance group.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "MountPath" : {
-          "minLength" : 1,
-          "pattern" : "^/(?!/)(?!.*/$)[a-zA-Z0-9._-]+(/[a-zA-Z0-9._-]+)*$",
-          "description" : "The mount path for the FSx for OpenZFS file system.",
-          "type" : "string",
-          "maxLength" : 1024
-        },
-        "DnsName" : {
-          "minLength" : 16,
-          "pattern" : "^((fs|fc)i?-[0-9a-f]{8,}\\..{4,253})$",
-          "description" : "The DNS name of the FSx for OpenZFS file system.",
-          "type" : "string",
-          "maxLength" : 275
-        }
-      },
-      "required" : [ "DnsName" ]
-    },
-    "ClusterKubernetesTaints" : {
-      "maxItems" : 50,
-      "description" : "A list of Kubernetes taints to apply to cluster nodes. Maximum of 50 taints.",
-      "insertionOrder" : false,
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ClusterKubernetesTaint"
-      }
-    },
-    "ClusterInstanceGroup" : {
-      "description" : "Details of an instance group in a SageMaker HyperPod cluster.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "SlurmConfig" : {
-          "$ref" : "#/definitions/ClusterSlurmConfig"
-        },
-        "CapacityRequirements" : {
-          "$ref" : "#/definitions/ClusterCapacityRequirements"
-        },
-        "InstanceGroupName" : {
-          "$ref" : "#/definitions/InstanceGroupName"
-        },
-        "InstanceStorageConfigs" : {
-          "$ref" : "#/definitions/ClusterInstanceStorageConfigs"
-        },
-        "KubernetesConfig" : {
-          "$ref" : "#/definitions/ClusterKubernetesConfig"
-        },
-        "NetworkInterface" : {
-          "$ref" : "#/definitions/ClusterNetworkInterface"
-        },
-        "LifeCycleConfig" : {
-          "$ref" : "#/definitions/ClusterLifeCycleConfig"
-        },
-        "TrainingPlanArn" : {
-          "minLength" : 50,
-          "pattern" : "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:training-plan/.*$",
-          "description" : "The Amazon Resource Name (ARN) of the training plan to use for this cluster instance group. For more information about how to reserve GPU capacity for your SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see CreateTrainingPlan.",
-          "type" : "string",
-          "maxLength" : 2048
-        },
-        "ThreadsPerCore" : {
-          "description" : "The number you specified to TreadsPerCore in CreateCluster for enabling or disabling multithreading. For instance types that support multithreading, you can specify 1 for disabling multithreading and 2 for enabling multithreading.",
-          "maximum" : 2,
-          "type" : "integer",
-          "minimum" : 1
-        },
-        "OverrideVpcConfig" : {
-          "$ref" : "#/definitions/VpcConfig"
-        },
-        "InstanceCount" : {
-          "description" : "The number of instances you specified to add to the instance group of a SageMaker HyperPod cluster.",
-          "type" : "integer",
-          "minimum" : 0
-        },
-        "OnStartDeepHealthChecks" : {
-          "$ref" : "#/definitions/OnStartDeepHealthChecks"
-        },
-        "ImageId" : {
-          "$ref" : "#/definitions/ImageId"
-        },
-        "CurrentCount" : {
-          "description" : "The number of instances that are currently in the instance group of a SageMaker HyperPod cluster.",
-          "type" : "integer",
-          "minimum" : 0
-        },
-        "ScheduledUpdateConfig" : {
-          "$ref" : "#/definitions/ScheduledUpdateConfig"
-        },
-        "InstanceRequirements" : {
-          "$ref" : "#/definitions/InstanceRequirements"
-        },
-        "InstanceType" : {
-          "$ref" : "#/definitions/InstanceType"
-        },
-        "AutoPatchConfig" : {
-          "$ref" : "#/definitions/AutoPatchConfig"
-        },
-        "ImageReleaseVersion" : {
-          "minLength" : 5,
-          "pattern" : "^[0-9]+\\.[0-9]+\\.[0-9]+$",
-          "description" : "The version of the HyperPod-managed AMI for the instance group, in semantic version format MAJOR.MINOR.PATCH (for example, 1.2.3). Supported only for EKS-orchestrated clusters. If omitted at creation, the latest available version is used (or the version of an existing same-architecture instance group when adding a group). Changing this value on an existing instance group triggers a software update via UpdateClusterSoftware. Automatic patching (AutoPatchConfig) and out-of-band software updates can advance the running version past this value; CloudFormation does not revert such changes and may report the property as drifted. Only an explicit change to this value in the template triggers an update.",
-          "type" : "string",
-          "maxLength" : 64
-        },
-        "ExecutionRole" : {
-          "$ref" : "#/definitions/ExecutionRole"
-        },
-        "MinInstanceCount" : {
-          "description" : "The minimum number of instances required for the instance group to be InService. MinInstanceCount must be less than or equal to InstanceCount.",
-          "type" : "integer",
-          "minimum" : 0
-        }
-      },
-      "required" : [ "ExecutionRole", "InstanceCount", "InstanceGroupName" ]
-    },
-    "ClusterAutoScalingConfig" : {
-      "description" : "Configuration for cluster auto-scaling",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "Mode" : {
-          "description" : "The auto-scaling mode for the cluster",
-          "type" : "string",
-          "enum" : [ "Enable", "Disable" ]
-        },
-        "AutoScalerType" : {
-          "default" : "Karpenter",
-          "description" : "The type of auto-scaler to use",
-          "type" : "string",
-          "enum" : [ "Karpenter" ]
-        }
-      },
-      "required" : [ "Mode" ]
-    },
-    "ScheduledUpdateConfig" : {
-      "description" : "The configuration object of the schedule that SageMaker follows when updating the AMI.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "ScheduleExpression" : {
-          "minLength" : 1,
-          "pattern" : "cron\\((?:[0-5][0-9]|[0-9]|) (?:[01][0-9]|2[0-3]|[0-9]) (?:[1-9]|0[1-9]|[12][0-9]|3[01]|\\?) (?:[1-9]|0[1-9]|1[0-2]|\\*|\\*/(?:[1-9]|1[0-2])|) (?:MON|TUE|WED|THU|FRI|SAT|SUN|[1-7]|\\?|L|(?:[1-7]#[1-5])|(?:[1-7]L)) (?:20[2-9][0-9]|\\*|)\\)",
-          "description" : "A cron expression that specifies the schedule that SageMaker follows when updating the AMI.",
-          "type" : "string",
-          "maxLength" : 256
-        },
-        "DeploymentConfig" : {
-          "$ref" : "#/definitions/DeploymentConfig"
-        }
-      },
-      "required" : [ "ScheduleExpression" ]
-    },
-    "ClusterInstanceStorageConfigs" : {
-      "maxItems" : 4,
-      "description" : "The instance storage configuration for the instance group.",
-      "insertionOrder" : false,
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ClusterInstanceStorageConfig"
-      }
-    },
-    "InstanceRequirements" : {
-      "description" : "The instance requirements for the instance group. Specifies a list of instance types that can be used.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "InstanceTypes" : {
-          "minItems" : 1,
-          "maxItems" : 20,
-          "description" : "A list of instance types that can be used for this instance group.",
-          "insertionOrder" : true,
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/InstanceType"
-          }
-        }
-      },
-      "required" : [ "InstanceTypes" ]
-    },
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "Value" : {
-          "minLength" : 0,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "type" : "string",
-          "maxLength" : 256
-        },
-        "Key" : {
-          "minLength" : 1,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "type" : "string",
-          "maxLength" : 128
-        }
-      },
-      "required" : [ "Key", "Value" ]
-    },
-    "DeploymentConfig" : {
-      "description" : "The configuration to use when updating the AMI versions.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "AutoRollbackConfiguration" : {
-          "$ref" : "#/definitions/AutoRollbackConfiguration"
-        },
-        "RollingUpdatePolicy" : {
-          "$ref" : "#/definitions/RollingUpdatePolicy"
-        },
-        "WaitIntervalInSeconds" : {
-          "description" : "The duration in seconds that SageMaker waits before updating more instances in the cluster.",
-          "maximum" : 3600,
-          "type" : "integer",
-          "minimum" : 0
-        }
-      }
-    },
-    "TieredStorageConfig" : {
-      "description" : "Configuration for tiered storage in the SageMaker HyperPod cluster.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "Mode" : {
-          "description" : "The mode of tiered storage.",
-          "type" : "string",
-          "enum" : [ "Enable", "Disable" ]
-        },
-        "InstanceMemoryAllocationPercentage" : {
-          "description" : "The percentage of instance memory to allocate for tiered storage.",
-          "type" : "integer"
-        }
-      },
-      "required" : [ "Mode" ]
-    },
-    "FSxLustreConfig" : {
-      "description" : "Configuration settings for an Amazon FSx for Lustre file system to be used with the cluster.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "SizeInGiB" : {
-          "description" : "The storage capacity of the FSx for Lustre file system, specified in gibibytes (GiB).",
-          "maximum" : 100800,
-          "type" : "integer",
-          "minimum" : 1200
-        },
-        "PerUnitStorageThroughput" : {
-          "description" : "The throughput capacity of the FSx for Lustre file system, measured in MB/s per TiB of storage.",
-          "maximum" : 1000,
-          "type" : "integer",
-          "minimum" : 125
-        }
-      },
-      "required" : [ "SizeInGiB", "PerUnitStorageThroughput" ]
+    "update": {
+      "permissions": [
+        "sagemaker:UpdateCluster",
+        "sagemaker:UpdateClusterSoftware",
+        "sagemaker:DescribeCluster",
+        "sagemaker:ListTags",
+        "sagemaker:AddTags",
+        "sagemaker:DeleteTags",
+        "sagemaker:BatchAddClusterNodes",
+        "sagemaker:BatchDeleteClusterNodes",
+        "eks:DescribeAccessEntry",
+        "eks:DescribeCluster",
+        "eks:CreateAccessEntry",
+        "eks:DeleteAccessEntry",
+        "eks:AssociateAccessPolicy",
+        "iam:PassRole",
+        "kms:DescribeKey",
+        "kms:CreateGrant",
+        "sagemaker:BatchAddClusterNodes",
+        "sagemaker:BatchDeleteClusterNodes",
+        "ec2:DescribeImages",
+        "ec2:DescribeSnapshots",
+        "ec2:ModifyImageAttribute",
+        "ec2:ModifySnapshotAttribute"
+      ],
+      "timeoutInMinutes": 720
     }
   },
-  "properties" : {
-    "ClusterArn" : {
-      "pattern" : "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12}$",
-      "description" : "The Amazon Resource Name (ARN) of the HyperPod Cluster.",
-      "type" : "string",
-      "maxLength" : 256
+  "primaryIdentifier": [
+    "/properties/ClusterArn"
+  ],
+  "properties": {
+    "AutoScaling": {
+      "$ref": "#/definitions/ClusterAutoScalingConfig"
     },
-    "VpcConfig" : {
-      "$ref" : "#/definitions/VpcConfig"
+    "ClusterArn": {
+      "maxLength": 256,
+      "pattern": "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12}$",
+      "type": "string"
     },
-    "NodeRecovery" : {
-      "description" : "If node auto-recovery is set to true, faulty nodes will be replaced or rebooted when a failure is detected. If set to false, nodes will be labelled when a fault is detected.",
-      "type" : "string",
-      "enum" : [ "Automatic", "None" ]
+    "ClusterName": {
+      "maxLength": 63,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$",
+      "type": "string"
     },
-    "InstanceGroups" : {
-      "$ref" : "#/definitions/ClusterInstanceGroupsList"
+    "ClusterRole": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$",
+      "type": "string"
     },
-    "RestrictedInstanceGroups" : {
-      "$ref" : "#/definitions/ClusterRestrictedInstanceGroupsList"
+    "ClusterStatus": {
+      "enum": [
+        "Creating",
+        "Deleting",
+        "Failed",
+        "InService",
+        "RollingBack",
+        "SystemUpdating",
+        "Updating"
+      ],
+      "type": "string"
     },
-    "Orchestrator" : {
-      "$ref" : "#/definitions/Orchestrator"
+    "CreationTime": {
+      "type": "string"
     },
-    "ClusterRole" : {
-      "minLength" : 20,
-      "pattern" : "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$",
-      "description" : "The cluster role for the autoscaler to assume.",
-      "type" : "string",
-      "maxLength" : 2048
+    "FailureMessage": {
+      "type": "string"
     },
-    "RestrictedInstanceGroupsConfig" : {
-      "$ref" : "#/definitions/RestrictedInstanceGroupsConfig"
+    "InstanceGroups": {
+      "$ref": "#/definitions/ClusterInstanceGroupsList"
     },
-    "NodeProvisioningMode" : {
-      "description" : "Determines the scaling strategy for the SageMaker HyperPod cluster. When set to 'Continuous', enables continuous scaling which dynamically manages node provisioning. If the parameter is omitted, uses the standard scaling approach in previous release.",
-      "type" : "string",
-      "enum" : [ "Continuous" ]
+    "NodeProvisioningMode": {
+      "enum": [
+        "Continuous"
+      ],
+      "type": "string"
     },
-    "CreationTime" : {
-      "description" : "The time at which the HyperPod cluster was created.",
-      "type" : "string"
+    "NodeRecovery": {
+      "enum": [
+        "Automatic",
+        "None"
+      ],
+      "type": "string"
     },
-    "ClusterName" : {
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$",
-      "description" : "The name of the HyperPod Cluster.",
-      "type" : "string",
-      "maxLength" : 63
+    "Orchestrator": {
+      "$ref": "#/definitions/Orchestrator"
     },
-    "FailureMessage" : {
-      "description" : "The failure message of the HyperPod Cluster.",
-      "type" : "string"
+    "RestrictedInstanceGroups": {
+      "$ref": "#/definitions/ClusterRestrictedInstanceGroupsList"
     },
-    "AutoScaling" : {
-      "$ref" : "#/definitions/ClusterAutoScalingConfig"
+    "RestrictedInstanceGroupsConfig": {
+      "$ref": "#/definitions/RestrictedInstanceGroupsConfig"
     },
-    "ClusterStatus" : {
-      "description" : "The status of the HyperPod Cluster.",
-      "type" : "string",
-      "enum" : [ "Creating", "Deleting", "Failed", "InService", "RollingBack", "SystemUpdating", "Updating" ]
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
     },
-    "Tags" : {
-      "maxItems" : 50,
-      "uniqueItems" : true,
-      "description" : "Custom tags for managing the SageMaker HyperPod cluster as an AWS resource. You can add tags to your cluster in the same way you add them in other AWS services that support tagging.",
-      "insertionOrder" : false,
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "TieredStorageConfig": {
+      "$ref": "#/definitions/TieredStorageConfig"
     },
-    "TieredStorageConfig" : {
-      "$ref" : "#/definitions/TieredStorageConfig"
+    "VpcConfig": {
+      "$ref": "#/definitions/VpcConfig"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/ClusterArn",
+    "/properties/CreationTime",
+    "/properties/ClusterStatus",
+    "/properties/FailureMessage",
+    "/properties/InstanceGroups/*/CurrentCount",
+    "/properties/RestrictedInstanceGroups/*/CurrentCount",
+    "/properties/InstanceGroups/*/AutoPatchConfig/PatchSchedule/NextPatchDate"
+  ],
+  "required": [],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "sagemaker:AddTags",
+      "sagemaker:ListTags",
+      "sagemaker:DeleteTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::SageMaker::Cluster"
 }

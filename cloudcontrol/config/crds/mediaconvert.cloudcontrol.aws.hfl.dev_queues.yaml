@@ -48,44 +48,23 @@ spec:
           spec:
             properties:
               concurrentJobs:
-                description: Specify the maximum number of jobs your queue can process
-                  concurrently. For on-demand queues, the value you enter is constrained
-                  by your service quotas for Maximum concurrent jobs, per on-demand
-                  queue and Maximum concurrent jobs, per account. For reserved queues,
-                  specify the number of jobs you can process concurrently in your
-                  reservation plan instead.
                 type: integer
               description:
-                description: A description of the queue that you are creating.
                 type: string
               maximumConcurrentFeeds:
-                description: Specify the maximum number of Elemental Inference feeds
-                  MediaConvert can process concurrently.
                 minimum: 0
                 type: integer
               name:
-                description: The name of the queue that you are creating.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               pricingPlan:
-                description: When you use CloudFormation, you can create only on-demand
-                  queues. Therefore, always set PricingPlan to the value ON_DEMAND
-                  when declaring an AWS::MediaConvert::Queue in your CloudFormation
-                  template. To create a reserved queue, use the AWS Elemental MediaConvert
-                  console at https://console.aws.amazon.com/mediaconvert to set up
-                  a contract. For more information, see Working with AWS Elemental
-                  MediaConvert Queues in the AWS Elemental MediaConvert User Guide.
                 type: string
               status:
-                description: Initial state of the queue. Queues can be either ACTIVE
-                  or PAUSED. If you create a paused queue, then jobs that you send
-                  to that queue won't begin.
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
             type: object
@@ -110,8 +89,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the queue, such as
-                  arn:aws:mediaconvert:us-west-2:123456789012.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

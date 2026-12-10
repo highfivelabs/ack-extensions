@@ -49,25 +49,17 @@ spec:
           spec:
             properties:
               appsList:
-                description: An array of applications in the Firewall Manager applications
-                  list.
                 items:
-                  description: An individual Firewall Manager application.
                   properties:
                     appName:
-                      description: The application's name.
                       maxLength: 128
                       minLength: 1
                       type: string
                     port:
-                      description: The application's port number, for example 80.
                       maximum: 65535
                       minimum: 0
                       type: integer
                     protocol:
-                      description: The IP protocol name or number. The name can be
-                        one of tcp, udp, or icmp. For information on possible numbers,
-                        see Protocol Numbers (https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml).
                       maxLength: 20
                       minLength: 1
                       type: string
@@ -78,24 +70,17 @@ spec:
                   type: object
                 type: array
               listName:
-                description: The name of the Firewall Manager applications list.
                 maxLength: 128
                 minLength: 1
                 type: string
               tags:
-                description: An array of key-value pairs to apply to the applications
-                  list.
                 items:
-                  description: A tag to associate with the applications list. A tag
-                    is a key-value pair.
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -126,7 +111,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the applications list.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -180,15 +164,10 @@ spec:
                   type: object
                 type: array
               createTime:
-                description: The time that the Firewall Manager applications list
-                  was created.
                 type: string
               lastUpdateTime:
-                description: The time that the Firewall Manager applications list
-                  was last updated.
                 type: string
               listId:
-                description: The ID of the Firewall Manager applications list.
                 type: string
             type: object
         required:

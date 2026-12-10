@@ -1,124 +1,157 @@
 {
-  "typeName" : "AWS::EC2::InstanceEventWindow",
-  "description" : "Resource type definition for AWS::EC2::InstanceEventWindow. An event window defines a recurring set of time ranges, or a cron expression, during which AWS-initiated maintenance events may be scheduled for the associated Amazon EC2 instances or Dedicated Hosts.",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "description" : "The key of the tag.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalIdentifiers": [
+    [
+      "/properties/InstanceEventWindowId"
+    ]
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "description" : "The value of the tag.",
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "TimeRange" : {
-      "description" : "A time range during which an AWS-initiated maintenance event may occur.",
-      "type" : "object",
-      "properties" : {
-        "StartWeekDay" : {
-          "description" : "The day on which the time range begins.",
-          "type" : "string",
-          "enum" : [ "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday" ]
+    "TimeRange": {
+      "additionalProperties": false,
+      "properties": {
+        "EndHour": {
+          "maximum": 23,
+          "minimum": 0,
+          "type": "integer"
         },
-        "StartHour" : {
-          "description" : "The hour when the time range begins.",
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 23
+        "EndWeekDay": {
+          "enum": [
+            "sunday",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday"
+          ],
+          "type": "string"
         },
-        "EndWeekDay" : {
-          "description" : "The day on which the time range ends.",
-          "type" : "string",
-          "enum" : [ "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday" ]
+        "StartHour": {
+          "maximum": 23,
+          "minimum": 0,
+          "type": "integer"
         },
-        "EndHour" : {
-          "description" : "The hour when the time range ends.",
-          "type" : "integer",
-          "minimum" : 0,
-          "maximum" : 23
+        "StartWeekDay": {
+          "enum": [
+            "sunday",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday"
+          ],
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     }
   },
-  "properties" : {
-    "Arn" : {
-      "description" : "The Amazon Resource Name (ARN) of the event window.",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ec2:CreateInstanceEventWindow",
+        "ec2:CreateTags",
+        "ec2:DescribeInstanceEventWindows"
+      ]
     },
-    "InstanceEventWindowId" : {
-      "description" : "The ID of the event window.",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "ec2:DeleteInstanceEventWindow",
+        "ec2:DescribeInstanceEventWindows"
+      ]
     },
-    "Name" : {
-      "description" : "The name of the event window.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "ec2:DescribeInstanceEventWindows"
+      ]
     },
-    "TimeRanges" : {
-      "description" : "The time ranges of the event window. Exactly one of TimeRanges or CronExpression must be specified.",
-      "type" : "array",
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/TimeRange"
-      }
+    "read": {
+      "permissions": [
+        "ec2:DescribeInstanceEventWindows"
+      ]
     },
-    "CronExpression" : {
-      "description" : "The cron expression defined for the event window. Exactly one of TimeRanges or CronExpression must be specified.",
-      "type" : "string"
-    },
-    "State" : {
-      "description" : "The current state of the event window. Observed values include creating, active, modifying, deleting and deleted.",
-      "type" : "string"
-    },
-    "Tags" : {
-      "description" : "The tags applied to the event window.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "ec2:ModifyInstanceEventWindow",
+        "ec2:DescribeInstanceEventWindows",
+        "ec2:CreateTags",
+        "ec2:DeleteTags"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/InstanceEventWindowId", "/properties/State" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/InstanceEventWindowId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : false,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ec2:CreateTags", "ec2:DeleteTags", "ec2:DescribeInstanceEventWindows" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ec2:CreateInstanceEventWindow", "ec2:CreateTags", "ec2:DescribeInstanceEventWindows" ]
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "ec2:DescribeInstanceEventWindows" ]
+    "CronExpression": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "ec2:ModifyInstanceEventWindow", "ec2:DescribeInstanceEventWindows", "ec2:CreateTags", "ec2:DeleteTags" ]
+    "InstanceEventWindowId": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "ec2:DeleteInstanceEventWindow", "ec2:DescribeInstanceEventWindows" ]
+    "Name": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "ec2:DescribeInstanceEventWindows" ]
+    "State": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "TimeRanges": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/TimeRange"
+      },
+      "type": "array"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/InstanceEventWindowId",
+    "/properties/State"
+  ],
+  "required": [],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "ec2:CreateTags",
+      "ec2:DeleteTags",
+      "ec2:DescribeInstanceEventWindows"
+    ],
+    "tagOnCreate": false,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::EC2::InstanceEventWindow"
 }

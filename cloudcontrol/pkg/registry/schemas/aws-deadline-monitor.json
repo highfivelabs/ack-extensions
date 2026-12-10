@@ -1,106 +1,153 @@
 {
-  "typeName" : "AWS::Deadline::Monitor",
-  "description" : "Resource Type definition for AWS::Deadline::Monitor",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
-          "minLength" : 1,
-          "maxLength" : 127
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/IdentityCenterInstanceArn",
+    "/properties/IdentityCenterRegion"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 127,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. ",
-          "minLength" : 1,
-          "maxLength" : 255
+        "Value": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "DisplayName" : {
-      "type" : "string",
-      "maxLength" : 100,
-      "minLength" : 1
+  "handlers": {
+    "create": {
+      "permissions": [
+        "deadline:CreateMonitor",
+        "deadline:GetMonitor",
+        "deadline:TagResource",
+        "deadline:ListTagsForResource",
+        "iam:PassRole",
+        "kms:CreateGrant",
+        "sso:CreateApplication",
+        "sso:DeleteApplication",
+        "sso:PutApplicationAssignmentConfiguration",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:PutApplicationGrant"
+      ]
     },
-    "IdentityCenterApplicationArn" : {
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "deadline:DeleteMonitor",
+        "deadline:GetMonitor",
+        "sso:DeleteApplication"
+      ]
     },
-    "IdentityCenterInstanceArn" : {
-      "type" : "string",
-      "pattern" : "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}$"
+    "list": {
+      "permissions": [
+        "deadline:ListMonitors"
+      ]
     },
-    "IdentityCenterRegion" : {
-      "type" : "string",
-      "description" : "The AWS region where IAM Identity Center is enabled. Required when Identity Center is in a different region than the monitor.",
-      "minLength" : 1,
-      "maxLength" : 25,
-      "pattern" : "^[a-z0-9-]+$"
+    "read": {
+      "permissions": [
+        "deadline:GetMonitor",
+        "deadline:ListTagsForResource"
+      ]
     },
-    "MonitorId" : {
-      "type" : "string",
-      "pattern" : "^monitor-[0-9a-f]{32}$"
+    "update": {
+      "permissions": [
+        "deadline:GetMonitor",
+        "deadline:TagResource",
+        "deadline:UntagResource",
+        "deadline:ListTagsForResource",
+        "deadline:UpdateMonitor",
+        "iam:PassRole",
+        "kms:CreateGrant",
+        "sso:PutApplicationGrant",
+        "sso:UpdateApplication"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "^arn:(aws[a-zA-Z-]*):deadline:[a-z0-9-]+:[0-9]+:monitor/monitor-[0-9a-z]{32}$",
+      "type": "string"
     },
-    "RoleArn" : {
-      "type" : "string",
-      "pattern" : "^arn:(aws[a-zA-Z-]*):iam::\\d{12}:role(/[!-.0-~]+)*/[\\w+=,.@-]+$"
+    "DisplayName": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
     },
-    "Subdomain" : {
-      "type" : "string",
-      "pattern" : "^[a-z0-9-]{1,100}$"
+    "IdentityCenterApplicationArn": {
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "array",
-      "maxItems" : 50,
-      "description" : "An array of key-value pairs to apply to this resource.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "IdentityCenterInstanceArn": {
+      "pattern": "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}$",
+      "type": "string"
+    },
+    "IdentityCenterRegion": {
+      "maxLength": 25,
+      "minLength": 1,
+      "pattern": "^[a-z0-9-]+$",
+      "type": "string"
+    },
+    "MonitorId": {
+      "pattern": "^monitor-[0-9a-f]{32}$",
+      "type": "string"
+    },
+    "RoleArn": {
+      "pattern": "^arn:(aws[a-zA-Z-]*):iam::\\d{12}:role(/[!-.0-~]+)*/[\\w+=,.@-]+$",
+      "type": "string"
+    },
+    "Subdomain": {
+      "pattern": "^[a-z0-9-]{1,100}$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "insertionOrder" : false,
-      "uniqueItems" : true
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
     },
-    "Url" : {
-      "type" : "string"
-    },
-    "Arn" : {
-      "type" : "string",
-      "pattern" : "^arn:(aws[a-zA-Z-]*):deadline:[a-z0-9-]+:[0-9]+:monitor/monitor-[0-9a-z]{32}$"
+    "Url": {
+      "type": "string"
     }
   },
-  "required" : [ "DisplayName", "IdentityCenterInstanceArn", "RoleArn", "Subdomain" ],
-  "readOnlyProperties" : [ "/properties/IdentityCenterApplicationArn", "/properties/MonitorId", "/properties/Url", "/properties/Arn" ],
-  "createOnlyProperties" : [ "/properties/IdentityCenterInstanceArn", "/properties/IdentityCenterRegion" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "deadline:TagResource", "deadline:UntagResource", "deadline:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/IdentityCenterApplicationArn",
+    "/properties/MonitorId",
+    "/properties/Url",
+    "/properties/Arn"
+  ],
+  "required": [
+    "DisplayName",
+    "IdentityCenterInstanceArn",
+    "RoleArn",
+    "Subdomain"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "deadline:TagResource",
+      "deadline:UntagResource",
+      "deadline:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "deadline:CreateMonitor", "deadline:GetMonitor", "deadline:TagResource", "deadline:ListTagsForResource", "iam:PassRole", "kms:CreateGrant", "sso:CreateApplication", "sso:DeleteApplication", "sso:PutApplicationAssignmentConfiguration", "sso:PutApplicationAuthenticationMethod", "sso:PutApplicationGrant" ]
-    },
-    "read" : {
-      "permissions" : [ "deadline:GetMonitor", "deadline:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "deadline:GetMonitor", "deadline:TagResource", "deadline:UntagResource", "deadline:ListTagsForResource", "deadline:UpdateMonitor", "iam:PassRole", "kms:CreateGrant", "sso:PutApplicationGrant", "sso:UpdateApplication" ]
-    },
-    "delete" : {
-      "permissions" : [ "deadline:DeleteMonitor", "deadline:GetMonitor", "sso:DeleteApplication" ]
-    },
-    "list" : {
-      "permissions" : [ "deadline:ListMonitors" ]
-    }
-  },
-  "additionalProperties" : false
+  "typeName": "AWS::Deadline::Monitor"
 }

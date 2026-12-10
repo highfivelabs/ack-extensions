@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               description:
-                description: The description for the DB cluster parameter group.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -58,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               family:
-                description: The DB cluster parameter group family name (e.g. docdb5.0).
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -67,8 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the DB cluster parameter group. If omitted,
-                  CloudFormation generates a unique name. The name is stored as lowercase.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -77,20 +73,14 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               parameters:
-                description: An object containing key-value pairs of parameters to
-                  set for the DB cluster parameter group.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       type: string
                     value:
-                      description: The value for the tag.
                       type: string
                   required:
                   - key

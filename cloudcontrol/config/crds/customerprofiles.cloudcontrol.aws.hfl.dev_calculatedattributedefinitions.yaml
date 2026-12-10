@@ -49,19 +49,11 @@ spec:
           spec:
             properties:
               attributeDetails:
-                description: Mathematical expression and a list of attribute items
-                  specified in that expression.
                 properties:
                   attributes:
-                    description: A list of attribute items specified in the mathematical
-                      expression.
                     items:
-                      description: The details of a single attribute item specified
-                        in the mathematical expression.
                       properties:
                         name:
-                          description: The name of an attribute defined in a profile
-                            object type.
                           maxLength: 64
                           minLength: 1
                           type: string
@@ -72,9 +64,6 @@ spec:
                     minItems: 1
                     type: array
                   expression:
-                    description: Mathematical expression that is performed on attribute
-                      items provided in the attribute list. Each element in the expression
-                      should follow the structure of "{ObjectTypeName.AttributeName}".
                     maxLength: 255
                     minLength: 1
                     type: string
@@ -87,7 +76,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               calculatedAttributeName:
-                description: The unique name of the calculated attribute.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -97,25 +85,14 @@ spec:
                     made'
                   rule: self == oldSelf
               conditions:
-                description: The conditions including range, object count, and threshold
-                  for the calculated attribute.
                 properties:
                   objectCount:
-                    description: The number of profile objects used for the calculated
-                      attribute.
                     maximum: 300
                     minimum: 1
                     type: integer
                   range:
-                    description: The relative time period over which data is included
-                      in the aggregation.
                     properties:
                       timestampFormat:
-                        description: 'The format the timestamp field in your JSON
-                          object is specified. This value should be one of EPOCHMILLI
-                          or ISO_8601. E.g. if your object type is MyType and source
-                          JSON is {"generatedAt": {"timestamp": "2001-07-04T12:08:56.235Z"}},
-                          then TimestampFormat should be "ISO_8601".'
                         maxLength: 255
                         minLength: 1
                         type: string
@@ -125,13 +102,6 @@ spec:
                             after the resource is made'
                           rule: self == oldSelf
                       timestampSource:
-                        description: 'An expression specifying the field in your JSON
-                          object from which the date should be parsed. The expression
-                          should follow the structure of \"{ObjectTypeName.<Location
-                          of timestamp field in JSON pointer format>}\". E.g. if your
-                          object type is MyType and source JSON is {"generatedAt":
-                          {"timestamp": "1737587945945"}}, then TimestampSource should
-                          be "{MyType.generatedAt.timestamp}".'
                         maxLength: 255
                         minLength: 1
                         type: string
@@ -141,32 +111,20 @@ spec:
                             after the resource is made'
                           rule: self == oldSelf
                       unit:
-                        description: The unit of time.
                         enum:
                         - DAYS
                         type: string
                       value:
-                        description: The amount of time of the specified unit.
                         maximum: 2147483647
                         minimum: 0
                         type: integer
                       valueRange:
-                        description: A structure specifying the endpoints of the relative
-                          time period over which data is included in the aggregation.
                         properties:
                           end:
-                            description: The ending point for this range. Positive
-                              numbers indicate how many days in the past data should
-                              be included, and negative numbers indicate how many
-                              days in the future.
                             maximum: 2147483647
                             minimum: -2147483648
                             type: integer
                           start:
-                            description: The starting point for this range. Positive
-                              numbers indicate how many days in the past data should
-                              be included, and negative numbers indicate how many
-                              days in the future.
                             maximum: 2147483647
                             minimum: -2147483648
                             type: integer
@@ -185,10 +143,8 @@ spec:
                         the resource is made'
                       rule: has(self.timestampSource) == has(oldSelf.timestampSource)
                   threshold:
-                    description: The threshold for the calculated attribute.
                     properties:
                       operator:
-                        description: The operator of the threshold.
                         enum:
                         - EQUAL_TO
                         - GREATER_THAN
@@ -196,7 +152,6 @@ spec:
                         - NOT_EQUAL_TO
                         type: string
                       value:
-                        description: The value of the threshold.
                         maxLength: 255
                         minLength: 1
                         type: string
@@ -206,17 +161,14 @@ spec:
                     type: object
                 type: object
               description:
-                description: The description of the calculated attribute.
                 maxLength: 1000
                 minLength: 1
                 type: string
               displayName:
-                description: The display name of the calculated attribute.
                 maxLength: 255
                 minLength: 1
                 type: string
               domainName:
-                description: The unique name of the domain.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -225,25 +177,17 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               filter:
-                description: Defines how to filter the objects coming in for calculated
-                  attributes.
                 properties:
                   groups:
                     items:
-                      description: Object that holds the dimensions to filter on.
                       properties:
                         dimensions:
                           items:
-                            description: Contains the map of attribute names to attribute
-                              dimensions.
                             properties:
                               attributes:
                                 additionalProperties:
-                                  description: Object that defines how to filter the
-                                    incoming objects for the calculated attribute.
                                   properties:
                                     dimensionType:
-                                      description: The action to filter with.
                                       enum:
                                       - INCLUSIVE
                                       - EXCLUSIVE
@@ -262,8 +206,6 @@ spec:
                                       - EQUAL
                                       type: string
                                     values:
-                                      description: The values to apply the DimensionType
-                                        on.
                                       items:
                                         maxLength: 255
                                         minLength: 1
@@ -275,8 +217,6 @@ spec:
                                   - dimensionType
                                   - values
                                   type: object
-                                description: Is the attribute within the FilterDimension
-                                  map
                                 type: object
                             required:
                             - attributes
@@ -285,8 +225,6 @@ spec:
                           minItems: 1
                           type: array
                         type:
-                          description: The type of logical relationship between the
-                            dimensions of the Filter group.
                           enum:
                           - ALL
                           - ANY
@@ -300,9 +238,6 @@ spec:
                     minItems: 1
                     type: array
                   include:
-                    description: Define whether to include or exclude objects for
-                      Calculated Attributed calculation that fit the filter groups
-                      criteria.
                     enum:
                     - ALL
                     - ANY
@@ -317,8 +252,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               statistic:
-                description: The aggregation operation to perform for the calculated
-                  attribute.
                 enum:
                 - FIRST_OCCURRENCE
                 - LAST_OCCURRENCE
@@ -334,25 +267,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -364,7 +285,6 @@ spec:
                 minItems: 0
                 type: array
               useHistoricalData:
-                description: Whether to use historical data for the calculated attribute.
                 type: boolean
                 x-kubernetes-validations:
                 - message: 'useHistoricalData is create-only (CloudFormation createOnlyProperties):
@@ -463,27 +383,17 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp of when the calculated attribute definition
-                  was created.
                 type: string
               lastUpdatedAt:
-                description: The timestamp of when the calculated attribute definition
-                  was most recently edited.
                 type: string
               readiness:
-                description: The readiness status of the calculated attribute.
                 properties:
                   message:
-                    description: Any information pertaining to the status of the calculated
-                      attribute if required.
                     type: string
                   progressPercentage:
-                    description: The progress percentage for including historical
-                      data in your calculated attribute.
                     type: integer
                 type: object
               status:
-                description: The status of the calculated attribute definition.
                 type: string
             type: object
         required:

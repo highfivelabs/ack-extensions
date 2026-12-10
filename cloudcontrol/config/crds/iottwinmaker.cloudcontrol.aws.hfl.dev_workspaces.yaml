@@ -49,28 +49,22 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the workspace.
                 maxLength: 512
                 minLength: 0
                 type: string
               role:
-                description: The ARN of the execution role associated with the workspace.
                 maxLength: 2048
                 minLength: 20
                 type: string
               s3Location:
-                description: The ARN of the S3 bucket where resources associated with
-                  the workspace are stored.
                 type: string
               tags:
                 additionalProperties:
                   maxLength: 256
                   minLength: 1
                   type: string
-                description: A map of key-value pairs to associate with a resource.
                 type: object
               workspaceId:
-                description: The ID of the workspace.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -104,7 +98,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the workspace.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

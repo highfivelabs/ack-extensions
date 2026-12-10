@@ -1,99 +1,127 @@
 {
-  "typeName" : "AWS::Cases::Domain",
-  "description" : "A domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Amazon Connect instance can be associated with only one Cases domain.",
-  "definitions" : {
-    "DomainStatus" : {
-      "type" : "string",
-      "description" : "The current status of the Cases domain. Indicates whether the domain is Active, CreationInProgress, or CreationFailed.",
-      "enum" : [ "Active", "CreationInProgress", "CreationFailed" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "definitions": {
+    "DomainStatus": {
+      "enum": [
+        "Active",
+        "CreationInProgress",
+        "CreationFailed"
+      ],
+      "type": "string"
     },
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
         },
-        "Value" : {
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "CreatedTime" : {
-      "type" : "string",
-      "description" : "The time at which the domain was created.",
-      "format" : "date-time"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cases:CreateDomain",
+        "cases:GetDomain",
+        "cases:TagResource"
+      ]
     },
-    "DomainArn" : {
-      "type" : "string",
-      "maxLength" : 500,
-      "minLength" : 1,
-      "description" : "The Amazon Resource Name (ARN) for the Cases domain."
+    "delete": {
+      "permissions": [
+        "cases:DeleteDomain",
+        "cases:UntagResource"
+      ]
     },
-    "DomainId" : {
-      "type" : "string",
-      "maxLength" : 500,
-      "minLength" : 1,
-      "description" : "The unique identifier of the Cases domain."
+    "list": {
+      "permissions": [
+        "cases:ListDomains"
+      ]
     },
-    "DomainStatus" : {
-      "$ref" : "#/definitions/DomainStatus"
+    "read": {
+      "permissions": [
+        "cases:GetDomain"
+      ]
     },
-    "Name" : {
-      "type" : "string",
-      "maxLength" : 100,
-      "minLength" : 1,
-      "pattern" : "^.*[\\S]$",
-      "description" : "The name for your Cases domain. It must be unique for your AWS account."
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "The tags that you attach to this domain.",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "cases:TagResource",
+        "cases:UntagResource",
+        "cases:GetDomain"
+      ]
     }
   },
-  "required" : [ "Name" ],
-  "readOnlyProperties" : [ "/properties/CreatedTime", "/properties/DomainArn", "/properties/DomainId", "/properties/DomainStatus" ],
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "primaryIdentifier" : [ "/properties/DomainArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "cases:CreateDomain", "cases:GetDomain", "cases:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/DomainArn"
+  ],
+  "properties": {
+    "CreatedTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "cases:GetDomain" ]
+    "DomainArn": {
+      "maxLength": 500,
+      "minLength": 1,
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "cases:DeleteDomain", "cases:UntagResource" ]
+    "DomainId": {
+      "maxLength": 500,
+      "minLength": 1,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "cases:ListDomains" ]
+    "DomainStatus": {
+      "$ref": "#/definitions/DomainStatus"
     },
-    "update" : {
-      "permissions" : [ "cases:TagResource", "cases:UntagResource", "cases:GetDomain" ]
+    "Name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^.*[\\S]$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": false
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : false,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "cases:GetDomain", "cases:TagResource", "cases:UntagResource" ]
-  }
+  "readOnlyProperties": [
+    "/properties/CreatedTime",
+    "/properties/DomainArn",
+    "/properties/DomainId",
+    "/properties/DomainStatus"
+  ],
+  "required": [
+    "Name"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "cases:GetDomain",
+      "cases:TagResource",
+      "cases:UntagResource"
+    ],
+    "tagOnCreate": false,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Cases::Domain"
 }

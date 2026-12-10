@@ -17,7 +17,6 @@ spec:
   - name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: OptionGroup is the Schema for the OptionGroups API
         properties:
           apiVersion:
             description: |-
@@ -39,74 +38,24 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the option group.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               engineName:
-                description: |-
-                  The name of the engine to associate this option group with.
-
-                  Valid Values:
-
-                     * db2-ae
-
-                     * db2-se
-
-                     * mariadb
-
-                     * mysql
-
-                     * oracle-ee
-
-                     * oracle-ee-cdb
-
-                     * oracle-se2
-
-                     * oracle-se2-cdb
-
-                     * postgres
-
-                     * sqlserver-ee
-
-                     * sqlserver-se
-
-                     * sqlserver-ex
-
-                     * sqlserver-web
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               majorEngineVersion:
-                description: |-
-                  Specifies the major version of the engine that this option group should be
-                  associated with.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
                   rule: self == oldSelf
               name:
-                description: |-
-                  Specifies the name of the option group to be created.
-
-                  Constraints:
-
-                     * Must be 1 to 255 letters, numbers, or hyphens
-
-                     * First character must be a letter
-
-                     * Can't end with a hyphen or contain two consecutive hyphens
-
-                  Example: myoptiongroup
                 type: string
               options:
-                description: |-
-                  Options in this list are added to the option group or, if already present,
-                  the specified configuration is used to update the existing configuration.
                 items:
-                  description: A list of all available options for an option group.
                   properties:
                     dbSecurityGroupMemberships:
                       items:
@@ -116,11 +65,6 @@ spec:
                       type: string
                     optionSettings:
                       items:
-                        description: |-
-                          Option settings are the actual settings being applied or configured for that
-                          option. It is used when you modify an option group or describe option groups.
-                          For example, the NATIVE_NETWORK_ENCRYPTION option has a setting called SQLNET.ENCRYPTION_SERVER
-                          that can have several different values.
                         properties:
                           allowedValues:
                             type: string
@@ -154,15 +98,7 @@ spec:
                   type: object
                 type: array
               tags:
-                description: Tags to assign to the option group.
                 items:
-                  description: |-
-                    Metadata assigned to an Amazon RDS resource consisting of a key-value pair.
-
-                    For more information, see Tagging Amazon RDS resources (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html)
-                    in the Amazon RDS User Guide or Tagging Amazon Aurora and Amazon RDS resources
-                    (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html)
-                    in the Amazon Aurora User Guide.
                   properties:
                     key:
                       type: string
@@ -177,13 +113,13 @@ spec:
             - name
             type: object
           status:
-            description: OptionGroupStatus defines the observed state of OptionGroup
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -213,17 +149,8 @@ spec:
                 - region
                 type: object
               allowsVPCAndNonVPCInstanceMemberships:
-                description: |-
-                  Indicates whether this option group can be applied to both VPC and non-VPC
-                  instances. The value true indicates the option group can be applied to both
-                  VPC and non-VPC instances.
                 type: boolean
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service
@@ -254,26 +181,13 @@ spec:
                   type: object
                 type: array
               copyTimestamp:
-                description: Indicates when the option group was copied.
                 format: date-time
                 type: string
               observedOptions:
-                description: Indicates what options are available in the option group.
                 items:
-                  description: The details of an option.
                   properties:
                     dbSecurityGroupMemberships:
                       items:
-                        description: |-
-                          This data type is used as a response element in the following actions:
-
-                             * ModifyDBInstance
-
-                             * RebootDBInstance
-
-                             * RestoreDBInstanceFromDBSnapshot
-
-                             * RestoreDBInstanceToPointInTime
                         properties:
                           dbSecurityGroupName:
                             type: string
@@ -287,11 +201,6 @@ spec:
                       type: string
                     optionSettings:
                       items:
-                        description: |-
-                          Option settings are the actual settings being applied or configured for that
-                          option. It is used when you modify an option group or describe option groups.
-                          For example, the NATIVE_NETWORK_ENCRYPTION option has a setting called SQLNET.ENCRYPTION_SERVER
-                          that can have several different values.
                         properties:
                           allowedValues:
                             type: string
@@ -324,9 +233,6 @@ spec:
                       type: integer
                     vpcSecurityGroupMemberships:
                       items:
-                        description: |-
-                          This data type is used as a response element for queries on VPC security
-                          group membership.
                         properties:
                           status:
                             type: string
@@ -337,21 +243,10 @@ spec:
                   type: object
                 type: array
               sourceAccountID:
-                description: |-
-                  Specifies the Amazon Web Services account ID for the option group from which
-                  this option group is copied.
                 type: string
               sourceOptionGroup:
-                description: Specifies the name of the option group from which this
-                  option group is copied.
                 type: string
               vpcID:
-                description: |-
-                  If AllowsVpcAndNonVpcInstanceMemberships is false, this field is blank. If
-                  AllowsVpcAndNonVpcInstanceMemberships is true and this field is blank, then
-                  this option group can be applied to both VPC and non-VPC instances. If this
-                  field contains a value, then this option group can only be applied to instances
-                  that are in the VPC indicated by this field.
                 type: string
             type: object
         type: object

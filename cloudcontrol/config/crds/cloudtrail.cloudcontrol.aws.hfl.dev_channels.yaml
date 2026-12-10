@@ -48,20 +48,13 @@ spec:
           spec:
             properties:
               destinations:
-                description: One or more resources to which events arriving through
-                  a channel are logged and stored.
                 items:
-                  description: The resource that receives events arriving from a channel.
                   properties:
                     location:
-                      description: The ARN of a resource that receives events from
-                        a channel.
                       maxLength: 1024
                       minLength: 3
                       type: string
                     type:
-                      description: The type of destination for events arriving from
-                        a channel.
                       enum:
                       - EVENT_DATA_STORE
                       type: string
@@ -72,13 +65,10 @@ spec:
                 maxItems: 10
                 type: array
               name:
-                description: The name of the channel.
                 maxLength: 128
                 minLength: 3
                 type: string
               source:
-                description: The ARN of an on-premises storage solution or application,
-                  or a partner event source.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -87,25 +77,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -136,7 +114,6 @@ spec:
                 - region
                 type: object
               channelArn:
-                description: The Amazon Resource Name (ARN) of a channel.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

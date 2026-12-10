@@ -17,7 +17,6 @@ spec:
   - name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: Policy is the Schema for the Policies API
         properties:
           apiVersion:
             description: |-
@@ -37,63 +36,15 @@ spec:
           metadata:
             type: object
           spec:
-            description: |-
-              PolicySpec defines the desired state of Policy.
-
-              Contains rules to be applied to the affected accounts. Policies can be attached
-              directly to accounts, or to roots and OUs to affect all accounts in those
-              hierarchies.
             properties:
               content:
-                description: |-
-                  The policy text content to add to the new policy. The text that you supply
-                  must adhere to the rules of the policy type you specify in the Type parameter.
-
-                  The maximum size of a policy document depends on the policy's type. For more
-                  information, see Maximum and minimum values (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_reference_limits.html#min-max-values)
-                  in the Organizations User Guide.
-
-                  Regex Pattern: `^[\s\S]*$`
                 type: string
               description:
-                description: |-
-                  An optional description to assign to the policy.
-
-                  Regex Pattern: `^[\s\S]*$`
                 type: string
               name:
-                description: |-
-                  The friendly name to assign to the policy.
-
-                  The regex pattern (http://wikipedia.org/wiki/regex) that is used to validate
-                  this parameter is a string of any of the characters in the ASCII character
-                  range.
-
-                  Regex Pattern: `^[\s\S]*$`
                 type: string
               tags:
-                description: |-
-                  A list of tags that you want to attach to the newly created policy. For each
-                  tag in the list, you must specify both a tag key and a value. You can set
-                  the value to an empty string, but you can't set it to null. For more information
-                  about tagging, see Tagging Organizations resources (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_tagging.html)
-                  in the Organizations User Guide.
-
-                  If any one of the tags is not valid or if you exceed the allowed number of
-                  tags for a policy, then the entire request fails and the policy is not created.
                 items:
-                  description: |-
-                    A custom key-value pair associated with a resource within your organization.
-
-                    You can attach tags to any of the following organization resources.
-
-                       * Amazon Web Services account
-
-                       * Organizational unit (OU)
-
-                       * Organization root
-
-                       * Policy
                   properties:
                     key:
                       type: string
@@ -102,22 +53,6 @@ spec:
                   type: object
                 type: array
               type_:
-                description: |-
-                  The type of policy to create. You can specify one of the following values:
-
-                     * SERVICE_CONTROL_POLICY (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
-
-                     * RESOURCE_CONTROL_POLICY (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
-
-                     * DECLARATIVE_POLICY_EC2 (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-                     * BACKUP_POLICY (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-                     * TAG_POLICY (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-                     * CHATBOT_POLICY (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-                     * AISERVICES_OPT_OUT_POLICY (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -129,13 +64,13 @@ spec:
             - type_
             type: object
           status:
-            description: PolicyStatus defines the observed state of Policy
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -165,11 +100,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service
@@ -200,18 +130,8 @@ spec:
                   type: object
                 type: array
               id:
-                description: |-
-                  The unique identifier (ID) of the policy.
-
-                  The regex pattern (http://wikipedia.org/wiki/regex) for a policy ID string
-                  requires "p-" followed by from 8 to 128 lowercase or uppercase letters, digits,
-                  or the underscore character (_).
-
-                  Regex Pattern: `^p-[0-9a-zA-Z_]{8,128}$`
                 type: string
               policySummary:
-                description: A structure that contains additional details about the
-                  policy.
                 properties:
                   arn:
                     type: string

@@ -1,86 +1,115 @@
 {
-  "typeName" : "AWS::Personalize::Schema",
-  "description" : "Resource schema for AWS::Personalize::Schema.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-personalize",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/Schema",
+    "/properties/Domain",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "Name" : {
-      "description" : "Name for the schema.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 63,
-      "pattern" : "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "personalize:CreateSchema",
+        "personalize:DescribeSchema",
+        "personalize:TagResource",
+        "personalize:ListTagsForResource"
+      ]
     },
-    "SchemaArn" : {
-      "description" : "Arn for the schema.",
-      "type" : "string",
-      "maxLength" : 256,
-      "pattern" : "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+    "delete": {
+      "permissions": [
+        "personalize:DeleteSchema",
+        "personalize:DescribeSchema"
+      ]
     },
-    "Schema" : {
-      "description" : "A schema in Avro JSON format.",
-      "type" : "string",
-      "maxLength" : 10000
+    "list": {
+      "permissions": [
+        "personalize:ListSchemas"
+      ]
     },
-    "Domain" : {
-      "description" : "The domain of a Domain dataset group.",
-      "type" : "string",
-      "enum" : [ "ECOMMERCE", "VIDEO_ON_DEMAND" ]
+    "read": {
+      "permissions": [
+        "personalize:DescribeSchema",
+        "personalize:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/SchemaArn"
+  ],
+  "properties": {
+    "Domain": {
+      "enum": [
+        "ECOMMERCE",
+        "VIDEO_ON_DEMAND"
+      ],
+      "type": "string"
     },
-    "Tags" : {
-      "description" : "The tags used to organize, track, or control access for this resource.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "Name": {
+      "maxLength": 63,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*",
+      "type": "string"
+    },
+    "Schema": {
+      "maxLength": 10000,
+      "type": "string"
+    },
+    "SchemaArn": {
+      "maxLength": 256,
+      "pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+",
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "minItems" : 0,
-      "maxItems" : 50
+      "maxItems": 50,
+      "minItems": 0,
+      "type": "array"
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "personalize:TagResource", "personalize:UntagResource", "personalize:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/SchemaArn"
+  ],
+  "required": [
+    "Name",
+    "Schema"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-personalize",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "personalize:TagResource",
+      "personalize:UntagResource",
+      "personalize:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
   },
-  "required" : [ "Name", "Schema" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/Schema", "/properties/Domain", "/properties/Tags" ],
-  "readOnlyProperties" : [ "/properties/SchemaArn" ],
-  "primaryIdentifier" : [ "/properties/SchemaArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "personalize:CreateSchema", "personalize:DescribeSchema", "personalize:TagResource", "personalize:ListTagsForResource" ]
-    },
-    "read" : {
-      "permissions" : [ "personalize:DescribeSchema", "personalize:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "personalize:DeleteSchema", "personalize:DescribeSchema" ]
-    },
-    "list" : {
-      "permissions" : [ "personalize:ListSchemas" ]
-    }
-  }
+  "typeName": "AWS::Personalize::Schema"
 }

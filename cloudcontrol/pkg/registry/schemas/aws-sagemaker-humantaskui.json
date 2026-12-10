@@ -1,107 +1,141 @@
 {
-  "typeName" : "AWS::SageMaker::HumanTaskUi",
-  "description" : "Resource Type definition for AWS::SageMaker::HumanTaskUi",
-  "properties" : {
-    "HumanTaskUiArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the human task user interface.",
-      "minLength" : 1,
-      "maxLength" : 1024,
-      "pattern" : "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:[0-9]{12}:human-task-ui/"
-    },
-    "HumanTaskUiName" : {
-      "type" : "string",
-      "description" : "The name of the human task user interface.",
-      "minLength" : 1,
-      "maxLength" : 63,
-      "pattern" : "^[a-z0-9](-*[a-z0-9])*$"
-    },
-    "UiTemplate" : {
-      "description" : "The Liquid template for the worker user interface.",
-      "$ref" : "#/definitions/UiTemplate"
-    },
-    "CreationTime" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The timestamp when the human task user interface was created."
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "An array of key-value pairs that contain metadata to help you categorize and organize a human review workflow user interface.",
-      "maxItems" : 50,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "insertionOrder" : false
-    }
-  },
-  "definitions" : {
-    "UiTemplate" : {
-      "type" : "object",
-      "description" : "The Liquid template for the worker user interface.",
-      "properties" : {
-        "Content" : {
-          "type" : "string",
-          "description" : "The content of the Liquid template for the worker user interface.",
-          "minLength" : 1,
-          "maxLength" : 128000
-        }
-      },
-      "required" : [ "Content" ],
-      "additionalProperties" : false
-    },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The tag key.",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+  "additionalIdentifiers": [
+    [
+      "/properties/HumanTaskUiName"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/HumanTaskUiName",
+    "/properties/UiTemplate"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The tag value.",
-          "minLength" : 0,
-          "maxLength" : 256,
-          "pattern" : "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "UiTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "Content": {
+          "maxLength": 128000,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Content"
+      ],
+      "type": "object"
     }
   },
-  "required" : [ "HumanTaskUiName" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/HumanTaskUiArn", "/properties/CreationTime" ],
-  "createOnlyProperties" : [ "/properties/HumanTaskUiName", "/properties/UiTemplate" ],
-  "writeOnlyProperties" : [ "/properties/UiTemplate" ],
-  "primaryIdentifier" : [ "/properties/HumanTaskUiArn" ],
-  "additionalIdentifiers" : [ [ "/properties/HumanTaskUiName" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "sagemaker:AddTags", "sagemaker:DeleteTags", "sagemaker:ListTags" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "sagemaker:CreateHumanTaskUi", "sagemaker:DescribeHumanTaskUi", "sagemaker:AddTags", "sagemaker:ListTags" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "sagemaker:CreateHumanTaskUi",
+        "sagemaker:DescribeHumanTaskUi",
+        "sagemaker:AddTags",
+        "sagemaker:ListTags"
+      ]
     },
-    "read" : {
-      "permissions" : [ "sagemaker:DescribeHumanTaskUi", "sagemaker:ListTags" ]
+    "delete": {
+      "permissions": [
+        "sagemaker:DeleteHumanTaskUi",
+        "sagemaker:DescribeHumanTaskUi",
+        "sagemaker:ListTags"
+      ]
     },
-    "update" : {
-      "permissions" : [ "sagemaker:DescribeHumanTaskUi", "sagemaker:AddTags", "sagemaker:DeleteTags", "sagemaker:ListTags" ]
+    "list": {
+      "permissions": [
+        "sagemaker:ListHumanTaskUis"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "sagemaker:DeleteHumanTaskUi", "sagemaker:DescribeHumanTaskUi", "sagemaker:ListTags" ]
+    "read": {
+      "permissions": [
+        "sagemaker:DescribeHumanTaskUi",
+        "sagemaker:ListTags"
+      ]
     },
-    "list" : {
-      "permissions" : [ "sagemaker:ListHumanTaskUis" ]
+    "update": {
+      "permissions": [
+        "sagemaker:DescribeHumanTaskUi",
+        "sagemaker:AddTags",
+        "sagemaker:DeleteTags",
+        "sagemaker:ListTags"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/HumanTaskUiArn"
+  ],
+  "properties": {
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "HumanTaskUiArn": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "pattern": "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:[0-9]{12}:human-task-ui/",
+      "type": "string"
+    },
+    "HumanTaskUiName": {
+      "maxLength": 63,
+      "minLength": 1,
+      "pattern": "^[a-z0-9](-*[a-z0-9])*$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array"
+    },
+    "UiTemplate": {
+      "$ref": "#/definitions/UiTemplate"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/HumanTaskUiArn",
+    "/properties/CreationTime"
+  ],
+  "required": [
+    "HumanTaskUiName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "sagemaker:AddTags",
+      "sagemaker:DeleteTags",
+      "sagemaker:ListTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::SageMaker::HumanTaskUi",
+  "writeOnlyProperties": [
+    "/properties/UiTemplate"
+  ]
 }

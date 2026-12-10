@@ -1,581 +1,688 @@
 {
-  "typeName" : "AWS::CustomerProfiles::SegmentDefinition",
-  "description" : "A segment definition resource of Amazon Connect Customer Profiles",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-customer-profiles",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$",
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/DomainName",
+    "/properties/SegmentDefinitionName",
+    "/properties/DisplayName",
+    "/properties/SegmentGroups",
+    "/properties/SegmentSqlQuery"
+  ],
+  "definitions": {
+    "AddressDimension": {
+      "additionalProperties": false,
+      "properties": {
+        "City": {
+          "$ref": "#/definitions/ProfileDimension"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Country": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "County": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "PostalCode": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "Province": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "State": {
+          "$ref": "#/definitions/ProfileDimension"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ConditionOverrides" : {
-      "description" : "Overrides the condition block within the original calculated attribute definition.",
-      "type" : "object",
-      "properties" : {
-        "Range" : {
-          "$ref" : "#/definitions/RangeOverride"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "RangeOverride" : {
-      "description" : "Defines the range to be applied to the calculated attribute definition.",
-      "type" : "object",
-      "properties" : {
-        "Start" : {
-          "description" : "The starting point for this overridden range. Positive numbers indicate how many days in the past data should be included, and negative numbers indicate how many days in the future.",
-          "type" : "integer",
-          "minimum" : -2147483648,
-          "maximum" : 2147483647
+    "AttributeDimension": {
+      "additionalProperties": false,
+      "properties": {
+        "DimensionType": {
+          "$ref": "#/definitions/AttributeDimensionType"
         },
-        "End" : {
-          "description" : "The ending point for this overridden range. Positive numbers indicate how many days in the past data should be included, and negative numbers indicate how many days in the future.",
-          "type" : "integer",
-          "minimum" : -2147483648,
-          "maximum" : 2147483647
-        },
-        "Unit" : {
-          "description" : "The unit to be applied to the range.",
-          "type" : "string",
-          "enum" : [ "DAYS" ]
-        }
-      },
-      "required" : [ "Start", "Unit" ],
-      "additionalProperties" : false
-    },
-    "AddressDimension" : {
-      "description" : "The address based criteria for the segment.",
-      "type" : "object",
-      "properties" : {
-        "City" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "Country" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "County" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "PostalCode" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "Province" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "State" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "AttributeDimension" : {
-      "description" : "Specifies attribute based criteria for a segment.",
-      "type" : "object",
-      "properties" : {
-        "DimensionType" : {
-          "$ref" : "#/definitions/AttributeDimensionType"
-        },
-        "Values" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 255,
-            "minLength" : 1
+        "Values": {
+          "insertionOrder": false,
+          "items": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
           },
-          "insertionOrder" : false,
-          "minItems" : 1,
-          "maxItems" : 50
+          "maxItems": 50,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "DimensionType", "Values" ],
-      "additionalProperties" : false
+      "required": [
+        "DimensionType",
+        "Values"
+      ],
+      "type": "object"
     },
-    "AttributeDimensionType" : {
-      "description" : "The type of segment dimension to use.",
-      "type" : "string",
-      "enum" : [ "INCLUSIVE", "EXCLUSIVE", "CONTAINS", "BEGINS_WITH", "ENDS_WITH", "BEFORE", "AFTER", "BETWEEN", "NOT_BETWEEN", "ON", "GREATER_THAN", "LESS_THAN", "GREATER_THAN_OR_EQUAL", "LESS_THAN_OR_EQUAL", "EQUAL" ]
+    "AttributeDimensionType": {
+      "enum": [
+        "INCLUSIVE",
+        "EXCLUSIVE",
+        "CONTAINS",
+        "BEGINS_WITH",
+        "ENDS_WITH",
+        "BEFORE",
+        "AFTER",
+        "BETWEEN",
+        "NOT_BETWEEN",
+        "ON",
+        "GREATER_THAN",
+        "LESS_THAN",
+        "GREATER_THAN_OR_EQUAL",
+        "LESS_THAN_OR_EQUAL",
+        "EQUAL"
+      ],
+      "type": "string"
     },
-    "CalculatedAttributeDimension" : {
-      "description" : "Specifies calculated attribute based criteria for a segment.",
-      "type" : "object",
-      "properties" : {
-        "DimensionType" : {
-          "$ref" : "#/definitions/AttributeDimensionType"
+    "CalculatedAttributeDimension": {
+      "additionalProperties": false,
+      "properties": {
+        "ConditionOverrides": {
+          "$ref": "#/definitions/ConditionOverrides"
         },
-        "Values" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 255
+        "DimensionType": {
+          "$ref": "#/definitions/AttributeDimensionType"
+        },
+        "Values": {
+          "insertionOrder": false,
+          "items": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
           },
-          "insertionOrder" : false,
-          "minItems" : 1,
-          "maxItems" : 50
+          "maxItems": 50,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "DimensionType",
+        "Values"
+      ],
+      "type": "object"
+    },
+    "CalculatedCustomAttributes": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-zA-Z_][a-zA-Z_0-9-]*$": {
+          "$ref": "#/definitions/CalculatedAttributeDimension"
+        }
+      },
+      "type": "object"
+    },
+    "ConditionOverrides": {
+      "additionalProperties": false,
+      "properties": {
+        "Range": {
+          "$ref": "#/definitions/RangeOverride"
+        }
+      },
+      "type": "object"
+    },
+    "CustomAttributes": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-zA-Z_][a-zA-Z_0-9-]*$": {
+          "$ref": "#/definitions/AttributeDimension"
+        }
+      },
+      "type": "object"
+    },
+    "DateDimension": {
+      "additionalProperties": false,
+      "properties": {
+        "DimensionType": {
+          "$ref": "#/definitions/DateDimensionType"
         },
-        "ConditionOverrides" : {
-          "$ref" : "#/definitions/ConditionOverrides"
-        }
-      },
-      "required" : [ "DimensionType", "Values" ],
-      "additionalProperties" : false
-    },
-    "CustomAttributes" : {
-      "description" : "One or more custom attributes to use as criteria for the segment.",
-      "type" : "object",
-      "patternProperties" : {
-        "^[a-zA-Z_][a-zA-Z_0-9-]*$" : {
-          "$ref" : "#/definitions/AttributeDimension"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "CalculatedCustomAttributes" : {
-      "description" : "One or more calculated attributes to use as criteria for the segment.",
-      "type" : "object",
-      "patternProperties" : {
-        "^[a-zA-Z_][a-zA-Z_0-9-]*$" : {
-          "$ref" : "#/definitions/CalculatedAttributeDimension"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "DateDimension" : {
-      "description" : "Specifies date based criteria for a segment.",
-      "type" : "object",
-      "properties" : {
-        "DimensionType" : {
-          "$ref" : "#/definitions/DateDimensionType"
-        },
-        "Values" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
+        "Values": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
           },
-          "insertionOrder" : false,
-          "minItems" : 1,
-          "maxItems" : 50
+          "maxItems": 50,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "DimensionType", "Values" ],
-      "additionalProperties" : false
+      "required": [
+        "DimensionType",
+        "Values"
+      ],
+      "type": "object"
     },
-    "DateDimensionType" : {
-      "description" : "The type of segment dimension to use for a date dimension.",
-      "type" : "string",
-      "enum" : [ "BEFORE", "AFTER", "BETWEEN", "NOT_BETWEEN", "ON" ]
+    "DateDimensionType": {
+      "enum": [
+        "BEFORE",
+        "AFTER",
+        "BETWEEN",
+        "NOT_BETWEEN",
+        "ON"
+      ],
+      "type": "string"
     },
-    "Dimension" : {
-      "description" : "The criteria that define the dimensions for the segment.",
-      "oneOf" : [ {
-        "type" : "object",
-        "title" : "ProfileAttributes",
-        "properties" : {
-          "ProfileAttributes" : {
-            "$ref" : "#/definitions/ProfileAttributes"
-          }
-        },
-        "required" : [ "ProfileAttributes" ],
-        "additionalProperties" : false
-      }, {
-        "type" : "object",
-        "title" : "CalculatedAttributes",
-        "properties" : {
-          "CalculatedAttributes" : {
-            "$ref" : "#/definitions/CalculatedCustomAttributes"
-          }
-        },
-        "additionalProperties" : false
-      } ]
-    },
-    "ExtraLengthValueProfileDimension" : {
-      "description" : "Specifies criteria for a segment using extended-length string values.",
-      "type" : "object",
-      "properties" : {
-        "DimensionType" : {
-          "$ref" : "#/definitions/StringDimensionType"
-        },
-        "Values" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 1000,
-            "minLength" : 1
+    "Dimension": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ProfileAttributes": {
+              "$ref": "#/definitions/ProfileAttributes"
+            }
           },
-          "insertionOrder" : false,
-          "minItems" : 1,
-          "maxItems" : 50
-        }
-      },
-      "required" : [ "DimensionType", "Values" ],
-      "additionalProperties" : false
-    },
-    "Group" : {
-      "description" : "An array that defines the set of segment criteria to evaluate when handling segment groups for the segment.",
-      "type" : "object",
-      "properties" : {
-        "Dimensions" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/Dimension"
-          }
+          "required": [
+            "ProfileAttributes"
+          ],
+          "type": "object"
         },
-        "SourceSegments" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/SourceSegment"
-          }
-        },
-        "SourceType" : {
-          "$ref" : "#/definitions/IncludeOptions"
-        },
-        "Type" : {
-          "$ref" : "#/definitions/IncludeOptions"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "IncludeOptions" : {
-      "description" : "Specifies the operator on how to handle multiple groups within the same segment.",
-      "type" : "string",
-      "enum" : [ "ALL", "ANY", "NONE" ]
-    },
-    "ProfileAttributes" : {
-      "description" : "Specifies the dimension settings within profile attributes for a segment.",
-      "type" : "object",
-      "properties" : {
-        "AccountNumber" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "AdditionalInformation" : {
-          "$ref" : "#/definitions/ExtraLengthValueProfileDimension"
-        },
-        "FirstName" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "LastName" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "MiddleName" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "GenderString" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "PartyTypeString" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "BirthDate" : {
-          "$ref" : "#/definitions/DateDimension"
-        },
-        "PhoneNumber" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "BusinessName" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "BusinessPhoneNumber" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "HomePhoneNumber" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "MobilePhoneNumber" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "EmailAddress" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "PersonalEmailAddress" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "BusinessEmailAddress" : {
-          "$ref" : "#/definitions/ProfileDimension"
-        },
-        "Address" : {
-          "$ref" : "#/definitions/AddressDimension"
-        },
-        "ShippingAddress" : {
-          "$ref" : "#/definitions/AddressDimension"
-        },
-        "MailingAddress" : {
-          "$ref" : "#/definitions/AddressDimension"
-        },
-        "BillingAddress" : {
-          "$ref" : "#/definitions/AddressDimension"
-        },
-        "Attributes" : {
-          "$ref" : "#/definitions/CustomAttributes"
-        },
-        "ProfileType" : {
-          "$ref" : "#/definitions/ProfileTypeDimension"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "ProfileDimension" : {
-      "description" : "Specifies profile based criteria for a segment.",
-      "type" : "object",
-      "properties" : {
-        "DimensionType" : {
-          "$ref" : "#/definitions/StringDimensionType"
-        },
-        "Values" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string",
-            "maxLength" : 255,
-            "minLength" : 1
+        {
+          "additionalProperties": false,
+          "properties": {
+            "CalculatedAttributes": {
+              "$ref": "#/definitions/CalculatedCustomAttributes"
+            }
           },
-          "insertionOrder" : false,
-          "minItems" : 1,
-          "maxItems" : 50
+          "type": "object"
         }
-      },
-      "required" : [ "DimensionType", "Values" ],
-      "additionalProperties" : false
+      ]
     },
-    "ProfileTypeDimension" : {
-      "description" : "Specifies profile type based criteria for a segment.",
-      "type" : "object",
-      "properties" : {
-        "DimensionType" : {
-          "$ref" : "#/definitions/ProfileTypeDimensionType"
+    "ExtraLengthValueProfileDimension": {
+      "additionalProperties": false,
+      "properties": {
+        "DimensionType": {
+          "$ref": "#/definitions/StringDimensionType"
         },
-        "Values" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/ProfileType"
+        "Values": {
+          "insertionOrder": false,
+          "items": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "type": "string"
           },
-          "insertionOrder" : false,
-          "minItems" : 1,
-          "maxItems" : 1
+          "maxItems": 50,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "DimensionType", "Values" ],
-      "additionalProperties" : false
+      "required": [
+        "DimensionType",
+        "Values"
+      ],
+      "type": "object"
     },
-    "SegmentGroup" : {
-      "type" : "object",
-      "properties" : {
-        "Groups" : {
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/Group"
-          }
-        },
-        "Include" : {
-          "$ref" : "#/definitions/IncludeOptions"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "SourceSegment" : {
-      "description" : "The base segment to build the segment on.",
-      "type" : "object",
-      "properties" : {
-        "SegmentDefinitionName" : {
-          "type" : "string",
-          "maxLength" : 64,
-          "minLength" : 1,
-          "pattern" : "^[a-zA-Z0-9_-]+$"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "StringDimensionType" : {
-      "description" : "The type of segment dimension to use for a string dimension.",
-      "type" : "string",
-      "enum" : [ "INCLUSIVE", "EXCLUSIVE", "CONTAINS", "BEGINS_WITH", "ENDS_WITH" ]
-    },
-    "ProfileTypeDimensionType" : {
-      "description" : "The type of segment dimension to use for a profile type dimension.",
-      "type" : "string",
-      "enum" : [ "INCLUSIVE", "EXCLUSIVE" ]
-    },
-    "ProfileType" : {
-      "description" : "The type of profile.",
-      "type" : "string",
-      "enum" : [ "ACCOUNT_PROFILE", "PROFILE" ]
-    },
-    "SegmentSort" : {
-      "description" : "Defines how segments should be sorted and ordered in the results.",
-      "type" : "object",
-      "properties" : {
-        "Attributes" : {
-          "description" : "A list of attributes used to sort the segments and their ordering preferences.",
-          "type" : "array",
-          "items" : {
-            "$ref" : "#/definitions/SortAttribute"
+    "Group": {
+      "additionalProperties": false,
+      "properties": {
+        "Dimensions": {
+          "items": {
+            "$ref": "#/definitions/Dimension"
           },
-          "minItems" : 1,
-          "maxItems" : 10
+          "type": "array"
+        },
+        "SourceSegments": {
+          "items": {
+            "$ref": "#/definitions/SourceSegment"
+          },
+          "type": "array"
+        },
+        "SourceType": {
+          "$ref": "#/definitions/IncludeOptions"
+        },
+        "Type": {
+          "$ref": "#/definitions/IncludeOptions"
         }
       },
-      "required" : [ "Attributes" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SortAttribute" : {
-      "description" : "Defines the characteristics and rules for sorting by a specific attribute.",
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "description" : "The name of the attribute to sort by.",
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 255
+    "IncludeOptions": {
+      "enum": [
+        "ALL",
+        "ANY",
+        "NONE"
+      ],
+      "type": "string"
+    },
+    "ProfileAttributes": {
+      "additionalProperties": false,
+      "properties": {
+        "AccountNumber": {
+          "$ref": "#/definitions/ProfileDimension"
         },
-        "Order" : {
-          "$ref" : "#/definitions/SegmentSortOrder"
+        "AdditionalInformation": {
+          "$ref": "#/definitions/ExtraLengthValueProfileDimension"
         },
-        "DataType" : {
-          "$ref" : "#/definitions/SegmentSortDataType"
+        "Address": {
+          "$ref": "#/definitions/AddressDimension"
         },
-        "Type" : {
-          "$ref" : "#/definitions/SortAttributeType",
-          "default" : "PROFILE"
+        "Attributes": {
+          "$ref": "#/definitions/CustomAttributes"
+        },
+        "BillingAddress": {
+          "$ref": "#/definitions/AddressDimension"
+        },
+        "BirthDate": {
+          "$ref": "#/definitions/DateDimension"
+        },
+        "BusinessEmailAddress": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "BusinessName": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "BusinessPhoneNumber": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "EmailAddress": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "FirstName": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "GenderString": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "HomePhoneNumber": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "LastName": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "MailingAddress": {
+          "$ref": "#/definitions/AddressDimension"
+        },
+        "MiddleName": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "MobilePhoneNumber": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "PartyTypeString": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "PersonalEmailAddress": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "PhoneNumber": {
+          "$ref": "#/definitions/ProfileDimension"
+        },
+        "ProfileType": {
+          "$ref": "#/definitions/ProfileTypeDimension"
+        },
+        "ShippingAddress": {
+          "$ref": "#/definitions/AddressDimension"
         }
       },
-      "required" : [ "Name", "Order" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SegmentSortOrder" : {
-      "description" : "The sort order for the attribute (ascending or descending).",
-      "type" : "string",
-      "enum" : [ "ASC", "DESC" ]
+    "ProfileDimension": {
+      "additionalProperties": false,
+      "properties": {
+        "DimensionType": {
+          "$ref": "#/definitions/StringDimensionType"
+        },
+        "Values": {
+          "insertionOrder": false,
+          "items": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "DimensionType",
+        "Values"
+      ],
+      "type": "object"
     },
-    "SegmentSortDataType" : {
-      "description" : "The data type of the sort attribute (e.g., string, number, date).",
-      "type" : "string",
-      "enum" : [ "STRING", "NUMBER", "DATE" ]
+    "ProfileType": {
+      "enum": [
+        "ACCOUNT_PROFILE",
+        "PROFILE"
+      ],
+      "type": "string"
     },
-    "SortAttributeType" : {
-      "description" : "The type of attribute (e.g., profile, calculated).",
-      "type" : "string",
-      "enum" : [ "PROFILE", "CALCULATED" ]
+    "ProfileTypeDimension": {
+      "additionalProperties": false,
+      "properties": {
+        "DimensionType": {
+          "$ref": "#/definitions/ProfileTypeDimensionType"
+        },
+        "Values": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/ProfileType"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "DimensionType",
+        "Values"
+      ],
+      "type": "object"
+    },
+    "ProfileTypeDimensionType": {
+      "enum": [
+        "INCLUSIVE",
+        "EXCLUSIVE"
+      ],
+      "type": "string"
+    },
+    "RangeOverride": {
+      "additionalProperties": false,
+      "properties": {
+        "End": {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        },
+        "Start": {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        },
+        "Unit": {
+          "enum": [
+            "DAYS"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "Start",
+        "Unit"
+      ],
+      "type": "object"
+    },
+    "SegmentGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "Groups": {
+          "items": {
+            "$ref": "#/definitions/Group"
+          },
+          "type": "array"
+        },
+        "Include": {
+          "$ref": "#/definitions/IncludeOptions"
+        }
+      },
+      "type": "object"
+    },
+    "SegmentSort": {
+      "additionalProperties": false,
+      "properties": {
+        "Attributes": {
+          "items": {
+            "$ref": "#/definitions/SortAttribute"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "Attributes"
+      ],
+      "type": "object"
+    },
+    "SegmentSortDataType": {
+      "enum": [
+        "STRING",
+        "NUMBER",
+        "DATE"
+      ],
+      "type": "string"
+    },
+    "SegmentSortOrder": {
+      "enum": [
+        "ASC",
+        "DESC"
+      ],
+      "type": "string"
+    },
+    "SortAttribute": {
+      "additionalProperties": false,
+      "properties": {
+        "DataType": {
+          "$ref": "#/definitions/SegmentSortDataType"
+        },
+        "Name": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Order": {
+          "$ref": "#/definitions/SegmentSortOrder"
+        },
+        "Type": {
+          "$ref": "#/definitions/SortAttributeType",
+          "default": "PROFILE"
+        }
+      },
+      "required": [
+        "Name",
+        "Order"
+      ],
+      "type": "object"
+    },
+    "SortAttributeType": {
+      "enum": [
+        "PROFILE",
+        "CALCULATED"
+      ],
+      "type": "string"
+    },
+    "SourceSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "SegmentDefinitionName": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "StringDimensionType": {
+      "enum": [
+        "INCLUSIVE",
+        "EXCLUSIVE",
+        "CONTAINS",
+        "BEGINS_WITH",
+        "ENDS_WITH"
+      ],
+      "type": "string"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$",
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "CreatedAt" : {
-      "description" : "The time of this segment definition got created.",
-      "type" : "string",
-      "format" : "date-time"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "profile:CreateSegmentDefinition",
+        "profile:TagResource",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:GetKeyPolicy",
+        "kms:PutKeyPolicy",
+        "kms:ListGrants",
+        "kms:GenerateDataKey"
+      ]
     },
-    "Description" : {
-      "description" : "The description of the segment definition.",
-      "type" : "string",
-      "maxLength" : 4000,
-      "minLength" : 1
+    "delete": {
+      "permissions": [
+        "profile:DeleteSegmentDefinition",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:GetKeyPolicy",
+        "kms:PutKeyPolicy",
+        "kms:ListGrants",
+        "kms:GenerateDataKey"
+      ]
     },
-    "DisplayName" : {
-      "description" : "The display name of the segment definition.",
-      "type" : "string",
-      "maxLength" : 255,
-      "minLength" : 1
-    },
-    "DomainName" : {
-      "description" : "The unique name of the domain.",
-      "type" : "string",
-      "maxLength" : 64,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9_-]+$"
-    },
-    "SegmentDefinitionName" : {
-      "description" : "The unique name of the segment definition.",
-      "type" : "string",
-      "maxLength" : 64,
-      "minLength" : 1,
-      "pattern" : "^[a-zA-Z0-9_-]+$"
-    },
-    "SegmentGroups" : {
-      "description" : "An array that defines the set of segment criteria to evaluate when handling segment groups for the segment.",
-      "$ref" : "#/definitions/SegmentGroup"
-    },
-    "SegmentSqlQuery" : {
-      "description" : "The SQL query that defines the segment criteria.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 50000
-    },
-    "SegmentDefinitionArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the segment definition.",
-      "type" : "string",
-      "maxLength" : 255,
-      "minLength" : 1
-    },
-    "SegmentType" : {
-      "description" : "The SQL query that defines the segment criteria.",
-      "type" : "string",
-      "enum" : [ "CLASSIC", "ENHANCED" ]
-    },
-    "Tags" : {
-      "description" : "The tags used to organize, track, or control access for this resource.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "minItems" : 0,
-      "maxItems" : 50
-    },
-    "SegmentSort" : {
-      "description" : "The segment sort configuration for ordering segment results.",
-      "$ref" : "#/definitions/SegmentSort"
-    }
-  },
-  "required" : [ "DomainName", "DisplayName", "SegmentDefinitionName" ],
-  "readOnlyProperties" : [ "/properties/CreatedAt", "/properties/SegmentDefinitionArn", "/properties/SegmentType" ],
-  "createOnlyProperties" : [ "/properties/DomainName", "/properties/SegmentDefinitionName", "/properties/DisplayName", "/properties/SegmentGroups", "/properties/SegmentSqlQuery" ],
-  "primaryIdentifier" : [ "/properties/DomainName", "/properties/SegmentDefinitionName" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "profile:CreateSegmentDefinition", "profile:TagResource", "kms:CreateGrant", "kms:DescribeKey", "kms:GetKeyPolicy", "kms:PutKeyPolicy", "kms:ListGrants", "kms:GenerateDataKey" ]
-    },
-    "read" : {
-      "permissions" : [ "profile:GetSegmentDefinition", "profile:ListTagsForResource", "kms:CreateGrant", "kms:DescribeKey", "kms:GetKeyPolicy", "kms:PutKeyPolicy", "kms:ListGrants", "kms:GenerateDataKey" ]
-    },
-    "update" : {
-      "permissions" : [ "profile:GetSegmentDefinition", "profile:ListTagsForResource", "profile:UntagResource", "profile:TagResource", "kms:CreateGrant", "kms:DescribeKey", "kms:GetKeyPolicy", "kms:PutKeyPolicy", "kms:ListGrants", "kms:GenerateDataKey" ]
-    },
-    "delete" : {
-      "permissions" : [ "profile:DeleteSegmentDefinition", "kms:CreateGrant", "kms:DescribeKey", "kms:GetKeyPolicy", "kms:PutKeyPolicy", "kms:ListGrants", "kms:GenerateDataKey" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "DomainName" : {
-            "$ref" : "resource-schema.json#/properties/DomainName"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "DomainName": {
+            "$ref": "resource-schema.json#/properties/DomainName"
           }
         },
-        "required" : [ "DomainName" ]
+        "required": [
+          "DomainName"
+        ]
       },
-      "permissions" : [ "profile:ListSegmentDefinitions", "kms:CreateGrant", "kms:DescribeKey", "kms:GetKeyPolicy", "kms:PutKeyPolicy", "kms:ListGrants", "kms:GenerateDataKey" ]
+      "permissions": [
+        "profile:ListSegmentDefinitions",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:GetKeyPolicy",
+        "kms:PutKeyPolicy",
+        "kms:ListGrants",
+        "kms:GenerateDataKey"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "profile:GetSegmentDefinition",
+        "profile:ListTagsForResource",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:GetKeyPolicy",
+        "kms:PutKeyPolicy",
+        "kms:ListGrants",
+        "kms:GenerateDataKey"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "profile:GetSegmentDefinition",
+        "profile:ListTagsForResource",
+        "profile:UntagResource",
+        "profile:TagResource",
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:GetKeyPolicy",
+        "kms:PutKeyPolicy",
+        "kms:ListGrants",
+        "kms:GenerateDataKey"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "profile:TagResource", "profile:UntagResource", "profile:ListTagsForResource" ]
+  "primaryIdentifier": [
+    "/properties/DomainName",
+    "/properties/SegmentDefinitionName"
+  ],
+  "properties": {
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "DisplayName": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "DomainName": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
+    },
+    "SegmentDefinitionArn": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "SegmentDefinitionName": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "type": "string"
+    },
+    "SegmentGroups": {
+      "$ref": "#/definitions/SegmentGroup"
+    },
+    "SegmentSort": {
+      "$ref": "#/definitions/SegmentSort"
+    },
+    "SegmentSqlQuery": {
+      "maxLength": 50000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "SegmentType": {
+      "enum": [
+        "CLASSIC",
+        "ENHANCED"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/CreatedAt",
+    "/properties/SegmentDefinitionArn",
+    "/properties/SegmentType"
+  ],
+  "required": [
+    "DomainName",
+    "DisplayName",
+    "SegmentDefinitionName"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-customer-profiles",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "profile:TagResource",
+      "profile:UntagResource",
+      "profile:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::CustomerProfiles::SegmentDefinition"
 }

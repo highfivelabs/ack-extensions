@@ -46,16 +46,12 @@ spec:
           spec:
             properties:
               findingPublishingFrequency:
-                description: A enumeration value that specifies how frequently finding
-                  updates are published.
                 enum:
                 - FIFTEEN_MINUTES
                 - ONE_HOUR
                 - SIX_HOURS
                 type: string
               status:
-                description: A enumeration value that specifies the status of the
-                  Macie Session.
                 enum:
                 - ENABLED
                 - PAUSED
@@ -78,11 +74,8 @@ spec:
                 - region
                 type: object
               automatedDiscoveryStatus:
-                description: The status of automated sensitive data discovery for
-                  the Macie session.
                 type: string
               awsAccountId:
-                description: AWS account ID of customer
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -136,7 +129,6 @@ spec:
                   type: object
                 type: array
               serviceRole:
-                description: Service role used by Macie
                 type: string
             type: object
         required:

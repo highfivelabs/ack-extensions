@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               accountAlias:
-                description: An account alias associated with a customer's account.
                 maxLength: 30
                 minLength: 1
                 type: string
@@ -59,7 +58,6 @@ spec:
           status:
             properties:
               accountAliasResourceId:
-                description: Unique identifier representing an alias tied to an account
                 type: string
               ackResourceMetadata:
                 description: The resource's ARN (when the type has one), account and

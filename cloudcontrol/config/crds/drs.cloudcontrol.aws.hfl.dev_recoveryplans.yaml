@@ -48,17 +48,14 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the Recovery Plan.
                 maxLength: 1024
                 minLength: 0
                 type: string
               name:
-                description: The name of the Recovery Plan.
                 maxLength: 256
                 minLength: 1
                 type: string
               tags:
-                description: The tags associated with the Recovery Plan.
                 items:
                   properties:
                     key:
@@ -94,7 +91,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The ARN of the Recovery Plan.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -148,17 +144,12 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the Recovery Plan was created.
                 type: string
               recoveryPlanID:
-                description: The ID of the Recovery Plan.
                 type: string
               status:
-                description: The status of the Recovery Plan. ACTIVE means executable.
-                  INVALID means the plan has no SERVER type steps and cannot be executed.
                 type: string
               updatedAt:
-                description: The timestamp when the Recovery Plan was last updated.
                 type: string
             type: object
         required:

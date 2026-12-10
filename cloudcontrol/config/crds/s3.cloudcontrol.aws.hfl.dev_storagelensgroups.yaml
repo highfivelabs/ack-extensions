@@ -49,26 +49,20 @@ spec:
           spec:
             properties:
               filter:
-                description: Sets the Storage Lens Group filter.
                 properties:
                   and:
-                    description: The Storage Lens group will include objects that
-                      match all of the specified filter values.
                     properties:
                       matchAnyPrefix:
-                        description: Filter to match any of the specified prefixes.
                         items:
                           maxLength: 1024
                           type: string
                         type: array
                       matchAnySuffix:
-                        description: Filter to match any of the specified suffixes.
                         items:
                           maxLength: 1024
                           type: string
                         type: array
                       matchAnyTag:
-                        description: Filter to match any of the specified object tags.
                         items:
                           properties:
                             key:
@@ -85,46 +79,35 @@ spec:
                           type: object
                         type: array
                       matchObjectAge:
-                        description: Filter to match all of the specified values for
-                          the minimum and maximum object age.
                         properties:
                           daysGreaterThan:
-                            description: Minimum object age to which the rule applies.
                             minimum: 1
                             type: integer
                           daysLessThan:
-                            description: Maximum object age to which the rule applies.
                             minimum: 1
                             type: integer
                         type: object
                       matchObjectSize:
-                        description: Filter to match all of the specified values for
-                          the minimum and maximum object size.
                         properties:
                           bytesGreaterThan:
-                            description: Minimum object size to which the rule applies.
                             minimum: 1
                             type: integer
                           bytesLessThan:
-                            description: Maximum object size to which the rule applies.
                             minimum: 1
                             type: integer
                         type: object
                     type: object
                   matchAnyPrefix:
-                    description: Filter to match any of the specified prefixes.
                     items:
                       maxLength: 1024
                       type: string
                     type: array
                   matchAnySuffix:
-                    description: Filter to match any of the specified suffixes.
                     items:
                       maxLength: 1024
                       type: string
                     type: array
                   matchAnyTag:
-                    description: Filter to match any of the specified object tags.
                     items:
                       properties:
                         key:
@@ -141,49 +124,36 @@ spec:
                       type: object
                     type: array
                   matchObjectAge:
-                    description: Filter to match all of the specified values for the
-                      minimum and maximum object age.
                     properties:
                       daysGreaterThan:
-                        description: Minimum object age to which the rule applies.
                         minimum: 1
                         type: integer
                       daysLessThan:
-                        description: Maximum object age to which the rule applies.
                         minimum: 1
                         type: integer
                     type: object
                   matchObjectSize:
-                    description: Filter to match all of the specified values for the
-                      minimum and maximum object size.
                     properties:
                       bytesGreaterThan:
-                        description: Minimum object size to which the rule applies.
                         minimum: 1
                         type: integer
                       bytesLessThan:
-                        description: Maximum object size to which the rule applies.
                         minimum: 1
                         type: integer
                     type: object
                   or:
-                    description: The Storage Lens group will include objects that
-                      match any of the specified filter values.
                     properties:
                       matchAnyPrefix:
-                        description: Filter to match any of the specified prefixes.
                         items:
                           maxLength: 1024
                           type: string
                         type: array
                       matchAnySuffix:
-                        description: Filter to match any of the specified suffixes.
                         items:
                           maxLength: 1024
                           type: string
                         type: array
                       matchAnyTag:
-                        description: Filter to match any of the specified object tags.
                         items:
                           properties:
                             key:
@@ -200,35 +170,26 @@ spec:
                           type: object
                         type: array
                       matchObjectAge:
-                        description: Filter to match all of the specified values for
-                          the minimum and maximum object age.
                         properties:
                           daysGreaterThan:
-                            description: Minimum object age to which the rule applies.
                             minimum: 1
                             type: integer
                           daysLessThan:
-                            description: Maximum object age to which the rule applies.
                             minimum: 1
                             type: integer
                         type: object
                       matchObjectSize:
-                        description: Filter to match all of the specified values for
-                          the minimum and maximum object size.
                         properties:
                           bytesGreaterThan:
-                            description: Minimum object size to which the rule applies.
                             minimum: 1
                             type: integer
                           bytesLessThan:
-                            description: Maximum object size to which the rule applies.
                             minimum: 1
                             type: integer
                         type: object
                     type: object
                 type: object
               name:
-                description: The name that identifies the Amazon S3 Storage Lens Group.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -237,8 +198,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A set of tags (key-value pairs) for this Amazon S3 Storage
-                  Lens Group.
                 items:
                   properties:
                     key:
@@ -330,7 +289,6 @@ spec:
                   type: object
                 type: array
               storageLensGroupArn:
-                description: The ARN for the Amazon S3 Storage Lens Group.
                 type: string
             type: object
         required:

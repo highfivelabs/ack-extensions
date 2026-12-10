@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               description:
-                description: Information about the SimpleDB domain.
                 type: string
             type: object
           status:
@@ -119,7 +118,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: The name of the domain to create.
                 type: string
             type: object
         required:

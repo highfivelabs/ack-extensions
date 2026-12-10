@@ -1,140 +1,186 @@
 {
-  "typeName" : "AWS::Panorama::Package",
-  "description" : "Creates a package and storage location in an Amazon S3 access point.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "NodePackageName" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 128,
-      "pattern" : "^[a-zA-Z0-9\\-\\_]+$"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/PackageName"
+  ],
+  "definitions": {
+    "NodePackageArn": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
     },
-    "NodePackageId" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255,
-      "pattern" : "^[a-zA-Z0-9\\-\\_\\/]+$"
+    "NodePackageId": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-\\_\\/]+$",
+      "type": "string"
     },
-    "NodePackageArn" : {
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 255
+    "NodePackageName": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-\\_]+$",
+      "type": "string"
     },
-    "Timestamp" : {
-      "type" : "integer"
-    },
-    "StorageLocation" : {
-      "type" : "object",
-      "properties" : {
-        "Bucket" : {
-          "type" : "string",
-          "description" : "The location's bucket."
+    "StorageLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "BinaryPrefixLocation": {
+          "type": "string"
         },
-        "RepoPrefixLocation" : {
-          "type" : "string",
-          "description" : "The location's repo prefix."
+        "Bucket": {
+          "type": "string"
         },
-        "GeneratedPrefixLocation" : {
-          "type" : "string",
-          "description" : "The location's generated prefix."
+        "GeneratedPrefixLocation": {
+          "type": "string"
         },
-        "BinaryPrefixLocation" : {
-          "type" : "string",
-          "description" : "The location's binary prefix."
+        "ManifestPrefixLocation": {
+          "type": "string"
         },
-        "ManifestPrefixLocation" : {
-          "type" : "string",
-          "description" : "The location's manifest prefix."
+        "RepoPrefixLocation": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "description" : "A storage location."
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^.+$",
-          "description" : ""
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^.+$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256,
-          "pattern" : "^.+$",
-          "description" : ""
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^.+$",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false,
-      "description" : ""
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "TagList" : {
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "TagList": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Timestamp": {
+      "type": "integer"
     }
   },
-  "properties" : {
-    "PackageName" : {
-      "$ref" : "#/definitions/NodePackageName",
-      "description" : "A name for the package."
+  "handlers": {
+    "create": {
+      "permissions": [
+        "panorama:CreatePackage",
+        "panorama:ListTagsForResource",
+        "panorama:TagResource",
+        "panorama:DescribePackage",
+        "s3:ListBucket",
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ]
     },
-    "PackageId" : {
-      "$ref" : "#/definitions/NodePackageId",
-      "description" : ""
+    "delete": {
+      "permissions": [
+        "panorama:DeletePackage",
+        "panorama:DescribePackage",
+        "s3:DeleteObject",
+        "s3:DeleteObjectVersion",
+        "s3:DeleteObjectVersionTagging",
+        "s3:ListObjects",
+        "s3:ListObjectsV2",
+        "s3:ListBucket",
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ]
     },
-    "Arn" : {
-      "$ref" : "#/definitions/NodePackageArn",
-      "description" : ""
+    "list": {
+      "permissions": [
+        "panorama:ListPackages",
+        "s3:ListBucket",
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ]
     },
-    "StorageLocation" : {
-      "$ref" : "#/definitions/StorageLocation",
-      "description" : "A storage location."
+    "read": {
+      "permissions": [
+        "panorama:DescribePackage",
+        "panorama:ListTagsForResource",
+        "s3:ListBucket",
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ]
     },
-    "CreatedTime" : {
-      "$ref" : "#/definitions/Timestamp",
-      "description" : ""
-    },
-    "Tags" : {
-      "$ref" : "#/definitions/TagList",
-      "description" : "Tags for the package."
+    "update": {
+      "permissions": [
+        "panorama:DescribePackage",
+        "panorama:ListTagsForResource",
+        "panorama:TagResource",
+        "panorama:UntagResource",
+        "s3:PutObject",
+        "s3:ListBucket",
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "PackageName" ],
-  "readOnlyProperties" : [ "/properties/PackageId", "/properties/Arn", "/properties/CreatedTime", "/properties/StorageLocation/Bucket", "/properties/StorageLocation/RepoPrefixLocation", "/properties/StorageLocation/GeneratedPrefixLocation", "/properties/StorageLocation/BinaryPrefixLocation", "/properties/StorageLocation/ManifestPrefixLocation" ],
-  "createOnlyProperties" : [ "/properties/PackageName" ],
-  "primaryIdentifier" : [ "/properties/PackageId" ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "panorama:ListTagsForResource", "panorama:TagResource", "panorama:UntagResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "panorama:CreatePackage", "panorama:ListTagsForResource", "panorama:TagResource", "panorama:DescribePackage", "s3:ListBucket", "s3:PutObject", "s3:GetObject", "s3:GetObjectVersion" ]
+  "primaryIdentifier": [
+    "/properties/PackageId"
+  ],
+  "properties": {
+    "Arn": {
+      "$ref": "#/definitions/NodePackageArn"
     },
-    "read" : {
-      "permissions" : [ "panorama:DescribePackage", "panorama:ListTagsForResource", "s3:ListBucket", "s3:GetObject", "s3:GetObjectVersion" ]
+    "CreatedTime": {
+      "$ref": "#/definitions/Timestamp"
     },
-    "update" : {
-      "permissions" : [ "panorama:DescribePackage", "panorama:ListTagsForResource", "panorama:TagResource", "panorama:UntagResource", "s3:PutObject", "s3:ListBucket", "s3:GetObject", "s3:GetObjectVersion" ]
+    "PackageId": {
+      "$ref": "#/definitions/NodePackageId"
     },
-    "list" : {
-      "permissions" : [ "panorama:ListPackages", "s3:ListBucket", "s3:GetObject", "s3:GetObjectVersion" ]
+    "PackageName": {
+      "$ref": "#/definitions/NodePackageName"
     },
-    "delete" : {
-      "permissions" : [ "panorama:DeletePackage", "panorama:DescribePackage", "s3:DeleteObject", "s3:DeleteObjectVersion", "s3:DeleteObjectVersionTagging", "s3:ListObjects", "s3:ListObjectsV2", "s3:ListBucket", "s3:GetObject", "s3:GetObjectVersion" ]
+    "StorageLocation": {
+      "$ref": "#/definitions/StorageLocation"
+    },
+    "Tags": {
+      "$ref": "#/definitions/TagList"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/PackageId",
+    "/properties/Arn",
+    "/properties/CreatedTime",
+    "/properties/StorageLocation/Bucket",
+    "/properties/StorageLocation/RepoPrefixLocation",
+    "/properties/StorageLocation/GeneratedPrefixLocation",
+    "/properties/StorageLocation/BinaryPrefixLocation",
+    "/properties/StorageLocation/ManifestPrefixLocation"
+  ],
+  "required": [
+    "PackageName"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "panorama:ListTagsForResource",
+      "panorama:TagResource",
+      "panorama:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Panorama::Package"
 }

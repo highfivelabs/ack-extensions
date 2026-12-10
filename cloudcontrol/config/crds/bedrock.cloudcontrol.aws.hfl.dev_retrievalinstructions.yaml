@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               customerEncryptionKeyArn:
-                description: The ARN of the customer managed KMS key protecting this
-                  content, when one was supplied at create.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -60,38 +58,25 @@ spec:
                     made'
                   rule: self == oldSelf
               description:
-                description: A description of the retrieval instruction. On a numbered
-                  version, the description of that version.
                 maxLength: 200
                 minLength: 1
                 type: string
               instruction:
-                description: The reviewed content this instruction serves — what AgenticRetrieveStream
-                  resolves while status is ACTIVE. Absent until the first create review
-                  passes. Always present on a numbered version.
                 properties:
                   answerFormat:
-                    description: How the answer is structured, including how sources
-                      are cited.
                     minLength: 1
                     type: string
                   answerPolicy:
-                    description: 'Whether and how to answer: how strongly an answer
-                      must be supported, and what to do with questions outside scope.'
                     minLength: 1
                     type: string
                   persona:
-                    description: 'Who the assistant is: identity, tone and language.'
                     minLength: 1
                     type: string
                   retrievalGuidance:
-                    description: How to interpret and decompose the question, and
-                      what to prioritise when searching.
                     minLength: 1
                     type: string
                 type: object
               name:
-                description: The name of the retrieval instruction.
                 maxLength: 100
                 minLength: 1
                 type: string
@@ -100,17 +85,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -147,7 +128,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the resource.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -201,27 +181,14 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: When the retrieval instruction was created. On a numbered
-                  version, when that version was created.
                 type: string
               lastTransitionStatus:
-                description: 'The outcome or in-progress state of the most recent
-                  create or update. CREATING or UPDATING means the operation is still
-                  running. Independent of status. Always has a value from the create
-                  202 onward. On a numbered version this is always CREATE_SUCCESSFUL:
-                  a version is created once, from reviewed content, and is immutable.'
                 type: string
               retrievalInstructionId:
-                description: The identifier of the retrieval instruction.
                 type: string
               status:
-                description: 'Whether the instruction can be used. Only ACTIVE is
-                  resolvable at retrieval time. Monotone: INACTIVE to ACTIVE once,
-                  never back. Numbered versions are always ACTIVE.'
                 type: string
               updatedAt:
-                description: When the retrieval instruction was last updated. Equal
-                  to createdAt on a numbered version, which is immutable.
                 type: string
             type: object
         required:

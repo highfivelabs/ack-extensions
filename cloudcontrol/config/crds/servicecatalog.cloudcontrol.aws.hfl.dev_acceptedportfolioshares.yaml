@@ -49,14 +49,12 @@ spec:
           spec:
             properties:
               acceptLanguage:
-                description: The language code.
                 type: string
                 x-kubernetes-validations:
                 - message: 'acceptLanguage is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               portfolioId:
-                description: The portfolio identifier.
                 maxLength: 100
                 minLength: 1
                 type: string

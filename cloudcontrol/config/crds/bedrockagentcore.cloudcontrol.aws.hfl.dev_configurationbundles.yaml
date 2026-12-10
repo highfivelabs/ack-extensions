@@ -49,66 +49,48 @@ spec:
           spec:
             properties:
               branchName:
-                description: The branch name for version tracking.
                 maxLength: 128
                 minLength: 1
                 type: string
               bundleName:
-                description: The name for the configuration bundle. Names must be
-                  unique within your account.
                 type: string
                 x-kubernetes-validations:
                 - message: 'bundleName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               commitMessage:
-                description: A commit message describing the version of the configuration
-                  bundle.
                 maxLength: 500
                 minLength: 1
                 type: string
               components:
                 additionalProperties:
-                  description: The configuration for a component within a configuration
-                    bundle.
                   properties:
                     configuration:
-                      description: The configuration values as a flexible JSON document.
                       type: object
                       x-kubernetes-preserve-unknown-fields: true
                   required:
                   - configuration
                   type: object
-                description: A map of component identifiers to their configurations.
                 type: object
               createdBy:
-                description: The source that created a configuration bundle version.
                 properties:
                   arn:
-                    description: The Amazon Resource Name (ARN) of the source, if
-                      applicable.
                     type: string
                   name:
-                    description: The name of the source (for example, user, optimization-job,
-                      or system).
                     type: string
                 required:
                 - name
                 type: object
               description:
-                description: The description for the configuration bundle.
                 maxLength: 500
                 minLength: 1
                 type: string
               kmsKeyArn:
-                description: The ARN of the KMS key used to encrypt component configurations.
                 maxLength: 2048
                 minLength: 1
                 type: string
               tags:
-                description: Tags to assign to the configuration bundle.
                 items:
-                  description: A tag consisting of a key-value pair.
                   properties:
                     key:
                       maxLength: 128
@@ -149,10 +131,8 @@ spec:
                 - region
                 type: object
               bundleArn:
-                description: The Amazon Resource Name (ARN) of the configuration bundle.
                 type: string
               bundleId:
-                description: The unique identifier of the configuration bundle.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -206,42 +186,28 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp when the configuration bundle was created.
                 type: string
               lineageMetadata:
-                description: The version lineage metadata that tracks parent versions
-                  and creation source.
                 properties:
                   branchName:
-                    description: The branch name for this version.
                     type: string
                   commitMessage:
-                    description: A commit message describing the changes in this version.
                     type: string
                   createdBy:
-                    description: The source that created a configuration bundle version.
                     properties:
                       arn:
-                        description: The Amazon Resource Name (ARN) of the source,
-                          if applicable.
                         type: string
                       name:
-                        description: The name of the source (for example, user, optimization-job,
-                          or system).
                         type: string
                     type: object
                   parentVersionIds:
-                    description: A list of parent version identifiers.
                     items:
                       type: string
                     type: array
                 type: object
               updatedAt:
-                description: The timestamp when the configuration bundle was last
-                  updated.
                 type: string
               versionId:
-                description: The version identifier of the configuration bundle.
                 type: string
             type: object
         required:

@@ -48,20 +48,15 @@ spec:
           spec:
             properties:
               checkpointVersion:
-                description: Specify checkpoint version for update. This is only required
-                  to update the Compatibility.
                 properties:
                   isLatest:
-                    description: Indicates if the latest version needs to be updated.
                     type: boolean
                   versionNumber:
-                    description: Indicates the version number in the schema to update.
                     maximum: 100000
                     minimum: 1
                     type: integer
                 type: object
               compatibility:
-                description: Compatibility setting for the schema.
                 enum:
                 - NONE
                 - DISABLED
@@ -73,8 +68,6 @@ spec:
                 - FULL_ALL
                 type: string
               dataFormat:
-                description: 'Data format name to use for the schema. Accepted values:
-                  ''AVRO'', ''JSON'', ''PROTOBUF'''
                 enum:
                 - AVRO
                 - JSON
@@ -85,13 +78,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               description:
-                description: A description of the schema. If description is not provided,
-                  there will not be any default value for this.
                 maxLength: 1000
                 minLength: 0
                 type: string
               name:
-                description: Name of the schema.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -100,15 +90,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               registry:
-                description: Identifier for the registry which the schema is part
-                  of.
                 properties:
                   arn:
-                    description: Amazon Resource Name for the Registry.
                     type: string
                   name:
-                    description: Name of the registry in which the schema will be
-                      created.
                     maxLength: 255
                     minLength: 1
                     type: string
@@ -118,7 +103,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               schemaDefinition:
-                description: Definition for the initial schema version in plain-text.
                 maxLength: 170000
                 minLength: 1
                 type: string
@@ -127,16 +111,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: List of tags to tag the schema
                 items:
                   properties:
                     key:
-                      description: A key to identify the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Corresponding tag value for the key.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -182,7 +163,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Amazon Resource Name for the Schema.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -236,8 +216,6 @@ spec:
                   type: object
                 type: array
               initialSchemaVersionId:
-                description: Represents the version ID associated with the initial
-                  schema version.
                 type: string
             type: object
         required:

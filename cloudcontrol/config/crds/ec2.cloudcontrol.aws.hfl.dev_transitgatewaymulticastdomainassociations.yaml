@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               subnetId:
-                description: The IDs of the subnets to associate with the transit
-                  gateway multicast domain.
                 type: string
                 x-kubernetes-validations:
                 - message: 'subnetId is create-only (CloudFormation createOnlyProperties):
@@ -77,7 +75,6 @@ spec:
                     after the resource is made'
                   rule: self == oldSelf
               transitGatewayAttachmentId:
-                description: The ID of the transit gateway attachment.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayAttachmentId is create-only (CloudFormation
@@ -106,7 +103,6 @@ spec:
                     is: it cannot change after the resource is made'
                   rule: self == oldSelf
               transitGatewayMulticastDomainId:
-                description: The ID of the transit gateway multicast domain.
                 type: string
                 x-kubernetes-validations:
                 - message: 'transitGatewayMulticastDomainId is create-only (CloudFormation
@@ -240,13 +236,10 @@ spec:
                   type: object
                 type: array
               resourceId:
-                description: The ID of the resource.
                 type: string
               resourceType:
-                description: The type of resource, for example a VPC attachment.
                 type: string
               state:
-                description: The state of the subnet association.
                 type: string
             type: object
         required:

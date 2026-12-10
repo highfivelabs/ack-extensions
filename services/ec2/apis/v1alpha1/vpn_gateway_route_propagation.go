@@ -20,38 +20,23 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// VpnGatewayRoutePropagationSpec defines the desired state of VpnGatewayRoutePropagation.
 type VPNGatewayRoutePropagationSpec struct {
 
-	// The ID of the virtual private gateway that is attached to a VPC. The virtual
-	// private gateway must be attached to the same VPC that the routing tables
-	// are associated with.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	GatewayID  *string                                  `json:"gatewayID,omitempty"`
 	GatewayRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"gatewayRef,omitempty"`
-	// The ID of the route table. The routing table must be associated with the
-	// same VPC that the virtual private gateway is attached to.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	RouteTableID  *string                                  `json:"routeTableID,omitempty"`
 	RouteTableRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"routeTableRef,omitempty"`
 }
 
-// VPNGatewayRoutePropagationStatus defines the observed state of VPNGatewayRoutePropagation
 type VPNGatewayRoutePropagationStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
 }
 
-// VPNGatewayRoutePropagation is the Schema for the VPNGatewayRoutePropagations API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 type VPNGatewayRoutePropagation struct {
@@ -61,7 +46,6 @@ type VPNGatewayRoutePropagation struct {
 	Status            VPNGatewayRoutePropagationStatus `json:"status,omitempty"`
 }
 
-// VPNGatewayRoutePropagationList contains a list of VPNGatewayRoutePropagation
 // +kubebuilder:object:root=true
 type VPNGatewayRoutePropagationList struct {
 	metav1.TypeMeta `json:",inline"`

@@ -49,39 +49,31 @@ spec:
           spec:
             properties:
               associateMulticastGroup:
-                description: Multicast group to associate. Only for update request.
                 maxLength: 256
                 type: string
               associateWirelessDevice:
-                description: Wireless device to associate. Only for update request.
                 maxLength: 256
                 type: string
               description:
-                description: FUOTA task description
                 maxLength: 2048
                 type: string
               disassociateMulticastGroup:
-                description: Multicast group to disassociate. Only for update request.
                 maxLength: 256
                 type: string
               disassociateWirelessDevice:
-                description: Wireless device to disassociate. Only for update request.
                 maxLength: 256
                 type: string
               firmwareUpdateImage:
-                description: FUOTA task firmware update image binary S3 link
                 maxLength: 2048
                 minLength: 1
                 type: string
               firmwareUpdateRole:
-                description: FUOTA task firmware IAM role for reading S3
                 maxLength: 256
                 minLength: 1
                 type: string
               loRaWAN:
                 properties:
                   rfRegion:
-                    description: FUOTA task LoRaWAN RF region
                     maxLength: 64
                     minLength: 1
                     type: string
@@ -89,12 +81,9 @@ spec:
                 - rfRegion
                 type: object
               name:
-                description: Name of FUOTA task
                 maxLength: 256
                 type: string
               tags:
-                description: A list of key-value pairs that contain metadata for the
-                  FUOTA task.
                 items:
                   properties:
                     key:
@@ -130,7 +119,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: FUOTA task arn. Returned after successful create.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -184,10 +172,8 @@ spec:
                   type: object
                 type: array
               fuotaTaskStatus:
-                description: FUOTA task status. Returned after successful read.
                 type: string
               id:
-                description: FUOTA task id. Returned after successful create.
                 type: string
             type: object
         required:

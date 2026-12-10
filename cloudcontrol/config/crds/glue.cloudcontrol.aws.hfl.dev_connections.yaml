@@ -48,8 +48,6 @@ spec:
           spec:
             properties:
               catalogId:
-                description: The ID of the data catalog to create the catalog object
-                  in. Currently, this should be the AWS account ID.
                 type: string
                 x-kubernetes-validations:
                 - message: 'catalogId is create-only (CloudFormation createOnlyProperties):
@@ -58,126 +56,76 @@ spec:
               connectionInput:
                 properties:
                   athenaProperties:
-                    description: Connection properties specific to the Athena compute
-                      environment.
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
                   authenticationConfiguration:
                     properties:
                       authenticationType:
-                        description: A structure containing the authentication configuration
-                          in the CreateConnection request.
                         type: string
                       basicAuthenticationCredentials:
-                        description: A structure containing the authentication credentials
-                          in the CreateConnection request.
                         properties:
                           password:
-                            description: The password used in the authentication configuration.
                             type: string
                           username:
-                            description: The username used in the authentication configuration.
                             type: string
                         type: object
                       customAuthenticationCredentials:
-                        description: A structure containing the authentication credentials
-                          in the CreateConnection request.
                         type: object
                         x-kubernetes-preserve-unknown-fields: true
                       kmsKeyArn:
-                        description: The Amazon Resource Name (ARN) of the KMS key
-                          used in the authentication configuration.
                         type: string
                       oAuth2Properties:
-                        description: A structure containing the authentication credentials
-                          in the CreateConnection request.
                         properties:
                           authorizationCodeProperties:
-                            description: A structure containing the authorization
-                              code used in the authentication configuration.
                             properties:
                               authorizationCode:
-                                description: The authorization code used in the authentication
-                                  configuration.
                                 type: string
                               redirectUri:
-                                description: The redirect URI where the user gets
-                                  redirected to by authorization server when issuing
-                                  an authorization code.
                                 type: string
                             type: object
                           oAuth2ClientApplication:
-                            description: The OAuth2 client app used for the connection.
                             properties:
                               awsManagedClientApplicationReference:
-                                description: The reference to the SaaS-side client
-                                  app that is AWS managed.
                                 type: string
                               userManagedClientApplicationClientId:
-                                description: The client application clientID if the
-                                  ClientAppType is USER_MANAGED.
                                 type: string
                             type: object
                           oAuth2Credentials:
-                            description: A structure containing the OAuth2 credentials
-                              used in the authentication configuration.
                             properties:
                               accessToken:
-                                description: The access token used in the authentication
-                                  configuration.
                                 type: string
                               jwtToken:
-                                description: The JSON Web Token (JWT) used when the
-                                  authentication type is OAuth2.
                                 type: string
                               refreshToken:
-                                description: The refresh token used when the authentication
-                                  type is OAuth2.
                                 type: string
                               userManagedClientApplicationClientSecret:
-                                description: The client application client secret
-                                  if the client application is user managed.
                                 type: string
                             type: object
                           oAuth2GrantType:
-                            description: The grant type used in the authentication
-                              configuration.
                             type: string
                           tokenUrl:
-                            description: The URL used in the authentication configuration.
                             type: string
                           tokenUrlParametersMap:
-                            description: A map of key-value pairs used in the authentication
-                              configuration.
                             type: object
                             x-kubernetes-preserve-unknown-fields: true
                         type: object
                       secretArn:
-                        description: The secret manager ARN to store credentials in
-                          the CreateConnection request.
                         type: string
                     required:
                     - authenticationType
                     type: object
                   connectionProperties:
-                    description: A map of key-value pairs used as parameters for this
-                      connection.
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
                   connectionType:
-                    description: The type of the connection that needs to be created.
                     type: string
                   description:
-                    description: A description of the connection.
                     type: string
                   matchCriteria:
-                    description: A list of criteria that can be used in selecting
-                      this connection.
                     items:
                       type: string
                     type: array
                   name:
-                    description: The name of the connection.
                     type: string
                     x-kubernetes-validations:
                     - message: 'connectionInput.name is create-only (CloudFormation
@@ -187,31 +135,21 @@ spec:
                   physicalConnectionRequirements:
                     properties:
                       availabilityZone:
-                        description: The availability zone where the connection is
-                          located.
                         type: string
                       securityGroupIdList:
-                        description: The security group ID list used by the connection.
                         items:
                           type: string
                         type: array
                       subnetId:
-                        description: The subnet ID used by the connection.
                         type: string
                     type: object
                   pythonProperties:
-                    description: Connection properties specific to the Python compute
-                      environment.
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
                   sparkProperties:
-                    description: Connection properties specific to the Spark compute
-                      environment.
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
                   validateCredentials:
-                    description: A flag to validate the credentials during create
-                      connection. Default is true.
                     type: boolean
                   validateForComputeEnvironments:
                     items:
@@ -225,8 +163,6 @@ spec:
                     it cannot be added or removed after the resource is made'
                   rule: has(self.name) == has(oldSelf.name)
               tags:
-                description: The collection of tags. Each tag element is associated
-                  with a given resource.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
             required:
@@ -305,7 +241,6 @@ spec:
                   type: object
                 type: array
               name:
-                description: The name of the connection.
                 type: string
             type: object
         required:

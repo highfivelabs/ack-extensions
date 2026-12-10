@@ -32,8 +32,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: ReplicationConfiguration is the Schema for the ReplicationConfigurations
-          API
         properties:
           apiVersion:
             description: |-
@@ -59,29 +57,17 @@ spec:
               An object representing the replication configuration for an ECR registry.
             properties:
               registryID:
-                description: |-
-                  The Amazon Web Services account ID associated with the registry to configure
-                  replication for. If you do not specify a registry, the default registry is
-                  assumed.
-
-                  Regex Pattern: `^[0-9]{12}$`
                 pattern: ^[0-9]{12}$
                 type: string
               replicationConfiguration:
                 description: The replication configuration for a registry.
                 properties:
                   rules:
-                    description: |-
-                      An array of objects representing the replication rules for a replication configuration.
-                      At least one: a configuration with no rules is no replication, which
-                      deleting the object gives.
                     items:
                       description: ReplicationRule represents a single replication
                         rule
                       properties:
                         destinations:
-                          description: An array of objects representing the destination
-                            for a replication rule.
                           items:
                             description: ReplicationDestination is a registry and
                               region to replicate to.
@@ -90,11 +76,6 @@ spec:
                                 description: The Region to replicate to.
                                 type: string
                               registryID:
-                                description: |-
-                                  The Amazon Web Services account ID of the Amazon ECR private registry
-                                  to replicate to.
-
-                                  Regex Pattern: `^[0-9]{12}$`
                                 pattern: ^[0-9]{12}$
                                 type: string
                             required:
@@ -105,8 +86,6 @@ spec:
                           minItems: 1
                           type: array
                         repositoryFilters:
-                          description: An array of objects representing the filters
-                            for a replication rule.
                           items:
                             description: RepositoryFilter represents a filter for
                               repositories in replication rules
@@ -143,9 +122,10 @@ spec:
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -175,11 +155,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service

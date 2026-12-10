@@ -48,64 +48,38 @@ spec:
           spec:
             properties:
               contactId:
-                description: Contact ID for the AWS SSM Incident Manager Contact to
-                  associate the plan.
                 type: string
                 x-kubernetes-validations:
                 - message: 'contactId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               rotationIds:
-                description: Rotation Ids to associate with Oncall Contact for engagement.
                 items:
                   type: string
                 type: array
               stages:
-                description: The stages that an escalation plan or engagement plan
-                  engages contacts and contact methods in.
                 items:
-                  description: A set amount of time that an escalation plan or engagement
-                    plan engages the specified contacts or contact methods.
                   properties:
                     durationInMinutes:
-                      description: The time to wait until beginning the next stage.
                       type: integer
                     targets:
-                      description: The contacts or contact methods that the escalation
-                        plan or engagement plan is engaging.
                       items:
-                        description: The contacts or contact methods that the escalation
-                          plan or engagement plan is engaging.
                         properties:
                           channelTargetInfo:
-                            description: Information about the contact channel that
-                              SSM Incident Manager uses to engage the contact.
                             properties:
                               channelId:
-                                description: The Amazon Resource Name (ARN) of the
-                                  contact channel.
                                 type: string
                               retryIntervalInMinutes:
-                                description: The number of minutes to wait to retry
-                                  sending engagement in the case the engagement initially
-                                  fails.
                                 type: integer
                             required:
                             - channelId
                             - retryIntervalInMinutes
                             type: object
                           contactTargetInfo:
-                            description: The contact that SSM Incident Manager is
-                              engaging during an incident.
                             properties:
                               contactId:
-                                description: The Amazon Resource Name (ARN) of the
-                                  contact.
                                 type: string
                               isEssential:
-                                description: A Boolean value determining if the contact's
-                                  acknowledgement stops the progress of stages in
-                                  the plan.
                                 type: boolean
                             required:
                             - contactId
@@ -139,7 +113,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the contact.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

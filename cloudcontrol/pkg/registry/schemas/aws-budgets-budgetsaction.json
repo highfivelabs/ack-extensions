@@ -1,210 +1,284 @@
 {
-  "typeName" : "AWS::Budgets::BudgetsAction",
-  "description" : "An example resource schema demonstrating some basic constructs and validation rules.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "Subscriber" : {
-      "type" : "object",
-      "properties" : {
-        "Type" : {
-          "type" : "string",
-          "enum" : [ "SNS", "EMAIL" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ActionType",
+    "/properties/BudgetName"
+  ],
+  "definitions": {
+    "ActionThreshold": {
+      "additionalProperties": false,
+      "properties": {
+        "Type": {
+          "enum": [
+            "PERCENTAGE",
+            "ABSOLUTE_VALUE"
+          ],
+          "type": "string"
         },
-        "Address" : {
-          "type" : "string"
+        "Value": {
+          "type": "number"
         }
       },
-      "required" : [ "Type", "Address" ],
-      "additionalProperties" : false
+      "required": [
+        "Value",
+        "Type"
+      ],
+      "type": "object"
     },
-    "ActionThreshold" : {
-      "type" : "object",
-      "properties" : {
-        "Value" : {
-          "type" : "number"
+    "Definition": {
+      "additionalProperties": false,
+      "properties": {
+        "IamActionDefinition": {
+          "$ref": "#/definitions/IamActionDefinition"
         },
-        "Type" : {
-          "type" : "string",
-          "enum" : [ "PERCENTAGE", "ABSOLUTE_VALUE" ]
+        "ScpActionDefinition": {
+          "$ref": "#/definitions/ScpActionDefinition"
+        },
+        "SsmActionDefinition": {
+          "$ref": "#/definitions/SsmActionDefinition"
         }
       },
-      "required" : [ "Value", "Type" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "IamActionDefinition" : {
-      "type" : "object",
-      "properties" : {
-        "PolicyArn" : {
-          "type" : "string"
-        },
-        "Roles" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
+    "IamActionDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "Groups": {
+          "items": {
+            "type": "string"
           },
-          "minItems" : 1,
-          "maxItems" : 100
+          "maxItems": 100,
+          "minItems": 1,
+          "type": "array"
         },
-        "Groups" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
+        "PolicyArn": {
+          "type": "string"
+        },
+        "Roles": {
+          "items": {
+            "type": "string"
           },
-          "minItems" : 1,
-          "maxItems" : 100
+          "maxItems": 100,
+          "minItems": 1,
+          "type": "array"
         },
-        "Users" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
+        "Users": {
+          "items": {
+            "type": "string"
           },
-          "minItems" : 1,
-          "maxItems" : 100
+          "maxItems": 100,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "PolicyArn" ],
-      "additionalProperties" : false
+      "required": [
+        "PolicyArn"
+      ],
+      "type": "object"
     },
-    "ScpActionDefinition" : {
-      "type" : "object",
-      "properties" : {
-        "PolicyId" : {
-          "type" : "string"
+    "ResourceTag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "TargetIds" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "ScpActionDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "PolicyId": {
+          "type": "string"
+        },
+        "TargetIds": {
+          "items": {
+            "type": "string"
           },
-          "minItems" : 1,
-          "maxItems" : 100
+          "maxItems": 100,
+          "minItems": 1,
+          "type": "array"
         }
       },
-      "required" : [ "PolicyId", "TargetIds" ],
-      "additionalProperties" : false
+      "required": [
+        "PolicyId",
+        "TargetIds"
+      ],
+      "type": "object"
     },
-    "SsmActionDefinition" : {
-      "type" : "object",
-      "properties" : {
-        "Subtype" : {
-          "type" : "string",
-          "enum" : [ "STOP_EC2_INSTANCES", "STOP_RDS_INSTANCES" ]
-        },
-        "Region" : {
-          "type" : "string"
-        },
-        "InstanceIds" : {
-          "type" : "array",
-          "items" : {
-            "type" : "string"
+    "SsmActionDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "InstanceIds": {
+          "items": {
+            "type": "string"
           },
-          "minItems" : 1,
-          "maxItems" : 100
+          "maxItems": 100,
+          "minItems": 1,
+          "type": "array"
+        },
+        "Region": {
+          "type": "string"
+        },
+        "Subtype": {
+          "enum": [
+            "STOP_EC2_INSTANCES",
+            "STOP_RDS_INSTANCES"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "Subtype", "Region", "InstanceIds" ],
-      "additionalProperties" : false
+      "required": [
+        "Subtype",
+        "Region",
+        "InstanceIds"
+      ],
+      "type": "object"
     },
-    "Definition" : {
-      "type" : "object",
-      "properties" : {
-        "IamActionDefinition" : {
-          "$ref" : "#/definitions/IamActionDefinition"
+    "Subscriber": {
+      "additionalProperties": false,
+      "properties": {
+        "Address": {
+          "type": "string"
         },
-        "ScpActionDefinition" : {
-          "$ref" : "#/definitions/ScpActionDefinition"
-        },
-        "SsmActionDefinition" : {
-          "$ref" : "#/definitions/SsmActionDefinition"
+        "Type": {
+          "enum": [
+            "SNS",
+            "EMAIL"
+          ],
+          "type": "string"
         }
       },
-      "additionalProperties" : false
-    },
-    "ResourceTag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string"
-        },
-        "Value" : {
-          "type" : "string"
-        }
-      },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Type",
+        "Address"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "ActionId" : {
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "budgets:CreateBudgetAction",
+        "iam:PassRole",
+        "budgets:TagResource"
+      ]
     },
-    "BudgetName" : {
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "budgets:DeleteBudgetAction"
+      ]
     },
-    "NotificationType" : {
-      "type" : "string",
-      "enum" : [ "ACTUAL", "FORECASTED" ]
+    "list": {
+      "permissions": [
+        "budgets:DescribeBudgetActionsForAccount",
+        "budgets:DescribeBudgetActionsForBudget"
+      ]
     },
-    "ActionType" : {
-      "type" : "string",
-      "enum" : [ "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS" ]
+    "read": {
+      "permissions": [
+        "budgets:DescribeBudgetAction",
+        "budgets:ListTagsForResource"
+      ]
     },
-    "ActionThreshold" : {
-      "$ref" : "#/definitions/ActionThreshold"
+    "update": {
+      "permissions": [
+        "budgets:UpdateBudgetAction",
+        "iam:PassRole",
+        "budgets:TagResource",
+        "budgets:UntagResource",
+        "budgets:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ActionId",
+    "/properties/BudgetName"
+  ],
+  "properties": {
+    "ActionId": {
+      "type": "string"
     },
-    "ExecutionRoleArn" : {
-      "type" : "string"
+    "ActionThreshold": {
+      "$ref": "#/definitions/ActionThreshold"
     },
-    "ApprovalModel" : {
-      "type" : "string",
-      "enum" : [ "AUTOMATIC", "MANUAL" ]
+    "ActionType": {
+      "enum": [
+        "APPLY_IAM_POLICY",
+        "APPLY_SCP_POLICY",
+        "RUN_SSM_DOCUMENTS"
+      ],
+      "type": "string"
     },
-    "Subscribers" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Subscriber"
+    "ApprovalModel": {
+      "enum": [
+        "AUTOMATIC",
+        "MANUAL"
+      ],
+      "type": "string"
+    },
+    "BudgetName": {
+      "type": "string"
+    },
+    "Definition": {
+      "$ref": "#/definitions/Definition"
+    },
+    "ExecutionRoleArn": {
+      "type": "string"
+    },
+    "NotificationType": {
+      "enum": [
+        "ACTUAL",
+        "FORECASTED"
+      ],
+      "type": "string"
+    },
+    "ResourceTags": {
+      "items": {
+        "$ref": "#/definitions/ResourceTag"
       },
-      "maxItems" : 11,
-      "minItems" : 1
+      "type": "array"
     },
-    "Definition" : {
-      "$ref" : "#/definitions/Definition"
-    },
-    "ResourceTags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/ResourceTag"
-      }
+    "Subscribers": {
+      "items": {
+        "$ref": "#/definitions/Subscriber"
+      },
+      "maxItems": 11,
+      "minItems": 1,
+      "type": "array"
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "BudgetName", "NotificationType", "ActionType", "ActionThreshold", "ExecutionRoleArn", "Definition", "Subscribers" ],
-  "readOnlyProperties" : [ "/properties/ActionId" ],
-  "createOnlyProperties" : [ "/properties/ActionType", "/properties/BudgetName" ],
-  "primaryIdentifier" : [ "/properties/ActionId", "/properties/BudgetName" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "budgets:CreateBudgetAction", "iam:PassRole", "budgets:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "budgets:DescribeBudgetAction", "budgets:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "budgets:UpdateBudgetAction", "iam:PassRole", "budgets:TagResource", "budgets:UntagResource", "budgets:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "budgets:DeleteBudgetAction" ]
-    },
-    "list" : {
-      "permissions" : [ "budgets:DescribeBudgetActionsForAccount", "budgets:DescribeBudgetActionsForBudget" ]
-    }
+  "readOnlyProperties": [
+    "/properties/ActionId"
+  ],
+  "required": [
+    "BudgetName",
+    "NotificationType",
+    "ActionType",
+    "ActionThreshold",
+    "ExecutionRoleArn",
+    "Definition",
+    "Subscribers"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "budgets:TagResource",
+      "budgets:UntagResource",
+      "budgets:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/ResourceTags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/ResourceTags",
-    "permissions" : [ "budgets:TagResource", "budgets:UntagResource", "budgets:ListTagsForResource" ]
-  }
+  "typeName": "AWS::Budgets::BudgetsAction"
 }

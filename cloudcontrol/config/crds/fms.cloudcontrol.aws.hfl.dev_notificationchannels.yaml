@@ -49,12 +49,10 @@ spec:
           spec:
             properties:
               snsRoleName:
-                description: A resource ARN.
                 maxLength: 1024
                 minLength: 1
                 type: string
               snsTopicArn:
-                description: A resource ARN.
                 maxLength: 1024
                 minLength: 1
                 type: string

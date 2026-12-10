@@ -49,23 +49,17 @@ spec:
           spec:
             properties:
               generatedTemplateName:
-                description: The name assigned to the generated template.
                 maxLength: 128
                 minLength: 1
                 type: string
               templateConfiguration:
-                description: The configuration details of the generated template.
                 properties:
                   deletionPolicy:
-                    description: The DeletionPolicy assigned to resources in the generated
-                      template.
                     enum:
                     - DELETE
                     - RETAIN
                     type: string
                   updateReplacePolicy:
-                    description: The UpdateReplacePolicy assigned to resources in
-                      the generated template.
                     enum:
                     - DELETE
                     - RETAIN
@@ -142,39 +136,25 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The time the generated template was created.
                 type: string
               generatedTemplateId:
-                description: The Amazon Resource Name (ARN) of the generated template.
                 type: string
               lastUpdatedTime:
-                description: The time the generated template was last updated.
                 type: string
               progress:
-                description: A summary of the progress of the template generation.
                 properties:
                   resourcesFailed:
-                    description: The number of resources that failed the template
-                      generation.
                     type: integer
                   resourcesPending:
-                    description: The number of resources that are still pending the
-                      template generation.
                     type: integer
                   resourcesProcessing:
-                    description: The number of resources that are in-process for the
-                      template generation.
                     type: integer
                   resourcesSucceeded:
-                    description: The number of resources that succeeded the template
-                      generation.
                     type: integer
                 type: object
               status:
-                description: The status of the template generation.
                 type: string
               totalWarnings:
-                description: The number of warnings generated for this template.
                 type: integer
             type: object
         required:

@@ -1,132 +1,177 @@
 {
-  "typeName" : "AWS::ODB::OdbPeeringConnection",
-  "description" : "Resource Type definition for AWS::ODB::OdbPeeringConnection.",
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and \".",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/OdbNetworkId",
+    "/properties/PeerNetworkId",
+    "/properties/PeerNetworkRouteTableIds"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key" ]
+      "required": [
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "AdditionalPeerNetworkCidrs" : {
-      "description" : "The additional CIDR blocks for the ODB peering connection.",
-      "type" : "array",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
+  "handlers": {
+    "create": {
+      "permissions": [
+        "odb:CreateOdbPeeringConnection",
+        "odb:TagResource",
+        "iam:CreateServiceLinkedRole",
+        "ec2:DescribeVpcs",
+        "ec2:CreateOdbNetworkPeering",
+        "ec2:ModifyOdbNetworkPeering",
+        "ec2:CreateRoute",
+        "ec2:DescribeRouteTables",
+        "odb:GetOdbPeeringConnection",
+        "odb:ListTagsForResource",
+        "sts:GetCallerIdentity"
+      ]
     },
-    "DisplayName" : {
-      "description" : "The name of the ODB peering connection.",
-      "type" : "string",
-      "pattern" : "^[a-zA-Z_](?!.*--)[a-zA-Z0-9_-]*$",
-      "minLength" : 1,
-      "maxLength" : 255
+    "delete": {
+      "permissions": [
+        "odb:DeleteOdbPeeringConnection",
+        "ec2:DescribeVpcs",
+        "ec2:DeleteOdbNetworkPeering",
+        "ec2:DeleteRoute",
+        "ec2:DescribeRouteTables",
+        "odb:GetOdbPeeringConnection",
+        "odb:UntagResource",
+        "odb:ListTagsForResource",
+        "sts:GetCallerIdentity"
+      ]
     },
-    "OdbPeeringConnectionArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the ODB peering connection.",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "odb:ListOdbPeeringConnections",
+        "odb:ListTagsForResource"
+      ]
     },
-    "OdbPeeringConnectionId" : {
-      "description" : "The unique identifier of the ODB peering connection.",
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "odb:GetOdbPeeringConnection",
+        "odb:ListTagsForResource"
+      ]
     },
-    "OdbNetworkArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the ODB network.",
-      "type" : "string"
-    },
-    "OdbNetworkId" : {
-      "description" : "The unique identifier of the ODB network.",
-      "type" : "string",
-      "pattern" : "^(arn:(?:aws|aws-cn|aws-us-gov|aws-iso-{0,1}[a-z]{0,1}):[a-z0-9-]+:[a-z0-9-]*:[0-9]+:[a-z0-9-]+/[a-zA-Z0-9_~.-]{6,64}|[a-zA-Z0-9_~.-]{6,64})$",
-      "minLength" : 6,
-      "maxLength" : 2048
-    },
-    "PeerNetworkArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the peer network.",
-      "type" : "string"
-    },
-    "PeerNetworkCidrs" : {
-      "description" : "The CIDR blocks for the ODB peering connection.",
-      "type" : "array",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "PeerNetworkId" : {
-      "description" : "The unique identifier of the peer network.",
-      "type" : "string",
-      "pattern" : "^(arn:(?:aws|aws-cn|aws-us-gov|aws-iso-{0,1}[a-z]{0,1}):[a-z0-9-]+:[a-z0-9-]*:[0-9]+:[a-z0-9-]+/[a-zA-Z0-9_~.-]{6,64}|[a-zA-Z0-9_~.-]{6,64})$",
-      "minLength" : 6,
-      "maxLength" : 2048
-    },
-    "PeerNetworkRouteTableIds" : {
-      "description" : "The unique identifier of the VPC route table for which a route to the ODB network is automatically created during peering connection establishment.",
-      "type" : "array",
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Tags to assign to the Odb peering connection.",
-      "insertionOrder" : false,
-      "uniqueItems" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "odb:UpdateOdbPeeringConnection",
+        "odb:GetOdbPeeringConnection",
+        "odb:TagResource",
+        "odb:UntagResource",
+        "odb:ListTagsForResource",
+        "ec2:DescribeVpcs",
+        "ec2:ModifyOdbNetworkPeering",
+        "sts:GetCallerIdentity"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "primaryIdentifier" : [ "/properties/OdbPeeringConnectionArn" ],
-  "readOnlyProperties" : [ "/properties/OdbPeeringConnectionArn", "/properties/OdbPeeringConnectionId", "/properties/OdbNetworkArn", "/properties/PeerNetworkArn", "/properties/PeerNetworkCidrs" ],
-  "createOnlyProperties" : [ "/properties/OdbNetworkId", "/properties/PeerNetworkId", "/properties/PeerNetworkRouteTableIds" ],
-  "writeOnlyProperties" : [ "/properties/OdbNetworkId", "/properties/PeerNetworkId", "/properties/AdditionalPeerNetworkCidrs", "/properties/PeerNetworkRouteTableIds" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "odb:CreateOdbPeeringConnection", "odb:TagResource", "iam:CreateServiceLinkedRole", "ec2:DescribeVpcs", "ec2:CreateOdbNetworkPeering", "ec2:ModifyOdbNetworkPeering", "ec2:CreateRoute", "ec2:DescribeRouteTables", "odb:GetOdbPeeringConnection", "odb:ListTagsForResource", "sts:GetCallerIdentity" ]
+  "primaryIdentifier": [
+    "/properties/OdbPeeringConnectionArn"
+  ],
+  "properties": {
+    "AdditionalPeerNetworkCidrs": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
     },
-    "read" : {
-      "permissions" : [ "odb:GetOdbPeeringConnection", "odb:ListTagsForResource" ]
+    "DisplayName": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z_](?!.*--)[a-zA-Z0-9_-]*$",
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "odb:UpdateOdbPeeringConnection", "odb:GetOdbPeeringConnection", "odb:TagResource", "odb:UntagResource", "odb:ListTagsForResource", "ec2:DescribeVpcs", "ec2:ModifyOdbNetworkPeering", "sts:GetCallerIdentity" ]
+    "OdbNetworkArn": {
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "odb:DeleteOdbPeeringConnection", "ec2:DescribeVpcs", "ec2:DeleteOdbNetworkPeering", "ec2:DeleteRoute", "ec2:DescribeRouteTables", "odb:GetOdbPeeringConnection", "odb:UntagResource", "odb:ListTagsForResource", "sts:GetCallerIdentity" ]
+    "OdbNetworkId": {
+      "maxLength": 2048,
+      "minLength": 6,
+      "pattern": "^(arn:(?:aws|aws-cn|aws-us-gov|aws-iso-{0,1}[a-z]{0,1}):[a-z0-9-]+:[a-z0-9-]*:[0-9]+:[a-z0-9-]+/[a-zA-Z0-9_~.-]{6,64}|[a-zA-Z0-9_~.-]{6,64})$",
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "odb:ListOdbPeeringConnections", "odb:ListTagsForResource" ]
+    "OdbPeeringConnectionArn": {
+      "type": "string"
+    },
+    "OdbPeeringConnectionId": {
+      "type": "string"
+    },
+    "PeerNetworkArn": {
+      "type": "string"
+    },
+    "PeerNetworkCidrs": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "PeerNetworkId": {
+      "maxLength": 2048,
+      "minLength": 6,
+      "pattern": "^(arn:(?:aws|aws-cn|aws-us-gov|aws-iso-{0,1}[a-z]{0,1}):[a-z0-9-]+:[a-z0-9-]*:[0-9]+:[a-z0-9-]+/[a-zA-Z0-9_~.-]{6,64}|[a-zA-Z0-9_~.-]{6,64})$",
+      "type": "string"
+    },
+    "PeerNetworkRouteTableIds": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": false
     }
   },
-  "replacementStrategy" : "delete_then_create",
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "odb:TagResource", "odb:UntagResource", "odb:ListTagsForResource" ]
-  }
+  "readOnlyProperties": [
+    "/properties/OdbPeeringConnectionArn",
+    "/properties/OdbPeeringConnectionId",
+    "/properties/OdbNetworkArn",
+    "/properties/PeerNetworkArn",
+    "/properties/PeerNetworkCidrs"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "odb:TagResource",
+      "odb:UntagResource",
+      "odb:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::ODB::OdbPeeringConnection",
+  "writeOnlyProperties": [
+    "/properties/OdbNetworkId",
+    "/properties/PeerNetworkId",
+    "/properties/AdditionalPeerNetworkCidrs",
+    "/properties/PeerNetworkRouteTableIds"
+  ]
 }

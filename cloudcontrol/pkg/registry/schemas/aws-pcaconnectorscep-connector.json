@@ -1,138 +1,190 @@
 {
-  "typeName" : "AWS::PCAConnectorSCEP::Connector",
-  "description" : "Represents a Connector that allows certificate issuance through Simple Certificate Enrollment Protocol (SCEP)",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-pcaconnectorscep",
-  "definitions" : {
-    "ConnectorType" : {
-      "type" : "string",
-      "enum" : [ "GENERAL_PURPOSE", "INTUNE" ]
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/CertificateAuthorityArn",
+    "/properties/MobileDeviceManagement",
+    "/properties/VpcEndpointId"
+  ],
+  "definitions": {
+    "ConnectorType": {
+      "enum": [
+        "GENERAL_PURPOSE",
+        "INTUNE"
+      ],
+      "type": "string"
     },
-    "IntuneConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "AzureApplicationId" : {
-          "type" : "string",
-          "maxLength" : 100,
-          "minLength" : 15,
-          "pattern" : "^[a-zA-Z0-9]{2,15}-[a-zA-Z0-9]{2,15}-[a-zA-Z0-9]{2,15}-[a-zA-Z0-9]{2,15}-[a-zA-Z0-9]{2,15}$"
+    "IntuneConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AzureApplicationId": {
+          "maxLength": 100,
+          "minLength": 15,
+          "pattern": "^[a-zA-Z0-9]{2,15}-[a-zA-Z0-9]{2,15}-[a-zA-Z0-9]{2,15}-[a-zA-Z0-9]{2,15}-[a-zA-Z0-9]{2,15}$",
+          "type": "string"
         },
-        "Domain" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 1,
-          "pattern" : "^[a-zA-Z0-9._-]+$"
+        "Domain": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9._-]+$",
+          "type": "string"
         }
       },
-      "required" : [ "AzureApplicationId", "Domain" ],
-      "additionalProperties" : false
+      "required": [
+        "AzureApplicationId",
+        "Domain"
+      ],
+      "type": "object"
     },
-    "MobileDeviceManagement" : {
-      "type" : "object",
-      "oneOf" : [ {
-        "title" : "Intune",
-        "properties" : {
-          "Intune" : {
-            "$ref" : "#/definitions/IntuneConfiguration"
-          }
-        },
-        "required" : [ "Intune" ],
-        "additionalProperties" : false
-      } ]
+    "MobileDeviceManagement": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Intune": {
+              "$ref": "#/definitions/IntuneConfiguration"
+            }
+          },
+          "required": [
+            "Intune"
+          ]
+        }
+      ],
+      "type": "object"
     },
-    "OpenIdConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "Issuer" : {
-          "type" : "string"
+    "OpenIdConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Audience": {
+          "type": "string"
         },
-        "Subject" : {
-          "type" : "string"
+        "Issuer": {
+          "type": "string"
         },
-        "Audience" : {
-          "type" : "string"
+        "Subject": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tags" : {
-      "type" : "object",
-      "patternProperties" : {
-        ".+" : {
-          "type" : "string"
+    "Tags": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".+": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Unit" : {
-      "type" : "object",
-      "additionalProperties" : false
+    "Unit": {
+      "additionalProperties": false,
+      "type": "object"
     }
   },
-  "properties" : {
-    "CertificateAuthorityArn" : {
-      "type" : "string",
-      "maxLength" : 200,
-      "minLength" : 5,
-      "pattern" : "^arn:aws(-[a-z]+)*:acm-pca:[a-z]+(-[a-z]+)+-[1-9]\\d*:\\d{12}:certificate-authority\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "acm-pca:DescribeCertificateAuthority",
+        "acm-pca:GetCertificate",
+        "acm-pca:GetCertificateAuthorityCertificate",
+        "acm-pca:IssueCertificate",
+        "pca-connector-scep:GetConnector",
+        "pca-connector-scep:CreateConnector",
+        "pca-connector-scep:TagResource"
+      ]
     },
-    "ConnectorArn" : {
-      "type" : "string",
-      "maxLength" : 200,
-      "minLength" : 5,
-      "pattern" : "^arn:aws(-[a-z]+)*:pca-connector-scep:[a-z]+(-[a-z]+)+-[1-9]\\d*:\\d{12}:connector\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+    "delete": {
+      "permissions": [
+        "acm-pca:DescribeCertificateAuthority",
+        "acm-pca:GetCertificate",
+        "acm-pca:GetCertificateAuthorityCertificate",
+        "acm-pca:IssueCertificate",
+        "pca-connector-scep:GetConnector",
+        "pca-connector-scep:DeleteConnector",
+        "pca-connector-scep:UntagResource"
+      ]
     },
-    "Type" : {
-      "$ref" : "#/definitions/ConnectorType"
+    "list": {
+      "permissions": [
+        "pca-connector-scep:ListConnectors"
+      ]
     },
-    "Endpoint" : {
-      "type" : "string",
-      "maxLength" : 200,
-      "minLength" : 5
+    "read": {
+      "permissions": [
+        "pca-connector-scep:ListTagsForResource",
+        "pca-connector-scep:GetConnector"
+      ]
     },
-    "MobileDeviceManagement" : {
-      "$ref" : "#/definitions/MobileDeviceManagement"
-    },
-    "OpenIdConfiguration" : {
-      "$ref" : "#/definitions/OpenIdConfiguration"
-    },
-    "Tags" : {
-      "$ref" : "#/definitions/Tags"
-    },
-    "VpcEndpointId" : {
-      "type" : "string",
-      "maxLength" : 200,
-      "minLength" : 5
+    "update": {
+      "permissions": [
+        "pca-connector-scep:ListTagsForResource",
+        "pca-connector-scep:TagResource",
+        "pca-connector-scep:UntagResource"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "pca-connector-scep:ListTagsForResource", "pca-connector-scep:TagResource", "pca-connector-scep:UntagResource" ]
-  },
-  "required" : [ "CertificateAuthorityArn" ],
-  "readOnlyProperties" : [ "/properties/ConnectorArn", "/properties/Endpoint", "/properties/OpenIdConfiguration", "/properties/Type" ],
-  "createOnlyProperties" : [ "/properties/CertificateAuthorityArn", "/properties/MobileDeviceManagement", "/properties/VpcEndpointId" ],
-  "writeOnlyProperties" : [ "/properties/VpcEndpointId" ],
-  "primaryIdentifier" : [ "/properties/ConnectorArn" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "acm-pca:DescribeCertificateAuthority", "acm-pca:GetCertificate", "acm-pca:GetCertificateAuthorityCertificate", "acm-pca:IssueCertificate", "pca-connector-scep:GetConnector", "pca-connector-scep:CreateConnector", "pca-connector-scep:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/ConnectorArn"
+  ],
+  "properties": {
+    "CertificateAuthorityArn": {
+      "maxLength": 200,
+      "minLength": 5,
+      "pattern": "^arn:aws(-[a-z]+)*:acm-pca:[a-z]+(-[a-z]+)+-[1-9]\\d*:\\d{12}:certificate-authority\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "pca-connector-scep:ListTagsForResource", "pca-connector-scep:GetConnector" ]
+    "ConnectorArn": {
+      "maxLength": 200,
+      "minLength": 5,
+      "pattern": "^arn:aws(-[a-z]+)*:pca-connector-scep:[a-z]+(-[a-z]+)+-[1-9]\\d*:\\d{12}:connector\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$",
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "acm-pca:DescribeCertificateAuthority", "acm-pca:GetCertificate", "acm-pca:GetCertificateAuthorityCertificate", "acm-pca:IssueCertificate", "pca-connector-scep:GetConnector", "pca-connector-scep:DeleteConnector", "pca-connector-scep:UntagResource" ]
+    "Endpoint": {
+      "maxLength": 200,
+      "minLength": 5,
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "pca-connector-scep:ListConnectors" ]
+    "MobileDeviceManagement": {
+      "$ref": "#/definitions/MobileDeviceManagement"
     },
-    "update" : {
-      "permissions" : [ "pca-connector-scep:ListTagsForResource", "pca-connector-scep:TagResource", "pca-connector-scep:UntagResource" ]
+    "OpenIdConfiguration": {
+      "$ref": "#/definitions/OpenIdConfiguration"
+    },
+    "Tags": {
+      "$ref": "#/definitions/Tags"
+    },
+    "Type": {
+      "$ref": "#/definitions/ConnectorType"
+    },
+    "VpcEndpointId": {
+      "maxLength": 200,
+      "minLength": 5,
+      "type": "string"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/ConnectorArn",
+    "/properties/Endpoint",
+    "/properties/OpenIdConfiguration",
+    "/properties/Type"
+  ],
+  "required": [
+    "CertificateAuthorityArn"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-pcaconnectorscep",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "pca-connector-scep:ListTagsForResource",
+      "pca-connector-scep:TagResource",
+      "pca-connector-scep:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::PCAConnectorSCEP::Connector",
+  "writeOnlyProperties": [
+    "/properties/VpcEndpointId"
+  ]
 }

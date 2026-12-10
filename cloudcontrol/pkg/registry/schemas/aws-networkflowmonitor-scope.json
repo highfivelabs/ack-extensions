@@ -1,138 +1,181 @@
 {
-  "typeName" : "AWS::NetworkFlowMonitor::Scope",
-  "description" : "Resource Type definition for AWS::NetworkFlowMonitor::Scope. Creates a scope to define the resources that Network Flow Monitor monitors for network performance.",
-  "definitions" : {
-    "TargetIdentifier" : {
-      "type" : "object",
-      "description" : "A target identifier is a pair of identifying information for a scope target.",
-      "properties" : {
-        "TargetId" : {
-          "$ref" : "#/definitions/TargetId"
+  "additionalIdentifiers": [
+    [
+      "/properties/ScopeId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Targets"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "TargetType" : {
-          "type" : "string",
-          "description" : "The type of the target. Currently always ACCOUNT.",
-          "enum" : [ "ACCOUNT" ]
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "TargetId", "TargetType" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     },
-    "TargetId" : {
-      "type" : "object",
-      "description" : "A target ID is an internally-generated identifier for a target.",
-      "properties" : {
-        "AccountId" : {
-          "type" : "string",
-          "description" : "The account ID for the target.",
-          "minLength" : 1,
-          "maxLength" : 12,
-          "pattern" : "^[0-9]{12}$"
+    "TargetId": {
+      "additionalProperties": false,
+      "properties": {
+        "AccountId": {
+          "maxLength": 12,
+          "minLength": 1,
+          "pattern": "^[0-9]{12}$",
+          "type": "string"
         }
       },
-      "required" : [ "AccountId" ],
-      "additionalProperties" : false
+      "required": [
+        "AccountId"
+      ],
+      "type": "object"
     },
-    "TargetResource" : {
-      "type" : "object",
-      "description" : "A target resource in a scope, identified by a Region and target identifier.",
-      "properties" : {
-        "TargetIdentifier" : {
-          "$ref" : "#/definitions/TargetIdentifier"
+    "TargetIdentifier": {
+      "additionalProperties": false,
+      "properties": {
+        "TargetId": {
+          "$ref": "#/definitions/TargetId"
         },
-        "Region" : {
-          "type" : "string",
-          "description" : "The AWS Region for the target resource."
+        "TargetType": {
+          "enum": [
+            "ACCOUNT"
+          ],
+          "type": "string"
         }
       },
-      "required" : [ "TargetIdentifier", "Region" ],
-      "additionalProperties" : false
+      "required": [
+        "TargetId",
+        "TargetType"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
+    "TargetResource": {
+      "additionalProperties": false,
+      "properties": {
+        "Region": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
+        "TargetIdentifier": {
+          "$ref": "#/definitions/TargetIdentifier"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "TargetIdentifier",
+        "Region"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "ScopeArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the scope.",
-      "minLength" : 20,
-      "maxLength" : 2048,
-      "pattern" : "^arn:.*$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "networkflowmonitor:CreateScope",
+        "networkflowmonitor:GetScope",
+        "networkflowmonitor:TagResource",
+        "iam:GetRole",
+        "iam:CreateServiceLinkedRole"
+      ]
     },
-    "ScopeId" : {
-      "type" : "string",
-      "description" : "The identifier for the scope."
+    "delete": {
+      "permissions": [
+        "networkflowmonitor:DeleteScope",
+        "networkflowmonitor:GetScope"
+      ]
     },
-    "Status" : {
-      "type" : "string",
-      "description" : "The status of the scope.",
-      "enum" : [ "SUCCEEDED", "IN_PROGRESS", "FAILED" ]
+    "list": {
+      "permissions": [
+        "networkflowmonitor:ListScopes"
+      ]
     },
-    "Targets" : {
-      "type" : "array",
-      "description" : "The targets for the scope.",
-      "items" : {
-        "$ref" : "#/definitions/TargetResource"
-      },
-      "minItems" : 1,
-      "maxItems" : 100,
-      "insertionOrder" : false
+    "read": {
+      "permissions": [
+        "networkflowmonitor:GetScope",
+        "networkflowmonitor:ListTagsForResource"
+      ]
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "The tags for the scope.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "maxItems" : 200,
-      "insertionOrder" : false
+    "update": {
+      "permissions": [
+        "networkflowmonitor:UpdateScope",
+        "networkflowmonitor:GetScope",
+        "networkflowmonitor:TagResource",
+        "networkflowmonitor:UntagResource",
+        "networkflowmonitor:ListTagsForResource"
+      ]
     }
   },
-  "required" : [ "Targets" ],
-  "readOnlyProperties" : [ "/properties/ScopeArn", "/properties/ScopeId", "/properties/Status" ],
-  "createOnlyProperties" : [ "/properties/Targets" ],
-  "replacementStrategy" : "delete_then_create",
-  "primaryIdentifier" : [ "/properties/ScopeArn" ],
-  "additionalIdentifiers" : [ [ "/properties/ScopeId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "networkflowmonitor:TagResource", "networkflowmonitor:UntagResource", "networkflowmonitor:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "networkflowmonitor:CreateScope", "networkflowmonitor:GetScope", "networkflowmonitor:TagResource", "iam:GetRole", "iam:CreateServiceLinkedRole" ]
+  "primaryIdentifier": [
+    "/properties/ScopeArn"
+  ],
+  "properties": {
+    "ScopeArn": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:.*$",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "networkflowmonitor:GetScope", "networkflowmonitor:ListTagsForResource" ]
+    "ScopeId": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "networkflowmonitor:UpdateScope", "networkflowmonitor:GetScope", "networkflowmonitor:TagResource", "networkflowmonitor:UntagResource", "networkflowmonitor:ListTagsForResource" ]
+    "Status": {
+      "enum": [
+        "SUCCEEDED",
+        "IN_PROGRESS",
+        "FAILED"
+      ],
+      "type": "string"
     },
-    "delete" : {
-      "permissions" : [ "networkflowmonitor:DeleteScope", "networkflowmonitor:GetScope" ]
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array"
     },
-    "list" : {
-      "permissions" : [ "networkflowmonitor:ListScopes" ]
+    "Targets": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/TargetResource"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "type": "array"
     }
   },
-  "additionalProperties" : false
+  "readOnlyProperties": [
+    "/properties/ScopeArn",
+    "/properties/ScopeId",
+    "/properties/Status"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "Targets"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "networkflowmonitor:TagResource",
+      "networkflowmonitor:UntagResource",
+      "networkflowmonitor:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::NetworkFlowMonitor::Scope"
 }

@@ -1,320 +1,363 @@
 {
-  "typeName" : "AWS::ApplicationSignals::InstrumentationConfig",
-  "description" : "Creates a dynamic instrumentation configuration for a specific code or endpoint location within a service and environment.",
-  "properties" : {
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the instrumentation configuration.",
-      "pattern" : "^arn:[^:]+:application-signals:[^:]+:[0-9]{12}:instrumentationConfig/.+/[0-9a-f]{16}$"
-    },
-    "InstrumentationType" : {
-      "type" : "string",
-      "description" : "Type of instrumentation: BREAKPOINT (temporary, expires after 24 hours) or PROBE (permanent, persists until deleted).",
-      "enum" : [ "BREAKPOINT", "PROBE" ]
-    },
-    "Service" : {
-      "type" : "string",
-      "description" : "The name of the service to instrument. This should match the service.name resource attribute reported by the application.",
-      "minLength" : 1,
-      "maxLength" : 255,
-      "pattern" : "^[A-Za-z0-9:/+=,.@_-]+$"
-    },
-    "Environment" : {
-      "type" : "string",
-      "description" : "The environment that the service is running in.",
-      "minLength" : 1,
-      "maxLength" : 255,
-      "pattern" : "^[A-Za-z0-9:/+=,.@_-]+$"
-    },
-    "SignalType" : {
-      "type" : "string",
-      "description" : "The telemetry signal type to emit for this instrumentation. The supported value is SNAPSHOT.",
-      "enum" : [ "SNAPSHOT" ]
-    },
-    "Location" : {
-      "type" : "object",
-      "description" : "The location where instrumentation should be applied.",
-      "properties" : {
-        "CodeLocation" : {
-          "$ref" : "#/definitions/CodeLocation"
+  "additionalIdentifiers": [
+    [
+      "/properties/Arn"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/InstrumentationType",
+    "/properties/Service",
+    "/properties/Environment",
+    "/properties/SignalType",
+    "/properties/Location",
+    "/properties/Description",
+    "/properties/ExpiresAt",
+    "/properties/AttributeFilters",
+    "/properties/CaptureConfiguration"
+  ],
+  "definitions": {
+    "AttributeFilterGroup": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^.{1,50}$": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "CodeLocation" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "LocationHash" : {
-      "type" : "string",
-      "description" : "A stable hash computed from the location that uniquely identifies this instrumentation point.",
-      "minLength" : 16,
-      "maxLength" : 16
-    },
-    "Description" : {
-      "type" : "string",
-      "description" : "An optional short description that explains the purpose of this instrumentation.",
-      "minLength" : 1,
-      "maxLength" : 50
-    },
-    "ExpiresAt" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The timestamp after which this configuration is no longer served. For BREAKPOINT only; defaults to 24 hours."
-    },
-    "AttributeFilters" : {
-      "type" : "array",
-      "description" : "Client-side filters that target specific instances. Each object is AND-matched on keys, multiple objects are OR-matched.",
-      "items" : {
-        "$ref" : "#/definitions/AttributeFilterGroup"
-      },
-      "minItems" : 1,
-      "maxItems" : 10
-    },
-    "CaptureConfiguration" : {
-      "type" : "object",
-      "description" : "Specifies what to capture when the instrumentation point is hit.",
-      "properties" : {
-        "CodeCapture" : {
-          "$ref" : "#/definitions/CodeCaptureConfiguration"
+    "CaptureLimitsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "MaxCollectionDepth": {
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "MaxCollectionWidth": {
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "MaxFieldsPerObject": {
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "MaxHits": {
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "MaxObjectDepth": {
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "MaxStackFrames": {
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "MaxStackTraceSize": {
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "MaxStringLength": {
+          "maximum": 255,
+          "minimum": 1,
+          "type": "integer"
         }
       },
-      "required" : [ "CodeCapture" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CreatedAt" : {
-      "type" : "string",
-      "format" : "date-time",
-      "description" : "The server-generated creation timestamp for this instrumentation configuration."
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "An optional list of key-value pairs to associate with the instrumentation configuration.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "CodeCaptureConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "CaptureArguments": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "type": "array"
+        },
+        "CaptureLimits": {
+          "$ref": "#/definitions/CaptureLimitsConfig"
+        },
+        "CaptureLocals": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "CaptureReturn": {
+          "type": "boolean"
+        },
+        "CaptureStackTrace": {
+          "type": "boolean"
+        }
       },
-      "insertionOrder" : false,
-      "maxItems" : 200
+      "required": [
+        "CaptureLimits"
+      ],
+      "type": "object"
+    },
+    "CodeLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "ClassName": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "CodeUnit": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "FilePath": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Language": {
+          "enum": [
+            "Java",
+            "Python",
+            "Javascript"
+          ],
+          "type": "string"
+        },
+        "LineNumber": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "MethodName": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Language",
+        "FilePath"
+      ],
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "description" : "A key-value pair to associate with the resource.",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The tag key.",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "Value" : {
-          "type" : "string",
-          "description" : "The tag value.",
-          "minLength" : 0,
-          "maxLength" : 256
-        }
-      },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+  "handlers": {
+    "create": {
+      "permissions": [
+        "application-signals:CreateInstrumentationConfiguration",
+        "application-signals:GetInstrumentationConfiguration",
+        "application-signals:TagResource",
+        "application-signals:ListTagsForResource"
+      ]
     },
-    "CodeLocation" : {
-      "type" : "object",
-      "description" : "Identifies a code location to instrument.",
-      "properties" : {
-        "Language" : {
-          "type" : "string",
-          "description" : "The programming language for this instrumentation point.",
-          "enum" : [ "Java", "Python", "Javascript" ]
-        },
-        "CodeUnit" : {
-          "type" : "string",
-          "description" : "The package, module, or namespace that contains the target code.",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "ClassName" : {
-          "type" : "string",
-          "description" : "The class or type name that contains the method.",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "MethodName" : {
-          "type" : "string",
-          "description" : "The method or function name to instrument.",
-          "minLength" : 1,
-          "maxLength" : 80
-        },
-        "FilePath" : {
-          "type" : "string",
-          "description" : "The source file path relative to the project or source root.",
-          "minLength" : 1,
-          "maxLength" : 1024
-        },
-        "LineNumber" : {
-          "type" : "integer",
-          "description" : "The line number to instrument.",
-          "minimum" : 1
-        }
-      },
-      "required" : [ "Language", "FilePath" ],
-      "additionalProperties" : false
+    "delete": {
+      "permissions": [
+        "application-signals:DeleteInstrumentationConfiguration",
+        "application-signals:GetInstrumentationConfiguration",
+        "application-signals:ListTagsForResource"
+      ]
     },
-    "AttributeFilterGroup" : {
-      "type" : "object",
-      "description" : "A string-to-string map of OpenTelemetry resource attributes that must all match.",
-      "patternProperties" : {
-        "^.{1,50}$" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 100
-        }
-      },
-      "additionalProperties" : false
-    },
-    "CodeCaptureConfiguration" : {
-      "type" : "object",
-      "description" : "Defines what data to capture for code-level instrumentation.",
-      "properties" : {
-        "CaptureArguments" : {
-          "type" : "array",
-          "description" : "The function arguments to capture.",
-          "items" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 80
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "Environment": {
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9:/+=,.@_-]+$",
+            "type": "string"
           },
-          "maxItems" : 10
-        },
-        "CaptureReturn" : {
-          "type" : "boolean",
-          "description" : "Whether to capture the return value. Defaults to false."
-        },
-        "CaptureStackTrace" : {
-          "type" : "boolean",
-          "description" : "Whether to capture a stack trace. Defaults to true."
-        },
-        "CaptureLocals" : {
-          "type" : "array",
-          "description" : "The local variables to capture by name.",
-          "items" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 80
+          "InstrumentationType": {
+            "enum": [
+              "BREAKPOINT",
+              "PROBE"
+            ],
+            "type": "string"
           },
-          "maxItems" : 20
-        },
-        "CaptureLimits" : {
-          "$ref" : "#/definitions/CaptureLimitsConfig"
-        }
-      },
-      "required" : [ "CaptureLimits" ],
-      "additionalProperties" : false
-    },
-    "CaptureLimitsConfig" : {
-      "type" : "object",
-      "description" : "Safety limits that bound what is captured.",
-      "properties" : {
-        "MaxHits" : {
-          "type" : "integer",
-          "description" : "Maximum number of times the instrumentation point can be hit before disabled.",
-          "minimum" : 1,
-          "maximum" : 1000
-        },
-        "MaxStringLength" : {
-          "type" : "integer",
-          "description" : "Maximum length of captured string values in characters.",
-          "minimum" : 1,
-          "maximum" : 255
-        },
-        "MaxCollectionWidth" : {
-          "type" : "integer",
-          "description" : "Maximum number of items to capture from any collection.",
-          "minimum" : 1,
-          "maximum" : 20
-        },
-        "MaxCollectionDepth" : {
-          "type" : "integer",
-          "description" : "Maximum nesting depth to traverse inside collections.",
-          "minimum" : 1,
-          "maximum" : 5
-        },
-        "MaxStackFrames" : {
-          "type" : "integer",
-          "description" : "Maximum number of stack frames to capture.",
-          "minimum" : 1,
-          "maximum" : 20
-        },
-        "MaxStackTraceSize" : {
-          "type" : "integer",
-          "description" : "Maximum total size in bytes of a captured stack trace.",
-          "minimum" : 1,
-          "maximum" : 1000
-        },
-        "MaxObjectDepth" : {
-          "type" : "integer",
-          "description" : "Maximum depth for nested object traversal.",
-          "minimum" : 1,
-          "maximum" : 5
-        },
-        "MaxFieldsPerObject" : {
-          "type" : "integer",
-          "description" : "Maximum number of fields to capture for any object.",
-          "minimum" : 1,
-          "maximum" : 20
-        }
-      },
-      "additionalProperties" : false
-    }
-  },
-  "required" : [ "InstrumentationType", "Service", "Environment", "SignalType", "Location", "CaptureConfiguration" ],
-  "additionalProperties" : false,
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/LocationHash", "/properties/CreatedAt" ],
-  "createOnlyProperties" : [ "/properties/InstrumentationType", "/properties/Service", "/properties/Environment", "/properties/SignalType", "/properties/Location", "/properties/Description", "/properties/ExpiresAt", "/properties/AttributeFilters", "/properties/CaptureConfiguration" ],
-  "primaryIdentifier" : [ "/properties/InstrumentationType", "/properties/Service", "/properties/Environment", "/properties/SignalType", "/properties/LocationHash" ],
-  "additionalIdentifiers" : [ [ "/properties/Arn" ] ],
-  "replacementStrategy" : "delete_then_create",
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "application-signals:TagResource", "application-signals:UntagResource", "application-signals:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "application-signals:CreateInstrumentationConfiguration", "application-signals:GetInstrumentationConfiguration", "application-signals:TagResource", "application-signals:ListTagsForResource" ]
-    },
-    "read" : {
-      "permissions" : [ "application-signals:GetInstrumentationConfiguration", "application-signals:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "application-signals:GetInstrumentationConfiguration", "application-signals:TagResource", "application-signals:UntagResource", "application-signals:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "application-signals:DeleteInstrumentationConfiguration", "application-signals:GetInstrumentationConfiguration", "application-signals:ListTagsForResource" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "Service" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 255,
-            "pattern" : "^[A-Za-z0-9:/+=,.@_-]+$"
-          },
-          "Environment" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 255,
-            "pattern" : "^[A-Za-z0-9:/+=,.@_-]+$"
-          },
-          "InstrumentationType" : {
-            "type" : "string",
-            "enum" : [ "BREAKPOINT", "PROBE" ]
+          "Service": {
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9:/+=,.@_-]+$",
+            "type": "string"
           }
         },
-        "required" : [ "Service", "Environment", "InstrumentationType" ]
+        "required": [
+          "Service",
+          "Environment",
+          "InstrumentationType"
+        ]
       },
-      "permissions" : [ "application-signals:ListInstrumentationConfigurations" ]
+      "permissions": [
+        "application-signals:ListInstrumentationConfigurations"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "application-signals:GetInstrumentationConfiguration",
+        "application-signals:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "application-signals:GetInstrumentationConfiguration",
+        "application-signals:TagResource",
+        "application-signals:UntagResource",
+        "application-signals:ListTagsForResource"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/InstrumentationType",
+    "/properties/Service",
+    "/properties/Environment",
+    "/properties/SignalType",
+    "/properties/LocationHash"
+  ],
+  "properties": {
+    "Arn": {
+      "pattern": "^arn:[^:]+:application-signals:[^:]+:[0-9]{12}:instrumentationConfig/.+/[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "AttributeFilters": {
+      "items": {
+        "$ref": "#/definitions/AttributeFilterGroup"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
+    },
+    "CaptureConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "CodeCapture": {
+          "$ref": "#/definitions/CodeCaptureConfiguration"
+        }
+      },
+      "required": [
+        "CodeCapture"
+      ],
+      "type": "object"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Description": {
+      "maxLength": 50,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Environment": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9:/+=,.@_-]+$",
+      "type": "string"
+    },
+    "ExpiresAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "InstrumentationType": {
+      "enum": [
+        "BREAKPOINT",
+        "PROBE"
+      ],
+      "type": "string"
+    },
+    "Location": {
+      "additionalProperties": false,
+      "properties": {
+        "CodeLocation": {
+          "$ref": "#/definitions/CodeLocation"
+        }
+      },
+      "required": [
+        "CodeLocation"
+      ],
+      "type": "object"
+    },
+    "LocationHash": {
+      "maxLength": 16,
+      "minLength": 16,
+      "type": "string"
+    },
+    "Service": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9:/+=,.@_-]+$",
+      "type": "string"
+    },
+    "SignalType": {
+      "enum": [
+        "SNAPSHOT"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/LocationHash",
+    "/properties/CreatedAt"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "InstrumentationType",
+    "Service",
+    "Environment",
+    "SignalType",
+    "Location",
+    "CaptureConfiguration"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "application-signals:TagResource",
+      "application-signals:UntagResource",
+      "application-signals:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::ApplicationSignals::InstrumentationConfig"
 }

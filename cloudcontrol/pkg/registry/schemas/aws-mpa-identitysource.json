@@ -1,117 +1,174 @@
 {
-  "typeName" : "AWS::MPA::IdentitySource",
-  "description" : "Resource Type definition for AWS::MPA::IdentitySource.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
-  "definitions" : {
-    "IdentitySourceArn" : {
-      "type" : "string"
-    },
-    "IamIdentityCenter" : {
-      "type" : "object",
-      "properties" : {
-        "InstanceArn" : {
-          "type" : "string",
-          "pattern" : "^arn:.+:sso:::instance/(?:sso)?ins-[a-zA-Z0-9-.]{16}$"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/IdentitySourceParameters",
+    "/properties/IdentitySourceParameters/IamIdentityCenter",
+    "/properties/IdentitySourceParameters/IamIdentityCenter/InstanceArn",
+    "/properties/IdentitySourceParameters/IamIdentityCenter/Region"
+  ],
+  "definitions": {
+    "IamIdentityCenter": {
+      "additionalProperties": false,
+      "properties": {
+        "ApprovalPortalUrl": {
+          "type": "string"
         },
-        "Region" : {
-          "type" : "string"
+        "InstanceArn": {
+          "pattern": "^arn:.+:sso:::instance/(?:sso)?ins-[a-zA-Z0-9-.]{16}$",
+          "type": "string"
         },
-        "ApprovalPortalUrl" : {
-          "type" : "string"
+        "Region": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "InstanceArn", "Region" ]
+      "required": [
+        "InstanceArn",
+        "Region"
+      ],
+      "type": "object"
     },
-    "IdentitySourceParameters" : {
-      "type" : "object",
-      "properties" : {
-        "IamIdentityCenter" : {
-          "$ref" : "#/definitions/IamIdentityCenter"
+    "IdentitySourceArn": {
+      "type": "string"
+    },
+    "IdentitySourceParameters": {
+      "additionalProperties": false,
+      "properties": {
+        "IamIdentityCenter": {
+          "$ref": "#/definitions/IamIdentityCenter"
         }
       },
-      "additionalProperties" : false,
-      "required" : [ "IamIdentityCenter" ]
+      "required": [
+        "IamIdentityCenter"
+      ],
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "type" : "string"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     },
-    "Tags" : {
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
     }
   },
-  "properties" : {
-    "IdentitySourceArn" : {
-      "$ref" : "#/definitions/IdentitySourceArn"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "mpa:CreateIdentitySource",
+        "mpa:TagResource",
+        "mpa:ListTagsForResource",
+        "mpa:GetIdentitySource",
+        "sso:DescribeApplication",
+        "sso:DescribeInstance",
+        "sso:CreateApplication",
+        "sso:PutApplicationAssignmentConfiguration",
+        "sso:PutApplicationGrant",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:PutApplicationAccessScope",
+        "kms:Decrypt"
+      ]
     },
-    "IdentitySourceParameters" : {
-      "$ref" : "#/definitions/IdentitySourceParameters"
+    "delete": {
+      "permissions": [
+        "mpa:DeleteIdentitySource",
+        "mpa:GetIdentitySource",
+        "mpa:UntagResource",
+        "sso:DeleteApplication",
+        "sso:ListInstances",
+        "kms:Decrypt"
+      ]
     },
-    "Tags" : {
-      "$ref" : "#/definitions/Tags"
+    "list": {
+      "permissions": [
+        "mpa:ListIdentitySources",
+        "mpa:ListTagsForResource"
+      ]
     },
-    "IdentitySourceType" : {
-      "type" : "string"
+    "read": {
+      "permissions": [
+        "mpa:GetIdentitySource",
+        "mpa:ListTagsForResource"
+      ]
     },
-    "CreationTime" : {
-      "type" : "string",
-      "format" : "date-time"
-    },
-    "Status" : {
-      "type" : "string"
-    },
-    "StatusCode" : {
-      "type" : "string"
-    },
-    "StatusMessage" : {
-      "type" : "string"
+    "update": {
+      "permissions": [
+        "mpa:GetIdentitySource",
+        "mpa:TagResource",
+        "mpa:ListTagsForResource",
+        "mpa:UntagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "mpa:TagResource", "mpa:ListTagsForResource", "mpa:UntagResource" ]
-  },
-  "required" : [ "IdentitySourceParameters" ],
-  "primaryIdentifier" : [ "/properties/IdentitySourceArn" ],
-  "readOnlyProperties" : [ "/properties/IdentitySourceArn", "/properties/IdentitySourceType", "/properties/IdentitySourceParameters/IamIdentityCenter/ApprovalPortalUrl", "/properties/CreationTime", "/properties/Status", "/properties/StatusCode", "/properties/StatusMessage" ],
-  "createOnlyProperties" : [ "/properties/IdentitySourceParameters", "/properties/IdentitySourceParameters/IamIdentityCenter", "/properties/IdentitySourceParameters/IamIdentityCenter/InstanceArn", "/properties/IdentitySourceParameters/IamIdentityCenter/Region" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "mpa:CreateIdentitySource", "mpa:TagResource", "mpa:ListTagsForResource", "mpa:GetIdentitySource", "sso:DescribeApplication", "sso:DescribeInstance", "sso:CreateApplication", "sso:PutApplicationAssignmentConfiguration", "sso:PutApplicationGrant", "sso:PutApplicationAuthenticationMethod", "sso:PutApplicationAccessScope", "kms:Decrypt" ]
+  "primaryIdentifier": [
+    "/properties/IdentitySourceArn"
+  ],
+  "properties": {
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "mpa:GetIdentitySource", "mpa:ListTagsForResource" ]
+    "IdentitySourceArn": {
+      "$ref": "#/definitions/IdentitySourceArn"
     },
-    "update" : {
-      "permissions" : [ "mpa:GetIdentitySource", "mpa:TagResource", "mpa:ListTagsForResource", "mpa:UntagResource" ]
+    "IdentitySourceParameters": {
+      "$ref": "#/definitions/IdentitySourceParameters"
     },
-    "delete" : {
-      "permissions" : [ "mpa:DeleteIdentitySource", "mpa:GetIdentitySource", "mpa:UntagResource", "sso:DeleteApplication", "sso:ListInstances", "kms:Decrypt" ]
+    "IdentitySourceType": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "mpa:ListIdentitySources", "mpa:ListTagsForResource" ]
+    "Status": {
+      "type": "string"
+    },
+    "StatusCode": {
+      "type": "string"
+    },
+    "StatusMessage": {
+      "type": "string"
+    },
+    "Tags": {
+      "$ref": "#/definitions/Tags"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/IdentitySourceArn",
+    "/properties/IdentitySourceType",
+    "/properties/IdentitySourceParameters/IamIdentityCenter/ApprovalPortalUrl",
+    "/properties/CreationTime",
+    "/properties/Status",
+    "/properties/StatusCode",
+    "/properties/StatusMessage"
+  ],
+  "required": [
+    "IdentitySourceParameters"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "mpa:TagResource",
+      "mpa:ListTagsForResource",
+      "mpa:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::MPA::IdentitySource"
 }

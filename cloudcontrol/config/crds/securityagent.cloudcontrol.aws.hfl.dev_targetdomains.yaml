@@ -49,17 +49,13 @@ spec:
           spec:
             properties:
               tags:
-                description: Tags for the target domain
                 items:
-                  description: A key-value pair to associate with a resource
                   properties:
                     key:
-                      description: The key name of the tag
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value for the tag
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -69,14 +65,12 @@ spec:
                   type: object
                 type: array
               targetDomainName:
-                description: Domain name of the target domain
                 type: string
                 x-kubernetes-validations:
                 - message: 'targetDomainName is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               verificationMethod:
-                description: Verification method for the target domain
                 enum:
                 - DNS_TXT
                 - HTTP_ROUTE
@@ -158,53 +152,35 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: Timestamp when the target domain was registered
                 type: string
               targetDomainId:
-                description: Unique identifier of the target domain
                 type: string
               verificationDetails:
-                description: Verification details to verify registered target domain
                 properties:
                   dnsTxt:
-                    description: Represents DNS TXT verification details
                     properties:
                       dnsRecordName:
-                        description: Record name to be added in DNS for target domain
                         type: string
                       dnsRecordType:
-                        description: Type of record to be added in DNS for target
-                          domain
                         type: string
                       token:
-                        description: Token used to verify domain ownership
                         type: string
                     type: object
                   httpRoute:
-                    description: Represents HTTP route verification details
                     properties:
                       routePath:
-                        description: Route path where verification token should be
-                          placed
                         type: string
                       token:
-                        description: Token used to verify domain ownership
                         type: string
                     type: object
                   method:
-                    description: Type of domain ownership verification method
                     type: string
                 type: object
               verificationStatus:
-                description: Current verification status of the registered target
-                  domain
                 type: string
               verificationStatusReason:
-                description: Reason for the current target domain verification status
                 type: string
               verifiedAt:
-                description: Timestamp when the target domain was last successfully
-                  verified
                 type: string
             type: object
         required:

@@ -16,15 +16,11 @@ import (
 //
 // +kubebuilder:validation:XValidation:rule="[has(self.autoScalingGroupName), has(self.autoScalingGroupRef)].filter(x, x).size() == 1",message="exactly one of autoScalingGroupName and autoScalingGroupRef must be set"
 type TrafficSourceAttachmentSpec struct {
-	// The name of the Auto Scaling group. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	AutoScalingGroupName *string `json:"autoScalingGroupName,omitempty"`
 	// An autoscaling.aws.hfl.dev AutoScalingGroup whose spec.name is the group.
-	AutoScalingGroupRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"autoScalingGroupRef,omitempty"`
-	// If you enable zonal shift with cross-zone disabled load balancers, capacity
-	// could become imbalanced across Availability Zones. To skip the validation,
-	// specify true.
-	SkipZonalShiftValidation *bool `json:"skipZonalShiftValidation,omitempty"`
+	AutoScalingGroupRef      *ackv1alpha1.AWSResourceReferenceWrapper `json:"autoScalingGroupRef,omitempty"`
+	SkipZonalShiftValidation *bool                                    `json:"skipZonalShiftValidation,omitempty"`
 	// The unique identifiers of one or more traffic sources (up to 10).
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:MinItems=1
@@ -43,7 +39,6 @@ type TrafficSourceAttachmentStatus struct {
 	TrafficSources []*TrafficSourceState `json:"trafficSources,omitempty"`
 }
 
-// TrafficSourceAttachment is the Schema for the TrafficSourceAttachments API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hfltrafficsourceattachment

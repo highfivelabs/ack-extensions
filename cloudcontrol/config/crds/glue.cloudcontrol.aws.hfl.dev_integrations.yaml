@@ -52,8 +52,6 @@ spec:
                   maxLength: 131072
                   minLength: 0
                   type: string
-                description: An optional set of non-secret key value pairs that contains
-                  additional contextual information about the data.
                 type: object
                 x-kubernetes-validations:
                 - message: 'additionalEncryptionContext is create-only (CloudFormation
@@ -67,15 +65,10 @@ spec:
                 maxLength: 1000
                 type: string
               integrationConfig:
-                description: The configuration settings for the integration.
                 properties:
                   continuousSync:
-                    description: Enables continuous synchronization for on-demand
-                      data extractions.
                     type: boolean
                   refreshInterval:
-                    description: Specifies the frequency at which CDC (Change Data
-                      Capture) pulls or incremental loads should occur.
                     maxLength: 128
                     type: string
                     x-kubernetes-validations:
@@ -86,8 +79,6 @@ spec:
                   sourceProperties:
                     additionalProperties:
                       type: string
-                    description: A collection of key-value pairs that specify additional
-                      properties for the integration source.
                     type: object
                 type: object
                 x-kubernetes-validations:
@@ -99,7 +90,6 @@ spec:
                     resource is made'
                   rule: has(self.refreshInterval) == has(oldSelf.refreshInterval)
               integrationName:
-                description: The name of the integration.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -108,17 +98,12 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kmsKeyId:
-                description: An KMS key identifier for the key to use to encrypt the
-                  integration. If you don't specify an encryption key, the default
-                  AWS owned KMS key is used.
                 type: string
                 x-kubernetes-validations:
                 - message: 'kmsKeyId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceArn:
-                description: The Amazon Resource Name (ARN) of the database to use
-                  as the source for replication
                 maxLength: 512
                 type: string
                 x-kubernetes-validations:
@@ -126,25 +111,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -154,8 +127,6 @@ spec:
                 maxItems: 50
                 type: array
               targetArn:
-                description: The Amazon Resource Name (ARN) of the Glue data warehouse
-                  to use as the target for replication
                 maxLength: 512
                 type: string
                 x-kubernetes-validations:
@@ -255,13 +226,10 @@ spec:
                   type: object
                 type: array
               createTime:
-                description: The time (UTC) when the integration was created.
                 type: string
               integrationArn:
-                description: The Amazon Resource Name (ARN) of the integration.
                 type: string
               status:
-                description: The status of the integration.
                 type: string
             type: object
         required:

@@ -20,59 +20,33 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// VpnGatewaySpec defines the desired state of VpnGateway.
-//
-// Describes a virtual private gateway.
 type VPNGatewaySpec struct {
 
-	// A private Autonomous System Number (ASN) for the Amazon side of a BGP session.
-	// If you're using a 16-bit ASN, it must be in the 64512 to 65534 range. If
-	// you're using a 32-bit ASN, it must be in the 4200000000 to 4294967294 range.
-	//
-	// Default: 64512
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	AmazonSideASN *int64 `json:"amazonSideASN,omitempty"`
-	// The Availability Zone for the virtual private gateway.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	AvailabilityZone *string `json:"availabilityZone,omitempty"`
-	// The tags. The value parameter is required, but if you don't want the tag
-	// to have a value, specify the parameter with no value, and we set the value
-	// to an empty string.
-	Tags []*Tag `json:"tags,omitempty"`
-	// The type of VPN connection this virtual private gateway supports.
+	Tags             []*Tag  `json:"tags,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	// +kubebuilder:validation:Required
-	Type *string `json:"type_"`
-	// The ID of the VPC.
+	Type   *string                                  `json:"type_"`
 	VPC    *string                                  `json:"vpc,omitempty"`
 	VPCRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"vpcRef,omitempty"`
 }
 
-// VPNGatewayStatus defines the observed state of VPNGateway
 type VPNGatewayStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
-	// The current state of the virtual private gateway.
 	// +kubebuilder:validation:Optional
 	State *string `json:"state,omitempty"`
-	// Any VPCs attached to the virtual private gateway.
 	// +kubebuilder:validation:Optional
 	VPCAttachments []*VPCAttachment `json:"vpcAttachments,omitempty"`
-	// The ID of the virtual private gateway.
 	// +kubebuilder:validation:Optional
 	VPNGatewayID *string `json:"vpnGatewayID,omitempty"`
 }
 
-// VPNGateway is the Schema for the VPNGateways API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:printcolumn:name="ID",type=string,priority=0,JSONPath=`.status.vpnGatewayID`
@@ -83,7 +57,6 @@ type VPNGateway struct {
 	Status            VPNGatewayStatus `json:"status,omitempty"`
 }
 
-// VPNGatewayList contains a list of VPNGateway
 // +kubebuilder:object:root=true
 type VPNGatewayList struct {
 	metav1.TypeMeta `json:",inline"`

@@ -1,223 +1,257 @@
 {
-  "typeName" : "AWS::QuickSight::Brand",
-  "description" : "Definition of the AWS::QuickSight::Brand Resource Type.",
-  "definitions" : {
-    "BrandDefinition" : {
-      "type" : "object",
-      "properties" : {
-        "BrandName" : {
-          "type" : "string",
-          "description" : "The name of the brand.",
-          "minLength" : 1,
-          "maxLength" : 512
+  "additionalIdentifiers": [
+    [
+      "/properties/BrandId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/BrandId"
+  ],
+  "definitions": {
+    "ApplicationTheme": {
+      "additionalProperties": false,
+      "properties": {
+        "BrandColorPalette": {
+          "$ref": "#/definitions/BrandColorPalette"
         },
-        "Description" : {
-          "type" : "string",
-          "description" : "The description of the brand.",
-          "minLength" : 1,
-          "maxLength" : 2048
-        },
-        "ApplicationTheme" : {
-          "$ref" : "#/definitions/ApplicationTheme"
+        "BrandElementStyle": {
+          "$ref": "#/definitions/BrandElementStyle"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "ApplicationTheme" : {
-      "type" : "object",
-      "description" : "The application theme.",
-      "properties" : {
-        "BrandColorPalette" : {
-          "$ref" : "#/definitions/BrandColorPalette"
+    "BrandColorPalette": {
+      "additionalProperties": false,
+      "properties": {
+        "Accent": {
+          "$ref": "#/definitions/Palette"
         },
-        "BrandElementStyle" : {
-          "$ref" : "#/definitions/BrandElementStyle"
+        "Danger": {
+          "$ref": "#/definitions/Palette"
+        },
+        "Dimension": {
+          "$ref": "#/definitions/Palette"
+        },
+        "Info": {
+          "$ref": "#/definitions/Palette"
+        },
+        "Measure": {
+          "$ref": "#/definitions/Palette"
+        },
+        "Primary": {
+          "$ref": "#/definitions/Palette"
+        },
+        "Secondary": {
+          "$ref": "#/definitions/Palette"
+        },
+        "Success": {
+          "$ref": "#/definitions/Palette"
+        },
+        "Warning": {
+          "$ref": "#/definitions/Palette"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "BrandColorPalette" : {
-      "type" : "object",
-      "description" : "The color palette.",
-      "properties" : {
-        "Primary" : {
-          "$ref" : "#/definitions/Palette"
+    "BrandDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "ApplicationTheme": {
+          "$ref": "#/definitions/ApplicationTheme"
         },
-        "Secondary" : {
-          "$ref" : "#/definitions/Palette"
+        "BrandName": {
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
         },
-        "Accent" : {
-          "$ref" : "#/definitions/Palette"
-        },
-        "Measure" : {
-          "$ref" : "#/definitions/Palette"
-        },
-        "Dimension" : {
-          "$ref" : "#/definitions/Palette"
-        },
-        "Success" : {
-          "$ref" : "#/definitions/Palette"
-        },
-        "Info" : {
-          "$ref" : "#/definitions/Palette"
-        },
-        "Warning" : {
-          "$ref" : "#/definitions/Palette"
-        },
-        "Danger" : {
-          "$ref" : "#/definitions/Palette"
+        "Description": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Palette" : {
-      "type" : "object",
-      "description" : "The palette colors.",
-      "properties" : {
-        "Foreground" : {
-          "type" : "string",
-          "description" : "The foreground color.",
-          "pattern" : "^#[A-F0-9]{6}$"
-        },
-        "Background" : {
-          "type" : "string",
-          "description" : "The background color.",
-          "pattern" : "^#[A-F0-9]{6}$"
+    "BrandElementStyle": {
+      "additionalProperties": false,
+      "properties": {
+        "NavbarStyle": {
+          "$ref": "#/definitions/NavbarStyle"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "BrandElementStyle" : {
-      "type" : "object",
-      "description" : "The element style.",
-      "properties" : {
-        "NavbarStyle" : {
-          "$ref" : "#/definitions/NavbarStyle"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "NavbarStyle" : {
-      "type" : "object",
-      "description" : "The navigation bar style.",
-      "properties" : {
-        "GlobalNavbar" : {
-          "$ref" : "#/definitions/Palette"
+    "NavbarStyle": {
+      "additionalProperties": false,
+      "properties": {
+        "ContextualNavbar": {
+          "$ref": "#/definitions/Palette"
         },
-        "ContextualNavbar" : {
-          "$ref" : "#/definitions/Palette"
+        "GlobalNavbar": {
+          "$ref": "#/definitions/Palette"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "Tag key.",
-          "minLength" : 1,
-          "maxLength" : 128
+    "Palette": {
+      "additionalProperties": false,
+      "properties": {
+        "Background": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "Tag value.",
-          "minLength" : 0,
-          "maxLength" : 256
+        "Foreground": {
+          "pattern": "^#[A-F0-9]{6}$",
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "AwsAccountId" : {
-      "type" : "string",
-      "description" : "The ID of the Amazon Web Services account that owns the brand.",
-      "minLength" : 12,
-      "maxLength" : 12,
-      "pattern" : "^[0-9]{12}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "quicksight:CreateBrand",
+        "quicksight:DescribeBrand",
+        "quicksight:TagResource",
+        "quicksight:ListTagsForResource"
+      ]
     },
-    "BrandId" : {
-      "type" : "string",
-      "description" : "The ID of the QuickSight brand.",
-      "minLength" : 1,
-      "maxLength" : 512,
-      "pattern" : "^[\\w\\-]+$"
+    "delete": {
+      "permissions": [
+        "quicksight:DeleteBrand",
+        "quicksight:DescribeBrand",
+        "quicksight:ListTagsForResource"
+      ]
     },
-    "Arn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the brand."
+    "list": {
+      "permissions": [
+        "quicksight:ListBrands"
+      ]
     },
-    "BrandDefinition" : {
-      "$ref" : "#/definitions/BrandDefinition"
+    "read": {
+      "permissions": [
+        "quicksight:DescribeBrand",
+        "quicksight:ListTagsForResource"
+      ]
     },
-    "BrandStatus" : {
-      "type" : "string",
-      "description" : "The status of the brand.",
-      "enum" : [ "CREATE_IN_PROGRESS", "CREATE_SUCCEEDED", "CREATE_FAILED", "DELETE_IN_PROGRESS", "DELETE_FAILED" ]
+    "update": {
+      "permissions": [
+        "quicksight:UpdateBrand",
+        "quicksight:DescribeBrand",
+        "quicksight:TagResource",
+        "quicksight:UntagResource",
+        "quicksight:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
     },
-    "CreatedTime" : {
-      "type" : "string",
-      "description" : "The time that the brand was created.",
-      "format" : "date-time"
+    "AwsAccountId": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "^[0-9]{12}$",
+      "type": "string"
     },
-    "LastUpdatedTime" : {
-      "type" : "string",
-      "description" : "The last time the brand was updated.",
-      "format" : "date-time"
+    "BrandDefinition": {
+      "$ref": "#/definitions/BrandDefinition"
     },
-    "VersionId" : {
-      "type" : "string",
-      "description" : "The ID of the version.",
-      "minLength" : 1,
-      "maxLength" : 512,
-      "pattern" : "^[\\w\\-]+$"
+    "BrandId": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^[\\w\\-]+$",
+      "type": "string"
     },
-    "VersionStatus" : {
-      "type" : "string",
-      "description" : "The status of the version.",
-      "enum" : [ "CREATE_IN_PROGRESS", "CREATE_SUCCEEDED", "CREATE_FAILED" ]
+    "BrandStatus": {
+      "enum": [
+        "CREATE_IN_PROGRESS",
+        "CREATE_SUCCEEDED",
+        "CREATE_FAILED",
+        "DELETE_IN_PROGRESS",
+        "DELETE_FAILED"
+      ],
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "array",
-      "description" : "The tags for the brand.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "CreatedTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "LastUpdatedTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "minItems" : 1,
-      "maxItems" : 200
+      "maxItems": 200,
+      "minItems": 1,
+      "type": "array"
+    },
+    "VersionId": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^[\\w\\-]+$",
+      "type": "string"
+    },
+    "VersionStatus": {
+      "enum": [
+        "CREATE_IN_PROGRESS",
+        "CREATE_SUCCEEDED",
+        "CREATE_FAILED"
+      ],
+      "type": "string"
     }
   },
-  "required" : [ "BrandId" ],
-  "additionalProperties" : false,
-  "createOnlyProperties" : [ "/properties/BrandId" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/BrandStatus", "/properties/CreatedTime", "/properties/LastUpdatedTime", "/properties/VersionId", "/properties/VersionStatus", "/properties/AwsAccountId" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "additionalIdentifiers" : [ [ "/properties/BrandId" ] ],
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "quicksight:TagResource", "quicksight:UntagResource", "quicksight:ListTagsForResource" ]
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/BrandStatus",
+    "/properties/CreatedTime",
+    "/properties/LastUpdatedTime",
+    "/properties/VersionId",
+    "/properties/VersionStatus",
+    "/properties/AwsAccountId"
+  ],
+  "required": [
+    "BrandId"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "quicksight:TagResource",
+      "quicksight:UntagResource",
+      "quicksight:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "quicksight:CreateBrand", "quicksight:DescribeBrand", "quicksight:TagResource", "quicksight:ListTagsForResource" ]
-    },
-    "read" : {
-      "permissions" : [ "quicksight:DescribeBrand", "quicksight:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "quicksight:UpdateBrand", "quicksight:DescribeBrand", "quicksight:TagResource", "quicksight:UntagResource", "quicksight:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "quicksight:DeleteBrand", "quicksight:DescribeBrand", "quicksight:ListTagsForResource" ]
-    },
-    "list" : {
-      "permissions" : [ "quicksight:ListBrands" ]
-    }
-  }
+  "typeName": "AWS::QuickSight::Brand"
 }

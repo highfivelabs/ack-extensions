@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               botId:
-                description: Unique ID of resource
                 maxLength: 10
                 minLength: 10
                 type: string
@@ -57,16 +56,11 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               botVersionLocaleSpecification:
-                description: Specifies the locales that Amazon Lex adds to this version.
-                  You can choose the Draft version or any other previously published
-                  version for each locale.
                 items:
                   properties:
                     botVersionLocaleDetails:
-                      description: The version of a bot used for a bot locale.
                       properties:
                         sourceBotVersion:
-                          description: The version of a bot.
                           maxLength: 5
                           minLength: 1
                           type: string
@@ -74,8 +68,6 @@ spec:
                       - sourceBotVersion
                       type: object
                     localeId:
-                      description: The identifier of the language and locale that
-                        the bot will be used in.
                       type: string
                   required:
                   - botVersionLocaleDetails
@@ -84,8 +76,6 @@ spec:
                 minItems: 1
                 type: array
               description:
-                description: A description of the version. Use the description to
-                  help identify the version in lists.
                 maxLength: 200
                 type: string
             required:
@@ -113,7 +103,6 @@ spec:
                 - region
                 type: object
               botVersion:
-                description: The version of a bot.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

@@ -125,7 +125,6 @@ spec:
                 maxItems: 500
                 type: array
               edition:
-                description: Edition of index
                 enum:
                 - DEVELOPER_EDITION
                 - ENTERPRISE_EDITION
@@ -136,12 +135,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: Name of index
                 maxLength: 1000
                 minLength: 1
                 type: string
               roleArn:
-                description: Role Arn
                 maxLength: 1284
                 minLength: 1
                 type: string
@@ -173,17 +170,13 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: List of tags
                 items:
-                  description: A label for tagging Kendra resources
                   properties:
                     key:
-                      description: A string used to identify this tag
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: A string containing the value for the tag
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -235,7 +228,6 @@ spec:
                           - SECRET_MANAGER
                           type: string
                         secretManagerArn:
-                          description: Role Arn
                           maxLength: 1284
                           minLength: 1
                           type: string
@@ -339,7 +331,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: Unique ID of index
                 type: string
             type: object
         required:

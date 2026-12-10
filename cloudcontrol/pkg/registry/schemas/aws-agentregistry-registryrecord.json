@@ -1,527 +1,568 @@
 {
-  "typeName" : "AWS::AgentRegistry::RegistryRecord",
-  "description" : "Definition of AWS::AgentRegistry::RegistryRecord Resource Type",
-  "definitions" : {
-    "RecordType" : {
-      "type" : "string",
-      "description" : "The type of the registry record.",
-      "enum" : [ "MCP", "AGENT", "SKILL", "CUSTOM", "GATEWAY" ]
-    },
-    "RegistryRecordStatus" : {
-      "type" : "string",
-      "description" : "The lifecycle status of the registry record.",
-      "enum" : [ "DRAFT", "PENDING_APPROVAL", "APPROVED", "REJECTED", "DEPRECATED", "CREATING", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED" ]
-    },
-    "Descriptors" : {
-      "type" : "object",
-      "description" : "The typed set of descriptors for a registry record. Exactly one descriptor field is populated based on the record type.",
-      "properties" : {
-        "McpServer" : {
-          "$ref" : "#/definitions/McpServerDescriptor"
+  "additionalIdentifiers": [
+    [
+      "/properties/RegistryArn",
+      "/properties/RecordId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/RegistryId",
+    "/properties/RecordType"
+  ],
+  "definitions": {
+    "A2aAgentCardDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "Data": {
+          "$ref": "#/definitions/DescriptorData"
         },
-        "A2aAgentCard" : {
-          "$ref" : "#/definitions/A2aAgentCardDescriptor"
+        "DataSchemaVersion": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
         },
-        "AgentSkillsDefinition" : {
-          "$ref" : "#/definitions/AgentSkillsDefinitionDescriptor"
-        },
-        "Custom" : {
-          "$ref" : "#/definitions/CustomDescriptor"
-        },
-        "Http" : {
-          "$ref" : "#/definitions/HttpDescriptor"
-        },
-        "Agui" : {
-          "$ref" : "#/definitions/AgUiDescriptor"
+        "Source": {
+          "$ref": "#/definitions/DescriptorSource"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "McpServerDescriptor" : {
-      "type" : "object",
-      "description" : "The MCP server descriptor, populated when the record type is MCP.",
-      "properties" : {
-        "Data" : {
-          "$ref" : "#/definitions/DescriptorData"
-        },
-        "DataSchemaVersion" : {
-          "type" : "string",
-          "description" : "Version of the descriptor type schema.",
-          "minLength" : 1,
-          "maxLength" : 255
-        },
-        "AdditionalData" : {
-          "$ref" : "#/definitions/McpServerAdditionalData"
-        },
-        "Source" : {
-          "$ref" : "#/definitions/DescriptorSource"
+    "AgUiDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "Source": {
+          "$ref": "#/definitions/SourceOnlyDescriptorSource"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "McpServerAdditionalData" : {
-      "type" : "object",
-      "description" : "Additional data associated with an MCP server descriptor.",
-      "properties" : {
-        "Tools" : {
-          "$ref" : "#/definitions/McpToolsDescriptor"
+    "AgentSkillsAdditionalData": {
+      "additionalProperties": false,
+      "properties": {
+        "SkillMd": {
+          "$ref": "#/definitions/AgentSkillsMdDescriptor"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "McpToolsDescriptor" : {
-      "type" : "object",
-      "description" : "The MCP tools descriptor.",
-      "properties" : {
-        "Data" : {
-          "$ref" : "#/definitions/DescriptorData"
+    "AgentSkillsDefinitionDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "AdditionalData": {
+          "$ref": "#/definitions/AgentSkillsAdditionalData"
         },
-        "DataSchemaVersion" : {
-          "type" : "string",
-          "description" : "Version of the tools descriptor schema.",
-          "minLength" : 1,
-          "maxLength" : 255
-        }
-      },
-      "additionalProperties" : false
-    },
-    "A2aAgentCardDescriptor" : {
-      "type" : "object",
-      "description" : "The A2A agent card descriptor, populated when the record type is AGENT.",
-      "properties" : {
-        "Data" : {
-          "$ref" : "#/definitions/DescriptorData"
+        "Data": {
+          "$ref": "#/definitions/DescriptorData"
         },
-        "DataSchemaVersion" : {
-          "type" : "string",
-          "description" : "Version of the descriptor type schema.",
-          "minLength" : 1,
-          "maxLength" : 255
+        "DataSchemaVersion": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AgentSkillsMdDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "Data": {
+          "$ref": "#/definitions/DescriptorData"
         },
-        "Source" : {
-          "$ref" : "#/definitions/DescriptorSource"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "AgentSkillsDefinitionDescriptor" : {
-      "type" : "object",
-      "description" : "The agent skills definition descriptor, populated when the record type is SKILL.",
-      "properties" : {
-        "Data" : {
-          "$ref" : "#/definitions/DescriptorData"
+        "DataSchemaVersion": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
         },
-        "DataSchemaVersion" : {
-          "type" : "string",
-          "description" : "Version of the descriptor type schema.",
-          "minLength" : 1,
-          "maxLength" : 255
-        },
-        "AdditionalData" : {
-          "$ref" : "#/definitions/AgentSkillsAdditionalData"
+        "Source": {
+          "$ref": "#/definitions/SkillMdSource"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "AgentSkillsAdditionalData" : {
-      "type" : "object",
-      "description" : "Additional data associated with an agent skills definition descriptor.",
-      "properties" : {
-        "SkillMd" : {
-          "$ref" : "#/definitions/AgentSkillsMdDescriptor"
+    "CustomDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "Data": {
+          "$ref": "#/definitions/DescriptorData"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "AgentSkillsMdDescriptor" : {
-      "type" : "object",
-      "description" : "Markdown-format descriptor containing an agent skills document.",
-      "properties" : {
-        "Source" : {
-          "$ref" : "#/definitions/SkillMdSource"
-        },
-        "Data" : {
-          "$ref" : "#/definitions/DescriptorData"
-        },
-        "DataSchemaVersion" : {
-          "type" : "string",
-          "description" : "Version of the descriptor type schema.",
-          "minLength" : 1,
-          "maxLength" : 255
+    "DescriptorData": {
+      "maxLength": 102400,
+      "minLength": 1,
+      "type": "string"
+    },
+    "DescriptorSource": {
+      "additionalProperties": false,
+      "properties": {
+        "FromUrl": {
+          "$ref": "#/definitions/DescriptorSourceFromUrl"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "CustomDescriptor" : {
-      "type" : "object",
-      "description" : "The custom descriptor, populated when the record type is CUSTOM.",
-      "properties" : {
-        "Data" : {
-          "$ref" : "#/definitions/DescriptorData"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "HttpDescriptor" : {
-      "type" : "object",
-      "description" : "The HTTP descriptor, populated for records detected from an HTTP protocol source. This descriptor is source-only: its content is synchronized from the configured source URL rather than supplied inline.",
-      "properties" : {
-        "Source" : {
-          "$ref" : "#/definitions/SourceOnlyDescriptorSource"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "AgUiDescriptor" : {
-      "type" : "object",
-      "description" : "The AG-UI (Agent-User Interaction) descriptor, populated for records detected from an AG-UI protocol source. This descriptor is source-only: its content is synchronized from the configured source URL rather than supplied inline.",
-      "properties" : {
-        "Source" : {
-          "$ref" : "#/definitions/SourceOnlyDescriptorSource"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "DescriptorData" : {
-      "type" : "string",
-      "description" : "Descriptor payload data.",
-      "minLength" : 1,
-      "maxLength" : 102400
-    },
-    "DescriptorSource" : {
-      "type" : "object",
-      "description" : "The source configuration that defines where descriptor content is retrieved from.",
-      "properties" : {
-        "FromUrl" : {
-          "$ref" : "#/definitions/DescriptorSourceFromUrl"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "DescriptorSourceFromUrl" : {
-      "type" : "object",
-      "description" : "URL-based descriptor source configuration, with credential provider configurations for authenticated URL retrieval.",
-      "properties" : {
-        "Url" : {
-          "type" : "string",
-          "description" : "URL source for descriptor content.",
-          "minLength" : 1,
-          "maxLength" : 2048,
-          "pattern" : "^https://.*$"
-        },
-        "CredentialProviderConfigurations" : {
-          "type" : "array",
-          "description" : "The credential providers used to authenticate when fetching descriptor content from the source URL.",
-          "items" : {
-            "$ref" : "#/definitions/RegistryRecordCredentialProviderConfiguration"
+    "DescriptorSourceFromUrl": {
+      "additionalProperties": false,
+      "properties": {
+        "CredentialProviderConfigurations": {
+          "items": {
+            "$ref": "#/definitions/RegistryRecordCredentialProviderConfiguration"
           },
-          "maxItems" : 1
+          "maxItems": 1,
+          "type": "array"
+        },
+        "Url": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "^https://.*$",
+          "type": "string"
         }
       },
-      "required" : [ "Url" ],
-      "additionalProperties" : false
+      "required": [
+        "Url"
+      ],
+      "type": "object"
     },
-    "SourceOnlyDescriptorSource" : {
-      "type" : "object",
-      "description" : "Source configuration for a source-only descriptor. Unlike mcpServer/a2aAgentCard sources, source-only descriptors do not support credential providers.",
-      "properties" : {
-        "FromUrl" : {
-          "$ref" : "#/definitions/SourceOnlyDescriptorSourceFromUrl"
+    "Descriptors": {
+      "additionalProperties": false,
+      "properties": {
+        "A2aAgentCard": {
+          "$ref": "#/definitions/A2aAgentCardDescriptor"
+        },
+        "AgentSkillsDefinition": {
+          "$ref": "#/definitions/AgentSkillsDefinitionDescriptor"
+        },
+        "Agui": {
+          "$ref": "#/definitions/AgUiDescriptor"
+        },
+        "Custom": {
+          "$ref": "#/definitions/CustomDescriptor"
+        },
+        "Http": {
+          "$ref": "#/definitions/HttpDescriptor"
+        },
+        "McpServer": {
+          "$ref": "#/definitions/McpServerDescriptor"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "SourceOnlyDescriptorSourceFromUrl" : {
-      "type" : "object",
-      "description" : "URL-based source configuration for a source-only descriptor.",
-      "properties" : {
-        "Url" : {
-          "type" : "string",
-          "description" : "URL source for descriptor content.",
-          "minLength" : 1,
-          "maxLength" : 2048,
-          "pattern" : "^https://.*$"
+    "HttpDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "Source": {
+          "$ref": "#/definitions/SourceOnlyDescriptorSource"
         }
       },
-      "required" : [ "Url" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "RegistryRecordCredentialProviderConfiguration" : {
-      "type" : "object",
-      "description" : "A credential provider configuration used for authenticated descriptor retrieval.",
-      "properties" : {
-        "CredentialProviderType" : {
-          "type" : "string",
-          "enum" : [ "OAUTH", "IAM" ]
-        },
-        "CredentialProvider" : {
-          "$ref" : "#/definitions/RegistryRecordCredentialProviderUnion"
+    "McpServerAdditionalData": {
+      "additionalProperties": false,
+      "properties": {
+        "Tools": {
+          "$ref": "#/definitions/McpToolsDescriptor"
         }
       },
-      "required" : [ "CredentialProviderType", "CredentialProvider" ],
-      "additionalProperties" : false
+      "type": "object"
     },
-    "RegistryRecordCredentialProviderUnion" : {
-      "type" : "object",
-      "description" : "The credential provider details. Specify exactly one member.",
-      "properties" : {
-        "OauthCredentialProvider" : {
-          "$ref" : "#/definitions/RegistryRecordOAuthCredentialProvider"
+    "McpServerDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "AdditionalData": {
+          "$ref": "#/definitions/McpServerAdditionalData"
         },
-        "IamCredentialProvider" : {
-          "$ref" : "#/definitions/RegistryRecordIamCredentialProvider"
+        "Data": {
+          "$ref": "#/definitions/DescriptorData"
+        },
+        "DataSchemaVersion": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Source": {
+          "$ref": "#/definitions/DescriptorSource"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
     },
-    "RegistryRecordOAuthCredentialProvider" : {
-      "type" : "object",
-      "description" : "OAuth credential provider configuration.",
-      "properties" : {
-        "ProviderArn" : {
-          "type" : "string",
-          "description" : "The ARN of the OAuth credential provider.",
-          "minLength" : 1,
-          "maxLength" : 2048,
-          "pattern" : "^arn:aws(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:.*$"
+    "McpToolsDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "Data": {
+          "$ref": "#/definitions/DescriptorData"
         },
-        "GrantType" : {
-          "type" : "string",
-          "enum" : [ "CLIENT_CREDENTIALS" ]
+        "DataSchemaVersion": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RecordType": {
+      "enum": [
+        "MCP",
+        "AGENT",
+        "SKILL",
+        "CUSTOM",
+        "GATEWAY"
+      ],
+      "type": "string"
+    },
+    "RegistryRecordCredentialProviderConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "CredentialProvider": {
+          "$ref": "#/definitions/RegistryRecordCredentialProviderUnion"
         },
-        "Scopes" : {
-          "type" : "array",
-          "description" : "OAuth scopes to request.",
-          "items" : {
-            "type" : "string"
-          }
+        "CredentialProviderType": {
+          "enum": [
+            "OAUTH",
+            "IAM"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "CredentialProviderType",
+        "CredentialProvider"
+      ],
+      "type": "object"
+    },
+    "RegistryRecordCredentialProviderUnion": {
+      "additionalProperties": false,
+      "properties": {
+        "IamCredentialProvider": {
+          "$ref": "#/definitions/RegistryRecordIamCredentialProvider"
         },
-        "CustomParameters" : {
-          "type" : "object",
-          "description" : "Additional custom parameters for the OAuth flow.",
-          "patternProperties" : {
-            "^.*$" : {
-              "type" : "string"
+        "OauthCredentialProvider": {
+          "$ref": "#/definitions/RegistryRecordOAuthCredentialProvider"
+        }
+      },
+      "type": "object"
+    },
+    "RegistryRecordIamCredentialProvider": {
+      "additionalProperties": false,
+      "properties": {
+        "Region": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9-]+$",
+          "type": "string"
+        },
+        "RoleArn": {
+          "maxLength": 2048,
+          "minLength": 20,
+          "pattern": "^arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+$",
+          "type": "string"
+        },
+        "Service": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RegistryRecordOAuthCredentialProvider": {
+      "additionalProperties": false,
+      "properties": {
+        "CustomParameters": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^.*$": {
+              "type": "string"
             }
           },
-          "additionalProperties" : false
-        }
-      },
-      "required" : [ "ProviderArn" ],
-      "additionalProperties" : false
-    },
-    "RegistryRecordIamCredentialProvider" : {
-      "type" : "object",
-      "description" : "IAM credential provider configuration.",
-      "properties" : {
-        "RoleArn" : {
-          "type" : "string",
-          "description" : "The ARN of the IAM role.",
-          "minLength" : 20,
-          "maxLength" : 2048,
-          "pattern" : "^arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+$"
+          "type": "object"
         },
-        "Service" : {
-          "type" : "string",
-          "description" : "The SigV4 signing service name.",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^[a-zA-Z0-9_-]+$"
+        "GrantType": {
+          "enum": [
+            "CLIENT_CREDENTIALS"
+          ],
+          "type": "string"
         },
-        "Region" : {
-          "type" : "string",
-          "description" : "The SigV4 signing region.",
-          "minLength" : 1,
-          "maxLength" : 64,
-          "pattern" : "^[a-z0-9-]+$"
-        }
-      },
-      "additionalProperties" : false
-    },
-    "Tag" : {
-      "type" : "object",
-      "description" : "A tag to assign to the registry record.",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The key of the tag.",
-          "minLength" : 1,
-          "maxLength" : 128,
-          "pattern" : "^[a-zA-Z0-9\\s._:/=+@-]*$"
+        "ProviderArn": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "^arn:aws(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:.*$",
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The value of the tag.",
-          "minLength" : 0,
-          "maxLength" : 256,
-          "pattern" : "^[a-zA-Z0-9\\s._:/=+@-]*$"
+        "Scopes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "ProviderArn"
+      ],
+      "type": "object"
     },
-    "SkillMdSourceFromUrl" : {
-      "type" : "object",
-      "description" : "URL-based source for SkillMd content (sync is skipped; content is provided inline via Data).",
-      "properties" : {
-        "Url" : {
-          "type" : "string",
-          "description" : "URL source for the SkillMd document.",
-          "minLength" : 1,
-          "maxLength" : 2048,
-          "pattern" : "^https://.*$"
-        }
-      },
-      "required" : [ "Url" ],
-      "additionalProperties" : false
+    "RegistryRecordStatus": {
+      "enum": [
+        "DRAFT",
+        "PENDING_APPROVAL",
+        "APPROVED",
+        "REJECTED",
+        "DEPRECATED",
+        "CREATING",
+        "UPDATING",
+        "CREATE_FAILED",
+        "UPDATE_FAILED"
+      ],
+      "type": "string"
     },
-    "SkillMdSource" : {
-      "type" : "object",
-      "description" : "Source configuration for a SkillMd document. Unlike MCP/A2A sources, SkillMd does not support credential providers.",
-      "properties" : {
-        "FromUrl" : {
-          "$ref" : "#/definitions/SkillMdSourceFromUrl"
+    "SkillMdSource": {
+      "additionalProperties": false,
+      "properties": {
+        "FromUrl": {
+          "$ref": "#/definitions/SkillMdSourceFromUrl"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "SkillMdSourceFromUrl": {
+      "additionalProperties": false,
+      "properties": {
+        "Url": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "^https://.*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Url"
+      ],
+      "type": "object"
+    },
+    "SourceOnlyDescriptorSource": {
+      "additionalProperties": false,
+      "properties": {
+        "FromUrl": {
+          "$ref": "#/definitions/SourceOnlyDescriptorSourceFromUrl"
+        }
+      },
+      "type": "object"
+    },
+    "SourceOnlyDescriptorSourceFromUrl": {
+      "additionalProperties": false,
+      "properties": {
+        "Url": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "^https://.*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Url"
+      ],
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9\\s._:/=+@-]*$",
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^[a-zA-Z0-9\\s._:/=+@-]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "RegistryId" : {
-      "type" : "string",
-      "description" : "The identifier of the registry in which to create the record. You can specify either the registry ID or the registry Amazon Resource Name (ARN). Use the ARN form to reference a registry shared from another account via AWS Resource Access Manager (RAM).",
-      "minLength" : 1,
-      "maxLength" : 2048,
-      "pattern" : "^(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/)?[a-zA-Z0-9]{12,16}$"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agent-registry:CreateRegistryRecord",
+        "agent-registry:GetRegistryRecord",
+        "agent-registry:TagResource",
+        "agent-registry:ListTagsForResource",
+        "iam:PassRole",
+        "bedrock-agentcore:GetWorkloadAccessToken",
+        "bedrock-agentcore:GetResourceOauth2Token",
+        "secretsmanager:GetSecretValue",
+        "kms:Decrypt"
+      ]
     },
-    "RecordId" : {
-      "type" : "string",
-      "description" : "The unique identifier of the registry record.",
-      "minLength" : 12,
-      "maxLength" : 12,
-      "pattern" : "^[a-zA-Z0-9]{12}$"
+    "delete": {
+      "permissions": [
+        "agent-registry:DeleteRegistryRecord",
+        "agent-registry:GetRegistryRecord",
+        "agent-registry:ListTagsForResource",
+        "kms:Decrypt"
+      ]
     },
-    "RecordArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the registry record.",
-      "minLength" : 1,
-      "maxLength" : 2048,
-      "pattern" : "^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}/record/[a-zA-Z0-9]{12}$"
-    },
-    "RegistryArn" : {
-      "type" : "string",
-      "description" : "The Amazon Resource Name (ARN) of the registry containing the record.",
-      "minLength" : 46,
-      "maxLength" : 2048,
-      "pattern" : "^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}$"
-    },
-    "Name" : {
-      "type" : "string",
-      "description" : "The name of the registry record.",
-      "minLength" : 1,
-      "maxLength" : 255,
-      "pattern" : "^[a-zA-Z0-9][a-zA-Z0-9_\\-\\.\\/]*$"
-    },
-    "DisplayName" : {
-      "type" : "string",
-      "description" : "The human-readable display name of the registry record.",
-      "minLength" : 1,
-      "maxLength" : 255
-    },
-    "Description" : {
-      "type" : "string",
-      "description" : "The description of the registry record.",
-      "minLength" : 1,
-      "maxLength" : 4096
-    },
-    "RecordType" : {
-      "$ref" : "#/definitions/RecordType"
-    },
-    "Descriptors" : {
-      "$ref" : "#/definitions/Descriptors"
-    },
-    "RecordVersion" : {
-      "type" : "string",
-      "description" : "The version of the registry record.",
-      "minLength" : 1,
-      "maxLength" : 255,
-      "pattern" : "^[a-zA-Z0-9.-]+$"
-    },
-    "Status" : {
-      "$ref" : "#/definitions/RegistryRecordStatus"
-    },
-    "CreatedAt" : {
-      "type" : "string",
-      "description" : "The timestamp when the registry record was created.",
-      "format" : "date-time"
-    },
-    "UpdatedAt" : {
-      "type" : "string",
-      "description" : "The timestamp when the registry record was last updated.",
-      "format" : "date-time"
-    },
-    "Tags" : {
-      "type" : "array",
-      "description" : "Tags to assign to the registry record.",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      },
-      "maxItems" : 50,
-      "insertionOrder" : false
-    },
-    "CreatedBy" : {
-      "type" : "string",
-      "description" : "The identifier of the AWS account that created the registry record.",
-      "minLength" : 12,
-      "maxLength" : 12,
-      "pattern" : "^[0-9]{12}$"
-    },
-    "CustomMetadata" : {
-      "type" : "object",
-      "description" : "The custom metadata to attach to the registry record. Each key must match a property defined in the registry's custom metadata schema. Values can be strings (maximum 128 characters) or native JSON booleans (true or false)."
-    }
-  },
-  "required" : [ "Name", "RecordType", "Descriptors" ],
-  "readOnlyProperties" : [ "/properties/RecordId", "/properties/RecordArn", "/properties/RegistryArn", "/properties/Status", "/properties/CreatedAt", "/properties/UpdatedAt", "/properties/CreatedBy" ],
-  "createOnlyProperties" : [ "/properties/RegistryId", "/properties/RecordType" ],
-  "primaryIdentifier" : [ "/properties/RecordArn" ],
-  "additionalIdentifiers" : [ [ "/properties/RegistryArn", "/properties/RecordId" ] ],
-  "writeOnlyProperties" : [ "/properties/RegistryId" ],
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "agent-registry:TagResource", "agent-registry:UntagResource", "agent-registry:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "agent-registry:CreateRegistryRecord", "agent-registry:GetRegistryRecord", "agent-registry:TagResource", "agent-registry:ListTagsForResource", "iam:PassRole", "bedrock-agentcore:GetWorkloadAccessToken", "bedrock-agentcore:GetResourceOauth2Token", "secretsmanager:GetSecretValue", "kms:Decrypt" ]
-    },
-    "read" : {
-      "permissions" : [ "agent-registry:GetRegistryRecord", "agent-registry:ListTagsForResource", "kms:Decrypt" ]
-    },
-    "update" : {
-      "permissions" : [ "agent-registry:UpdateRegistryRecord", "agent-registry:GetRegistryRecord", "agent-registry:TagResource", "agent-registry:UntagResource", "agent-registry:ListTagsForResource", "iam:PassRole", "bedrock-agentcore:GetWorkloadAccessToken", "bedrock-agentcore:GetResourceOauth2Token", "secretsmanager:GetSecretValue", "kms:Decrypt" ]
-    },
-    "delete" : {
-      "permissions" : [ "agent-registry:DeleteRegistryRecord", "agent-registry:GetRegistryRecord", "agent-registry:ListTagsForResource", "kms:Decrypt" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "RegistryId" : {
-            "type" : "string",
-            "minLength" : 1,
-            "maxLength" : 2048,
-            "pattern" : "^(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/)?[a-zA-Z0-9]{12,16}$"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "RegistryId": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "pattern": "^(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/)?[a-zA-Z0-9]{12,16}$",
+            "type": "string"
           }
         },
-        "required" : [ "RegistryId" ]
+        "required": [
+          "RegistryId"
+        ]
       },
-      "permissions" : [ "agent-registry:ListRegistryRecords" ]
+      "permissions": [
+        "agent-registry:ListRegistryRecords"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agent-registry:GetRegistryRecord",
+        "agent-registry:ListTagsForResource",
+        "kms:Decrypt"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "agent-registry:UpdateRegistryRecord",
+        "agent-registry:GetRegistryRecord",
+        "agent-registry:TagResource",
+        "agent-registry:UntagResource",
+        "agent-registry:ListTagsForResource",
+        "iam:PassRole",
+        "bedrock-agentcore:GetWorkloadAccessToken",
+        "bedrock-agentcore:GetResourceOauth2Token",
+        "secretsmanager:GetSecretValue",
+        "kms:Decrypt"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/RecordArn"
+  ],
+  "properties": {
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "CreatedBy": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "^[0-9]{12}$",
+      "type": "string"
+    },
+    "CustomMetadata": {
+      "type": "object"
+    },
+    "Description": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Descriptors": {
+      "$ref": "#/definitions/Descriptors"
+    },
+    "DisplayName": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_\\-\\.\\/]*$",
+      "type": "string"
+    },
+    "RecordArn": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}/record/[a-zA-Z0-9]{12}$",
+      "type": "string"
+    },
+    "RecordId": {
+      "maxLength": 12,
+      "minLength": 12,
+      "pattern": "^[a-zA-Z0-9]{12}$",
+      "type": "string"
+    },
+    "RecordType": {
+      "$ref": "#/definitions/RecordType"
+    },
+    "RecordVersion": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9.-]+$",
+      "type": "string"
+    },
+    "RegistryArn": {
+      "maxLength": 2048,
+      "minLength": 46,
+      "pattern": "^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}$",
+      "type": "string"
+    },
+    "RegistryId": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "^(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/)?[a-zA-Z0-9]{12,16}$",
+      "type": "string"
+    },
+    "Status": {
+      "$ref": "#/definitions/RegistryRecordStatus"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array"
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/RecordId",
+    "/properties/RecordArn",
+    "/properties/RegistryArn",
+    "/properties/Status",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt",
+    "/properties/CreatedBy"
+  ],
+  "required": [
+    "Name",
+    "RecordType",
+    "Descriptors"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "agent-registry:TagResource",
+      "agent-registry:UntagResource",
+      "agent-registry:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::AgentRegistry::RegistryRecord",
+  "writeOnlyProperties": [
+    "/properties/RegistryId"
+  ]
 }

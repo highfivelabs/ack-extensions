@@ -49,13 +49,10 @@ spec:
           spec:
             properties:
               versionDescription:
-                description: The description for the view version.
                 maxLength: 4096
                 minLength: 1
                 type: string
               viewArn:
-                description: The Amazon Resource Name (ARN) of the view for which
-                  a version is being created.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -64,7 +61,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               viewContentSha256:
-                description: The view content hash to be checked.
                 maxLength: 64
                 minLength: 1
                 type: string
@@ -150,10 +146,8 @@ spec:
                   type: object
                 type: array
               version:
-                description: The version of the view.
                 type: integer
               viewVersionArn:
-                description: The Amazon Resource Name (ARN) of the created view version.
                 type: string
             type: object
         required:

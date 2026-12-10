@@ -49,15 +49,10 @@ spec:
           spec:
             properties:
               destinationConfiguration:
-                description: Destination configuration for IVS Chat logging.
                 properties:
                   cloudWatchLogs:
-                    description: CloudWatch destination configuration for IVS Chat
-                      logging.
                     properties:
                       logGroupName:
-                        description: Name of the Amazon CloudWatch Logs log group
-                          where chat activity will be logged.
                         maxLength: 512
                         minLength: 1
                         type: string
@@ -65,12 +60,8 @@ spec:
                     - logGroupName
                     type: object
                   firehose:
-                    description: Kinesis Firehose destination configuration for IVS
-                      Chat logging.
                     properties:
                       deliveryStreamName:
-                        description: Name of the Amazon Kinesis Firehose delivery
-                          stream where chat activity will be logged.
                         maxLength: 64
                         minLength: 1
                         type: string
@@ -78,11 +69,8 @@ spec:
                     - deliveryStreamName
                     type: object
                   s3:
-                    description: S3 destination configuration for IVS Chat logging.
                     properties:
                       bucketName:
-                        description: Name of the Amazon S3 bucket where chat activity
-                          will be logged.
                         maxLength: 63
                         minLength: 3
                         type: string
@@ -91,31 +79,17 @@ spec:
                     type: object
                 type: object
               name:
-                description: The name of the logging configuration. The value does
-                  not need to be unique.
                 maxLength: 128
                 minLength: 0
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -144,8 +118,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: LoggingConfiguration ARN is automatically generated on
-                  creation and assigned as the unique identifier.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -199,11 +171,8 @@ spec:
                   type: object
                 type: array
               id:
-                description: The system-generated ID of the logging configuration.
                 type: string
               state:
-                description: The state of the logging configuration. When the state
-                  is ACTIVE, the configuration is ready to log chat content.
                 type: string
             type: object
         required:

@@ -1,63 +1,82 @@
 {
-  "typeName" : "AWS::ApiGateway::BasePathMappingV2",
-  "description" : "Resource Type definition for AWS::ApiGateway::BasePathMappingV2",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-apigateway",
-  "additionalProperties" : false,
-  "properties" : {
-    "BasePath" : {
-      "type" : "string",
-      "description" : "The base path name that callers of the API must provide in the URL after the domain name."
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/DomainNameArn",
+    "/properties/BasePath"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "apigateway:POST",
+        "apigateway:GET"
+      ]
     },
-    "DomainNameArn" : {
-      "type" : "string",
-      "description" : "The Arn of an AWS::ApiGateway::DomainNameV2 resource."
+    "delete": {
+      "permissions": [
+        "apigateway:DELETE"
+      ]
     },
-    "RestApiId" : {
-      "type" : "string",
-      "description" : "The ID of the API."
-    },
-    "Stage" : {
-      "type" : "string",
-      "description" : "The name of the API's stage."
-    },
-    "BasePathMappingArn" : {
-      "type" : "string",
-      "description" : "Amazon Resource Name (ARN) of the resource."
-    }
-  },
-  "required" : [ "DomainNameArn", "RestApiId" ],
-  "createOnlyProperties" : [ "/properties/DomainNameArn", "/properties/BasePath" ],
-  "readOnlyProperties" : [ "/properties/BasePathMappingArn" ],
-  "primaryIdentifier" : [ "/properties/BasePathMappingArn" ],
-  "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "apigateway:POST", "apigateway:GET" ]
-    },
-    "read" : {
-      "permissions" : [ "apigateway:GET" ]
-    },
-    "update" : {
-      "permissions" : [ "apigateway:GET", "apigateway:DELETE", "apigateway:PATCH" ]
-    },
-    "delete" : {
-      "permissions" : [ "apigateway:DELETE" ]
-    },
-    "list" : {
-      "handlerSchema" : {
-        "properties" : {
-          "DomainNameArn" : {
-            "$ref" : "resource-schema.json#/properties/DomainNameArn"
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "DomainNameArn": {
+            "$ref": "resource-schema.json#/properties/DomainNameArn"
           }
         },
-        "required" : [ "DomainNameArn" ]
+        "required": [
+          "DomainNameArn"
+        ]
       },
-      "permissions" : [ "apigateway:GET" ]
+      "permissions": [
+        "apigateway:GET"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "apigateway:GET"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "apigateway:GET",
+        "apigateway:DELETE",
+        "apigateway:PATCH"
+      ]
     }
-  }
+  },
+  "primaryIdentifier": [
+    "/properties/BasePathMappingArn"
+  ],
+  "properties": {
+    "BasePath": {
+      "type": "string"
+    },
+    "BasePathMappingArn": {
+      "type": "string"
+    },
+    "DomainNameArn": {
+      "type": "string"
+    },
+    "RestApiId": {
+      "type": "string"
+    },
+    "Stage": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/BasePathMappingArn"
+  ],
+  "required": [
+    "DomainNameArn",
+    "RestApiId"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-apigateway",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "tagOnCreate": false,
+    "tagUpdatable": false,
+    "taggable": false
+  },
+  "typeName": "AWS::ApiGateway::BasePathMappingV2"
 }

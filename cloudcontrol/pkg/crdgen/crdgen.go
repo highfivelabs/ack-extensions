@@ -228,14 +228,6 @@ func (g *gen) lossy(ptr, why string) apiextv1.JSONSchemaProps {
 	return preserve()
 }
 
-func describe(d string) string {
-	d = strings.TrimSpace(d)
-	if len(d) > 1000 {
-		d = d[:1000] + "..."
-	}
-	return d
-}
-
 // object builds an object node with declared properties; top is the spec.
 func (g *gen) object(p *cfn.Prop, ptr string, stack map[string]bool, top bool) (apiextv1.JSONSchemaProps, error) {
 	props := g.s.ObjectProperties(p)
@@ -277,9 +269,6 @@ func (g *gen) object(p *cfn.Prop, ptr string, stack map[string]bool, top bool) (
 
 func secretRef(p *cfn.Prop) apiextv1.JSONSchemaProps {
 	d := "A reference to a key of a Kubernetes Secret holding this write-only value."
-	if p != nil && p.Description != "" {
-		d = describe(p.Description) + " " + d
-	}
 	return apiextv1.JSONSchemaProps{
 		Description: d,
 		Type:        "object",
@@ -315,7 +304,7 @@ func (g *gen) node(p *cfn.Prop, ptr string, stack map[string]bool, inStatus bool
 		ts := append([]string(nil), rp.Type...)
 		sort.Strings(ts)
 		if strings.Join(ts, ",") == "integer,string" {
-			return apiextv1.JSONSchemaProps{Description: describe(rp.Description), XIntOrString: true}
+			return apiextv1.JSONSchemaProps{XIntOrString: true}
 		}
 		return g.lossy(ptr, "several types "+strings.Join(rp.Type, "|"))
 	}
@@ -331,7 +320,7 @@ func (g *gen) node(p *cfn.Prop, ptr string, stack map[string]bool, inStatus bool
 			return g.lossy(ptr, "no type")
 		}
 	}
-	out := apiextv1.JSONSchemaProps{Description: describe(rp.Description)}
+	out := apiextv1.JSONSchemaProps{}
 	switch t {
 	case "string":
 		out.Type = "string"

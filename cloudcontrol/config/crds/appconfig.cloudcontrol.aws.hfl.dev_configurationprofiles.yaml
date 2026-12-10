@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               applicationId:
-                description: The application ID.
                 type: string
                 x-kubernetes-validations:
                 - message: 'applicationId is create-only (CloudFormation createOnlyProperties):
@@ -76,29 +75,18 @@ spec:
                     cannot change after the resource is made'
                   rule: self == oldSelf
               deletionProtectionCheck:
-                description: On resource deletion this controls whether the Deletion
-                  Protection check should be applied, bypassed, or (the default) whether
-                  the behavior should be controlled by the account-level Deletion
-                  Protection setting. See https://docs.aws.amazon.com/appconfig/latest/userguide/deletion-protection.html
                 enum:
                 - ACCOUNT_DEFAULT
                 - APPLY
                 - BYPASS
                 type: string
               description:
-                description: A description of the configuration profile.
                 maxLength: 1024
                 minLength: 0
                 type: string
               kmsKeyIdentifier:
-                description: The AWS Key Management Service key identifier (key ID,
-                  key alias, or key ARN) provided when the resource was created or
-                  updated.
                 type: string
               locationUri:
-                description: A URI to locate the configuration. You can specify the
-                  AWS AppConfig hosted configuration store, Systems Manager (SSM)
-                  document, an SSM Parameter Store parameter, or an Amazon S3 object.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -107,13 +95,10 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: A name for the configuration profile.
                 maxLength: 128
                 minLength: 1
                 type: string
               retrievalRoleArn:
-                description: The ARN of an IAM role with permission to access the
-                  configuration at the specified LocationUri.
                 maxLength: 2048
                 minLength: 20
                 type: string
@@ -134,47 +119,28 @@ spec:
                     type: object
                 type: object
               tags:
-                description: Metadata to assign to the configuration profile. Tags
-                  help organize and categorize your AWS AppConfig resources. Each
-                  tag consists of a key and an optional value, both of which you define.
                 items:
-                  description: Metadata to assign to the configuration profile. Tags
-                    help organize and categorize your AWS AppConfig resources. Each
-                    tag consists of a key and an optional value, both of which you
-                    define.
                   properties:
                     key:
-                      description: The key-value string map. The tag key can be up
-                        to 128 characters and must not start with aws:.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value can be up to 256 characters.
                       maxLength: 256
                       minLength: 0
                       type: string
                   type: object
                 type: array
               type:
-                description: 'The type of configurations contained in the profile.
-                  When calling this API, enter one of the following values for Type:
-                  AWS.AppConfig.FeatureFlags, AWS.Freeform'
                 type: string
               validators:
-                description: A list of methods for validating the configuration.
                 items:
-                  description: A list of methods for validating the configuration.
                   properties:
                     content:
-                      description: Either the JSON Schema content or the Amazon Resource
-                        Name (ARN) of an Lambda function.
                       maxLength: 32768
                       minLength: 0
                       type: string
                     type:
-                      description: AWS AppConfig supports validators of type JSON_SCHEMA
-                        and LAMBDA.
                       type: string
                   type: object
                 maxItems: 2
@@ -267,15 +233,8 @@ spec:
                   type: object
                 type: array
               configurationProfileId:
-                description: The configuration profile ID
                 type: string
               kmsKeyArn:
-                description: The Amazon Resource Name of the AWS Key Management Service
-                  key to encrypt new configuration data versions in the AWS AppConfig
-                  hosted configuration store. This attribute is only used for hosted
-                  configuration types. To encrypt data managed in other configuration
-                  stores, see the documentation for how to specify an AWS KMS key
-                  for that particular service.
                 type: string
             type: object
         required:

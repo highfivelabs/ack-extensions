@@ -20,90 +20,52 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-// VpnConnectionSpec defines the desired state of VpnConnection.
-//
-// Describes a VPN connection.
 type VPNConnectionSpec struct {
 
-	// The ID of the customer gateway.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
-	CustomerGatewayID  *string                                  `json:"customerGatewayID,omitempty"`
-	CustomerGatewayRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"customerGatewayRef,omitempty"`
-	// The options for the VPN connection.
-	Options *VPNConnectionOptionsSpecification `json:"options,omitempty"`
-	// Specifies the storage mode for the pre-shared key (PSK). Valid values are
-	// Standard" (stored in the Site-to-Site VPN service) or SecretsManager (stored
-	// in Amazon Web Services Secrets Manager).
-	PreSharedKeyStorage *string   `json:"preSharedKeyStorage,omitempty"`
-	StaticRoutes        []*string `json:"staticRoutes,omitempty"`
-	// The tags. The value parameter is required, but if you don't want the tag
-	// to have a value, specify the parameter with no value, and we set the value
-	// to an empty string.
-	Tags []*Tag `json:"tags,omitempty"`
-	// The ID of the transit gateway. If you specify a transit gateway, you cannot
-	// specify a virtual private gateway.
+	CustomerGatewayID   *string                                  `json:"customerGatewayID,omitempty"`
+	CustomerGatewayRef  *ackv1alpha1.AWSResourceReferenceWrapper `json:"customerGatewayRef,omitempty"`
+	Options             *VPNConnectionOptionsSpecification       `json:"options,omitempty"`
+	PreSharedKeyStorage *string                                  `json:"preSharedKeyStorage,omitempty"`
+	StaticRoutes        []*string                                `json:"staticRoutes,omitempty"`
+	Tags                []*Tag                                   `json:"tags,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	TransitGatewayID  *string                                  `json:"transitGatewayID,omitempty"`
 	TransitGatewayRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"transitGatewayRef,omitempty"`
-	// The type of VPN connection (ipsec.1).
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	// +kubebuilder:validation:Required
-	Type *string `json:"type_"`
-	// The ID of the VPN concentrator to associate with the VPN connection.
+	Type              *string `json:"type_"`
 	VPNConcentratorID *string `json:"vpnConcentratorID,omitempty"`
-	// The ID of the virtual private gateway. If you specify a virtual private gateway,
-	// you cannot specify a transit gateway.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	VPNGatewayID  *string                                  `json:"vpnGatewayID,omitempty"`
 	VPNGatewayRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"vpnGatewayRef,omitempty"`
 }
 
-// VPNConnectionStatus defines the observed state of VPNConnection
 type VPNConnectionStatus struct {
-	// All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-	// that is used to contain resource sync state, account ownership,
-	// constructed ARN for the resource
 	// +kubebuilder:validation:Optional
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
-	// All CRs managed by ACK have a common `Status.Conditions` member that
-	// contains a collection of `ackv1alpha1.Condition` objects that describe
-	// the various terminal states of the CR and its backend AWS service API
-	// resource
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
-	// The category of the VPN connection. A value of VPN indicates an Amazon Web
-	// Services VPN connection. A value of VPN-Classic indicates an Amazon Web Services
-	// Classic VPN connection.
 	// +kubebuilder:validation:Optional
 	Category *string `json:"category,omitempty"`
-	// The ARN of the core network.
 	// +kubebuilder:validation:Optional
 	CoreNetworkARN *string `json:"coreNetworkARN,omitempty"`
-	// The ARN of the core network attachment.
 	// +kubebuilder:validation:Optional
 	CoreNetworkAttachmentARN *string `json:"coreNetworkAttachmentARN,omitempty"`
-	// The current state of the gateway association.
 	// +kubebuilder:validation:Optional
 	GatewayAssociationState *string `json:"gatewayAssociationState,omitempty"`
-	// The Amazon Resource Name (ARN) of the Secrets Manager secret storing the
-	// pre-shared key(s) for the VPN connection.
 	// +kubebuilder:validation:Optional
 	PreSharedKeyARN *string `json:"preSharedKeyARN,omitempty"`
-	// The static routes associated with the VPN connection.
 	// +kubebuilder:validation:Optional
 	Routes []*VPNStaticRoute `json:"routes,omitempty"`
-	// The current state of the VPN connection.
 	// +kubebuilder:validation:Optional
 	State *string `json:"state,omitempty"`
-	// Information about the VPN tunnel.
 	// +kubebuilder:validation:Optional
 	VGWTelemetry []*VGWTelemetry `json:"vgwTelemetry,omitempty"`
-	// The ID of the VPN connection.
 	// +kubebuilder:validation:Optional
 	VPNConnectionID *string `json:"vpnConnectionID,omitempty"`
 }
 
-// VPNConnection is the Schema for the VPNConnections API
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:printcolumn:name="ID",type=string,priority=0,JSONPath=`.status.vpnConnectionID`
@@ -114,7 +76,6 @@ type VPNConnection struct {
 	Status            VPNConnectionStatus `json:"status,omitempty"`
 }
 
-// VPNConnectionList contains a list of VPNConnection
 // +kubebuilder:object:root=true
 type VPNConnectionList struct {
 	metav1.TypeMeta `json:",inline"`

@@ -52,13 +52,10 @@ spec:
                   type: string
                 type: array
               description:
-                description: A resource's optional description.
                 maxLength: 1024
                 minLength: 0
                 type: string
               discoveryEntryPointArn:
-                description: A top-level supported AWS resource ARN to discovery a
-                  signal map from.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -67,19 +64,14 @@ spec:
                   type: string
                 type: array
               forceRediscovery:
-                description: If true, will force a rediscovery of a signal map if
-                  an unchanged discoveryEntryPointArn is provided.
                 type: boolean
               name:
-                description: A resource's name. Names must be unique within the scope
-                  of a resource type in a specific region.
                 maxLength: 255
                 minLength: 1
                 type: string
               tags:
                 additionalProperties:
                   type: string
-                description: Represents the tags associated with a resource.
                 type: object
                 x-kubernetes-validations:
                 - message: 'tags is create-only (CloudFormation createOnlyProperties):
@@ -110,7 +102,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: A signal map's ARN (Amazon Resource Name)
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -170,8 +161,6 @@ spec:
               createdAt:
                 type: string
               errorMessage:
-                description: Error message associated with a failed creation or failed
-                  update attempt of a signal map.
                 type: string
               eventBridgeRuleTemplateGroupIds:
                 items:
@@ -179,119 +168,81 @@ spec:
                 type: array
               failedMediaResourceMap:
                 additionalProperties:
-                  description: An AWS resource used in media workflows.
                   properties:
                     destinations:
                       items:
-                        description: A direct source or destination neighbor to an
-                          AWS media resource.
                         properties:
                           arn:
-                            description: The ARN of a resource used in AWS media workflows.
                             type: string
                           name:
-                            description: The logical name of an AWS media resource.
                             type: string
                         type: object
                       type: array
                     name:
-                      description: The logical name of an AWS media resource.
                       type: string
                     sources:
                       items:
-                        description: A direct source or destination neighbor to an
-                          AWS media resource.
                         properties:
                           arn:
-                            description: The ARN of a resource used in AWS media workflows.
                             type: string
                           name:
-                            description: The logical name of an AWS media resource.
                             type: string
                         type: object
                       type: array
                   type: object
-                description: A map representing an incomplete AWS media workflow as
-                  a graph.
                 type: object
               id:
-                description: A signal map's id.
                 type: string
               identifier:
                 type: string
               lastDiscoveredAt:
                 type: string
               lastSuccessfulMonitorDeployment:
-                description: Represents the latest successful monitor deployment of
-                  a signal map.
                 properties:
                   detailsUri:
-                    description: URI associated with a signal map's monitor deployment.
                     type: string
                   status:
-                    description: A signal map's monitor deployment status.
                     type: string
                 type: object
               mediaResourceMap:
                 additionalProperties:
-                  description: An AWS resource used in media workflows.
                   properties:
                     destinations:
                       items:
-                        description: A direct source or destination neighbor to an
-                          AWS media resource.
                         properties:
                           arn:
-                            description: The ARN of a resource used in AWS media workflows.
                             type: string
                           name:
-                            description: The logical name of an AWS media resource.
                             type: string
                         type: object
                       type: array
                     name:
-                      description: The logical name of an AWS media resource.
                       type: string
                     sources:
                       items:
-                        description: A direct source or destination neighbor to an
-                          AWS media resource.
                         properties:
                           arn:
-                            description: The ARN of a resource used in AWS media workflows.
                             type: string
                           name:
-                            description: The logical name of an AWS media resource.
                             type: string
                         type: object
                       type: array
                   type: object
-                description: A map representing an AWS media workflow as a graph.
                 type: object
               modifiedAt:
                 type: string
               monitorChangesPendingDeployment:
-                description: If true, there are pending monitor changes for this signal
-                  map that can be deployed.
                 type: boolean
               monitorDeployment:
-                description: Represents the latest monitor deployment of a signal
-                  map.
                 properties:
                   detailsUri:
-                    description: URI associated with a signal map's monitor deployment.
                     type: string
                   errorMessage:
-                    description: Error message associated with a failed monitor deployment
-                      of a signal map.
                     type: string
                   status:
-                    description: A signal map's monitor deployment status.
                     type: string
                 type: object
               status:
-                description: A signal map's current status which is dependent on its
-                  lifecycle actions or associated jobs.
                 type: string
             type: object
         required:

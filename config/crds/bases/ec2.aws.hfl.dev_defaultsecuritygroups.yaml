@@ -35,8 +35,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: DefaultSecurityGroup is the Schema for the DefaultSecurityGroups
-          API.
         properties:
           apiVersion:
             description: |-
@@ -80,7 +78,6 @@ spec:
                   The outbound rules; none when empty (EC2's default allow-all egress
                   rule is revoked unless listed).
                 items:
-                  description: Describes the permissions for a security group rule.
                   properties:
                     fromPort:
                       format: int64
@@ -122,8 +119,6 @@ spec:
                       type: integer
                     userIDGroupPairs:
                       items:
-                        description: Describes a security group and Amazon Web Services
-                          account ID pair.
                         properties:
                           description:
                             type: string
@@ -174,7 +169,6 @@ spec:
               ingressRules:
                 description: The inbound rules; none when empty.
                 items:
-                  description: Describes the permissions for a security group rule.
                   properties:
                     fromPort:
                       format: int64
@@ -216,8 +210,6 @@ spec:
                       type: integer
                     userIDGroupPairs:
                       items:
-                        description: Describes a security group and Amazon Web Services
-                          account ID pair.
                         properties:
                           description:
                             type: string
@@ -268,7 +260,6 @@ spec:
               tags:
                 description: The group's tags.
                 items:
-                  description: Describes a tag.
                   properties:
                     key:
                       type: string
@@ -277,8 +268,6 @@ spec:
                   type: object
                 type: array
               vpcID:
-                description: The ID of the VPC whose default security group this is.
-                  Immutable.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set

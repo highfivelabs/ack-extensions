@@ -26,28 +26,21 @@ import (
 // +kubebuilder:validation:XValidation:rule="!(has(self.dbInstanceIdentifier) || has(self.dbInstanceRef)) || has(self.featureName)",message="featureName is required for a DB instance"
 // +kubebuilder:validation:XValidation:rule="has(self.featureName) == has(oldSelf.featureName)",message="featureName is immutable once set"
 type DBRoleAssociationSpec struct {
-	// The identifier of an Aurora DB cluster. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	DBClusterIdentifier *string `json:"dbClusterIdentifier,omitempty"`
 	// An ACK rds.services.k8s.aws DBCluster whose spec.dbClusterIdentifier
 	// is the cluster.
 	DBClusterRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"dbClusterRef,omitempty"`
-	// The identifier of an RDS DB instance. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	DBInstanceIdentifier *string `json:"dbInstanceIdentifier,omitempty"`
 	// An ACK rds.services.k8s.aws DBInstance whose
 	// spec.dbInstanceIdentifier is the instance.
 	DBInstanceRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"dbInstanceRef,omitempty"`
-	// The ARN of the IAM role. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	RoleARN *string `json:"roleARN,omitempty"`
 	// An ACK iam.services.k8s.aws Role whose status.ackResourceMetadata.arn
 	// is the role.
 	RoleRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"roleRef,omitempty"`
-	// The feature the role is for, as RDS names it for the engine
-	// (DescribeDBEngineVersions, SupportedFeatureNames): for example
-	// s3Import, s3Export, Lambda, S3_INTEGRATION. Required for a DB
-	// instance. Immutable.
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	FeatureName *string `json:"featureName,omitempty"`
 }
@@ -64,7 +57,6 @@ type DBRoleAssociationStatus struct {
 	Status *string `json:"status,omitempty"`
 }
 
-// DBRoleAssociation is the Schema for the DBRoleAssociations API.
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:resource:categories=aws;hfl,shortName=hfldbroleassociation

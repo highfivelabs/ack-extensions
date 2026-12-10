@@ -49,33 +49,27 @@ spec:
           spec:
             properties:
               author:
-                description: The name of the author publishing the app.
                 maxLength: 127
                 minLength: 1
                 type: string
               description:
-                description: The description of the application.
                 maxLength: 256
                 minLength: 1
                 type: string
               homePageUrl:
-                description: A URL with more information about the application.
                 type: string
               labels:
-                description: Labels to improve discovery of apps in search results.
                 items:
                   type: string
                 maxItems: 10
                 type: array
               licenseBody:
-                description: A local text file that contains the license of the app.
                 type: string
                 x-kubernetes-validations:
                 - message: 'licenseBody is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the application.
                 maxLength: 140
                 minLength: 1
                 type: string
@@ -84,34 +78,26 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               readmeBody:
-                description: A text readme file in Markdown language that contains
-                  a more detailed description of the application.
                 type: string
               semanticVersion:
-                description: The semantic version of the application.
                 type: string
                 x-kubernetes-validations:
                 - message: 'semanticVersion is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceCodeUrl:
-                description: A link to a public repository for the source code of
-                  your application.
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourceCodeUrl is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               spdxLicenseId:
-                description: A valid identifier from https://spdx.org/licenses/.
                 type: string
                 x-kubernetes-validations:
                 - message: 'spdxLicenseId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               templateBody:
-                description: The local raw packaged AWS SAM template file of your
-                  application.
                 type: string
                 x-kubernetes-validations:
                 - message: 'templateBody is create-only (CloudFormation createOnlyProperties):
@@ -158,7 +144,6 @@ spec:
                 - region
                 type: object
               applicationId:
-                description: The Amazon Resource Name (ARN) of the application.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -212,10 +197,8 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The date and time this resource was created.
                 type: string
               isVerifiedAuthor:
-                description: Whether the author of this application has been verified.
                 type: boolean
             type: object
         required:

@@ -49,32 +49,21 @@ spec:
           spec:
             properties:
               additionalMetricsToRetainV2:
-                description: A list of metrics whose data is retained (stored). By
-                  default, data is retained for any metric used in the profile's behaviors,
-                  but it is also retained for any metric specified here.
                 items:
-                  description: The metric you want to retain. Dimensions are optional.
                   properties:
                     exportMetric:
-                      description: Flag to enable/disable metrics export for metric
-                        to be retained.
                       type: boolean
                     metric:
-                      description: What is measured by the behavior.
                       maxLength: 128
                       minLength: 1
                       type: string
                     metricDimension:
-                      description: The dimension of a metric.
                       properties:
                         dimensionName:
-                          description: A unique identifier for the dimension.
                           maxLength: 128
                           minLength: 1
                           type: string
                         operator:
-                          description: Defines how the dimensionValues of a dimension
-                            are interpreted.
                           enum:
                           - IN
                           - NOT_IN
@@ -88,17 +77,11 @@ spec:
                 type: array
               alertTargets:
                 additionalProperties:
-                  description: A structure containing the alert target ARN and the
-                    role ARN.
                   properties:
                     alertTargetArn:
-                      description: The ARN of the notification target to which alerts
-                        are sent.
                       maxLength: 2048
                       type: string
                     roleArn:
-                      description: The ARN of the role that grants permission to send
-                        alerts to the notification target.
                       maxLength: 2048
                       minLength: 20
                       type: string
@@ -106,21 +89,13 @@ spec:
                   - alertTargetArn
                   - roleArn
                   type: object
-                description: Specifies the destinations to which alerts are sent.
                 type: object
               behaviors:
-                description: Specifies the behaviors that, when violated by a device
-                  (thing), cause an alert.
                 items:
-                  description: A security profile behavior.
                   properties:
                     criteria:
-                      description: The criteria by which the behavior is determined
-                        to be normal.
                       properties:
                         comparisonOperator:
-                          description: The operator that relates the thing measured
-                            (metric) to the criteria (containing a value or statisticalThreshold).
                           enum:
                           - less-than
                           - less-than-equals
@@ -134,31 +109,18 @@ spec:
                           - not-in-set
                           type: string
                         consecutiveDatapointsToAlarm:
-                          description: If a device is in violation of the behavior
-                            for the specified number of consecutive datapoints, an
-                            alarm occurs. If not specified, the default is 1.
                           maximum: 10
                           minimum: 1
                           type: integer
                         consecutiveDatapointsToClear:
-                          description: If an alarm has occurred and the offending
-                            device is no longer in violation of the behavior for the
-                            specified number of consecutive datapoints, the alarm
-                            is cleared. If not specified, the default is 1.
                           maximum: 10
                           minimum: 1
                           type: integer
                         durationSeconds:
-                          description: Use this to specify the time duration over
-                            which the behavior is evaluated.
                           type: integer
                         mlDetectionConfig:
-                          description: The configuration of an ML Detect Security
-                            Profile.
                           properties:
                             confidenceLevel:
-                              description: The sensitivity of anomalous behavior evaluation.
-                                Can be Low, Medium, or High.
                               enum:
                               - LOW
                               - MEDIUM
@@ -166,13 +128,8 @@ spec:
                               type: string
                           type: object
                         statisticalThreshold:
-                          description: A statistical ranking (percentile) which indicates
-                            a threshold value by which a behavior is determined to
-                            be in compliance or in violation of the behavior.
                           properties:
                             statistic:
-                              description: The percentile which resolves to a threshold
-                                value by which compliance with a behavior is determined
                               enum:
                               - Average
                               - p0
@@ -189,64 +146,44 @@ spec:
                               type: string
                           type: object
                         value:
-                          description: The value to be compared with the metric.
                           properties:
                             cidrs:
-                              description: If the ComparisonOperator calls for a set
-                                of CIDRs, use this to specify that set to be compared
-                                with the metric.
                               items:
                                 type: string
                               type: array
                             count:
-                              description: If the ComparisonOperator calls for a numeric
-                                value, use this to specify that (integer) numeric
-                                value to be compared with the metric.
                               type: string
                             number:
-                              description: The numeral value of a metric.
                               type: number
                             numbers:
-                              description: The numeral values of a metric.
                               items:
                                 type: number
                               type: array
                             ports:
-                              description: If the ComparisonOperator calls for a set
-                                of ports, use this to specify that set to be compared
-                                with the metric.
                               items:
                                 maximum: 65535
                                 minimum: 0
                                 type: integer
                               type: array
                             strings:
-                              description: The string values of a metric.
                               items:
                                 type: string
                               type: array
                           type: object
                       type: object
                     exportMetric:
-                      description: Flag to enable/disable metrics export for metric
-                        to be retained.
                       type: boolean
                     metric:
-                      description: What is measured by the behavior.
                       maxLength: 128
                       minLength: 1
                       type: string
                     metricDimension:
-                      description: The dimension of a metric.
                       properties:
                         dimensionName:
-                          description: A unique identifier for the dimension.
                           maxLength: 128
                           minLength: 1
                           type: string
                         operator:
-                          description: Defines how the dimensionValues of a dimension
-                            are interpreted.
                           enum:
                           - IN
                           - NOT_IN
@@ -255,31 +192,22 @@ spec:
                       - dimensionName
                       type: object
                     name:
-                      description: The name for the behavior.
                       maxLength: 128
                       minLength: 1
                       type: string
                     suppressAlerts:
-                      description: Manage Detect alarm SNS notifications by setting
-                        behavior notification to on or suppressed. Detect will continue
-                        to performing device behavior evaluations. However, suppressed
-                        alarms wouldn't be forwarded for SNS notification.
                       type: boolean
                   required:
                   - name
                   type: object
                 type: array
               metricsExportConfig:
-                description: A structure containing the mqtt topic for metrics export.
                 properties:
                   mqttTopic:
-                    description: The topic for metrics export.
                     maxLength: 512
                     minLength: 1
                     type: string
                   roleArn:
-                    description: The ARN of the role that grants permission to publish
-                      to mqtt topic.
                     maxLength: 2048
                     minLength: 20
                     type: string
@@ -288,11 +216,9 @@ spec:
                 - roleArn
                 type: object
               securityProfileDescription:
-                description: A description of the security profile.
                 maxLength: 1000
                 type: string
               securityProfileName:
-                description: A unique identifier for the security profile.
                 maxLength: 128
                 minLength: 1
                 type: string
@@ -301,17 +227,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Metadata that can be used to manage the security profile.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The tag's key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag's value.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -322,11 +244,7 @@ spec:
                 maxItems: 50
                 type: array
               targetArns:
-                description: A set of target ARNs that the security profile is attached
-                  to.
                 items:
-                  description: The ARN of the target to which the security profile
-                    is attached.
                   maxLength: 2048
                   type: string
                 type: array
@@ -403,8 +321,6 @@ spec:
                   type: object
                 type: array
               securityProfileArn:
-                description: The ARN (Amazon resource name) of the created security
-                  profile.
                 type: string
             type: object
         required:

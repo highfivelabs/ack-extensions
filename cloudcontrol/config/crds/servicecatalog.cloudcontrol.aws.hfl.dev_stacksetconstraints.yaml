@@ -49,46 +49,34 @@ spec:
           spec:
             properties:
               acceptLanguage:
-                description: The language code.
                 type: string
               accountList:
-                description: One or more AWS accounts that will have access to the
-                  provisioned product.
                 items:
                   type: string
                 type: array
               adminRole:
-                description: AdminRole ARN.
                 type: string
               description:
-                description: The description of the constraint.
                 type: string
               executionRole:
-                description: ExecutionRole name.
                 type: string
               portfolioId:
-                description: The portfolio identifier.
                 type: string
                 x-kubernetes-validations:
                 - message: 'portfolioId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               productId:
-                description: The product identifier.
                 type: string
                 x-kubernetes-validations:
                 - message: 'productId is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               regionList:
-                description: One or more AWS Regions where the provisioned product
-                  will be available.
                 items:
                   type: string
                 type: array
               stackInstanceControl:
-                description: Permission to create, update, and delete stack instances.
-                  Choose from ALLOWED and NOT_ALLOWED.
                 type: string
             required:
             - accountList
@@ -175,7 +163,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: Unique identifier for the constraint
                 type: string
             type: object
         required:

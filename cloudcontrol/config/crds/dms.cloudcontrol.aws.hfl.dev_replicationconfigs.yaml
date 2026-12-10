@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               computeConfig:
-                description: Configuration parameters for provisioning a AWS DMS Serverless
-                  replication
                 properties:
                   availabilityZone:
                     type: string
@@ -76,58 +74,38 @@ spec:
                 - maxCapacityUnits
                 type: object
               replicationConfigIdentifier:
-                description: A unique identifier of replication configuration
                 type: string
               replicationSettings:
-                description: JSON settings for Servereless replications that are provisioned
-                  using this replication configuration
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               replicationType:
-                description: The type of AWS DMS Serverless replication to provision
-                  using this replication configuration
                 enum:
                 - full-load
                 - full-load-and-cdc
                 - cdc
                 type: string
               resourceIdentifier:
-                description: A unique value or name that you get set for a given resource
-                  that can be used to construct an Amazon Resource Name (ARN) for
-                  that resource
                 type: string
                 x-kubernetes-validations:
                 - message: 'resourceIdentifier is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceEndpointArn:
-                description: The Amazon Resource Name (ARN) of the source endpoint
-                  for this AWS DMS Serverless replication configuration
                 type: string
               supplementalSettings:
-                description: JSON settings for specifying supplemental data
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               tableMappings:
-                description: JSON table mappings for AWS DMS Serverless replications
-                  that are provisioned using this replication configuration
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               tags:
-                description: <p>Contains a map of the key-value pairs for the resource
-                  tag or tags assigned to the dataset.</p>
                 items:
-                  description: |-
-                    <p>The key or keys of the key-value pairs for the resource tag or tags assigned to the
-                                resource.</p>
                   properties:
                     key:
-                      description: <p>Tag key.</p>
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: <p>Tag value.</p>
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -139,8 +117,6 @@ spec:
                 minItems: 1
                 type: array
               targetEndpointArn:
-                description: The Amazon Resource Name (ARN) of the target endpoint
-                  for this AWS DMS Serverless replication configuration
                 type: string
             required:
             - computeConfig
@@ -222,7 +198,6 @@ spec:
                   type: object
                 type: array
               replicationConfigArn:
-                description: The Amazon Resource Name (ARN) of the Replication Config
                 type: string
             type: object
         required:

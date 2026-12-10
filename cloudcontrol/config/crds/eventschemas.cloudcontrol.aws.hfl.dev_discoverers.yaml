@@ -49,14 +49,10 @@ spec:
           spec:
             properties:
               crossAccount:
-                description: Defines whether event schemas from other accounts are
-                  discovered. Default is True.
                 type: boolean
               description:
-                description: A description for the discoverer.
                 type: string
               sourceArn:
-                description: The ARN of the event bus.
                 type: string
                 x-kubernetes-validations:
                 - message: 'sourceArn is create-only (CloudFormation createOnlyProperties):
@@ -83,7 +79,6 @@ spec:
                     after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: Tags associated with the resource.
                 items:
                   properties:
                     key:
@@ -175,13 +170,10 @@ spec:
                   type: object
                 type: array
               discovererArn:
-                description: The ARN of the discoverer.
                 type: string
               discovererId:
-                description: The Id of the discoverer.
                 type: string
               state:
-                description: Defines the current state of the discoverer.
                 type: string
             type: object
         required:

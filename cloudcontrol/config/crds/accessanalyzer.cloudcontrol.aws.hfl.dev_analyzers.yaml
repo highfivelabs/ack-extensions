@@ -49,50 +49,23 @@ spec:
           spec:
             properties:
               analyzerConfiguration:
-                description: The configuration for the analyzer
                 properties:
                   internalAccessConfiguration:
-                    description: Specifies the configuration of an internal access
-                      analyzer for an AWS organization or account. This configuration
-                      determines how the analyzer evaluates internal access within
-                      your AWS environment.
                     properties:
                       internalAccessAnalysisRule:
-                        description: Contains information about analysis rules for
-                          the internal access analyzer. Analysis rules determine which
-                          entities will generate findings based on the criteria you
-                          define when you create the rule.
                         properties:
                           inclusions:
-                            description: A list of rules for the internal access analyzer
-                              containing criteria to include in analysis. Only resources
-                              that meet the rule criteria will generate findings.
                             items:
-                              description: The criteria for an analysis rule for an
-                                internal access analyzer.
                               properties:
                                 accountIds:
-                                  description: A list of AWS account IDs to apply
-                                    to the internal access analysis rule criteria.
-                                    Account IDs can only be applied to the analysis
-                                    rule criteria for organization-level analyzers
-                                    and cannot include the organization owner account.
                                   items:
                                     type: string
                                   type: array
                                 resourceArns:
-                                  description: A list of resource ARNs to apply to
-                                    the internal access analysis rule criteria. The
-                                    analyzer will only generate findings for resources
-                                    that match these ARNs.
                                   items:
                                     type: string
                                   type: array
                                 resourceTypes:
-                                  description: A list of resource types to apply to
-                                    the internal access analysis rule criteria. The
-                                    analyzer will only generate findings for resources
-                                    of these types.
                                   items:
                                     type: string
                                   type: array
@@ -101,61 +74,25 @@ spec:
                         type: object
                     type: object
                   unusedAccessConfiguration:
-                    description: The Configuration for Unused Access Analyzer
                     properties:
                       analysisRule:
-                        description: Contains information about rules for the analyzer.
                         properties:
                           exclusions:
-                            description: A list of rules for the analyzer containing
-                              criteria to exclude from analysis. Entities that meet
-                              the rule criteria will not generate findings.
                             items:
-                              description: The criteria for an analysis rule for an
-                                analyzer.
                               properties:
                                 accountIds:
-                                  description: A list of AWS account IDs to apply
-                                    to the analysis rule criteria. The accounts cannot
-                                    include the organization analyzer owner account.
-                                    Account IDs can only be applied to the analysis
-                                    rule criteria for organization-level analyzers.
                                   items:
                                     type: string
                                   type: array
                                 resourceTags:
-                                  description: |-
-                                    An array of key-value pairs to match for your resources. You can use the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
-
-                                    For the tag key, you can specify a value that is 1 to 128 characters in length and cannot be prefixed with aws:.
-
-                                    For the tag value, you can specify a value that is 0 to 256 characters in length. If the specified tag value is 0 characters, the rule is applied to all principals with the specified tag key.
                                   items:
-                                    description: An array of key-value pairs to apply
-                                      to this resource.
                                     items:
-                                      description: A key-value pair to associate with
-                                        a resource.
                                       properties:
                                         key:
-                                          description: 'The key name of the tag. You
-                                            can specify a value that is 1 to 127 Unicode
-                                            characters in length and cannot be prefixed
-                                            with aws:. You can use any of the following
-                                            characters: the set of Unicode letters,
-                                            digits, whitespace, _, ., /, =, +, and
-                                            -.'
                                           maxLength: 127
                                           minLength: 1
                                           type: string
                                         value:
-                                          description: 'The value for the tag. You
-                                            can specify a value that is 0 to 255 Unicode
-                                            characters in length and cannot be prefixed
-                                            with aws:. You can use any of the following
-                                            characters: the set of Unicode letters,
-                                            digits, whitespace, _, ., /, =, +, and
-                                            -.'
                                           maxLength: 255
                                           minLength: 0
                                           type: string
@@ -168,20 +105,12 @@ spec:
                             type: array
                         type: object
                       unusedAccessAge:
-                        description: The specified access age in days for which to
-                          generate findings for unused access. For example, if you
-                          specify 90 days, the analyzer will generate findings for
-                          IAM entities within the accounts of the selected organization
-                          for any access that hasn't been used in 90 or more days
-                          since the analyzer's last scan. You can choose a value between
-                          1 and 365 days.
                         maximum: 365
                         minimum: 1
                         type: integer
                     type: object
                 type: object
               analyzerName:
-                description: Analyzer name
                 maxLength: 1024
                 minLength: 1
                 type: string
@@ -191,9 +120,6 @@ spec:
                   rule: self == oldSelf
               archiveRules:
                 items:
-                  description: An Access Analyzer archive rule. Archive rules automatically
-                    archive new findings that meet the criteria you define when you
-                    create the rule.
                   properties:
                     filter:
                       items:
@@ -220,7 +146,6 @@ spec:
                       minItems: 1
                       type: array
                     ruleName:
-                      description: The archive rule name
                       type: string
                   required:
                   - filter
@@ -228,25 +153,13 @@ spec:
                   type: object
                 type: array
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 127 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 127
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 255 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 255
                       minLength: 0
                       type: string
@@ -256,9 +169,6 @@ spec:
                 maxItems: 50
                 type: array
               type:
-                description: The type of the analyzer, must be one of ACCOUNT, ORGANIZATION,
-                  ACCOUNT_INTERNAL_ACCESS, ORGANIZATION_INTERNAL_ACCESS, ACCOUNT_UNUSED_ACCESS
-                  and ORGANIZATION_UNUSED_ACCESS
                 maxLength: 1024
                 minLength: 0
                 type: string
@@ -293,7 +203,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: Amazon Resource Name (ARN) of the analyzer
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

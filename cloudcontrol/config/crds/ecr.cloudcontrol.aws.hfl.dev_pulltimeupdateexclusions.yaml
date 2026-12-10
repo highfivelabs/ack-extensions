@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               principalArn:
-                description: Principal arn that should not update image pull times.
                 maxLength: 200
                 type: string
                 x-kubernetes-validations:

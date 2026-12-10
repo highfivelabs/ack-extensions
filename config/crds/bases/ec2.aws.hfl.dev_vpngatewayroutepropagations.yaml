@@ -17,8 +17,6 @@ spec:
   - name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: VPNGatewayRoutePropagation is the Schema for the VPNGatewayRoutePropagations
-          API
         properties:
           apiVersion:
             description: |-
@@ -38,14 +36,8 @@ spec:
           metadata:
             type: object
           spec:
-            description: VpnGatewayRoutePropagationSpec defines the desired state
-              of VpnGatewayRoutePropagation.
             properties:
               gatewayID:
-                description: |-
-                  The ID of the virtual private gateway that is attached to a VPC. The virtual
-                  private gateway must be attached to the same VPC that the routing tables
-                  are associated with.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -68,9 +60,6 @@ spec:
                     type: object
                 type: object
               routeTableID:
-                description: |-
-                  The ID of the route table. The routing table must be associated with the
-                  same VPC that the virtual private gateway is attached to.
                 type: string
                 x-kubernetes-validations:
                 - message: Value is immutable once set
@@ -94,14 +83,13 @@ spec:
                 type: object
             type: object
           status:
-            description: VPNGatewayRoutePropagationStatus defines the observed state
-              of VPNGatewayRoutePropagation
             properties:
               ackResourceMetadata:
                 description: |-
-                  All CRs managed by ACK have a common `Status.ACKResourceMetadata` member
-                  that is used to contain resource sync state, account ownership,
-                  constructed ARN for the resource
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
                 properties:
                   arn:
                     description: |-
@@ -131,11 +119,6 @@ spec:
                 - region
                 type: object
               conditions:
-                description: |-
-                  All CRs managed by ACK have a common `Status.Conditions` member that
-                  contains a collection of `ackv1alpha1.Condition` objects that describe
-                  the various terminal states of the CR and its backend AWS service API
-                  resource
                 items:
                   description: |-
                     Condition is the common struct used by all CRDs managed by ACK service

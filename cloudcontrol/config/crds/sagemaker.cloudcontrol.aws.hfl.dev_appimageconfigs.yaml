@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               appImageConfigName:
-                description: The Name of the AppImageConfig.
                 maxLength: 63
                 minLength: 1
                 type: string
@@ -58,16 +57,11 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               codeEditorAppImageConfig:
-                description: The configuration for the kernels in a SageMaker image
-                  running as a CodeEditor app.
                 properties:
                   containerConfig:
-                    description: The container configuration for a SageMaker image.
                     properties:
                       containerArguments:
-                        description: A list of arguments to apply to the container.
                         items:
-                          description: The container image arguments
                           maxLength: 64
                           minLength: 1
                           type: string
@@ -75,9 +69,7 @@ spec:
                         minItems: 0
                         type: array
                       containerEntrypoint:
-                        description: The custom entry point to use on container.
                         items:
-                          description: The container entry point
                           maxLength: 256
                           minLength: 1
                           type: string
@@ -85,7 +77,6 @@ spec:
                         minItems: 0
                         type: array
                       containerEnvironmentVariables:
-                        description: A list of variables to apply to the custom container.
                         items:
                           properties:
                             key:
@@ -106,16 +97,11 @@ spec:
                     type: object
                 type: object
               jupyterLabAppImageConfig:
-                description: The configuration for the kernels in a SageMaker image
-                  running as a JupyterLab app.
                 properties:
                   containerConfig:
-                    description: The container configuration for a SageMaker image.
                     properties:
                       containerArguments:
-                        description: A list of arguments to apply to the container.
                         items:
-                          description: The container image arguments
                           maxLength: 64
                           minLength: 1
                           type: string
@@ -123,9 +109,7 @@ spec:
                         minItems: 0
                         type: array
                       containerEntrypoint:
-                        description: The custom entry point to use on container.
                         items:
-                          description: The container entry point
                           maxLength: 256
                           minLength: 1
                           type: string
@@ -133,7 +117,6 @@ spec:
                         minItems: 0
                         type: array
                       containerEnvironmentVariables:
-                        description: A list of variables to apply to the custom container.
                         items:
                           properties:
                             key:
@@ -154,44 +137,30 @@ spec:
                     type: object
                 type: object
               kernelGatewayImageConfig:
-                description: The configuration for the file system and kernels in
-                  a SageMaker image running as a KernelGateway app.
                 properties:
                   fileSystemConfig:
-                    description: The Amazon Elastic File System (EFS) storage configuration
-                      for a SageMaker image.
                     properties:
                       defaultGid:
-                        description: The default POSIX group ID (GID). If not specified,
-                          defaults to 100.
                         maximum: 65535
                         minimum: 0
                         type: integer
                       defaultUid:
-                        description: The default POSIX user ID (UID). If not specified,
-                          defaults to 1000.
                         maximum: 65535
                         minimum: 0
                         type: integer
                       mountPath:
-                        description: The path within the image to mount the user's
-                          EFS home directory. The directory should be empty. If not
-                          specified, defaults to /home/sagemaker-user.
                         maxLength: 1024
                         minLength: 1
                         type: string
                     type: object
                   kernelSpecs:
-                    description: The specification of the Jupyter kernels in the image.
                     items:
                       properties:
                         displayName:
-                          description: The display name of the kernel.
                           maxLength: 1024
                           minLength: 1
                           type: string
                         name:
-                          description: The name of the kernel.
                           maxLength: 1024
                           minLength: 1
                           type: string
@@ -205,7 +174,6 @@ spec:
                 - kernelSpecs
                 type: object
               tags:
-                description: A list of tags to apply to the AppImageConfig.
                 items:
                   properties:
                     key:
@@ -247,7 +215,6 @@ spec:
                 - region
                 type: object
               appImageConfigArn:
-                description: The Amazon Resource Name (ARN) of the AppImageConfig.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.

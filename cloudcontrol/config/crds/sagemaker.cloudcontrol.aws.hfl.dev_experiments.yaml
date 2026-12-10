@@ -49,19 +49,14 @@ spec:
           spec:
             properties:
               description:
-                description: The description of the experiment.
                 maxLength: 3072
                 minLength: 0
                 type: string
               displayName:
-                description: The name of the experiment as displayed. The name does
-                  not need to be unique.
                 maxLength: 120
                 minLength: 1
                 type: string
               experimentName:
-                description: The name of the experiment. Must be unique in your AWS
-                  account and is not case-sensitive.
                 maxLength: 120
                 minLength: 1
                 type: string
@@ -70,16 +65,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: A list of tags to associate with the experiment.
                 items:
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -113,7 +105,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the experiment.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -167,10 +158,8 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: When the experiment was created.
                 type: string
               lastModifiedTime:
-                description: When the experiment was last modified.
                 type: string
             type: object
         required:

@@ -49,38 +49,22 @@ spec:
           spec:
             properties:
               identityProviderArn:
-                description: The Amazon Resource Name (ARN) that identifies the registered
-                  identity provider the license server endpoint is created for. For
-                  Active Directory, that can be a self-managed Active Directory or
-                  an AWS Managed Microsoft AD.
                 type: string
                 x-kubernetes-validations:
                 - message: 'identityProviderArn is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               licenseServerSettings:
-                description: The settings of the RDS license server to create the
-                  endpoint for.
                 properties:
                   serverSettings:
-                    description: The settings of a license server, by server type.
                     properties:
                       rdsSalSettings:
-                        description: The settings of a Remote Desktop Services Subscriber
-                          Access License server.
                         properties:
                           rdsSalCredentialsProvider:
-                            description: The source of the credentials that License
-                              Manager uses to reach the license server.
                             properties:
                               secretsManagerCredentialsProvider:
-                                description: Credentials held in AWS Secrets Manager.
                                 properties:
                                   secretId:
-                                    description: The identifier of the Secrets Manager
-                                      secret that holds the license server administrator
-                                      credentials. The name of the secret must begin
-                                      with the prefix license-manager-user-.
                                     minLength: 1
                                     type: string
                                 required:
@@ -96,7 +80,6 @@ spec:
                     - rdsSalSettings
                     type: object
                   serverType:
-                    description: The type of license server.
                     enum:
                     - RDS_SAL
                     type: string
@@ -109,17 +92,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags that apply for the license server endpoint.
-                  A maximum of 50 tags.
                 items:
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -207,50 +186,32 @@ spec:
                   type: object
                 type: array
               creationTime:
-                description: The timestamp when License Manager created the license
-                  server endpoint.
                 type: string
               licenseServerEndpointArn:
-                description: The Amazon Resource Name (ARN) of the license server
-                  endpoint.
                 type: string
               licenseServerEndpointId:
-                description: The ID of the license server endpoint.
                 type: string
               licenseServerEndpointProvisioningStatus:
-                description: The current state of the provisioning process for the
-                  license server endpoint.
                 type: string
               licenseServers:
-                description: The license servers that are accessed through this endpoint.
                 items:
-                  description: A Remote Desktop Services license server that is accessed
-                    through the endpoint.
                   properties:
                     healthStatus:
-                      description: The health status of the license server.
                       type: string
                     ipv4Address:
-                      description: The domain IPv4 address of the license server.
                       type: string
                     ipv6Address:
-                      description: The domain IPv6 address of the license server.
                       type: string
                     provisioningStatus:
-                      description: The current state of the provisioning process for
-                        the license server.
                       type: string
                   type: object
                 type: array
               serverEndpoint:
-                description: The network address of a license server endpoint.
                 properties:
                   endpoint:
-                    description: The network address of the endpoint.
                     type: string
                 type: object
               serverType:
-                description: The type of license server.
                 type: string
             type: object
         required:

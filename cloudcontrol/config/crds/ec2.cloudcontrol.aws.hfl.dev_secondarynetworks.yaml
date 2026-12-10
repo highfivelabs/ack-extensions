@@ -49,15 +49,12 @@ spec:
           spec:
             properties:
               ipv4CidrBlock:
-                description: The IPv4 CIDR block for the secondary network. The CIDR
-                  block size must be between /12 and /28.
                 type: string
                 x-kubernetes-validations:
                 - message: 'ipv4CidrBlock is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               networkType:
-                description: The type of secondary network.
                 enum:
                 - rdma
                 type: string
@@ -66,16 +63,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags for the secondary network.
                 items:
                   properties:
                     key:
-                      description: The tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -163,30 +157,21 @@ spec:
                   type: object
                 type: array
               ipv4CidrBlockAssociations:
-                description: Information about the IPv4 CIDR blocks associated with
-                  the secondary network.
                 items:
                   properties:
                     associationId:
-                      description: The association ID for the IPv4 CIDR block.
                       type: string
                     cidrBlock:
-                      description: The IPv4 CIDR block.
                       type: string
                     state:
-                      description: The state of the CIDR block association.
                       type: string
                   type: object
                 type: array
               ownerId:
-                description: The ID of the Amazon Web Services account that owns the
-                  secondary network.
                 type: string
               secondaryNetworkArn:
-                description: The Amazon Resource Name (ARN) of the secondary network.
                 type: string
               secondaryNetworkId:
-                description: The ID of the secondary network.
                 type: string
             type: object
         required:

@@ -49,51 +49,32 @@ spec:
           spec:
             properties:
               description:
-                description: Provides the customer-specified description for this
-                  DB cluster parameter group.
                 type: string
                 x-kubernetes-validations:
                 - message: 'description is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               family:
-                description: Must be neptune1 for engine versions prior to 1.2.0.0,
-                  or neptune1.2 for engine version 1.2.0.0 and higher.
                 type: string
                 x-kubernetes-validations:
                 - message: 'family is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: Provides the name of the DB cluster parameter group.
                 type: string
                 x-kubernetes-validations:
                 - message: 'name is create-only (CloudFormation createOnlyProperties):
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               parameters:
-                description: An array of parameters to be modified. A maximum of 20
-                  parameters can be modified in a single request.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               tags:
-                description: The list of tags for the cluster parameter group.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       type: string
                   required:
                   - key

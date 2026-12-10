@@ -1,47 +1,63 @@
 {
-  "typeName" : "AWS::DAX::SubnetGroup",
-  "description" : "Resource type definition for AWS::DAX::SubnetGroup",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-dax",
-  "properties" : {
-    "Description" : {
-      "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/SubnetGroupName"
+  ],
+  "handlers": {
+    "create": {
+      "permissions": [
+        "dax:CreateSubnetGroup",
+        "iam:CreateServiceLinkedRole"
+      ]
     },
-    "SubnetIds" : {
-      "type" : "array",
-      "uniqueItems" : false,
-      "items" : {
-        "type" : "string"
-      }
+    "delete": {
+      "permissions": [
+        "dax:DeleteSubnetGroup"
+      ]
     },
-    "SubnetGroupName" : {
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "dax:DescribeSubnetGroups"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "dax:DescribeSubnetGroups"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "dax:UpdateSubnetGroup"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "SubnetIds" ],
-  "createOnlyProperties" : [ "/properties/SubnetGroupName" ],
-  "primaryIdentifier" : [ "/properties/SubnetGroupName" ],
-  "propertyTransform" : {
-    "/properties/SubnetGroupName" : "$lowercase(SubnetGroupName)"
-  },
-  "tagging" : {
-    "taggable" : false
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "dax:CreateSubnetGroup", "iam:CreateServiceLinkedRole" ]
+  "primaryIdentifier": [
+    "/properties/SubnetGroupName"
+  ],
+  "properties": {
+    "Description": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "dax:DescribeSubnetGroups" ]
+    "SubnetGroupName": {
+      "type": "string"
     },
-    "update" : {
-      "permissions" : [ "dax:UpdateSubnetGroup" ]
-    },
-    "delete" : {
-      "permissions" : [ "dax:DeleteSubnetGroup" ]
-    },
-    "list" : {
-      "permissions" : [ "dax:DescribeSubnetGroups" ]
+    "SubnetIds": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
     }
-  }
+  },
+  "propertyTransform": {
+    "/properties/SubnetGroupName": "$lowercase(SubnetGroupName)"
+  },
+  "required": [
+    "SubnetIds"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-dax",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::DAX::SubnetGroup"
 }

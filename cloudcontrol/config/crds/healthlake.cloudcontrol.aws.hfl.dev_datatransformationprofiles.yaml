@@ -49,9 +49,6 @@ spec:
           spec:
             properties:
               kmsKeyId:
-                description: The identifier (key ID or ARN) of a customer-managed
-                  KMS key used to encrypt the profile's template content at rest.
-                  If omitted, an AWS owned key is used.
                 maxLength: 2048
                 minLength: 1
                 type: string
@@ -60,7 +57,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               profileDescription:
-                description: A human-readable description of the profile's purpose.
                 maxLength: 1000
                 minLength: 0
                 type: string
@@ -69,7 +65,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               profileName:
-                description: The human-readable name of the profile.
                 maxLength: 256
                 minLength: 1
                 type: string
@@ -78,47 +73,29 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               source:
-                description: The source from which to create the profile's initial
-                  template content. Exactly one of the members must be specified.
-                  Use StarterProfile (C-CDA only), ProfileMapping (C-CDA or CSV),
-                  or ExistingVersionedProfileId to clone an existing profile. Each
-                  produces a published profile.
                 properties:
                   existingVersionedProfileId:
-                    description: Create the profile by cloning a specific version
-                      of an existing profile.
                     properties:
                       profileId:
-                        description: The unique identifier of the source profile to
-                          clone.
                         type: string
                       version:
-                        description: The version number of the source profile to clone.
                         type: integer
                     required:
                     - profileId
                     - version
                     type: object
                   profileMapping:
-                    description: Create the profile from raw Velocity template mapping
-                      content.
                     properties:
                       profileMapping:
                         additionalProperties:
                           type: string
-                        description: Map of template file paths to their Velocity
-                          template content.
                         type: object
                     required:
                     - profileMapping
                     type: object
                   starterProfile:
-                    description: Create the profile from a predefined starter profile
-                      of transformation templates.
                     properties:
                       starterProfileName:
-                        description: The name of the starter profile to seed the profile
-                          from.
                         type: string
                     required:
                     - starterProfileName
@@ -129,7 +106,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceFormat:
-                description: The source format that this profile converts from.
                 enum:
                 - CCDA
                 - CSV
@@ -139,17 +115,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: An array of key-value pairs to apply to this profile.
                 items:
-                  description: A key-value pair to associate with the profile.
                   properties:
                     key:
-                      description: The key of the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: The value of the tag.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -195,8 +167,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the data transformation
-                  profile.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -250,12 +220,8 @@ spec:
                   type: object
                 type: array
               profileId:
-                description: The unique, server-generated identifier of the profile
-                  (32-character lowercase hexadecimal).
                 type: string
               targetFormat:
-                description: The target format that this profile converts to. Always
-                  FHIR_R4.
                 type: string
             type: object
         required:

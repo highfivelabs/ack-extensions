@@ -49,8 +49,6 @@ spec:
           spec:
             properties:
               fsxFilesystemArn:
-                description: The Amazon Resource Name (ARN) for the FSx for Lustre
-                  file system.
                 maxLength: 128
                 type: string
                 x-kubernetes-validations:
@@ -58,8 +56,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               securityGroupArns:
-                description: The ARNs of the security groups that are to use to configure
-                  the FSx for Lustre file system.
                 items:
                   maxLength: 128
                   type: string
@@ -71,21 +67,16 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               subdirectory:
-                description: A subdirectory in the location's path.
                 maxLength: 4096
                 type: string
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key for an AWS resource tag.
                       maxLength: 256
                       minLength: 1
                       type: string
                     value:
-                      description: The value for an AWS resource tag.
                       maxLength: 256
                       minLength: 1
                       type: string
@@ -174,11 +165,8 @@ spec:
                   type: object
                 type: array
               locationArn:
-                description: The Amazon Resource Name (ARN) of the Amazon FSx for
-                  Lustre file system location that is created.
                 type: string
               locationUri:
-                description: The URL of the FSx for Lustre location that was described.
                 type: string
             type: object
         required:

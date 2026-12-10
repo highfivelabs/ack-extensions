@@ -1,88 +1,113 @@
 {
-  "typeName" : "AWS::Batch::ConsumableResource",
-  "description" : "Resource Type definition for AWS::Batch::ConsumableResource",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-batch.git",
-  "definitions" : {
-    "ResourceArn" : {
-      "description" : "ARN of the Consumable Resource.",
-      "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ConsumableResourceName",
+    "/properties/ResourceType"
+  ],
+  "definitions": {
+    "ResourceArn": {
+      "type": "string"
     },
-    "ResourceType" : {
-      "description" : "Type of Consumable Resource.",
-      "type" : "string",
-      "enum" : [ "REPLENISHABLE", "NON_REPLENISHABLE" ]
+    "ResourceType": {
+      "enum": [
+        "REPLENISHABLE",
+        "NON_REPLENISHABLE"
+      ],
+      "type": "string"
     }
   },
-  "properties" : {
-    "ConsumableResourceName" : {
-      "description" : "Name of ConsumableResource.",
-      "type" : "string",
-      "pattern" : ""
+  "handlers": {
+    "create": {
+      "permissions": [
+        "Batch:CreateConsumableResource",
+        "Batch:TagResource"
+      ]
     },
-    "ConsumableResourceArn" : {
-      "$ref" : "#/definitions/ResourceArn"
+    "delete": {
+      "permissions": [
+        "Batch:DescribeConsumableResource",
+        "Batch:DeleteConsumableResource"
+      ]
     },
-    "TotalQuantity" : {
-      "description" : "Total Quantity of ConsumableResource.",
-      "type" : "integer",
-      "format" : "int64"
+    "list": {
+      "permissions": [
+        "Batch:ListConsumableResources"
+      ]
     },
-    "InUseQuantity" : {
-      "description" : "In-use Quantity of ConsumableResource.",
-      "type" : "integer",
-      "format" : "int64"
+    "read": {
+      "permissions": [
+        "Batch:DescribeConsumableResource"
+      ]
     },
-    "AvailableQuantity" : {
-      "description" : "Available Quantity of ConsumableResource.",
-      "type" : "integer",
-      "format" : "int64"
+    "update": {
+      "permissions": [
+        "Batch:UpdateConsumableResource",
+        "Batch:TagResource",
+        "Batch:UntagResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ConsumableResourceArn"
+  ],
+  "properties": {
+    "AvailableQuantity": {
+      "format": "int64",
+      "type": "integer"
     },
-    "ResourceType" : {
-      "$ref" : "#/definitions/ResourceType"
+    "ConsumableResourceArn": {
+      "$ref": "#/definitions/ResourceArn"
     },
-    "CreatedAt" : {
-      "type" : "integer",
-      "format" : "int64"
+    "ConsumableResourceName": {
+      "pattern": "",
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "object",
-      "description" : "A key-value pair to associate with a resource.",
-      "patternProperties" : {
-        ".*" : {
-          "type" : "string"
+    "CreatedAt": {
+      "format": "int64",
+      "type": "integer"
+    },
+    "InUseQuantity": {
+      "format": "int64",
+      "type": "integer"
+    },
+    "ResourceType": {
+      "$ref": "#/definitions/ResourceType"
+    },
+    "Tags": {
+      "additionalProperties": false,
+      "patternProperties": {
+        ".*": {
+          "type": "string"
         }
       },
-      "additionalProperties" : false
+      "type": "object"
+    },
+    "TotalQuantity": {
+      "format": "int64",
+      "type": "integer"
     }
   },
-  "required" : [ "ResourceType", "TotalQuantity" ],
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "Batch:TagResource", "Batch:UntagResource" ]
+  "readOnlyProperties": [
+    "/properties/ConsumableResourceArn",
+    "/properties/CreatedAt",
+    "/properties/InUseQuantity",
+    "/properties/AvailableQuantity"
+  ],
+  "required": [
+    "ResourceType",
+    "TotalQuantity"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-batch.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "Batch:TagResource",
+      "Batch:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "primaryIdentifier" : [ "/properties/ConsumableResourceArn" ],
-  "createOnlyProperties" : [ "/properties/ConsumableResourceName", "/properties/ResourceType" ],
-  "readOnlyProperties" : [ "/properties/ConsumableResourceArn", "/properties/CreatedAt", "/properties/InUseQuantity", "/properties/AvailableQuantity" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "Batch:CreateConsumableResource", "Batch:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "Batch:DescribeConsumableResource" ]
-    },
-    "update" : {
-      "permissions" : [ "Batch:UpdateConsumableResource", "Batch:TagResource", "Batch:UntagResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "Batch:DescribeConsumableResource", "Batch:DeleteConsumableResource" ]
-    },
-    "list" : {
-      "permissions" : [ "Batch:ListConsumableResources" ]
-    }
-  }
+  "typeName": "AWS::Batch::ConsumableResource"
 }

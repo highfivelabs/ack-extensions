@@ -200,7 +200,6 @@ spec:
                   type: object
                 type: array
               id:
-                description: Unique identifier for the constraint
                 type: string
             type: object
         required:

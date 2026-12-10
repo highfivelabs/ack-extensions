@@ -1,67 +1,87 @@
 {
-  "typeName" : "AWS::SES::ReceiptFilter",
-  "description" : "Resource Type definition for AWS::SES::ReceiptFilter",
-  "additionalProperties" : false,
-  "properties" : {
-    "Id" : {
-      "type" : "string"
-    },
-    "Filter" : {
-      "$ref" : "#/definitions/Filter"
-    }
-  },
-  "definitions" : {
-    "Filter" : {
-      "type" : "object",
-      "description" : "A structure that describes the IP address filter to create, which consists of a name, an IP address range, and whether to allow or block mail from it.",
-      "additionalProperties" : false,
-      "properties" : {
-        "IpFilter" : {
-          "$ref" : "#/definitions/IpFilter"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Filter",
+    "/properties/Filter/Name",
+    "/properties/Filter/IpFilter",
+    "/properties/Filter/IpFilter/Policy",
+    "/properties/Filter/IpFilter/Cidr"
+  ],
+  "definitions": {
+    "Filter": {
+      "additionalProperties": false,
+      "properties": {
+        "IpFilter": {
+          "$ref": "#/definitions/IpFilter"
         },
-        "Name" : {
-          "description" : "The name of the IP address filter.",
-          "type" : "string"
+        "Name": {
+          "type": "string"
         }
       },
-      "required" : [ "IpFilter" ]
+      "required": [
+        "IpFilter"
+      ],
+      "type": "object"
     },
-    "IpFilter" : {
-      "type" : "object",
-      "description" : "A structure that provides the IP addresses to block or allow, and whether to block or allow incoming mail from them.",
-      "additionalProperties" : false,
-      "properties" : {
-        "Policy" : {
-          "type" : "string",
-          "description" : "Indicates whether to block or allow incoming mail from the specified IP addresses."
+    "IpFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "Cidr": {
+          "type": "string"
         },
-        "Cidr" : {
-          "type" : "string",
-          "description" : "A single IP address or a range of IP addresses to block or allow, specified in CIDR notation."
+        "Policy": {
+          "type": "string"
         }
       },
-      "required" : [ "Policy", "Cidr" ]
+      "required": [
+        "Policy",
+        "Cidr"
+      ],
+      "type": "object"
     }
   },
-  "required" : [ "Filter" ],
-  "readOnlyProperties" : [ "/properties/Id" ],
-  "createOnlyProperties" : [ "/properties/Filter", "/properties/Filter/Name", "/properties/Filter/IpFilter", "/properties/Filter/IpFilter/Policy", "/properties/Filter/IpFilter/Cidr" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ses:CreateReceiptFilter" ]
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ses:CreateReceiptFilter"
+      ]
     },
-    "read" : {
-      "permissions" : [ "ses:ListReceiptFilters" ]
+    "delete": {
+      "permissions": [
+        "ses:DeleteReceiptFilter",
+        "ses:ListReceiptFilters"
+      ]
     },
-    "delete" : {
-      "permissions" : [ "ses:DeleteReceiptFilter", "ses:ListReceiptFilters" ]
+    "list": {
+      "permissions": [
+        "ses:ListReceiptFilters"
+      ]
     },
-    "list" : {
-      "permissions" : [ "ses:ListReceiptFilters" ]
+    "read": {
+      "permissions": [
+        "ses:ListReceiptFilters"
+      ]
     }
   },
-  "tagging" : {
-    "taggable" : false
-  }
+  "primaryIdentifier": [
+    "/properties/Id"
+  ],
+  "properties": {
+    "Filter": {
+      "$ref": "#/definitions/Filter"
+    },
+    "Id": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Id"
+  ],
+  "required": [
+    "Filter"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::SES::ReceiptFilter"
 }

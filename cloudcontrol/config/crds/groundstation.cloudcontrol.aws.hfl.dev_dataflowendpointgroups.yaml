@@ -49,11 +49,6 @@ spec:
           spec:
             properties:
               contactPostPassDurationSeconds:
-                description: Amount of time, in seconds, after a contact ends that
-                  the Ground Station Dataflow Endpoint Group will be in a POSTPASS
-                  state. A Ground Station Dataflow Endpoint Group State Change event
-                  will be emitted when the Dataflow Endpoint Group enters and exits
-                  the POSTPASS state.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'contactPostPassDurationSeconds is create-only (CloudFormation
@@ -61,11 +56,6 @@ spec:
                     made'
                   rule: self == oldSelf
               contactPrePassDurationSeconds:
-                description: Amount of time, in seconds, before a contact starts that
-                  the Ground Station Dataflow Endpoint Group will be in a PREPASS
-                  state. A Ground Station Dataflow Endpoint Group State Change event
-                  will be emitted when the Dataflow Endpoint Group enters and exits
-                  the PREPASS state.
                 type: integer
                 x-kubernetes-validations:
                 - message: 'contactPrePassDurationSeconds is create-only (CloudFormation
@@ -76,10 +66,8 @@ spec:
                 items:
                   properties:
                     awsGroundStationAgentEndpoint:
-                      description: Information about AwsGroundStationAgentEndpoint.
                       properties:
                         agentStatus:
-                          description: The status of AgentEndpoint.
                           enum:
                           - SUCCESS
                           - FAILED
@@ -87,18 +75,13 @@ spec:
                           - INACTIVE
                           type: string
                         auditResults:
-                          description: The results of the audit.
                           enum:
                           - HEALTHY
                           - UNHEALTHY
                           type: string
                         egressAddress:
-                          description: Egress address of AgentEndpoint with an optional
-                            mtu.
                           properties:
                             mtu:
-                              description: Maximum transmission unit (MTU) size in
-                                bytes of a dataflow endpoint.
                               type: integer
                             socketAddress:
                               properties:
@@ -109,28 +92,18 @@ spec:
                               type: object
                           type: object
                         ingressAddress:
-                          description: Ingress address of AgentEndpoint with a port
-                            range and an optional mtu.
                           properties:
                             mtu:
-                              description: Maximum transmission unit (MTU) size in
-                                bytes of a dataflow endpoint.
                               type: integer
                             socketAddress:
-                              description: A socket address with a port range.
                               properties:
                                 name:
-                                  description: IPv4 socket address.
                                   type: string
                                 portRange:
-                                  description: An integer range that has a minimum
-                                    and maximum value.
                                   properties:
                                     maximum:
-                                      description: A maximum value.
                                       type: integer
                                     minimum:
-                                      description: A minimum value.
                                       type: integer
                                   type: object
                               type: object

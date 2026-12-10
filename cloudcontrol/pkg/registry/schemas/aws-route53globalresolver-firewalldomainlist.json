@@ -1,141 +1,198 @@
 {
-  "typeName" : "AWS::Route53GlobalResolver::FirewallDomainList",
-  "description" : "Resource schema for AWS::Route53GlobalResolver::FirewallDomainList",
-  "primaryIdentifier" : [ "/properties/FirewallDomainListId" ],
-  "additionalIdentifiers" : [ [ "/properties/Arn" ] ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/FirewallDomainListId", "/properties/DomainCount", "/properties/CreatedAt", "/properties/UpdatedAt", "/properties/Status", "/properties/StatusMessage" ],
-  "createOnlyProperties" : [ "/properties/GlobalResolverId", "/properties/Name", "/properties/Description", "/properties/ClientToken" ],
-  "writeOnlyProperties" : [ "/properties/ClientToken", "/properties/Domains", "/properties/DomainFileUrl" ],
-  "required" : [ "GlobalResolverId", "Name" ],
-  "additionalProperties" : false,
-  "definitions" : {
-    "ResourceName" : {
-      "type" : "string",
-      "maxLength" : 64,
-      "minLength" : 1,
-      "pattern" : "(?!^[0-9]+$)([a-zA-Z0-9-_' ']+)"
+  "additionalIdentifiers": [
+    [
+      "/properties/Arn"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/GlobalResolverId",
+    "/properties/Name",
+    "/properties/Description",
+    "/properties/ClientToken"
+  ],
+  "definitions": {
+    "CRResourceStatus": {
+      "enum": [
+        "CREATING",
+        "OPERATIONAL",
+        "UPDATING",
+        "DELETING"
+      ],
+      "type": "string"
     },
-    "ResourceDescription" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 1
+    "Domains": {
+      "insertionOrder": false,
+      "items": {
+        "maxLength": 255,
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
     },
-    "CRResourceStatus" : {
-      "type" : "string",
-      "enum" : [ "CREATING", "OPERATIONAL", "UPDATING", "DELETING" ]
+    "ResourceDescription": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
     },
-    "Domains" : {
-      "description" : "An inline list of domains to use for this domain list.",
-      "type" : "array",
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "items" : {
-        "description" : "FirewallDomainName",
-        "type" : "string",
-        "minLength" : 1,
-        "maxLength" : 255
-      }
+    "ResourceName": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "(?!^[0-9]+$)([a-zA-Z0-9-_' ']+)",
+      "type": "string"
     },
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "maxLength" : 128,
-          "minLength" : 1
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "maxLength" : 256,
-          "minLength" : 0
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
         }
       },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "FirewallDomainListId" : {
-      "type" : "string",
-      "maxLength" : 64,
-      "minLength" : 1
+  "handlers": {
+    "create": {
+      "permissions": [
+        "route53globalresolver:CreateFirewallDomainList",
+        "route53globalresolver:GetFirewallDomainList",
+        "route53globalresolver:ImportFirewallDomains",
+        "route53globalresolver:UpdateFirewallDomains",
+        "route53globalresolver:TagResource",
+        "s3:GetObject"
+      ]
     },
-    "Arn" : {
-      "type" : "string",
-      "maxLength" : 2048,
-      "minLength" : 1
+    "delete": {
+      "permissions": [
+        "route53globalresolver:DeleteFirewallDomainList",
+        "route53globalresolver:GetFirewallDomainList"
+      ]
     },
-    "Name" : {
-      "$ref" : "#/definitions/ResourceName"
+    "list": {
+      "permissions": [
+        "route53globalresolver:ListFirewallDomainLists"
+      ]
     },
-    "Description" : {
-      "$ref" : "#/definitions/ResourceDescription"
+    "read": {
+      "permissions": [
+        "route53globalresolver:GetFirewallDomainList",
+        "route53globalresolver:ListTagsForResource"
+      ]
     },
-    "GlobalResolverId" : {
-      "type" : "string",
-      "maxLength" : 64,
-      "minLength" : 1
+    "update": {
+      "permissions": [
+        "route53globalresolver:GetFirewallDomainList",
+        "route53globalresolver:ImportFirewallDomains",
+        "route53globalresolver:UpdateFirewallDomains",
+        "route53globalresolver:TagResource",
+        "route53globalresolver:UntagResource",
+        "route53globalresolver:ListTagsForResource",
+        "s3:GetObject"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/FirewallDomainListId"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "type": "string"
     },
-    "DomainCount" : {
-      "type" : "integer"
+    "ClientToken": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
     },
-    "Status" : {
-      "$ref" : "#/definitions/CRResourceStatus"
+    "CreatedAt": {
+      "type": "string"
     },
-    "StatusMessage" : {
-      "type" : "string"
+    "Description": {
+      "$ref": "#/definitions/ResourceDescription"
     },
-    "CreatedAt" : {
-      "type" : "string"
+    "DomainCount": {
+      "type": "integer"
     },
-    "UpdatedAt" : {
-      "type" : "string"
+    "DomainFileUrl": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "type": "string"
     },
-    "Domains" : {
-      "$ref" : "#/definitions/Domains"
+    "Domains": {
+      "$ref": "#/definitions/Domains"
     },
-    "DomainFileUrl" : {
-      "description" : "S3 URL to import domains from.",
-      "type" : "string",
-      "minLength" : 1,
-      "maxLength" : 1024
+    "FirewallDomainListId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
     },
-    "ClientToken" : {
-      "type" : "string",
-      "maxLength" : 256,
-      "minLength" : 1
+    "GlobalResolverId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
     },
-    "Tags" : {
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
+    "Name": {
+      "$ref": "#/definitions/ResourceName"
+    },
+    "Status": {
+      "$ref": "#/definitions/CRResourceStatus"
+    },
+    "StatusMessage": {
+      "type": "string"
+    },
+    "Tags": {
+      "items": {
+        "$ref": "#/definitions/Tag"
       },
-      "maxItems" : 50
+      "maxItems": 50,
+      "type": "array"
+    },
+    "UpdatedAt": {
+      "type": "string"
     }
   },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "route53globalresolver:CreateFirewallDomainList", "route53globalresolver:GetFirewallDomainList", "route53globalresolver:ImportFirewallDomains", "route53globalresolver:UpdateFirewallDomains", "route53globalresolver:TagResource", "s3:GetObject" ]
-    },
-    "read" : {
-      "permissions" : [ "route53globalresolver:GetFirewallDomainList", "route53globalresolver:ListTagsForResource" ]
-    },
-    "update" : {
-      "permissions" : [ "route53globalresolver:GetFirewallDomainList", "route53globalresolver:ImportFirewallDomains", "route53globalresolver:UpdateFirewallDomains", "route53globalresolver:TagResource", "route53globalresolver:UntagResource", "route53globalresolver:ListTagsForResource", "s3:GetObject" ]
-    },
-    "delete" : {
-      "permissions" : [ "route53globalresolver:DeleteFirewallDomainList", "route53globalresolver:GetFirewallDomainList" ]
-    },
-    "list" : {
-      "permissions" : [ "route53globalresolver:ListFirewallDomainLists" ]
-    }
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/FirewallDomainListId",
+    "/properties/DomainCount",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt",
+    "/properties/Status",
+    "/properties/StatusMessage"
+  ],
+  "required": [
+    "GlobalResolverId",
+    "Name"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "route53globalresolver:TagResource",
+      "route53globalresolver:UntagResource",
+      "route53globalresolver:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "route53globalresolver:TagResource", "route53globalresolver:UntagResource", "route53globalresolver:ListTagsForResource" ]
-  }
+  "typeName": "AWS::Route53GlobalResolver::FirewallDomainList",
+  "writeOnlyProperties": [
+    "/properties/ClientToken",
+    "/properties/Domains",
+    "/properties/DomainFileUrl"
+  ]
 }

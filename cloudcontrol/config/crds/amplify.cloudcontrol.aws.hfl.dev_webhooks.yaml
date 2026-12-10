@@ -48,7 +48,6 @@ spec:
           spec:
             properties:
               appId:
-                description: The unique ID for an Amplify app.
                 maxLength: 20
                 minLength: 1
                 type: string
@@ -57,16 +56,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               branchName:
-                description: The name for a branch that is part of an Amplify app.
                 maxLength: 255
                 minLength: 1
                 type: string
               description:
-                description: The description for a webhook.
                 maxLength: 1000
                 type: string
               tags:
-                description: Tags for the webhook.
                 items:
                   properties:
                     key:
@@ -106,7 +102,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) for the webhook.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -160,10 +155,8 @@ spec:
                   type: object
                 type: array
               webhookId:
-                description: The unique ID for a webhook.
                 type: string
               webhookUrl:
-                description: The URL of the webhook.
                 type: string
             type: object
         required:

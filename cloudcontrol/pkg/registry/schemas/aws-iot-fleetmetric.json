@@ -1,145 +1,163 @@
 {
-  "typeName" : "AWS::IoT::FleetMetric",
-  "description" : "An aggregated metric of certain devices in your fleet",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-iot.git",
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "iot:TagResource", "iot:UntagResource", "iot:ListTagsForResource" ]
-  },
-  "definitions" : {
-    "Tag" : {
-      "description" : "A key-value pair to associate with a resource",
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "description" : "The tag's key",
-          "minLength" : 1,
-          "maxLength" : 128
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/MetricName"
+  ],
+  "definitions": {
+    "AggregationType": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string",
-          "description" : "The tag's value",
-          "minLength" : 1,
-          "maxLength" : 256
+        "Values": {
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
-      "required" : [ "Value", "Key" ],
-      "additionalProperties" : false
+      "required": [
+        "Name",
+        "Values"
+      ],
+      "type": "object"
     },
-    "AggregationType" : {
-      "description" : "Aggregation types supported by Fleet Indexing",
-      "type" : "object",
-      "properties" : {
-        "Name" : {
-          "description" : "Fleet Indexing aggregation type names such as Statistics, Percentiles and Cardinality",
-          "type" : "string"
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
         },
-        "Values" : {
-          "description" : "Fleet Indexing aggregation type values",
-          "type" : "array",
-          "insertionOrder" : false,
-          "items" : {
-            "type" : "string"
-          }
+        "Value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "required" : [ "Name", "Values" ],
-      "additionalProperties" : false
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     },
-    "iso8601UTC" : {
-      "description" : "The datetime value in ISO 8601 format. The timezone is always UTC. (YYYY-MM-DDThh:mm:ss.sssZ)",
-      "type" : "string",
-      "pattern" : "^([0-2]\\d{3})-(0[0-9]|1[0-2])-([0-2]\\d|3[01])T([01]\\d|2[0-4]):([0-5]\\d):([0-6]\\d)((\\.\\d{3})?)Z$"
+    "iso8601UTC": {
+      "pattern": "^([0-2]\\d{3})-(0[0-9]|1[0-2])-([0-2]\\d|3[01])T([01]\\d|2[0-4]):([0-5]\\d):([0-6]\\d)((\\.\\d{3})?)Z$",
+      "type": "string"
     }
   },
-  "properties" : {
-    "MetricName" : {
-      "description" : "The name of the fleet metric",
-      "type" : "string"
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iot:CreateFleetMetric",
+        "iot:DescribeFleetMetric",
+        "iot:TagResource"
+      ]
     },
-    "Description" : {
-      "description" : "The description of a fleet metric",
-      "type" : "string"
+    "delete": {
+      "permissions": [
+        "iot:DeleteFleetMetric",
+        "iot:DescribeFleetMetric"
+      ]
     },
-    "QueryString" : {
-      "description" : "The Fleet Indexing query used by a fleet metric",
-      "type" : "string"
+    "list": {
+      "permissions": [
+        "iot:ListFleetMetrics"
+      ]
     },
-    "Period" : {
-      "description" : "The period of metric emission in seconds",
-      "type" : "integer"
+    "read": {
+      "permissions": [
+        "iot:DescribeFleetMetric",
+        "iot:ListTagsForResource"
+      ]
     },
-    "AggregationField" : {
-      "description" : "The aggregation field to perform aggregation and metric emission",
-      "type" : "string"
-    },
-    "QueryVersion" : {
-      "description" : "The version of a Fleet Indexing query used by a fleet metric",
-      "type" : "string"
-    },
-    "IndexName" : {
-      "description" : "The index name of a fleet metric",
-      "type" : "string"
-    },
-    "Unit" : {
-      "description" : "The unit of data points emitted by a fleet metric",
-      "type" : "string"
-    },
-    "AggregationType" : {
-      "$ref" : "#/definitions/AggregationType"
-    },
-    "MetricArn" : {
-      "description" : "The Amazon Resource Number (ARN) of a fleet metric metric",
-      "type" : "string"
-    },
-    "CreationDate" : {
-      "description" : "The creation date of a fleet metric",
-      "$ref" : "#/definitions/iso8601UTC"
-    },
-    "LastModifiedDate" : {
-      "description" : "The last modified date of a fleet metric",
-      "$ref" : "#/definitions/iso8601UTC"
-    },
-    "Version" : {
-      "description" : "The version of a fleet metric",
-      "type" : "number"
-    },
-    "Tags" : {
-      "type" : "array",
-      "maxItems" : 50,
-      "uniqueItems" : true,
-      "insertionOrder" : false,
-      "description" : "An array of key-value pairs to apply to this resource",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+    "update": {
+      "permissions": [
+        "iot:UpdateFleetMetric",
+        "iot:DescribeFleetMetric",
+        "iot:ListTagsForResource",
+        "iot:UntagResource",
+        "iot:TagResource"
+      ]
     }
   },
-  "additionalProperties" : false,
-  "required" : [ "MetricName" ],
-  "readOnlyProperties" : [ "/properties/MetricArn", "/properties/CreationDate", "/properties/LastModifiedDate", "/properties/Version" ],
-  "createOnlyProperties" : [ "/properties/MetricName" ],
-  "primaryIdentifier" : [ "/properties/MetricName" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "iot:CreateFleetMetric", "iot:DescribeFleetMetric", "iot:TagResource" ]
+  "primaryIdentifier": [
+    "/properties/MetricName"
+  ],
+  "properties": {
+    "AggregationField": {
+      "type": "string"
     },
-    "read" : {
-      "permissions" : [ "iot:DescribeFleetMetric", "iot:ListTagsForResource" ]
+    "AggregationType": {
+      "$ref": "#/definitions/AggregationType"
     },
-    "update" : {
-      "permissions" : [ "iot:UpdateFleetMetric", "iot:DescribeFleetMetric", "iot:ListTagsForResource", "iot:UntagResource", "iot:TagResource" ]
+    "CreationDate": {
+      "$ref": "#/definitions/iso8601UTC"
     },
-    "delete" : {
-      "permissions" : [ "iot:DeleteFleetMetric", "iot:DescribeFleetMetric" ]
+    "Description": {
+      "type": "string"
     },
-    "list" : {
-      "permissions" : [ "iot:ListFleetMetrics" ]
+    "IndexName": {
+      "type": "string"
+    },
+    "LastModifiedDate": {
+      "$ref": "#/definitions/iso8601UTC"
+    },
+    "MetricArn": {
+      "type": "string"
+    },
+    "MetricName": {
+      "type": "string"
+    },
+    "Period": {
+      "type": "integer"
+    },
+    "QueryString": {
+      "type": "string"
+    },
+    "QueryVersion": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Unit": {
+      "type": "string"
+    },
+    "Version": {
+      "type": "number"
     }
-  }
+  },
+  "readOnlyProperties": [
+    "/properties/MetricArn",
+    "/properties/CreationDate",
+    "/properties/LastModifiedDate",
+    "/properties/Version"
+  ],
+  "required": [
+    "MetricName"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-iot.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "iot:TagResource",
+      "iot:UntagResource",
+      "iot:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::IoT::FleetMetric"
 }

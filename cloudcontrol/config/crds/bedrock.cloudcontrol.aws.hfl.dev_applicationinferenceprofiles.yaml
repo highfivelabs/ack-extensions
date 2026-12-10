@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               description:
-                description: Description of the inference profile
                 maxLength: 200
                 minLength: 1
                 type: string
@@ -66,13 +65,8 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               modelSource:
-                description: Various ways to encode a list of models in a CreateInferenceProfile
-                  request
                 properties:
                   copyFrom:
-                    description: |-
-                      Source arns for a custom inference profile to copy its regional load balancing config from. This
-                      can either be a foundation model or predefined inference profile ARN.
                     maxLength: 2048
                     minLength: 1
                     type: string
@@ -82,17 +76,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: List of Tags
                 items:
-                  description: Definition of the key/value pair for a tag
                   properties:
                     key:
-                      description: Tag Key
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Tag Value
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -184,35 +174,25 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: Time Stamp
                 type: string
               inferenceProfileArn:
                 type: string
               inferenceProfileId:
                 type: string
               inferenceProfileIdentifier:
-                description: Inference profile identifier. Supports both system-defined
-                  inference profile ids, and inference profile ARNs.
                 type: string
               models:
-                description: List of model configuration
                 items:
-                  description: Model configuration
                   properties:
                     modelArn:
-                      description: ARN for Foundation Models in Bedrock. These models
-                        can be used as base models for model customization jobs
                       type: string
                   type: object
                 type: array
               status:
-                description: Status of the Inference Profile
                 type: string
               type:
-                description: Type of the Inference Profile
                 type: string
               updatedAt:
-                description: Time Stamp
                 type: string
             type: object
         required:

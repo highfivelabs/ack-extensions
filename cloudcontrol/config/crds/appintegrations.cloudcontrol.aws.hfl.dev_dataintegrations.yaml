@@ -49,13 +49,10 @@ spec:
           spec:
             properties:
               description:
-                description: The data integration description.
                 maxLength: 1000
                 minLength: 1
                 type: string
               fileConfiguration:
-                description: The configuration for what files should be pulled from
-                  the source.
                 properties:
                   filters:
                     additionalProperties:
@@ -66,12 +63,8 @@ spec:
                       maxItems: 2048
                       minItems: 1
                       type: array
-                    description: Restrictions for what files should be pulled from
-                      the source.
                     type: object
                   folders:
-                    description: Identifiers for the source folders to pull all files
-                      from recursively.
                     items:
                       maxLength: 200
                       minLength: 1
@@ -83,7 +76,6 @@ spec:
                 - folders
                 type: object
               kmsKey:
-                description: The KMS key of the data integration.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -92,7 +84,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               name:
-                description: The name of the data integration.
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -107,24 +98,18 @@ spec:
                     minItems: 1
                     type: array
                   type: object
-                description: The configuration for what data should be pulled from
-                  the source.
                 type: object
               scheduleConfig:
                 properties:
                   firstExecutionFrom:
-                    description: The start date for objects to import in the first
-                      flow run. Epoch or ISO timestamp format is supported.
                     maxLength: 255
                     minLength: 1
                     type: string
                   object:
-                    description: The name of the object to pull from the data source.
                     maxLength: 255
                     minLength: 1
                     type: string
                   scheduleExpression:
-                    description: How often the data should be pulled from data source.
                     maxLength: 255
                     minLength: 1
                     type: string
@@ -136,7 +121,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               sourceURI:
-                description: The URI of the data source.
                 maxLength: 1000
                 minLength: 1
                 type: string
@@ -145,17 +129,13 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               tags:
-                description: The tags (keys and values) associated with the data integration.
                 items:
-                  description: A label for tagging DataIntegration resources
                   properties:
                     key:
-                      description: A key to identify the tag.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Corresponding tag value for the key.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -249,10 +229,8 @@ spec:
                   type: object
                 type: array
               dataIntegrationArn:
-                description: The Amazon Resource Name (ARN) of the data integration.
                 type: string
               id:
-                description: The unique identifer of the data integration.
                 type: string
             type: object
         required:

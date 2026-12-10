@@ -48,24 +48,18 @@ spec:
           spec:
             properties:
               dataProviderIdentifier:
-                description: '[DEPRECATED] This property is unused and will be ignored.
-                  Identity is managed via the resource ARN (primaryIdentifier) and
-                  Name (additionalIdentifier).'
                 maxLength: 255
                 minLength: 1
                 type: string
               dataProviderName:
-                description: The property describes a name to identify the data provider.
                 maxLength: 255
                 minLength: 1
                 type: string
               description:
-                description: The optional description of the data provider.
                 maxLength: 255
                 minLength: 1
                 type: string
               engine:
-                description: The property describes a data engine for the data provider.
                 enum:
                 - aurora
                 - aurora_postgresql
@@ -82,15 +76,10 @@ spec:
                 - sybase
                 type: string
               exactSettings:
-                description: The property describes the exact settings which can be
-                  modified
                 type: boolean
               settings:
-                description: The property identifies the exact type of settings for
-                  the data provider.
                 properties:
                   docDbSettings:
-                    description: DocDbSettings property identifier.
                     properties:
                       certificateArn:
                         type: string
@@ -112,7 +101,6 @@ spec:
                     - serverName
                     type: object
                   ibmDb2LuwSettings:
-                    description: IbmDb2LuwSettings property identifier.
                     properties:
                       certificateArn:
                         type: string
@@ -138,7 +126,6 @@ spec:
                     - sslMode
                     type: object
                   ibmDb2zOsSettings:
-                    description: IbmDb2zOsSettings property identifier.
                     properties:
                       certificateArn:
                         type: string
@@ -160,7 +147,6 @@ spec:
                     - sslMode
                     type: object
                   mariaDbSettings:
-                    description: MariaDbSettings property identifier.
                     properties:
                       certificateArn:
                         type: string
@@ -181,7 +167,6 @@ spec:
                     - sslMode
                     type: object
                   microsoftSqlServerSettings:
-                    description: MicrosoftSqlServerSettings property identifier.
                     properties:
                       certificateArn:
                         type: string
@@ -190,12 +175,8 @@ spec:
                       port:
                         type: integer
                       s3AccessRoleArn:
-                        description: The ARN for the role the application uses to
-                          access its Amazon S3 bucket.
                         type: string
                       s3Path:
-                        description: The path for the Amazon S3 bucket that the application
-                          uses for accessing the user-defined schema.
                         type: string
                       serverName:
                         type: string
@@ -213,7 +194,6 @@ spec:
                     - sslMode
                     type: object
                   mongoDbSettings:
-                    description: MongoDbSettings property identifier.
                     properties:
                       authMechanism:
                         enum:
@@ -247,7 +227,6 @@ spec:
                     - serverName
                     type: object
                   mySqlSettings:
-                    description: MySqlSettings property identifier.
                     properties:
                       certificateArn:
                         type: string
@@ -268,7 +247,6 @@ spec:
                     - sslMode
                     type: object
                   oracleSettings:
-                    description: OracleSettings property identifier.
                     properties:
                       asmServer:
                         type: string
@@ -302,7 +280,6 @@ spec:
                     - sslMode
                     type: object
                   postgreSqlSettings:
-                    description: PostgreSqlSettings property identifier.
                     properties:
                       certificateArn:
                         type: string
@@ -326,7 +303,6 @@ spec:
                     - sslMode
                     type: object
                   redshiftSettings:
-                    description: RedshiftSettings property identifier.
                     properties:
                       databaseName:
                         type: string
@@ -340,7 +316,6 @@ spec:
                     - serverName
                     type: object
                   sybaseAseSettings:
-                    description: SybaseAseSettings property identifier.
                     properties:
                       certificateArn:
                         type: string
@@ -365,25 +340,13 @@ spec:
                     type: object
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -393,7 +356,6 @@ spec:
                   type: object
                 type: array
               virtual:
-                description: Indicates whether the data provider is virtual.
                 type: boolean
             required:
             - engine
@@ -466,10 +428,8 @@ spec:
                   type: object
                 type: array
               dataProviderArn:
-                description: The data provider ARN.
                 type: string
               dataProviderCreationTime:
-                description: The data provider creation time.
                 type: string
             type: object
         required:

@@ -1,79 +1,109 @@
 {
-  "typeName" : "AWS::Route53RecoveryReadiness::ReadinessCheck",
-  "description" : "Aws Route53 Recovery Readiness Check Schema and API specification.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-route53-recovery-readiness.git",
-  "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Key" : {
-          "type" : "string"
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ReadinessCheckName"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
         },
-        "Value" : {
-          "type" : "string"
+        "Value": {
+          "type": "string"
         }
       },
-      "required" : [ "Value", "Key" ]
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
     }
   },
-  "properties" : {
-    "ResourceSetName" : {
-      "description" : "The name of the resource set to check.",
-      "type" : "string",
-      "pattern" : "[a-zA-Z0-9_]+",
-      "minLength" : 1,
-      "maxLength" : 64
+  "handlers": {
+    "create": {
+      "permissions": [
+        "route53-recovery-readiness:CreateReadinessCheck",
+        "route53-recovery-readiness:GetResourceSet",
+        "route53-recovery-readiness:GetReadinessCheck",
+        "route53-recovery-readiness:ListTagsForResources",
+        "route53-recovery-readiness:TagResource"
+      ]
     },
-    "ReadinessCheckName" : {
-      "description" : "Name of the ReadinessCheck to create.",
-      "type" : "string",
-      "pattern" : "[a-zA-Z0-9_]+",
-      "minLength" : 1,
-      "maxLength" : 64
+    "delete": {
+      "permissions": [
+        "route53-recovery-readiness:DeleteReadinessCheck",
+        "route53-recovery-readiness:GetReadinessCheck"
+      ]
     },
-    "ReadinessCheckArn" : {
-      "description" : "The Amazon Resource Name (ARN) of the readiness check.",
-      "type" : "string",
-      "maxLength" : 256
+    "list": {
+      "permissions": [
+        "route53-recovery-readiness:ListReadinessChecks",
+        "route53-recovery-readiness:GetReadinessChecks"
+      ]
     },
-    "Tags" : {
-      "description" : "A collection of tags associated with a resource.",
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag",
-        "maxItems" : 20
+    "read": {
+      "permissions": [
+        "route53-recovery-readiness:GetReadinessCheck",
+        "route53-recovery-readiness:ListTagsForResources"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "route53-recovery-readiness:UpdateReadinessCheck",
+        "route53-recovery-readiness:GetResourceSet",
+        "route53-recovery-readiness:GetReadinessCheck",
+        "route53-recovery-readiness:ListTagsForResources",
+        "route53-recovery-readiness:TagResource",
+        "route53-recovery-readiness:UntagResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ReadinessCheckName"
+  ],
+  "properties": {
+    "ReadinessCheckArn": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "ReadinessCheckName": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "[a-zA-Z0-9_]+",
+      "type": "string"
+    },
+    "ResourceSetName": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "[a-zA-Z0-9_]+",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag",
+        "maxItems": 20
       },
-      "insertionOrder" : false
+      "type": "array"
     }
   },
-  "additionalProperties" : false,
-  "createOnlyProperties" : [ "/properties/ReadinessCheckName" ],
-  "readOnlyProperties" : [ "/properties/ReadinessCheckArn" ],
-  "primaryIdentifier" : [ "/properties/ReadinessCheckName" ],
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "route53-recovery-readiness:CreateReadinessCheck", "route53-recovery-readiness:GetResourceSet", "route53-recovery-readiness:GetReadinessCheck", "route53-recovery-readiness:ListTagsForResources", "route53-recovery-readiness:TagResource" ]
-    },
-    "read" : {
-      "permissions" : [ "route53-recovery-readiness:GetReadinessCheck", "route53-recovery-readiness:ListTagsForResources" ]
-    },
-    "update" : {
-      "permissions" : [ "route53-recovery-readiness:UpdateReadinessCheck", "route53-recovery-readiness:GetResourceSet", "route53-recovery-readiness:GetReadinessCheck", "route53-recovery-readiness:ListTagsForResources", "route53-recovery-readiness:TagResource", "route53-recovery-readiness:UntagResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "route53-recovery-readiness:DeleteReadinessCheck", "route53-recovery-readiness:GetReadinessCheck" ]
-    },
-    "list" : {
-      "permissions" : [ "route53-recovery-readiness:ListReadinessChecks", "route53-recovery-readiness:GetReadinessChecks" ]
-    }
+  "readOnlyProperties": [
+    "/properties/ReadinessCheckArn"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-route53-recovery-readiness.git",
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "route53-recovery-readiness:TagResource",
+      "route53-recovery-readiness:UntagResource",
+      "route53-recovery-readiness:ListTagsForResources"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
   },
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "tagProperty" : "/properties/Tags",
-    "cloudFormationSystemTags" : true,
-    "permissions" : [ "route53-recovery-readiness:TagResource", "route53-recovery-readiness:UntagResource", "route53-recovery-readiness:ListTagsForResources" ]
-  }
+  "typeName": "AWS::Route53RecoveryReadiness::ReadinessCheck"
 }

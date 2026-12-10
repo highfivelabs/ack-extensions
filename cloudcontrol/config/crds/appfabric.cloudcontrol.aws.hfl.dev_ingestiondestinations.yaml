@@ -49,7 +49,6 @@ spec:
           spec:
             properties:
               appBundleArn:
-                description: The Amazon Resource Name (ARN) of the app bundle.
                 maxLength: 1011
                 minLength: 1
                 type: string
@@ -58,23 +57,14 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               destinationConfiguration:
-                description: Contains information about the destination of ingested
-                  data.
                 properties:
                   auditLog:
-                    description: Contains information about an audit log destination
-                      configuration.
                     properties:
                       destination:
-                        description: Contains information about an audit log destination.
                         properties:
                           firehoseStream:
-                            description: Contains information about an Amazon Kinesis
-                              Data Firehose delivery stream.
                             properties:
                               streamName:
-                                description: The name of the Amazon Kinesis Data Firehose
-                                  delivery stream.
                                 maxLength: 64
                                 minLength: 3
                                 type: string
@@ -82,15 +72,12 @@ spec:
                             - streamName
                             type: object
                           s3Bucket:
-                            description: Contains information about an Amazon S3 bucket.
                             properties:
                               bucketName:
-                                description: The name of the Amazon S3 bucket.
                                 maxLength: 63
                                 minLength: 3
                                 type: string
                               prefix:
-                                description: The object key to use.
                                 maxLength: 120
                                 minLength: 1
                                 type: string
@@ -105,7 +92,6 @@ spec:
                 - auditLog
                 type: object
               ingestionArn:
-                description: The Amazon Resource Name (ARN) of the ingestion.
                 maxLength: 1011
                 minLength: 1
                 type: string
@@ -114,22 +100,15 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               processingConfiguration:
-                description: Contains information about how ingested data is processed.
                 properties:
                   auditLog:
-                    description: Contains information about an audit log processing
-                      configuration.
                     properties:
                       format:
-                        description: The format in which the audit logs need to be
-                          formatted.
                         enum:
                         - json
                         - parquet
                         type: string
                       schema:
-                        description: The event schema in which the audit logs need
-                          to be formatted.
                         enum:
                         - ocsf
                         - raw
@@ -147,17 +126,13 @@ spec:
                     made'
                   rule: self == oldSelf
               tags:
-                description: A map of the key-value pairs of the tag or tags to assign
-                  to the resource.
                 items:
                   properties:
                     key:
-                      description: Tag key.
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: Tag value.
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -201,7 +176,6 @@ spec:
                 - region
                 type: object
               arn:
-                description: The Amazon Resource Name (ARN) of the ingestion destination.
                 type: string
               cloudControl:
                 description: Cloud Control's view of the resource.
@@ -255,14 +229,10 @@ spec:
                   type: object
                 type: array
               createdAt:
-                description: The timestamp of when the ingestion destination was created.
                 type: string
               status:
-                description: The state of the ingestion destination.
                 type: string
               updatedAt:
-                description: The timestamp of when the ingestion destination was last
-                  updated.
                 type: string
             type: object
         required:

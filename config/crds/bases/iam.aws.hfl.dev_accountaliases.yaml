@@ -32,7 +32,6 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: AccountAlias is the Schema for the AccountAliases API.
         properties:
           apiVersion:
             description: |-
@@ -59,10 +58,6 @@ spec:
               account.
             properties:
               accountAlias:
-                description: |-
-                  The alias: 3 to 63 lowercase letters, digits and hyphens, not
-                  starting or ending with a hyphen. IAM also refuses two hyphens in a
-                  row, which this pattern cannot say. Immutable.
                 pattern: ^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$
                 type: string
                 x-kubernetes-validations:

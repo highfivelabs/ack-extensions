@@ -48,27 +48,18 @@ spec:
           spec:
             properties:
               addOns:
-                description: An array of objects representing the add-ons to enable
-                  for the new instance.
                 items:
-                  description: A addon associate with a resource.
                   properties:
                     addOnType:
-                      description: The add-on type
                       maxLength: 128
                       minLength: 1
                       type: string
                     autoSnapshotAddOnRequest:
-                      description: An object that represents additional parameters
-                        when enabling or modifying the automatic snapshot add-on
                       properties:
                         snapshotTimeOfDay:
-                          description: The daily time when an automatic snapshot will
-                            be created.
                           type: string
                       type: object
                     status:
-                      description: Status of the Addon
                       enum:
                       - Enabling
                       - Disabling
@@ -83,9 +74,6 @@ spec:
                   type: object
                 type: array
               availabilityZone:
-                description: 'The Availability Zone in which to create your instance.
-                  Use the following format: us-east-2a (case sensitive). Be sure to
-                  add the include Availability Zones parameter to your request.'
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -94,9 +82,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               blueprintId:
-                description: The ID for a virtual private server image (e.g., app_wordpress_4_4
-                  or app_lamp_7_0 ). Use the get blueprints operation to return a
-                  list of available images (or blueprints ).
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -105,9 +90,6 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               bundleId:
-                description: The bundle of specification information for your virtual
-                  private server (or instance ), including the pricing plan (e.g.,
-                  micro_1_0 ).
                 maxLength: 255
                 minLength: 1
                 type: string
@@ -116,36 +98,25 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               hardware:
-                description: Hardware of the Instance.
                 properties:
                   disks:
-                    description: Disks attached to the Instance.
                     items:
-                      description: Disk associated with the Instance.
                       properties:
                         attachedTo:
-                          description: Instance attached to the disk.
                           type: string
                         attachmentState:
-                          description: Attachment state of the disk.
                           type: string
                         diskName:
-                          description: The names to use for your new Lightsail disk.
                           maxLength: 254
                           minLength: 1
                           type: string
                         iops:
-                          description: IOPS of disk.
                           type: integer
                         isSystemDisk:
-                          description: Is the Attached disk is the system disk of
-                            the Instance.
                           type: boolean
                         path:
-                          description: Path of the disk attached to the instance.
                           type: string
                         sizeInGb:
-                          description: Size of the disk attached to the Instance.
                           type: string
                       required:
                       - diskName
@@ -154,7 +125,6 @@ spec:
                     type: array
                 type: object
               instanceName:
-                description: The names to use for your new Lightsail instance.
                 maxLength: 254
                 minLength: 1
                 type: string
@@ -163,57 +133,41 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               keyPairName:
-                description: The name of your key pair.
                 type: string
               location:
-                description: Location of a resource.
                 type: object
               networking:
-                description: Networking of the Instance.
                 properties:
                   monthlyTransfer:
-                    description: Monthly Transfer of the Instance.
                     type: object
                   ports:
-                    description: Ports to the Instance.
                     items:
-                      description: Port of the Instance.
                       properties:
                         accessDirection:
-                          description: Access Direction for Protocol of the Instance(inbound/outbound).
                           type: string
                         accessFrom:
-                          description: Access From Protocol of the Instance.
                           type: string
                         accessType:
-                          description: Access Type Protocol of the Instance.
                           type: string
                         cidrListAliases:
-                          description: cidr List Aliases
                           items:
                             type: string
                           type: array
                         cidrs:
-                          description: cidrs
                           items:
                             type: string
                           type: array
                         commonName:
-                          description: CommonName for Protocol of the Instance.
                           type: string
                         fromPort:
-                          description: From Port of the Instance.
                           type: integer
                         ipv6Cidrs:
-                          description: IPv6 Cidrs
                           items:
                             type: string
                           type: array
                         protocol:
-                          description: Port Protocol of the Instance.
                           type: string
                         toPort:
-                          description: To Port of the Instance.
                           type: integer
                       type: object
                     type: array
@@ -221,28 +175,15 @@ spec:
                 - ports
                 type: object
               state:
-                description: Current State of the Instance.
                 type: object
               tags:
-                description: An array of key-value pairs to apply to this resource.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: 'The key name of the tag. You can specify a value
-                        that is 1 to 128 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 128
                       minLength: 1
                       type: string
                     value:
-                      description: 'The value for the tag. You can specify a value
-                        that is 0 to 256 Unicode characters in length and cannot be
-                        prefixed with aws:. You can use any of the following characters:
-                        the set of Unicode letters, digits, whitespace, _, ., /, =,
-                        +, and -.'
                       maxLength: 256
                       minLength: 0
                       type: string
@@ -251,9 +192,6 @@ spec:
                   type: object
                 type: array
               userData:
-                description: A launch script you can create that configures a server
-                  with additional user data. For example, you might want to run apt-get
-                  -y update.
                 type: string
             required:
             - blueprintId
@@ -343,30 +281,22 @@ spec:
               instanceArn:
                 type: string
               ipv6Addresses:
-                description: IPv6 addresses of the instance
                 items:
                   type: string
                 type: array
               isStaticIp:
-                description: Is the IP Address of the Instance is the static IP
                 type: boolean
               privateIpAddress:
-                description: Private IP Address of the Instance
                 type: string
               publicIpAddress:
-                description: Public IP Address of the Instance
                 type: string
               resourceType:
-                description: Resource type of Lightsail instance.
                 type: string
               sshKeyName:
-                description: SSH Key Name of the  Lightsail instance.
                 type: string
               supportCode:
-                description: Support code to help identify any issues
                 type: string
               userName:
-                description: Username of the  Lightsail instance.
                 type: string
             type: object
         required:

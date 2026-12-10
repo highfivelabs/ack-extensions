@@ -52,10 +52,8 @@ spec:
                   type: string
                 type: array
               grantName:
-                description: Name for the created Grant.
                 type: string
               homeRegion:
-                description: Home region for the created grant.
                 type: string
               licenseArn:
                 maxLength: 2048
@@ -68,15 +66,11 @@ spec:
               status:
                 type: string
               tags:
-                description: A list of tags to attach.
                 items:
-                  description: A key-value pair to associate with a resource.
                   properties:
                     key:
-                      description: The key name of the tag.
                       type: string
                     value:
-                      description: The value for the tag.
                       type: string
                   required:
                   - key
@@ -154,7 +148,6 @@ spec:
               grantArn:
                 type: string
               version:
-                description: The version of the grant.
                 type: string
             type: object
         required:
