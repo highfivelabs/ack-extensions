@@ -66,7 +66,9 @@ func FactsZip(in []byte) ([]byte, error) {
 			return nil, err
 		}
 		b, err := io.ReadAll(rc)
-		rc.Close()
+		if cerr := rc.Close(); err == nil {
+			err = cerr
+		}
 		if err != nil {
 			return nil, err
 		}
