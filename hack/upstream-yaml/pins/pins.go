@@ -79,7 +79,10 @@ type PR struct {
 type Patch struct {
 	File string `yaml:"file" json:"file"`
 	// Pin names the pin the series applies to.
-	Pin       string `yaml:"pin" json:"pin"`
+	Pin string `yaml:"pin" json:"pin"`
+	// What the patch does: the Markdown of its cell in UPSTREAM.md's patch
+	// table, which is rendered from here (RenderPatches).
+	What      string `yaml:"what,omitempty" json:"what,omitempty"`
 	Candidate string `yaml:"upstream_candidate,omitempty" json:"upstream_candidate,omitempty"`
 }
 
@@ -687,5 +690,15 @@ func Check(root string) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	return append(f.Problems(root), f.Agree(md)...), nil
+	p := append(f.Problems(root), f.Agree(md)...)
+	if f.rendersPatches() {
+		want, err := f.RenderPatches(md)
+		switch {
+		case err != nil:
+			p = append(p, err.Error())
+		case !bytes.Equal(want, md):
+			p = append(p, "UPSTREAM.md's patch table is not the render of upstream.yaml: edit upstream.yaml, then `task upstream:yaml-render`")
+		}
+	}
+	return p, nil
 }
