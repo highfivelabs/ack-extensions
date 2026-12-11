@@ -101,6 +101,25 @@ tasks:
     cmds:
       - hack/upstream.sh --check
 
+  "upstream:yaml-render":
+    desc: Rewrite UPSTREAM.md's patch table from upstream.yaml
+    dir: hack/upstream-yaml
+    cmds:
+      - go run . render ../..
+
+  "upstream:patch-add":
+    desc: 'List a patch file in upstream.yaml and render UPSTREAM.md: task upstream:patch-add FILE=patches/... PIN=... WHAT="..." CANDIDATE="..."'
+    dir: hack/upstream-yaml
+    requires:
+      vars: [FILE, PIN, WHAT, CANDIDATE]
+    env:
+      PATCH_FILE: '{{.FILE}}'
+      PATCH_PIN: '{{.PIN}}'
+      PATCH_WHAT: '{{.WHAT}}'
+      PATCH_CANDIDATE: '{{.CANDIDATE}}'
+    cmds:
+      - go run . add ../.. "$PATCH_FILE" "$PATCH_PIN" "$PATCH_WHAT" "$PATCH_CANDIDATE"
+
   "upstream:yaml-check":
     desc: Fail if upstream.yaml (UPSTREAM.md, machine-readable) and UPSTREAM.md disagree; needs no upstream checkout.
     dir: hack/upstream-yaml
@@ -354,7 +373,7 @@ tasks:
       - hack/ci/task-remote-test.sh {{.N | default "3"}}
 
   hooks:
-    desc: Install the pre-push hook (hack/hooks/pre-push, which runs task ci when HFL_PREPUSH_GATE=1) with core.hooksPath.
+    desc: Install the hooks (pre-commit checks upstream.yaml against UPSTREAM.md; pre-push runs task ci when HFL_PREPUSH_GATE=1) with core.hooksPath.
     cmds:
       - git config core.hooksPath hack/hooks
 

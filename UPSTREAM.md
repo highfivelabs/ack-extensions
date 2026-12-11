@@ -55,6 +55,7 @@ their ClusterRoles and IAM recommendations copied (below), all by
 
 `patches/code-generator/`, applied in order by `hack/upstream.sh`:
 
+<!-- patches: begin (rendered from upstream.yaml by `task upstream:yaml-render`; do not edit the rows) -->
 | Patch | What | Upstream? |
 | --- | --- | --- |
 | `0001-api-group-suffix-flag.patch` | adds `--api-group-suffix` to `ack-generate apis` and `controller`, so kinds generate into `<service>.aws.hfl.dev`; the generator already supports a suffix internally (its Crossplane path uses one) but its ACK commands always pass the default | offered as aws-controllers-k8s/code-generator#762 (2026-11-10), which also passes the flag to `release` |
@@ -62,6 +63,9 @@ their ClusterRoles and IAM recommendations copied (below), all by
 | `0003-slot-guard.patch` | the version-slot guard (`docs/slot-moves.md`): the `main.go` template binds `--slot`, adds the slot tag to ACK's default tags and wraps the resource manager factories with `pkg/slot`; the `registry.go` template adds the RBAC marker for core events (the guard's `SlotMismatch` events) | no: ours alone (it imports `pkg/slot`, an ack-extensions package) |
 | `0004-extend-ack-kinds.patch` | the `main.go` template calls `pkg/extend`'s `Setup` once ACK's service controller is bound to the manager, so a service's hand-written code can add controllers that extend ACK's own kinds (`docs/extensions.md`) | no: ours alone (it imports `pkg/extend`) |
 | `0005-reconcile-policy.patch` | the `main.go` template wraps the slot-guarded resource manager factories with `pkg/reconcilepolicy`, so every generated manager honours `krm.hfl.dev/reconcile-policy` (`pause`: no AWS call; `observe`: reads and reports drift, never writes; `docs/reconcile-policy.md`) | no: ours alone (it imports `pkg/reconcilepolicy`) |
+<!-- patches: end -->
+
+To add a patch, write its file, then `task upstream:patch-add FILE=patches/... PIN=... WHAT="..." CANDIDATE="..."`.
 
 ## Pull requests we opened upstream
 

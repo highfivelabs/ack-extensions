@@ -9,6 +9,9 @@
 #
 # Fields: docs in hack/upstream-yaml/pins/pins.go (a copy of
 # highfivelabs/factory internal/pins/pins.go).
+# The patch table in UPSTREAM.md is rendered from `patches` here: edit it
+# here and run `task upstream:yaml-render`. Add a patch with
+# `task upstream:patch-add`.
 schema: 1
 
 pins:
@@ -173,11 +176,11 @@ pull_requests:
     for: "offered by us: patch 0002 (CreateVolume off the shame list), with a test"
 
 patches:
-  - {file: patches/code-generator/0001-api-group-suffix-flag.patch, pin: code-generator, upstream_candidate: "offered: aws-controllers-k8s/code-generator#762"}
-  - {file: patches/code-generator/0002-sdk-v2-createvolume-output-shape.patch, pin: code-generator, upstream_candidate: "offered: aws-controllers-k8s/code-generator#763"}
-  - {file: patches/code-generator/0003-slot-guard.patch, pin: code-generator, upstream_candidate: "no: ours alone (the version-slot guard, docs/slot-moves.md)"}
-  - {file: patches/code-generator/0004-extend-ack-kinds.patch, pin: code-generator, upstream_candidate: "no: ours alone (extensions of ACK's kinds, docs/extensions.md)"}
-  - {file: patches/code-generator/0005-reconcile-policy.patch, pin: code-generator, upstream_candidate: "no: ours alone (krm.hfl.dev/reconcile-policy, docs/reconcile-policy.md)"}
+  - {file: patches/code-generator/0001-api-group-suffix-flag.patch, pin: code-generator, what: "adds `--api-group-suffix` to `ack-generate apis` and `controller`, so kinds generate into `<service>.aws.hfl.dev`; the generator already supports a suffix internally (its Crossplane path uses one) but its ACK commands always pass the default", upstream_candidate: "offered as aws-controllers-k8s/code-generator#762 (2026-11-10), which also passes the flag to `release`"}
+  - {file: patches/code-generator/0002-sdk-v2-createvolume-output-shape.patch, pin: code-generator, what: "takes EC2's `CreateVolume` off the generator's \"shame list\" of operations whose output keeps the v1 SDK's shape name: in aws-sdk-go-v2 the output is `CreateVolumeOutput`, and with the list entry the generator writes `*ec2.Volume`, which v2 does not have, so a generated `Volume` does not compile", upstream_candidate: "offered as aws-controllers-k8s/code-generator#763 (2026-11-10), with an assertion in `TestEC2_Volume`; the other EC2 entries (`CreateSnapshot`, `AttachVolume`, `DetachVolume`) are probably the same case and were left alone"}
+  - {file: patches/code-generator/0003-slot-guard.patch, pin: code-generator, what: "the version-slot guard (`docs/slot-moves.md`): the `main.go` template binds `--slot`, adds the slot tag to ACK's default tags and wraps the resource manager factories with `pkg/slot`; the `registry.go` template adds the RBAC marker for core events (the guard's `SlotMismatch` events)", upstream_candidate: "no: ours alone (it imports `pkg/slot`, an ack-extensions package)"}
+  - {file: patches/code-generator/0004-extend-ack-kinds.patch, pin: code-generator, what: "the `main.go` template calls `pkg/extend`'s `Setup` once ACK's service controller is bound to the manager, so a service's hand-written code can add controllers that extend ACK's own kinds (`docs/extensions.md`)", upstream_candidate: "no: ours alone (it imports `pkg/extend`)"}
+  - {file: patches/code-generator/0005-reconcile-policy.patch, pin: code-generator, what: "the `main.go` template wraps the slot-guarded resource manager factories with `pkg/reconcilepolicy`, so every generated manager honours `krm.hfl.dev/reconcile-policy` (`pause`: no AWS call; `observe`: reads and reports drift, never writes; `docs/reconcile-policy.md`)", upstream_candidate: "no: ours alone (it imports `pkg/reconcilepolicy`)"}
 
 # "What is copied": here (our paths) and from (the source's paths at a
 # pin's release, or at a pull request's head; a directory ends in /).

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# The pre-commit hook (task hooks installs it: core.hooksPath=hack/hooks).
+# When a commit touches upstream.yaml, UPSTREAM.md or patches/, it runs
+# task upstream:yaml-check's command, so the two cannot drift. It needs no
+# upstream checkout. It checks the files as they are in the work tree.
+set -euo pipefail
+
+staged="$(git diff --cached --name-only -- upstream.yaml UPSTREAM.md patches)"
+[[ -n "${staged}" ]] || exit 0
+
+ROOT="$(git rev-parse --show-toplevel)"
+# A git hook runs with GIT_DIR (and GIT_INDEX_FILE ...) set.
+# shellcheck disable=SC2046
+unset $(git rev-parse --local-env-vars)
+
+cd "${ROOT}/hack/upstream-yaml" && GOWORK=off go run . ../..
