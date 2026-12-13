@@ -52,7 +52,13 @@ func (f *File) RenderPatches(md []byte) ([]byte, error) {
 		if p.What == "" || strings.ContainsAny(p.What+p.Candidate, "\r\n") {
 			return nil, fmt.Errorf("upstream.yaml: patch %s needs a one-line `what` and `upstream_candidate`", filepath.Base(p.File))
 		}
-		out = append(out, fmt.Sprintf("| `%s` | %s | %s |", filepath.Base(p.File), p.What, p.Candidate))
+		// Controllers reuse patch names, so a row outside code-generator
+		// says whose it is.
+		name := "`" + filepath.Base(p.File) + "`"
+		if dir := filepath.Base(filepath.Dir(p.File)); dir != "code-generator" && dir != "." {
+			name += " (" + dir + ")"
+		}
+		out = append(out, fmt.Sprintf("| %s | %s | %s |", name, p.What, p.Candidate))
 	}
 	return []byte(strings.Join(append(out, lines[end:]...), "\n")), nil
 }

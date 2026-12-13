@@ -4329,6 +4329,9 @@ such fields, and the ec2 patch that ends an unapplied change with a terminal
 condition. Proven on moto with ACK's released controllers and with the
 patches. Left:
 - **Nothing installs the patched CRDs** (question 29).
+- **No routine check that the controller patches still apply at their pins.**
+  `task ack:immutable -- --check` (the `0001` patches) and a `PATCHED=1`
+  matrix run (both) are run by hand after a pin move.
 - `HostedZone.hostedZoneConfig.comment` is never sent; route53-controller is
   not pinned here.
 - The RDS lower-case rule is in the CRDs only: code-generator cannot emit it.
