@@ -13,7 +13,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 copy="$(mktemp -d)"
 trap 'rm -rf "${copy}"' EXIT
 mkdir -p "${ROOT}/.cache/out"
-git -C "${ROOT}" ls-files -z | (cd "${ROOT}" && xargs -0 tar -cf -) | tar -xf - -C "${copy}"
+git -C "${ROOT}" checkout-index --all --prefix="${copy}/"
 mkdir -p "${copy}/.cache" "${copy}/bin"
 [[ ! -d "${ROOT}/.cache/moto-venv" ]] || ln -s "${ROOT}/.cache/moto-venv" "${copy}/.cache/moto-venv"
 cd "${copy}"
