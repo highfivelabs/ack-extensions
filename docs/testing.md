@@ -39,25 +39,34 @@ the example fits our kind, not what the service does with its values.
 
 ## Live runs
 
-- **Where:** the sandbox account `$AWS_SANDBOX_ACCOUNT_ID` only (`.env.example`),
-  as the role `ack-extensions-live-tests`, from offload VMs in
-  `$OFFLOAD_PROJECT` started with `--sa "$OFFLOAD_SA"`
-  (federation, no stored keys), with `ACK_EXT_LIVE=create-real-aws-resources`.
-  Never from the laptop, never with a laptop AWS profile.
+- **Where:** the sandbox account `hfl-test` (`$AWS_SANDBOX_ACCOUNT_ID`) in
+  `us-east-2` only, as the IAM role `hfl-ack-live-tests` (declared in
+  `tf-infra`), assumed from GitHub Actions over OIDC
+  (`sts:AssumeRoleWithWebIdentity`, no stored keys, no session tags) in the
+  `live` GitHub environment (which deploys from `main` only and requires a
+  reviewer's approval on each run), with `ACK_EXT_LIVE=create-real-aws-resources`.
+  A `workflow_dispatch` workflow on `main` in the `live` environment is
+  planned under BND-502 (`docs/live-runs.md`). Never from a laptop, never
+  with a laptop AWS profile or stored keys.
 - **What:** sampled over time, not every kind on every change. Free kinds
   first (configuration objects: filters, rules, policies, settings), then
   cheap ones; anything billed hourly (transit gateways, endpoints, firewalls)
   only with a reason and its teardown checked. One ledger row per kind per
   run in `docs/live-runs.md`; a kind is "untested on real AWS" until it has
   one.
-- **Today (2026-11-16):** the live-test role in the AWS test account
-  `hfl-test` is the catalog's `google-federated-role` instance, applied
-  through ACK (`docs/live-runs.md`). It holds the ACK-kind suite's
-  permissions (`task test-live SUITE=ack`, HFL-623). When a test adds a
-  call, regenerate `cloudcontrol/config/live/role-policies.yaml`, update
-  the catalog instance and apply it again. A test deletes every fixture
-  it makes with the SDK and everything it retains (on a live run nothing
-  else would; the sweeper finds only what carries the run's tag).
+- **Identity and scope (BND-502):** `hfl-ack-live-tests` (`tf-infra`
+  `terragrunt/global/aws/live-tests/ack-extensions`) is scoped to `us-east-2`
+  and the services under test (EC2 networking, Route 53, IAM, KMS, S3, RDS,
+  EKS), restricted to resources carrying the tag `hfl.dev/live=ack-extensions`
+  (EC2, KMS), the name prefix `hfl-live-ack-` (IAM, S3, RDS, EKS, KMS
+  aliases), or records under `*.hfl-live.test` (Route 53), with permissions
+  boundary `hfl-ack-live-boundary` (`AWS_LIVE_BOUNDARY_ARN`) required on any
+  IAM role a run creates and account-wide S3 Block Public Access enforced on
+  `hfl-test` (`docs/live-runs.md`). The earlier `ack-extensions-live-tests`
+  offload-VM role (catalog `google-federated-role` chart, used for the
+  2026-11 runs in the ledger) is historical. A test deletes every fixture it
+  makes with the SDK and everything it retains (on a live run nothing else
+  would; the sweeper finds only what carries the run's tag).
 
 ## Rechecking the fake against real AWS
 

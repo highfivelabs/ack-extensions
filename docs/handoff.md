@@ -324,8 +324,9 @@ git makes has no sign-off: amend it.
   `fake_py`. `task noaws` (in `task check`) fails otherwise; never add an
   exemption to it.
 - Real AWS only through a live run (sandbox account `$AWS_SANDBOX_ACCOUNT_ID`, role
-  `ack-extensions-live-tests`, offload VMs, `ACK_EXT_LIVE`; `docs/live-runs.md`);
-  everything else is moto only. Never
+  `hfl-ack-live-tests`, GitHub Actions OIDC in the `live` environment on `main`
+  with a reviewer's approval, `ACK_EXT_LIVE`; planned under BND-502;
+  `docs/live-runs.md`); everything else is moto only. Never
   catch an error and report success. Never claim a check passed that did not run.
 - Never open, comment on or review upstream PRs or issues; reading them is
   fine. Never create or change a GitHub repository's visibility.

@@ -315,8 +315,11 @@ tasks:
   # Live tests against the real sandbox account (docs/live-runs.md). Never
   # run by check or any task it runs (hack/noaws checks that); refuse to
   # start without ACK_EXT_LIVE=create-real-aws-resources and ACCOUNT equal
-  # to AWS_SANDBOX_ACCOUNT_ID (.env.example). Run on an offload VM with --sa (federated
-  # credentials, hack/live/credentials.sh).
+  # to AWS_SANDBOX_ACCOUNT_ID (.env.example). The live-test role is tf-infra's
+  # hfl-ack-live-tests, assumed from GitHub Actions over OIDC in the `live`
+  # environment on `main` with a reviewer's approval (workflow_dispatch planned
+  # under BND-502); task test-live / hack/live/credentials.sh is the legacy
+  # offload-VM harness.
   test-live:
     desc: 'The Cloud Control e2e tests (SUITE=cloudcontrol, the default) or the ACK-kind tests (SUITE=ack) against the fake, then the real sandbox account: ACK_EXT_LIVE=create-real-aws-resources task test-live ACCOUNT=<id> ROLE_ARN=<arn> [SUITE=ack] [TESTS="TestDetector"] (docs/live-runs.md).'
     requires:

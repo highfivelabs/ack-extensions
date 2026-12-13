@@ -22,23 +22,21 @@ both suites take the run's region (`region` in `cloudcontrol/test/e2e`,
 region (a KMS replica key, ECR cross-region replication) cannot run
 live until the policy allows one.
 
-**Status, 2026-11-15:** the sandbox account is the AWS test account
-`hfl-test` (`$AWS_SANDBOX_ACCOUNT_ID`), created 2026-11-14 for tests only.
-The stack of 2026-11-10 sat in the wrong account and the builder deleted
-it (Open decisions O26c), which is why runs from 2026-11-12 were refused.
-Earlier (2026-11-10): the sandbox account was the O5 account. The builder deployed the stack
-`ack-extensions-live-tests` there (in us-east-2; IAM is global), trusting the offload runner service account
-`$OFFLOAD_SA` in the new organization's dev project, so live runs start
-offload VMs in that project. The identifiers come from the environment
-(a git-ignored `.env`; `.env.example` lists them), never from the
-repository:
+**Status (BND-502):** the sandbox account is the AWS test account
+`hfl-test` (`$AWS_SANDBOX_ACCOUNT_ID`), in `us-east-2`. The live-test
+identity is the IAM role `hfl-ack-live-tests`, declared in `tf-infra`
+(`terragrunt/global/aws/live-tests/ack-extensions` via
+`terraform/aws/live-test-role`, alongside account-wide S3 Block Public
+Access in `terragrunt/global/aws/live-tests/account`). It is assumed from
+GitHub Actions over OIDC in the repository's `live` GitHub environment
+(which deploys from `main` only and requires a reviewer's approval on each
+run). No live-run workflow is committed yet; a `workflow_dispatch` workflow
+on `main` in the `live` environment is planned under BND-502 (below).
 
-```sh
-set -a; . ./.env; set +a   # AWS_SANDBOX_ACCOUNT_ID, OFFLOAD_PROJECT, OFFLOAD_BUCKET, OFFLOAD_SA
-../offload/offload run --machine e2-standard-8 --sa "$OFFLOAD_SA" ...
-```
-
-That project has 12 vCPUs of quota: one 8-vCPU VM at a time.
+The ledger rows from 2026-11-10 through 2026-11-16 ran earlier against the
+legacy offload-VM role `ack-extensions-live-tests` (a catalog
+`google-federated-role` chart instance). That earlier setup is kept only for
+reference beside the legacy `task test-live` harness (below).
 
 ## What keeps it apart
 
@@ -52,7 +50,7 @@ cannot take it:
 | The Taskfile sets `CLOUDCONTROL_E2E_TARGET=fake` for every task; built without `-tags live`, `real` fails | `Taskfile.yml`, `cloudcontrol/test/e2e/harness_test.go` |
 | An explicit opt-in on every run: `ACK_EXT_LIVE=create-real-aws-resources` | `hack/live/run.sh`, `cloudcontrol/test/live` |
 | The account must be `AWS_SANDBOX_ACCOUNT_ID` (from the environment; unset refuses the run), and STS must say the credentials are that account's | the same |
-| Federated credentials only; stored keys, a profile or an endpoint override in the environment refuse the run | `hack/live/credentials.sh`, `cloudcontrol/test/live` |
+| Federated OIDC credentials only (`hfl-ack-live-tests` from GitHub Actions in the `live` environment; stored keys, a profile or an endpoint override in the environment refuse the run) | `tf-infra`, `cloudcontrol/test/live` (and legacy `hack/live/credentials.sh`) |
 | The manager never holds real credentials: it still runs under `pkg/fakeaws` (fake keys, dead proxy, a loopback endpoint), and a recorder in the test process signs its requests again with the run's credentials and forwards only Cloud Control and STS `GetCallerIdentity` | `cloudcontrol/test/live/recorder.go` |
 
 For the ACK-kind tests the forwarder (`cloudcontrol/test/live/forward.go`)
@@ -69,198 +67,98 @@ The recorder also keeps the tests' call-log checks (one `replace` per change,
 no update on a resync) valid on a live run: it records every Cloud Control
 call as the fake does.
 
-## Credentials: federation from the offload VMs
+## The live-test identity: `hfl-ack-live-tests` (GitHub Actions OIDC)
 
-No AWS keys are stored anywhere. On an offload VM started with `--sa`,
-`hack/live/credentials.sh` asks Google's metadata server for an ID token of
-the VM's service account, with the audience `ack-extensions-live-tests`,
-writes it to a file, and exports `AWS_WEB_IDENTITY_TOKEN_FILE` and
-`AWS_ROLE_ARN`; the AWS SDK then calls `AssumeRoleWithWebIdentity`. A
-background loop writes a fresh token every 30 minutes (tokens last an
-hour); the role's sessions last an hour at most.
+No AWS keys, static secrets or certificates exist for live runs. The role
+and account guardrails live in `tf-infra` under
+`terragrunt/global/aws/live-tests/` (`ack-extensions` via
+`terraform/aws/live-test-role`, and `account` via
+`terraform/aws/sandbox-account`; BND-502):
 
-## The live-test role: a catalog chart instance
+- **Role and session:** `hfl-ack-live-tests` in the `hfl-test` sandbox
+  account, region `us-east-2`, with `max_session_duration` set to 10,800
+  seconds (3 hours, to cover EKS cluster create, update and delete).
+- **OIDC trust and session tags:** `sts:AssumeRoleWithWebIdentity` from the
+  account's GitHub OIDC provider (`https://token.actions.githubusercontent.com`,
+  client ID `sts.amazonaws.com`), conditioned with `StringEquals` on:
+  - `token.actions.githubusercontent.com:aud` = `sts.amazonaws.com`
+  - `token.actions.githubusercontent.com:sub` = the exact immutable-ID
+    subject for this repository's `live` environment
+    (`repo:highfivelabs@<org-id>/ack-extensions@<repo-id>:environment:live`,
+    no wildcards).
+  The trust policy grants `sts:AssumeRoleWithWebIdentity` only — **no
+  `sts:TagSession` and no session tags**. Isolation is enforced on
+  resources (resource tags, name prefixes, DNS domain and permissions
+  boundaries) rather than session tags.
+- **GitHub environment (`live`):** managed in `tf-infra` (`prod/github`).
+  Only `main` may deploy to `live`, and every run waits for a reviewer's
+  approval. The role ARN and permissions boundary ARN are stored as `live`
+  environment secrets (`AWS_LIVE_ROLE_ARN` and `AWS_LIVE_BOUNDARY_ARN`) so
+  the AWS account ID stays out of git and public workflow logs; neither
+  secret grants access on its own.
+- **Service and region guardrails (`hfl-ack-live-guard`):** the role's
+  policies (`hfl-ack-live-ec2`, `hfl-ack-live-iam`, `hfl-ack-live-data`,
+  `hfl-ack-live-guard`) allow only EC2 networking, Route 53, IAM roles and
+  policies, KMS, S3, RDS, EKS and `sts:GetCallerIdentity` in `us-east-2`.
+  Every other service and every other region (except global `iam:*`,
+  `route53:*`, `s3:ListAllMyBuckets` and `sts:GetCallerIdentity`) is
+  explicitly denied.
+- **Resource scoping:** the role can mutate only what carries its mark:
+  - **EC2 and KMS:** resource tag `hfl.dev/live=ack-extensions` required on
+    creation (`aws:RequestTag/hfl.dev/live`) and on changes or deletes
+    (`aws:ResourceTag/hfl.dev/live`).
+  - **IAM, S3, RDS, EKS and KMS aliases:** resource name prefix
+    `hfl-live-ack-`.
+  - **Route 53:** record set changes restricted to `*.hfl-live.test`.
+- **Permissions boundary and self-protection:** every IAM role a live run
+  creates must attach the `hfl-ack-live-boundary` policy
+  (`AWS_LIVE_BOUNDARY_ARN`), which allows read-only describes only
+  (`ec2:Describe*`, `elasticloadbalancing:Describe*`, `kms:DescribeKey` in
+  `us-east-2`). The live-test role is explicitly denied removing a
+  permissions boundary (`iam:DeleteRolePermissionsBoundary`), modifying
+  itself or any `hfl-ack-live-*` policy, or calling
+  `s3:PutAccountPublicAccessBlock`.
+- **Account-wide S3 Block Public Access:** `terragrunt/global/aws/live-tests/account`
+  enables all four S3 Block Public Access settings across `hfl-test`, so no
+  bucket created by a live run can be public.
 
-Setup like this role goes through Bundt's own machinery, catalog charts on
-ACK, never hand-written CloudFormation or CLI commands (the builder's rule,
-bundt `asks/estate-answers.md`, 2026-11-13). The role
-`ack-extensions-live-tests` is an instance of the
-catalog's
+## Starting a live run (planned, BND-502)
+
+No live-test workflow exists in `.github/workflows/` yet. Under **BND-502**,
+live runs are planned to start from a manual `workflow_dispatch` workflow on
+`main` targeting the `live` GitHub environment:
+
+1. A maintainer dispatches the workflow on `main` (selecting the target
+   suite or tests).
+2. GitHub pauses the job at the `live` environment gate until a required
+   reviewer approves the run.
+3. With `id-token: write`, the job requests a GitHub OIDC token for
+   `sts.amazonaws.com` and assumes `secrets.AWS_LIVE_ROLE_ARN`
+   (`hfl-ack-live-tests`) via `sts:AssumeRoleWithWebIdentity` (no stored
+   keys, no session tags).
+4. The job runs the selected tests in `us-east-2` with
+   `ACK_EXT_LIVE=create-real-aws-resources`, marking EC2/KMS resources with
+   `hfl.dev/live=ack-extensions`, naming IAM/S3/RDS/EKS resources under
+   `hfl-live-ack-`, attaching `secrets.AWS_LIVE_BOUNDARY_ARN`
+   (`hfl-ack-live-boundary`) to any IAM role it creates, and cleaning up all
+   test resources afterward.
+
+## Legacy offload-VM harness (`task test-live`)
+
+Before `hfl-ack-live-tests` was built in `tf-infra`, the 2026-11-10 through
+2026-11-16 runs in the ledger below used an earlier role
+(`ack-extensions-live-tests`, an instance of the catalog's
 [`google-federated-role`](https://github.com/highfivelabs/krm-packages/tree/main/charts/aws/google-federated-role)
-chart: `charts/aws/google-federated-role/tests/ack-extensions-live-tests.values.yaml`
-there. It renders the same role, trust (IAM's built-in
-`accounts.google.com` principal, conditions on `sub` and `oaud`, no IAM
-OIDC provider), session limit, tag and managed policy statements as the
-CloudFormation template that made it (`7d67acc`), compared statement for
-statement on 2026-11-15 (the chart's README, "The ack-extensions live-test
-role"). It differs in two ways: its managed policy is named
-`ack-extensions-live-tests-part-1` (CloudFormation generated one), and the
-budget alarm is not in it (no ACK controller or ack-extensions kind serves
-AWS Budgets yet: a gap here, so the alarm stays in the stack).
+chart applied through ACK) assumed from GCP offload Spot VMs via Google
+metadata server ID tokens (`hack/live/credentials.sh`).
 
-The instance carries a placeholder unique ID (the catalog is public); the
-real one is set where it is deployed (`--set-string
-google_service_account_unique_id=...`, from `gcloud iam service-accounts
-describe "$OFFLOAD_SA" --format='value(uniqueId)'`).
-
-**The builder's answer (2026-11-15, item AWSROLE-ADOPT):** "as recommended
-(Deploy the chart instance through ACK with the role adopted in place (same
-name, no gap in live runs), check one task test-live run, then delete the
-CloudFormation stack and drop the template's role and policies from the
-generator's output. Keep the budget alarm as the one CloudFormation piece
-until ack-extensions serves AWS Budgets.)"
-
-**Status, 2026-11-15: deployed, the role adopted in place.** On an offload
-Spot VM, a kind cluster ran ACK's iam-controller v1.11.3 (the catalog's
-pin) with the test account's admin credentials (region us-east-2, the only
-one the organization's SCP allows; ACK's own resource tags off). The chart
-instance was rendered with the offload service account's real unique ID,
-`deletion_policy: ABANDON` (so deleting an object never deletes the role or
-policy) and the stack's two tags (`hfl.dev/owner`, `hfl.dev/purpose`) beside
-the chart's `purpose`; the `Role` carried
-`services.k8s.aws/adoption-policy: adopt-or-create`. What it showed:
-
-- before applying, the render's trust policy and managed policy document
-  equalled the live role's, statement for statement;
-- ACK adopted the role (`services.k8s.aws/adopted: "true"`, both objects
-  `ACK.ResourceSynced`); its one change was the attached policy: it made
-  `ack-extensions-live-tests-part-1` (the same document) and attached it in
-  place of the stack's `ack-extensions-live-tests-LiveTestPolicy1-...`. The
-  role kept its `RoleId` and creation date: it was never deleted or
-  recreated;
-- the kind cluster and the VM were deleted after; nothing in a cluster
-  manages the role now. To change it (a new `liveKinds` entry), apply the
-  instance again the same way (`adopt-or-create` adopts it again);
-- `task test-live` assumed the adopted role on the next run (ledger,
-  2026-11-15).
-
-Then the stack let go of the role and its policy without deleting them: an
-update set `DeletionPolicy: Retain` on both, and the next update, from the
-regenerated template, removed them (`DELETE_SKIPPED`, 2026-11-16). The
-stack-made policy `ack-extensions-live-tests-LiveTestPolicy1-...` is still
-in the account, detached (no attachments) and in no stack: nothing uses it,
-and deleting it is left to the builder. The stack keeps the budget alarm
-only.
-
-**Applied again, 2026-11-16 (HFL-623), three times:** with the ACK-kind
-suite's statements (catalog #229), then the Auto Scaling and fixture
-clean-up actions (#231), then the IAM, ECS and Lambda clean-ups (#233).
-Each time the same way on an offload Spot VM: the chart instance rendered
-with the real unique ID, `deletion_policy: ABANDON`, the stack's tags,
-`adopt-or-create` on every object, ACK's resource tags off. A `Policy` is
-adopted by its ARN, not its name: each existing one also carries
-`services.k8s.aws/adoption-fields: {"arn": "arn:aws:iam::<account>:policy/<name>"}`
-(without it ACK called `CreatePolicy` and was refused
-`EntityAlreadyExists`). The role now has three policies, `part-1` to
-`part-3`, split to 5,900 characters (the chart writes a longer document
-than iamgen measures). The temporary admin credentials went to the
-offload bucket for the run and were deleted after it.
-
-**Applied a fifth time, 2026-11-16 (HFL-623 follow-ups):** with the
-calls of the default EC2 kinds (ACKQ16-1: `DefaultVPC`,
-`DefaultNetworkACL`, `DefaultRouteTable`; `ec2:CreateDefaultVpc`,
-`ec2:ReplaceNetworkAclEntry` and others), their fixtures' clean-up
-(`ec2:DeleteNetworkAcl`) and `s3:PutObjectRetention` (the Bucket
-extension's Object Lock test), from the krm-packages branch of the follow-up
-PR, the same way (offload run `off-apply-1116064933-4643`; all four
-objects `ACK.ResourceSynced`, each existing policy adopted by its ARN).
-Each policy's default version was then read back with the account's
-admin profile: all three equal the render, statement for statement, each
-attached once. The temporary credentials object was deleted after.
-
-## The live-test role's policies and the sandbox account's template
-
-`task cloudcontrol:generate` writes both from `cloudcontrol/types.yaml`
-(`task check` fails if either is stale):
-
-- `cloudcontrol/config/live/role-policies.yaml`: the role's managed
-  policies, as the chart instance's `policies` value (keys `part-1`, ...).
-  They hold the Cloud Control actions and handler permissions of the kinds
-  sampled on live runs (`liveKinds` in `types.yaml`), their list handlers'
-  and `cloudformation:ListResources` for the sweeper, and the tests' own
-  fixtures (`liveTestActions`), split to IAM's 6,144-character limit and
-  kept within IAM's default of 10 managed policies per role (the generator
-  fails beyond it, and `TestLiveRoleWithinManagedPolicyLimit` checks the
-  committed file). Every other kind is proven on the fakes only (plan
-  question 21): a live run of a test whose kind is not in `liveKinds` is
-  refused by IAM. Adding a kind to `liveKinds` needs these statements
-  copied into the catalog instance and the instance applied again. The
-  trust (IAM's built-in `accounts.google.com` principal, conditions on
-  `accounts.google.com:sub`, the service account's unique ID, and
-  `accounts.google.com:oaud`, the audience `ack-extensions-live-tests`, at
-  most an hour) is the chart's. No IAM OIDC provider: one for
-  `https://accounts.google.com` takes over every Google ID token in the
-  account and refuses any whose audience is not on its client ID list; the
-  first deploy in `hfl-test` (2026-11-15) broke the account's other
-  Google-federated role (`hfl-test-admin`, audience `sts.amazonaws.com`)
-  until the stack was deleted.
-  For the ACK-kind suite the policies also hold statement
-  `LiveRunACKKinds` (`hack/cloudcontrol-gen/liveack.go`): every
-  ACK-generated kind's calls as `task ack:iam` reads them (`pkg/ackiam`),
-  the Organizations kinds left out (they need the organization's
-  management account, which the sandbox account is not); every SDK
-  operation the tests call themselves (each `&<service>.<Operation>Input`
-  in `tests/e2e`, the Organizations tests left out); and
-  `tests/e2e/live-actions.yaml` (ACK's own kms and s3 controllers that the
-  extension tests run, fixtures' extra actions, the sweeper's ACK pass). A
-  test that adds a fixture call needs the file regenerated, its statements
-  copied into the catalog instance, and the instance applied again.
-- `cloudcontrol/config/live/sandbox-account.yaml`: the stack
-  `ack-extensions-live-tests` (us-east-2), holding only `BudgetAlarm`, a
-  monthly cost budget (default USD 50) with e-mail alerts at 80% of actual
-  and 100% of forecast spend. It stays CloudFormation until an ACK
-  controller or an ack-extensions kind serves AWS Budgets. To change it, in
-  the sandbox account only (profile `hfl-test`, the account's keyless admin
-  role; never the management or Identity Center account):
-
-```sh
-AWS_PROFILE=hfl-test aws cloudformation deploy --stack-name ack-extensions-live-tests --region us-east-2 \
-  --template-file cloudcontrol/config/live/sandbox-account.yaml \
-  --parameter-overrides AlertEmail=<address>
-```
-
-Set `AWS_SANDBOX_ACCOUNT_ID` to the account ID in the `.env` of whoever
-starts live runs (never in the repository).
-
-**Found on the first deploy (2026-11-10, run `ackx-11101802-5696`):** the
-trust works. The VM's ID token for `$OFFLOAD_SA`
-carries `iss` `https://accounts.google.com`, `aud`
-`ack-extensions-live-tests`, and `azp` = `sub` = the service account's unique ID;
-`AssumeRoleWithWebIdentity` into `ack-extensions-live-tests` succeeded and
-STS named account `$AWS_SANDBOX_ACCOUNT_ID`. The provider lists both the audience
-and the unique ID, so this run cannot tell which claim IAM compares with
-the list; removing one of the two client IDs and running again would
-tell. The role's permissions had a gap: the template's sweeper and fixture
-statement (`LiveRunSweeperAndFixtures`) was dropped when generated, so the
-sweep before the run was refused `cloudformation:ListResources` and the
-run stopped before any test reached AWS (nothing was created). Fixed in
-`hack/cloudcontrol-gen/live.go`; the stack needs redeploying from the
-regenerated template.
-
-**What was to be confirmed on the first deploy:**
-
-- IAM also accepts `accounts.google.com` as a built-in federated principal
-  without an OIDC provider resource; the template makes the provider, as
-  required. Which token claim IAM compares with the provider's
-  client ID list for Google (`aud`, the audience, or `azp`, the service
-  account's unique ID) is why both are listed. For the built-in principal
-  AWS documents `accounts.google.com:aud` as the `azp` claim,
-  `accounts.google.com:oaud` as `aud` and `accounts.google.com:sub` as
-  `sub`; the trust policy conditions only on `sub`, the unique ID, which
-  no other principal's token carries.
-- The role's resources are `*` (the schemas name actions, not ARNs);
-  scoping is a reviewed step after the first run shows what is used.
-
-## Running one
-
-On an offload VM (credentials need its service account):
-
-```sh
-../offload/offload run --sa "$OFFLOAD_SA" --prep 'task tools' -- \
-  env ACK_EXT_LIVE=create-real-aws-resources AWS_SANDBOX_ACCOUNT_ID="$AWS_SANDBOX_ACCOUNT_ID" \
-  task test-live ACCOUNT="$AWS_SANDBOX_ACCOUNT_ID" \
-  ROLE_ARN="arn:aws:iam::$AWS_SANDBOX_ACCOUNT_ID:role/ack-extensions-live-tests" TESTS=TestDetector
-```
+`hack/live/run.sh` (invoked by `task test-live`), `hack/live/sweep` (`task
+live-sweep`, `task live-list`), and the generated legacy files
+`cloudcontrol/config/live/role-policies.yaml` (policies for the earlier
+catalog chart instance, checked by `TestLiveRoleWithinManagedPolicyLimit`)
+and `cloudcontrol/config/live/sandbox-account.yaml` (monthly USD 50 budget
+alarm stack) remain in the repository from that harness until the planned
+GitHub Actions workflow (BND-502) replaces it.
 
 `hack/live/run.sh` runs the tests against the fake, then against the
 account with `CLOUDCONTROL_E2E_TARGET=real`. `SUITE=ack` runs `tests/e2e`
