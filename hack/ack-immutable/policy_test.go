@@ -34,6 +34,22 @@ const (
 	tableFile  = "../../docs/immutable-create-only.md"
 )
 
+// lists are the guarded fields that are lists of strings: AWS may answer them
+// in another order.
+var lists = map[string]bool{
+	"ec2.Instance.ipv6Addresses": true, "ec2.Instance.securityGroups": true,
+	"eks.FargateProfile.subnets": true, "rds.DBProxy.vpcSubnetIDs": true,
+}
+
+// rebuilt are objects and lists of objects the released controllers write back
+// from AWS's answer in another shape: guarding one would refuse the
+// controller's own write.
+var rebuilt = []string{
+	"ec2.FlowLog.destinationOptions", "ec2.Instance.cpuOptions", "ec2.Instance.launchTemplate",
+	"ec2.Instance.networkInterfaces", "eks.Cluster.outpostConfig", "eks.FargateProfile.selectors",
+	"lambda.EventSourceMapping.selfManagedEventSource",
+}
+
 type kindID struct{ service, kind string }
 
 func (k kindID) plural() string {
@@ -66,7 +82,7 @@ func expected(t *testing.T) map[kindID]map[string]bool {
 	}
 	row := regexp.MustCompile("(?m)^\\| (\\w+) \\| (\\w+) \\| `[^`]*` \\| `([^`]+)` \\| (marked[^|]*) \\|$")
 	for _, m := range row.FindAllStringSubmatch(string(raw), -1) {
-		add(kindID{m[1], m[2]}, m[3], strings.Contains(m[4], "lower case"))
+		add(kindID{m[1], m[2]}, m[3], strings.Contains(m[4], "any case"))
 	}
 	if len(out) < 20 {
 		t.Fatalf("%s: only %d kinds with marked fields", tableFile, len(out))
@@ -252,17 +268,38 @@ func TestCreateOnlyPolicies(t *testing.T) {
 			time.Sleep(200 * time.Millisecond)
 		}
 		for _, f := range fields {
+			if lists[k.service+"."+k.kind+"."+f] {
+				l := a.create(k, map[string]any{f: []any{"a", "b"}})
+				a.refused(l, f, map[string]any{f: []any{"a", "c"}})
+				a.refused(l, f, map[string]any{f: []any{"a"}})
+				a.accepted(l, map[string]any{f: []any{"b", "a"}})
+				continue
+			}
 			set1 := a.create(k, map[string]any{f: "Abc"})
 			a.refused(set1, f, map[string]any{f: "other"})
 			a.accepted(set1, map[string]any{"other": "y"})
 			if want[k][f] {
-				// AWS stores it in lower case and the controller writes that back.
+				// AWS stores it in one case and the controller writes that back;
+				// the manifest, applied again, still has the user's.
 				a.accepted(set1, map[string]any{f: "abc"})
+				a.accepted(a.create(k, map[string]any{f: "abc"}), map[string]any{f: "Abc"})
 			} else {
 				a.refused(set1, f, map[string]any{f: "abc"})
 			}
 			// A value the controller fills in later (late initialization).
 			a.accepted(a.create(k, nil), map[string]any{f: "a"})
+		}
+	}
+
+	for _, r := range rebuilt {
+		p := strings.Split(r, ".")
+		if want[kindID{p[0], p[1]}][p[2]] {
+			t.Errorf("%s is guarded, and the controller rewrites it", r)
+		}
+	}
+	for _, p := range policies {
+		if p.Labels["aws.hfl.dev/policy"] != "create-only" || bindings[p.Name].Labels["aws.hfl.dev/policy"] != "create-only" {
+			t.Errorf("%s: want the label that removes them all", p.Name)
 		}
 	}
 
