@@ -17,6 +17,10 @@ import (
 // returned, so the difference is sent: taking the object's value regardless
 // reported a change as made that was never sent.
 //
+// A create-only property is left as the object's: nothing could be sent for
+// it, and a handler that omits or reshapes it must not end the object with a
+// terminal error.
+//
 // spec is the observed spec being built, desired the object's, props what
 // GetResource returned.
 func (m *manager) keepNestedWriteOnly(spec, desired, props map[string]any) {
@@ -36,6 +40,10 @@ func (m *manager) keepNestedWriteOnly(spec, desired, props map[string]any) {
 		f := names.ToField[name]
 		v, ok := desired[f]
 		if !ok || m.s.Sets().WriteOnly.Has(cfn.Pointer(name)) {
+			continue
+		}
+		if m.s.Sets().CreateOnly.Has(cfn.Pointer(name)) {
+			spec[f] = v
 			continue
 		}
 		// A copy, so that stripping it leaves the model's and spec's alone.

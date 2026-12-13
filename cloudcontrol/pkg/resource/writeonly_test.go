@@ -50,3 +50,23 @@ func TestKeepNestedWriteOnly(t *testing.T) {
 		}
 	}
 }
+
+// A create-only property stays the object's whatever AWS answers: nothing
+// could be sent for it.
+func TestKeepNestedWriteOnlyCreateOnly(t *testing.T) {
+	s, err := cfn.Parse([]byte(`{
+	  "typeName": "AWS::Test::Thing",
+	  "properties": {"Source": {"type": "object", "properties": {"Bucket": {"type": "string"}, "Secret": {"type": "string"}}}},
+	  "createOnlyProperties": ["/properties/Source"],
+	  "writeOnlyProperties": ["/properties/Source/Secret"]
+	}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := &manager{t: &registry.Type{}, s: s}
+	spec := map[string]any{}
+	m.keepNestedWriteOnly(spec, map[string]any{"source": map[string]any{"bucket": "a", "secret": "s"}}, map[string]any{})
+	if _, kept := spec["source"]; !kept {
+		t.Error("a create-only property AWS omits must stay the object's")
+	}
+}
