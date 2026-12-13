@@ -122,7 +122,7 @@ func main() {
 }
 
 func appendRows(path string, rows []row) error {
-	f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+	f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
 	if err != nil {
 		return err
 	}
@@ -335,7 +335,7 @@ func addRule(file string, names []string, rule string) error {
 		indent+"x-kubernetes-validations:",
 		indent+"- message: "+celMessage,
 		indent+"  rule: "+rule)
-	return os.WriteFile(file, []byte(strings.Join(lines, "")), 0o644)
+	return os.WriteFile(file, []byte(strings.Join(lines, "")), 0o600)
 }
 
 // goName is the Go field path of a CRD field path, read from the API types:
@@ -397,11 +397,11 @@ func mark(file, kind, name string) error {
 	_, resources := lookup(root, "resources", false)
 	if resources == nil {
 		lines = append(lines, "resources:\n", "  "+kind+":\n", "    fields:\n", "      "+name+":\n", "        is_immutable: true\n")
-		return os.WriteFile(file, []byte(strings.Join(lines, "")), 0o644)
+		return os.WriteFile(file, []byte(strings.Join(lines, "")), 0o600)
 	}
 	rk, res := lookup(resources, kind, true)
-	switch {
-	case rk == nil:
+	switch rk {
+	case nil:
 		p := pad(resources.Content[0])
 		k, _ := lookup(root, "resources", false)
 		lines = insert(lines, k.Line, p+kind+":", p+"  fields:", p+"    "+name+":", p+"      is_immutable: true")
@@ -431,7 +431,7 @@ func mark(file, kind, name string) error {
 	if err := yaml.Unmarshal([]byte(out), &check); err != nil {
 		return fmt.Errorf("%s: after marking %s.%s: %w", file, kind, name, err)
 	}
-	return os.WriteFile(file, []byte(out), 0o644)
+	return os.WriteFile(file, []byte(out), 0o600)
 }
 
 func run(zipPath, service, dir string) ([]row, error) {
