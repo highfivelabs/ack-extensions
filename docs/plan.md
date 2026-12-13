@@ -4322,6 +4322,19 @@ Before it can run on a real cluster:
     - **Each new reference resolved end to end**: proven by the generic
       tests and the CRD, not per type on the fake.
 
+**Fields ACK cannot change (BND-502; `docs/mutation-matrix.md`).** Built:
+`patches/<service>-controller/0001-immutable-create-only-fields.patch`, from
+CloudFormation's `createOnlyProperties`, for the pinned controllers that have
+such fields, and the ec2 patch that ends an unapplied change with a terminal
+condition. Proven on moto with ACK's released controllers and with the
+patches. Left:
+- **Nothing installs the patched CRDs** (question 29).
+- `HostedZone.hostedZoneConfig.comment` is never sent; route53-controller is
+  not pinned here.
+- The RDS lower-case rule is in the CRDs only: code-generator cannot emit it.
+- Live runs on AWS of the same matrix, and Cloud Control's real handlers.
+- `S3 Bucket` tagging and `EKS Cluster` readiness, which moto cannot show.
+
 ## 9. Open questions
 
 1. **Fields on existing ACK kinds** (Secrets Manager rotation in PR #69,
@@ -5223,3 +5236,28 @@ Before it can run on a real cluster:
     keep `Host` and the Outposts types excluded (dedicated hardware,
     billed or set up with AWS outside a chart). Not changed until the
     builder answers.
+29. **Should this install refuse create-only changes on ACK's own kinds?**
+    (2026-12-12, BND-502.) ACK's CRDs come from ACK's charts and its
+    controllers from upstream's images, so the patches under `patches/` change
+    nothing that is installed. On released ACK the matrix found 10 changes
+    reported synced while AWS kept the old value, and 2 that made a second
+    resource (`docs/mutation-matrix.md`).
+
+    Recommended: offer the patches upstream, and meanwhile generate a
+    `ValidatingAdmissionPolicy` per kind from the same CloudFormation data and
+    install it with the operator. It refuses the edit at admission without
+    owning ACK's CRDs or images. Alternatives: install patched CRDs (a second
+    owner for ACK's CRDs, and every ACK upgrade can overwrite them); build and
+    run patched controllers (a fork of each, and the only way to get the ec2
+    hook fix before upstream takes it); wait for upstream (the false successes
+    stay). Not built until the builder answers.
+30. **Should Cloud Control kinds replace ACK's for the types with false
+    successes?** (2026-12-12, BND-502.) On the fake, Cloud Control kinds
+    refused every create-only and name change tried, and compare against a
+    fresh read, with no per-type code.
+
+    Recommended: not yet. Real handlers have not been seen, the types would
+    get a second kind each with its own references and a migration, and
+    question 29's policy closes the create-only half for less. Decide after
+    the live runs of the same matrix.
+

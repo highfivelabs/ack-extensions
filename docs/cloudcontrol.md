@@ -165,6 +165,11 @@ reconciler does the rest. Nothing in it names a type.
   an array is replaced whole, never patched by position (the awscc bugs
   #3259, #3302, #3234); a write-only property is sent when its digest
   changed, unless it is also create-only.
+- **Write-only values inside a property AWS returns** (a source group's name
+  in a security group's rules, a password in a list of users): the object's
+  value of the whole property stands only while AWS shows everything else it
+  asks for; otherwise the object is compared with what AWS returned, and the
+  difference is sent (BND-502; `cloudcontrol/pkg/resource/writeonly.go`).
 - **Delete.** `DeleteResource`; in progress, the token is recorded and the
   next pass finishes it; `NotFound` is done. `deletion-policy: retain` is
   ACK's runtime's, unchanged.
