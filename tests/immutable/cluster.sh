@@ -112,18 +112,31 @@ for svc in ${SERVICES}; do
     --set aws.credentials.secretName=aws-creds \
     --set log.level=debug \
     --set image.pullPolicy=IfNotPresent >/dev/null
+  patched=""
   # PATCHED=1: the pin's CRDs plus patches/<service>-controller/.
   if [[ "${PATCHED:-0}" == 1 ]]; then
+    src="${ROOT}/.cache/ack-controllers/${svc}-controller"
+    [[ ! -e "${src}/.git" ]] || { git -C "${src}" checkout -q --force HEAD && git -C "${src}" clean -qfd; }
     for p in "${ROOT}/patches/${svc}-controller/"*.patch; do
       [[ -e "${p}" ]] || continue
-      src="${ROOT}/.cache/ack-controllers/${svc}-controller"
-      git -C "${src}" checkout -q --force HEAD
       git -C "${src}" apply "${p}"
       kubectl apply --server-side --force-conflicts -f "${src}/helm/crds" >/dev/null
-      echo "applied $(basename "${p}") to ${svc}'s CRDs"
+      echo "applied $(basename "${p}") to ${svc}-controller"
     done
+    # A patch to the controller's code: its binary, built from the patched
+    # pin, in place of the released one.
+    src="${ROOT}/.cache/ack-controllers/${svc}-controller"
+    if [[ -e "${src}/.git" ]] && ! git -C "${src}" diff --quiet -- '*.go'; then
+      (cd "${src}" && CGO_ENABLED=0 GOOS=linux GOARCH="${arch}" GOTOOLCHAIN=auto go build -o "${work}/patched-${svc}/controller" ./cmd/controller)
+      printf 'FROM %s\nCOPY controller /bin/controller\n' "${image}" >"${work}/patched-${svc}/Dockerfile"
+      docker load -i "${work}/${svc}.tar" >/dev/null
+      docker build -q -t "${image}-patched" "${work}/patched-${svc}" >/dev/null
+      kind load docker-image --name "${CLUSTER}" "${image}-patched" >/dev/null
+      patched="${image}-patched"
+    fi
   fi
   deploy="$(kubectl -n "${NS}" get deploy -l "app.kubernetes.io/name=${svc}-chart" -o jsonpath='{.items[0].metadata.name}')"
+  [[ -z "${patched}" ]] || kubectl -n "${NS}" set image "deploy/${deploy}" "controller=${patched}" >/dev/null
   # shellcheck disable=SC2046
   kubectl -n "${NS}" set env "deploy/${deploy}" $(go run ./hack/noaws env "${FAKE_AWS}" "${KUBE_HOST}") >/dev/null
   kubectl -n "${NS}" rollout status "deploy/${deploy}" --timeout=180s >/dev/null

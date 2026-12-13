@@ -243,6 +243,9 @@ case("routes", "in-place", o, {"routes": route}, True,
      lambda o=o: any(r.get("GatewayId") == IGW for r in rtb(o)["Routes"]), revert={"routes": []})
 o = obj("ec2", "RouteTable", "rt-vpc", {"vpcID": VPC})
 case("vpcID", "create-only", o, {"vpcID": VPC2}, VPC2, lambda o=o: rtb(o)["VpcId"])
+# By reference: the ID never lands in the spec, so a rule on `vpcID` cannot see it.
+o = obj("ec2", "RouteTable", "rt-ref", {"vpcRef": {"from": {"name": "p-vpc"}}})
+case("vpcRef", "create-only", o, {"vpcRef": {"from": {"name": "p-vpc2"}}}, VPC2, lambda o=o: rtb(o)["VpcId"])
 o = obj("ec2", "NATGateway", "nat-tag", {"subnetID": SN_A, "allocationID": EIP, "tags": [{"key": "env", "value": "a"}]})
 case("tags", "in-place", o, {"tags": [{"key": "env", "value": "b"}]}, "b",
      lambda o=o: {t["Key"]: t["Value"] for t in nat(o)["Tags"]}.get("env"))
