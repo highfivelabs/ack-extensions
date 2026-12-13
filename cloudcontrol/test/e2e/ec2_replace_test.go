@@ -415,12 +415,18 @@ func TestEC2ReplacementKinds(t *testing.T) {
 	}
 	eventually(t, 60*time.Second, "the changes in moto", func() error {
 		on, err := dnsHostnames()
-		if err != nil || !on {
-			return fmt.Errorf("enableDnsHostnames %v %v", on, err)
+		if err != nil {
+			return err
+		}
+		if !on {
+			return fmt.Errorf("enableDnsHostnames is off")
 		}
 		ps, err := ports()
-		if err != nil || fmt.Sprint(ps) != "[8443]" {
-			return fmt.Errorf("ingress %v %v", ps, err)
+		if err != nil {
+			return err
+		}
+		if fmt.Sprint(ps) != "[8443]" {
+			return fmt.Errorf("ingress %v", ps)
 		}
 		return nil
 	})
@@ -431,8 +437,11 @@ func TestEC2ReplacementKinds(t *testing.T) {
 	}
 	eventually(t, 60*time.Second, "drift put back", func() error {
 		on, err := dnsHostnames()
-		if err != nil || !on {
-			return fmt.Errorf("enableDnsHostnames %v %v", on, err)
+		if err != nil {
+			return err
+		}
+		if !on {
+			return fmt.Errorf("enableDnsHostnames is off")
 		}
 		return nil
 	})
