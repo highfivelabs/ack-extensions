@@ -94,6 +94,22 @@ Every other object that references the ACK object (`vpcRef`, `subnetRefs`,
 ACK's kinds or ours) must first be given the ID instead, or its reference
 stops resolving.
 
+The install's create-only policies (BND-507,
+[`immutable-create-only.md`](immutable-create-only.md)) refuse that swap on an
+ACK object where the field is create-only, even though the ID names the same
+resource: `spec.vpcRef cannot be replaced by spec.vpcID`. For such an object,
+delete its kind's binding, make the swap, and apply the policies again:
+
+```sh
+kubectl delete validatingadmissionpolicybinding ack-extensions-create-only-ec2-subnets
+# make the swap
+kubectl apply --server-side -k config/admission
+```
+
+While the binding is gone, no create-only change to that kind is refused.
+`TestAdoptFromACK` runs with the policies installed and checks both the
+refusal and the swap without the binding.
+
 For each object:
 
 1. Note its ID (`status.vpcID`, `status.subnetID`, `status.id`,
@@ -141,9 +157,11 @@ point an ACK object and a Cloud Control object at one resource.
 
 What has to be true first:
 
-1. A live run of the matrix's five types agrees with the fake: the handlers
-   refuse or apply what the fake did, and an adoption changes only the tags.
-   None has been run.
+1. A live run of the five Cloud Control types agrees with the fake: the
+   handlers refuse or apply what the fake did, and an adoption changes only the
+   tags. None has been run, and the `live-aws` workflow
+   ([`live-runs.md`](live-runs.md)) does not do it: its mutation matrix runs
+   ACK's kinds only.
 2. The fields below are covered, or nothing in use needs them.
 
 ## What these kinds do not manage

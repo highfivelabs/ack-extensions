@@ -521,6 +521,27 @@ This installs our CRDs, each manager's ClusterRole, `ACKContext`, and the
 operator in `ack-extensions-system`. The operator then runs our managers
 two ways.
 
+The install also puts admission policies on ACK's own kinds: a change to a
+field AWS cannot modify (a subnet's `cidrBlock`, a role's `path`) is refused
+with an error naming the field, instead of being accepted and never applied
+(`docs/mutation-matrix.md`). Needs Kubernetes 1.30 or later.
+
+To turn one kind's policy off, delete its `ValidatingAdmissionPolicyBinding`,
+`ack-extensions-create-only-<service>-<plural>`. Applying the install again
+puts it back, so leave it out of what you apply (a kustomize patch with
+`$patch: delete`) to keep it off. Going back to an earlier release does not
+remove the policies; this does:
+
+```sh
+kubectl delete validatingadmissionpolicy,validatingadmissionpolicybinding -l aws.hfl.dev/policy=create-only
+```
+
+An object edited before the policies were installed may hold a value AWS
+never applied, and putting it back is a change the policy refuses. To repair
+it, delete that kind's binding, set the field to what AWS holds, and apply the
+install again. Deleting the object instead deletes the AWS resource too,
+unless it is annotated `services.k8s.aws/deletion-policy: retain`.
+
 ### Per environment: `ACKContext` (the default for account-level kinds)
 
 An environment is a namespace. An `ACKContext` named `ack` in it lists

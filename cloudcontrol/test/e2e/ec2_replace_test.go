@@ -4,6 +4,7 @@
 package e2e
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -20,9 +21,12 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/ec2"
 	ec2types "github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	admissionv1 "k8s.io/api/admissionregistration/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
+	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/envtest"
+	"sigs.k8s.io/yaml"
 
 	"github.com/highfivelabs/ack-extensions/pkg/fakeaws"
 )
@@ -89,6 +93,59 @@ func startACKEC2(t *testing.T, e *env) {
 			t.Logf("ACK ec2-controller output:\n%s", logs.String())
 		}
 	})
+}
+
+// installCreateOnly applies config/admission/create-only.yaml (BND-507),
+// which the install ships, to the test's API server.
+func installCreateOnly(t *testing.T, e *env) {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join(repoRoot(t), "config", "admission", "create-only.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, doc := range bytes.Split(raw, []byte("\n---\n")) {
+		u := &unstructured.Unstructured{}
+		if err := yaml.Unmarshal(doc, &u.Object); err != nil {
+			t.Fatal(err)
+		}
+		if err := e.c.Create(e.ctx, u); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+// referenceSwapNeedsBindingGone pins what the migration doc says of an ACK
+// object that stays with ACK and refers to one that moves: the install's
+// policy refuses to swap its reference for the ID until its kind's binding
+// is deleted. It lives outside the namespace ACK's controller watches.
+func referenceSwapNeedsBindingGone(t *testing.T, e *env, vpcID string) {
+	t.Helper()
+	u := ackObj("Subnet", "stays-with-ack", map[string]any{"cidrBlock": "10.50.9.0/24",
+		"vpcRef": map[string]any{"from": map[string]any{"name": "net"}}})
+	u.SetNamespace("default")
+	if err := e.c.Create(e.ctx, u); err != nil {
+		t.Fatal(err)
+	}
+	swap := func() error {
+		cur := e.get(t, u)
+		unstructured.RemoveNestedField(cur.Object, "spec", "vpcRef")
+		if err := unstructured.SetNestedField(cur.Object, vpcID, "spec", "vpcID"); err != nil {
+			return err
+		}
+		return e.c.Update(e.ctx, cur, client.DryRunAll)
+	}
+	eventually(t, time.Minute, "the policy refuses the swap", func() error {
+		if err := swap(); err == nil || !strings.Contains(err.Error(), "spec.vpcRef cannot be replaced by spec.vpcID") {
+			return fmt.Errorf("got %v", err)
+		}
+		return nil
+	})
+	b := &admissionv1.ValidatingAdmissionPolicyBinding{}
+	b.Name = "ack-extensions-create-only-ec2-subnets"
+	if err := e.c.Delete(e.ctx, b); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, time.Minute, "the swap passes without the binding", swap)
 }
 
 func ackObj(kind, name string, spec map[string]any) *unstructured.Unstructured {
@@ -170,6 +227,7 @@ func TestAdoptFromACK(t *testing.T) {
 	}
 	e := start(t, replacementKinds...)
 	startACKEC2(t, e)
+	installCreateOnly(t, e)
 	c := ec2.NewFromConfig(e.moto)
 
 	tags := []any{map[string]any{"key": "team", "value": "network"}}
@@ -193,6 +251,7 @@ func TestAdoptFromACK(t *testing.T) {
 	if _, err := c.CreateTags(e.ctx, &ec2.CreateTagsInput{Resources: []string{sgID}, Tags: []ec2types.Tag{{Key: aws.String("team"), Value: aws.String("network")}}}); err != nil {
 		t.Fatal(err)
 	}
+	referenceSwapNeedsBindingGone(t, e, vpcID)
 	before := inventory(t, e, c)
 	teamTagged := func() []string {
 		out, err := c.DescribeTags(e.ctx, &ec2.DescribeTagsInput{Filters: []ec2types.Filter{{Name: aws.String("key"), Values: []string{"team"}}}})

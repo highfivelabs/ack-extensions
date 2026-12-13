@@ -191,6 +191,9 @@ tasks:
       - task: go:committed
         vars: {PATHS: services apis config, WHAT: generated files}
       - task: cloudcontrol:generated
+      # The patches, their table and config/admission/create-only.yaml still
+      # match the pins (fetches each ACK controller).
+      - hack/ack-immutable.sh --check
       # ACK's generated code fails vet's composites check (unkeyed fields in
       # metav1.Time and acktypes.VersionInfo literals), as ACK's own
       # controllers do; every other analyzer runs.

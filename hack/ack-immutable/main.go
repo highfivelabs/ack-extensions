@@ -7,7 +7,11 @@
 // (`self == oldSelf`) to the controller's CRDs. It edits a checkout of the
 // controller in place; hack/ack-immutable.sh turns the edit into a patch.
 //
-//	go run ./hack/ack-immutable -zip SCHEMAS -service rds -dir CHECKOUT -report FILE
+//	go run ./hack/ack-immutable -zip SCHEMAS -service rds -dir CHECKOUT -report FILE -fields FIELDS
+//	go run ./hack/ack-immutable -fields FIELDS -policy config/admission/create-only.yaml
+//
+// The second form writes the install's admission policies (policy.go) from
+// the fields every run of the first gathered.
 //
 // conditionalCreateOnlyProperties are reported and never marked: whether
 // they change in place depends on the values.
@@ -57,6 +61,10 @@ var fieldName = map[string]string{
 	"iam.Policy.ManagedPolicyName":       "name",
 }
 
+// rewritten is why an object, or a list of objects, is not marked where the
+// controller writes it back from AWS's answer.
+const rewritten = "the controller writes it back into the spec from AWS's answer, which may add to it or reorder it, and the rule would refuse that"
+
 // excluded holds create-only properties that must not be marked, with the
 // reason. Each was reviewed by hand.
 var excluded = map[string]string{
@@ -64,8 +72,18 @@ var excluded = map[string]string{
 	"ec2.TransitGatewayVPCAttachment.SubnetIds":             "the controller adds and removes subnets in place (`ModifyTransitGatewayVpcAttachment`)",
 	"ec2.VPCEndpoint.DnsOptions/PrivateDnsPreference":       "the controller changes it in place for endpoint types that allow it (`customUpdateVPCEndpoint`)",
 	"ec2.VPCEndpoint.DnsOptions/PrivateDnsSpecifiedDomains": "the controller changes it in place for endpoint types that allow it (`customUpdateVPCEndpoint`)",
+	"ec2.FlowLog.DestinationOptions":                        rewritten,
+	"ec2.Instance.CpuOptions":                               rewritten,
+	"ec2.Instance.LaunchTemplate":                           rewritten,
+	"ec2.Instance.NetworkInterfaces":                        rewritten,
+	"eks.Capability.Configuration/ArgoCd/AwsIdc":            rewritten,
+	"eks.Cluster.OutpostConfig":                             rewritten,
+	"eks.FargateProfile.Selectors":                          rewritten,
+	"lambda.EventSourceMapping.SelfManagedEventSource":      rewritten,
 	"ecr.PullThroughCacheRule.CredentialArn":                "the controller changes it in place (`UpdatePullThroughCacheRule`)",
 	"ecr.PullThroughCacheRule.CustomRoleArn":                "the controller changes it in place (`UpdatePullThroughCacheRule`)",
+	"ecr.Repository.EncryptionConfiguration":                "its `encryptionType` is marked; a rule on the whole object would refuse the key ARN the controller writes into `kmsKey`",
+	"ecr.Repository.EncryptionConfiguration/KmsKey":         "AWS answers with the key's ARN and the controller writes it back into the spec, which the rule would refuse",
 	"eks.Cluster.EncryptionConfig":                          "it can be added to a cluster once (`AssociateEncryptionConfig`); the controller refuses other changes as terminal",
 	"lambda.Version.ProvisionedConcurrencyConfig":           "the controller changes it in place (`updateProvisionedConcurrency`)",
 	"lambda.LayerVersion.CompatibleArchitectures":           "ACK applies a change by publishing a new layer version",
@@ -80,11 +98,12 @@ var excluded = map[string]string{
 	"rds.DBInstance.KmsKeyId":                               "AWS answers with the key's ARN and the controller writes it back into the spec, which the rule would refuse",
 }
 
-// lowercased holds the names AWS stores in lower case. The controller writes
-// the stored value back into the spec, so their rule lets exactly that change
-// through. The generator cannot emit such a rule, so these are marked in the
-// CRDs only, not in generator.yaml.
-var lowercased = map[string]bool{
+// caseless holds the names AWS compares without regard to case and may
+// answer in another one. The controller writes the answer back into the spec,
+// and the user applies their own spelling again, so their rule compares
+// lower-cased values. The generator cannot emit such a rule, so these are
+// marked in the CRDs only, not in generator.yaml.
+var caseless = map[string]bool{
 	"rds.DBCluster.DBClusterIdentifier":                       true,
 	"rds.DBCluster.DBSubnetGroupName":                         true,
 	"rds.DBCluster.SourceDBClusterIdentifier":                 true,
@@ -93,6 +112,7 @@ var lowercased = map[string]bool{
 	"rds.DBClusterParameterGroup.DBClusterParameterGroupName": true,
 	"rds.DBInstance.DBClusterIdentifier":                      true,
 	"rds.DBInstance.DBInstanceIdentifier":                     true,
+	"rds.DBInstance.DBName":                                   true,
 	"rds.DBParameterGroup.DBParameterGroupName":               true,
 	"rds.DBSnapshot.DBInstanceIdentifier":                     true,
 	"rds.DBSnapshot.DBSnapshotIdentifier":                     true,
@@ -101,7 +121,7 @@ var lowercased = map[string]bool{
 	"rds.GlobalCluster.SourceDBClusterIdentifier":             true,
 }
 
-const lowerRule = "self == oldSelf || self == oldSelf.lowerAscii()"
+const caselessRule = "self.lowerAscii() == oldSelf.lowerAscii()"
 
 type row struct{ Service, Kind, Property, Field, Result string }
 
@@ -110,8 +130,20 @@ func main() {
 	service := flag.String("service", "", "ACK service")
 	dir := flag.String("dir", "", "checkout of <service>-controller at the pin")
 	report := flag.String("report", "", "append the mapping table's rows to this file")
+	fields := flag.String("fields", "", "append the fields the admission policies keep to this file")
+	policy := flag.String("policy", "", "write the admission policies of -fields here, and do nothing else")
 	flag.Parse()
-	rows, err := run(*zipPath, *service, *dir)
+	if *policy != "" {
+		if err := render(*fields, *policy); err != nil {
+			fmt.Fprintln(os.Stderr, "ack-immutable:", err)
+			os.Exit(1)
+		}
+		return
+	}
+	rows, keep, err := run(*zipPath, *service, *dir)
+	if err == nil && *fields != "" {
+		err = appendGuarded(*fields, keep)
+	}
 	if err == nil && *report != "" {
 		err = appendRows(*report, rows)
 	}
@@ -230,9 +262,9 @@ func insert(lines []string, line int, text ...string) []string {
 }
 
 type crd struct {
-	kind  string
-	files []string
-	spec  *yaml.Node
+	kind, group, plural string
+	files               []string
+	spec                *yaml.Node
 }
 
 func crds(dir, service string) ([]*crd, error) {
@@ -254,7 +286,8 @@ func crds(dir, service string) ([]*crd, error) {
 			}
 			c := byKind[kind]
 			if c == nil {
-				c = &crd{kind: kind, spec: path(versions.Content[0], "schema", "openAPIV3Schema", "properties", "spec")}
+				c = &crd{kind: kind, group: path(root, "spec", "group").Value, plural: path(root, "spec", "names", "plural").Value,
+					spec: path(versions.Content[0], "schema", "openAPIV3Schema", "properties", "spec")}
 				byKind[kind] = c
 			}
 			c.files = append(c.files, f)
@@ -434,20 +467,25 @@ func mark(file, kind, name string) error {
 	return os.WriteFile(file, []byte(out), 0o600)
 }
 
-func run(zipPath, service, dir string) ([]row, error) {
+func run(zipPath, service, dir string) ([]row, []guarded, error) {
 	if service == "" || dir == "" {
-		return nil, fmt.Errorf("-service and -dir are required")
+		return nil, nil, fmt.Errorf("-service and -dir are required")
 	}
 	all, err := schemas(zipPath)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	kinds, err := crds(dir, service)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	if len(kinds) == 0 {
-		return nil, fmt.Errorf("no CRDs in %s", dir)
+		return nil, nil, fmt.Errorf("no CRDs in %s", dir)
+	}
+	// Read before any CRD file is edited.
+	keep, err := unappliable(service, kinds)
+	if err != nil {
+		return nil, nil, err
 	}
 	svc := service
 	if s := cfnService[service]; s != "" {
@@ -490,25 +528,26 @@ func run(zipPath, service, dir string) ([]row, error) {
 			default:
 				rule := celRule
 				r.Result = "marked"
-				if lowercased[key] {
-					rule, r.Result = lowerRule, "marked in the CRD only: AWS stores it in lower case"
+				if caseless[key] {
+					rule, r.Result = caselessRule, "marked in the CRD only: AWS may answer it in any case"
 				} else {
 					goPath, err := goName(dir, c.kind, names)
 					if err != nil {
-						return nil, err
+						return nil, nil, err
 					}
 					if err := mark(filepath.Join(dir, "generator.yaml"), sdkName(dir, c.kind), goPath); err != nil {
-						return nil, err
+						return nil, nil, err
 					}
 				}
 				for _, f := range c.files {
 					if err := addRule(f, names, rule); err != nil {
-						return nil, err
+						return nil, nil, err
 					}
 				}
+				keep = append(keep, c.guard(names, rule == caselessRule))
 			}
 			rows = append(rows, r)
 		}
 	}
-	return rows, nil
+	return rows, keep, nil
 }

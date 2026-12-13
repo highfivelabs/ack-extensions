@@ -94,7 +94,7 @@ itself lives in its own repository and is never changed from here.
   `$AWS_SANDBOX_ACCOUNT_ID` (`hfl-test`) only, through role
   `hfl-ack-live-tests` only (assumed from GitHub Actions over OIDC in the
   `live` environment on `main`, with a reviewer's approval on each run;
-  planned `workflow_dispatch` workflow under BND-502; `docs/live-runs.md`),
+  `.github/workflows/live-aws.yml`; `docs/live-runs.md`),
   with `ACK_EXT_LIVE` set.
   Never on a laptop, never with stored keys, never in any other account,
   and never from `task check`. Every live resource carries the run's mark

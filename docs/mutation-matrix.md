@@ -5,14 +5,14 @@ applied, refused, or reported as applied while AWS keeps the old value
 (BND-502). Measured on 2026-12-12 and 13 on kind against moto 5.2.5, with
 ACK's released controllers (ec2 v1.23.1, iam v1.11.3, kms v1.7.0,
 rds v1.14.2, s3 v1.15.0, route53 v1.8.0, eks v1.26.0). No run reached real
-AWS yet: the live-test role (`hfl-ack-live-tests`) is built in `tf-infra`,
-and the `workflow_dispatch` workflow on `main` in the `live` environment is
-planned under BND-502 ([`live-runs.md`](live-runs.md)). [`immutable-fields.md`](immutable-fields.md)
+AWS yet: the workflow that makes one is `.github/workflows/live-aws.yml`
+(BND-512; "Live, on real AWS" below). [`immutable-fields.md`](immutable-fields.md)
 has how ACK decides what is immutable.
 
 ```sh
 tests/immutable/matrix.sh             # released CRDs and controllers
 PATCHED=1 tests/immutable/matrix.sh   # with patches/<service>-controller/
+POLICY=1 tests/immutable/matrix.sh    # released ACK plus the install's policies
 tests/immutable/cloudcontrol.sh       # the Cloud Control column
 ```
 
@@ -41,11 +41,117 @@ The Cloud Control column is 10 changes on 5 EC2 kinds, not the 36.
   ends `VPC.instanceTenancy` and `RouteTable.vpcRef` with a terminal
   condition. `HostedZone.hostedZoneConfig.comment` stays silent.
 
+## The install's admission policies
+
+`config/admission/create-only.yaml` (BND-507, `docs/plan.md` question 29)
+refuses the same changes on the released CRDs and controllers: one
+`ValidatingAdmissionPolicy` and binding per ACK kind, installed by
+`config/default`. `hack/ack-immutable.sh` writes it from the fields the
+patches mark, plus those `patches/ec2-controller/0002` refuses. The refusal
+names the field:
+
+```text
+spec.cidrBlock cannot be changed after the resource is created: put it back, or delete the object and create it again
+```
+
+It differs from the patches in three ways:
+
+* A change is refused before it is stored, `VPC.instanceTenancy` and
+  `vpcRef` included, instead of a terminal condition afterwards.
+* Replacing a create-only ID by its reference (`vpcID` by `vpcRef`), or the
+  reference by the ID, is refused even where both name the same thing:
+  admission cannot resolve a reference.
+* A list of strings is compared as a set, so AWS answering in another order
+  is not a change.
+* It can be turned off per kind, by deleting that kind's
+  `ValidatingAdmissionPolicyBinding` (README, "Install").
+
+Objects and lists of objects that a controller writes back from AWS's answer
+(`Instance.networkInterfaces`, for one) are not marked, here or in the
+patches: the rule would refuse the controller's own write
+([`immutable-create-only.md`](immutable-create-only.md) lists each). A change
+to one behaves as on released ACK.
+
+Like the CRD rule `self == oldSelf`, it compares a field only when the object
+held it before and after, so the controller can fill in a value AWS chose.
+The same opening is left: taking a field out and then setting another value,
+in two edits, is not refused. Kinds served from ACK's `main` that the matrix
+does not run are covered by `hack/ack-immutable/policy_test.go` (envtest, a
+stand-in CRD per kind), which checks the policy, not the controller.
+
+`HostedZone.hostedZoneConfig.comment` is still accepted and never sent: AWS
+changes it in place, so no admission rule should refuse it. The fix is the
+controller's (`UpdateHostedZoneComment`), listed for upstream.
+
+### Measured with the policies (2026-12-13)
+
+`POLICY=1 tests/immutable/matrix.sh` on a Spot VM: released ACK, moto, and the
+policies installed. It runs one case more than the table under "Results"
+(`Subnet.availabilityZone`), 37 in all:
+
+| Outcome | Cases |
+| --- | --- |
+| Refused at admission | 23 |
+| Applied (one on a `Cluster` that never reaches Ready on moto) | 10 |
+| Not applied, and the object says so (`VPC.cidrBlocks`) | 1 |
+| Silent false success (`HostedZone.hostedZoneConfig.comment`) | 1 |
+| Not measurable on moto (`Bucket` tagging, `DBSubnetGroup.description`) | 2 |
+
+No case made a second resource, and the mixed-case `DBInstance` synced. The run
+fails unless each case the patches closed is refused with a message naming the
+field.
+
+## Live, on real AWS
+
+`.github/workflows/live-aws.yml` runs this matrix with the install's
+policies on the sandbox account (`docs/live-runs.md`, "The mutation matrix
+on real AWS"). The column is filled from the first approved run's
+`summary.md`.
+
+| Kind | Class | Change | moto, with the policies | Real AWS |
+| --- | --- | --- | --- | --- |
+| VPC | in-place | `tags` | applied | |
+| VPC | create-only | `cidrBlocks (primary)` | not applied, reported | |
+| VPC | create-only | `instanceTenancy (conditional)` | refused at admission | |
+| Subnet | in-place | `mapPublicIPOnLaunch` | applied | |
+| Subnet | create-only | `cidrBlock` | refused at admission | |
+| Subnet | create-only | `availabilityZone` | refused at admission | |
+| SecurityGroup | in-place | `ingressRules` | applied | |
+| SecurityGroup | create-only | `vpcID` | refused at admission | |
+| SecurityGroup | name | `name` | refused at admission | |
+| RouteTable | in-place | `routes` | applied | |
+| RouteTable | create-only | `vpcID` | refused at admission | |
+| RouteTable | create-only | `vpcRef` | refused at admission | |
+| NATGateway | in-place | `tags` | applied | |
+| NATGateway | create-only | `subnetID` | refused at admission | |
+| HostedZone | in-place | `hostedZoneConfig.comment` | silent false success | |
+| HostedZone | name | `name` | refused at admission | |
+| RecordSet | in-place | `ttl` | applied | |
+| RecordSet | create-only | `hostedZoneID` | refused at admission | |
+| RecordSet | name | `name` | refused at admission | |
+| Role | in-place | `description` | applied | |
+| Role | create-only | `path` | refused at admission | |
+| Role | name | `name` | refused at admission | |
+| Policy | in-place | `policyDocument` | applied | |
+| Policy | create-only | `description` | refused at admission | |
+| Policy | name | `name` | refused at admission | |
+| Key | in-place | `description` | refused at admission | |
+| Key | create-only | `keySpec (AWS: fixed; not in CloudFormation's list)` | refused at admission | |
+| Bucket | in-place | `tagging` | not measurable on moto | |
+| Bucket | name | `name` | refused at admission | |
+| DBInstance | in-place | `allocatedStorage` | applied | |
+| DBInstance | create-only | `storageEncrypted` | refused at admission | |
+| DBInstance | name | `dbInstanceIdentifier` | refused at admission | |
+| DBSubnetGroup | in-place | `description` | not measurable on moto | |
+| DBSubnetGroup | name | `name` | refused at admission | |
+| Cluster | in-place | `logging` | applied (object never Ready on moto) || not run (`plan.md` question 32) |
+| Cluster | create-only | `roleARN` | refused at admission | |
+| Cluster | name | `name` | refused at admission | |
+
 ## What the patches are
 
-Nothing this repository builds or installs changes: ACK's controllers run from
-upstream's images, and their CRDs are installed from ACK's charts
-(`docs/plan.md` section 9, question 29).
+The patches themselves install nothing: ACK's controllers run from upstream's
+images, and their CRDs from ACK's charts.
 
 * `patches/<service>-controller/0001-immutable-create-only-fields.patch`,
   generated by `hack/ack-immutable.sh` from CloudFormation's
@@ -54,10 +160,11 @@ upstream's images, and their CRDs are installed from ACK's charts
   [`immutable-create-only.md`](immutable-create-only.md). The API server can
   now refuse an edit it accepted before. A field the controller really does
   change in place is excluded.
-* RDS names AWS stores in lower case have the CRD rule
-  `self == oldSelf || self == oldSelf.lowerAscii()`. With the plain rule, an
+* RDS names AWS compares without regard to case have the CRD rule
+  `self.lowerAscii() == oldSelf.lowerAscii()`. With the plain rule, an
   instance written as `Matrix-Mixed-Case` never synced: the controller writes
   AWS's lower-cased value back into the spec, and the rule refused it. The
+  same rule lets the manifest, with its own spelling, be applied again. The
   generator cannot emit this rule, so these are in the CRDs only.
 * `patches/ec2-controller/0002-refuse-unapplied-changes.patch`: the
   hand-written updates of `Subnet`, `SecurityGroup`, `RouteTable`, `VPC` and
