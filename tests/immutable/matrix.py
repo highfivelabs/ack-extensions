@@ -28,6 +28,8 @@ PREFIX = os.environ.get("MATRIX_PREFIX", "")
 DOMAIN = os.environ.get("MATRIX_DOMAIN", "matrix.test")
 BUCKET = PREFIX + os.environ.get("MATRIX_RUN", "") + "-" if LIVE else "matrix-"
 BOUNDARY = os.environ.get("MATRIX_BOUNDARY", "")
+# What answers, as distinct from LIVE's names: a dry run has both.
+MOTO = os.environ.get("MATRIX_TARGET", "moto") == "moto"
 WAIT = int(os.environ.get("MATRIX_WAIT", "420"))
 # All the waits together stop here, so a stuck object still leaves time to
 # write the table inside the job's limit.
@@ -480,13 +482,13 @@ for c in CASES:
 
 def outcome(c):
     # moto's ModifyDBSubnetGroup removes the group (moto/rds/models.py).
-    if not LIVE and c["o"]["name"] == "dbsg-desc" and c["admission"] == "accepted":
+    if MOTO and c["o"]["name"] == "dbsg-desc" and c["admission"] == "accepted":
         return "untrusted: moto loses the subnet group on modify"
     if c["admission"] != "accepted":
         return "refused at admission"
     if str(c["before"]).startswith("error"):
-        return "could not read the cloud" if LIVE else "not tested on moto"
-    never = "" if c["synced"] else " (object never Ready" + ("" if LIVE else " on moto") + ")"
+        return "not tested on moto" if MOTO else "could not read the cloud"
+    never = "" if c["synced"] else " (object never Ready" + (" on moto" if MOTO else "") + ")"
     if c["after"] == c["want"]:
         return "applied" + (never or ("" if c["ready"] else ", not Ready"))
     if c["cls"] == "name" and c["after"] == {"new": True, "old": True}:
