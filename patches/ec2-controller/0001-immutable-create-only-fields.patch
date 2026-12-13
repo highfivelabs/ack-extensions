@@ -1,0 +1,1579 @@
+diff --git a/config/crd/bases/ec2.services.k8s.aws_capacityreservations.yaml b/config/crd/bases/ec2.services.k8s.aws_capacityreservations.yaml
+index 5c937f3898d8..56643b2971fa 100644
+--- a/config/crd/bases/ec2.services.k8s.aws_capacityreservations.yaml
++++ b/config/crd/bases/ec2.services.k8s.aws_capacityreservations.yaml
+@@ -60,10 +60,16 @@ spec:
+                 description: The Availability Zone in which to create the Capacity
+                   Reservation.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               availabilityZoneID:
+                 description: The ID of the Availability Zone in which to create the
+                   Capacity Reservation.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               commitmentDuration:
+                 description: |-
+                   Required for future-dated Capacity Reservations only. To create a Capacity
+@@ -98,6 +104,9 @@ spec:
+                   isn't available with all instance types. Additional usage charges apply when
+                   using an EBS- optimized instance.
+                 type: boolean
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               endDate:
+                 description: |-
+                   The date and time at which the Capacity Reservation expires. When a Capacity
+@@ -132,6 +141,9 @@ spec:
+               ephemeralStorage:
+                 description: Deprecated.
+                 type: boolean
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               instanceCount:
+                 description: |-
+                   The number of instances for which to reserve capacity.
+@@ -167,6 +179,9 @@ spec:
+               instancePlatform:
+                 description: The type of operating system for which to reserve capacity.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               instanceType:
+                 description: |-
+                   The instance type for which to reserve capacity.
+@@ -177,6 +192,9 @@ spec:
+                   For more information, see Instance types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+                   in the Amazon EC2 User Guide.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               outpostARN:
+                 description: |-
+                   Not supported for future-dated Capacity Reservations.
+@@ -186,6 +204,9 @@ spec:
+ 
+                   Regex Pattern: `^arn:aws([a-z-]+)?:outposts:[a-z\d-]+:\d{12}:outpost/op-[a-f0-9]{17}$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               placementGroupARN:
+                 description: |-
+                   Not supported for future-dated Capacity Reservations.
+@@ -197,6 +218,9 @@ spec:
+ 
+                   Regex Pattern: `^arn:aws([a-z-]+)?:ec2:[a-z\d-]+:\d{12}:placement-group/^.{1,255}$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               startDate:
+                 description: |-
+                   Required for future-dated Capacity Reservations only. To create a Capacity
+@@ -234,6 +258,9 @@ spec:
+                      * dedicated - The Capacity Reservation is created on single-tenant hardware
+                      that is dedicated to a single Amazon Web Services account.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+             required:
+             - instanceCount
+             - instancePlatform
+diff --git a/config/crd/bases/ec2.services.k8s.aws_elasticipaddresses.yaml b/config/crd/bases/ec2.services.k8s.aws_elasticipaddresses.yaml
+index 171b1ac4d227..67f3a62450af 100644
+--- a/config/crd/bases/ec2.services.k8s.aws_elasticipaddresses.yaml
++++ b/config/crd/bases/ec2.services.k8s.aws_elasticipaddresses.yaml
+@@ -50,6 +50,9 @@ spec:
+                 description: The Elastic IP address to recover or an IPv4 address
+                   from an address pool.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               customerOwnedIPv4Pool:
+                 description: |-
+                   The ID of a customer-owned address pool. Use this parameter to let Amazon
+@@ -63,6 +66,9 @@ spec:
+                   limit the IP address to this location. IP addresses cannot move between network
+                   border groups.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               publicIPv4Pool:
+                 description: |-
+                   The ID of an address pool that you own. Use this parameter to let Amazon
+diff --git a/config/crd/bases/ec2.services.k8s.aws_flowlogs.yaml b/config/crd/bases/ec2.services.k8s.aws_flowlogs.yaml
+index 2244c122529d..7a678f281d56 100644
+--- a/config/crd/bases/ec2.services.k8s.aws_flowlogs.yaml
++++ b/config/crd/bases/ec2.services.k8s.aws_flowlogs.yaml
+@@ -51,6 +51,9 @@ spec:
+                   if the destination type is kinesis-data-firehose and the delivery stream
+                   and the resources to monitor are in different accounts.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               deliverLogsPermissionRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -78,6 +81,9 @@ spec:
+                   perHourPartition:
+                     type: boolean
+                 type: object
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               logDestination:
+                 description: |-
+                   The destination for the flow log data. The meaning of this parameter depends
+@@ -94,12 +100,18 @@ spec:
+                      * If the destination type is kinesis-data-firehose, specify the ARN of
+                      a Kinesis Data Firehose delivery stream. For example: arn:aws:firehose:region:account_id:deliverystream:my_stream
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               logDestinationType:
+                 description: |-
+                   The type of destination for the flow log data.
+ 
+                   Default: cloud-watch-logs
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               logFormat:
+                 description: |-
+                   The fields to include in the flow log record. List the fields in the order
+@@ -112,6 +124,9 @@ spec:
+ 
+                   Specify the fields using the ${field-id} format, separated by spaces.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               logGroupName:
+                 description: |-
+                   The name of a new or existing CloudWatch Logs log group where Amazon EC2
+@@ -119,6 +134,9 @@ spec:
+ 
+                   This parameter is valid only if the destination type is cloud-watch-logs.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               logGroupRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -150,11 +168,20 @@ spec:
+                   Default: 600
+                 format: int64
+                 type: integer
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               resourceID:
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               resourceType:
+                 description: The type of resource to monitor.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               tags:
+                 description: |-
+                   The tags. The value parameter is required, but if you don't want the tag
+@@ -175,6 +202,9 @@ spec:
+                   traffic). This parameter is not supported for transit gateway resource types.
+                   It is required for the other resource types.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+             required:
+             - resourceID
+             - resourceType
+diff --git a/config/crd/bases/ec2.services.k8s.aws_instances.yaml b/config/crd/bases/ec2.services.k8s.aws_instances.yaml
+index 38a6d64b69da..70d30ea88d80 100644
+--- a/config/crd/bases/ec2.services.k8s.aws_instances.yaml
++++ b/config/crd/bases/ec2.services.k8s.aws_instances.yaml
+@@ -124,6 +124,9 @@ spec:
+                     format: int64
+                     type: integer
+                 type: object
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               creditSpecification:
+                 description: |-
+                   The credit option for CPU usage of the burstable performance instance. Valid
+@@ -195,6 +198,9 @@ spec:
+                       type: string
+                   type: object
+                 type: array
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               enclaveOptions:
+                 description: |-
+                   Indicates whether the instance is enabled for Amazon Web Services Nitro Enclaves.
+@@ -206,6 +212,9 @@ spec:
+                   enabled:
+                     type: boolean
+                 type: object
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               hibernationOptions:
+                 description: |-
+                   Indicates whether an instance is enabled for hibernation. This parameter
+@@ -219,6 +228,9 @@ spec:
+                   configured:
+                     type: boolean
+                 type: object
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               iamInstanceProfile:
+                 description: The name or Amazon Resource Name (ARN) of an IAM instance
+                   profile.
+@@ -233,6 +245,9 @@ spec:
+                   The ID of the AMI. An AMI ID is required to launch an instance and must be
+                   specified here or in a launch template.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               instanceInitiatedShutdownBehavior:
+                 description: |-
+                   Indicates whether an instance stops or terminates when you initiate shutdown
+@@ -283,6 +298,9 @@ spec:
+                   request.
+                 format: int64
+                 type: integer
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               ipv6Addresses:
+                 description: |-
+                   The IPv6 addresses from the range of the subnet to associate with the primary
+@@ -299,6 +317,9 @@ spec:
+                       type: string
+                   type: object
+                 type: array
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               kernelID:
+                 description: |-
+                   The ID of the kernel.
+@@ -315,6 +336,9 @@ spec:
+                   If you do not specify a key pair, you can't connect to the instance unless
+                   you choose an AMI that is configured to allow users another way to log in.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               launchTemplate:
+                 description: |-
+                   The launch template. Any additional parameters that you specify for the new
+@@ -341,6 +365,9 @@ spec:
+                   version:
+                     type: string
+                 type: object
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               licenseSpecifications:
+                 description: The license configurations.
+                 items:
+@@ -350,6 +377,9 @@ spec:
+                       type: string
+                   type: object
+                 type: array
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               maintenanceOptions:
+                 description: The maintenance and recovery options for the instance.
+                 properties:
+@@ -481,6 +511,9 @@ spec:
+                       type: string
+                   type: object
+                 type: array
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               placement:
+                 description: The placement for the instance.
+                 properties:
+@@ -528,6 +561,9 @@ spec:
+                   You cannot specify this option and the network interfaces option in the same
+                   request.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               ramDiskID:
+                 description: |-
+                   The ID of the RAM disk to select. Some kernels require additional drivers
+@@ -559,6 +595,9 @@ spec:
+                 items:
+                   type: string
+                 type: array
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               sourceDestCheckEnabled:
+                 type: boolean
+               subnetID:
+@@ -568,6 +607,9 @@ spec:
+                   If you specify a network interface, you must specify any subnets as part
+                   of the network interface instead of using this parameter.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               subnetRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/config/crd/bases/ec2.services.k8s.aws_launchtemplates.yaml b/config/crd/bases/ec2.services.k8s.aws_launchtemplates.yaml
+index af4f0931ab26..d2b64a7f9676 100644
+--- a/config/crd/bases/ec2.services.k8s.aws_launchtemplates.yaml
++++ b/config/crd/bases/ec2.services.k8s.aws_launchtemplates.yaml
+@@ -636,6 +636,9 @@ spec:
+ 
+                   Regex Pattern: `^[a-zA-Z0-9\(\)\.\-/_]+$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               tags:
+                 description: |-
+                   The tags. The value parameter is required, but if you don't want the tag
+diff --git a/config/crd/bases/ec2.services.k8s.aws_natgateways.yaml b/config/crd/bases/ec2.services.k8s.aws_natgateways.yaml
+index 6850a4ac0d99..a7bc78d24941 100644
+--- a/config/crd/bases/ec2.services.k8s.aws_natgateways.yaml
++++ b/config/crd/bases/ec2.services.k8s.aws_natgateways.yaml
+@@ -56,6 +56,9 @@ spec:
+                   with a private NAT gateway. If the Elastic IP address is associated with
+                   another resource, you must first disassociate it.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               allocationRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -88,6 +91,9 @@ spec:
+                   (https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html)
+                   in the Amazon VPC User Guide.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               availabilityZoneAddresses:
+                 description: |-
+                   For regional NAT gateways only: Specifies which Availability Zones you want
+@@ -134,9 +140,15 @@ spec:
+                   Indicates whether the NAT gateway supports public or private connectivity.
+                   The default is public connectivity.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               subnetID:
+                 description: The ID of the subnet in which to create the NAT gateway.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               subnetRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -172,6 +184,9 @@ spec:
+                 description: The ID of the VPC where you want to create a regional
+                   NAT gateway.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/config/crd/bases/ec2.services.k8s.aws_networkacls.yaml b/config/crd/bases/ec2.services.k8s.aws_networkacls.yaml
+index a89c1d205dba..860ff461cf72 100644
+--- a/config/crd/bases/ec2.services.k8s.aws_networkacls.yaml
++++ b/config/crd/bases/ec2.services.k8s.aws_networkacls.yaml
+@@ -129,6 +129,9 @@ spec:
+               vpcID:
+                 description: The ID of the VPC.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/config/crd/bases/ec2.services.k8s.aws_routetables.yaml b/config/crd/bases/ec2.services.k8s.aws_routetables.yaml
+index f0a84aee136c..de8e5dba78fe 100644
+--- a/config/crd/bases/ec2.services.k8s.aws_routetables.yaml
++++ b/config/crd/bases/ec2.services.k8s.aws_routetables.yaml
+@@ -166,6 +166,9 @@ spec:
+               vpcID:
+                 description: The ID of the VPC.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/config/crd/bases/ec2.services.k8s.aws_securitygroups.yaml b/config/crd/bases/ec2.services.k8s.aws_securitygroups.yaml
+index 0272e8fd1d10..15de65e89415 100644
+--- a/config/crd/bases/ec2.services.k8s.aws_securitygroups.yaml
++++ b/config/crd/bases/ec2.services.k8s.aws_securitygroups.yaml
+@@ -252,6 +252,9 @@ spec:
+ 
+                   Valid characters: a-z, A-Z, 0-9, spaces, and ._-:/()#,@[]+=&;{}!$*
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               tags:
+                 description: |-
+                   The tags. The value parameter is required, but if you don't want the tag
+@@ -269,6 +272,9 @@ spec:
+               vpcID:
+                 description: The ID of the VPC. Required for a nondefault VPC.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/config/crd/bases/ec2.services.k8s.aws_subnets.yaml b/config/crd/bases/ec2.services.k8s.aws_subnets.yaml
+index 73052a70df19..a8f5379e3cb5 100644
+--- a/config/crd/bases/ec2.services.k8s.aws_subnets.yaml
++++ b/config/crd/bases/ec2.services.k8s.aws_subnets.yaml
+@@ -66,9 +66,15 @@ spec:
+                   To create a subnet in an Outpost, set this value to the Availability Zone
+                   for the Outpost and specify the Outpost ARN.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               availabilityZoneID:
+                 description: The AZ ID or the Local Zone ID of the subnet.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               cidrBlock:
+                 description: |-
+                   The IPv4 network range for the subnet, in CIDR notation. For example, 10.0.0.0/24.
+@@ -77,6 +83,9 @@ spec:
+ 
+                   This parameter is not supported for an IPv6 only subnet.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               customerOwnedIPv4Pool:
+                 type: string
+               enableDNS64:
+@@ -95,6 +104,9 @@ spec:
+               ipv6Native:
+                 description: Indicates whether to create an IPv6 only subnet.
+                 type: boolean
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               mapPublicIPOnLaunch:
+                 type: boolean
+               outpostARN:
+@@ -102,6 +114,9 @@ spec:
+                   The Amazon Resource Name (ARN) of the Outpost. If you specify an Outpost
+                   ARN, you must also specify the Availability Zone of the Outpost subnet.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               routeTableRefs:
+                 items:
+                   description: "AWSResourceReferenceWrapper provides a wrapper around
+@@ -142,6 +157,9 @@ spec:
+               vpcID:
+                 description: The ID of the VPC.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/config/crd/bases/ec2.services.k8s.aws_transitgatewayvpcattachments.yaml b/config/crd/bases/ec2.services.k8s.aws_transitgatewayvpcattachments.yaml
+index 45a6fcfbb123..119d808c10ac 100644
+--- a/config/crd/bases/ec2.services.k8s.aws_transitgatewayvpcattachments.yaml
++++ b/config/crd/bases/ec2.services.k8s.aws_transitgatewayvpcattachments.yaml
+@@ -104,6 +104,9 @@ spec:
+               transitGatewayID:
+                 description: The ID of the transit gateway.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               transitGatewayRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -124,6 +127,9 @@ spec:
+               vpcID:
+                 description: The ID of the VPC.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/config/crd/bases/ec2.services.k8s.aws_vpcendpoints.yaml b/config/crd/bases/ec2.services.k8s.aws_vpcendpoints.yaml
+index 3a7c08feedd4..fd46cfc3a48c 100644
+--- a/config/crd/bases/ec2.services.k8s.aws_vpcendpoints.yaml
++++ b/config/crd/bases/ec2.services.k8s.aws_vpcendpoints.yaml
+@@ -139,6 +139,9 @@ spec:
+               serviceName:
+                 description: The name of the endpoint service.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               serviceNetworkARN:
+                 description: |-
+                   The Amazon Resource Name (ARN) of a service network that will be associated
+@@ -218,9 +221,15 @@ spec:
+ 
+                   Default: Gateway
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcID:
+                 description: The ID of the VPC.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/config/crd/bases/ec2.services.k8s.aws_vpcpeeringconnections.yaml b/config/crd/bases/ec2.services.k8s.aws_vpcpeeringconnections.yaml
+index 9841d8f98015..6e9cd95dd200 100644
+--- a/config/crd/bases/ec2.services.k8s.aws_vpcpeeringconnections.yaml
++++ b/config/crd/bases/ec2.services.k8s.aws_vpcpeeringconnections.yaml
+@@ -61,6 +61,9 @@ spec:
+ 
+                   Default: Your Amazon Web Services account ID
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               peerRegion:
+                 description: |-
+                   The Region code for the accepter VPC, if the accepter VPC is located in a
+@@ -68,11 +71,17 @@ spec:
+ 
+                   Default: The Region in which you make the request.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               peerVPCID:
+                 description: |-
+                   The ID of the VPC with which you are creating the VPC peering connection.
+                   You must specify this parameter in the request.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               peerVPCRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -119,6 +128,9 @@ spec:
+                 description: The ID of the requester VPC. You must specify this parameter
+                   in the request.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/config/crd/bases/ec2.services.k8s.aws_vpcs.yaml b/config/crd/bases/ec2.services.k8s.aws_vpcs.yaml
+index 3089e1cb256f..f5f269daf5d0 100644
+--- a/config/crd/bases/ec2.services.k8s.aws_vpcs.yaml
++++ b/config/crd/bases/ec2.services.k8s.aws_vpcs.yaml
+@@ -89,6 +89,9 @@ spec:
+                   For more information, see What is IPAM? (https://docs.aws.amazon.com/vpc/latest/ipam/what-is-it-ipam.html)
+                   in the Amazon VPC IPAM User Guide.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               ipv4NetmaskLength:
+                 description: |-
+                   The netmask length of the IPv4 CIDR you want to allocate to this VPC from
+@@ -97,6 +100,9 @@ spec:
+                   in the Amazon VPC IPAM User Guide.
+                 format: int64
+                 type: integer
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               ipv6CIDRBlock:
+                 description: |-
+                   The IPv6 CIDR block from the IPv6 address pool. You must also specify Ipv6Pool
+diff --git a/generator.yaml b/generator.yaml
+index 624845ea01eb..341a4b1c5e5d 100644
+--- a/generator.yaml
++++ b/generator.yaml
+@@ -371,6 +371,24 @@ operations:
+ resources:
+   CapacityReservation:
+     fields:
++      Tenancy:
++        is_immutable: true
++      PlacementGroupARN:
++        is_immutable: true
++      OutpostARN:
++        is_immutable: true
++      InstanceType:
++        is_immutable: true
++      InstancePlatform:
++        is_immutable: true
++      EphemeralStorage:
++        is_immutable: true
++      EBSOptimized:
++        is_immutable: true
++      AvailabilityZoneID:
++        is_immutable: true
++      AvailabilityZone:
++        is_immutable: true
+       Tags:
+         from:
+           operation: CreateTags
+@@ -442,7 +460,30 @@ resources:
+         404:
+           code: InvalidInstanceID.NotFound
+     fields:
++      PrivateIPAddress:
++        is_immutable: true
++      NetworkInterfaces:
++        is_immutable: true
++      LicenseSpecifications:
++        is_immutable: true
++      LaunchTemplate:
++        is_immutable: true
++      KeyName:
++        is_immutable: true
++      IPv6Addresses:
++        is_immutable: true
++      IPv6AddressCount:
++        is_immutable: true
++      ImageID:
++        is_immutable: true
++      EnclaveOptions:
++        is_immutable: true
++      ElasticInferenceAccelerators:
++        is_immutable: true
++      CPUOptions:
++        is_immutable: true
+       HibernationOptions:
++        is_immutable: true
+         late_initialize: {}
+       InstanceID:
+         print:
+@@ -452,6 +493,7 @@ resources:
+       MinCount:
+         is_required: false
+       SecurityGroups:
++        is_immutable: true
+         set:
+           - from: GroupName
+       SourceDestCheckEnabled:
+@@ -465,6 +507,7 @@ resources:
+           resource: LaunchTemplate
+           path: Status.ID
+       SubnetID:
++        is_immutable: true
+         references:
+           resource: Subnet
+           path: Status.SubnetID
+@@ -491,6 +534,10 @@ resources:
+       - InvalidParameterCombination
+       - InvalidParameterValue
+     fields:
++      NetworkBorderGroup:
++        is_immutable: true
++      Address:
++        is_immutable: true
+       AllocationId:
+         is_primary_key: true
+         print:
+@@ -524,7 +571,22 @@ resources:
+       - InvalidParameter
+       - InvalidParameterValue
+     fields:
++      TrafficType:
++        is_immutable: true
++      ResourceType:
++        is_immutable: true
++      MaxAggregationInterval:
++        is_immutable: true
++      LogFormat:
++        is_immutable: true
++      LogDestinationType:
++        is_immutable: true
++      LogDestination:
++        is_immutable: true
++      DestinationOptions:
++        is_immutable: true
+       ResourceID:
++        is_immutable: true
+         type: string
+         is_required: true
+       FlowLogID:
+@@ -532,11 +594,13 @@ resources:
+         is_read_only: true
+         is_primary_key: true
+       DeliverLogsPermissionARN:
++        is_immutable: true
+         references:
+           resource: Role
+           path: Status.ACKResourceMetadata.ARN
+           service_name: iam
+       LogGroupName:
++        is_immutable: true
+         references:
+           resource: LogGroup
+           service_name: cloudwatchlogs
+@@ -682,6 +746,8 @@ resources:
+             LatestVersionNumber: LatestVersion
+             DefaultVersionNumber: DefaultVersion
+     fields:
++      Name:
++        is_immutable: true
+       ID:
+         is_primary_key: true
+         print:
+@@ -705,15 +771,22 @@ resources:
+       - InvalidElasticIpID.Malformed
+       - MissingParameter
+     fields:
++      ConnectivityType:
++        is_immutable: true
++      AvailabilityMode:
++        is_immutable: true
+       AllocationId:
++        is_immutable: true
+         references:
+           resource: ElasticIPAddress
+           path: Status.AllocationID
+       SubnetId:
++        is_immutable: true
+         references:
+           resource: Subnet
+           path: Status.SubnetID
+       VpcId:
++        is_immutable: true
+         references:
+           resource: VPC
+           path: Status.VPCID
+@@ -860,6 +933,7 @@ resources:
+           operation: CreateTags
+           path: Tags
+       VpcId:
++        is_immutable: true
+         references:
+           resource: VPC
+           path: Status.VPCID
+@@ -898,6 +972,8 @@ resources:
+       custom_method_name: customUpdateRouteTable
+   SecurityGroup:
+     fields:
++      Name:
++        is_immutable: true
+       # Description cannot be modified after creation. Reject changes at
+       # admission and skip it in the delta to avoid no-op updates.
+       Description:
+@@ -932,6 +1008,7 @@ resources:
+           operation: CreateTags
+           path: Tags
+       VpcId:
++        is_immutable: true
+         is_required: true
+         references:
+           resource: VPC
+@@ -1006,6 +1083,7 @@ resources:
+           operation: CreateTags
+           path: Tags
+       VpcId:
++        is_immutable: true
+         is_required: true
+         references:
+           resource: VPC
+@@ -1046,6 +1124,16 @@ resources:
+       custom_method_name: customUpdateNetworkAcl
+   Subnet:
+     fields:
++      OutpostARN:
++        is_immutable: true
++      IPv6Native:
++        is_immutable: true
++      CIDRBlock:
++        is_immutable: true
++      AvailabilityZoneID:
++        is_immutable: true
++      AvailabilityZone:
++        is_immutable: true
+       # code-generator infers fields into
+       # Status based on whether or not the fields
+       # can be edited in the Create input shape.
+@@ -1095,6 +1183,7 @@ resources:
+           operation: CreateTags
+           path: Tags
+       VpcId:
++        is_immutable: true
+         references:
+           resource: VPC
+           path: Status.VPCID
+@@ -1161,10 +1250,12 @@ resources:
+           resource: Subnet
+           path: Status.SubnetID
+       VpcId:
++        is_immutable: true
+         references:
+           resource: VPC
+           path: Status.VPCID
+       TransitGatewayId:
++        is_immutable: true
+         references:
+           resource: TransitGateway
+           path: Status.TransitGatewayID
+@@ -1189,6 +1280,10 @@ resources:
+       terminal_codes:
+         - InvalidParameterValue
+     fields:
++      IPv4NetmaskLength:
++        is_immutable: true
++      IPv4IPAMPoolID:
++        is_immutable: true
+       CIDRBlocks:
+         custom_field:
+           list_of: String
+@@ -1237,6 +1332,8 @@ resources:
+         template_path: hooks/vpc/sdk_file_end.go.tpl
+   VpcEndpoint:
+     fields:
++      VPCEndpointType:
++        is_immutable: true
+       PolicyDocument:
+         late_initialize:
+           skip_incomplete_check: {}
+@@ -1246,6 +1343,7 @@ resources:
+           operation: CreateTags
+           path: Tags
+       VpcId:
++        is_immutable: true
+         references:
+           resource: VPC
+           path: Status.VPCID
+@@ -1258,6 +1356,7 @@ resources:
+           resource: SecurityGroup
+           path: Status.ID
+       ServiceName:
++        is_immutable: true
+         references:
+           resource: VPCEndpointServiceConfiguration
+           path: Status.ServiceName
+@@ -1363,11 +1462,17 @@ resources:
+         template_path: hooks/vpc_endpoint_service_configuration/sdk_read_many_post_build_request.go.tpl
+   VpcPeeringConnection:
+     fields:
++      PeerRegion:
++        is_immutable: true
++      PeerOwnerID:
++        is_immutable: true
+       VpcId:
++        is_immutable: true
+         references:
+           resource: VPC
+           path: Status.VPCID
+       peerVpcId:
++        is_immutable: true
+         references:
+           resource: VPC
+           path: Status.VPCID
+diff --git a/helm/crds/ec2.services.k8s.aws_capacityreservations.yaml b/helm/crds/ec2.services.k8s.aws_capacityreservations.yaml
+index 5c937f3898d8..56643b2971fa 100644
+--- a/helm/crds/ec2.services.k8s.aws_capacityreservations.yaml
++++ b/helm/crds/ec2.services.k8s.aws_capacityreservations.yaml
+@@ -60,10 +60,16 @@ spec:
+                 description: The Availability Zone in which to create the Capacity
+                   Reservation.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               availabilityZoneID:
+                 description: The ID of the Availability Zone in which to create the
+                   Capacity Reservation.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               commitmentDuration:
+                 description: |-
+                   Required for future-dated Capacity Reservations only. To create a Capacity
+@@ -98,6 +104,9 @@ spec:
+                   isn't available with all instance types. Additional usage charges apply when
+                   using an EBS- optimized instance.
+                 type: boolean
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               endDate:
+                 description: |-
+                   The date and time at which the Capacity Reservation expires. When a Capacity
+@@ -132,6 +141,9 @@ spec:
+               ephemeralStorage:
+                 description: Deprecated.
+                 type: boolean
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               instanceCount:
+                 description: |-
+                   The number of instances for which to reserve capacity.
+@@ -167,6 +179,9 @@ spec:
+               instancePlatform:
+                 description: The type of operating system for which to reserve capacity.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               instanceType:
+                 description: |-
+                   The instance type for which to reserve capacity.
+@@ -177,6 +192,9 @@ spec:
+                   For more information, see Instance types (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+                   in the Amazon EC2 User Guide.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               outpostARN:
+                 description: |-
+                   Not supported for future-dated Capacity Reservations.
+@@ -186,6 +204,9 @@ spec:
+ 
+                   Regex Pattern: `^arn:aws([a-z-]+)?:outposts:[a-z\d-]+:\d{12}:outpost/op-[a-f0-9]{17}$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               placementGroupARN:
+                 description: |-
+                   Not supported for future-dated Capacity Reservations.
+@@ -197,6 +218,9 @@ spec:
+ 
+                   Regex Pattern: `^arn:aws([a-z-]+)?:ec2:[a-z\d-]+:\d{12}:placement-group/^.{1,255}$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               startDate:
+                 description: |-
+                   Required for future-dated Capacity Reservations only. To create a Capacity
+@@ -234,6 +258,9 @@ spec:
+                      * dedicated - The Capacity Reservation is created on single-tenant hardware
+                      that is dedicated to a single Amazon Web Services account.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+             required:
+             - instanceCount
+             - instancePlatform
+diff --git a/helm/crds/ec2.services.k8s.aws_elasticipaddresses.yaml b/helm/crds/ec2.services.k8s.aws_elasticipaddresses.yaml
+index 171b1ac4d227..67f3a62450af 100644
+--- a/helm/crds/ec2.services.k8s.aws_elasticipaddresses.yaml
++++ b/helm/crds/ec2.services.k8s.aws_elasticipaddresses.yaml
+@@ -50,6 +50,9 @@ spec:
+                 description: The Elastic IP address to recover or an IPv4 address
+                   from an address pool.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               customerOwnedIPv4Pool:
+                 description: |-
+                   The ID of a customer-owned address pool. Use this parameter to let Amazon
+@@ -63,6 +66,9 @@ spec:
+                   limit the IP address to this location. IP addresses cannot move between network
+                   border groups.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               publicIPv4Pool:
+                 description: |-
+                   The ID of an address pool that you own. Use this parameter to let Amazon
+diff --git a/helm/crds/ec2.services.k8s.aws_flowlogs.yaml b/helm/crds/ec2.services.k8s.aws_flowlogs.yaml
+index 2244c122529d..7a678f281d56 100644
+--- a/helm/crds/ec2.services.k8s.aws_flowlogs.yaml
++++ b/helm/crds/ec2.services.k8s.aws_flowlogs.yaml
+@@ -51,6 +51,9 @@ spec:
+                   if the destination type is kinesis-data-firehose and the delivery stream
+                   and the resources to monitor are in different accounts.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               deliverLogsPermissionRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -78,6 +81,9 @@ spec:
+                   perHourPartition:
+                     type: boolean
+                 type: object
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               logDestination:
+                 description: |-
+                   The destination for the flow log data. The meaning of this parameter depends
+@@ -94,12 +100,18 @@ spec:
+                      * If the destination type is kinesis-data-firehose, specify the ARN of
+                      a Kinesis Data Firehose delivery stream. For example: arn:aws:firehose:region:account_id:deliverystream:my_stream
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               logDestinationType:
+                 description: |-
+                   The type of destination for the flow log data.
+ 
+                   Default: cloud-watch-logs
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               logFormat:
+                 description: |-
+                   The fields to include in the flow log record. List the fields in the order
+@@ -112,6 +124,9 @@ spec:
+ 
+                   Specify the fields using the ${field-id} format, separated by spaces.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               logGroupName:
+                 description: |-
+                   The name of a new or existing CloudWatch Logs log group where Amazon EC2
+@@ -119,6 +134,9 @@ spec:
+ 
+                   This parameter is valid only if the destination type is cloud-watch-logs.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               logGroupRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -150,11 +168,20 @@ spec:
+                   Default: 600
+                 format: int64
+                 type: integer
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               resourceID:
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               resourceType:
+                 description: The type of resource to monitor.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               tags:
+                 description: |-
+                   The tags. The value parameter is required, but if you don't want the tag
+@@ -175,6 +202,9 @@ spec:
+                   traffic). This parameter is not supported for transit gateway resource types.
+                   It is required for the other resource types.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+             required:
+             - resourceID
+             - resourceType
+diff --git a/helm/crds/ec2.services.k8s.aws_instances.yaml b/helm/crds/ec2.services.k8s.aws_instances.yaml
+index 38a6d64b69da..70d30ea88d80 100644
+--- a/helm/crds/ec2.services.k8s.aws_instances.yaml
++++ b/helm/crds/ec2.services.k8s.aws_instances.yaml
+@@ -124,6 +124,9 @@ spec:
+                     format: int64
+                     type: integer
+                 type: object
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               creditSpecification:
+                 description: |-
+                   The credit option for CPU usage of the burstable performance instance. Valid
+@@ -195,6 +198,9 @@ spec:
+                       type: string
+                   type: object
+                 type: array
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               enclaveOptions:
+                 description: |-
+                   Indicates whether the instance is enabled for Amazon Web Services Nitro Enclaves.
+@@ -206,6 +212,9 @@ spec:
+                   enabled:
+                     type: boolean
+                 type: object
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               hibernationOptions:
+                 description: |-
+                   Indicates whether an instance is enabled for hibernation. This parameter
+@@ -219,6 +228,9 @@ spec:
+                   configured:
+                     type: boolean
+                 type: object
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               iamInstanceProfile:
+                 description: The name or Amazon Resource Name (ARN) of an IAM instance
+                   profile.
+@@ -233,6 +245,9 @@ spec:
+                   The ID of the AMI. An AMI ID is required to launch an instance and must be
+                   specified here or in a launch template.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               instanceInitiatedShutdownBehavior:
+                 description: |-
+                   Indicates whether an instance stops or terminates when you initiate shutdown
+@@ -283,6 +298,9 @@ spec:
+                   request.
+                 format: int64
+                 type: integer
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               ipv6Addresses:
+                 description: |-
+                   The IPv6 addresses from the range of the subnet to associate with the primary
+@@ -299,6 +317,9 @@ spec:
+                       type: string
+                   type: object
+                 type: array
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               kernelID:
+                 description: |-
+                   The ID of the kernel.
+@@ -315,6 +336,9 @@ spec:
+                   If you do not specify a key pair, you can't connect to the instance unless
+                   you choose an AMI that is configured to allow users another way to log in.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               launchTemplate:
+                 description: |-
+                   The launch template. Any additional parameters that you specify for the new
+@@ -341,6 +365,9 @@ spec:
+                   version:
+                     type: string
+                 type: object
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               licenseSpecifications:
+                 description: The license configurations.
+                 items:
+@@ -350,6 +377,9 @@ spec:
+                       type: string
+                   type: object
+                 type: array
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               maintenanceOptions:
+                 description: The maintenance and recovery options for the instance.
+                 properties:
+@@ -481,6 +511,9 @@ spec:
+                       type: string
+                   type: object
+                 type: array
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               placement:
+                 description: The placement for the instance.
+                 properties:
+@@ -528,6 +561,9 @@ spec:
+                   You cannot specify this option and the network interfaces option in the same
+                   request.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               ramDiskID:
+                 description: |-
+                   The ID of the RAM disk to select. Some kernels require additional drivers
+@@ -559,6 +595,9 @@ spec:
+                 items:
+                   type: string
+                 type: array
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               sourceDestCheckEnabled:
+                 type: boolean
+               subnetID:
+@@ -568,6 +607,9 @@ spec:
+                   If you specify a network interface, you must specify any subnets as part
+                   of the network interface instead of using this parameter.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               subnetRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/helm/crds/ec2.services.k8s.aws_launchtemplates.yaml b/helm/crds/ec2.services.k8s.aws_launchtemplates.yaml
+index af4f0931ab26..d2b64a7f9676 100644
+--- a/helm/crds/ec2.services.k8s.aws_launchtemplates.yaml
++++ b/helm/crds/ec2.services.k8s.aws_launchtemplates.yaml
+@@ -636,6 +636,9 @@ spec:
+ 
+                   Regex Pattern: `^[a-zA-Z0-9\(\)\.\-/_]+$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               tags:
+                 description: |-
+                   The tags. The value parameter is required, but if you don't want the tag
+diff --git a/helm/crds/ec2.services.k8s.aws_natgateways.yaml b/helm/crds/ec2.services.k8s.aws_natgateways.yaml
+index 6850a4ac0d99..a7bc78d24941 100644
+--- a/helm/crds/ec2.services.k8s.aws_natgateways.yaml
++++ b/helm/crds/ec2.services.k8s.aws_natgateways.yaml
+@@ -56,6 +56,9 @@ spec:
+                   with a private NAT gateway. If the Elastic IP address is associated with
+                   another resource, you must first disassociate it.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               allocationRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -88,6 +91,9 @@ spec:
+                   (https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html)
+                   in the Amazon VPC User Guide.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               availabilityZoneAddresses:
+                 description: |-
+                   For regional NAT gateways only: Specifies which Availability Zones you want
+@@ -134,9 +140,15 @@ spec:
+                   Indicates whether the NAT gateway supports public or private connectivity.
+                   The default is public connectivity.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               subnetID:
+                 description: The ID of the subnet in which to create the NAT gateway.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               subnetRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -172,6 +184,9 @@ spec:
+                 description: The ID of the VPC where you want to create a regional
+                   NAT gateway.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/helm/crds/ec2.services.k8s.aws_networkacls.yaml b/helm/crds/ec2.services.k8s.aws_networkacls.yaml
+index a89c1d205dba..860ff461cf72 100644
+--- a/helm/crds/ec2.services.k8s.aws_networkacls.yaml
++++ b/helm/crds/ec2.services.k8s.aws_networkacls.yaml
+@@ -129,6 +129,9 @@ spec:
+               vpcID:
+                 description: The ID of the VPC.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/helm/crds/ec2.services.k8s.aws_routetables.yaml b/helm/crds/ec2.services.k8s.aws_routetables.yaml
+index f0a84aee136c..de8e5dba78fe 100644
+--- a/helm/crds/ec2.services.k8s.aws_routetables.yaml
++++ b/helm/crds/ec2.services.k8s.aws_routetables.yaml
+@@ -166,6 +166,9 @@ spec:
+               vpcID:
+                 description: The ID of the VPC.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/helm/crds/ec2.services.k8s.aws_securitygroups.yaml b/helm/crds/ec2.services.k8s.aws_securitygroups.yaml
+index 0272e8fd1d10..15de65e89415 100644
+--- a/helm/crds/ec2.services.k8s.aws_securitygroups.yaml
++++ b/helm/crds/ec2.services.k8s.aws_securitygroups.yaml
+@@ -252,6 +252,9 @@ spec:
+ 
+                   Valid characters: a-z, A-Z, 0-9, spaces, and ._-:/()#,@[]+=&;{}!$*
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               tags:
+                 description: |-
+                   The tags. The value parameter is required, but if you don't want the tag
+@@ -269,6 +272,9 @@ spec:
+               vpcID:
+                 description: The ID of the VPC. Required for a nondefault VPC.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/helm/crds/ec2.services.k8s.aws_subnets.yaml b/helm/crds/ec2.services.k8s.aws_subnets.yaml
+index 73052a70df19..a8f5379e3cb5 100644
+--- a/helm/crds/ec2.services.k8s.aws_subnets.yaml
++++ b/helm/crds/ec2.services.k8s.aws_subnets.yaml
+@@ -66,9 +66,15 @@ spec:
+                   To create a subnet in an Outpost, set this value to the Availability Zone
+                   for the Outpost and specify the Outpost ARN.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               availabilityZoneID:
+                 description: The AZ ID or the Local Zone ID of the subnet.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               cidrBlock:
+                 description: |-
+                   The IPv4 network range for the subnet, in CIDR notation. For example, 10.0.0.0/24.
+@@ -77,6 +83,9 @@ spec:
+ 
+                   This parameter is not supported for an IPv6 only subnet.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               customerOwnedIPv4Pool:
+                 type: string
+               enableDNS64:
+@@ -95,6 +104,9 @@ spec:
+               ipv6Native:
+                 description: Indicates whether to create an IPv6 only subnet.
+                 type: boolean
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               mapPublicIPOnLaunch:
+                 type: boolean
+               outpostARN:
+@@ -102,6 +114,9 @@ spec:
+                   The Amazon Resource Name (ARN) of the Outpost. If you specify an Outpost
+                   ARN, you must also specify the Availability Zone of the Outpost subnet.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               routeTableRefs:
+                 items:
+                   description: "AWSResourceReferenceWrapper provides a wrapper around
+@@ -142,6 +157,9 @@ spec:
+               vpcID:
+                 description: The ID of the VPC.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/helm/crds/ec2.services.k8s.aws_transitgatewayvpcattachments.yaml b/helm/crds/ec2.services.k8s.aws_transitgatewayvpcattachments.yaml
+index 45a6fcfbb123..119d808c10ac 100644
+--- a/helm/crds/ec2.services.k8s.aws_transitgatewayvpcattachments.yaml
++++ b/helm/crds/ec2.services.k8s.aws_transitgatewayvpcattachments.yaml
+@@ -104,6 +104,9 @@ spec:
+               transitGatewayID:
+                 description: The ID of the transit gateway.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               transitGatewayRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -124,6 +127,9 @@ spec:
+               vpcID:
+                 description: The ID of the VPC.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/helm/crds/ec2.services.k8s.aws_vpcendpoints.yaml b/helm/crds/ec2.services.k8s.aws_vpcendpoints.yaml
+index 3a7c08feedd4..fd46cfc3a48c 100644
+--- a/helm/crds/ec2.services.k8s.aws_vpcendpoints.yaml
++++ b/helm/crds/ec2.services.k8s.aws_vpcendpoints.yaml
+@@ -139,6 +139,9 @@ spec:
+               serviceName:
+                 description: The name of the endpoint service.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               serviceNetworkARN:
+                 description: |-
+                   The Amazon Resource Name (ARN) of a service network that will be associated
+@@ -218,9 +221,15 @@ spec:
+ 
+                   Default: Gateway
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcID:
+                 description: The ID of the VPC.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/helm/crds/ec2.services.k8s.aws_vpcpeeringconnections.yaml b/helm/crds/ec2.services.k8s.aws_vpcpeeringconnections.yaml
+index 9841d8f98015..6e9cd95dd200 100644
+--- a/helm/crds/ec2.services.k8s.aws_vpcpeeringconnections.yaml
++++ b/helm/crds/ec2.services.k8s.aws_vpcpeeringconnections.yaml
+@@ -61,6 +61,9 @@ spec:
+ 
+                   Default: Your Amazon Web Services account ID
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               peerRegion:
+                 description: |-
+                   The Region code for the accepter VPC, if the accepter VPC is located in a
+@@ -68,11 +71,17 @@ spec:
+ 
+                   Default: The Region in which you make the request.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               peerVPCID:
+                 description: |-
+                   The ID of the VPC with which you are creating the VPC peering connection.
+                   You must specify this parameter in the request.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               peerVPCRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -119,6 +128,9 @@ spec:
+                 description: The ID of the requester VPC. You must specify this parameter
+                   in the request.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               vpcRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/helm/crds/ec2.services.k8s.aws_vpcs.yaml b/helm/crds/ec2.services.k8s.aws_vpcs.yaml
+index 3089e1cb256f..f5f269daf5d0 100644
+--- a/helm/crds/ec2.services.k8s.aws_vpcs.yaml
++++ b/helm/crds/ec2.services.k8s.aws_vpcs.yaml
+@@ -89,6 +89,9 @@ spec:
+                   For more information, see What is IPAM? (https://docs.aws.amazon.com/vpc/latest/ipam/what-is-it-ipam.html)
+                   in the Amazon VPC IPAM User Guide.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               ipv4NetmaskLength:
+                 description: |-
+                   The netmask length of the IPv4 CIDR you want to allocate to this VPC from
+@@ -97,6 +100,9 @@ spec:
+                   in the Amazon VPC IPAM User Guide.
+                 format: int64
+                 type: integer
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               ipv6CIDRBlock:
+                 description: |-
+                   The IPv6 CIDR block from the IPv6 address pool. You must also specify Ipv6Pool

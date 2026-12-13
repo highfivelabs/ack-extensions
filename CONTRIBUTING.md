@@ -39,6 +39,11 @@ task coverage      # regenerate docs/coverage/ and the README's Coverage section
 `tests/immutable/run.sh` (kind, moto and ACK's released controllers; run by
 hand) records what ACK does when an immutable field changes; findings in
 [`docs/immutable-fields.md`](docs/immutable-fields.md).
+`tests/immutable/matrix.sh` (`PATCHED=1` for this repository's patches) and
+`tests/immutable/cloudcontrol.sh` rerun
+[`docs/mutation-matrix.md`](docs/mutation-matrix.md); `task ack:immutable`
+regenerates the create-only patches from CloudFormation's schemas after a pin
+moves (`task ack:immutable -- --check` reports a stale one).
 
 A new or changed kind changes the coverage numbers: run `task coverage`
 (`task coverage:check` fails if the committed outputs are stale).

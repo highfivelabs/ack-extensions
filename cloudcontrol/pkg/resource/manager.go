@@ -178,13 +178,16 @@ func (m *manager) observe(latest *resource, desired *resource, id string, props 
 			spec[names.ToField[k]] = m.s.FromCFN(m.s.Properties[k], v)
 		}
 		dspec := desired.spec()
+		// A write-only property is never returned: the object's value stands.
 		for _, ptr := range m.s.WriteOnlyProperties {
 			name := strings.TrimPrefix(ptr, "/properties/")
-			f := names.ToField[strings.Split(name, "/")[0]]
-			if v, ok := dspec[f]; ok {
-				spec[f] = v
+			if f := names.ToField[name]; !strings.Contains(name, "/") {
+				if v, ok := dspec[f]; ok {
+					spec[f] = v
+				}
 			}
 		}
+		m.keepNestedWriteOnly(spec, dspec, props)
 		// The references are the object's, not Cloud Control's.
 		for _, ref := range m.t.References {
 			if v, ok := dspec[ref.RefField]; ok {

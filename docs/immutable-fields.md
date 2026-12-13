@@ -7,6 +7,12 @@ immutable changes. Read on 2026-12-12 (BND-500): the source at the pins
 v1.23.1 and s3-controller v1.15.0 on kind against moto
 (`tests/immutable/run.sh`).
 
+The wider measurement (14 kinds, the fields CloudFormation marks create-only,
+and the patches that mark them) is in
+[`mutation-matrix.md`](mutation-matrix.md) and
+[`immutable-create-only.md`](immutable-create-only.md) (BND-502). This page
+describes upstream, without those patches.
+
 ## How ACK knows
 
 One thing: `is_immutable: true` on a field in a controller's `generator.yaml`

@@ -1,0 +1,284 @@
+diff --git a/config/crd/bases/lambda.services.k8s.aws_aliases.yaml b/config/crd/bases/lambda.services.k8s.aws_aliases.yaml
+index 7868245014e0..988707060dd8 100644
+--- a/config/crd/bases/lambda.services.k8s.aws_aliases.yaml
++++ b/config/crd/bases/lambda.services.k8s.aws_aliases.yaml
+@@ -116,6 +116,9 @@ spec:
+ 
+                   Regex Pattern: `^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\$LATEST|[a-zA-Z0-9-_]+))?$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               functionRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/config/crd/bases/lambda.services.k8s.aws_eventsourcemappings.yaml b/config/crd/bases/lambda.services.k8s.aws_eventsourcemappings.yaml
+index 38bceb426d4a..9597f06c31e4 100644
+--- a/config/crd/bases/lambda.services.k8s.aws_eventsourcemappings.yaml
++++ b/config/crd/bases/lambda.services.k8s.aws_eventsourcemappings.yaml
+@@ -185,6 +185,9 @@ spec:
+ 
+                   Regex Pattern: `^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\-])+:([a-z]{2}(-gov)?-[a-z]+-\d{1})?:(\d{12})?:(.*)$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               eventSourceRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -356,6 +359,9 @@ spec:
+                       type: array
+                     type: object
+                 type: object
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               selfManagedKafkaEventSourceConfig:
+                 description: Specific configuration settings for a self-managed Apache
+                   Kafka event source.
+@@ -438,12 +444,18 @@ spec:
+                   only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed
+                   Apache Kafka.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               startingPositionTimestamp:
+                 description: |-
+                   With StartingPosition set to AT_TIMESTAMP, the time from which to start reading.
+                   StartingPositionTimestamp cannot be in the future.
+                 format: date-time
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               tags:
+                 additionalProperties:
+                   type: string
+diff --git a/config/crd/bases/lambda.services.k8s.aws_functions.yaml b/config/crd/bases/lambda.services.k8s.aws_functions.yaml
+index 08e99fa31502..699532bdbb27 100644
+--- a/config/crd/bases/lambda.services.k8s.aws_functions.yaml
++++ b/config/crd/bases/lambda.services.k8s.aws_functions.yaml
+@@ -349,11 +349,17 @@ spec:
+ 
+                   Regex Pattern: `^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\$LATEST|[a-zA-Z0-9-_]+))?$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               packageType:
+                 description: |-
+                   The type of deployment package. Set to Image for container image and set
+                   to Zip for .zip file archive.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               publish:
+                 description: Set to true to publish the first version of the function
+                   during creation.
+diff --git a/config/crd/bases/lambda.services.k8s.aws_versions.yaml b/config/crd/bases/lambda.services.k8s.aws_versions.yaml
+index b9b451082413..5bf8480a67a7 100644
+--- a/config/crd/bases/lambda.services.k8s.aws_versions.yaml
++++ b/config/crd/bases/lambda.services.k8s.aws_versions.yaml
+@@ -45,11 +45,17 @@ spec:
+                   since you last updated it. You can get the hash for the version that you
+                   uploaded from the output of UpdateFunctionCode.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               description:
+                 description: |-
+                   A description for the version to override the description in the function
+                   configuration.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               functionEventInvokeConfig:
+                 properties:
+                   destinationConfig:
+@@ -108,6 +114,9 @@ spec:
+ 
+                   Regex Pattern: `^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\$LATEST|[a-zA-Z0-9-_]+))?$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               functionRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/generator.yaml b/generator.yaml
+index affa93edf2b1..574da5d66e6c 100644
+--- a/generator.yaml
++++ b/generator.yaml
+@@ -70,6 +70,8 @@ resources:
+         - path: Status.State
+           in: [ "Active", "Inactive" ]
+     fields:
++      PackageType:
++        is_immutable: true
+       Code.SHA256:
+         type: string
+         compare:
+@@ -107,6 +109,7 @@ resources:
+           path: Status.ACKResourceMetadata.ARN
+           service_name: iam
+       Name:
++        is_immutable: true
+         is_primary_key: true
+         is_required: true
+       ReservedConcurrentExecutions:
+@@ -176,6 +179,7 @@ resources:
+         is_immutable: true
+         is_primary_key: true
+       FunctionName:
++        is_immutable: true
+         is_required: true
+         references:
+           resource: Function
+@@ -220,12 +224,19 @@ resources:
+         template_path: hooks/codesigningconfig/sdk_update_pre_build_request.go.tpl
+   EventSourceMapping:
+     fields:
++      StartingPositionTimestamp:
++        is_immutable: true
++      StartingPosition:
++        is_immutable: true
++      SelfManagedEventSource:
++        is_immutable: true
+       Queues:
+         references:
+           resource: Broker
+           path: Status.BrokerID
+           service_name: mq
+       EventSourceARN:
++        is_immutable: true
+         references:
+           resource: Cluster
+           path: Status.ACKResourceMetadata.ARN
+@@ -323,7 +334,12 @@ resources:
+             Version: VersionNumber
+   Version:
+     fields:
++      Description:
++        is_immutable: true
++      CodeSHA256:
++        is_immutable: true
+       FunctionName:
++        is_immutable: true
+         is_required: true
+         is_primary_key: true
+         references:
+diff --git a/helm/crds/lambda.services.k8s.aws_aliases.yaml b/helm/crds/lambda.services.k8s.aws_aliases.yaml
+index 7868245014e0..988707060dd8 100644
+--- a/helm/crds/lambda.services.k8s.aws_aliases.yaml
++++ b/helm/crds/lambda.services.k8s.aws_aliases.yaml
+@@ -116,6 +116,9 @@ spec:
+ 
+                   Regex Pattern: `^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\$LATEST|[a-zA-Z0-9-_]+))?$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               functionRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+diff --git a/helm/crds/lambda.services.k8s.aws_eventsourcemappings.yaml b/helm/crds/lambda.services.k8s.aws_eventsourcemappings.yaml
+index 38bceb426d4a..9597f06c31e4 100644
+--- a/helm/crds/lambda.services.k8s.aws_eventsourcemappings.yaml
++++ b/helm/crds/lambda.services.k8s.aws_eventsourcemappings.yaml
+@@ -185,6 +185,9 @@ spec:
+ 
+                   Regex Pattern: `^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\-])+:([a-z]{2}(-gov)?-[a-z]+-\d{1})?:(\d{12})?:(.*)$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               eventSourceRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -356,6 +359,9 @@ spec:
+                       type: array
+                     type: object
+                 type: object
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               selfManagedKafkaEventSourceConfig:
+                 description: Specific configuration settings for a self-managed Apache
+                   Kafka event source.
+@@ -438,12 +444,18 @@ spec:
+                   only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed
+                   Apache Kafka.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               startingPositionTimestamp:
+                 description: |-
+                   With StartingPosition set to AT_TIMESTAMP, the time from which to start reading.
+                   StartingPositionTimestamp cannot be in the future.
+                 format: date-time
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               tags:
+                 additionalProperties:
+                   type: string
+diff --git a/helm/crds/lambda.services.k8s.aws_functions.yaml b/helm/crds/lambda.services.k8s.aws_functions.yaml
+index 08e99fa31502..699532bdbb27 100644
+--- a/helm/crds/lambda.services.k8s.aws_functions.yaml
++++ b/helm/crds/lambda.services.k8s.aws_functions.yaml
+@@ -349,11 +349,17 @@ spec:
+ 
+                   Regex Pattern: `^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\$LATEST|[a-zA-Z0-9-_]+))?$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               packageType:
+                 description: |-
+                   The type of deployment package. Set to Image for container image and set
+                   to Zip for .zip file archive.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               publish:
+                 description: Set to true to publish the first version of the function
+                   during creation.
+diff --git a/helm/crds/lambda.services.k8s.aws_versions.yaml b/helm/crds/lambda.services.k8s.aws_versions.yaml
+index b9b451082413..5bf8480a67a7 100644
+--- a/helm/crds/lambda.services.k8s.aws_versions.yaml
++++ b/helm/crds/lambda.services.k8s.aws_versions.yaml
+@@ -45,11 +45,17 @@ spec:
+                   since you last updated it. You can get the hash for the version that you
+                   uploaded from the output of UpdateFunctionCode.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               description:
+                 description: |-
+                   A description for the version to override the description in the function
+                   configuration.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               functionEventInvokeConfig:
+                 properties:
+                   destinationConfig:
+@@ -108,6 +114,9 @@ spec:
+ 
+                   Regex Pattern: `^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\$LATEST|[a-zA-Z0-9-_]+))?$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               functionRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax

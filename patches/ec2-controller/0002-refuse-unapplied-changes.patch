@@ -1,0 +1,186 @@
+diff --git a/pkg/resource/nat_gateway/hooks.go b/pkg/resource/nat_gateway/hooks.go
+index 89df3030a519..35aec24096dd 100644
+--- a/pkg/resource/nat_gateway/hooks.go
++++ b/pkg/resource/nat_gateway/hooks.go
+@@ -22,6 +22,7 @@ import (
+ 	svcsdktypes "github.com/aws/aws-sdk-go-v2/service/ec2/types"
+ 
+ 	"github.com/aws-controllers-k8s/ec2-controller/pkg/tags"
++	"github.com/aws-controllers-k8s/ec2-controller/pkg/unapplied"
+ )
+ 
+ func isResourceDeleted(r *resource) bool {
+@@ -50,6 +51,17 @@ func (rm *resourceManager) customUpdateNATGateway(
+ 	exit := rlog.Trace("rm.customUpdateNATGateway")
+ 	defer exit(err)
+ 
++	// Nothing here changes these, and returning desired would report them applied.
++	if err := unapplied.Refuse(
++		unapplied.Field{Path: "Spec.VPCID", Changed: desired.ko.Spec.VPCID != nil && delta.DifferentAt("Spec.VPCID")},
++		unapplied.Field{Path: "Spec.SubnetID", Changed: desired.ko.Spec.SubnetID != nil && delta.DifferentAt("Spec.SubnetID")},
++		unapplied.Field{Path: "Spec.AllocationID", Changed: desired.ko.Spec.AllocationID != nil && delta.DifferentAt("Spec.AllocationID")},
++		unapplied.Field{Path: "Spec.ConnectivityType", Changed: desired.ko.Spec.ConnectivityType != nil && delta.DifferentAt("Spec.ConnectivityType")},
++		unapplied.Field{Path: "Spec.AvailabilityMode", Changed: desired.ko.Spec.AvailabilityMode != nil && delta.DifferentAt("Spec.AvailabilityMode")},
++	); err != nil {
++		return nil, err
++	}
++
+ 	// Default `updated` to `desired` because it is likely
+ 	// EC2 `modify` APIs do NOT return output, only errors.
+ 	// If the `modify` calls (i.e. `sync`) do NOT return
+diff --git a/pkg/resource/route_table/hooks.go b/pkg/resource/route_table/hooks.go
+index 1237ea728987..3262988a8044 100644
+--- a/pkg/resource/route_table/hooks.go
++++ b/pkg/resource/route_table/hooks.go
+@@ -19,6 +19,7 @@ import (
+ 
+ 	svcapitypes "github.com/aws-controllers-k8s/ec2-controller/apis/v1alpha1"
+ 	"github.com/aws-controllers-k8s/ec2-controller/pkg/tags"
++	"github.com/aws-controllers-k8s/ec2-controller/pkg/unapplied"
+ 	ackcompare "github.com/aws-controllers-k8s/runtime/pkg/compare"
+ 	ackrtlog "github.com/aws-controllers-k8s/runtime/pkg/runtime/log"
+ 	svcsdk "github.com/aws/aws-sdk-go-v2/service/ec2"
+@@ -137,6 +138,13 @@ func (rm *resourceManager) customUpdateRouteTable(
+ 	exit := rlog.Trace("rm.customUpdateRouteTable")
+ 	defer func(err error) { exit(err) }(err)
+ 
++	// Nothing here changes these, and returning desired would report them applied.
++	if err := unapplied.Refuse(
++		unapplied.Field{Path: "Spec.VPCID", Changed: desired.ko.Spec.VPCID != nil && delta.DifferentAt("Spec.VPCID")},
++	); err != nil {
++		return nil, err
++	}
++
+ 	// Default `updated` to `desired` because it is likely
+ 	// EC2 `modify` APIs do NOT return output, only errors.
+ 	// If the `modify` calls (i.e. `sync`) do NOT return
+diff --git a/pkg/resource/security_group/hooks.go b/pkg/resource/security_group/hooks.go
+index 242e504114cf..f1b3db3f0ee1 100644
+--- a/pkg/resource/security_group/hooks.go
++++ b/pkg/resource/security_group/hooks.go
+@@ -34,6 +34,7 @@ import (
+ 
+ 	svcapitypes "github.com/aws-controllers-k8s/ec2-controller/apis/v1alpha1"
+ 	"github.com/aws-controllers-k8s/ec2-controller/pkg/tags"
++	"github.com/aws-controllers-k8s/ec2-controller/pkg/unapplied"
+ )
+ 
+ // addRulesToSpec updates a resource's Spec EgressRules and IngressRules
+@@ -887,6 +888,15 @@ func (rm *resourceManager) customUpdateSecurityGroup(
+ 	exit := rlog.Trace("rm.customUpdateSecurityGroup")
+ 	defer exit(err)
+ 
++	// Nothing here changes these, and returning desired would report them applied.
++	if err := unapplied.Refuse(
++		unapplied.Field{Path: "Spec.VPCID", Changed: desired.ko.Spec.VPCID != nil && delta.DifferentAt("Spec.VPCID")},
++		unapplied.Field{Path: "Spec.Name", Changed: desired.ko.Spec.Name != nil && delta.DifferentAt("Spec.Name")},
++		unapplied.Field{Path: "Spec.Description", Changed: desired.ko.Spec.Description != nil && delta.DifferentAt("Spec.Description")},
++	); err != nil {
++		return nil, err
++	}
++
+ 	// Default `updated` to `desired` because it is likely
+ 	// EC2 `modify` APIs do NOT return output, only errors.
+ 	// If the `modify` calls (i.e. `sync`) do NOT return
+diff --git a/pkg/resource/subnet/hooks.go b/pkg/resource/subnet/hooks.go
+index 98bce8b3a33c..6789b5b23c50 100644
+--- a/pkg/resource/subnet/hooks.go
++++ b/pkg/resource/subnet/hooks.go
+@@ -24,6 +24,7 @@ import (
+ 	svcsdktypes "github.com/aws/aws-sdk-go-v2/service/ec2/types"
+ 
+ 	"github.com/aws-controllers-k8s/ec2-controller/pkg/tags"
++	"github.com/aws-controllers-k8s/ec2-controller/pkg/unapplied"
+ )
+ 
+ func (rm *resourceManager) customUpdateSubnet(
+@@ -38,6 +39,18 @@ func (rm *resourceManager) customUpdateSubnet(
+ 		exit(err)
+ 	}(err)
+ 
++	// Nothing here changes these, and returning desired would report them applied.
++	if err := unapplied.Refuse(
++		unapplied.Field{Path: "Spec.VPCID", Changed: desired.ko.Spec.VPCID != nil && delta.DifferentAt("Spec.VPCID")},
++		unapplied.Field{Path: "Spec.CIDRBlock", Changed: desired.ko.Spec.CIDRBlock != nil && delta.DifferentAt("Spec.CIDRBlock")},
++		unapplied.Field{Path: "Spec.AvailabilityZone", Changed: desired.ko.Spec.AvailabilityZone != nil && delta.DifferentAt("Spec.AvailabilityZone")},
++		unapplied.Field{Path: "Spec.AvailabilityZoneID", Changed: desired.ko.Spec.AvailabilityZoneID != nil && delta.DifferentAt("Spec.AvailabilityZoneID")},
++		unapplied.Field{Path: "Spec.IPv6Native", Changed: desired.ko.Spec.IPv6Native != nil && delta.DifferentAt("Spec.IPv6Native")},
++		unapplied.Field{Path: "Spec.OutpostARN", Changed: desired.ko.Spec.OutpostARN != nil && delta.DifferentAt("Spec.OutpostARN")},
++	); err != nil {
++		return nil, err
++	}
++
+ 	// Default `updated` to `desired` because it is likely
+ 	// EC2 `modify` APIs do NOT return output, only errors.
+ 	// If the `modify` calls (i.e. `sync`) do NOT return
+diff --git a/pkg/resource/vpc/hooks.go b/pkg/resource/vpc/hooks.go
+index 278f6a956f3b..4a14dfd28502 100644
+--- a/pkg/resource/vpc/hooks.go
++++ b/pkg/resource/vpc/hooks.go
+@@ -29,6 +29,7 @@ import (
+ 
+ 	svcapitypes "github.com/aws-controllers-k8s/ec2-controller/apis/v1alpha1"
+ 	"github.com/aws-controllers-k8s/ec2-controller/pkg/tags"
++	"github.com/aws-controllers-k8s/ec2-controller/pkg/unapplied"
+ )
+ 
+ type DNSAttrs struct {
+@@ -335,6 +336,13 @@ func (rm *resourceManager) customUpdateVPC(
+ 	exit := rlog.Trace("rm.customUpdateVPC")
+ 	defer exit(err)
+ 
++	// Nothing here changes these, and returning desired would report them applied.
++	if err := unapplied.Refuse(
++		unapplied.Field{Path: "Spec.InstanceTenancy", Changed: desired.ko.Spec.InstanceTenancy != nil && delta.DifferentAt("Spec.InstanceTenancy")},
++	); err != nil {
++		return nil, err
++	}
++
+ 	// Default `updated` to `desired` because it is likely
+ 	// EC2 `modify` APIs do NOT return output, only errors.
+ 	// If the `modify` calls (i.e. `sync`) do NOT return
+diff --git a/pkg/unapplied/unapplied.go b/pkg/unapplied/unapplied.go
+new file mode 100644
+index 000000000000..071eb6743143
+--- /dev/null
++++ b/pkg/unapplied/unapplied.go
+@@ -0,0 +1,39 @@
++// Copyright Amazon.com Inc. or its affiliates. All Rights Reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License"). You may
++// not use this file except in compliance with the License. A copy of the
++// License is located at
++//
++//     http://aws.amazon.com/apache2.0/
++//
++// or in the "license" file accompanying this file. This file is distributed
++// on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
++// express or implied. See the License for the specific language governing
++// permissions and limitations under the License.
++
++// Package unapplied stops a hand-written update from reporting a change it
++// cannot make: returning the desired object as the result would mark the
++// resource synced while AWS keeps the old value.
++package unapplied
++
++import (
++	"fmt"
++
++	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
++)
++
++// Field is a spec field the update has no AWS call for.
++type Field struct {
++	Path    string
++	Changed bool
++}
++
++// Refuse returns a terminal error naming the first changed field.
++func Refuse(fields ...Field) error {
++	for _, f := range fields {
++		if f.Changed {
++			return ackerr.NewTerminalError(fmt.Errorf("%s cannot be changed after the resource is created", f.Path))
++		}
++	}
++	return nil
++}

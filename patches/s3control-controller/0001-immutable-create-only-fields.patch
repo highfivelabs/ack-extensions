@@ -1,0 +1,107 @@
+diff --git a/config/crd/bases/s3control.services.k8s.aws_accesspoints.yaml b/config/crd/bases/s3control.services.k8s.aws_accesspoints.yaml
+index 9d3203dfed9b..4d2b9b1553d2 100644
+--- a/config/crd/bases/s3control.services.k8s.aws_accesspoints.yaml
++++ b/config/crd/bases/s3control.services.k8s.aws_accesspoints.yaml
+@@ -63,6 +63,9 @@ spec:
+                   us-west-2, use the URL encoding of arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/bucket/reports.
+                   The value must be URL encoded.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               bucketAccountID:
+                 description: |-
+                   The Amazon Web Services account ID associated with the S3 bucket associated
+@@ -75,6 +78,9 @@ spec:
+ 
+                   Regex Pattern: `^\d{12}$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               name:
+                 description: |-
+                   The name you want to assign to this access point.
+@@ -86,6 +92,9 @@ spec:
+                   buckets with access points (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets.html)
+                   in the Amazon S3 User Guide.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               policy:
+                 description: |-
+                   The policy that you want to apply to the specified access point. For more
+@@ -152,6 +161,9 @@ spec:
+                         type: object
+                     type: object
+                 type: object
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+             required:
+             - accountID
+             - bucket
+diff --git a/generator.yaml b/generator.yaml
+index 54b726daa6b8..0bf56784f353 100644
+--- a/generator.yaml
++++ b/generator.yaml
+@@ -20,6 +20,14 @@ resources:
+         404:
+           code: NoSuchAccessPoint
+     fields:
++      VPCConfiguration:
++        is_immutable: true
++      Name:
++        is_immutable: true
++      BucketAccountID:
++        is_immutable: true
++      Bucket:
++        is_immutable: true
+       # NOTE: Spec.Bucket is deliberately NOT reference-backed. It is polymorphic:
+       # for a general purpose bucket it holds the bucket NAME, and for an S3 on
+       # Outposts bucket it holds an ARN of the form
+diff --git a/helm/crds/s3control.services.k8s.aws_accesspoints.yaml b/helm/crds/s3control.services.k8s.aws_accesspoints.yaml
+index 9d3203dfed9b..4d2b9b1553d2 100644
+--- a/helm/crds/s3control.services.k8s.aws_accesspoints.yaml
++++ b/helm/crds/s3control.services.k8s.aws_accesspoints.yaml
+@@ -63,6 +63,9 @@ spec:
+                   us-west-2, use the URL encoding of arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/bucket/reports.
+                   The value must be URL encoded.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               bucketAccountID:
+                 description: |-
+                   The Amazon Web Services account ID associated with the S3 bucket associated
+@@ -75,6 +78,9 @@ spec:
+ 
+                   Regex Pattern: `^\d{12}$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               name:
+                 description: |-
+                   The name you want to assign to this access point.
+@@ -86,6 +92,9 @@ spec:
+                   buckets with access points (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets.html)
+                   in the Amazon S3 User Guide.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               policy:
+                 description: |-
+                   The policy that you want to apply to the specified access point. For more
+@@ -152,6 +161,9 @@ spec:
+                         type: object
+                     type: object
+                 type: object
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+             required:
+             - accountID
+             - bucket

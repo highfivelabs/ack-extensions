@@ -1,0 +1,40 @@
+diff --git a/config/crd/bases/autoscaling.services.k8s.aws_autoscalinggroups.yaml b/config/crd/bases/autoscaling.services.k8s.aws_autoscalinggroups.yaml
+index 024ebc293bce..76b1d47d85d2 100644
+--- a/config/crd/bases/autoscaling.services.k8s.aws_autoscalinggroups.yaml
++++ b/config/crd/bases/autoscaling.services.k8s.aws_autoscalinggroups.yaml
+@@ -214,6 +214,9 @@ spec:
+ 
+                   Regex Pattern: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               instanceLifecyclePolicy:
+                 description: |-
+                   The instance lifecycle policy for the Auto Scaling group. This policy controls
+diff --git a/generator.yaml b/generator.yaml
+index 5f701c7abdc3..d70d31ea5b86 100644
+--- a/generator.yaml
++++ b/generator.yaml
+@@ -95,6 +95,7 @@ resources:
+         go_tag: json:"type,omitempty"
+       # Cross-resource reference to EC2 Instance
+       InstanceID:
++        is_immutable: true
+         references:
+           resource: Instance
+           service_name: ec2
+diff --git a/helm/crds/autoscaling.services.k8s.aws_autoscalinggroups.yaml b/helm/crds/autoscaling.services.k8s.aws_autoscalinggroups.yaml
+index 1023dee88877..a003505b3c15 100644
+--- a/helm/crds/autoscaling.services.k8s.aws_autoscalinggroups.yaml
++++ b/helm/crds/autoscaling.services.k8s.aws_autoscalinggroups.yaml
+@@ -214,6 +214,9 @@ spec:
+ 
+                   Regex Pattern: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               instanceLifecyclePolicy:
+                 description: |-
+                   The instance lifecycle policy for the Auto Scaling group. This policy controls
