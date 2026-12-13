@@ -204,7 +204,7 @@ reconciler does the rest. Nothing in it names a type.
   kinds that take over ACK's (`replacesACK`), an update may add a
   create-only field, so that the adoption can write `spec`; on every other
   kind the adopting object must already give each create-only property AWS
-  returns, or `spec` stays unfilled.
+  returns, or `spec` stays unfilled (BND-510).
 - **Client tokens.** Every request carries a token derived from the object,
   the operation and the input: a request retried because its status could
   not be written is not made twice. The last finished request's token
