@@ -465,6 +465,13 @@ func (m *manager) EnsureTags(_ context.Context, res acktypes.AWSResource, md ack
 	spec := r.spec()
 	f := cfn.FieldName(tp)
 	existing, _ := spec[f].([]any)
+	// An adopted resource's tags are the server's until the object lists
+	// them: the defaults alone would be the whole list, and an update would
+	// remove the resource's tags (an adoption whose spec patch is refused
+	// leaves spec without them; BND-509).
+	if _, listed := spec[f]; !listed && r.u.GetAnnotations()[ackv1alpha1.AnnotationAdoptionPolicy] == string(ackrt.AdoptionPolicy_Adopt) {
+		return nil
+	}
 	have := acktags.NewTags()
 	for _, t := range existing {
 		if tm, ok := t.(map[string]any); ok {

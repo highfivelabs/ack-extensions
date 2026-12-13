@@ -72,3 +72,34 @@ func TestEnsureTagsKeyOrder(t *testing.T) {
 		}
 	}
 }
+
+// An adopted resource's tags are the server's until the object lists them.
+// Adding the default tags to a spec that has none would make them the whole
+// list, and the next update would remove every tag the resource had
+// (BND-509: the adoption's spec patch can be refused, leaving spec empty).
+func TestEnsureTagsLeavesAnAdoptedResourcesTags(t *testing.T) {
+	ty := registry.ByTypeName("AWS::EC2::VPC")
+	m := &manager{t: ty, s: ty.Schema(), log: logr.Discard(), cfg: ackcfg.Config{ResourceTags: []string{"a=1"}}}
+	ensure := func(policy string, spec map[string]any) (any, bool) {
+		r := &resource{t: ty, u: &unstructured.Unstructured{Object: map[string]any{"spec": spec}}}
+		if policy != "" {
+			r.u.SetAnnotations(map[string]string{"services.k8s.aws/adoption-policy": policy})
+		}
+		if err := m.EnsureTags(context.Background(), r, acktypes.ServiceControllerMetadata{ServiceAlias: "cloudcontrol"}); err != nil {
+			t.Fatal(err)
+		}
+		v, ok := r.spec()["tags"]
+		return v, ok
+	}
+	if v, ok := ensure("adopt", map[string]any{}); ok {
+		t.Errorf("an adopted object with no tags got %v", v)
+	}
+	if _, ok := ensure("adopt", map[string]any{"tags": []any{map[string]any{"key": "team", "value": "x"}}}); !ok {
+		t.Error("an adopted object with tags keeps them")
+	} else if v, _ := ensure("adopt", map[string]any{"tags": []any{map[string]any{"key": "team", "value": "x"}}}); len(v.([]any)) != 2 {
+		t.Errorf("an adopted object's listed tags get the defaults: %v", v)
+	}
+	if v, ok := ensure("", map[string]any{}); !ok || len(v.([]any)) != 1 {
+		t.Errorf("a new object's tags are %v, want the default", v)
+	}
+}
