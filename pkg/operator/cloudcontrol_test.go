@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"slices"
+	"sort"
 	"strings"
 	"testing"
 
@@ -286,8 +287,17 @@ func TestCloudControlContext(t *testing.T) {
 				t.Errorf("kept %s", a)
 			}
 		}
-		if got := getCC(t).Status.Kinds; len(got) != len(registry.Types) {
-			t.Errorf("status.kinds %v", got)
+		// The kinds that take over ACK's are served only where their CRDs
+		// are installed, which the default install does not do (BND-509).
+		var want []string
+		for _, ty := range registry.Types {
+			if ty.ReplacesACK == "" {
+				want = append(want, ty.Ref())
+			}
+		}
+		sort.Strings(want)
+		if got := getCC(t).Status.Kinds; !slices.Equal(got, want) {
+			t.Errorf("status.kinds has %d kinds, want the %d whose CRDs are installed", len(got), len(want))
 		}
 	})
 

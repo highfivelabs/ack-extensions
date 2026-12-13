@@ -322,10 +322,9 @@ func (r *ContextReconciler) Reconcile(ctx context.Context, req reconcile.Request
 	}
 	status.Kinds = kinds
 	if len(kinds) == 0 {
-		for _, t := range registry.Types {
-			status.Kinds = append(status.Kinds, t.Ref())
+		if status.Kinds, err = r.servedKinds(); err != nil {
+			return reconcile.Result{}, err
 		}
-		sort.Strings(status.Kinds)
 	}
 	var errs []string
 	for _, o := range r.PlanContext(&cc, kinds) {
@@ -369,4 +368,25 @@ func (r *ContextReconciler) writeStatus(ctx context.Context, cc *ccv1alpha1.Clou
 		return fmt.Errorf("status: %w", err)
 	}
 	return nil
+}
+
+// servedKinds is what a manager given no kinds serves: every kind, except
+// that one which takes over an ACK kind is served only where its CRD is
+// installed (config/replace-ack), as the manager itself skips a kind with
+// no CRD.
+func (r *ContextReconciler) servedKinds() ([]string, error) {
+	var out []string
+	for _, t := range registry.Types {
+		if t.ReplacesACK != "" {
+			gvk := t.GVK()
+			if _, err := r.Client.RESTMapper().RESTMapping(gvk.GroupKind(), gvk.Version); meta.IsNoMatchError(err) {
+				continue
+			} else if err != nil {
+				return nil, fmt.Errorf("looking for the %s CRD: %w", t.Ref(), err)
+			}
+		}
+		out = append(out, t.Ref())
+	}
+	sort.Strings(out)
+	return out, nil
 }
