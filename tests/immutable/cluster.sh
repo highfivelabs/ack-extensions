@@ -61,7 +61,7 @@ fake_py() {
     AWS_CONFIG_FILE=/dev/null AWS_SHARED_CREDENTIALS_FILE=/dev/null AWS_EC2_METADATA_DISABLED=true \
     AWS_ENDPOINT_URL="http://127.0.0.1:${FAKE_PY_PORT}" ${FAKE_PY_ENV[@]+"${FAKE_PY_ENV[@]}"} \
     HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 NO_PROXY=127.0.0.1,localhost \
-    "${PY}" -I "$@"
+    "${PY}" -I -u "$@"
 }
 
 echo "== cluster"

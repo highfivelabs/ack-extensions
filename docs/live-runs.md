@@ -148,8 +148,12 @@ and `hfl.dev/live-run=<run>` (ACK's `--resource-tags`), names under
 `hfl-live-ack-`, zones under `<run>.hfl-live.test`, and the permissions
 boundary on every IAM role. The most at once: four VPCs, two NAT gateways,
 one Elastic IP, four `db.t3.micro` instances (not publicly reachable, with a
-password made for the run), three EKS clusters and two KMS keys. A run is
+password made for the run), two EKS clusters and two KMS keys. A run is
 expected to take about an hour and cost a few US dollars (estimates).
+
+**Not run live:** the EKS `logging` case. EKS makes a log group
+(`/aws/eks/<cluster>/cluster`) that outlives the cluster, and the role cannot
+delete it (`plan.md` question 32).
 
 **Cleanup** is the next step of the job, run whether the matrix passed,
 failed or timed out, and once before the matrix: `hack/live/matrix.sh sweep`

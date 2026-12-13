@@ -144,7 +144,7 @@ on real AWS"). The column is filled from the first approved run's
 | DBInstance | name | `dbInstanceIdentifier` | refused at admission | |
 | DBSubnetGroup | in-place | `description` | not measurable on moto | |
 | DBSubnetGroup | name | `name` | refused at admission | |
-| Cluster | in-place | `logging` | applied (object never Ready on moto) | |
+| Cluster | in-place | `logging` | applied (object never Ready on moto) || not run (`plan.md` question 32) |
 | Cluster | create-only | `roleARN` | refused at admission | |
 | Cluster | name | `name` | refused at admission | |
 

@@ -127,7 +127,7 @@ for _ in $(seq 60); do
   sleep 1
 done
 
-settle=420 wait=1800
+settle=420 wait=1800 budget=3900
 if [[ "${dry}" == 1 ]]; then
   settle="${SETTLE:-60}" wait=420
   # moto holds no boundary policy until one is made.
@@ -148,7 +148,7 @@ env -u AWS_ROLE_ARN -u AWS_WEB_IDENTITY_TOKEN_FILE -u ACTIONS_ID_TOKEN_REQUEST_U
   POLICY=1 REGION="${LIVE_REGION}" EXTERNAL_AWS="${gateway}:15001" FAKE_PY_PORT=15000 \
   LOG_LEVEL=info LOGS_DIR="${out}/controllers" RESOURCE_TAGS_JSON="${tags}" SETTLE="${settle}" OUT="${out}/matrix.md" \
   MATRIX_LIVE=1 MATRIX_PREFIX=hfl-live-ack- MATRIX_RUN="${run_id}" MATRIX_DOMAIN="${run_id}.hfl-live.test" \
-  MATRIX_BOUNDARY="${boundary}" MATRIX_WAIT="${wait}" \
+  MATRIX_BOUNDARY="${boundary}" MATRIX_WAIT="${wait}" MATRIX_BUDGET="${budget}" \
   tests/immutable/matrix.sh 2>&1 | tee "${out}/matrix.log" || status=$?
 
 kill "${forward_pid}" && wait "${forward_pid}" || true

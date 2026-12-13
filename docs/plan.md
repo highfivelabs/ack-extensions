@@ -5279,3 +5279,13 @@ patches. Left:
     `highfivelabs/ack-extensions/.github/workflows/live-aws.yml@refs/heads/main`
     (AWS STS has the condition key). Alternative: leave the trust as it is
     and rely on the branch rule and the approval.
+
+32. **May the live-test role delete EKS log groups?** (2026-12-13, BND-512.)
+    The matrix's EKS `logging` case turns control-plane logging on, and EKS
+    then makes `/aws/eks/<cluster>/cluster`, which outlives the cluster. The
+    role has no CloudWatch Logs actions, so a live run skips the case.
+
+    Recommended: yes, later. In `tf-infra`, allow `logs:DescribeLogGroups`
+    and `logs:DeleteLogGroup` on `/aws/eks/hfl-live-ack-*`, then run the case
+    and have the matrix sweep delete the group. Alternative: leave the case
+    to moto. The first run does not wait for this.

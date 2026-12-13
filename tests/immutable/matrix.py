@@ -29,6 +29,10 @@ DOMAIN = os.environ.get("MATRIX_DOMAIN", "matrix.test")
 BUCKET = PREFIX + os.environ.get("MATRIX_RUN", "") + "-" if LIVE else "matrix-"
 BOUNDARY = os.environ.get("MATRIX_BOUNDARY", "")
 WAIT = int(os.environ.get("MATRIX_WAIT", "420"))
+# All the waits together stop here, so a stuck object still leaves time to
+# write the table inside the job's limit.
+BUDGET = int(os.environ.get("MATRIX_BUDGET", "0"))
+DEADLINE = time.time() + BUDGET if BUDGET else float("inf")
 REGION = os.environ.get("AWS_DEFAULT_REGION", "us-west-2")
 AZ_A, AZ_B = REGION + "a", REGION + "b"
 IAM_PATH = "/" + PREFIX if LIVE else "/"
@@ -118,11 +122,23 @@ def ready(o):
 
 
 def wait(objects, seconds=WAIT):
-    end = time.time() + seconds
-    pending = list(objects)
+    end = min(time.time() + seconds, DEADLINE)
+    report = time.time() + 300
+    pending, terminal = list(objects), []
     while pending and time.time() < end:
-        pending = [o for o in pending if not ready(o)]
+        waiting = []
+        for o in pending:
+            c = conditions(o)
+            if c.get("Ready", {}).get("status") == "True":
+                continue
+            # A terminal object never becomes Ready: waiting tells nothing.
+            (terminal if c.get("ACK.Terminal", {}).get("status") == "True" else waiting).append(o)
+        pending = waiting
+        if pending and time.time() > report:
+            report += 300
+            print("waiting for " + ", ".join(f"{o['kind']}/{o['name']}" for o in pending))
         time.sleep(5)
+    pending += terminal
     for o in pending:
         print(f"NOT READY: {o['kind']}/{o['name']}: {says(o)}")
     return pending
@@ -303,7 +319,7 @@ o = obj("ec2", "RouteTable", "rt-vpc", {"vpcID": VPC})
 case("vpcID", "create-only", o, {"vpcID": VPC2}, VPC2, lambda o=o: rtb(o)["VpcId"])
 # By reference: the ID never lands in the spec, so a rule on `vpcID` cannot see it.
 o = obj("ec2", "RouteTable", "rt-ref", {"vpcRef": {"from": {"name": "p-vpc"}}})
-case("vpcRef", "create-only", o, {"vpcRef": {"from": {"name": "p-vpc2"}}}, VPC2, lambda o=o: rtb(o)["VpcId"])
+case("vpcRef", "create-only", o, {"vpcRef": {"from": {"name": vpc2["name"]}}}, VPC2, lambda o=o: rtb(o)["VpcId"])
 o = obj("ec2", "NATGateway", "nat-tag", {"subnetID": SN_A, "allocationID": EIP, "tags": [{"key": "env", "value": "a"}]})
 case("tags", "in-place", o, {"tags": [{"key": "env", "value": "b"}]}, "b",
      lambda o=o: {t["Key"]: t["Value"] for t in nat(o)["Tags"]}.get("env"))
@@ -411,10 +427,13 @@ def eks(name):
     return {"name": n(name), "roleARN": ROLE_A, "resourcesVPCConfig": {"subnetIDs": [SN_A, SN_B]}}
 
 
+# Not on a live run: EKS makes a log group that outlives the cluster, and the
+# live-test role cannot delete it (docs/plan.md question 32).
 o = obj("eks", "Cluster", "eks-log", eks("eks-log"))
-case("logging", "in-place", o, {"logging": {"clusterLogging": [{"enabled": True, "types": ["api"]}]}}, True,
-     lambda: any(l["enabled"] and "api" in l["types"] for l in cluster(n("eks-log"))["logging"]["clusterLogging"]),
-     revert={"logging": {"clusterLogging": [{"enabled": False, "types": ["api"]}]}})
+if not LIVE:
+    case("logging", "in-place", o, {"logging": {"clusterLogging": [{"enabled": True, "types": ["api"]}]}}, True,
+         lambda: any(l["enabled"] and "api" in l["types"] for l in cluster(n("eks-log"))["logging"]["clusterLogging"]),
+         revert={"logging": {"clusterLogging": [{"enabled": False, "types": ["api"]}]}})
 o = obj("eks", "Cluster", "eks-role", eks("eks-role"))
 case("roleARN", "create-only", o, {"roleARN": ROLE_B}, ROLE_B, lambda: cluster(n("eks-role"))["roleArn"])
 o = obj("eks", "Cluster", "eks-name", eks("eks-name-old"))

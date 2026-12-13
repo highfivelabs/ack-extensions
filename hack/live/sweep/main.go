@@ -47,6 +47,11 @@ func main() {
 	fake := flag.String("fake", "", "--suite matrix only, a dry run: sweep this fake on loopback, not AWS")
 	flag.Parse()
 	if *suite == "matrix" {
+		// It deletes everything under the role's marks, whichever run made it.
+		if *run != "" || *older != 2*time.Hour {
+			fmt.Fprintln(os.Stderr, "sweep: --suite matrix is not run-scoped: no --run or --older")
+			os.Exit(2)
+		}
 		if err := matrix(context.Background(), *fake, *list); err != nil {
 			fmt.Fprintln(os.Stderr, "sweep:", err)
 			os.Exit(1)
