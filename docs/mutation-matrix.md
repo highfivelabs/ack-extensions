@@ -76,6 +76,24 @@ stand-in CRD per kind), which checks the policy, not the controller.
 changes it in place, so no admission rule should refuse it. The fix is the
 controller's (`UpdateHostedZoneComment`), listed for upstream.
 
+### Measured with the policies (2026-12-13)
+
+`POLICY=1 tests/immutable/matrix.sh` on a Spot VM: released ACK, moto, and the
+policies installed. It runs one case more than the table under "Results"
+(`Subnet.availabilityZone`), 37 in all:
+
+| Outcome | Cases |
+| --- | --- |
+| Refused at admission | 23 |
+| Applied (one on a `Cluster` that never reaches Ready on moto) | 10 |
+| Not applied, and the object says so (`VPC.cidrBlocks`) | 1 |
+| Silent false success (`HostedZone.hostedZoneConfig.comment`) | 1 |
+| Not measurable on moto (`Bucket` tagging, `DBSubnetGroup.description`) | 2 |
+
+No case made a second resource, and the mixed-case `DBInstance` synced. The run
+fails unless each case the patches closed is refused with a message naming the
+field.
+
 ## What the patches are
 
 The patches themselves install nothing: ACK's controllers run from upstream's
