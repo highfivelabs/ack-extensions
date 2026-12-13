@@ -7,7 +7,11 @@
 // (`self == oldSelf`) to the controller's CRDs. It edits a checkout of the
 // controller in place; hack/ack-immutable.sh turns the edit into a patch.
 //
-//	go run ./hack/ack-immutable -zip SCHEMAS -service rds -dir CHECKOUT -report FILE
+//	go run ./hack/ack-immutable -zip SCHEMAS -service rds -dir CHECKOUT -report FILE -fields FIELDS
+//	go run ./hack/ack-immutable -fields FIELDS -policy config/admission/create-only.yaml
+//
+// The second form writes the install's admission policies (policy.go) from
+// the fields every run of the first gathered.
 //
 // conditionalCreateOnlyProperties are reported and never marked: whether
 // they change in place depends on the values.
@@ -66,6 +70,8 @@ var excluded = map[string]string{
 	"ec2.VPCEndpoint.DnsOptions/PrivateDnsSpecifiedDomains": "the controller changes it in place for endpoint types that allow it (`customUpdateVPCEndpoint`)",
 	"ecr.PullThroughCacheRule.CredentialArn":                "the controller changes it in place (`UpdatePullThroughCacheRule`)",
 	"ecr.PullThroughCacheRule.CustomRoleArn":                "the controller changes it in place (`UpdatePullThroughCacheRule`)",
+	"ecr.Repository.EncryptionConfiguration":                "its `encryptionType` is marked; a rule on the whole object would refuse the key ARN the controller writes into `kmsKey`",
+	"ecr.Repository.EncryptionConfiguration/KmsKey":         "AWS answers with the key's ARN and the controller writes it back into the spec, which the rule would refuse",
 	"eks.Cluster.EncryptionConfig":                          "it can be added to a cluster once (`AssociateEncryptionConfig`); the controller refuses other changes as terminal",
 	"lambda.Version.ProvisionedConcurrencyConfig":           "the controller changes it in place (`updateProvisionedConcurrency`)",
 	"lambda.LayerVersion.CompatibleArchitectures":           "ACK applies a change by publishing a new layer version",
@@ -110,8 +116,21 @@ func main() {
 	service := flag.String("service", "", "ACK service")
 	dir := flag.String("dir", "", "checkout of <service>-controller at the pin")
 	report := flag.String("report", "", "append the mapping table's rows to this file")
+	fields := flag.String("fields", "", "append the fields the admission policies keep to this file")
+	policy := flag.String("policy", "", "write the admission policies of -fields here, and do nothing else")
+	hooks := flag.String("hooks", "", "patch whose refused fields the policies keep too")
 	flag.Parse()
-	rows, err := run(*zipPath, *service, *dir)
+	if *policy != "" {
+		if err := render(*fields, *policy); err != nil {
+			fmt.Fprintln(os.Stderr, "ack-immutable:", err)
+			os.Exit(1)
+		}
+		return
+	}
+	rows, keep, err := run(*zipPath, *service, *dir, *hooks)
+	if err == nil && *fields != "" {
+		err = appendGuarded(*fields, keep)
+	}
 	if err == nil && *report != "" {
 		err = appendRows(*report, rows)
 	}
@@ -230,9 +249,9 @@ func insert(lines []string, line int, text ...string) []string {
 }
 
 type crd struct {
-	kind  string
-	files []string
-	spec  *yaml.Node
+	kind, group, plural string
+	files               []string
+	spec                *yaml.Node
 }
 
 func crds(dir, service string) ([]*crd, error) {
@@ -254,7 +273,8 @@ func crds(dir, service string) ([]*crd, error) {
 			}
 			c := byKind[kind]
 			if c == nil {
-				c = &crd{kind: kind, spec: path(versions.Content[0], "schema", "openAPIV3Schema", "properties", "spec")}
+				c = &crd{kind: kind, group: path(root, "spec", "group").Value, plural: path(root, "spec", "names", "plural").Value,
+					spec: path(versions.Content[0], "schema", "openAPIV3Schema", "properties", "spec")}
 				byKind[kind] = c
 			}
 			c.files = append(c.files, f)
@@ -434,20 +454,27 @@ func mark(file, kind, name string) error {
 	return os.WriteFile(file, []byte(out), 0o600)
 }
 
-func run(zipPath, service, dir string) ([]row, error) {
+func run(zipPath, service, dir, hooks string) ([]row, []guarded, error) {
 	if service == "" || dir == "" {
-		return nil, fmt.Errorf("-service and -dir are required")
+		return nil, nil, fmt.Errorf("-service and -dir are required")
 	}
 	all, err := schemas(zipPath)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	kinds, err := crds(dir, service)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	if len(kinds) == 0 {
-		return nil, fmt.Errorf("no CRDs in %s", dir)
+		return nil, nil, fmt.Errorf("no CRDs in %s", dir)
+	}
+	// Read before any CRD file is edited: the fields the patched hooks refuse.
+	var keep []guarded
+	if hooks != "" {
+		if keep, err = hookRefusals(hooks, kinds); err != nil {
+			return nil, nil, err
+		}
 	}
 	svc := service
 	if s := cfnService[service]; s != "" {
@@ -495,20 +522,21 @@ func run(zipPath, service, dir string) ([]row, error) {
 				} else {
 					goPath, err := goName(dir, c.kind, names)
 					if err != nil {
-						return nil, err
+						return nil, nil, err
 					}
 					if err := mark(filepath.Join(dir, "generator.yaml"), sdkName(dir, c.kind), goPath); err != nil {
-						return nil, err
+						return nil, nil, err
 					}
 				}
 				for _, f := range c.files {
 					if err := addRule(f, names, rule); err != nil {
-						return nil, err
+						return nil, nil, err
 					}
 				}
+				keep = append(keep, c.guard(names, rule == lowerRule))
 			}
 			rows = append(rows, r)
 		}
 	}
-	return rows, nil
+	return rows, keep, nil
 }
