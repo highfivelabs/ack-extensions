@@ -39,8 +39,9 @@ work="$(mktemp -d)"
 export KUBECONFIG="${work}/kubeconfig"
 pf_pid=""
 cleanup() {
-  [[ -n "${pf_pid}" ]] && kill "${pf_pid}" 2>/dev/null
-  [[ "${KEEP}" == 1 ]] || kind delete cluster --name "${CLUSTER}" >/dev/null 2>&1
+  # Each step may fail (a port-forward already gone); the rest still run.
+  [[ -n "${pf_pid}" ]] && kill "${pf_pid}" 2>/dev/null || true
+  [[ "${KEEP}" == 1 ]] || kind delete cluster --name "${CLUSTER}" >/dev/null 2>&1 || true
   rm -rf "${work}" "${DOCKER_CONFIG}"
 }
 trap cleanup EXIT
@@ -171,15 +172,17 @@ logs_since() { # logs_since <service> <name> <since>
   sed -E 's/^\{"level":"([a-z]+)","ts":"[^"]*",/log: \1 /' "${work}/lines" | cut -c1-600 | awk '!seen[substr($0,1,200)]++' | head -8
 }
 # synced <resource> <name>: wait for ACK.ResourceSynced=True; where it never
-# comes, print why and go on, so the cases that follow still run.
+# comes, print why, mark the run failed and go on, so the cases that follow
+# still run.
 synced() {
   kubectl wait "$1" "$2" --for=condition=ACK.ResourceSynced --timeout=240s >/dev/null && return 0
   echo "NOT SYNCED: $1/$2"
+  failed=1
   kubectl get "$1" "$2" -o jsonpath='{range .status.conditions[*]}condition: {.type}={.status} message={.message}{"\n"}{end}' | cut -c1-600
   local svc deploy
   svc="${1#*.}" && svc="${svc%%.*}"
   deploy="$(kubectl -n "${NS}" get deploy -l "app.kubernetes.io/name=${svc}-chart" -o jsonpath='{.items[0].metadata.name}')"
-  kubectl -n "${NS}" logs "deploy/${deploy}" | grep "\"name\":\"$2\"" | tail -15 | cut -c1-900
+  kubectl -n "${NS}" logs "deploy/${deploy}" | grep "\"name\":\"$2\"" | tail -15 | cut -c1-900 || true
 }
 
 # change <case> <service> <resource> <name> <jsonpath> <merge patch> <revert patch> <cloud what> <cloud key> \
@@ -285,7 +288,7 @@ synced vpcs.ec2.services.k8s.aws vpc-cidr
 synced subnets.ec2.services.k8s.aws subnet-cidr
 synced subnets.ec2.services.k8s.aws subnet-az
 synced securitygroups.ec2.services.k8s.aws sg-desc
-ok "every object synced"
+[[ "${failed}" != 0 ]] || ok "every object synced"
 
 DB=dbinstances.rds.services.k8s.aws
 S=subnets.ec2.services.k8s.aws
