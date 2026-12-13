@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """The mutation matrix's cases and runner (tests/immutable/matrix.sh).
 
-    matrix.py KUBECONFIG OUT ONLY SETTLE
+    matrix.py KUBECONFIG OUT ONLY SETTLE POLICY
 
 Every case has its own object. All objects are made, then every change is
 applied at once, recorded after SETTLE seconds, reverted and recorded again.
@@ -17,6 +17,17 @@ import boto3
 
 KUBECONFIG, OUT, ONLY = sys.argv[1], sys.argv[2], sys.argv[3]
 SETTLE = int(sys.argv[4])
+POLICY = sys.argv[5] == "1"
+
+# What patches/ closed (docs/mutation-matrix.md): with the install's admission
+# policies, released ACK must refuse each at admission, naming the field.
+REFUSED_BY_POLICY = {
+    "vpc-tenancy": "instanceTenancy", "sn-cidr": "cidrBlock", "sn-az": "availabilityZone",
+    "sg-vpc": "vpcID", "sg-name": "name", "rt-vpc": "vpcID", "rt-ref": "vpcRef",
+    "nat-subnet": "subnetID", "role-path": "path", "pol-desc": "description",
+    "db-enc": "storageEncrypted", "db-name": "dbInstanceIdentifier", "dbsg-name": "name",
+    "eks-role": "roleARN", "eks-name": "name",
+}
 
 
 def kubectl(*args, stdin=None):
@@ -226,6 +237,9 @@ o = obj("ec2", "Subnet", "sn-ip", {"cidrBlock": "10.60.10.0/24", "availabilityZo
 case("mapPublicIPOnLaunch", "in-place", o, {"mapPublicIPOnLaunch": True}, True, lambda o=o: subnet(o)["MapPublicIpOnLaunch"])
 o = obj("ec2", "Subnet", "sn-cidr", {"cidrBlock": "10.60.11.0/24", "availabilityZone": "us-west-2a", "vpcID": VPC})
 case("cidrBlock", "create-only", o, {"cidrBlock": "10.60.12.0/24"}, "10.60.12.0/24", lambda o=o: subnet(o)["CidrBlock"])
+o = obj("ec2", "Subnet", "sn-az", {"cidrBlock": "10.60.13.0/24", "availabilityZone": "us-west-2a", "vpcID": VPC})
+case("availabilityZone", "create-only", o, {"availabilityZone": "us-west-2b"}, "us-west-2b",
+     lambda o=o: subnet(o)["AvailabilityZone"])
 rule = lambda port: [{"ipProtocol": "tcp", "fromPort": port, "toPort": port, "ipRanges": [{"cidrIP": "10.0.0.0/8"}]}]
 o = obj("ec2", "SecurityGroup", "sg-rules", {"name": "sg-rules", "description": "d", "vpcID": VPC, "ingressRules": rule(443)})
 case("ingressRules", "in-place", o, {"ingressRules": rule(8443)}, [8443],
@@ -428,3 +442,15 @@ with open(OUT, "w") as f:
 with open(OUT, "a") as f:
     f.write(f"\n{mixed_says}\n")
 print(open(OUT).read())
+
+if POLICY:
+    wrong = [f"{c['o']['name']}: want a refusal naming spec.{REFUSED_BY_POLICY[c['o']['name']]}, got: {c['admission']}"
+             for c in CASES if c["o"]["name"] in REFUSED_BY_POLICY
+             and not (c["admission"].startswith("refused") and f"spec.{REFUSED_BY_POLICY[c['o']['name']]}" in c["admission"])]
+    if mixed in not_ready:
+        wrong.append("db-mixed: never Ready with the policy installed")
+    wrong += [f"{c['o']['name']}: in-place change refused: {c['admission']}"
+              for c in CASES if c["cls"] == "in-place" and c["admission"] != "accepted"
+              and c["o"]["name"] != "key-desc"]  # ACK's own CRD refuses that one
+    print("\n".join(f"MISMATCH: {w}" for w in wrong) or "policy: every case the patches closed is refused at admission")
+    sys.exit(1 if wrong else 0)
