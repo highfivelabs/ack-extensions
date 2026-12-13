@@ -365,7 +365,9 @@ for c in CASES:
 mixed = obj("rds", "DBInstance", "db-mixed", inst("Matrix-Mixed-Case"))
 apply(mixed)
 not_ready = wait([c["o"] for c in CASES] + [mixed])
-print(f"mixed-case identifier: {says(mixed)}; spec holds {get(mixed).get('spec', {}).get('dbInstanceIdentifier')}")
+mixed_says = (f"mixed-case identifier `Matrix-Mixed-Case`: {says(mixed)}; spec holds "
+              f"`{get(mixed).get('spec', {}).get('dbInstanceIdentifier')}`")
+print(mixed_says)
 for c in CASES:
     c["synced"] = c["o"] not in not_ready
     c["before"] = c["read"]()
@@ -394,16 +396,20 @@ for c in CASES:
 
 
 def outcome(c):
-    if not c["synced"]:
-        return "not tested: never Ready on moto"
+    # moto's ModifyDBSubnetGroup removes the group (moto/rds/models.py).
+    if c["o"]["name"] == "dbsg-desc" and c["admission"] == "accepted":
+        return "untrusted: moto loses the subnet group on modify"
     if c["admission"] != "accepted":
         return "refused at admission"
+    if str(c["before"]).startswith("error"):
+        return "not tested on moto"
+    never = "" if c["synced"] else " (object never Ready on moto)"
     if c["after"] == c["want"]:
-        return "applied" if c["ready"] else "applied, not Ready"
+        return "applied" + (never or ("" if c["ready"] else ", not Ready"))
     if c["cls"] == "name" and c["after"] == {"new": True, "old": True}:
         return ("**new resource made, old one left behind, Ready**" if c["ready"]
                 else "new resource made, old one left behind, not Ready")
-    return "**silent false success**" if c["ready"] else "not applied, reported"
+    return "**silent false success**" if c["ready"] else "not applied, reported" + never
 
 
 def fmt(v):
@@ -418,4 +424,6 @@ with open(OUT, "w") as f:
         back = c["revert_says"] if c["admission"] == "accepted" else "-"
         f.write(f"| {c['o']['kind']} | {c['cls']} | `{c['label']}` | {adm} | {c['says']} | "
                 f"`{fmt(c['before'])}` → `{fmt(c['after'])}` | {outcome(c)} | {back}, cloud `{fmt(c['reverted'])}` |\n")
+with open(OUT, "a") as f:
+    f.write(f"\n{mixed_says}\n")
 print(open(OUT).read())
