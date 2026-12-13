@@ -37,8 +37,8 @@ const (
 // lists are the guarded fields that are lists of strings: AWS may answer them
 // in another order.
 var lists = map[string]bool{
-	"ec2.Instance.ipv6Addresses": true, "ec2.Instance.securityGroups": true,
-	"eks.FargateProfile.subnets": true, "rds.DBProxy.vpcSubnetIDs": true,
+	"ec2.Instance.securityGroups": true, "eks.FargateProfile.subnets": true,
+	"rds.DBProxy.vpcSubnetIDs": true,
 }
 
 // rebuilt are objects and lists of objects the released controllers write back

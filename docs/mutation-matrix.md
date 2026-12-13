@@ -62,8 +62,16 @@ It differs from the patches in three ways:
 * Replacing a create-only ID by its reference (`vpcID` by `vpcRef`), or the
   reference by the ID, is refused even where both name the same thing:
   admission cannot resolve a reference.
+* A list of strings is compared as a set, so AWS answering in another order
+  is not a change.
 * It can be turned off per kind, by deleting that kind's
-  `ValidatingAdmissionPolicyBinding` (`ack-extensions-create-only-<service>-<plural>`).
+  `ValidatingAdmissionPolicyBinding` (README, "Install").
+
+Objects and lists of objects that a controller writes back from AWS's answer
+(`Instance.networkInterfaces`, for one) are not marked, here or in the
+patches: the rule would refuse the controller's own write
+([`immutable-create-only.md`](immutable-create-only.md) lists each). A change
+to one behaves as on released ACK.
 
 Like the CRD rule `self == oldSelf`, it compares a field only when the object
 held it before and after, so the controller can fill in a value AWS chose.
@@ -106,10 +114,11 @@ images, and their CRDs from ACK's charts.
   [`immutable-create-only.md`](immutable-create-only.md). The API server can
   now refuse an edit it accepted before. A field the controller really does
   change in place is excluded.
-* RDS names AWS stores in lower case have the CRD rule
-  `self == oldSelf || self == oldSelf.lowerAscii()`. With the plain rule, an
+* RDS names AWS compares without regard to case have the CRD rule
+  `self.lowerAscii() == oldSelf.lowerAscii()`. With the plain rule, an
   instance written as `Matrix-Mixed-Case` never synced: the controller writes
   AWS's lower-cased value back into the spec, and the rule refused it. The
+  same rule lets the manifest, with its own spelling, be applied again. The
   generator cannot emit this rule, so these are in the CRDs only.
 * `patches/ec2-controller/0002-refuse-unapplied-changes.patch`: the
   hand-written updates of `Subnet`, `SecurityGroup`, `RouteTable`, `VPC` and

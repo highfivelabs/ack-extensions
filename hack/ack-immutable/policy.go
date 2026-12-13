@@ -23,12 +23,13 @@ import (
 
 // guarded is one field a kind's policy keeps as it is.
 type guarded struct {
-	Group  string `json:"group"`
-	Plural string `json:"plural"`
-	Kind   string `json:"kind"`
-	Field  string `json:"field"`           // dotted, under spec
-	Ref    string `json:"ref,omitempty"`   // the field that names it by reference
-	Lower  bool   `json:"lower,omitempty"` // AWS stores it in lower case
+	Group    string `json:"group"`
+	Plural   string `json:"plural"`
+	Kind     string `json:"kind"`
+	Field    string `json:"field"`              // dotted, under spec
+	Ref      string `json:"ref,omitempty"`      // the field that names it by reference
+	Caseless bool   `json:"caseless,omitempty"` // AWS may answer it in another case
+	List     bool   `json:"list,omitempty"`     // a list of strings, in any order
 }
 
 // reference returns the sibling of a field that names it by reference
@@ -49,45 +50,42 @@ func reference(spec *yaml.Node, names []string) string {
 	return ""
 }
 
-// hookRefusals reads the fields the controller's patched update refuses
-// (unapplied.Field, patches/<service>-controller/0002): the released
-// controller reports a change of each as applied.
-func hookRefusals(patch string, kinds []*crd) ([]guarded, error) {
-	b, err := os.ReadFile(patch)
-	if os.IsNotExist(err) {
-		return nil, nil
-	}
-	if err != nil {
-		return nil, err
-	}
-	file := regexp.MustCompile(`^\+\+\+ b/pkg/resource/(\w+)/hooks\.go`)
-	refused := regexp.MustCompile(`unapplied\.Field\{Path: "Spec\.(\w+)"`)
+// notApplied holds fields the released controller's update has no AWS call
+// for and still reports as applied, the create-only ones and
+// VPC.instanceTenancy, which CloudFormation lists as conditional
+// (patches/ec2-controller/0002, at the pin). Kept here, not read from the
+// patch, so they stay guarded until the installed controller has the fix.
+var notApplied = map[string][]string{
+	"ec2.NATGateway":    {"allocationID", "availabilityMode", "connectivityType", "subnetID", "vpcID"},
+	"ec2.RouteTable":    {"vpcID"},
+	"ec2.SecurityGroup": {"description", "name", "vpcID"},
+	"ec2.Subnet":        {"availabilityZone", "availabilityZoneID", "cidrBlock", "ipv6Native", "outpostARN", "vpcID"},
+	"ec2.VPC":           {"instanceTenancy"},
+}
+
+// unappliable is the service's notApplied fields.
+func unappliable(service string, kinds []*crd) ([]guarded, error) {
 	var out []guarded
-	dir := ""
-	for _, line := range strings.Split(string(b), "\n") {
-		if m := file.FindStringSubmatch(line); m != nil {
-			dir = norm(m[1])
+	for _, c := range kinds {
+		for _, f := range notApplied[service+"."+c.kind] {
+			names, _, ok := field(c.spec, c.kind, []string{f})
+			if !ok {
+				return nil, fmt.Errorf("%s.%s: no spec field %s", service, c.kind, f)
+			}
+			out = append(out, c.guard(names, false))
 		}
-		m := refused.FindStringSubmatch(line)
-		if m == nil {
-			continue
-		}
-		i := slices.IndexFunc(kinds, func(c *crd) bool { return norm(c.kind) == dir })
-		if i < 0 {
-			return nil, fmt.Errorf("%s: no CRD for %s", patch, dir)
-		}
-		names, _, ok := field(kinds[i].spec, kinds[i].kind, []string{m[1]})
-		if !ok {
-			return nil, fmt.Errorf("%s: %s has no spec field %s", patch, kinds[i].kind, m[1])
-		}
-		out = append(out, kinds[i].guard(names, false))
 	}
 	return out, nil
 }
 
-func (c *crd) guard(names []string, lower bool) guarded {
+func (c *crd) guard(names []string, caseless bool) guarded {
+	node := c.spec
+	for _, n := range names {
+		node = path(node, "properties", n)
+	}
+	list := path(node, "type").Value == "array" && path(node, "items", "type").Value == "string"
 	return guarded{Group: c.group, Plural: c.plural, Kind: c.kind,
-		Field: strings.Join(names, "."), Ref: reference(c.spec, names), Lower: lower}
+		Field: strings.Join(names, "."), Ref: reference(c.spec, names), Caseless: caseless, List: list}
 }
 
 func appendGuarded(file string, fields []guarded) error {
@@ -140,21 +138,25 @@ const revert = ": put it back, or delete the object and create it again"
 // unchanged refuses a new value of a field both objects hold, as the CRD
 // rule `self == oldSelf` does: a value the controller fills in later, and one
 // taken out, are not checked.
-func unchanged(field string, lower bool) validation {
-	same := value("object", field) + " == " + value("oldObject", field)
-	if lower {
-		same += " || " + value("object", field) + " == " + value("oldObject", field) + ".lowerAscii()"
+func unchanged(field string, caseless, list bool) validation {
+	now, was := value("object", field), value("oldObject", field)
+	same := now + " == " + was
+	switch {
+	case caseless:
+		same = now + ".lowerAscii() == " + was + ".lowerAscii()"
+	case list:
+		same = now + ".all(x, x in " + was + ") && " + was + ".all(x, x in " + now + ")"
 	}
 	return validation{
-		expression: fmt.Sprintf("!(%s) || !(%s) || %s", present("oldObject", field), present("object", field), same),
+		expression: fmt.Sprintf("!(%s) || !(%s) || (%s)", present("oldObject", field), present("object", field), same),
 		message:    "spec." + field + " cannot be changed after the resource is created" + revert,
 	}
 }
 
 func validations(g guarded) []validation {
-	out := []validation{unchanged(g.Field, g.Lower)}
+	out := []validation{unchanged(g.Field, g.Caseless, g.List)}
 	if g.Ref != "" {
-		out = append(out, unchanged(g.Ref, false),
+		out = append(out, unchanged(g.Ref, false, false),
 			swapped(g.Ref, g.Field), swapped(g.Field, g.Ref))
 	}
 	return out
@@ -176,7 +178,7 @@ const policyHeader = `# Copyright 2026 High Five Labs
 # Refuses, at admission, a change to a field of an ACK object that AWS or the
 # controller cannot apply, so the object never reports a change AWS does not
 # hold (docs/immutable-create-only.md, docs/mutation-matrix.md, BND-507). One
-# policy per kind. Delete a kind's binding to turn its policy off.
+# policy per kind, each labelled aws.hfl.dev/policy: create-only.
 # ValidatingAdmissionPolicy needs Kubernetes 1.30 or later.
 `
 
@@ -199,7 +201,7 @@ func render(fieldsFile, out string) error {
 			kinds[k] = map[string]guarded{}
 		}
 		have := kinds[k][g.Field]
-		g.Lower = g.Lower || have.Lower
+		g.Caseless = g.Caseless || have.Caseless
 		kinds[k][g.Field] = g
 	}
 	keys := make([]key, 0, len(kinds))
@@ -224,11 +226,12 @@ func render(fieldsFile, out string) error {
 				list = append(list, map[string]string{"expression": v.expression, "message": v.message, "reason": "Invalid"})
 			}
 		}
+		labels := map[string]string{"aws.hfl.dev/policy": "create-only"}
 		docs := []any{
 			map[string]any{
 				"apiVersion": "admissionregistration.k8s.io/v1",
 				"kind":       "ValidatingAdmissionPolicy",
-				"metadata":   map[string]any{"name": name},
+				"metadata":   map[string]any{"name": name, "labels": labels},
 				"spec": map[string]any{
 					"failurePolicy": "Fail",
 					"matchConstraints": map[string]any{"resourceRules": []any{map[string]any{
@@ -245,7 +248,7 @@ func render(fieldsFile, out string) error {
 			map[string]any{
 				"apiVersion": "admissionregistration.k8s.io/v1",
 				"kind":       "ValidatingAdmissionPolicyBinding",
-				"metadata":   map[string]any{"name": name},
+				"metadata":   map[string]any{"name": name, "labels": labels},
 				"spec":       map[string]any{"policyName": name, "validationActions": []string{"Deny"}},
 			},
 		}

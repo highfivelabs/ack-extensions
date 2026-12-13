@@ -5,11 +5,13 @@
 # Refuses, at admission, a change to a field of an ACK object that AWS or the
 # controller cannot apply, so the object never reports a change AWS does not
 # hold (docs/immutable-create-only.md, docs/mutation-matrix.md, BND-507). One
-# policy per kind. Delete a kind's binding to turn its policy off.
+# policy per kind, each labelled aws.hfl.dev/policy: create-only.
 # ValidatingAdmissionPolicy needs Kubernetes 1.30 or later.
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-applicationautoscaling-scalabletargets
 spec:
     failurePolicy: Fail
@@ -27,19 +29,21 @@ spec:
               resources:
                 - scalabletargets
     validations:
-        - expression: '!(''spec'' in oldObject && ''resourceID'' in oldObject.spec) || !(''spec'' in object && ''resourceID'' in object.spec) || object.spec.resourceID == oldObject.spec.resourceID'
+        - expression: '!(''spec'' in oldObject && ''resourceID'' in oldObject.spec) || !(''spec'' in object && ''resourceID'' in object.spec) || (object.spec.resourceID == oldObject.spec.resourceID)'
           message: 'spec.resourceID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''scalableDimension'' in oldObject.spec) || !(''spec'' in object && ''scalableDimension'' in object.spec) || object.spec.scalableDimension == oldObject.spec.scalableDimension'
+        - expression: '!(''spec'' in oldObject && ''scalableDimension'' in oldObject.spec) || !(''spec'' in object && ''scalableDimension'' in object.spec) || (object.spec.scalableDimension == oldObject.spec.scalableDimension)'
           message: 'spec.scalableDimension cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''serviceNamespace'' in oldObject.spec) || !(''spec'' in object && ''serviceNamespace'' in object.spec) || object.spec.serviceNamespace == oldObject.spec.serviceNamespace'
+        - expression: '!(''spec'' in oldObject && ''serviceNamespace'' in oldObject.spec) || !(''spec'' in object && ''serviceNamespace'' in object.spec) || (object.spec.serviceNamespace == oldObject.spec.serviceNamespace)'
           message: 'spec.serviceNamespace cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-applicationautoscaling-scalabletargets
 spec:
     policyName: ack-extensions-create-only-applicationautoscaling-scalabletargets
@@ -49,6 +53,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-applicationautoscaling-scalingpolicies
 spec:
     failurePolicy: Fail
@@ -66,13 +72,13 @@ spec:
               resources:
                 - scalingpolicies
     validations:
-        - expression: '!(''spec'' in oldObject && ''policyName'' in oldObject.spec) || !(''spec'' in object && ''policyName'' in object.spec) || object.spec.policyName == oldObject.spec.policyName'
+        - expression: '!(''spec'' in oldObject && ''policyName'' in oldObject.spec) || !(''spec'' in object && ''policyName'' in object.spec) || (object.spec.policyName == oldObject.spec.policyName)'
           message: 'spec.policyName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''resourceID'' in oldObject.spec) || !(''spec'' in object && ''resourceID'' in object.spec) || object.spec.resourceID == oldObject.spec.resourceID'
+        - expression: '!(''spec'' in oldObject && ''resourceID'' in oldObject.spec) || !(''spec'' in object && ''resourceID'' in object.spec) || (object.spec.resourceID == oldObject.spec.resourceID)'
           message: 'spec.resourceID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''resourceRef'' in oldObject.spec) || !(''spec'' in object && ''resourceRef'' in object.spec) || object.spec.resourceRef == oldObject.spec.resourceRef'
+        - expression: '!(''spec'' in oldObject && ''resourceRef'' in oldObject.spec) || !(''spec'' in object && ''resourceRef'' in object.spec) || (object.spec.resourceRef == oldObject.spec.resourceRef)'
           message: 'spec.resourceRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''resourceRef'' in oldObject.spec) || (''spec'' in object && ''resourceRef'' in object.spec) || !(''spec'' in object && ''resourceID'' in object.spec) || (''spec'' in oldObject && ''resourceID'' in oldObject.spec)'
@@ -81,16 +87,18 @@ spec:
         - expression: '!(''spec'' in oldObject && ''resourceID'' in oldObject.spec) || (''spec'' in object && ''resourceID'' in object.spec) || !(''spec'' in object && ''resourceRef'' in object.spec) || (''spec'' in oldObject && ''resourceRef'' in oldObject.spec)'
           message: 'spec.resourceID cannot be replaced by spec.resourceRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''scalableDimension'' in oldObject.spec) || !(''spec'' in object && ''scalableDimension'' in object.spec) || object.spec.scalableDimension == oldObject.spec.scalableDimension'
+        - expression: '!(''spec'' in oldObject && ''scalableDimension'' in oldObject.spec) || !(''spec'' in object && ''scalableDimension'' in object.spec) || (object.spec.scalableDimension == oldObject.spec.scalableDimension)'
           message: 'spec.scalableDimension cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''serviceNamespace'' in oldObject.spec) || !(''spec'' in object && ''serviceNamespace'' in object.spec) || object.spec.serviceNamespace == oldObject.spec.serviceNamespace'
+        - expression: '!(''spec'' in oldObject && ''serviceNamespace'' in oldObject.spec) || !(''spec'' in object && ''serviceNamespace'' in object.spec) || (object.spec.serviceNamespace == oldObject.spec.serviceNamespace)'
           message: 'spec.serviceNamespace cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-applicationautoscaling-scalingpolicies
 spec:
     policyName: ack-extensions-create-only-applicationautoscaling-scalingpolicies
@@ -100,6 +108,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-autoscaling-autoscalinggroups
 spec:
     failurePolicy: Fail
@@ -117,10 +127,10 @@ spec:
               resources:
                 - autoscalinggroups
     validations:
-        - expression: '!(''spec'' in oldObject && ''instanceID'' in oldObject.spec) || !(''spec'' in object && ''instanceID'' in object.spec) || object.spec.instanceID == oldObject.spec.instanceID'
+        - expression: '!(''spec'' in oldObject && ''instanceID'' in oldObject.spec) || !(''spec'' in object && ''instanceID'' in object.spec) || (object.spec.instanceID == oldObject.spec.instanceID)'
           message: 'spec.instanceID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''instanceRef'' in oldObject.spec) || !(''spec'' in object && ''instanceRef'' in object.spec) || object.spec.instanceRef == oldObject.spec.instanceRef'
+        - expression: '!(''spec'' in oldObject && ''instanceRef'' in oldObject.spec) || !(''spec'' in object && ''instanceRef'' in object.spec) || (object.spec.instanceRef == oldObject.spec.instanceRef)'
           message: 'spec.instanceRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''instanceRef'' in oldObject.spec) || (''spec'' in object && ''instanceRef'' in object.spec) || !(''spec'' in object && ''instanceID'' in object.spec) || (''spec'' in oldObject && ''instanceID'' in oldObject.spec)'
@@ -133,6 +143,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-autoscaling-autoscalinggroups
 spec:
     policyName: ack-extensions-create-only-autoscaling-autoscalinggroups
@@ -142,6 +154,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-capacityreservations
 spec:
     failurePolicy: Fail
@@ -159,37 +173,39 @@ spec:
               resources:
                 - capacityreservations
     validations:
-        - expression: '!(''spec'' in oldObject && ''availabilityZone'' in oldObject.spec) || !(''spec'' in object && ''availabilityZone'' in object.spec) || object.spec.availabilityZone == oldObject.spec.availabilityZone'
+        - expression: '!(''spec'' in oldObject && ''availabilityZone'' in oldObject.spec) || !(''spec'' in object && ''availabilityZone'' in object.spec) || (object.spec.availabilityZone == oldObject.spec.availabilityZone)'
           message: 'spec.availabilityZone cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''availabilityZoneID'' in oldObject.spec) || !(''spec'' in object && ''availabilityZoneID'' in object.spec) || object.spec.availabilityZoneID == oldObject.spec.availabilityZoneID'
+        - expression: '!(''spec'' in oldObject && ''availabilityZoneID'' in oldObject.spec) || !(''spec'' in object && ''availabilityZoneID'' in object.spec) || (object.spec.availabilityZoneID == oldObject.spec.availabilityZoneID)'
           message: 'spec.availabilityZoneID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''ebsOptimized'' in oldObject.spec) || !(''spec'' in object && ''ebsOptimized'' in object.spec) || object.spec.ebsOptimized == oldObject.spec.ebsOptimized'
+        - expression: '!(''spec'' in oldObject && ''ebsOptimized'' in oldObject.spec) || !(''spec'' in object && ''ebsOptimized'' in object.spec) || (object.spec.ebsOptimized == oldObject.spec.ebsOptimized)'
           message: 'spec.ebsOptimized cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''ephemeralStorage'' in oldObject.spec) || !(''spec'' in object && ''ephemeralStorage'' in object.spec) || object.spec.ephemeralStorage == oldObject.spec.ephemeralStorage'
+        - expression: '!(''spec'' in oldObject && ''ephemeralStorage'' in oldObject.spec) || !(''spec'' in object && ''ephemeralStorage'' in object.spec) || (object.spec.ephemeralStorage == oldObject.spec.ephemeralStorage)'
           message: 'spec.ephemeralStorage cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''instancePlatform'' in oldObject.spec) || !(''spec'' in object && ''instancePlatform'' in object.spec) || object.spec.instancePlatform == oldObject.spec.instancePlatform'
+        - expression: '!(''spec'' in oldObject && ''instancePlatform'' in oldObject.spec) || !(''spec'' in object && ''instancePlatform'' in object.spec) || (object.spec.instancePlatform == oldObject.spec.instancePlatform)'
           message: 'spec.instancePlatform cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''instanceType'' in oldObject.spec) || !(''spec'' in object && ''instanceType'' in object.spec) || object.spec.instanceType == oldObject.spec.instanceType'
+        - expression: '!(''spec'' in oldObject && ''instanceType'' in oldObject.spec) || !(''spec'' in object && ''instanceType'' in object.spec) || (object.spec.instanceType == oldObject.spec.instanceType)'
           message: 'spec.instanceType cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''outpostARN'' in oldObject.spec) || !(''spec'' in object && ''outpostARN'' in object.spec) || object.spec.outpostARN == oldObject.spec.outpostARN'
+        - expression: '!(''spec'' in oldObject && ''outpostARN'' in oldObject.spec) || !(''spec'' in object && ''outpostARN'' in object.spec) || (object.spec.outpostARN == oldObject.spec.outpostARN)'
           message: 'spec.outpostARN cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''placementGroupARN'' in oldObject.spec) || !(''spec'' in object && ''placementGroupARN'' in object.spec) || object.spec.placementGroupARN == oldObject.spec.placementGroupARN'
+        - expression: '!(''spec'' in oldObject && ''placementGroupARN'' in oldObject.spec) || !(''spec'' in object && ''placementGroupARN'' in object.spec) || (object.spec.placementGroupARN == oldObject.spec.placementGroupARN)'
           message: 'spec.placementGroupARN cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''tenancy'' in oldObject.spec) || !(''spec'' in object && ''tenancy'' in object.spec) || object.spec.tenancy == oldObject.spec.tenancy'
+        - expression: '!(''spec'' in oldObject && ''tenancy'' in oldObject.spec) || !(''spec'' in object && ''tenancy'' in object.spec) || (object.spec.tenancy == oldObject.spec.tenancy)'
           message: 'spec.tenancy cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-capacityreservations
 spec:
     policyName: ack-extensions-create-only-ec2-capacityreservations
@@ -199,6 +215,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-elasticipaddresses
 spec:
     failurePolicy: Fail
@@ -216,16 +234,18 @@ spec:
               resources:
                 - elasticipaddresses
     validations:
-        - expression: '!(''spec'' in oldObject && ''address'' in oldObject.spec) || !(''spec'' in object && ''address'' in object.spec) || object.spec.address == oldObject.spec.address'
+        - expression: '!(''spec'' in oldObject && ''address'' in oldObject.spec) || !(''spec'' in object && ''address'' in object.spec) || (object.spec.address == oldObject.spec.address)'
           message: 'spec.address cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''networkBorderGroup'' in oldObject.spec) || !(''spec'' in object && ''networkBorderGroup'' in object.spec) || object.spec.networkBorderGroup == oldObject.spec.networkBorderGroup'
+        - expression: '!(''spec'' in oldObject && ''networkBorderGroup'' in oldObject.spec) || !(''spec'' in object && ''networkBorderGroup'' in object.spec) || (object.spec.networkBorderGroup == oldObject.spec.networkBorderGroup)'
           message: 'spec.networkBorderGroup cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-elasticipaddresses
 spec:
     policyName: ack-extensions-create-only-ec2-elasticipaddresses
@@ -235,6 +255,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-flowlogs
 spec:
     failurePolicy: Fail
@@ -252,10 +274,10 @@ spec:
               resources:
                 - flowlogs
     validations:
-        - expression: '!(''spec'' in oldObject && ''deliverLogsPermissionARN'' in oldObject.spec) || !(''spec'' in object && ''deliverLogsPermissionARN'' in object.spec) || object.spec.deliverLogsPermissionARN == oldObject.spec.deliverLogsPermissionARN'
+        - expression: '!(''spec'' in oldObject && ''deliverLogsPermissionARN'' in oldObject.spec) || !(''spec'' in object && ''deliverLogsPermissionARN'' in object.spec) || (object.spec.deliverLogsPermissionARN == oldObject.spec.deliverLogsPermissionARN)'
           message: 'spec.deliverLogsPermissionARN cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''deliverLogsPermissionRef'' in oldObject.spec) || !(''spec'' in object && ''deliverLogsPermissionRef'' in object.spec) || object.spec.deliverLogsPermissionRef == oldObject.spec.deliverLogsPermissionRef'
+        - expression: '!(''spec'' in oldObject && ''deliverLogsPermissionRef'' in oldObject.spec) || !(''spec'' in object && ''deliverLogsPermissionRef'' in object.spec) || (object.spec.deliverLogsPermissionRef == oldObject.spec.deliverLogsPermissionRef)'
           message: 'spec.deliverLogsPermissionRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''deliverLogsPermissionRef'' in oldObject.spec) || (''spec'' in object && ''deliverLogsPermissionRef'' in object.spec) || !(''spec'' in object && ''deliverLogsPermissionARN'' in object.spec) || (''spec'' in oldObject && ''deliverLogsPermissionARN'' in oldObject.spec)'
@@ -264,22 +286,19 @@ spec:
         - expression: '!(''spec'' in oldObject && ''deliverLogsPermissionARN'' in oldObject.spec) || (''spec'' in object && ''deliverLogsPermissionARN'' in object.spec) || !(''spec'' in object && ''deliverLogsPermissionRef'' in object.spec) || (''spec'' in oldObject && ''deliverLogsPermissionRef'' in oldObject.spec)'
           message: 'spec.deliverLogsPermissionARN cannot be replaced by spec.deliverLogsPermissionRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''destinationOptions'' in oldObject.spec) || !(''spec'' in object && ''destinationOptions'' in object.spec) || object.spec.destinationOptions == oldObject.spec.destinationOptions'
-          message: 'spec.destinationOptions cannot be changed after the resource is created: put it back, or delete the object and create it again'
-          reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''logDestination'' in oldObject.spec) || !(''spec'' in object && ''logDestination'' in object.spec) || object.spec.logDestination == oldObject.spec.logDestination'
+        - expression: '!(''spec'' in oldObject && ''logDestination'' in oldObject.spec) || !(''spec'' in object && ''logDestination'' in object.spec) || (object.spec.logDestination == oldObject.spec.logDestination)'
           message: 'spec.logDestination cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''logDestinationType'' in oldObject.spec) || !(''spec'' in object && ''logDestinationType'' in object.spec) || object.spec.logDestinationType == oldObject.spec.logDestinationType'
+        - expression: '!(''spec'' in oldObject && ''logDestinationType'' in oldObject.spec) || !(''spec'' in object && ''logDestinationType'' in object.spec) || (object.spec.logDestinationType == oldObject.spec.logDestinationType)'
           message: 'spec.logDestinationType cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''logFormat'' in oldObject.spec) || !(''spec'' in object && ''logFormat'' in object.spec) || object.spec.logFormat == oldObject.spec.logFormat'
+        - expression: '!(''spec'' in oldObject && ''logFormat'' in oldObject.spec) || !(''spec'' in object && ''logFormat'' in object.spec) || (object.spec.logFormat == oldObject.spec.logFormat)'
           message: 'spec.logFormat cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''logGroupName'' in oldObject.spec) || !(''spec'' in object && ''logGroupName'' in object.spec) || object.spec.logGroupName == oldObject.spec.logGroupName'
+        - expression: '!(''spec'' in oldObject && ''logGroupName'' in oldObject.spec) || !(''spec'' in object && ''logGroupName'' in object.spec) || (object.spec.logGroupName == oldObject.spec.logGroupName)'
           message: 'spec.logGroupName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''logGroupRef'' in oldObject.spec) || !(''spec'' in object && ''logGroupRef'' in object.spec) || object.spec.logGroupRef == oldObject.spec.logGroupRef'
+        - expression: '!(''spec'' in oldObject && ''logGroupRef'' in oldObject.spec) || !(''spec'' in object && ''logGroupRef'' in object.spec) || (object.spec.logGroupRef == oldObject.spec.logGroupRef)'
           message: 'spec.logGroupRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''logGroupRef'' in oldObject.spec) || (''spec'' in object && ''logGroupRef'' in object.spec) || !(''spec'' in object && ''logGroupName'' in object.spec) || (''spec'' in oldObject && ''logGroupName'' in oldObject.spec)'
@@ -288,22 +307,24 @@ spec:
         - expression: '!(''spec'' in oldObject && ''logGroupName'' in oldObject.spec) || (''spec'' in object && ''logGroupName'' in object.spec) || !(''spec'' in object && ''logGroupRef'' in object.spec) || (''spec'' in oldObject && ''logGroupRef'' in oldObject.spec)'
           message: 'spec.logGroupName cannot be replaced by spec.logGroupRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''maxAggregationInterval'' in oldObject.spec) || !(''spec'' in object && ''maxAggregationInterval'' in object.spec) || object.spec.maxAggregationInterval == oldObject.spec.maxAggregationInterval'
+        - expression: '!(''spec'' in oldObject && ''maxAggregationInterval'' in oldObject.spec) || !(''spec'' in object && ''maxAggregationInterval'' in object.spec) || (object.spec.maxAggregationInterval == oldObject.spec.maxAggregationInterval)'
           message: 'spec.maxAggregationInterval cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''resourceID'' in oldObject.spec) || !(''spec'' in object && ''resourceID'' in object.spec) || object.spec.resourceID == oldObject.spec.resourceID'
+        - expression: '!(''spec'' in oldObject && ''resourceID'' in oldObject.spec) || !(''spec'' in object && ''resourceID'' in object.spec) || (object.spec.resourceID == oldObject.spec.resourceID)'
           message: 'spec.resourceID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''resourceType'' in oldObject.spec) || !(''spec'' in object && ''resourceType'' in object.spec) || object.spec.resourceType == oldObject.spec.resourceType'
+        - expression: '!(''spec'' in oldObject && ''resourceType'' in oldObject.spec) || !(''spec'' in object && ''resourceType'' in object.spec) || (object.spec.resourceType == oldObject.spec.resourceType)'
           message: 'spec.resourceType cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''trafficType'' in oldObject.spec) || !(''spec'' in object && ''trafficType'' in object.spec) || object.spec.trafficType == oldObject.spec.trafficType'
+        - expression: '!(''spec'' in oldObject && ''trafficType'' in oldObject.spec) || !(''spec'' in object && ''trafficType'' in object.spec) || (object.spec.trafficType == oldObject.spec.trafficType)'
           message: 'spec.trafficType cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-flowlogs
 spec:
     policyName: ack-extensions-create-only-ec2-flowlogs
@@ -313,6 +334,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-instances
 spec:
     failurePolicy: Fail
@@ -330,49 +353,40 @@ spec:
               resources:
                 - instances
     validations:
-        - expression: '!(''spec'' in oldObject && ''cpuOptions'' in oldObject.spec) || !(''spec'' in object && ''cpuOptions'' in object.spec) || object.spec.cpuOptions == oldObject.spec.cpuOptions'
-          message: 'spec.cpuOptions cannot be changed after the resource is created: put it back, or delete the object and create it again'
-          reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''elasticInferenceAccelerators'' in oldObject.spec) || !(''spec'' in object && ''elasticInferenceAccelerators'' in object.spec) || object.spec.elasticInferenceAccelerators == oldObject.spec.elasticInferenceAccelerators'
+        - expression: '!(''spec'' in oldObject && ''elasticInferenceAccelerators'' in oldObject.spec) || !(''spec'' in object && ''elasticInferenceAccelerators'' in object.spec) || (object.spec.elasticInferenceAccelerators == oldObject.spec.elasticInferenceAccelerators)'
           message: 'spec.elasticInferenceAccelerators cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''enclaveOptions'' in oldObject.spec) || !(''spec'' in object && ''enclaveOptions'' in object.spec) || object.spec.enclaveOptions == oldObject.spec.enclaveOptions'
+        - expression: '!(''spec'' in oldObject && ''enclaveOptions'' in oldObject.spec) || !(''spec'' in object && ''enclaveOptions'' in object.spec) || (object.spec.enclaveOptions == oldObject.spec.enclaveOptions)'
           message: 'spec.enclaveOptions cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''hibernationOptions'' in oldObject.spec) || !(''spec'' in object && ''hibernationOptions'' in object.spec) || object.spec.hibernationOptions == oldObject.spec.hibernationOptions'
+        - expression: '!(''spec'' in oldObject && ''hibernationOptions'' in oldObject.spec) || !(''spec'' in object && ''hibernationOptions'' in object.spec) || (object.spec.hibernationOptions == oldObject.spec.hibernationOptions)'
           message: 'spec.hibernationOptions cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''imageID'' in oldObject.spec) || !(''spec'' in object && ''imageID'' in object.spec) || object.spec.imageID == oldObject.spec.imageID'
+        - expression: '!(''spec'' in oldObject && ''imageID'' in oldObject.spec) || !(''spec'' in object && ''imageID'' in object.spec) || (object.spec.imageID == oldObject.spec.imageID)'
           message: 'spec.imageID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''ipv6AddressCount'' in oldObject.spec) || !(''spec'' in object && ''ipv6AddressCount'' in object.spec) || object.spec.ipv6AddressCount == oldObject.spec.ipv6AddressCount'
+        - expression: '!(''spec'' in oldObject && ''ipv6AddressCount'' in oldObject.spec) || !(''spec'' in object && ''ipv6AddressCount'' in object.spec) || (object.spec.ipv6AddressCount == oldObject.spec.ipv6AddressCount)'
           message: 'spec.ipv6AddressCount cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''ipv6Addresses'' in oldObject.spec) || !(''spec'' in object && ''ipv6Addresses'' in object.spec) || object.spec.ipv6Addresses == oldObject.spec.ipv6Addresses'
+        - expression: '!(''spec'' in oldObject && ''ipv6Addresses'' in oldObject.spec) || !(''spec'' in object && ''ipv6Addresses'' in object.spec) || (object.spec.ipv6Addresses == oldObject.spec.ipv6Addresses)'
           message: 'spec.ipv6Addresses cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''keyName'' in oldObject.spec) || !(''spec'' in object && ''keyName'' in object.spec) || object.spec.keyName == oldObject.spec.keyName'
+        - expression: '!(''spec'' in oldObject && ''keyName'' in oldObject.spec) || !(''spec'' in object && ''keyName'' in object.spec) || (object.spec.keyName == oldObject.spec.keyName)'
           message: 'spec.keyName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''launchTemplate'' in oldObject.spec) || !(''spec'' in object && ''launchTemplate'' in object.spec) || object.spec.launchTemplate == oldObject.spec.launchTemplate'
-          message: 'spec.launchTemplate cannot be changed after the resource is created: put it back, or delete the object and create it again'
-          reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''licenseSpecifications'' in oldObject.spec) || !(''spec'' in object && ''licenseSpecifications'' in object.spec) || object.spec.licenseSpecifications == oldObject.spec.licenseSpecifications'
+        - expression: '!(''spec'' in oldObject && ''licenseSpecifications'' in oldObject.spec) || !(''spec'' in object && ''licenseSpecifications'' in object.spec) || (object.spec.licenseSpecifications == oldObject.spec.licenseSpecifications)'
           message: 'spec.licenseSpecifications cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''networkInterfaces'' in oldObject.spec) || !(''spec'' in object && ''networkInterfaces'' in object.spec) || object.spec.networkInterfaces == oldObject.spec.networkInterfaces'
-          message: 'spec.networkInterfaces cannot be changed after the resource is created: put it back, or delete the object and create it again'
-          reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''privateIPAddress'' in oldObject.spec) || !(''spec'' in object && ''privateIPAddress'' in object.spec) || object.spec.privateIPAddress == oldObject.spec.privateIPAddress'
+        - expression: '!(''spec'' in oldObject && ''privateIPAddress'' in oldObject.spec) || !(''spec'' in object && ''privateIPAddress'' in object.spec) || (object.spec.privateIPAddress == oldObject.spec.privateIPAddress)'
           message: 'spec.privateIPAddress cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''securityGroups'' in oldObject.spec) || !(''spec'' in object && ''securityGroups'' in object.spec) || object.spec.securityGroups == oldObject.spec.securityGroups'
+        - expression: '!(''spec'' in oldObject && ''securityGroups'' in oldObject.spec) || !(''spec'' in object && ''securityGroups'' in object.spec) || (object.spec.securityGroups.all(x, x in oldObject.spec.securityGroups) && oldObject.spec.securityGroups.all(x, x in object.spec.securityGroups))'
           message: 'spec.securityGroups cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''subnetID'' in oldObject.spec) || !(''spec'' in object && ''subnetID'' in object.spec) || object.spec.subnetID == oldObject.spec.subnetID'
+        - expression: '!(''spec'' in oldObject && ''subnetID'' in oldObject.spec) || !(''spec'' in object && ''subnetID'' in object.spec) || (object.spec.subnetID == oldObject.spec.subnetID)'
           message: 'spec.subnetID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''subnetRef'' in oldObject.spec) || !(''spec'' in object && ''subnetRef'' in object.spec) || object.spec.subnetRef == oldObject.spec.subnetRef'
+        - expression: '!(''spec'' in oldObject && ''subnetRef'' in oldObject.spec) || !(''spec'' in object && ''subnetRef'' in object.spec) || (object.spec.subnetRef == oldObject.spec.subnetRef)'
           message: 'spec.subnetRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''subnetRef'' in oldObject.spec) || (''spec'' in object && ''subnetRef'' in object.spec) || !(''spec'' in object && ''subnetID'' in object.spec) || (''spec'' in oldObject && ''subnetID'' in oldObject.spec)'
@@ -385,6 +399,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-instances
 spec:
     policyName: ack-extensions-create-only-ec2-instances
@@ -394,6 +410,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-launchtemplates
 spec:
     failurePolicy: Fail
@@ -411,13 +429,15 @@ spec:
               resources:
                 - launchtemplates
     validations:
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name == oldObject.spec.name)'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-launchtemplates
 spec:
     policyName: ack-extensions-create-only-ec2-launchtemplates
@@ -427,6 +447,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-natgateways
 spec:
     failurePolicy: Fail
@@ -444,10 +466,10 @@ spec:
               resources:
                 - natgateways
     validations:
-        - expression: '!(''spec'' in oldObject && ''allocationID'' in oldObject.spec) || !(''spec'' in object && ''allocationID'' in object.spec) || object.spec.allocationID == oldObject.spec.allocationID'
+        - expression: '!(''spec'' in oldObject && ''allocationID'' in oldObject.spec) || !(''spec'' in object && ''allocationID'' in object.spec) || (object.spec.allocationID == oldObject.spec.allocationID)'
           message: 'spec.allocationID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''allocationRef'' in oldObject.spec) || !(''spec'' in object && ''allocationRef'' in object.spec) || object.spec.allocationRef == oldObject.spec.allocationRef'
+        - expression: '!(''spec'' in oldObject && ''allocationRef'' in oldObject.spec) || !(''spec'' in object && ''allocationRef'' in object.spec) || (object.spec.allocationRef == oldObject.spec.allocationRef)'
           message: 'spec.allocationRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''allocationRef'' in oldObject.spec) || (''spec'' in object && ''allocationRef'' in object.spec) || !(''spec'' in object && ''allocationID'' in object.spec) || (''spec'' in oldObject && ''allocationID'' in oldObject.spec)'
@@ -456,16 +478,16 @@ spec:
         - expression: '!(''spec'' in oldObject && ''allocationID'' in oldObject.spec) || (''spec'' in object && ''allocationID'' in object.spec) || !(''spec'' in object && ''allocationRef'' in object.spec) || (''spec'' in oldObject && ''allocationRef'' in oldObject.spec)'
           message: 'spec.allocationID cannot be replaced by spec.allocationRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''availabilityMode'' in oldObject.spec) || !(''spec'' in object && ''availabilityMode'' in object.spec) || object.spec.availabilityMode == oldObject.spec.availabilityMode'
+        - expression: '!(''spec'' in oldObject && ''availabilityMode'' in oldObject.spec) || !(''spec'' in object && ''availabilityMode'' in object.spec) || (object.spec.availabilityMode == oldObject.spec.availabilityMode)'
           message: 'spec.availabilityMode cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''connectivityType'' in oldObject.spec) || !(''spec'' in object && ''connectivityType'' in object.spec) || object.spec.connectivityType == oldObject.spec.connectivityType'
+        - expression: '!(''spec'' in oldObject && ''connectivityType'' in oldObject.spec) || !(''spec'' in object && ''connectivityType'' in object.spec) || (object.spec.connectivityType == oldObject.spec.connectivityType)'
           message: 'spec.connectivityType cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''subnetID'' in oldObject.spec) || !(''spec'' in object && ''subnetID'' in object.spec) || object.spec.subnetID == oldObject.spec.subnetID'
+        - expression: '!(''spec'' in oldObject && ''subnetID'' in oldObject.spec) || !(''spec'' in object && ''subnetID'' in object.spec) || (object.spec.subnetID == oldObject.spec.subnetID)'
           message: 'spec.subnetID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''subnetRef'' in oldObject.spec) || !(''spec'' in object && ''subnetRef'' in object.spec) || object.spec.subnetRef == oldObject.spec.subnetRef'
+        - expression: '!(''spec'' in oldObject && ''subnetRef'' in oldObject.spec) || !(''spec'' in object && ''subnetRef'' in object.spec) || (object.spec.subnetRef == oldObject.spec.subnetRef)'
           message: 'spec.subnetRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''subnetRef'' in oldObject.spec) || (''spec'' in object && ''subnetRef'' in object.spec) || !(''spec'' in object && ''subnetID'' in object.spec) || (''spec'' in oldObject && ''subnetID'' in oldObject.spec)'
@@ -474,10 +496,10 @@ spec:
         - expression: '!(''spec'' in oldObject && ''subnetID'' in oldObject.spec) || (''spec'' in object && ''subnetID'' in object.spec) || !(''spec'' in object && ''subnetRef'' in object.spec) || (''spec'' in oldObject && ''subnetRef'' in oldObject.spec)'
           message: 'spec.subnetID cannot be replaced by spec.subnetRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || object.spec.vpcID == oldObject.spec.vpcID'
+        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (object.spec.vpcID == oldObject.spec.vpcID)'
           message: 'spec.vpcID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || object.spec.vpcRef == oldObject.spec.vpcRef'
+        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || (object.spec.vpcRef == oldObject.spec.vpcRef)'
           message: 'spec.vpcRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || (''spec'' in object && ''vpcRef'' in object.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (''spec'' in oldObject && ''vpcID'' in oldObject.spec)'
@@ -490,6 +512,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-natgateways
 spec:
     policyName: ack-extensions-create-only-ec2-natgateways
@@ -499,6 +523,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-networkacls
 spec:
     failurePolicy: Fail
@@ -516,10 +542,10 @@ spec:
               resources:
                 - networkacls
     validations:
-        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || object.spec.vpcID == oldObject.spec.vpcID'
+        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (object.spec.vpcID == oldObject.spec.vpcID)'
           message: 'spec.vpcID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || object.spec.vpcRef == oldObject.spec.vpcRef'
+        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || (object.spec.vpcRef == oldObject.spec.vpcRef)'
           message: 'spec.vpcRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || (''spec'' in object && ''vpcRef'' in object.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (''spec'' in oldObject && ''vpcID'' in oldObject.spec)'
@@ -532,6 +558,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-networkacls
 spec:
     policyName: ack-extensions-create-only-ec2-networkacls
@@ -541,6 +569,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-routetables
 spec:
     failurePolicy: Fail
@@ -558,10 +588,10 @@ spec:
               resources:
                 - routetables
     validations:
-        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || object.spec.vpcID == oldObject.spec.vpcID'
+        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (object.spec.vpcID == oldObject.spec.vpcID)'
           message: 'spec.vpcID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || object.spec.vpcRef == oldObject.spec.vpcRef'
+        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || (object.spec.vpcRef == oldObject.spec.vpcRef)'
           message: 'spec.vpcRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || (''spec'' in object && ''vpcRef'' in object.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (''spec'' in oldObject && ''vpcID'' in oldObject.spec)'
@@ -574,6 +604,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-routetables
 spec:
     policyName: ack-extensions-create-only-ec2-routetables
@@ -583,6 +615,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-securitygroups
 spec:
     failurePolicy: Fail
@@ -600,16 +634,16 @@ spec:
               resources:
                 - securitygroups
     validations:
-        - expression: '!(''spec'' in oldObject && ''description'' in oldObject.spec) || !(''spec'' in object && ''description'' in object.spec) || object.spec.description == oldObject.spec.description'
+        - expression: '!(''spec'' in oldObject && ''description'' in oldObject.spec) || !(''spec'' in object && ''description'' in object.spec) || (object.spec.description == oldObject.spec.description)'
           message: 'spec.description cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name == oldObject.spec.name)'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || object.spec.vpcID == oldObject.spec.vpcID'
+        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (object.spec.vpcID == oldObject.spec.vpcID)'
           message: 'spec.vpcID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || object.spec.vpcRef == oldObject.spec.vpcRef'
+        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || (object.spec.vpcRef == oldObject.spec.vpcRef)'
           message: 'spec.vpcRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || (''spec'' in object && ''vpcRef'' in object.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (''spec'' in oldObject && ''vpcID'' in oldObject.spec)'
@@ -622,6 +656,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-securitygroups
 spec:
     policyName: ack-extensions-create-only-ec2-securitygroups
@@ -631,6 +667,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-subnets
 spec:
     failurePolicy: Fail
@@ -648,25 +686,25 @@ spec:
               resources:
                 - subnets
     validations:
-        - expression: '!(''spec'' in oldObject && ''availabilityZone'' in oldObject.spec) || !(''spec'' in object && ''availabilityZone'' in object.spec) || object.spec.availabilityZone == oldObject.spec.availabilityZone'
+        - expression: '!(''spec'' in oldObject && ''availabilityZone'' in oldObject.spec) || !(''spec'' in object && ''availabilityZone'' in object.spec) || (object.spec.availabilityZone == oldObject.spec.availabilityZone)'
           message: 'spec.availabilityZone cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''availabilityZoneID'' in oldObject.spec) || !(''spec'' in object && ''availabilityZoneID'' in object.spec) || object.spec.availabilityZoneID == oldObject.spec.availabilityZoneID'
+        - expression: '!(''spec'' in oldObject && ''availabilityZoneID'' in oldObject.spec) || !(''spec'' in object && ''availabilityZoneID'' in object.spec) || (object.spec.availabilityZoneID == oldObject.spec.availabilityZoneID)'
           message: 'spec.availabilityZoneID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''cidrBlock'' in oldObject.spec) || !(''spec'' in object && ''cidrBlock'' in object.spec) || object.spec.cidrBlock == oldObject.spec.cidrBlock'
+        - expression: '!(''spec'' in oldObject && ''cidrBlock'' in oldObject.spec) || !(''spec'' in object && ''cidrBlock'' in object.spec) || (object.spec.cidrBlock == oldObject.spec.cidrBlock)'
           message: 'spec.cidrBlock cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''ipv6Native'' in oldObject.spec) || !(''spec'' in object && ''ipv6Native'' in object.spec) || object.spec.ipv6Native == oldObject.spec.ipv6Native'
+        - expression: '!(''spec'' in oldObject && ''ipv6Native'' in oldObject.spec) || !(''spec'' in object && ''ipv6Native'' in object.spec) || (object.spec.ipv6Native == oldObject.spec.ipv6Native)'
           message: 'spec.ipv6Native cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''outpostARN'' in oldObject.spec) || !(''spec'' in object && ''outpostARN'' in object.spec) || object.spec.outpostARN == oldObject.spec.outpostARN'
+        - expression: '!(''spec'' in oldObject && ''outpostARN'' in oldObject.spec) || !(''spec'' in object && ''outpostARN'' in object.spec) || (object.spec.outpostARN == oldObject.spec.outpostARN)'
           message: 'spec.outpostARN cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || object.spec.vpcID == oldObject.spec.vpcID'
+        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (object.spec.vpcID == oldObject.spec.vpcID)'
           message: 'spec.vpcID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || object.spec.vpcRef == oldObject.spec.vpcRef'
+        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || (object.spec.vpcRef == oldObject.spec.vpcRef)'
           message: 'spec.vpcRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || (''spec'' in object && ''vpcRef'' in object.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (''spec'' in oldObject && ''vpcID'' in oldObject.spec)'
@@ -679,6 +717,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-subnets
 spec:
     policyName: ack-extensions-create-only-ec2-subnets
@@ -688,6 +728,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-transitgatewayvpcattachments
 spec:
     failurePolicy: Fail
@@ -705,10 +747,10 @@ spec:
               resources:
                 - transitgatewayvpcattachments
     validations:
-        - expression: '!(''spec'' in oldObject && ''transitGatewayID'' in oldObject.spec) || !(''spec'' in object && ''transitGatewayID'' in object.spec) || object.spec.transitGatewayID == oldObject.spec.transitGatewayID'
+        - expression: '!(''spec'' in oldObject && ''transitGatewayID'' in oldObject.spec) || !(''spec'' in object && ''transitGatewayID'' in object.spec) || (object.spec.transitGatewayID == oldObject.spec.transitGatewayID)'
           message: 'spec.transitGatewayID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''transitGatewayRef'' in oldObject.spec) || !(''spec'' in object && ''transitGatewayRef'' in object.spec) || object.spec.transitGatewayRef == oldObject.spec.transitGatewayRef'
+        - expression: '!(''spec'' in oldObject && ''transitGatewayRef'' in oldObject.spec) || !(''spec'' in object && ''transitGatewayRef'' in object.spec) || (object.spec.transitGatewayRef == oldObject.spec.transitGatewayRef)'
           message: 'spec.transitGatewayRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''transitGatewayRef'' in oldObject.spec) || (''spec'' in object && ''transitGatewayRef'' in object.spec) || !(''spec'' in object && ''transitGatewayID'' in object.spec) || (''spec'' in oldObject && ''transitGatewayID'' in oldObject.spec)'
@@ -717,10 +759,10 @@ spec:
         - expression: '!(''spec'' in oldObject && ''transitGatewayID'' in oldObject.spec) || (''spec'' in object && ''transitGatewayID'' in object.spec) || !(''spec'' in object && ''transitGatewayRef'' in object.spec) || (''spec'' in oldObject && ''transitGatewayRef'' in oldObject.spec)'
           message: 'spec.transitGatewayID cannot be replaced by spec.transitGatewayRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || object.spec.vpcID == oldObject.spec.vpcID'
+        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (object.spec.vpcID == oldObject.spec.vpcID)'
           message: 'spec.vpcID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || object.spec.vpcRef == oldObject.spec.vpcRef'
+        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || (object.spec.vpcRef == oldObject.spec.vpcRef)'
           message: 'spec.vpcRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || (''spec'' in object && ''vpcRef'' in object.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (''spec'' in oldObject && ''vpcID'' in oldObject.spec)'
@@ -733,6 +775,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-transitgatewayvpcattachments
 spec:
     policyName: ack-extensions-create-only-ec2-transitgatewayvpcattachments
@@ -742,6 +786,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-vpcendpoints
 spec:
     failurePolicy: Fail
@@ -759,10 +805,10 @@ spec:
               resources:
                 - vpcendpoints
     validations:
-        - expression: '!(''spec'' in oldObject && ''serviceName'' in oldObject.spec) || !(''spec'' in object && ''serviceName'' in object.spec) || object.spec.serviceName == oldObject.spec.serviceName'
+        - expression: '!(''spec'' in oldObject && ''serviceName'' in oldObject.spec) || !(''spec'' in object && ''serviceName'' in object.spec) || (object.spec.serviceName == oldObject.spec.serviceName)'
           message: 'spec.serviceName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''serviceRef'' in oldObject.spec) || !(''spec'' in object && ''serviceRef'' in object.spec) || object.spec.serviceRef == oldObject.spec.serviceRef'
+        - expression: '!(''spec'' in oldObject && ''serviceRef'' in oldObject.spec) || !(''spec'' in object && ''serviceRef'' in object.spec) || (object.spec.serviceRef == oldObject.spec.serviceRef)'
           message: 'spec.serviceRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''serviceRef'' in oldObject.spec) || (''spec'' in object && ''serviceRef'' in object.spec) || !(''spec'' in object && ''serviceName'' in object.spec) || (''spec'' in oldObject && ''serviceName'' in oldObject.spec)'
@@ -771,13 +817,13 @@ spec:
         - expression: '!(''spec'' in oldObject && ''serviceName'' in oldObject.spec) || (''spec'' in object && ''serviceName'' in object.spec) || !(''spec'' in object && ''serviceRef'' in object.spec) || (''spec'' in oldObject && ''serviceRef'' in oldObject.spec)'
           message: 'spec.serviceName cannot be replaced by spec.serviceRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcEndpointType'' in oldObject.spec) || !(''spec'' in object && ''vpcEndpointType'' in object.spec) || object.spec.vpcEndpointType == oldObject.spec.vpcEndpointType'
+        - expression: '!(''spec'' in oldObject && ''vpcEndpointType'' in oldObject.spec) || !(''spec'' in object && ''vpcEndpointType'' in object.spec) || (object.spec.vpcEndpointType == oldObject.spec.vpcEndpointType)'
           message: 'spec.vpcEndpointType cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || object.spec.vpcID == oldObject.spec.vpcID'
+        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (object.spec.vpcID == oldObject.spec.vpcID)'
           message: 'spec.vpcID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || object.spec.vpcRef == oldObject.spec.vpcRef'
+        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || (object.spec.vpcRef == oldObject.spec.vpcRef)'
           message: 'spec.vpcRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || (''spec'' in object && ''vpcRef'' in object.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (''spec'' in oldObject && ''vpcID'' in oldObject.spec)'
@@ -790,6 +836,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-vpcendpoints
 spec:
     policyName: ack-extensions-create-only-ec2-vpcendpoints
@@ -799,6 +847,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-vpcpeeringconnections
 spec:
     failurePolicy: Fail
@@ -816,16 +866,16 @@ spec:
               resources:
                 - vpcpeeringconnections
     validations:
-        - expression: '!(''spec'' in oldObject && ''peerOwnerID'' in oldObject.spec) || !(''spec'' in object && ''peerOwnerID'' in object.spec) || object.spec.peerOwnerID == oldObject.spec.peerOwnerID'
+        - expression: '!(''spec'' in oldObject && ''peerOwnerID'' in oldObject.spec) || !(''spec'' in object && ''peerOwnerID'' in object.spec) || (object.spec.peerOwnerID == oldObject.spec.peerOwnerID)'
           message: 'spec.peerOwnerID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''peerRegion'' in oldObject.spec) || !(''spec'' in object && ''peerRegion'' in object.spec) || object.spec.peerRegion == oldObject.spec.peerRegion'
+        - expression: '!(''spec'' in oldObject && ''peerRegion'' in oldObject.spec) || !(''spec'' in object && ''peerRegion'' in object.spec) || (object.spec.peerRegion == oldObject.spec.peerRegion)'
           message: 'spec.peerRegion cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''peerVPCID'' in oldObject.spec) || !(''spec'' in object && ''peerVPCID'' in object.spec) || object.spec.peerVPCID == oldObject.spec.peerVPCID'
+        - expression: '!(''spec'' in oldObject && ''peerVPCID'' in oldObject.spec) || !(''spec'' in object && ''peerVPCID'' in object.spec) || (object.spec.peerVPCID == oldObject.spec.peerVPCID)'
           message: 'spec.peerVPCID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''peerVPCRef'' in oldObject.spec) || !(''spec'' in object && ''peerVPCRef'' in object.spec) || object.spec.peerVPCRef == oldObject.spec.peerVPCRef'
+        - expression: '!(''spec'' in oldObject && ''peerVPCRef'' in oldObject.spec) || !(''spec'' in object && ''peerVPCRef'' in object.spec) || (object.spec.peerVPCRef == oldObject.spec.peerVPCRef)'
           message: 'spec.peerVPCRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''peerVPCRef'' in oldObject.spec) || (''spec'' in object && ''peerVPCRef'' in object.spec) || !(''spec'' in object && ''peerVPCID'' in object.spec) || (''spec'' in oldObject && ''peerVPCID'' in oldObject.spec)'
@@ -834,10 +884,10 @@ spec:
         - expression: '!(''spec'' in oldObject && ''peerVPCID'' in oldObject.spec) || (''spec'' in object && ''peerVPCID'' in object.spec) || !(''spec'' in object && ''peerVPCRef'' in object.spec) || (''spec'' in oldObject && ''peerVPCRef'' in oldObject.spec)'
           message: 'spec.peerVPCID cannot be replaced by spec.peerVPCRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || object.spec.vpcID == oldObject.spec.vpcID'
+        - expression: '!(''spec'' in oldObject && ''vpcID'' in oldObject.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (object.spec.vpcID == oldObject.spec.vpcID)'
           message: 'spec.vpcID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || object.spec.vpcRef == oldObject.spec.vpcRef'
+        - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || !(''spec'' in object && ''vpcRef'' in object.spec) || (object.spec.vpcRef == oldObject.spec.vpcRef)'
           message: 'spec.vpcRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''vpcRef'' in oldObject.spec) || (''spec'' in object && ''vpcRef'' in object.spec) || !(''spec'' in object && ''vpcID'' in object.spec) || (''spec'' in oldObject && ''vpcID'' in oldObject.spec)'
@@ -850,6 +900,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-vpcpeeringconnections
 spec:
     policyName: ack-extensions-create-only-ec2-vpcpeeringconnections
@@ -859,6 +911,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-vpcs
 spec:
     failurePolicy: Fail
@@ -876,19 +930,21 @@ spec:
               resources:
                 - vpcs
     validations:
-        - expression: '!(''spec'' in oldObject && ''instanceTenancy'' in oldObject.spec) || !(''spec'' in object && ''instanceTenancy'' in object.spec) || object.spec.instanceTenancy == oldObject.spec.instanceTenancy'
+        - expression: '!(''spec'' in oldObject && ''instanceTenancy'' in oldObject.spec) || !(''spec'' in object && ''instanceTenancy'' in object.spec) || (object.spec.instanceTenancy == oldObject.spec.instanceTenancy)'
           message: 'spec.instanceTenancy cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''ipv4IPAMPoolID'' in oldObject.spec) || !(''spec'' in object && ''ipv4IPAMPoolID'' in object.spec) || object.spec.ipv4IPAMPoolID == oldObject.spec.ipv4IPAMPoolID'
+        - expression: '!(''spec'' in oldObject && ''ipv4IPAMPoolID'' in oldObject.spec) || !(''spec'' in object && ''ipv4IPAMPoolID'' in object.spec) || (object.spec.ipv4IPAMPoolID == oldObject.spec.ipv4IPAMPoolID)'
           message: 'spec.ipv4IPAMPoolID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''ipv4NetmaskLength'' in oldObject.spec) || !(''spec'' in object && ''ipv4NetmaskLength'' in object.spec) || object.spec.ipv4NetmaskLength == oldObject.spec.ipv4NetmaskLength'
+        - expression: '!(''spec'' in oldObject && ''ipv4NetmaskLength'' in oldObject.spec) || !(''spec'' in object && ''ipv4NetmaskLength'' in object.spec) || (object.spec.ipv4NetmaskLength == oldObject.spec.ipv4NetmaskLength)'
           message: 'spec.ipv4NetmaskLength cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ec2-vpcs
 spec:
     policyName: ack-extensions-create-only-ec2-vpcs
@@ -898,6 +954,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ecr-repositories
 spec:
     failurePolicy: Fail
@@ -915,16 +973,18 @@ spec:
               resources:
                 - repositories
     validations:
-        - expression: '!(''spec'' in oldObject && ''encryptionConfiguration'' in oldObject.spec && ''encryptionType'' in oldObject.spec.encryptionConfiguration) || !(''spec'' in object && ''encryptionConfiguration'' in object.spec && ''encryptionType'' in object.spec.encryptionConfiguration) || object.spec.encryptionConfiguration.encryptionType == oldObject.spec.encryptionConfiguration.encryptionType'
+        - expression: '!(''spec'' in oldObject && ''encryptionConfiguration'' in oldObject.spec && ''encryptionType'' in oldObject.spec.encryptionConfiguration) || !(''spec'' in object && ''encryptionConfiguration'' in object.spec && ''encryptionType'' in object.spec.encryptionConfiguration) || (object.spec.encryptionConfiguration.encryptionType == oldObject.spec.encryptionConfiguration.encryptionType)'
           message: 'spec.encryptionConfiguration.encryptionType cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name == oldObject.spec.name)'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-ecr-repositories
 spec:
     policyName: ack-extensions-create-only-ecr-repositories
@@ -934,6 +994,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-eks-accessentries
 spec:
     failurePolicy: Fail
@@ -951,10 +1013,10 @@ spec:
               resources:
                 - accessentries
     validations:
-        - expression: '!(''spec'' in oldObject && ''clusterName'' in oldObject.spec) || !(''spec'' in object && ''clusterName'' in object.spec) || object.spec.clusterName == oldObject.spec.clusterName'
+        - expression: '!(''spec'' in oldObject && ''clusterName'' in oldObject.spec) || !(''spec'' in object && ''clusterName'' in object.spec) || (object.spec.clusterName == oldObject.spec.clusterName)'
           message: 'spec.clusterName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''clusterRef'' in oldObject.spec) || !(''spec'' in object && ''clusterRef'' in object.spec) || object.spec.clusterRef == oldObject.spec.clusterRef'
+        - expression: '!(''spec'' in oldObject && ''clusterRef'' in oldObject.spec) || !(''spec'' in object && ''clusterRef'' in object.spec) || (object.spec.clusterRef == oldObject.spec.clusterRef)'
           message: 'spec.clusterRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''clusterRef'' in oldObject.spec) || (''spec'' in object && ''clusterRef'' in object.spec) || !(''spec'' in object && ''clusterName'' in object.spec) || (''spec'' in oldObject && ''clusterName'' in oldObject.spec)'
@@ -963,16 +1025,18 @@ spec:
         - expression: '!(''spec'' in oldObject && ''clusterName'' in oldObject.spec) || (''spec'' in object && ''clusterName'' in object.spec) || !(''spec'' in object && ''clusterRef'' in object.spec) || (''spec'' in oldObject && ''clusterRef'' in oldObject.spec)'
           message: 'spec.clusterName cannot be replaced by spec.clusterRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''principalARN'' in oldObject.spec) || !(''spec'' in object && ''principalARN'' in object.spec) || object.spec.principalARN == oldObject.spec.principalARN'
+        - expression: '!(''spec'' in oldObject && ''principalARN'' in oldObject.spec) || !(''spec'' in object && ''principalARN'' in object.spec) || (object.spec.principalARN == oldObject.spec.principalARN)'
           message: 'spec.principalARN cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''type'' in oldObject.spec) || !(''spec'' in object && ''type'' in object.spec) || object.spec.type == oldObject.spec.type'
+        - expression: '!(''spec'' in oldObject && ''type'' in oldObject.spec) || !(''spec'' in object && ''type'' in object.spec) || (object.spec.type == oldObject.spec.type)'
           message: 'spec.type cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-eks-accessentries
 spec:
     policyName: ack-extensions-create-only-eks-accessentries
@@ -982,6 +1046,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-eks-addons
 spec:
     failurePolicy: Fail
@@ -999,10 +1065,10 @@ spec:
               resources:
                 - addons
     validations:
-        - expression: '!(''spec'' in oldObject && ''clusterName'' in oldObject.spec) || !(''spec'' in object && ''clusterName'' in object.spec) || object.spec.clusterName == oldObject.spec.clusterName'
+        - expression: '!(''spec'' in oldObject && ''clusterName'' in oldObject.spec) || !(''spec'' in object && ''clusterName'' in object.spec) || (object.spec.clusterName == oldObject.spec.clusterName)'
           message: 'spec.clusterName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''clusterRef'' in oldObject.spec) || !(''spec'' in object && ''clusterRef'' in object.spec) || object.spec.clusterRef == oldObject.spec.clusterRef'
+        - expression: '!(''spec'' in oldObject && ''clusterRef'' in oldObject.spec) || !(''spec'' in object && ''clusterRef'' in object.spec) || (object.spec.clusterRef == oldObject.spec.clusterRef)'
           message: 'spec.clusterRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''clusterRef'' in oldObject.spec) || (''spec'' in object && ''clusterRef'' in object.spec) || !(''spec'' in object && ''clusterName'' in object.spec) || (''spec'' in oldObject && ''clusterName'' in oldObject.spec)'
@@ -1011,13 +1077,15 @@ spec:
         - expression: '!(''spec'' in oldObject && ''clusterName'' in oldObject.spec) || (''spec'' in object && ''clusterName'' in object.spec) || !(''spec'' in object && ''clusterRef'' in object.spec) || (''spec'' in oldObject && ''clusterRef'' in oldObject.spec)'
           message: 'spec.clusterName cannot be replaced by spec.clusterRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name == oldObject.spec.name)'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-eks-addons
 spec:
     policyName: ack-extensions-create-only-eks-addons
@@ -1027,6 +1095,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-eks-capabilities
 spec:
     failurePolicy: Fail
@@ -1044,19 +1114,21 @@ spec:
               resources:
                 - capabilities
     validations:
-        - expression: '!(''spec'' in oldObject && ''configuration'' in oldObject.spec && ''argoCD'' in oldObject.spec.configuration && ''awsIDC'' in oldObject.spec.configuration.argoCD) || !(''spec'' in object && ''configuration'' in object.spec && ''argoCD'' in object.spec.configuration && ''awsIDC'' in object.spec.configuration.argoCD) || object.spec.configuration.argoCD.awsIDC == oldObject.spec.configuration.argoCD.awsIDC'
+        - expression: '!(''spec'' in oldObject && ''configuration'' in oldObject.spec && ''argoCD'' in oldObject.spec.configuration && ''awsIDC'' in oldObject.spec.configuration.argoCD) || !(''spec'' in object && ''configuration'' in object.spec && ''argoCD'' in object.spec.configuration && ''awsIDC'' in object.spec.configuration.argoCD) || (object.spec.configuration.argoCD.awsIDC == oldObject.spec.configuration.argoCD.awsIDC)'
           message: 'spec.configuration.argoCD.awsIDC cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''configuration'' in oldObject.spec && ''argoCD'' in oldObject.spec.configuration && ''endpointPrefix'' in oldObject.spec.configuration.argoCD) || !(''spec'' in object && ''configuration'' in object.spec && ''argoCD'' in object.spec.configuration && ''endpointPrefix'' in object.spec.configuration.argoCD) || object.spec.configuration.argoCD.endpointPrefix == oldObject.spec.configuration.argoCD.endpointPrefix'
+        - expression: '!(''spec'' in oldObject && ''configuration'' in oldObject.spec && ''argoCD'' in oldObject.spec.configuration && ''endpointPrefix'' in oldObject.spec.configuration.argoCD) || !(''spec'' in object && ''configuration'' in object.spec && ''argoCD'' in object.spec.configuration && ''endpointPrefix'' in object.spec.configuration.argoCD) || (object.spec.configuration.argoCD.endpointPrefix == oldObject.spec.configuration.argoCD.endpointPrefix)'
           message: 'spec.configuration.argoCD.endpointPrefix cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''configuration'' in oldObject.spec && ''argoCD'' in oldObject.spec.configuration && ''namespace'' in oldObject.spec.configuration.argoCD) || !(''spec'' in object && ''configuration'' in object.spec && ''argoCD'' in object.spec.configuration && ''namespace'' in object.spec.configuration.argoCD) || object.spec.configuration.argoCD[''namespace''] == oldObject.spec.configuration.argoCD[''namespace'']'
+        - expression: '!(''spec'' in oldObject && ''configuration'' in oldObject.spec && ''argoCD'' in oldObject.spec.configuration && ''namespace'' in oldObject.spec.configuration.argoCD) || !(''spec'' in object && ''configuration'' in object.spec && ''argoCD'' in object.spec.configuration && ''namespace'' in object.spec.configuration.argoCD) || (object.spec.configuration.argoCD[''namespace''] == oldObject.spec.configuration.argoCD[''namespace''])'
           message: 'spec.configuration.argoCD.namespace cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-eks-capabilities
 spec:
     policyName: ack-extensions-create-only-eks-capabilities
@@ -1066,6 +1138,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-eks-clusters
 spec:
     failurePolicy: Fail
@@ -1083,25 +1157,22 @@ spec:
               resources:
                 - clusters
     validations:
-        - expression: '!(''spec'' in oldObject && ''accessConfig'' in oldObject.spec && ''bootstrapClusterCreatorAdminPermissions'' in oldObject.spec.accessConfig) || !(''spec'' in object && ''accessConfig'' in object.spec && ''bootstrapClusterCreatorAdminPermissions'' in object.spec.accessConfig) || object.spec.accessConfig.bootstrapClusterCreatorAdminPermissions == oldObject.spec.accessConfig.bootstrapClusterCreatorAdminPermissions'
+        - expression: '!(''spec'' in oldObject && ''accessConfig'' in oldObject.spec && ''bootstrapClusterCreatorAdminPermissions'' in oldObject.spec.accessConfig) || !(''spec'' in object && ''accessConfig'' in object.spec && ''bootstrapClusterCreatorAdminPermissions'' in object.spec.accessConfig) || (object.spec.accessConfig.bootstrapClusterCreatorAdminPermissions == oldObject.spec.accessConfig.bootstrapClusterCreatorAdminPermissions)'
           message: 'spec.accessConfig.bootstrapClusterCreatorAdminPermissions cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''bootstrapSelfManagedAddons'' in oldObject.spec) || !(''spec'' in object && ''bootstrapSelfManagedAddons'' in object.spec) || object.spec.bootstrapSelfManagedAddons == oldObject.spec.bootstrapSelfManagedAddons'
+        - expression: '!(''spec'' in oldObject && ''bootstrapSelfManagedAddons'' in oldObject.spec) || !(''spec'' in object && ''bootstrapSelfManagedAddons'' in object.spec) || (object.spec.bootstrapSelfManagedAddons == oldObject.spec.bootstrapSelfManagedAddons)'
           message: 'spec.bootstrapSelfManagedAddons cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''kubernetesNetworkConfig'' in oldObject.spec && ''ipFamily'' in oldObject.spec.kubernetesNetworkConfig) || !(''spec'' in object && ''kubernetesNetworkConfig'' in object.spec && ''ipFamily'' in object.spec.kubernetesNetworkConfig) || object.spec.kubernetesNetworkConfig.ipFamily == oldObject.spec.kubernetesNetworkConfig.ipFamily'
+        - expression: '!(''spec'' in oldObject && ''kubernetesNetworkConfig'' in oldObject.spec && ''ipFamily'' in oldObject.spec.kubernetesNetworkConfig) || !(''spec'' in object && ''kubernetesNetworkConfig'' in object.spec && ''ipFamily'' in object.spec.kubernetesNetworkConfig) || (object.spec.kubernetesNetworkConfig.ipFamily == oldObject.spec.kubernetesNetworkConfig.ipFamily)'
           message: 'spec.kubernetesNetworkConfig.ipFamily cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''kubernetesNetworkConfig'' in oldObject.spec && ''serviceIPv4CIDR'' in oldObject.spec.kubernetesNetworkConfig) || !(''spec'' in object && ''kubernetesNetworkConfig'' in object.spec && ''serviceIPv4CIDR'' in object.spec.kubernetesNetworkConfig) || object.spec.kubernetesNetworkConfig.serviceIPv4CIDR == oldObject.spec.kubernetesNetworkConfig.serviceIPv4CIDR'
+        - expression: '!(''spec'' in oldObject && ''kubernetesNetworkConfig'' in oldObject.spec && ''serviceIPv4CIDR'' in oldObject.spec.kubernetesNetworkConfig) || !(''spec'' in object && ''kubernetesNetworkConfig'' in object.spec && ''serviceIPv4CIDR'' in object.spec.kubernetesNetworkConfig) || (object.spec.kubernetesNetworkConfig.serviceIPv4CIDR == oldObject.spec.kubernetesNetworkConfig.serviceIPv4CIDR)'
           message: 'spec.kubernetesNetworkConfig.serviceIPv4CIDR cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''outpostConfig'' in oldObject.spec) || !(''spec'' in object && ''outpostConfig'' in object.spec) || object.spec.outpostConfig == oldObject.spec.outpostConfig'
-          message: 'spec.outpostConfig cannot be changed after the resource is created: put it back, or delete the object and create it again'
-          reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''roleARN'' in oldObject.spec) || !(''spec'' in object && ''roleARN'' in object.spec) || object.spec.roleARN == oldObject.spec.roleARN'
+        - expression: '!(''spec'' in oldObject && ''roleARN'' in oldObject.spec) || !(''spec'' in object && ''roleARN'' in object.spec) || (object.spec.roleARN == oldObject.spec.roleARN)'
           message: 'spec.roleARN cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''roleRef'' in oldObject.spec) || !(''spec'' in object && ''roleRef'' in object.spec) || object.spec.roleRef == oldObject.spec.roleRef'
+        - expression: '!(''spec'' in oldObject && ''roleRef'' in oldObject.spec) || !(''spec'' in object && ''roleRef'' in object.spec) || (object.spec.roleRef == oldObject.spec.roleRef)'
           message: 'spec.roleRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''roleRef'' in oldObject.spec) || (''spec'' in object && ''roleRef'' in object.spec) || !(''spec'' in object && ''roleARN'' in object.spec) || (''spec'' in oldObject && ''roleARN'' in oldObject.spec)'
@@ -1114,6 +1185,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-eks-clusters
 spec:
     policyName: ack-extensions-create-only-eks-clusters
@@ -1123,6 +1196,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-eks-fargateprofiles
 spec:
     failurePolicy: Fail
@@ -1140,10 +1215,10 @@ spec:
               resources:
                 - fargateprofiles
     validations:
-        - expression: '!(''spec'' in oldObject && ''clusterName'' in oldObject.spec) || !(''spec'' in object && ''clusterName'' in object.spec) || object.spec.clusterName == oldObject.spec.clusterName'
+        - expression: '!(''spec'' in oldObject && ''clusterName'' in oldObject.spec) || !(''spec'' in object && ''clusterName'' in object.spec) || (object.spec.clusterName == oldObject.spec.clusterName)'
           message: 'spec.clusterName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''clusterRef'' in oldObject.spec) || !(''spec'' in object && ''clusterRef'' in object.spec) || object.spec.clusterRef == oldObject.spec.clusterRef'
+        - expression: '!(''spec'' in oldObject && ''clusterRef'' in oldObject.spec) || !(''spec'' in object && ''clusterRef'' in object.spec) || (object.spec.clusterRef == oldObject.spec.clusterRef)'
           message: 'spec.clusterRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''clusterRef'' in oldObject.spec) || (''spec'' in object && ''clusterRef'' in object.spec) || !(''spec'' in object && ''clusterName'' in object.spec) || (''spec'' in oldObject && ''clusterName'' in oldObject.spec)'
@@ -1152,13 +1227,13 @@ spec:
         - expression: '!(''spec'' in oldObject && ''clusterName'' in oldObject.spec) || (''spec'' in object && ''clusterName'' in object.spec) || !(''spec'' in object && ''clusterRef'' in object.spec) || (''spec'' in oldObject && ''clusterRef'' in oldObject.spec)'
           message: 'spec.clusterName cannot be replaced by spec.clusterRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name == oldObject.spec.name)'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''podExecutionRoleARN'' in oldObject.spec) || !(''spec'' in object && ''podExecutionRoleARN'' in object.spec) || object.spec.podExecutionRoleARN == oldObject.spec.podExecutionRoleARN'
+        - expression: '!(''spec'' in oldObject && ''podExecutionRoleARN'' in oldObject.spec) || !(''spec'' in object && ''podExecutionRoleARN'' in object.spec) || (object.spec.podExecutionRoleARN == oldObject.spec.podExecutionRoleARN)'
           message: 'spec.podExecutionRoleARN cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''podExecutionRoleRef'' in oldObject.spec) || !(''spec'' in object && ''podExecutionRoleRef'' in object.spec) || object.spec.podExecutionRoleRef == oldObject.spec.podExecutionRoleRef'
+        - expression: '!(''spec'' in oldObject && ''podExecutionRoleRef'' in oldObject.spec) || !(''spec'' in object && ''podExecutionRoleRef'' in object.spec) || (object.spec.podExecutionRoleRef == oldObject.spec.podExecutionRoleRef)'
           message: 'spec.podExecutionRoleRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''podExecutionRoleRef'' in oldObject.spec) || (''spec'' in object && ''podExecutionRoleRef'' in object.spec) || !(''spec'' in object && ''podExecutionRoleARN'' in object.spec) || (''spec'' in oldObject && ''podExecutionRoleARN'' in oldObject.spec)'
@@ -1167,16 +1242,15 @@ spec:
         - expression: '!(''spec'' in oldObject && ''podExecutionRoleARN'' in oldObject.spec) || (''spec'' in object && ''podExecutionRoleARN'' in object.spec) || !(''spec'' in object && ''podExecutionRoleRef'' in object.spec) || (''spec'' in oldObject && ''podExecutionRoleRef'' in oldObject.spec)'
           message: 'spec.podExecutionRoleARN cannot be replaced by spec.podExecutionRoleRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''selectors'' in oldObject.spec) || !(''spec'' in object && ''selectors'' in object.spec) || object.spec.selectors == oldObject.spec.selectors'
-          message: 'spec.selectors cannot be changed after the resource is created: put it back, or delete the object and create it again'
-          reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''subnets'' in oldObject.spec) || !(''spec'' in object && ''subnets'' in object.spec) || object.spec.subnets == oldObject.spec.subnets'
+        - expression: '!(''spec'' in oldObject && ''subnets'' in oldObject.spec) || !(''spec'' in object && ''subnets'' in object.spec) || (object.spec.subnets.all(x, x in oldObject.spec.subnets) && oldObject.spec.subnets.all(x, x in object.spec.subnets))'
           message: 'spec.subnets cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-eks-fargateprofiles
 spec:
     policyName: ack-extensions-create-only-eks-fargateprofiles
@@ -1186,6 +1260,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-eks-nodegroups
 spec:
     failurePolicy: Fail
@@ -1203,13 +1279,15 @@ spec:
               resources:
                 - nodegroups
     validations:
-        - expression: '!(''spec'' in oldObject && ''capacityType'' in oldObject.spec) || !(''spec'' in object && ''capacityType'' in object.spec) || object.spec.capacityType == oldObject.spec.capacityType'
+        - expression: '!(''spec'' in oldObject && ''capacityType'' in oldObject.spec) || !(''spec'' in object && ''capacityType'' in object.spec) || (object.spec.capacityType == oldObject.spec.capacityType)'
           message: 'spec.capacityType cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-eks-nodegroups
 spec:
     policyName: ack-extensions-create-only-eks-nodegroups
@@ -1219,6 +1297,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-eks-podidentityassociations
 spec:
     failurePolicy: Fail
@@ -1236,10 +1316,10 @@ spec:
               resources:
                 - podidentityassociations
     validations:
-        - expression: '!(''spec'' in oldObject && ''clusterName'' in oldObject.spec) || !(''spec'' in object && ''clusterName'' in object.spec) || object.spec.clusterName == oldObject.spec.clusterName'
+        - expression: '!(''spec'' in oldObject && ''clusterName'' in oldObject.spec) || !(''spec'' in object && ''clusterName'' in object.spec) || (object.spec.clusterName == oldObject.spec.clusterName)'
           message: 'spec.clusterName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''clusterRef'' in oldObject.spec) || !(''spec'' in object && ''clusterRef'' in object.spec) || object.spec.clusterRef == oldObject.spec.clusterRef'
+        - expression: '!(''spec'' in oldObject && ''clusterRef'' in oldObject.spec) || !(''spec'' in object && ''clusterRef'' in object.spec) || (object.spec.clusterRef == oldObject.spec.clusterRef)'
           message: 'spec.clusterRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''clusterRef'' in oldObject.spec) || (''spec'' in object && ''clusterRef'' in object.spec) || !(''spec'' in object && ''clusterName'' in object.spec) || (''spec'' in oldObject && ''clusterName'' in oldObject.spec)'
@@ -1248,16 +1328,18 @@ spec:
         - expression: '!(''spec'' in oldObject && ''clusterName'' in oldObject.spec) || (''spec'' in object && ''clusterName'' in object.spec) || !(''spec'' in object && ''clusterRef'' in object.spec) || (''spec'' in oldObject && ''clusterRef'' in oldObject.spec)'
           message: 'spec.clusterName cannot be replaced by spec.clusterRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''namespace'' in oldObject.spec) || !(''spec'' in object && ''namespace'' in object.spec) || object.spec[''namespace''] == oldObject.spec[''namespace'']'
+        - expression: '!(''spec'' in oldObject && ''namespace'' in oldObject.spec) || !(''spec'' in object && ''namespace'' in object.spec) || (object.spec[''namespace''] == oldObject.spec[''namespace''])'
           message: 'spec.namespace cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''serviceAccount'' in oldObject.spec) || !(''spec'' in object && ''serviceAccount'' in object.spec) || object.spec.serviceAccount == oldObject.spec.serviceAccount'
+        - expression: '!(''spec'' in oldObject && ''serviceAccount'' in oldObject.spec) || !(''spec'' in object && ''serviceAccount'' in object.spec) || (object.spec.serviceAccount == oldObject.spec.serviceAccount)'
           message: 'spec.serviceAccount cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-eks-podidentityassociations
 spec:
     policyName: ack-extensions-create-only-eks-podidentityassociations
@@ -1267,6 +1349,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-iam-groups
 spec:
     failurePolicy: Fail
@@ -1284,13 +1368,15 @@ spec:
               resources:
                 - groups
     validations:
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name == oldObject.spec.name)'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-iam-groups
 spec:
     policyName: ack-extensions-create-only-iam-groups
@@ -1300,6 +1386,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-iam-instanceprofiles
 spec:
     failurePolicy: Fail
@@ -1317,13 +1405,15 @@ spec:
               resources:
                 - instanceprofiles
     validations:
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name == oldObject.spec.name)'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-iam-instanceprofiles
 spec:
     policyName: ack-extensions-create-only-iam-instanceprofiles
@@ -1333,6 +1423,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-iam-policies
 spec:
     failurePolicy: Fail
@@ -1350,16 +1442,18 @@ spec:
               resources:
                 - policies
     validations:
-        - expression: '!(''spec'' in oldObject && ''description'' in oldObject.spec) || !(''spec'' in object && ''description'' in object.spec) || object.spec.description == oldObject.spec.description'
+        - expression: '!(''spec'' in oldObject && ''description'' in oldObject.spec) || !(''spec'' in object && ''description'' in object.spec) || (object.spec.description == oldObject.spec.description)'
           message: 'spec.description cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''path'' in oldObject.spec) || !(''spec'' in object && ''path'' in object.spec) || object.spec.path == oldObject.spec.path'
+        - expression: '!(''spec'' in oldObject && ''path'' in oldObject.spec) || !(''spec'' in object && ''path'' in object.spec) || (object.spec.path == oldObject.spec.path)'
           message: 'spec.path cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-iam-policies
 spec:
     policyName: ack-extensions-create-only-iam-policies
@@ -1369,6 +1463,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-iam-roles
 spec:
     failurePolicy: Fail
@@ -1386,13 +1482,15 @@ spec:
               resources:
                 - roles
     validations:
-        - expression: '!(''spec'' in oldObject && ''path'' in oldObject.spec) || !(''spec'' in object && ''path'' in object.spec) || object.spec.path == oldObject.spec.path'
+        - expression: '!(''spec'' in oldObject && ''path'' in oldObject.spec) || !(''spec'' in object && ''path'' in object.spec) || (object.spec.path == oldObject.spec.path)'
           message: 'spec.path cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-iam-roles
 spec:
     policyName: ack-extensions-create-only-iam-roles
@@ -1402,6 +1500,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-iam-users
 spec:
     failurePolicy: Fail
@@ -1419,13 +1519,15 @@ spec:
               resources:
                 - users
     validations:
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name == oldObject.spec.name)'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-iam-users
 spec:
     policyName: ack-extensions-create-only-iam-users
@@ -1435,6 +1537,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-kms-aliases
 spec:
     failurePolicy: Fail
@@ -1452,13 +1556,15 @@ spec:
               resources:
                 - aliases
     validations:
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name == oldObject.spec.name)'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-kms-aliases
 spec:
     policyName: ack-extensions-create-only-kms-aliases
@@ -1468,6 +1574,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-lambda-aliases
 spec:
     failurePolicy: Fail
@@ -1485,10 +1593,10 @@ spec:
               resources:
                 - aliases
     validations:
-        - expression: '!(''spec'' in oldObject && ''functionName'' in oldObject.spec) || !(''spec'' in object && ''functionName'' in object.spec) || object.spec.functionName == oldObject.spec.functionName'
+        - expression: '!(''spec'' in oldObject && ''functionName'' in oldObject.spec) || !(''spec'' in object && ''functionName'' in object.spec) || (object.spec.functionName == oldObject.spec.functionName)'
           message: 'spec.functionName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''functionRef'' in oldObject.spec) || !(''spec'' in object && ''functionRef'' in object.spec) || object.spec.functionRef == oldObject.spec.functionRef'
+        - expression: '!(''spec'' in oldObject && ''functionRef'' in oldObject.spec) || !(''spec'' in object && ''functionRef'' in object.spec) || (object.spec.functionRef == oldObject.spec.functionRef)'
           message: 'spec.functionRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''functionRef'' in oldObject.spec) || (''spec'' in object && ''functionRef'' in object.spec) || !(''spec'' in object && ''functionName'' in object.spec) || (''spec'' in oldObject && ''functionName'' in oldObject.spec)'
@@ -1501,6 +1609,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-lambda-aliases
 spec:
     policyName: ack-extensions-create-only-lambda-aliases
@@ -1510,6 +1620,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-lambda-eventsourcemappings
 spec:
     failurePolicy: Fail
@@ -1527,10 +1639,10 @@ spec:
               resources:
                 - eventsourcemappings
     validations:
-        - expression: '!(''spec'' in oldObject && ''eventSourceARN'' in oldObject.spec) || !(''spec'' in object && ''eventSourceARN'' in object.spec) || object.spec.eventSourceARN == oldObject.spec.eventSourceARN'
+        - expression: '!(''spec'' in oldObject && ''eventSourceARN'' in oldObject.spec) || !(''spec'' in object && ''eventSourceARN'' in object.spec) || (object.spec.eventSourceARN == oldObject.spec.eventSourceARN)'
           message: 'spec.eventSourceARN cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''eventSourceRef'' in oldObject.spec) || !(''spec'' in object && ''eventSourceRef'' in object.spec) || object.spec.eventSourceRef == oldObject.spec.eventSourceRef'
+        - expression: '!(''spec'' in oldObject && ''eventSourceRef'' in oldObject.spec) || !(''spec'' in object && ''eventSourceRef'' in object.spec) || (object.spec.eventSourceRef == oldObject.spec.eventSourceRef)'
           message: 'spec.eventSourceRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''eventSourceRef'' in oldObject.spec) || (''spec'' in object && ''eventSourceRef'' in object.spec) || !(''spec'' in object && ''eventSourceARN'' in object.spec) || (''spec'' in oldObject && ''eventSourceARN'' in oldObject.spec)'
@@ -1539,19 +1651,18 @@ spec:
         - expression: '!(''spec'' in oldObject && ''eventSourceARN'' in oldObject.spec) || (''spec'' in object && ''eventSourceARN'' in object.spec) || !(''spec'' in object && ''eventSourceRef'' in object.spec) || (''spec'' in oldObject && ''eventSourceRef'' in oldObject.spec)'
           message: 'spec.eventSourceARN cannot be replaced by spec.eventSourceRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''selfManagedEventSource'' in oldObject.spec) || !(''spec'' in object && ''selfManagedEventSource'' in object.spec) || object.spec.selfManagedEventSource == oldObject.spec.selfManagedEventSource'
-          message: 'spec.selfManagedEventSource cannot be changed after the resource is created: put it back, or delete the object and create it again'
-          reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''startingPosition'' in oldObject.spec) || !(''spec'' in object && ''startingPosition'' in object.spec) || object.spec.startingPosition == oldObject.spec.startingPosition'
+        - expression: '!(''spec'' in oldObject && ''startingPosition'' in oldObject.spec) || !(''spec'' in object && ''startingPosition'' in object.spec) || (object.spec.startingPosition == oldObject.spec.startingPosition)'
           message: 'spec.startingPosition cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''startingPositionTimestamp'' in oldObject.spec) || !(''spec'' in object && ''startingPositionTimestamp'' in object.spec) || object.spec.startingPositionTimestamp == oldObject.spec.startingPositionTimestamp'
+        - expression: '!(''spec'' in oldObject && ''startingPositionTimestamp'' in oldObject.spec) || !(''spec'' in object && ''startingPositionTimestamp'' in object.spec) || (object.spec.startingPositionTimestamp == oldObject.spec.startingPositionTimestamp)'
           message: 'spec.startingPositionTimestamp cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-lambda-eventsourcemappings
 spec:
     policyName: ack-extensions-create-only-lambda-eventsourcemappings
@@ -1561,6 +1672,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-lambda-functions
 spec:
     failurePolicy: Fail
@@ -1578,16 +1691,18 @@ spec:
               resources:
                 - functions
     validations:
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name == oldObject.spec.name)'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''packageType'' in oldObject.spec) || !(''spec'' in object && ''packageType'' in object.spec) || object.spec.packageType == oldObject.spec.packageType'
+        - expression: '!(''spec'' in oldObject && ''packageType'' in oldObject.spec) || !(''spec'' in object && ''packageType'' in object.spec) || (object.spec.packageType == oldObject.spec.packageType)'
           message: 'spec.packageType cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-lambda-functions
 spec:
     policyName: ack-extensions-create-only-lambda-functions
@@ -1597,6 +1712,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-lambda-versions
 spec:
     failurePolicy: Fail
@@ -1614,16 +1731,16 @@ spec:
               resources:
                 - versions
     validations:
-        - expression: '!(''spec'' in oldObject && ''codeSHA256'' in oldObject.spec) || !(''spec'' in object && ''codeSHA256'' in object.spec) || object.spec.codeSHA256 == oldObject.spec.codeSHA256'
+        - expression: '!(''spec'' in oldObject && ''codeSHA256'' in oldObject.spec) || !(''spec'' in object && ''codeSHA256'' in object.spec) || (object.spec.codeSHA256 == oldObject.spec.codeSHA256)'
           message: 'spec.codeSHA256 cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''description'' in oldObject.spec) || !(''spec'' in object && ''description'' in object.spec) || object.spec.description == oldObject.spec.description'
+        - expression: '!(''spec'' in oldObject && ''description'' in oldObject.spec) || !(''spec'' in object && ''description'' in object.spec) || (object.spec.description == oldObject.spec.description)'
           message: 'spec.description cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''functionName'' in oldObject.spec) || !(''spec'' in object && ''functionName'' in object.spec) || object.spec.functionName == oldObject.spec.functionName'
+        - expression: '!(''spec'' in oldObject && ''functionName'' in oldObject.spec) || !(''spec'' in object && ''functionName'' in object.spec) || (object.spec.functionName == oldObject.spec.functionName)'
           message: 'spec.functionName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''functionRef'' in oldObject.spec) || !(''spec'' in object && ''functionRef'' in object.spec) || object.spec.functionRef == oldObject.spec.functionRef'
+        - expression: '!(''spec'' in oldObject && ''functionRef'' in oldObject.spec) || !(''spec'' in object && ''functionRef'' in object.spec) || (object.spec.functionRef == oldObject.spec.functionRef)'
           message: 'spec.functionRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''functionRef'' in oldObject.spec) || (''spec'' in object && ''functionRef'' in object.spec) || !(''spec'' in object && ''functionName'' in object.spec) || (''spec'' in oldObject && ''functionName'' in oldObject.spec)'
@@ -1636,6 +1753,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-lambda-versions
 spec:
     policyName: ack-extensions-create-only-lambda-versions
@@ -1645,6 +1764,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbclusterendpoints
 spec:
     failurePolicy: Fail
@@ -1662,13 +1783,13 @@ spec:
               resources:
                 - dbclusterendpoints
     validations:
-        - expression: '!(''spec'' in oldObject && ''dbClusterEndpointIdentifier'' in oldObject.spec) || !(''spec'' in object && ''dbClusterEndpointIdentifier'' in object.spec) || object.spec.dbClusterEndpointIdentifier == oldObject.spec.dbClusterEndpointIdentifier || object.spec.dbClusterEndpointIdentifier == oldObject.spec.dbClusterEndpointIdentifier.lowerAscii()'
+        - expression: '!(''spec'' in oldObject && ''dbClusterEndpointIdentifier'' in oldObject.spec) || !(''spec'' in object && ''dbClusterEndpointIdentifier'' in object.spec) || (object.spec.dbClusterEndpointIdentifier.lowerAscii() == oldObject.spec.dbClusterEndpointIdentifier.lowerAscii())'
           message: 'spec.dbClusterEndpointIdentifier cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''dbClusterIdentifier'' in oldObject.spec) || !(''spec'' in object && ''dbClusterIdentifier'' in object.spec) || object.spec.dbClusterIdentifier == oldObject.spec.dbClusterIdentifier || object.spec.dbClusterIdentifier == oldObject.spec.dbClusterIdentifier.lowerAscii()'
+        - expression: '!(''spec'' in oldObject && ''dbClusterIdentifier'' in oldObject.spec) || !(''spec'' in object && ''dbClusterIdentifier'' in object.spec) || (object.spec.dbClusterIdentifier.lowerAscii() == oldObject.spec.dbClusterIdentifier.lowerAscii())'
           message: 'spec.dbClusterIdentifier cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''dbClusterIdentifierRef'' in oldObject.spec) || !(''spec'' in object && ''dbClusterIdentifierRef'' in object.spec) || object.spec.dbClusterIdentifierRef == oldObject.spec.dbClusterIdentifierRef'
+        - expression: '!(''spec'' in oldObject && ''dbClusterIdentifierRef'' in oldObject.spec) || !(''spec'' in object && ''dbClusterIdentifierRef'' in object.spec) || (object.spec.dbClusterIdentifierRef == oldObject.spec.dbClusterIdentifierRef)'
           message: 'spec.dbClusterIdentifierRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''dbClusterIdentifierRef'' in oldObject.spec) || (''spec'' in object && ''dbClusterIdentifierRef'' in object.spec) || !(''spec'' in object && ''dbClusterIdentifier'' in object.spec) || (''spec'' in oldObject && ''dbClusterIdentifier'' in oldObject.spec)'
@@ -1681,6 +1802,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbclusterendpoints
 spec:
     policyName: ack-extensions-create-only-rds-dbclusterendpoints
@@ -1690,6 +1813,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbclusterparametergroups
 spec:
     failurePolicy: Fail
@@ -1707,19 +1832,21 @@ spec:
               resources:
                 - dbclusterparametergroups
     validations:
-        - expression: '!(''spec'' in oldObject && ''description'' in oldObject.spec) || !(''spec'' in object && ''description'' in object.spec) || object.spec.description == oldObject.spec.description'
+        - expression: '!(''spec'' in oldObject && ''description'' in oldObject.spec) || !(''spec'' in object && ''description'' in object.spec) || (object.spec.description == oldObject.spec.description)'
           message: 'spec.description cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''family'' in oldObject.spec) || !(''spec'' in object && ''family'' in object.spec) || object.spec.family == oldObject.spec.family'
+        - expression: '!(''spec'' in oldObject && ''family'' in oldObject.spec) || !(''spec'' in object && ''family'' in object.spec) || (object.spec.family == oldObject.spec.family)'
           message: 'spec.family cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name || object.spec.name == oldObject.spec.name.lowerAscii()'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name.lowerAscii() == oldObject.spec.name.lowerAscii())'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbclusterparametergroups
 spec:
     policyName: ack-extensions-create-only-rds-dbclusterparametergroups
@@ -1729,6 +1856,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbclusters
 spec:
     failurePolicy: Fail
@@ -1746,16 +1875,16 @@ spec:
               resources:
                 - dbclusters
     validations:
-        - expression: '!(''spec'' in oldObject && ''databaseName'' in oldObject.spec) || !(''spec'' in object && ''databaseName'' in object.spec) || object.spec.databaseName == oldObject.spec.databaseName'
+        - expression: '!(''spec'' in oldObject && ''databaseName'' in oldObject.spec) || !(''spec'' in object && ''databaseName'' in object.spec) || (object.spec.databaseName == oldObject.spec.databaseName)'
           message: 'spec.databaseName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''dbClusterIdentifier'' in oldObject.spec) || !(''spec'' in object && ''dbClusterIdentifier'' in object.spec) || object.spec.dbClusterIdentifier == oldObject.spec.dbClusterIdentifier || object.spec.dbClusterIdentifier == oldObject.spec.dbClusterIdentifier.lowerAscii()'
+        - expression: '!(''spec'' in oldObject && ''dbClusterIdentifier'' in oldObject.spec) || !(''spec'' in object && ''dbClusterIdentifier'' in object.spec) || (object.spec.dbClusterIdentifier.lowerAscii() == oldObject.spec.dbClusterIdentifier.lowerAscii())'
           message: 'spec.dbClusterIdentifier cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''dbSubnetGroupName'' in oldObject.spec) || !(''spec'' in object && ''dbSubnetGroupName'' in object.spec) || object.spec.dbSubnetGroupName == oldObject.spec.dbSubnetGroupName || object.spec.dbSubnetGroupName == oldObject.spec.dbSubnetGroupName.lowerAscii()'
+        - expression: '!(''spec'' in oldObject && ''dbSubnetGroupName'' in oldObject.spec) || !(''spec'' in object && ''dbSubnetGroupName'' in object.spec) || (object.spec.dbSubnetGroupName.lowerAscii() == oldObject.spec.dbSubnetGroupName.lowerAscii())'
           message: 'spec.dbSubnetGroupName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''dbSubnetGroupRef'' in oldObject.spec) || !(''spec'' in object && ''dbSubnetGroupRef'' in object.spec) || object.spec.dbSubnetGroupRef == oldObject.spec.dbSubnetGroupRef'
+        - expression: '!(''spec'' in oldObject && ''dbSubnetGroupRef'' in oldObject.spec) || !(''spec'' in object && ''dbSubnetGroupRef'' in object.spec) || (object.spec.dbSubnetGroupRef == oldObject.spec.dbSubnetGroupRef)'
           message: 'spec.dbSubnetGroupRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''dbSubnetGroupRef'' in oldObject.spec) || (''spec'' in object && ''dbSubnetGroupRef'' in object.spec) || !(''spec'' in object && ''dbSubnetGroupName'' in object.spec) || (''spec'' in oldObject && ''dbSubnetGroupName'' in oldObject.spec)'
@@ -1764,25 +1893,25 @@ spec:
         - expression: '!(''spec'' in oldObject && ''dbSubnetGroupName'' in oldObject.spec) || (''spec'' in object && ''dbSubnetGroupName'' in object.spec) || !(''spec'' in object && ''dbSubnetGroupRef'' in object.spec) || (''spec'' in oldObject && ''dbSubnetGroupRef'' in oldObject.spec)'
           message: 'spec.dbSubnetGroupName cannot be replaced by spec.dbSubnetGroupRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''dbSystemID'' in oldObject.spec) || !(''spec'' in object && ''dbSystemID'' in object.spec) || object.spec.dbSystemID == oldObject.spec.dbSystemID'
+        - expression: '!(''spec'' in oldObject && ''dbSystemID'' in oldObject.spec) || !(''spec'' in object && ''dbSystemID'' in object.spec) || (object.spec.dbSystemID == oldObject.spec.dbSystemID)'
           message: 'spec.dbSystemID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''publiclyAccessible'' in oldObject.spec) || !(''spec'' in object && ''publiclyAccessible'' in object.spec) || object.spec.publiclyAccessible == oldObject.spec.publiclyAccessible'
+        - expression: '!(''spec'' in oldObject && ''publiclyAccessible'' in oldObject.spec) || !(''spec'' in object && ''publiclyAccessible'' in object.spec) || (object.spec.publiclyAccessible == oldObject.spec.publiclyAccessible)'
           message: 'spec.publiclyAccessible cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''restoreToTime'' in oldObject.spec) || !(''spec'' in object && ''restoreToTime'' in object.spec) || object.spec.restoreToTime == oldObject.spec.restoreToTime'
+        - expression: '!(''spec'' in oldObject && ''restoreToTime'' in oldObject.spec) || !(''spec'' in object && ''restoreToTime'' in object.spec) || (object.spec.restoreToTime == oldObject.spec.restoreToTime)'
           message: 'spec.restoreToTime cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''restoreType'' in oldObject.spec) || !(''spec'' in object && ''restoreType'' in object.spec) || object.spec.restoreType == oldObject.spec.restoreType'
+        - expression: '!(''spec'' in oldObject && ''restoreType'' in oldObject.spec) || !(''spec'' in object && ''restoreType'' in object.spec) || (object.spec.restoreType == oldObject.spec.restoreType)'
           message: 'spec.restoreType cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''snapshotIdentifier'' in oldObject.spec) || !(''spec'' in object && ''snapshotIdentifier'' in object.spec) || object.spec.snapshotIdentifier == oldObject.spec.snapshotIdentifier'
+        - expression: '!(''spec'' in oldObject && ''snapshotIdentifier'' in oldObject.spec) || !(''spec'' in object && ''snapshotIdentifier'' in object.spec) || (object.spec.snapshotIdentifier == oldObject.spec.snapshotIdentifier)'
           message: 'spec.snapshotIdentifier cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''sourceDBClusterIdentifier'' in oldObject.spec) || !(''spec'' in object && ''sourceDBClusterIdentifier'' in object.spec) || object.spec.sourceDBClusterIdentifier == oldObject.spec.sourceDBClusterIdentifier || object.spec.sourceDBClusterIdentifier == oldObject.spec.sourceDBClusterIdentifier.lowerAscii()'
+        - expression: '!(''spec'' in oldObject && ''sourceDBClusterIdentifier'' in oldObject.spec) || !(''spec'' in object && ''sourceDBClusterIdentifier'' in object.spec) || (object.spec.sourceDBClusterIdentifier.lowerAscii() == oldObject.spec.sourceDBClusterIdentifier.lowerAscii())'
           message: 'spec.sourceDBClusterIdentifier cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''sourceDBClusterIdentifierRef'' in oldObject.spec) || !(''spec'' in object && ''sourceDBClusterIdentifierRef'' in object.spec) || object.spec.sourceDBClusterIdentifierRef == oldObject.spec.sourceDBClusterIdentifierRef'
+        - expression: '!(''spec'' in oldObject && ''sourceDBClusterIdentifierRef'' in oldObject.spec) || !(''spec'' in object && ''sourceDBClusterIdentifierRef'' in object.spec) || (object.spec.sourceDBClusterIdentifierRef == oldObject.spec.sourceDBClusterIdentifierRef)'
           message: 'spec.sourceDBClusterIdentifierRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''sourceDBClusterIdentifierRef'' in oldObject.spec) || (''spec'' in object && ''sourceDBClusterIdentifierRef'' in object.spec) || !(''spec'' in object && ''sourceDBClusterIdentifier'' in object.spec) || (''spec'' in oldObject && ''sourceDBClusterIdentifier'' in oldObject.spec)'
@@ -1791,19 +1920,21 @@ spec:
         - expression: '!(''spec'' in oldObject && ''sourceDBClusterIdentifier'' in oldObject.spec) || (''spec'' in object && ''sourceDBClusterIdentifier'' in object.spec) || !(''spec'' in object && ''sourceDBClusterIdentifierRef'' in object.spec) || (''spec'' in oldObject && ''sourceDBClusterIdentifierRef'' in oldObject.spec)'
           message: 'spec.sourceDBClusterIdentifier cannot be replaced by spec.sourceDBClusterIdentifierRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''sourceRegion'' in oldObject.spec) || !(''spec'' in object && ''sourceRegion'' in object.spec) || object.spec.sourceRegion == oldObject.spec.sourceRegion'
+        - expression: '!(''spec'' in oldObject && ''sourceRegion'' in oldObject.spec) || !(''spec'' in object && ''sourceRegion'' in object.spec) || (object.spec.sourceRegion == oldObject.spec.sourceRegion)'
           message: 'spec.sourceRegion cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''storageEncrypted'' in oldObject.spec) || !(''spec'' in object && ''storageEncrypted'' in object.spec) || object.spec.storageEncrypted == oldObject.spec.storageEncrypted'
+        - expression: '!(''spec'' in oldObject && ''storageEncrypted'' in oldObject.spec) || !(''spec'' in object && ''storageEncrypted'' in object.spec) || (object.spec.storageEncrypted == oldObject.spec.storageEncrypted)'
           message: 'spec.storageEncrypted cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''useLatestRestorableTime'' in oldObject.spec) || !(''spec'' in object && ''useLatestRestorableTime'' in object.spec) || object.spec.useLatestRestorableTime == oldObject.spec.useLatestRestorableTime'
+        - expression: '!(''spec'' in oldObject && ''useLatestRestorableTime'' in oldObject.spec) || !(''spec'' in object && ''useLatestRestorableTime'' in object.spec) || (object.spec.useLatestRestorableTime == oldObject.spec.useLatestRestorableTime)'
           message: 'spec.useLatestRestorableTime cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbclusters
 spec:
     policyName: ack-extensions-create-only-rds-dbclusters
@@ -1813,6 +1944,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbinstances
 spec:
     failurePolicy: Fail
@@ -1830,19 +1963,19 @@ spec:
               resources:
                 - dbinstances
     validations:
-        - expression: '!(''spec'' in oldObject && ''backupTarget'' in oldObject.spec) || !(''spec'' in object && ''backupTarget'' in object.spec) || object.spec.backupTarget == oldObject.spec.backupTarget'
+        - expression: '!(''spec'' in oldObject && ''backupTarget'' in oldObject.spec) || !(''spec'' in object && ''backupTarget'' in object.spec) || (object.spec.backupTarget == oldObject.spec.backupTarget)'
           message: 'spec.backupTarget cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''characterSetName'' in oldObject.spec) || !(''spec'' in object && ''characterSetName'' in object.spec) || object.spec.characterSetName == oldObject.spec.characterSetName'
+        - expression: '!(''spec'' in oldObject && ''characterSetName'' in oldObject.spec) || !(''spec'' in object && ''characterSetName'' in object.spec) || (object.spec.characterSetName == oldObject.spec.characterSetName)'
           message: 'spec.characterSetName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''customIAMInstanceProfile'' in oldObject.spec) || !(''spec'' in object && ''customIAMInstanceProfile'' in object.spec) || object.spec.customIAMInstanceProfile == oldObject.spec.customIAMInstanceProfile'
+        - expression: '!(''spec'' in oldObject && ''customIAMInstanceProfile'' in oldObject.spec) || !(''spec'' in object && ''customIAMInstanceProfile'' in object.spec) || (object.spec.customIAMInstanceProfile == oldObject.spec.customIAMInstanceProfile)'
           message: 'spec.customIAMInstanceProfile cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''dbClusterIdentifier'' in oldObject.spec) || !(''spec'' in object && ''dbClusterIdentifier'' in object.spec) || object.spec.dbClusterIdentifier == oldObject.spec.dbClusterIdentifier || object.spec.dbClusterIdentifier == oldObject.spec.dbClusterIdentifier.lowerAscii()'
+        - expression: '!(''spec'' in oldObject && ''dbClusterIdentifier'' in oldObject.spec) || !(''spec'' in object && ''dbClusterIdentifier'' in object.spec) || (object.spec.dbClusterIdentifier.lowerAscii() == oldObject.spec.dbClusterIdentifier.lowerAscii())'
           message: 'spec.dbClusterIdentifier cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''dbClusterIdentifierRef'' in oldObject.spec) || !(''spec'' in object && ''dbClusterIdentifierRef'' in object.spec) || object.spec.dbClusterIdentifierRef == oldObject.spec.dbClusterIdentifierRef'
+        - expression: '!(''spec'' in oldObject && ''dbClusterIdentifierRef'' in oldObject.spec) || !(''spec'' in object && ''dbClusterIdentifierRef'' in object.spec) || (object.spec.dbClusterIdentifierRef == oldObject.spec.dbClusterIdentifierRef)'
           message: 'spec.dbClusterIdentifierRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''dbClusterIdentifierRef'' in oldObject.spec) || (''spec'' in object && ''dbClusterIdentifierRef'' in object.spec) || !(''spec'' in object && ''dbClusterIdentifier'' in object.spec) || (''spec'' in oldObject && ''dbClusterIdentifier'' in oldObject.spec)'
@@ -1851,31 +1984,33 @@ spec:
         - expression: '!(''spec'' in oldObject && ''dbClusterIdentifier'' in oldObject.spec) || (''spec'' in object && ''dbClusterIdentifier'' in object.spec) || !(''spec'' in object && ''dbClusterIdentifierRef'' in object.spec) || (''spec'' in oldObject && ''dbClusterIdentifierRef'' in oldObject.spec)'
           message: 'spec.dbClusterIdentifier cannot be replaced by spec.dbClusterIdentifierRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''dbInstanceIdentifier'' in oldObject.spec) || !(''spec'' in object && ''dbInstanceIdentifier'' in object.spec) || object.spec.dbInstanceIdentifier == oldObject.spec.dbInstanceIdentifier || object.spec.dbInstanceIdentifier == oldObject.spec.dbInstanceIdentifier.lowerAscii()'
+        - expression: '!(''spec'' in oldObject && ''dbInstanceIdentifier'' in oldObject.spec) || !(''spec'' in object && ''dbInstanceIdentifier'' in object.spec) || (object.spec.dbInstanceIdentifier.lowerAscii() == oldObject.spec.dbInstanceIdentifier.lowerAscii())'
           message: 'spec.dbInstanceIdentifier cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''dbName'' in oldObject.spec) || !(''spec'' in object && ''dbName'' in object.spec) || object.spec.dbName == oldObject.spec.dbName'
+        - expression: '!(''spec'' in oldObject && ''dbName'' in oldObject.spec) || !(''spec'' in object && ''dbName'' in object.spec) || (object.spec.dbName.lowerAscii() == oldObject.spec.dbName.lowerAscii())'
           message: 'spec.dbName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''masterUsername'' in oldObject.spec) || !(''spec'' in object && ''masterUsername'' in object.spec) || object.spec.masterUsername == oldObject.spec.masterUsername'
+        - expression: '!(''spec'' in oldObject && ''masterUsername'' in oldObject.spec) || !(''spec'' in object && ''masterUsername'' in object.spec) || (object.spec.masterUsername == oldObject.spec.masterUsername)'
           message: 'spec.masterUsername cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''ncharCharacterSetName'' in oldObject.spec) || !(''spec'' in object && ''ncharCharacterSetName'' in object.spec) || object.spec.ncharCharacterSetName == oldObject.spec.ncharCharacterSetName'
+        - expression: '!(''spec'' in oldObject && ''ncharCharacterSetName'' in oldObject.spec) || !(''spec'' in object && ''ncharCharacterSetName'' in object.spec) || (object.spec.ncharCharacterSetName == oldObject.spec.ncharCharacterSetName)'
           message: 'spec.ncharCharacterSetName cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''sourceRegion'' in oldObject.spec) || !(''spec'' in object && ''sourceRegion'' in object.spec) || object.spec.sourceRegion == oldObject.spec.sourceRegion'
+        - expression: '!(''spec'' in oldObject && ''sourceRegion'' in oldObject.spec) || !(''spec'' in object && ''sourceRegion'' in object.spec) || (object.spec.sourceRegion == oldObject.spec.sourceRegion)'
           message: 'spec.sourceRegion cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''storageEncrypted'' in oldObject.spec) || !(''spec'' in object && ''storageEncrypted'' in object.spec) || object.spec.storageEncrypted == oldObject.spec.storageEncrypted'
+        - expression: '!(''spec'' in oldObject && ''storageEncrypted'' in oldObject.spec) || !(''spec'' in object && ''storageEncrypted'' in object.spec) || (object.spec.storageEncrypted == oldObject.spec.storageEncrypted)'
           message: 'spec.storageEncrypted cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''timezone'' in oldObject.spec) || !(''spec'' in object && ''timezone'' in object.spec) || object.spec.timezone == oldObject.spec.timezone'
+        - expression: '!(''spec'' in oldObject && ''timezone'' in oldObject.spec) || !(''spec'' in object && ''timezone'' in object.spec) || (object.spec.timezone == oldObject.spec.timezone)'
           message: 'spec.timezone cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbinstances
 spec:
     policyName: ack-extensions-create-only-rds-dbinstances
@@ -1885,6 +2020,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbparametergroups
 spec:
     failurePolicy: Fail
@@ -1902,19 +2039,21 @@ spec:
               resources:
                 - dbparametergroups
     validations:
-        - expression: '!(''spec'' in oldObject && ''description'' in oldObject.spec) || !(''spec'' in object && ''description'' in object.spec) || object.spec.description == oldObject.spec.description'
+        - expression: '!(''spec'' in oldObject && ''description'' in oldObject.spec) || !(''spec'' in object && ''description'' in object.spec) || (object.spec.description == oldObject.spec.description)'
           message: 'spec.description cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''family'' in oldObject.spec) || !(''spec'' in object && ''family'' in object.spec) || object.spec.family == oldObject.spec.family'
+        - expression: '!(''spec'' in oldObject && ''family'' in oldObject.spec) || !(''spec'' in object && ''family'' in object.spec) || (object.spec.family == oldObject.spec.family)'
           message: 'spec.family cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name || object.spec.name == oldObject.spec.name.lowerAscii()'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name.lowerAscii() == oldObject.spec.name.lowerAscii())'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbparametergroups
 spec:
     policyName: ack-extensions-create-only-rds-dbparametergroups
@@ -1924,6 +2063,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbproxies
 spec:
     failurePolicy: Fail
@@ -1941,16 +2082,16 @@ spec:
               resources:
                 - dbproxies
     validations:
-        - expression: '!(''spec'' in oldObject && ''engineFamily'' in oldObject.spec) || !(''spec'' in object && ''engineFamily'' in object.spec) || object.spec.engineFamily == oldObject.spec.engineFamily'
+        - expression: '!(''spec'' in oldObject && ''engineFamily'' in oldObject.spec) || !(''spec'' in object && ''engineFamily'' in object.spec) || (object.spec.engineFamily == oldObject.spec.engineFamily)'
           message: 'spec.engineFamily cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name == oldObject.spec.name)'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcSubnetIDs'' in oldObject.spec) || !(''spec'' in object && ''vpcSubnetIDs'' in object.spec) || object.spec.vpcSubnetIDs == oldObject.spec.vpcSubnetIDs'
+        - expression: '!(''spec'' in oldObject && ''vpcSubnetIDs'' in oldObject.spec) || !(''spec'' in object && ''vpcSubnetIDs'' in object.spec) || (object.spec.vpcSubnetIDs.all(x, x in oldObject.spec.vpcSubnetIDs) && oldObject.spec.vpcSubnetIDs.all(x, x in object.spec.vpcSubnetIDs))'
           message: 'spec.vpcSubnetIDs cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcSubnetRefs'' in oldObject.spec) || !(''spec'' in object && ''vpcSubnetRefs'' in object.spec) || object.spec.vpcSubnetRefs == oldObject.spec.vpcSubnetRefs'
+        - expression: '!(''spec'' in oldObject && ''vpcSubnetRefs'' in oldObject.spec) || !(''spec'' in object && ''vpcSubnetRefs'' in object.spec) || (object.spec.vpcSubnetRefs == oldObject.spec.vpcSubnetRefs)'
           message: 'spec.vpcSubnetRefs cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''vpcSubnetRefs'' in oldObject.spec) || (''spec'' in object && ''vpcSubnetRefs'' in object.spec) || !(''spec'' in object && ''vpcSubnetIDs'' in object.spec) || (''spec'' in oldObject && ''vpcSubnetIDs'' in oldObject.spec)'
@@ -1963,6 +2104,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbproxies
 spec:
     policyName: ack-extensions-create-only-rds-dbproxies
@@ -1972,6 +2115,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbsnapshots
 spec:
     failurePolicy: Fail
@@ -1989,10 +2134,10 @@ spec:
               resources:
                 - dbsnapshots
     validations:
-        - expression: '!(''spec'' in oldObject && ''dbInstanceIdentifier'' in oldObject.spec) || !(''spec'' in object && ''dbInstanceIdentifier'' in object.spec) || object.spec.dbInstanceIdentifier == oldObject.spec.dbInstanceIdentifier || object.spec.dbInstanceIdentifier == oldObject.spec.dbInstanceIdentifier.lowerAscii()'
+        - expression: '!(''spec'' in oldObject && ''dbInstanceIdentifier'' in oldObject.spec) || !(''spec'' in object && ''dbInstanceIdentifier'' in object.spec) || (object.spec.dbInstanceIdentifier.lowerAscii() == oldObject.spec.dbInstanceIdentifier.lowerAscii())'
           message: 'spec.dbInstanceIdentifier cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''dbInstanceIdentifierRef'' in oldObject.spec) || !(''spec'' in object && ''dbInstanceIdentifierRef'' in object.spec) || object.spec.dbInstanceIdentifierRef == oldObject.spec.dbInstanceIdentifierRef'
+        - expression: '!(''spec'' in oldObject && ''dbInstanceIdentifierRef'' in oldObject.spec) || !(''spec'' in object && ''dbInstanceIdentifierRef'' in object.spec) || (object.spec.dbInstanceIdentifierRef == oldObject.spec.dbInstanceIdentifierRef)'
           message: 'spec.dbInstanceIdentifierRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''dbInstanceIdentifierRef'' in oldObject.spec) || (''spec'' in object && ''dbInstanceIdentifierRef'' in object.spec) || !(''spec'' in object && ''dbInstanceIdentifier'' in object.spec) || (''spec'' in oldObject && ''dbInstanceIdentifier'' in oldObject.spec)'
@@ -2001,13 +2146,15 @@ spec:
         - expression: '!(''spec'' in oldObject && ''dbInstanceIdentifier'' in oldObject.spec) || (''spec'' in object && ''dbInstanceIdentifier'' in object.spec) || !(''spec'' in object && ''dbInstanceIdentifierRef'' in object.spec) || (''spec'' in oldObject && ''dbInstanceIdentifierRef'' in oldObject.spec)'
           message: 'spec.dbInstanceIdentifier cannot be replaced by spec.dbInstanceIdentifierRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''dbSnapshotIdentifier'' in oldObject.spec) || !(''spec'' in object && ''dbSnapshotIdentifier'' in object.spec) || object.spec.dbSnapshotIdentifier == oldObject.spec.dbSnapshotIdentifier || object.spec.dbSnapshotIdentifier == oldObject.spec.dbSnapshotIdentifier.lowerAscii()'
+        - expression: '!(''spec'' in oldObject && ''dbSnapshotIdentifier'' in oldObject.spec) || !(''spec'' in object && ''dbSnapshotIdentifier'' in object.spec) || (object.spec.dbSnapshotIdentifier.lowerAscii() == oldObject.spec.dbSnapshotIdentifier.lowerAscii())'
           message: 'spec.dbSnapshotIdentifier cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbsnapshots
 spec:
     policyName: ack-extensions-create-only-rds-dbsnapshots
@@ -2017,6 +2164,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbsubnetgroups
 spec:
     failurePolicy: Fail
@@ -2034,13 +2183,15 @@ spec:
               resources:
                 - dbsubnetgroups
     validations:
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name || object.spec.name == oldObject.spec.name.lowerAscii()'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name.lowerAscii() == oldObject.spec.name.lowerAscii())'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-dbsubnetgroups
 spec:
     policyName: ack-extensions-create-only-rds-dbsubnetgroups
@@ -2050,6 +2201,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-globalclusters
 spec:
     failurePolicy: Fail
@@ -2067,16 +2220,16 @@ spec:
               resources:
                 - globalclusters
     validations:
-        - expression: '!(''spec'' in oldObject && ''engine'' in oldObject.spec) || !(''spec'' in object && ''engine'' in object.spec) || object.spec.engine == oldObject.spec.engine'
+        - expression: '!(''spec'' in oldObject && ''engine'' in oldObject.spec) || !(''spec'' in object && ''engine'' in object.spec) || (object.spec.engine == oldObject.spec.engine)'
           message: 'spec.engine cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''globalClusterIdentifier'' in oldObject.spec) || !(''spec'' in object && ''globalClusterIdentifier'' in object.spec) || object.spec.globalClusterIdentifier == oldObject.spec.globalClusterIdentifier || object.spec.globalClusterIdentifier == oldObject.spec.globalClusterIdentifier.lowerAscii()'
+        - expression: '!(''spec'' in oldObject && ''globalClusterIdentifier'' in oldObject.spec) || !(''spec'' in object && ''globalClusterIdentifier'' in object.spec) || (object.spec.globalClusterIdentifier.lowerAscii() == oldObject.spec.globalClusterIdentifier.lowerAscii())'
           message: 'spec.globalClusterIdentifier cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''sourceDBClusterIdentifier'' in oldObject.spec) || !(''spec'' in object && ''sourceDBClusterIdentifier'' in object.spec) || object.spec.sourceDBClusterIdentifier == oldObject.spec.sourceDBClusterIdentifier || object.spec.sourceDBClusterIdentifier == oldObject.spec.sourceDBClusterIdentifier.lowerAscii()'
+        - expression: '!(''spec'' in oldObject && ''sourceDBClusterIdentifier'' in oldObject.spec) || !(''spec'' in object && ''sourceDBClusterIdentifier'' in object.spec) || (object.spec.sourceDBClusterIdentifier.lowerAscii() == oldObject.spec.sourceDBClusterIdentifier.lowerAscii())'
           message: 'spec.sourceDBClusterIdentifier cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''sourceDBClusterIdentifierRef'' in oldObject.spec) || !(''spec'' in object && ''sourceDBClusterIdentifierRef'' in object.spec) || object.spec.sourceDBClusterIdentifierRef == oldObject.spec.sourceDBClusterIdentifierRef'
+        - expression: '!(''spec'' in oldObject && ''sourceDBClusterIdentifierRef'' in oldObject.spec) || !(''spec'' in object && ''sourceDBClusterIdentifierRef'' in object.spec) || (object.spec.sourceDBClusterIdentifierRef == oldObject.spec.sourceDBClusterIdentifierRef)'
           message: 'spec.sourceDBClusterIdentifierRef cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
         - expression: '!(''spec'' in oldObject && ''sourceDBClusterIdentifierRef'' in oldObject.spec) || (''spec'' in object && ''sourceDBClusterIdentifierRef'' in object.spec) || !(''spec'' in object && ''sourceDBClusterIdentifier'' in object.spec) || (''spec'' in oldObject && ''sourceDBClusterIdentifier'' in oldObject.spec)'
@@ -2085,13 +2238,15 @@ spec:
         - expression: '!(''spec'' in oldObject && ''sourceDBClusterIdentifier'' in oldObject.spec) || (''spec'' in object && ''sourceDBClusterIdentifier'' in object.spec) || !(''spec'' in object && ''sourceDBClusterIdentifierRef'' in object.spec) || (''spec'' in oldObject && ''sourceDBClusterIdentifierRef'' in oldObject.spec)'
           message: 'spec.sourceDBClusterIdentifier cannot be replaced by spec.sourceDBClusterIdentifierRef after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''storageEncrypted'' in oldObject.spec) || !(''spec'' in object && ''storageEncrypted'' in object.spec) || object.spec.storageEncrypted == oldObject.spec.storageEncrypted'
+        - expression: '!(''spec'' in oldObject && ''storageEncrypted'' in oldObject.spec) || !(''spec'' in object && ''storageEncrypted'' in object.spec) || (object.spec.storageEncrypted == oldObject.spec.storageEncrypted)'
           message: 'spec.storageEncrypted cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-rds-globalclusters
 spec:
     policyName: ack-extensions-create-only-rds-globalclusters
@@ -2101,6 +2256,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-s3control-accesspoints
 spec:
     failurePolicy: Fail
@@ -2118,22 +2275,24 @@ spec:
               resources:
                 - accesspoints
     validations:
-        - expression: '!(''spec'' in oldObject && ''bucket'' in oldObject.spec) || !(''spec'' in object && ''bucket'' in object.spec) || object.spec.bucket == oldObject.spec.bucket'
+        - expression: '!(''spec'' in oldObject && ''bucket'' in oldObject.spec) || !(''spec'' in object && ''bucket'' in object.spec) || (object.spec.bucket == oldObject.spec.bucket)'
           message: 'spec.bucket cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''bucketAccountID'' in oldObject.spec) || !(''spec'' in object && ''bucketAccountID'' in object.spec) || object.spec.bucketAccountID == oldObject.spec.bucketAccountID'
+        - expression: '!(''spec'' in oldObject && ''bucketAccountID'' in oldObject.spec) || !(''spec'' in object && ''bucketAccountID'' in object.spec) || (object.spec.bucketAccountID == oldObject.spec.bucketAccountID)'
           message: 'spec.bucketAccountID cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || object.spec.name == oldObject.spec.name'
+        - expression: '!(''spec'' in oldObject && ''name'' in oldObject.spec) || !(''spec'' in object && ''name'' in object.spec) || (object.spec.name == oldObject.spec.name)'
           message: 'spec.name cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
-        - expression: '!(''spec'' in oldObject && ''vpcConfiguration'' in oldObject.spec) || !(''spec'' in object && ''vpcConfiguration'' in object.spec) || object.spec.vpcConfiguration == oldObject.spec.vpcConfiguration'
+        - expression: '!(''spec'' in oldObject && ''vpcConfiguration'' in oldObject.spec) || !(''spec'' in object && ''vpcConfiguration'' in object.spec) || (object.spec.vpcConfiguration == oldObject.spec.vpcConfiguration)'
           message: 'spec.vpcConfiguration cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-s3control-accesspoints
 spec:
     policyName: ack-extensions-create-only-s3control-accesspoints
@@ -2143,6 +2302,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-wafv2-ipsets
 spec:
     failurePolicy: Fail
@@ -2160,13 +2321,15 @@ spec:
               resources:
                 - ipsets
     validations:
-        - expression: '!(''spec'' in oldObject && ''scope'' in oldObject.spec) || !(''spec'' in object && ''scope'' in object.spec) || object.spec.scope == oldObject.spec.scope'
+        - expression: '!(''spec'' in oldObject && ''scope'' in oldObject.spec) || !(''spec'' in object && ''scope'' in object.spec) || (object.spec.scope == oldObject.spec.scope)'
           message: 'spec.scope cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-wafv2-ipsets
 spec:
     policyName: ack-extensions-create-only-wafv2-ipsets
@@ -2176,6 +2339,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-wafv2-rulegroups
 spec:
     failurePolicy: Fail
@@ -2193,13 +2358,15 @@ spec:
               resources:
                 - rulegroups
     validations:
-        - expression: '!(''spec'' in oldObject && ''scope'' in oldObject.spec) || !(''spec'' in object && ''scope'' in object.spec) || object.spec.scope == oldObject.spec.scope'
+        - expression: '!(''spec'' in oldObject && ''scope'' in oldObject.spec) || !(''spec'' in object && ''scope'' in object.spec) || (object.spec.scope == oldObject.spec.scope)'
           message: 'spec.scope cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-wafv2-rulegroups
 spec:
     policyName: ack-extensions-create-only-wafv2-rulegroups
@@ -2209,6 +2376,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-wafv2-webacls
 spec:
     failurePolicy: Fail
@@ -2226,13 +2395,15 @@ spec:
               resources:
                 - webacls
     validations:
-        - expression: '!(''spec'' in oldObject && ''scope'' in oldObject.spec) || !(''spec'' in object && ''scope'' in object.spec) || object.spec.scope == oldObject.spec.scope'
+        - expression: '!(''spec'' in oldObject && ''scope'' in oldObject.spec) || !(''spec'' in object && ''scope'' in object.spec) || (object.spec.scope == oldObject.spec.scope)'
           message: 'spec.scope cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+    labels:
+        aws.hfl.dev/policy: create-only
     name: ack-extensions-create-only-wafv2-webacls
 spec:
     policyName: ack-extensions-create-only-wafv2-webacls

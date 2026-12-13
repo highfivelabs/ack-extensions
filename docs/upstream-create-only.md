@@ -44,7 +44,8 @@ Sets `is_immutable: true` on the spec fields CloudFormation lists in
 the controller dropping it. Fields the controller's own update does change
 (for example TransitGateway attachment subnets, or a DB instance's subnet
 group, or a key ID that AWS answers with the key's ARN) are left unmarked,
-as are `conditionalCreateOnlyProperties`.
+as are objects the controller writes back from AWS's answer and
+`conditionalCreateOnlyProperties`.
 
 Note for reviewers: this is a behavior change for anyone relying on editing
 these fields being accepted. A rule on an ID field does not cover its
@@ -53,7 +54,7 @@ reference field (`vpcID` against `vpcRef`); PR 2 covers that for ec2.
 RDS names need one more thing first (aws-controllers-k8s/code-generator).
 AWS stores identifiers in lower case and the controller writes them back, so
 `self == oldSelf` leaves `Matrix-Mixed-Case` never synced. The rule has to be
-`self == oldSelf || self == oldSelf.lowerAscii()`, which the generator cannot
+`self.lowerAscii() == oldSelf.lowerAscii()`, which the generator cannot
 emit. Leave those RDS fields out of PR 1 until it can.
 
 ## PR 2 (ec2-controller): fail updates that cannot apply a change

@@ -81,7 +81,7 @@ index 2a0ac8a50466..542cb6dfef28 100644
                          description: |-
                            Configuration for network access to the Argo CD capability's managed API
 diff --git a/config/crd/bases/eks.services.k8s.aws_clusters.yaml b/config/crd/bases/eks.services.k8s.aws_clusters.yaml
-index 70eb741b45ad..92953c0f4a6a 100644
+index 70eb741b45ad..2c1e98becaa2 100644
 --- a/config/crd/bases/eks.services.k8s.aws_clusters.yaml
 +++ b/config/crd/bases/eks.services.k8s.aws_clusters.yaml
 @@ -70,6 +70,9 @@ spec:
@@ -119,17 +119,7 @@ index 70eb741b45ad..92953c0f4a6a 100644
                  type: object
                logging:
                  description: |-
-@@ -310,6 +322,9 @@ spec:
-                       type: string
-                     type: array
-                 type: object
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               remoteNetworkConfig:
-                 description: |-
-                   The configuration in the cluster for EKS Hybrid Nodes. You can add, change,
-@@ -462,6 +477,9 @@ spec:
+@@ -462,6 +474,9 @@ spec:
                    Role (https://docs.aws.amazon.com/eks/latest/userguide/service_IAM_role.html)
                    in the Amazon EKS User Guide .
                  type: string
@@ -140,7 +130,7 @@ index 70eb741b45ad..92953c0f4a6a 100644
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
 diff --git a/config/crd/bases/eks.services.k8s.aws_fargateprofiles.yaml b/config/crd/bases/eks.services.k8s.aws_fargateprofiles.yaml
-index 1f512bdcf39a..38c0818cd1f4 100644
+index 1f512bdcf39a..426899fe1f33 100644
 --- a/config/crd/bases/eks.services.k8s.aws_fargateprofiles.yaml
 +++ b/config/crd/bases/eks.services.k8s.aws_fargateprofiles.yaml
 @@ -67,6 +67,9 @@ spec:
@@ -173,17 +163,7 @@ index 1f512bdcf39a..38c0818cd1f4 100644
                podExecutionRoleRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
-@@ -130,6 +139,9 @@ spec:
-                       type: string
-                   type: object
-                 type: array
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               subnetRefs:
-                 items:
-                   description: "AWSResourceReferenceWrapper provides a wrapper around
-@@ -157,6 +169,9 @@ spec:
+@@ -157,6 +166,9 @@ spec:
                  items:
                    type: string
                  type: array
@@ -242,7 +222,7 @@ index 0d813ed054df..655f81333da7 100644
                  additionalProperties:
                    type: string
 diff --git a/generator.yaml b/generator.yaml
-index 74fc57de5af1..76a0d240a6a7 100644
+index 74fc57de5af1..8674468289d7 100644
 --- a/generator.yaml
 +++ b/generator.yaml
 @@ -27,7 +27,10 @@ resources:
@@ -256,12 +236,10 @@ index 74fc57de5af1..76a0d240a6a7 100644
          references:
            resource: Cluster
            path: Spec.Name
-@@ -160,6 +163,12 @@ resources:
+@@ -160,6 +163,10 @@ resources:
        custom_method_name: customUpdate
    Cluster:
      fields:
-+      OutpostConfig:
-+        is_immutable: true
 +      KubernetesNetworkConfig.ServiceIPv4CIDR:
 +        is_immutable: true
 +      KubernetesNetworkConfig.IPFamily:
@@ -269,7 +247,7 @@ index 74fc57de5af1..76a0d240a6a7 100644
        ClusterSecurityGroupId:
          is_read_only: true
          from:
-@@ -173,6 +182,7 @@ resources:
+@@ -173,6 +180,7 @@ resources:
            resource: Key
            path: Status.ACKResourceMetadata.ARN
        RoleArn:
@@ -277,7 +255,7 @@ index 74fc57de5af1..76a0d240a6a7 100644
          references:
            service_name: iam
            resource: Role
-@@ -188,9 +198,11 @@ resources:
+@@ -188,9 +196,11 @@ resources:
            resource: Subnet
            path: Status.SubnetID
        AccessConfig.BootstrapClusterCreatorAdminPermissions:
@@ -289,12 +267,10 @@ index 74fc57de5af1..76a0d240a6a7 100644
          compare:
            is_ignored: true
        DeletionProtection:
-@@ -331,16 +343,23 @@ resources:
+@@ -331,16 +341,21 @@ resources:
          priority: 1
    FargateProfile:
      fields:
-+      Selectors:
-+        is_immutable: true
 +      Name:
 +        is_immutable: true
        ClusterName:
@@ -313,7 +289,7 @@ index 74fc57de5af1..76a0d240a6a7 100644
          references:
            service_name: ec2
            resource: Subnet
-@@ -405,6 +424,8 @@ resources:
+@@ -405,6 +420,8 @@ resources:
          priority: 1
    Nodegroup:
      fields:
@@ -322,7 +298,7 @@ index 74fc57de5af1..76a0d240a6a7 100644
        DesiredSize:
          is_read_only: true
          type: int
-@@ -544,7 +565,12 @@ resources:
+@@ -544,7 +561,12 @@ resources:
        sdk_create_post_set_output:
          template_path: hooks/pod_identity_association/sdk_create_post_set_output.go.tpl
      fields:
@@ -335,7 +311,7 @@ index 74fc57de5af1..76a0d240a6a7 100644
          references:
            resource: Cluster
            path: Spec.Name
-@@ -590,7 +616,10 @@ resources:
+@@ -590,7 +612,10 @@ resources:
          priority: 1
    AccessEntry:
      fields:
@@ -346,7 +322,7 @@ index 74fc57de5af1..76a0d240a6a7 100644
          references:
            resource: Cluster
            path: Spec.Name
-@@ -603,6 +632,7 @@ resources:
+@@ -603,6 +628,7 @@ resources:
        AccessPolicies.AccessScope.Type:
          go_tag: json:"type,omitempty"
        Type:
@@ -354,7 +330,7 @@ index 74fc57de5af1..76a0d240a6a7 100644
          go_tag: json:"type,omitempty"
      hooks:
        delta_pre_compare:
-@@ -673,6 +703,12 @@ resources:
+@@ -673,6 +699,12 @@ resources:
            input_fields:
              CapabilityName: Name
      fields:
@@ -450,7 +426,7 @@ index 2a0ac8a50466..542cb6dfef28 100644
                          description: |-
                            Configuration for network access to the Argo CD capability's managed API
 diff --git a/helm/crds/eks.services.k8s.aws_clusters.yaml b/helm/crds/eks.services.k8s.aws_clusters.yaml
-index 30607d101b50..06318f272466 100644
+index 30607d101b50..a2eea891155a 100644
 --- a/helm/crds/eks.services.k8s.aws_clusters.yaml
 +++ b/helm/crds/eks.services.k8s.aws_clusters.yaml
 @@ -70,6 +70,9 @@ spec:
@@ -488,17 +464,7 @@ index 30607d101b50..06318f272466 100644
                  type: object
                logging:
                  description: |-
-@@ -310,6 +322,9 @@ spec:
-                       type: string
-                     type: array
-                 type: object
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               remoteNetworkConfig:
-                 description: |-
-                   The configuration in the cluster for EKS Hybrid Nodes. You can add, change,
-@@ -462,6 +477,9 @@ spec:
+@@ -462,6 +474,9 @@ spec:
                    Role (https://docs.aws.amazon.com/eks/latest/userguide/service_IAM_role.html)
                    in the Amazon EKS User Guide .
                  type: string
@@ -509,7 +475,7 @@ index 30607d101b50..06318f272466 100644
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
 diff --git a/helm/crds/eks.services.k8s.aws_fargateprofiles.yaml b/helm/crds/eks.services.k8s.aws_fargateprofiles.yaml
-index 1f512bdcf39a..38c0818cd1f4 100644
+index 1f512bdcf39a..426899fe1f33 100644
 --- a/helm/crds/eks.services.k8s.aws_fargateprofiles.yaml
 +++ b/helm/crds/eks.services.k8s.aws_fargateprofiles.yaml
 @@ -67,6 +67,9 @@ spec:
@@ -542,17 +508,7 @@ index 1f512bdcf39a..38c0818cd1f4 100644
                podExecutionRoleRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
-@@ -130,6 +139,9 @@ spec:
-                       type: string
-                   type: object
-                 type: array
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               subnetRefs:
-                 items:
-                   description: "AWSResourceReferenceWrapper provides a wrapper around
-@@ -157,6 +169,9 @@ spec:
+@@ -157,6 +166,9 @@ spec:
                  items:
                    type: string
                  type: array

@@ -61,6 +61,10 @@ var fieldName = map[string]string{
 	"iam.Policy.ManagedPolicyName":       "name",
 }
 
+// rewritten is why an object, or a list of objects, is not marked where the
+// controller writes it back from AWS's answer.
+const rewritten = "the controller writes it back into the spec from AWS's answer, which may add to it or reorder it, and the rule would refuse that"
+
 // excluded holds create-only properties that must not be marked, with the
 // reason. Each was reviewed by hand.
 var excluded = map[string]string{
@@ -68,6 +72,13 @@ var excluded = map[string]string{
 	"ec2.TransitGatewayVPCAttachment.SubnetIds":             "the controller adds and removes subnets in place (`ModifyTransitGatewayVpcAttachment`)",
 	"ec2.VPCEndpoint.DnsOptions/PrivateDnsPreference":       "the controller changes it in place for endpoint types that allow it (`customUpdateVPCEndpoint`)",
 	"ec2.VPCEndpoint.DnsOptions/PrivateDnsSpecifiedDomains": "the controller changes it in place for endpoint types that allow it (`customUpdateVPCEndpoint`)",
+	"ec2.FlowLog.DestinationOptions":                        rewritten,
+	"ec2.Instance.CpuOptions":                               rewritten,
+	"ec2.Instance.LaunchTemplate":                           rewritten,
+	"ec2.Instance.NetworkInterfaces":                        rewritten,
+	"eks.Cluster.OutpostConfig":                             rewritten,
+	"eks.FargateProfile.Selectors":                          rewritten,
+	"lambda.EventSourceMapping.SelfManagedEventSource":      rewritten,
 	"ecr.PullThroughCacheRule.CredentialArn":                "the controller changes it in place (`UpdatePullThroughCacheRule`)",
 	"ecr.PullThroughCacheRule.CustomRoleArn":                "the controller changes it in place (`UpdatePullThroughCacheRule`)",
 	"ecr.Repository.EncryptionConfiguration":                "its `encryptionType` is marked; a rule on the whole object would refuse the key ARN the controller writes into `kmsKey`",
@@ -86,11 +97,12 @@ var excluded = map[string]string{
 	"rds.DBInstance.KmsKeyId":                               "AWS answers with the key's ARN and the controller writes it back into the spec, which the rule would refuse",
 }
 
-// lowercased holds the names AWS stores in lower case. The controller writes
-// the stored value back into the spec, so their rule lets exactly that change
-// through. The generator cannot emit such a rule, so these are marked in the
-// CRDs only, not in generator.yaml.
-var lowercased = map[string]bool{
+// caseless holds the names AWS compares without regard to case and may
+// answer in another one. The controller writes the answer back into the spec,
+// and the user applies their own spelling again, so their rule compares
+// lower-cased values. The generator cannot emit such a rule, so these are
+// marked in the CRDs only, not in generator.yaml.
+var caseless = map[string]bool{
 	"rds.DBCluster.DBClusterIdentifier":                       true,
 	"rds.DBCluster.DBSubnetGroupName":                         true,
 	"rds.DBCluster.SourceDBClusterIdentifier":                 true,
@@ -99,6 +111,7 @@ var lowercased = map[string]bool{
 	"rds.DBClusterParameterGroup.DBClusterParameterGroupName": true,
 	"rds.DBInstance.DBClusterIdentifier":                      true,
 	"rds.DBInstance.DBInstanceIdentifier":                     true,
+	"rds.DBInstance.DBName":                                   true,
 	"rds.DBParameterGroup.DBParameterGroupName":               true,
 	"rds.DBSnapshot.DBInstanceIdentifier":                     true,
 	"rds.DBSnapshot.DBSnapshotIdentifier":                     true,
@@ -107,7 +120,7 @@ var lowercased = map[string]bool{
 	"rds.GlobalCluster.SourceDBClusterIdentifier":             true,
 }
 
-const lowerRule = "self == oldSelf || self == oldSelf.lowerAscii()"
+const caselessRule = "self.lowerAscii() == oldSelf.lowerAscii()"
 
 type row struct{ Service, Kind, Property, Field, Result string }
 
@@ -118,7 +131,6 @@ func main() {
 	report := flag.String("report", "", "append the mapping table's rows to this file")
 	fields := flag.String("fields", "", "append the fields the admission policies keep to this file")
 	policy := flag.String("policy", "", "write the admission policies of -fields here, and do nothing else")
-	hooks := flag.String("hooks", "", "patch whose refused fields the policies keep too")
 	flag.Parse()
 	if *policy != "" {
 		if err := render(*fields, *policy); err != nil {
@@ -127,7 +139,7 @@ func main() {
 		}
 		return
 	}
-	rows, keep, err := run(*zipPath, *service, *dir, *hooks)
+	rows, keep, err := run(*zipPath, *service, *dir)
 	if err == nil && *fields != "" {
 		err = appendGuarded(*fields, keep)
 	}
@@ -454,7 +466,7 @@ func mark(file, kind, name string) error {
 	return os.WriteFile(file, []byte(out), 0o600)
 }
 
-func run(zipPath, service, dir, hooks string) ([]row, []guarded, error) {
+func run(zipPath, service, dir string) ([]row, []guarded, error) {
 	if service == "" || dir == "" {
 		return nil, nil, fmt.Errorf("-service and -dir are required")
 	}
@@ -469,12 +481,10 @@ func run(zipPath, service, dir, hooks string) ([]row, []guarded, error) {
 	if len(kinds) == 0 {
 		return nil, nil, fmt.Errorf("no CRDs in %s", dir)
 	}
-	// Read before any CRD file is edited: the fields the patched hooks refuse.
-	var keep []guarded
-	if hooks != "" {
-		if keep, err = hookRefusals(hooks, kinds); err != nil {
-			return nil, nil, err
-		}
+	// Read before any CRD file is edited.
+	keep, err := unappliable(service, kinds)
+	if err != nil {
+		return nil, nil, err
 	}
 	svc := service
 	if s := cfnService[service]; s != "" {
@@ -517,8 +527,8 @@ func run(zipPath, service, dir, hooks string) ([]row, []guarded, error) {
 			default:
 				rule := celRule
 				r.Result = "marked"
-				if lowercased[key] {
-					rule, r.Result = lowerRule, "marked in the CRD only: AWS stores it in lower case"
+				if caseless[key] {
+					rule, r.Result = caselessRule, "marked in the CRD only: AWS may answer it in any case"
 				} else {
 					goPath, err := goName(dir, c.kind, names)
 					if err != nil {
@@ -533,7 +543,7 @@ func run(zipPath, service, dir, hooks string) ([]row, []guarded, error) {
 						return nil, nil, err
 					}
 				}
-				keep = append(keep, c.guard(names, rule == lowerRule))
+				keep = append(keep, c.guard(names, rule == caselessRule))
 			}
 			rows = append(rows, r)
 		}
