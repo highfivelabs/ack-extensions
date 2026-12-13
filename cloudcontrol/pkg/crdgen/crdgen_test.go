@@ -203,3 +203,20 @@ func TestCreateOnlyAddableForReplacements(t *testing.T) {
 		t.Errorf("replacement rules: %v", got)
 	}
 }
+
+// Adoption can never fill a write-only property, and an update skips one
+// that is also create-only, so adding it stays refused.
+func TestCreateOnlyWriteOnlyStaysRefusedForReplacements(t *testing.T) {
+	ty := registry.ByTypeName("AWS::EC2::Subnet")
+	crd, _, err := crdgen.Generate(ty.Schema(), crdgen.Options{Group: ty.Group, Version: ty.Version, Kind: ty.Kind, AddCreateOnly: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]bool{}
+	for _, v := range crd.Spec.Versions[0].Schema.OpenAPIV3Schema.Properties["spec"].XValidations {
+		got[v.Rule] = true
+	}
+	if !got["has(self.ipv4NetmaskLength) == has(oldSelf.ipv4NetmaskLength)"] {
+		t.Errorf("a write-only create-only field can be added: %v", got)
+	}
+}

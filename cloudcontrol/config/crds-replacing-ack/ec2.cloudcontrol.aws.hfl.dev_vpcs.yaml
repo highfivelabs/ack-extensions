@@ -159,11 +159,11 @@ spec:
                 it cannot be removed after the resource is made'
               rule: '!has(oldSelf.cidrBlock) || has(self.cidrBlock)'
             - message: 'ipv4IpamPoolId is create-only (CloudFormation createOnlyProperties):
-                it cannot be removed after the resource is made'
-              rule: '!has(oldSelf.ipv4IpamPoolId) || has(self.ipv4IpamPoolId)'
+                it cannot be added or removed after the resource is made'
+              rule: has(self.ipv4IpamPoolId) == has(oldSelf.ipv4IpamPoolId)
             - message: 'ipv4NetmaskLength is create-only (CloudFormation createOnlyProperties):
-                it cannot be removed after the resource is made'
-              rule: '!has(oldSelf.ipv4NetmaskLength) || has(self.ipv4NetmaskLength)'
+                it cannot be added or removed after the resource is made'
+              rule: has(self.ipv4NetmaskLength) == has(oldSelf.ipv4NetmaskLength)
             - message: 'vpcEncryptionControl is create-only (CloudFormation createOnlyProperties):
                 it cannot be removed after the resource is made'
               rule: '!has(oldSelf.vpcEncryptionControl) || has(self.vpcEncryptionControl)'
