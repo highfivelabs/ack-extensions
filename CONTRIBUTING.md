@@ -36,6 +36,10 @@ task operator-e2e  # the operator on kind, beside ACK's real rds-controller, aga
 task coverage      # regenerate docs/coverage/ and the README's Coverage section (commit the result)
 ```
 
+`tests/immutable/run.sh` (kind, moto and ACK's released controllers; run by
+hand) records what ACK does when an immutable field changes; findings in
+[`docs/immutable-fields.md`](docs/immutable-fields.md).
+
 A new or changed kind changes the coverage numbers: run `task coverage`
 (`task coverage:check` fails if the committed outputs are stale).
 
