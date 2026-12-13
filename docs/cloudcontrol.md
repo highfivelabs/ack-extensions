@@ -198,6 +198,13 @@ reconciler does the rest. Nothing in it names a type.
   (`{"transitGatewayRouteTableId": "tgw-rtb-..."}`) or `{"identifier": ...}`;
   adoption fills spec from AWS. A type whose primary identifier is a name
   the user writes is read by that name, as ACK's generated kinds do.
+  An object with `adoption-policy: adopt` that lists no tags leaves the
+  resource's tags alone (BND-509: the default tags alone would become the
+  whole list whenever the adoption's write of `spec` was refused). On the
+  kinds that take over ACK's (`replacesACK`), an update may add a
+  create-only field, so that the adoption can write `spec`; on every other
+  kind the adopting object must already give each create-only property AWS
+  returns, or `spec` stays unfilled.
 - **Client tokens.** Every request carries a token derived from the object,
   the operation and the input: a request retried because its status could
   not be written is not made twice. The last finished request's token
