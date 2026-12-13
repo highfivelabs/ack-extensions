@@ -1114,9 +1114,6 @@ spec:
               resources:
                 - capabilities
     validations:
-        - expression: '!(''spec'' in oldObject && ''configuration'' in oldObject.spec && ''argoCD'' in oldObject.spec.configuration && ''awsIDC'' in oldObject.spec.configuration.argoCD) || !(''spec'' in object && ''configuration'' in object.spec && ''argoCD'' in object.spec.configuration && ''awsIDC'' in object.spec.configuration.argoCD) || (object.spec.configuration.argoCD.awsIDC == oldObject.spec.configuration.argoCD.awsIDC)'
-          message: 'spec.configuration.argoCD.awsIDC cannot be changed after the resource is created: put it back, or delete the object and create it again'
-          reason: Invalid
         - expression: '!(''spec'' in oldObject && ''configuration'' in oldObject.spec && ''argoCD'' in oldObject.spec.configuration && ''endpointPrefix'' in oldObject.spec.configuration.argoCD) || !(''spec'' in object && ''configuration'' in object.spec && ''argoCD'' in object.spec.configuration && ''endpointPrefix'' in object.spec.configuration.argoCD) || (object.spec.configuration.argoCD.endpointPrefix == oldObject.spec.configuration.argoCD.endpointPrefix)'
           message: 'spec.configuration.argoCD.endpointPrefix cannot be changed after the resource is created: put it back, or delete the object and create it again'
           reason: Invalid

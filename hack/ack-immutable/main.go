@@ -76,6 +76,7 @@ var excluded = map[string]string{
 	"ec2.Instance.CpuOptions":                               rewritten,
 	"ec2.Instance.LaunchTemplate":                           rewritten,
 	"ec2.Instance.NetworkInterfaces":                        rewritten,
+	"eks.Capability.Configuration/ArgoCd/AwsIdc":            rewritten,
 	"eks.Cluster.OutpostConfig":                             rewritten,
 	"eks.FargateProfile.Selectors":                          rewritten,
 	"lambda.EventSourceMapping.SelfManagedEventSource":      rewritten,

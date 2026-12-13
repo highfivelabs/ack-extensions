@@ -153,7 +153,7 @@ the exclusions are in `hack/ack-immutable/main.go`.
 | eks | Addon | `NamespaceConfig` |  | no spec field |
 | eks | Capability | `CapabilityName` | `name` | already marked upstream |
 | eks | Capability | `ClusterName` | `clusterName` | already marked upstream |
-| eks | Capability | `Configuration/ArgoCd/AwsIdc` | `configuration.argoCD.awsIDC` | marked |
+| eks | Capability | `Configuration/ArgoCd/AwsIdc` | `configuration.argoCD.awsIDC` | excluded: the controller writes it back into the spec from AWS's answer, which may add to it or reorder it, and the rule would refuse that |
 | eks | Capability | `Configuration/ArgoCd/EndpointPrefix` | `configuration.argoCD.endpointPrefix` | marked |
 | eks | Capability | `Configuration/ArgoCd/Namespace` | `configuration.argoCD.namespace` | marked |
 | eks | Capability | `Type` | `type` | already marked upstream |

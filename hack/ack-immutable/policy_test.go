@@ -46,7 +46,8 @@ var lists = map[string]bool{
 // controller's own write.
 var rebuilt = []string{
 	"ec2.FlowLog.destinationOptions", "ec2.Instance.cpuOptions", "ec2.Instance.launchTemplate",
-	"ec2.Instance.networkInterfaces", "eks.Cluster.outpostConfig", "eks.FargateProfile.selectors",
+	"ec2.Instance.networkInterfaces", "eks.Capability.configuration.argoCD.awsIDC",
+	"eks.Cluster.outpostConfig", "eks.FargateProfile.selectors",
 	"lambda.EventSourceMapping.selfManagedEventSource",
 }
 
@@ -292,7 +293,7 @@ func TestCreateOnlyPolicies(t *testing.T) {
 	}
 
 	for _, r := range rebuilt {
-		p := strings.Split(r, ".")
+		p := strings.SplitN(r, ".", 3)
 		if want[kindID{p[0], p[1]}][p[2]] {
 			t.Errorf("%s is guarded, and the controller rewrites it", r)
 		}

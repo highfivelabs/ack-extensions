@@ -57,16 +57,11 @@ index 1f68bea1baa7..e4eed5137100 100644
                  description: |-
                    An array of EKS Pod Identity associations to be created. Each association
 diff --git a/config/crd/bases/eks.services.k8s.aws_capabilities.yaml b/config/crd/bases/eks.services.k8s.aws_capabilities.yaml
-index 2a0ac8a50466..542cb6dfef28 100644
+index 2a0ac8a50466..fb5fd5ac728a 100644
 --- a/config/crd/bases/eks.services.k8s.aws_capabilities.yaml
 +++ b/config/crd/bases/eks.services.k8s.aws_capabilities.yaml
-@@ -104,10 +104,19 @@ spec:
-                           idcRegion:
-                             type: string
+@@ -106,8 +106,14 @@ spec:
                          type: object
-+                        x-kubernetes-validations:
-+                        - message: Value is immutable once set
-+                          rule: self == oldSelf
                        endpointPrefix:
                          type: string
 +                        x-kubernetes-validations:
@@ -222,7 +217,7 @@ index 0d813ed054df..655f81333da7 100644
                  additionalProperties:
                    type: string
 diff --git a/generator.yaml b/generator.yaml
-index 74fc57de5af1..8674468289d7 100644
+index 74fc57de5af1..0950bbe10d34 100644
 --- a/generator.yaml
 +++ b/generator.yaml
 @@ -27,7 +27,10 @@ resources:
@@ -330,15 +325,13 @@ index 74fc57de5af1..8674468289d7 100644
          go_tag: json:"type,omitempty"
      hooks:
        delta_pre_compare:
-@@ -673,6 +699,12 @@ resources:
+@@ -673,6 +699,10 @@ resources:
            input_fields:
              CapabilityName: Name
      fields:
 +      Configuration.ArgoCD.Namespace:
 +        is_immutable: true
 +      Configuration.ArgoCD.EndpointPrefix:
-+        is_immutable: true
-+      Configuration.ArgoCD.AWSIDC:
 +        is_immutable: true
        Configuration.ArgoCD.RbacRoleMappings.Identities.Type:
          go_tag: json:"type,omitempty"
@@ -402,16 +395,11 @@ index 1f68bea1baa7..e4eed5137100 100644
                  description: |-
                    An array of EKS Pod Identity associations to be created. Each association
 diff --git a/helm/crds/eks.services.k8s.aws_capabilities.yaml b/helm/crds/eks.services.k8s.aws_capabilities.yaml
-index 2a0ac8a50466..542cb6dfef28 100644
+index 2a0ac8a50466..fb5fd5ac728a 100644
 --- a/helm/crds/eks.services.k8s.aws_capabilities.yaml
 +++ b/helm/crds/eks.services.k8s.aws_capabilities.yaml
-@@ -104,10 +104,19 @@ spec:
-                           idcRegion:
-                             type: string
+@@ -106,8 +106,14 @@ spec:
                          type: object
-+                        x-kubernetes-validations:
-+                        - message: Value is immutable once set
-+                          rule: self == oldSelf
                        endpointPrefix:
                          type: string
 +                        x-kubernetes-validations:
