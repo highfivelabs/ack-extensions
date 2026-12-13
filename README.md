@@ -530,6 +530,12 @@ remove the policies; this does:
 kubectl delete validatingadmissionpolicy,validatingadmissionpolicybinding -l aws.hfl.dev/policy=create-only
 ```
 
+An object edited before the policies were installed may hold a value AWS
+never applied, and putting it back is a change the policy refuses. To repair
+it, delete that kind's binding, set the field to what AWS holds, and apply the
+install again. Deleting the object instead deletes the AWS resource too,
+unless it is annotated `services.k8s.aws/deletion-policy: retain`.
+
 ### Per environment: `ACKContext` (the default for account-level kinds)
 
 An environment is a namespace. An `ACKContext` named `ack` in it lists
