@@ -30,7 +30,7 @@ mv types.tmp cloudcontrol/types.yaml
 task cloudcontrol:generate >/dev/null
 hack/moto.sh >/dev/null
 # envtest's assets, installed by the repository's own pinned setup-envtest.
-task go:install-tool NAME=setup-envtest PKG="$(sed -n 's/^  SETUP_ENVTEST: //p' Taskfile.yml)" >/dev/null
+GOBIN="${copy}/bin" GOTOOLCHAIN=local go install "$(sed -n 's/^  SETUP_ENVTEST: //p' Taskfile.yml)"
 KUBEBUILDER_ASSETS="$(bin/setup-envtest use -p path "$(sed -n 's/^  ENVTEST_K8S_VERSION: //p' Taskfile.yml)")"
 export KUBEBUILDER_ASSETS
 MATRIX_OUT="${ROOT}/.cache/out/matrix-cloudcontrol.md" GOTOOLCHAIN=local \
