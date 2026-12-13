@@ -61,6 +61,15 @@ these CRDs) in its place. Then:
   ... KINDS=...`, listing every kind the environment uses). A role made with
   `KINDS` empty leaves these five out.
 
+**Turning the switch off.** Removing these CRDs (`kubectl delete -k`, or a
+pruning tool moved back to `config/default`) deletes every object of these
+kinds, and a running manager then deletes their resources in AWS. First:
+
+1. Annotate every object of these kinds
+   `services.k8s.aws/deletion-policy=retain`, and check it is there.
+2. Delete the objects, and adopt the resources with ACK if wanted.
+3. Then remove the CRDs.
+
 | Cloud Control kind (`ec2.cloudcontrol.aws.hfl.dev`) | Takes over (`ec2.services.k8s.aws`) | References |
 | --- | --- | --- |
 | `VPC` | `VPC` | |
