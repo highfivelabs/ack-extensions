@@ -57,10 +57,17 @@ func (g *gen) createOnlyRules(spec *apiextv1.JSONSchemaProps) error {
 				Message: fmt.Sprintf("%s is create-only (CloudFormation createOnlyProperties): it cannot change after the resource is made", name),
 			})
 			parent.Properties[leaf] = node
-			parent.XValidations = append(parent.XValidations, apiextv1.ValidationRule{
+			rule := apiextv1.ValidationRule{
 				Rule:    fmt.Sprintf("has(self.%s) == has(oldSelf.%s)", leaf, leaf),
 				Message: fmt.Sprintf("%s is create-only (CloudFormation createOnlyProperties): it cannot be added or removed after the resource is made", name),
-			})
+			}
+			if g.addCreateOnly {
+				rule = apiextv1.ValidationRule{
+					Rule:    fmt.Sprintf("!has(oldSelf.%s) || has(self.%s)", leaf, leaf),
+					Message: fmt.Sprintf("%s is create-only (CloudFormation createOnlyProperties): it cannot be removed after the resource is made", name),
+				}
+			}
+			parent.XValidations = append(parent.XValidations, rule)
 			why = "ok"
 		})
 		switch why {

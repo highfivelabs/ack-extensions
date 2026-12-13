@@ -6,6 +6,11 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 
 | Type | Kind | Spec fields | Status fields | CEL rules | Secret refs | Lossy nodes | Patterns dropped |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `AWS::EC2::VPC` | `VPC.ec2.cloudcontrol.aws.hfl.dev` | 8 | 5 | 11 | 0 | 0 | 0 |
+| `AWS::EC2::Subnet` | `Subnet.ec2.cloudcontrol.aws.hfl.dev` | 17 | 4 | 27 | 0 | 0 | 0 |
+| `AWS::EC2::SecurityGroup` | `SecurityGroup.ec2.cloudcontrol.aws.hfl.dev` | 6 | 2 | 9 | 0 | 0 | 0 |
+| `AWS::EC2::RouteTable` | `RouteTable.ec2.cloudcontrol.aws.hfl.dev` | 2 | 1 | 6 | 0 | 0 | 0 |
+| `AWS::EC2::NatGateway` | `NatGateway.ec2.cloudcontrol.aws.hfl.dev` | 12 | 5 | 21 | 0 | 0 | 0 |
 | `AWS::IAM::SAMLProvider` | `SAMLProvider.iam.cloudcontrol.aws.hfl.dev` | 7 | 2 | 6 | 1 | 0 | 4 |
 | `AWS::EC2::TransitGatewayRouteTable` | `TransitGatewayRouteTable.ec2.cloudcontrol.aws.hfl.dev` | 2 | 1 | 6 | 0 | 0 | 0 |
 | `AWS::GuardDuty::Detector` | `Detector.guardduty.cloudcontrol.aws.hfl.dev` | 5 | 1 | 0 | 0 | 0 | 0 |
@@ -1372,6 +1377,71 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::NetworkManager::TransitGatewayRegistration` | `TransitGatewayRegistration.networkmanager.cloudcontrol.aws.hfl.dev` | 2 | 0 | 12 | 0 | 0 | 0 |
 | `AWS::NetworkManager::TransitGatewayRouteTableAttachment` | `TransitGatewayRouteTableAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 5 | 15 | 4 | 0 | 0 | 0 |
 | `AWS::NetworkManager::VpcAttachment` | `VpcAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 8 | 16 | 12 | 0 | 0 | 2 |
+
+## `AWS::EC2::VPC`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `ipv4IpamPoolRef`
+- Write-only kept as plain fields: `/properties/Ipv4IpamPoolId`, `/properties/Ipv4NetmaskLength`, `/properties/VpcEncryptionControl/InternetGatewayExclusion`, `/properties/VpcEncryptionControl/EgressOnlyInternetGatewayExclusion`, `/properties/VpcEncryptionControl/NatGatewayExclusion`, `/properties/VpcEncryptionControl/VirtualPrivateGatewayExclusion`, `/properties/VpcEncryptionControl/VpcPeeringExclusion`, `/properties/VpcEncryptionControl/LambdaExclusion`, `/properties/VpcEncryptionControl/VpcLatticeExclusion`, `/properties/VpcEncryptionControl/ElasticFileSystemExclusion`
+- Of those, write-only strings that could be opted in if they are secrets: `/properties/Ipv4IpamPoolId`, `/properties/VpcEncryptionControl/EgressOnlyInternetGatewayExclusion`, `/properties/VpcEncryptionControl/ElasticFileSystemExclusion`, `/properties/VpcEncryptionControl/InternetGatewayExclusion`, `/properties/VpcEncryptionControl/LambdaExclusion`, `/properties/VpcEncryptionControl/NatGatewayExclusion`, `/properties/VpcEncryptionControl/VirtualPrivateGatewayExclusion`, `/properties/VpcEncryptionControl/VpcLatticeExclusion`, `/properties/VpcEncryptionControl/VpcPeeringExclusion`
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): `/properties/VpcEncryptionControl/ResourceExclusions`, `/properties/VpcEncryptionControl/State`, `/properties/VpcEncryptionControl/StateMessage`, `/properties/VpcEncryptionControl/VpcEncryptionControlId`, `/properties/VpcEncryptionControl/VpcId`
+- IAM actions (17): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:CreateTags`, `ec2:CreateVpc`, `ec2:CreateVpcEncryptionControl`, `ec2:DeleteTags`, `ec2:DeleteVpc`, `ec2:DescribeNetworkAcls`, `ec2:DescribeSecurityGroups`, `ec2:DescribeVpcAttribute`, `ec2:DescribeVpcEncryptionControls`, `ec2:DescribeVpcs`, `ec2:ModifyVpcAttribute`, `ec2:ModifyVpcTenancy`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::EC2::Subnet`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `ipv4IpamPoolRef`, `vpcRef`
+- Write-only kept as plain fields: `/properties/EnableLniAtDeviceIndex`, `/properties/Ipv4IpamPoolId`, `/properties/Ipv4NetmaskLength`, `/properties/Ipv6IpamPoolId`, `/properties/Ipv6NetmaskLength`
+- Of those, write-only strings that could be opted in if they are secrets: `/properties/Ipv4IpamPoolId`, `/properties/Ipv6IpamPoolId`
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (14): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:AssociateSubnetCidrBlock`, `ec2:CreateSubnet`, `ec2:CreateTags`, `ec2:DeleteSubnet`, `ec2:DeleteTags`, `ec2:DescribeNetworkAcls`, `ec2:DescribeSubnets`, `ec2:DisassociateSubnetCidrBlock`, `ec2:ModifySubnetAttribute`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::EC2::SecurityGroup`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `vpcRef`
+- Write-only kept as plain fields: `/properties/SecurityGroupIngress/*/SourceSecurityGroupName`
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (17): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:AuthorizeSecurityGroupEgress`, `ec2:AuthorizeSecurityGroupIngress`, `ec2:CreateSecurityGroup`, `ec2:CreateTags`, `ec2:DeleteSecurityGroup`, `ec2:DeleteTags`, `ec2:DescribeInstances`, `ec2:DescribeSecurityGroups`, `ec2:RevokeSecurityGroupEgress`, `ec2:RevokeSecurityGroupIngress`, `ec2:UpdateSecurityGroupRuleDescriptionsEgress`, `ec2:UpdateSecurityGroupRuleDescriptionsIngress`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::EC2::RouteTable`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `vpcRef`
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (10): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:CreateRouteTable`, `ec2:CreateTags`, `ec2:DeleteRouteTable`, `ec2:DeleteTags`, `ec2:DescribeRouteTables`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::EC2::NatGateway`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `allocationRef`, `subnetRef`, `vpcRef`
+- Write-only kept as plain fields: `/properties/MaxDrainDurationSeconds`
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (14): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:AssignPrivateNatGatewayAddress`, `ec2:AssociateNatGatewayAddress`, `ec2:CreateNatGateway`, `ec2:CreateTags`, `ec2:DeleteNatGateway`, `ec2:DeleteTags`, `ec2:DescribeNatGateways`, `ec2:DisassociateNatGatewayAddress`, `ec2:UnassignPrivateNatGatewayAddress`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
 
 ## `AWS::IAM::SAMLProvider`
 

@@ -212,7 +212,7 @@ func jsonRound(v any) any {
 // Secret each, returned to be made first.
 func exampleSpec(t *testing.T, root string, ty *registry.Type, name string) (map[string]any, []client.Object) {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join(root, "cloudcontrol", "config", "crds", ty.Group+"_"+ty.Plural+".yaml"))
+	b, err := os.ReadFile(filepath.Join(root, "cloudcontrol", "config", ty.CRDFile()))
 	if err != nil {
 		t.Fatal(err)
 	}

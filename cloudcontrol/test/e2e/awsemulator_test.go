@@ -463,7 +463,7 @@ func updatable(t *testing.T, root string, ty *registry.Type, spec map[string]any
 
 func crdSpecSchema(t *testing.T, root string, ty *registry.Type) apiextv1.JSONSchemaProps {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join(root, "cloudcontrol", "config", "crds", ty.Group+"_"+ty.Plural+".yaml"))
+	b, err := os.ReadFile(filepath.Join(root, "cloudcontrol", "config", ty.CRDFile()))
 	if err != nil {
 		t.Fatal(err)
 	}

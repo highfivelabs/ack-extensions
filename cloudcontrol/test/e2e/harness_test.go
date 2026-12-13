@@ -267,6 +267,16 @@ func startFake(t *testing.T, root string) (*fake.Server, string, aws.Config) {
 	for _, ty := range registry.Types {
 		var b fake.Backend
 		switch ty.TypeName {
+		case "AWS::EC2::VPC":
+			b = fake.NewVPC(motoCfg)
+		case "AWS::EC2::Subnet":
+			b = fake.NewSubnet(motoCfg)
+		case "AWS::EC2::SecurityGroup":
+			b = fake.NewSecurityGroup(motoCfg)
+		case "AWS::EC2::RouteTable":
+			b = fake.NewRouteTable(motoCfg)
+		case "AWS::EC2::NatGateway":
+			b = fake.NewNatGateway(motoCfg)
 		case "AWS::IAM::SAMLProvider":
 			b = fake.NewSAMLProvider(motoCfg)
 		case "AWS::EC2::TransitGatewayRouteTable":
@@ -439,27 +449,30 @@ func startWithOptions(t *testing.T, o startOptions) *env {
 		}
 		kinds = append(kinds, ty)
 	}
-	crdDir := filepath.Join(root, "cloudcontrol", "config", "crds")
+	cfgDir := filepath.Join(root, "cloudcontrol", "config")
+	crdDir := filepath.Join(cfgDir, "crds")
 	files, _ := filepath.Glob(filepath.Join(crdDir, "*_*.yaml"))
+	replacing, _ := filepath.Glob(filepath.Join(cfgDir, "crds-replacing-ack", "*_*.yaml"))
+	files = append(files, replacing...)
 	if len(kinds) > 0 {
 		// Only the CRDs of the test's kinds and of the Cloud Control kinds
 		// their references name: installing all 1,351 is most of a test's
 		// start-up.
 		files = nil
 		seen := map[string]bool{}
-		add := func(group, plural string) {
-			f := filepath.Join(crdDir, group+"_"+plural+".yaml")
+		add := func(ty *registry.Type) {
+			f := filepath.Join(cfgDir, ty.CRDFile())
 			if !seen[f] {
 				seen[f] = true
 				files = append(files, f)
 			}
 		}
 		for _, ty := range kinds {
-			add(ty.Group, ty.Plural)
+			add(ty)
 			for _, r := range ty.References {
 				for _, ref := range registry.Types {
 					if ref.Group == r.Group && ref.Kind == r.Kind {
-						add(ref.Group, ref.Plural)
+						add(ref)
 					}
 				}
 			}

@@ -1,0 +1,9 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# The install switch for the Cloud Control kinds that take over ACK's ec2
+# kinds (docs/cloudcontrol-replacements.md): everything config/default
+# installs, plus their CRDs. An environment serves them when its
+# CloudControlContext names them (or names no kinds).
+resources:
+  - ../default
+  - ../../cloudcontrol/config/crds-replacing-ack
