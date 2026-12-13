@@ -129,7 +129,7 @@ func TestUpjetExamples(t *testing.T) {
 			name := x.Group + "_" + x.Plural
 			v := validators[name]
 			if v == nil {
-				v = crdValidator(t, filepath.Join(root, "config", "crds", name+".yaml"))
+				v = crdValidator(t, filepath.Join(root, "config", registry.ByTypeName(x.TypeName).CRDFile()))
 				validators[name] = v
 			}
 			obj := map[string]any{
