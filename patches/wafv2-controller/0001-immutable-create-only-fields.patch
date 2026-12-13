@@ -1,0 +1,115 @@
+diff --git a/config/crd/bases/wafv2.services.k8s.aws_ipsets.yaml b/config/crd/bases/wafv2.services.k8s.aws_ipsets.yaml
+index 74c94756663e..b1cd3cc563cc 100644
+--- a/config/crd/bases/wafv2.services.k8s.aws_ipsets.yaml
++++ b/config/crd/bases/wafv2.services.k8s.aws_ipsets.yaml
+@@ -120,6 +120,9 @@ spec:
+ 
+                      * API and SDKs - For all calls, use the Region endpoint us-east-1.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               tags:
+                 description: An array of key:value pairs to associate with the resource.
+                 items:
+diff --git a/config/crd/bases/wafv2.services.k8s.aws_rulegroups.yaml b/config/crd/bases/wafv2.services.k8s.aws_rulegroups.yaml
+index 22d8ad855763..3ffc7eec9f22 100644
+--- a/config/crd/bases/wafv2.services.k8s.aws_rulegroups.yaml
++++ b/config/crd/bases/wafv2.services.k8s.aws_rulegroups.yaml
+@@ -3733,6 +3733,9 @@ spec:
+ 
+                      * API and SDKs - For all calls, use the Region endpoint us-east-1.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               tags:
+                 description: An array of key:value pairs to associate with the resource.
+                 items:
+diff --git a/config/crd/bases/wafv2.services.k8s.aws_webacls.yaml b/config/crd/bases/wafv2.services.k8s.aws_webacls.yaml
+index a0e93e3b435a..ca4c02ea88e3 100644
+--- a/config/crd/bases/wafv2.services.k8s.aws_webacls.yaml
++++ b/config/crd/bases/wafv2.services.k8s.aws_webacls.yaml
+@@ -4255,6 +4255,9 @@ spec:
+ 
+                      * API and SDKs - For all calls, use the Region endpoint us-east-1.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               tags:
+                 description: An array of key:value pairs to associate with the resource.
+                 items:
+diff --git a/generator.yaml b/generator.yaml
+index e700ab070cae..88cf44d14dd7 100644
+--- a/generator.yaml
++++ b/generator.yaml
+@@ -40,6 +40,8 @@ resources:
+         404:
+           code: WAFNonexistentItemException
+     fields:
++      Scope:
++        is_immutable: true
+       Name:
+         is_primary_key: true
+         is_immutable: true
+@@ -57,6 +59,8 @@ resources:
+         404:
+           code: WAFNonexistentItemException
+     fields:
++      Scope:
++        is_immutable: true
+       Name:
+         is_primary_key: true
+         is_immutable: true
+@@ -101,6 +105,8 @@ resources:
+         404:
+           code: WAFNonexistentItemException
+     fields:
++      Scope:
++        is_immutable: true
+       Capacity:
+         is_read_only: true
+         from:
+diff --git a/helm/crds/wafv2.services.k8s.aws_ipsets.yaml b/helm/crds/wafv2.services.k8s.aws_ipsets.yaml
+index 74c94756663e..b1cd3cc563cc 100644
+--- a/helm/crds/wafv2.services.k8s.aws_ipsets.yaml
++++ b/helm/crds/wafv2.services.k8s.aws_ipsets.yaml
+@@ -120,6 +120,9 @@ spec:
+ 
+                      * API and SDKs - For all calls, use the Region endpoint us-east-1.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               tags:
+                 description: An array of key:value pairs to associate with the resource.
+                 items:
+diff --git a/helm/crds/wafv2.services.k8s.aws_rulegroups.yaml b/helm/crds/wafv2.services.k8s.aws_rulegroups.yaml
+index 470649cec0b3..f8ceba65daac 100644
+--- a/helm/crds/wafv2.services.k8s.aws_rulegroups.yaml
++++ b/helm/crds/wafv2.services.k8s.aws_rulegroups.yaml
+@@ -3733,6 +3733,9 @@ spec:
+ 
+                      * API and SDKs - For all calls, use the Region endpoint us-east-1.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               tags:
+                 description: An array of key:value pairs to associate with the resource.
+                 items:
+diff --git a/helm/crds/wafv2.services.k8s.aws_webacls.yaml b/helm/crds/wafv2.services.k8s.aws_webacls.yaml
+index 4da4cefde10b..c1f7f316295e 100644
+--- a/helm/crds/wafv2.services.k8s.aws_webacls.yaml
++++ b/helm/crds/wafv2.services.k8s.aws_webacls.yaml
+@@ -4255,6 +4255,9 @@ spec:
+ 
+                      * API and SDKs - For all calls, use the Region endpoint us-east-1.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               tags:
+                 description: An array of key:value pairs to associate with the resource.
+                 items:

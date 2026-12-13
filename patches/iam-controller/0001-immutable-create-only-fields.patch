@@ -1,0 +1,215 @@
+diff --git a/config/crd/bases/iam.services.k8s.aws_groups.yaml b/config/crd/bases/iam.services.k8s.aws_groups.yaml
+index 9b152eec1e3e..19333f6bb159 100644
+--- a/config/crd/bases/iam.services.k8s.aws_groups.yaml
++++ b/config/crd/bases/iam.services.k8s.aws_groups.yaml
+@@ -71,6 +71,9 @@ spec:
+ 
+                   Regex Pattern: `^[\w+=,.@-]+$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               path:
+                 description: |-
+                   The path to the group. For more information about paths, see IAM identifiers
+diff --git a/config/crd/bases/iam.services.k8s.aws_instanceprofiles.yaml b/config/crd/bases/iam.services.k8s.aws_instanceprofiles.yaml
+index 597dcc2f826d..2fed798c0f67 100644
+--- a/config/crd/bases/iam.services.k8s.aws_instanceprofiles.yaml
++++ b/config/crd/bases/iam.services.k8s.aws_instanceprofiles.yaml
+@@ -69,6 +69,9 @@ spec:
+ 
+                   Regex Pattern: `^[\w+=,.@-]+$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               path:
+                 description: |-
+                   The path to the instance profile. For more information about paths, see IAM
+diff --git a/config/crd/bases/iam.services.k8s.aws_policies.yaml b/config/crd/bases/iam.services.k8s.aws_policies.yaml
+index 9e323338bb93..9d7e6e8c0ed2 100644
+--- a/config/crd/bases/iam.services.k8s.aws_policies.yaml
++++ b/config/crd/bases/iam.services.k8s.aws_policies.yaml
+@@ -66,6 +66,9 @@ spec:
+                   The policy description is immutable. After a value is assigned, it cannot
+                   be changed.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               name:
+                 description: |-
+                   The friendly name of the policy.
+@@ -100,6 +103,9 @@ spec:
+ 
+                   Regex Pattern: `^((/[A-Za-z0-9\.,\+@=_-]+)*)/$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               policyDocument:
+                 description: |-
+                   The JSON policy document that you want to use as the content for the new
+diff --git a/config/crd/bases/iam.services.k8s.aws_roles.yaml b/config/crd/bases/iam.services.k8s.aws_roles.yaml
+index 3702c14c851f..8ed6732747eb 100644
+--- a/config/crd/bases/iam.services.k8s.aws_roles.yaml
++++ b/config/crd/bases/iam.services.k8s.aws_roles.yaml
+@@ -139,6 +139,9 @@ spec:
+ 
+                   Regex Pattern: `^(\u002F)|(\u002F[\u0021-\u007E]+\u002F)$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               permissionsBoundary:
+                 description: |-
+                   The ARN of the managed policy that is used to set the permissions boundary
+diff --git a/config/crd/bases/iam.services.k8s.aws_users.yaml b/config/crd/bases/iam.services.k8s.aws_users.yaml
+index 4469c7da656a..e2ebab8509f9 100644
+--- a/config/crd/bases/iam.services.k8s.aws_users.yaml
++++ b/config/crd/bases/iam.services.k8s.aws_users.yaml
+@@ -71,6 +71,9 @@ spec:
+ 
+                   Regex Pattern: `^[\w+=,.@-]+$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               path:
+                 description: |-
+                   The path for the user name. For more information about paths, see IAM identifiers
+diff --git a/generator.yaml b/generator.yaml
+index 6a02b2a33642..85ddfacc02a8 100644
+--- a/generator.yaml
++++ b/generator.yaml
+@@ -57,6 +57,8 @@ resources:
+           input_fields:
+             GroupName: Name
+     fields:
++      Name:
++        is_immutable: true
+       Path:
+         late_initialize: {}
+       # In order to support attaching zero or more policies to a role, we use
+@@ -96,6 +98,8 @@ resources:
+       terminal_codes:
+         - InvalidInput
+     fields:
++      Name:
++        is_immutable: true
+       Path:
+         late_initialize: {}
+         is_immutable: true
+@@ -171,6 +175,7 @@ resources:
+       # late_initialize is no longer needed.
+       #
+       Description:
++        is_immutable: true
+         # You might be wondering why description is late-initialized, since
+         # there isn't a default server-side value for description.
+         #
+@@ -192,6 +197,7 @@ resources:
+         - ignore: true
+           method: Create
+       Path:
++        is_immutable: true
+         late_initialize: {}
+       PolicyDocument:
+         is_iam_policy: true
+@@ -255,6 +261,7 @@ resources:
+         # See above in Policy resource about why this is here.
+         # late_initialize: {}
+       Path:
++        is_immutable: true
+         late_initialize: {}
+       # In order to support attaching zero or more policies to a role, we use
+       # custom update code path code that uses the Attach/DetachRolePolicy API
+@@ -344,6 +351,8 @@ resources:
+           input_fields:
+             UserName: Name
+     fields:
++      Name:
++        is_immutable: true
+       Path:
+         late_initialize: {}
+       PermissionsBoundary:
+diff --git a/helm/crds/iam.services.k8s.aws_groups.yaml b/helm/crds/iam.services.k8s.aws_groups.yaml
+index e89846443e83..4f8e1714dc04 100644
+--- a/helm/crds/iam.services.k8s.aws_groups.yaml
++++ b/helm/crds/iam.services.k8s.aws_groups.yaml
+@@ -71,6 +71,9 @@ spec:
+ 
+                   Regex Pattern: `^[\w+=,.@-]+$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               path:
+                 description: |-
+                   The path to the group. For more information about paths, see IAM identifiers
+diff --git a/helm/crds/iam.services.k8s.aws_instanceprofiles.yaml b/helm/crds/iam.services.k8s.aws_instanceprofiles.yaml
+index 6f8e0920cf6c..75a986ad0926 100644
+--- a/helm/crds/iam.services.k8s.aws_instanceprofiles.yaml
++++ b/helm/crds/iam.services.k8s.aws_instanceprofiles.yaml
+@@ -69,6 +69,9 @@ spec:
+ 
+                   Regex Pattern: `^[\w+=,.@-]+$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               path:
+                 description: |-
+                   The path to the instance profile. For more information about paths, see IAM
+diff --git a/helm/crds/iam.services.k8s.aws_policies.yaml b/helm/crds/iam.services.k8s.aws_policies.yaml
+index 9e323338bb93..9d7e6e8c0ed2 100644
+--- a/helm/crds/iam.services.k8s.aws_policies.yaml
++++ b/helm/crds/iam.services.k8s.aws_policies.yaml
+@@ -66,6 +66,9 @@ spec:
+                   The policy description is immutable. After a value is assigned, it cannot
+                   be changed.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               name:
+                 description: |-
+                   The friendly name of the policy.
+@@ -100,6 +103,9 @@ spec:
+ 
+                   Regex Pattern: `^((/[A-Za-z0-9\.,\+@=_-]+)*)/$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               policyDocument:
+                 description: |-
+                   The JSON policy document that you want to use as the content for the new
+diff --git a/helm/crds/iam.services.k8s.aws_roles.yaml b/helm/crds/iam.services.k8s.aws_roles.yaml
+index 3702c14c851f..8ed6732747eb 100644
+--- a/helm/crds/iam.services.k8s.aws_roles.yaml
++++ b/helm/crds/iam.services.k8s.aws_roles.yaml
+@@ -139,6 +139,9 @@ spec:
+ 
+                   Regex Pattern: `^(\u002F)|(\u002F[\u0021-\u007E]+\u002F)$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               permissionsBoundary:
+                 description: |-
+                   The ARN of the managed policy that is used to set the permissions boundary
+diff --git a/helm/crds/iam.services.k8s.aws_users.yaml b/helm/crds/iam.services.k8s.aws_users.yaml
+index de70650040d1..2b30b7f7887a 100644
+--- a/helm/crds/iam.services.k8s.aws_users.yaml
++++ b/helm/crds/iam.services.k8s.aws_users.yaml
+@@ -71,6 +71,9 @@ spec:
+ 
+                   Regex Pattern: `^[\w+=,.@-]+$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               path:
+                 description: |-
+                   The path for the user name. For more information about paths, see IAM identifiers

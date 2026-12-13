@@ -1,0 +1,40 @@
+diff --git a/config/crd/bases/kms.services.k8s.aws_aliases.yaml b/config/crd/bases/kms.services.k8s.aws_aliases.yaml
+index e54c67d001ac..51d2acbdef46 100644
+--- a/config/crd/bases/kms.services.k8s.aws_aliases.yaml
++++ b/config/crd/bases/kms.services.k8s.aws_aliases.yaml
+@@ -54,6 +54,9 @@ spec:
+ 
+                   Regex Pattern: `^[a-zA-Z0-9:/_-]+$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               targetKeyID:
+                 description: |-
+                   Associates the alias with the specified customer managed key (https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk).
+diff --git a/generator.yaml b/generator.yaml
+index 9a34ddaacba1..1f397c7d1a44 100644
+--- a/generator.yaml
++++ b/generator.yaml
+@@ -2,6 +2,7 @@ resources:
+   Alias:
+     fields:
+       Name:
++        is_immutable: true
+         is_primary_key: true
+       TargetKeyId:
+         is_required: true
+diff --git a/helm/crds/kms.services.k8s.aws_aliases.yaml b/helm/crds/kms.services.k8s.aws_aliases.yaml
+index e54c67d001ac..51d2acbdef46 100644
+--- a/helm/crds/kms.services.k8s.aws_aliases.yaml
++++ b/helm/crds/kms.services.k8s.aws_aliases.yaml
+@@ -54,6 +54,9 @@ spec:
+ 
+                   Regex Pattern: `^[a-zA-Z0-9:/_-]+$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               targetKeyID:
+                 description: |-
+                   Associates the alias with the specified customer managed key (https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk).

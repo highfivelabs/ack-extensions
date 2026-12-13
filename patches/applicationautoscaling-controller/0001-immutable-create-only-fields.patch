@@ -1,0 +1,184 @@
+diff --git a/config/crd/bases/applicationautoscaling.services.k8s.aws_scalabletargets.yaml b/config/crd/bases/applicationautoscaling.services.k8s.aws_scalabletargets.yaml
+index 746c701863fb..51ebdc38013e 100644
+--- a/config/crd/bases/applicationautoscaling.services.k8s.aws_scalabletargets.yaml
++++ b/config/crd/bases/applicationautoscaling.services.k8s.aws_scalabletargets.yaml
+@@ -165,6 +165,9 @@ spec:
+ 
+                   Regex Pattern: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               roleARN:
+                 description: |-
+                   This parameter is required for services that do not support service-linked
+@@ -268,12 +271,18 @@ spec:
+                      * workspaces:workspacespool:DesiredUserSessions - The number of user sessions
+                      for the WorkSpaces in the pool.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               serviceNamespace:
+                 description: |-
+                   The namespace of the Amazon Web Services service that provides the resource.
+                   For a resource provided by your own application or service, use custom-resource
+                   instead.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               suspendedState:
+                 description: |-
+                   An embedded object that contains attributes and attribute values that are
+diff --git a/config/crd/bases/applicationautoscaling.services.k8s.aws_scalingpolicies.yaml b/config/crd/bases/applicationautoscaling.services.k8s.aws_scalingpolicies.yaml
+index 0854d873124e..bf01045cc5d3 100644
+--- a/config/crd/bases/applicationautoscaling.services.k8s.aws_scalingpolicies.yaml
++++ b/config/crd/bases/applicationautoscaling.services.k8s.aws_scalingpolicies.yaml
+@@ -57,6 +57,9 @@ spec:
+ 
+                   Regex Pattern: `^\p{Print}+$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               policyType:
+                 description: |-
+                   The scaling policy type. This parameter is required if you are creating a
+@@ -141,6 +144,9 @@ spec:
+ 
+                   Regex Pattern: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               resourceRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -232,12 +238,18 @@ spec:
+                      * workspaces:workspacespool:DesiredUserSessions - The number of user sessions
+                      for the WorkSpaces in the pool.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               serviceNamespace:
+                 description: |-
+                   The namespace of the Amazon Web Services service that provides the resource.
+                   For a resource provided by your own application or service, use custom-resource
+                   instead.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               stepScalingPolicyConfiguration:
+                 description: |-
+                   A step scaling policy.
+diff --git a/generator.yaml b/generator.yaml
+index ea7f6d1980a4..9a8a9dde166a 100644
+--- a/generator.yaml
++++ b/generator.yaml
+@@ -31,7 +31,12 @@ resources:
+       sdk_update_post_set_output:
+         code: rm.customSetLastModifiedTimeToCurrentTime(ko)
+     fields:
++      ServiceNamespace:
++        is_immutable: true
++      ScalableDimension:
++        is_immutable: true
+       ResourceID:
++        is_immutable: true
+         is_primary_key: true
+       CreationTime:
+         is_read_only: true
+@@ -65,7 +70,14 @@ resources:
+       post_populate_resource_from_annotation:
+         template_path: scaling_policy/post_populate_resource_from_annotation.go.tpl
+     fields:
++      ServiceNamespace:
++        is_immutable: true
++      ScalableDimension:
++        is_immutable: true
++      PolicyName:
++        is_immutable: true
+       ResourceID:
++        is_immutable: true
+         is_primary_key: true
+         references:
+           resource: ScalableTarget
+diff --git a/helm/crds/applicationautoscaling.services.k8s.aws_scalabletargets.yaml b/helm/crds/applicationautoscaling.services.k8s.aws_scalabletargets.yaml
+index 746c701863fb..51ebdc38013e 100644
+--- a/helm/crds/applicationautoscaling.services.k8s.aws_scalabletargets.yaml
++++ b/helm/crds/applicationautoscaling.services.k8s.aws_scalabletargets.yaml
+@@ -165,6 +165,9 @@ spec:
+ 
+                   Regex Pattern: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               roleARN:
+                 description: |-
+                   This parameter is required for services that do not support service-linked
+@@ -268,12 +271,18 @@ spec:
+                      * workspaces:workspacespool:DesiredUserSessions - The number of user sessions
+                      for the WorkSpaces in the pool.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               serviceNamespace:
+                 description: |-
+                   The namespace of the Amazon Web Services service that provides the resource.
+                   For a resource provided by your own application or service, use custom-resource
+                   instead.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               suspendedState:
+                 description: |-
+                   An embedded object that contains attributes and attribute values that are
+diff --git a/helm/crds/applicationautoscaling.services.k8s.aws_scalingpolicies.yaml b/helm/crds/applicationautoscaling.services.k8s.aws_scalingpolicies.yaml
+index 5e72d88b3c92..32822f5c42c4 100644
+--- a/helm/crds/applicationautoscaling.services.k8s.aws_scalingpolicies.yaml
++++ b/helm/crds/applicationautoscaling.services.k8s.aws_scalingpolicies.yaml
+@@ -57,6 +57,9 @@ spec:
+ 
+                   Regex Pattern: `^\p{Print}+$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               policyType:
+                 description: |-
+                   The scaling policy type. This parameter is required if you are creating a
+@@ -141,6 +144,9 @@ spec:
+ 
+                   Regex Pattern: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$`
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               resourceRef:
+                 description: "AWSResourceReferenceWrapper provides a wrapper around
+                   *AWSResourceReference\ntype to provide more user friendly syntax
+@@ -232,12 +238,18 @@ spec:
+                      * workspaces:workspacespool:DesiredUserSessions - The number of user sessions
+                      for the WorkSpaces in the pool.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               serviceNamespace:
+                 description: |-
+                   The namespace of the Amazon Web Services service that provides the resource.
+                   For a resource provided by your own application or service, use custom-resource
+                   instead.
+                 type: string
++                x-kubernetes-validations:
++                - message: Value is immutable once set
++                  rule: self == oldSelf
+               stepScalingPolicyConfiguration:
+                 description: |-
+                   A step scaling policy.

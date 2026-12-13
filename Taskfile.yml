@@ -101,6 +101,11 @@ tasks:
     cmds:
       - hack/upstream.sh --check
 
+  "ack:immutable":
+    desc: Regenerate patches/*-controller/ (create-only ACK fields marked is_immutable) and docs/immutable-create-only.md from CloudFormation's schemas.
+    cmds:
+      - hack/ack-immutable.sh {{.CLI_ARGS}}
+
   "upstream:yaml-render":
     desc: Rewrite UPSTREAM.md's patch table from upstream.yaml
     dir: hack/upstream-yaml
