@@ -1,8 +1,8 @@
 diff --git a/config/crd/bases/ecr.services.k8s.aws_repositories.yaml b/config/crd/bases/ecr.services.k8s.aws_repositories.yaml
-index 34a1388989b2..3298b0bf6f7a 100644
+index 34a1388989b2..6e0091a3d185 100644
 --- a/config/crd/bases/ecr.services.k8s.aws_repositories.yaml
 +++ b/config/crd/bases/ecr.services.k8s.aws_repositories.yaml
-@@ -59,8 +59,14 @@ spec:
+@@ -59,6 +59,9 @@ spec:
                  properties:
                    encryptionType:
                      type: string
@@ -11,23 +11,8 @@ index 34a1388989b2..3298b0bf6f7a 100644
 +                      rule: self == oldSelf
                    kmsKey:
                      type: string
-+                    x-kubernetes-validations:
-+                    - message: Value is immutable once set
-+                      rule: self == oldSelf
                    kmsKeyRef:
-                     description: Reference field for KMSKey
-                     properties:
-@@ -76,6 +82,9 @@ spec:
-                         type: object
-                     type: object
-                 type: object
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               imageScanningConfiguration:
-                 description: |-
-                   The imageScanningConfiguration parameter is being deprecated, in favor of
-@@ -124,6 +133,9 @@ spec:
+@@ -124,6 +127,9 @@ spec:
  
                    Regex Pattern: `^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$`
                  type: string
@@ -38,7 +23,7 @@ index 34a1388989b2..3298b0bf6f7a 100644
                  description: |-
                    The JSON repository policy text to apply to the repository. For more information,
 diff --git a/generator.yaml b/generator.yaml
-index 1215e4bf1411..78af98c039c9 100644
+index 1215e4bf1411..e149295dc43c 100644
 --- a/generator.yaml
 +++ b/generator.yaml
 @@ -11,6 +11,7 @@ resources:
@@ -49,15 +34,7 @@ index 1215e4bf1411..78af98c039c9 100644
          is_primary_key: true
          is_required: true
          from:
-@@ -39,6 +40,7 @@ resources:
-           name: IMAGE-TAG-MUTABILITY
-           index: 1
-       EncryptionConfiguration:
-+        is_immutable: true
-         late_initialize:
-           skip_incomplete_check: {}
-         set:
-@@ -47,9 +49,11 @@ resources:
+@@ -47,6 +48,7 @@ resources:
            - method: Update
              ignore: true
        EncryptionConfiguration.EncryptionType:
@@ -65,15 +42,11 @@ index 1215e4bf1411..78af98c039c9 100644
          late_initialize:
            skip_incomplete_check: {}
        EncryptionConfiguration.KMSKey:
-+        is_immutable: true
-         late_initialize:
-           skip_incomplete_check: {}
-         references:
 diff --git a/helm/crds/ecr.services.k8s.aws_repositories.yaml b/helm/crds/ecr.services.k8s.aws_repositories.yaml
-index 34a1388989b2..3298b0bf6f7a 100644
+index 34a1388989b2..6e0091a3d185 100644
 --- a/helm/crds/ecr.services.k8s.aws_repositories.yaml
 +++ b/helm/crds/ecr.services.k8s.aws_repositories.yaml
-@@ -59,8 +59,14 @@ spec:
+@@ -59,6 +59,9 @@ spec:
                  properties:
                    encryptionType:
                      type: string
@@ -82,23 +55,8 @@ index 34a1388989b2..3298b0bf6f7a 100644
 +                      rule: self == oldSelf
                    kmsKey:
                      type: string
-+                    x-kubernetes-validations:
-+                    - message: Value is immutable once set
-+                      rule: self == oldSelf
                    kmsKeyRef:
-                     description: Reference field for KMSKey
-                     properties:
-@@ -76,6 +82,9 @@ spec:
-                         type: object
-                     type: object
-                 type: object
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               imageScanningConfiguration:
-                 description: |-
-                   The imageScanningConfiguration parameter is being deprecated, in favor of
-@@ -124,6 +133,9 @@ spec:
+@@ -124,6 +127,9 @@ spec:
  
                    Regex Pattern: `^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$`
                  type: string

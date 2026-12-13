@@ -7,6 +7,13 @@ design and the reasons are in `docs/plan.md`.
 
 ### Changed
 
+- **A change AWS cannot apply to an ACK object is refused at admission**
+  (BND-507, `docs/plan.md` question 29): the install now carries a
+  `ValidatingAdmissionPolicy` per ACK kind for its create-only fields
+  (`config/admission/create-only.yaml`). Before, several were accepted and
+  reported synced while AWS kept the old value. A manifest or pipeline that
+  edits such a field now gets an error naming it. Delete a kind's binding to
+  turn its policy off.
 - **A rule beside an owner that syncs the whole set is refused**
   (open questions 3 and 7, answered 2026-11-15): a
   `SecurityGroupIngress`/`SecurityGroupEgress` whose `groupRef` names an

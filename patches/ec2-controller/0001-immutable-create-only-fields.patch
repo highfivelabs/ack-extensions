@@ -114,7 +114,7 @@ index 171b1ac4d227..67f3a62450af 100644
                  description: |-
                    The ID of an address pool that you own. Use this parameter to let Amazon
 diff --git a/config/crd/bases/ec2.services.k8s.aws_flowlogs.yaml b/config/crd/bases/ec2.services.k8s.aws_flowlogs.yaml
-index 2244c122529d..7a678f281d56 100644
+index 2244c122529d..6cdad913bbf2 100644
 --- a/config/crd/bases/ec2.services.k8s.aws_flowlogs.yaml
 +++ b/config/crd/bases/ec2.services.k8s.aws_flowlogs.yaml
 @@ -51,6 +51,9 @@ spec:
@@ -127,17 +127,7 @@ index 2244c122529d..7a678f281d56 100644
                deliverLogsPermissionRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
-@@ -78,6 +81,9 @@ spec:
-                   perHourPartition:
-                     type: boolean
-                 type: object
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               logDestination:
-                 description: |-
-                   The destination for the flow log data. The meaning of this parameter depends
-@@ -94,12 +100,18 @@ spec:
+@@ -94,12 +97,18 @@ spec:
                       * If the destination type is kinesis-data-firehose, specify the ARN of
                       a Kinesis Data Firehose delivery stream. For example: arn:aws:firehose:region:account_id:deliverystream:my_stream
                  type: string
@@ -156,7 +146,7 @@ index 2244c122529d..7a678f281d56 100644
                logFormat:
                  description: |-
                    The fields to include in the flow log record. List the fields in the order
-@@ -112,6 +124,9 @@ spec:
+@@ -112,6 +121,9 @@ spec:
  
                    Specify the fields using the ${field-id} format, separated by spaces.
                  type: string
@@ -166,7 +156,7 @@ index 2244c122529d..7a678f281d56 100644
                logGroupName:
                  description: |-
                    The name of a new or existing CloudWatch Logs log group where Amazon EC2
-@@ -119,6 +134,9 @@ spec:
+@@ -119,6 +131,9 @@ spec:
  
                    This parameter is valid only if the destination type is cloud-watch-logs.
                  type: string
@@ -176,7 +166,7 @@ index 2244c122529d..7a678f281d56 100644
                logGroupRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
-@@ -150,11 +168,20 @@ spec:
+@@ -150,11 +165,20 @@ spec:
                    Default: 600
                  format: int64
                  type: integer
@@ -197,7 +187,7 @@ index 2244c122529d..7a678f281d56 100644
                tags:
                  description: |-
                    The tags. The value parameter is required, but if you don't want the tag
-@@ -175,6 +202,9 @@ spec:
+@@ -175,6 +199,9 @@ spec:
                    traffic). This parameter is not supported for transit gateway resource types.
                    It is required for the other resource types.
                  type: string
@@ -208,20 +198,10 @@ index 2244c122529d..7a678f281d56 100644
              - resourceID
              - resourceType
 diff --git a/config/crd/bases/ec2.services.k8s.aws_instances.yaml b/config/crd/bases/ec2.services.k8s.aws_instances.yaml
-index 38a6d64b69da..70d30ea88d80 100644
+index 38a6d64b69da..e25fffda8a01 100644
 --- a/config/crd/bases/ec2.services.k8s.aws_instances.yaml
 +++ b/config/crd/bases/ec2.services.k8s.aws_instances.yaml
-@@ -124,6 +124,9 @@ spec:
-                     format: int64
-                     type: integer
-                 type: object
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               creditSpecification:
-                 description: |-
-                   The credit option for CPU usage of the burstable performance instance. Valid
-@@ -195,6 +198,9 @@ spec:
+@@ -195,6 +195,9 @@ spec:
                        type: string
                    type: object
                  type: array
@@ -231,7 +211,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                enclaveOptions:
                  description: |-
                    Indicates whether the instance is enabled for Amazon Web Services Nitro Enclaves.
-@@ -206,6 +212,9 @@ spec:
+@@ -206,6 +209,9 @@ spec:
                    enabled:
                      type: boolean
                  type: object
@@ -241,7 +221,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                hibernationOptions:
                  description: |-
                    Indicates whether an instance is enabled for hibernation. This parameter
-@@ -219,6 +228,9 @@ spec:
+@@ -219,6 +225,9 @@ spec:
                    configured:
                      type: boolean
                  type: object
@@ -251,7 +231,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                iamInstanceProfile:
                  description: The name or Amazon Resource Name (ARN) of an IAM instance
                    profile.
-@@ -233,6 +245,9 @@ spec:
+@@ -233,6 +242,9 @@ spec:
                    The ID of the AMI. An AMI ID is required to launch an instance and must be
                    specified here or in a launch template.
                  type: string
@@ -261,7 +241,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                instanceInitiatedShutdownBehavior:
                  description: |-
                    Indicates whether an instance stops or terminates when you initiate shutdown
-@@ -283,6 +298,9 @@ spec:
+@@ -283,6 +295,9 @@ spec:
                    request.
                  format: int64
                  type: integer
@@ -271,7 +251,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                ipv6Addresses:
                  description: |-
                    The IPv6 addresses from the range of the subnet to associate with the primary
-@@ -299,6 +317,9 @@ spec:
+@@ -299,6 +314,9 @@ spec:
                        type: string
                    type: object
                  type: array
@@ -281,7 +261,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                kernelID:
                  description: |-
                    The ID of the kernel.
-@@ -315,6 +336,9 @@ spec:
+@@ -315,6 +333,9 @@ spec:
                    If you do not specify a key pair, you can't connect to the instance unless
                    you choose an AMI that is configured to allow users another way to log in.
                  type: string
@@ -291,17 +271,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                launchTemplate:
                  description: |-
                    The launch template. Any additional parameters that you specify for the new
-@@ -341,6 +365,9 @@ spec:
-                   version:
-                     type: string
-                 type: object
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               licenseSpecifications:
-                 description: The license configurations.
-                 items:
-@@ -350,6 +377,9 @@ spec:
+@@ -350,6 +371,9 @@ spec:
                        type: string
                    type: object
                  type: array
@@ -311,17 +281,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                maintenanceOptions:
                  description: The maintenance and recovery options for the instance.
                  properties:
-@@ -481,6 +511,9 @@ spec:
-                       type: string
-                   type: object
-                 type: array
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               placement:
-                 description: The placement for the instance.
-                 properties:
-@@ -528,6 +561,9 @@ spec:
+@@ -528,6 +552,9 @@ spec:
                    You cannot specify this option and the network interfaces option in the same
                    request.
                  type: string
@@ -331,7 +291,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                ramDiskID:
                  description: |-
                    The ID of the RAM disk to select. Some kernels require additional drivers
-@@ -559,6 +595,9 @@ spec:
+@@ -559,6 +586,9 @@ spec:
                  items:
                    type: string
                  type: array
@@ -341,7 +301,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                sourceDestCheckEnabled:
                  type: boolean
                subnetID:
-@@ -568,6 +607,9 @@ spec:
+@@ -568,6 +598,9 @@ spec:
                    If you specify a network interface, you must specify any subnets as part
                    of the network interface instead of using this parameter.
                  type: string
@@ -648,7 +608,7 @@ index 3089e1cb256f..f5f269daf5d0 100644
                  description: |-
                    The IPv6 CIDR block from the IPv6 address pool. You must also specify Ipv6Pool
 diff --git a/generator.yaml b/generator.yaml
-index 624845ea01eb..341a4b1c5e5d 100644
+index 624845ea01eb..6d7030946d39 100644
 --- a/generator.yaml
 +++ b/generator.yaml
 @@ -371,6 +371,24 @@ operations:
@@ -676,17 +636,13 @@ index 624845ea01eb..341a4b1c5e5d 100644
        Tags:
          from:
            operation: CreateTags
-@@ -442,7 +460,30 @@ resources:
+@@ -442,7 +460,24 @@ resources:
          404:
            code: InvalidInstanceID.NotFound
      fields:
 +      PrivateIPAddress:
 +        is_immutable: true
-+      NetworkInterfaces:
-+        is_immutable: true
 +      LicenseSpecifications:
-+        is_immutable: true
-+      LaunchTemplate:
 +        is_immutable: true
 +      KeyName:
 +        is_immutable: true
@@ -700,14 +656,12 @@ index 624845ea01eb..341a4b1c5e5d 100644
 +        is_immutable: true
 +      ElasticInferenceAccelerators:
 +        is_immutable: true
-+      CPUOptions:
-+        is_immutable: true
        HibernationOptions:
 +        is_immutable: true
          late_initialize: {}
        InstanceID:
          print:
-@@ -452,6 +493,7 @@ resources:
+@@ -452,6 +487,7 @@ resources:
        MinCount:
          is_required: false
        SecurityGroups:
@@ -715,7 +669,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
          set:
            - from: GroupName
        SourceDestCheckEnabled:
-@@ -465,6 +507,7 @@ resources:
+@@ -465,6 +501,7 @@ resources:
            resource: LaunchTemplate
            path: Status.ID
        SubnetID:
@@ -723,7 +677,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
          references:
            resource: Subnet
            path: Status.SubnetID
-@@ -491,6 +534,10 @@ resources:
+@@ -491,6 +528,10 @@ resources:
        - InvalidParameterCombination
        - InvalidParameterValue
      fields:
@@ -734,7 +688,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
        AllocationId:
          is_primary_key: true
          print:
-@@ -524,7 +571,22 @@ resources:
+@@ -524,7 +565,20 @@ resources:
        - InvalidParameter
        - InvalidParameterValue
      fields:
@@ -750,14 +704,12 @@ index 624845ea01eb..341a4b1c5e5d 100644
 +        is_immutable: true
 +      LogDestination:
 +        is_immutable: true
-+      DestinationOptions:
-+        is_immutable: true
        ResourceID:
 +        is_immutable: true
          type: string
          is_required: true
        FlowLogID:
-@@ -532,11 +594,13 @@ resources:
+@@ -532,11 +586,13 @@ resources:
          is_read_only: true
          is_primary_key: true
        DeliverLogsPermissionARN:
@@ -771,7 +723,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
          references:
            resource: LogGroup
            service_name: cloudwatchlogs
-@@ -682,6 +746,8 @@ resources:
+@@ -682,6 +738,8 @@ resources:
              LatestVersionNumber: LatestVersion
              DefaultVersionNumber: DefaultVersion
      fields:
@@ -780,7 +732,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
        ID:
          is_primary_key: true
          print:
-@@ -705,15 +771,22 @@ resources:
+@@ -705,15 +763,22 @@ resources:
        - InvalidElasticIpID.Malformed
        - MissingParameter
      fields:
@@ -803,7 +755,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
          references:
            resource: VPC
            path: Status.VPCID
-@@ -860,6 +933,7 @@ resources:
+@@ -860,6 +925,7 @@ resources:
            operation: CreateTags
            path: Tags
        VpcId:
@@ -811,7 +763,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
          references:
            resource: VPC
            path: Status.VPCID
-@@ -898,6 +972,8 @@ resources:
+@@ -898,6 +964,8 @@ resources:
        custom_method_name: customUpdateRouteTable
    SecurityGroup:
      fields:
@@ -820,7 +772,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
        # Description cannot be modified after creation. Reject changes at
        # admission and skip it in the delta to avoid no-op updates.
        Description:
-@@ -932,6 +1008,7 @@ resources:
+@@ -932,6 +1000,7 @@ resources:
            operation: CreateTags
            path: Tags
        VpcId:
@@ -828,7 +780,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
          is_required: true
          references:
            resource: VPC
-@@ -1006,6 +1083,7 @@ resources:
+@@ -1006,6 +1075,7 @@ resources:
            operation: CreateTags
            path: Tags
        VpcId:
@@ -836,7 +788,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
          is_required: true
          references:
            resource: VPC
-@@ -1046,6 +1124,16 @@ resources:
+@@ -1046,6 +1116,16 @@ resources:
        custom_method_name: customUpdateNetworkAcl
    Subnet:
      fields:
@@ -853,7 +805,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
        # code-generator infers fields into
        # Status based on whether or not the fields
        # can be edited in the Create input shape.
-@@ -1095,6 +1183,7 @@ resources:
+@@ -1095,6 +1175,7 @@ resources:
            operation: CreateTags
            path: Tags
        VpcId:
@@ -861,7 +813,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
          references:
            resource: VPC
            path: Status.VPCID
-@@ -1161,10 +1250,12 @@ resources:
+@@ -1161,10 +1242,12 @@ resources:
            resource: Subnet
            path: Status.SubnetID
        VpcId:
@@ -874,7 +826,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
          references:
            resource: TransitGateway
            path: Status.TransitGatewayID
-@@ -1189,6 +1280,10 @@ resources:
+@@ -1189,6 +1272,10 @@ resources:
        terminal_codes:
          - InvalidParameterValue
      fields:
@@ -885,7 +837,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
        CIDRBlocks:
          custom_field:
            list_of: String
-@@ -1237,6 +1332,8 @@ resources:
+@@ -1237,6 +1324,8 @@ resources:
          template_path: hooks/vpc/sdk_file_end.go.tpl
    VpcEndpoint:
      fields:
@@ -894,7 +846,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
        PolicyDocument:
          late_initialize:
            skip_incomplete_check: {}
-@@ -1246,6 +1343,7 @@ resources:
+@@ -1246,6 +1335,7 @@ resources:
            operation: CreateTags
            path: Tags
        VpcId:
@@ -902,7 +854,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
          references:
            resource: VPC
            path: Status.VPCID
-@@ -1258,6 +1356,7 @@ resources:
+@@ -1258,6 +1348,7 @@ resources:
            resource: SecurityGroup
            path: Status.ID
        ServiceName:
@@ -910,7 +862,7 @@ index 624845ea01eb..341a4b1c5e5d 100644
          references:
            resource: VPCEndpointServiceConfiguration
            path: Status.ServiceName
-@@ -1363,11 +1462,17 @@ resources:
+@@ -1363,11 +1454,17 @@ resources:
          template_path: hooks/vpc_endpoint_service_configuration/sdk_read_many_post_build_request.go.tpl
    VpcPeeringConnection:
      fields:
@@ -1044,7 +996,7 @@ index 171b1ac4d227..67f3a62450af 100644
                  description: |-
                    The ID of an address pool that you own. Use this parameter to let Amazon
 diff --git a/helm/crds/ec2.services.k8s.aws_flowlogs.yaml b/helm/crds/ec2.services.k8s.aws_flowlogs.yaml
-index 2244c122529d..7a678f281d56 100644
+index 2244c122529d..6cdad913bbf2 100644
 --- a/helm/crds/ec2.services.k8s.aws_flowlogs.yaml
 +++ b/helm/crds/ec2.services.k8s.aws_flowlogs.yaml
 @@ -51,6 +51,9 @@ spec:
@@ -1057,17 +1009,7 @@ index 2244c122529d..7a678f281d56 100644
                deliverLogsPermissionRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
-@@ -78,6 +81,9 @@ spec:
-                   perHourPartition:
-                     type: boolean
-                 type: object
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               logDestination:
-                 description: |-
-                   The destination for the flow log data. The meaning of this parameter depends
-@@ -94,12 +100,18 @@ spec:
+@@ -94,12 +97,18 @@ spec:
                       * If the destination type is kinesis-data-firehose, specify the ARN of
                       a Kinesis Data Firehose delivery stream. For example: arn:aws:firehose:region:account_id:deliverystream:my_stream
                  type: string
@@ -1086,7 +1028,7 @@ index 2244c122529d..7a678f281d56 100644
                logFormat:
                  description: |-
                    The fields to include in the flow log record. List the fields in the order
-@@ -112,6 +124,9 @@ spec:
+@@ -112,6 +121,9 @@ spec:
  
                    Specify the fields using the ${field-id} format, separated by spaces.
                  type: string
@@ -1096,7 +1038,7 @@ index 2244c122529d..7a678f281d56 100644
                logGroupName:
                  description: |-
                    The name of a new or existing CloudWatch Logs log group where Amazon EC2
-@@ -119,6 +134,9 @@ spec:
+@@ -119,6 +131,9 @@ spec:
  
                    This parameter is valid only if the destination type is cloud-watch-logs.
                  type: string
@@ -1106,7 +1048,7 @@ index 2244c122529d..7a678f281d56 100644
                logGroupRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
-@@ -150,11 +168,20 @@ spec:
+@@ -150,11 +165,20 @@ spec:
                    Default: 600
                  format: int64
                  type: integer
@@ -1127,7 +1069,7 @@ index 2244c122529d..7a678f281d56 100644
                tags:
                  description: |-
                    The tags. The value parameter is required, but if you don't want the tag
-@@ -175,6 +202,9 @@ spec:
+@@ -175,6 +199,9 @@ spec:
                    traffic). This parameter is not supported for transit gateway resource types.
                    It is required for the other resource types.
                  type: string
@@ -1138,20 +1080,10 @@ index 2244c122529d..7a678f281d56 100644
              - resourceID
              - resourceType
 diff --git a/helm/crds/ec2.services.k8s.aws_instances.yaml b/helm/crds/ec2.services.k8s.aws_instances.yaml
-index 38a6d64b69da..70d30ea88d80 100644
+index 38a6d64b69da..e25fffda8a01 100644
 --- a/helm/crds/ec2.services.k8s.aws_instances.yaml
 +++ b/helm/crds/ec2.services.k8s.aws_instances.yaml
-@@ -124,6 +124,9 @@ spec:
-                     format: int64
-                     type: integer
-                 type: object
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               creditSpecification:
-                 description: |-
-                   The credit option for CPU usage of the burstable performance instance. Valid
-@@ -195,6 +198,9 @@ spec:
+@@ -195,6 +195,9 @@ spec:
                        type: string
                    type: object
                  type: array
@@ -1161,7 +1093,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                enclaveOptions:
                  description: |-
                    Indicates whether the instance is enabled for Amazon Web Services Nitro Enclaves.
-@@ -206,6 +212,9 @@ spec:
+@@ -206,6 +209,9 @@ spec:
                    enabled:
                      type: boolean
                  type: object
@@ -1171,7 +1103,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                hibernationOptions:
                  description: |-
                    Indicates whether an instance is enabled for hibernation. This parameter
-@@ -219,6 +228,9 @@ spec:
+@@ -219,6 +225,9 @@ spec:
                    configured:
                      type: boolean
                  type: object
@@ -1181,7 +1113,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                iamInstanceProfile:
                  description: The name or Amazon Resource Name (ARN) of an IAM instance
                    profile.
-@@ -233,6 +245,9 @@ spec:
+@@ -233,6 +242,9 @@ spec:
                    The ID of the AMI. An AMI ID is required to launch an instance and must be
                    specified here or in a launch template.
                  type: string
@@ -1191,7 +1123,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                instanceInitiatedShutdownBehavior:
                  description: |-
                    Indicates whether an instance stops or terminates when you initiate shutdown
-@@ -283,6 +298,9 @@ spec:
+@@ -283,6 +295,9 @@ spec:
                    request.
                  format: int64
                  type: integer
@@ -1201,7 +1133,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                ipv6Addresses:
                  description: |-
                    The IPv6 addresses from the range of the subnet to associate with the primary
-@@ -299,6 +317,9 @@ spec:
+@@ -299,6 +314,9 @@ spec:
                        type: string
                    type: object
                  type: array
@@ -1211,7 +1143,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                kernelID:
                  description: |-
                    The ID of the kernel.
-@@ -315,6 +336,9 @@ spec:
+@@ -315,6 +333,9 @@ spec:
                    If you do not specify a key pair, you can't connect to the instance unless
                    you choose an AMI that is configured to allow users another way to log in.
                  type: string
@@ -1221,17 +1153,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                launchTemplate:
                  description: |-
                    The launch template. Any additional parameters that you specify for the new
-@@ -341,6 +365,9 @@ spec:
-                   version:
-                     type: string
-                 type: object
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               licenseSpecifications:
-                 description: The license configurations.
-                 items:
-@@ -350,6 +377,9 @@ spec:
+@@ -350,6 +371,9 @@ spec:
                        type: string
                    type: object
                  type: array
@@ -1241,17 +1163,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                maintenanceOptions:
                  description: The maintenance and recovery options for the instance.
                  properties:
-@@ -481,6 +511,9 @@ spec:
-                       type: string
-                   type: object
-                 type: array
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               placement:
-                 description: The placement for the instance.
-                 properties:
-@@ -528,6 +561,9 @@ spec:
+@@ -528,6 +552,9 @@ spec:
                    You cannot specify this option and the network interfaces option in the same
                    request.
                  type: string
@@ -1261,7 +1173,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                ramDiskID:
                  description: |-
                    The ID of the RAM disk to select. Some kernels require additional drivers
-@@ -559,6 +595,9 @@ spec:
+@@ -559,6 +586,9 @@ spec:
                  items:
                    type: string
                  type: array
@@ -1271,7 +1183,7 @@ index 38a6d64b69da..70d30ea88d80 100644
                sourceDestCheckEnabled:
                  type: boolean
                subnetID:
-@@ -568,6 +607,9 @@ spec:
+@@ -568,6 +598,9 @@ spec:
                    If you specify a network interface, you must specify any subnets as part
                    of the network interface instead of using this parameter.
                  type: string

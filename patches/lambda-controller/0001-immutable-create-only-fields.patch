@@ -13,7 +13,7 @@ index 7868245014e0..988707060dd8 100644
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
 diff --git a/config/crd/bases/lambda.services.k8s.aws_eventsourcemappings.yaml b/config/crd/bases/lambda.services.k8s.aws_eventsourcemappings.yaml
-index 38bceb426d4a..9597f06c31e4 100644
+index 38bceb426d4a..f56b08eabab6 100644
 --- a/config/crd/bases/lambda.services.k8s.aws_eventsourcemappings.yaml
 +++ b/config/crd/bases/lambda.services.k8s.aws_eventsourcemappings.yaml
 @@ -185,6 +185,9 @@ spec:
@@ -26,17 +26,7 @@ index 38bceb426d4a..9597f06c31e4 100644
                eventSourceRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
-@@ -356,6 +359,9 @@ spec:
-                       type: array
-                     type: object
-                 type: object
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               selfManagedKafkaEventSourceConfig:
-                 description: Specific configuration settings for a self-managed Apache
-                   Kafka event source.
-@@ -438,12 +444,18 @@ spec:
+@@ -438,12 +441,18 @@ spec:
                    only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed
                    Apache Kafka.
                  type: string
@@ -110,7 +100,7 @@ index b9b451082413..5bf8480a67a7 100644
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
 diff --git a/generator.yaml b/generator.yaml
-index affa93edf2b1..574da5d66e6c 100644
+index affa93edf2b1..716e2eedc9df 100644
 --- a/generator.yaml
 +++ b/generator.yaml
 @@ -70,6 +70,8 @@ resources:
@@ -138,15 +128,13 @@ index affa93edf2b1..574da5d66e6c 100644
          is_required: true
          references:
            resource: Function
-@@ -220,12 +224,19 @@ resources:
+@@ -220,12 +224,17 @@ resources:
          template_path: hooks/codesigningconfig/sdk_update_pre_build_request.go.tpl
    EventSourceMapping:
      fields:
 +      StartingPositionTimestamp:
 +        is_immutable: true
 +      StartingPosition:
-+        is_immutable: true
-+      SelfManagedEventSource:
 +        is_immutable: true
        Queues:
          references:
@@ -158,7 +146,7 @@ index affa93edf2b1..574da5d66e6c 100644
          references:
            resource: Cluster
            path: Status.ACKResourceMetadata.ARN
-@@ -323,7 +334,12 @@ resources:
+@@ -323,7 +332,12 @@ resources:
              Version: VersionNumber
    Version:
      fields:
@@ -186,7 +174,7 @@ index 7868245014e0..988707060dd8 100644
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
 diff --git a/helm/crds/lambda.services.k8s.aws_eventsourcemappings.yaml b/helm/crds/lambda.services.k8s.aws_eventsourcemappings.yaml
-index 38bceb426d4a..9597f06c31e4 100644
+index 38bceb426d4a..f56b08eabab6 100644
 --- a/helm/crds/lambda.services.k8s.aws_eventsourcemappings.yaml
 +++ b/helm/crds/lambda.services.k8s.aws_eventsourcemappings.yaml
 @@ -185,6 +185,9 @@ spec:
@@ -199,17 +187,7 @@ index 38bceb426d4a..9597f06c31e4 100644
                eventSourceRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
-@@ -356,6 +359,9 @@ spec:
-                       type: array
-                     type: object
-                 type: object
-+                x-kubernetes-validations:
-+                - message: Value is immutable once set
-+                  rule: self == oldSelf
-               selfManagedKafkaEventSourceConfig:
-                 description: Specific configuration settings for a self-managed Apache
-                   Kafka event source.
-@@ -438,12 +444,18 @@ spec:
+@@ -438,12 +441,18 @@ spec:
                    only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed
                    Apache Kafka.
                  type: string

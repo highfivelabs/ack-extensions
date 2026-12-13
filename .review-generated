@@ -315,3 +315,4 @@ config/ack-controllers/*
 pkg/ackiam/recommended/*
 hack/upjet/*
 cloudcontrol/zz_generated.upjet.*
+config/admission/create-only.yaml

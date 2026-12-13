@@ -10,6 +10,10 @@
 #
 #   tests/immutable/matrix.sh            released CRDs
 #   PATCHED=1 tests/immutable/matrix.sh  with patches/<service>-controller/
+#   POLICY=1 tests/immutable/matrix.sh   released ACK plus the install's
+#                                        config/admission/create-only.yaml; fails
+#                                        unless every change the patches closed
+#                                        is refused at admission
 #
 # Needs what tests/immutable/run.sh needs. KEEP=1 leaves the cluster up,
 # ONLY=<substring> runs matching cases, OUT=<file> also writes the table.
@@ -21,4 +25,9 @@ CLUSTER="${CLUSTER:-ack-matrix}"
 # shellcheck source=tests/immutable/cluster.sh
 source "${ROOT}/tests/immutable/cluster.sh"
 
-fake_py "${ROOT}/tests/immutable/matrix.py" "${KUBECONFIG}" "${OUT:-${work}/matrix.md}" "${ONLY:-}" "${SETTLE:-90}"
+if [[ "${POLICY:-0}" == 1 ]]; then
+  echo "== the install's create-only admission policies"
+  kubectl apply --server-side -f config/admission/create-only.yaml >/dev/null
+  sleep 15 # the API server takes a moment to enforce a new policy
+fi
+POLICY="${POLICY:-0}" fake_py "${ROOT}/tests/immutable/matrix.py" "${KUBECONFIG}" "${OUT:-${work}/matrix.md}" "${ONLY:-}" "${SETTLE:-90}" "${POLICY:-0}"
