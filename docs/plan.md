@@ -5266,6 +5266,12 @@ patches. Left:
     question 29's policy closes the create-only half for less. Decide after
     the live runs of the same matrix.
 
+    **Answered (decided by Brandon, 2026-12-13): yes, start now.** The
+    alternative, deciding after the live runs, was not taken. The first slice
+    (BND-509) serves ec2 `VPC`, `Subnet`, `SecurityGroup`, `RouteTable` and
+    `NatGateway`, installed only by `config/replace-ack`, with migration by
+    adoption; the live runs still decide whether this stays
+    (`docs/cloudcontrol-replacements.md`, which lists the other kinds).
 
 31. **Should the live-test role also require the workflow file?** (2026-12-13,
     BND-512.) `tf-infra` trusts any job of this repository in the `live`

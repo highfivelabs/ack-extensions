@@ -69,6 +69,9 @@ type typeEntry struct {
 	// NeverDelete keeps the resource when its object is deleted
 	// (cloudcontrol/types.yaml).
 	NeverDelete bool `json:"neverDelete"`
+	// ReplacesACK names the ACK kind (Kind.group) this one takes over
+	// (cloudcontrol/types.yaml); such a kind is installed only on request.
+	ReplacesACK string `json:"replacesACK"`
 	// References are the overlay's reference fields
 	// (cloudcontrol/types.yaml).
 	References []cfn.Reference `json:"references"`
@@ -135,7 +138,8 @@ func runIAM(root string) error {
 	}
 	var results []iamgen.Result
 	var served []string
-	for _, t := range cfg.Types {
+	types := iamTypes(cfg, want)
+	for _, t := range types {
 		s, err := cfn.Parse(files[schemaFile(t.TypeName)])
 		if err != nil {
 			return fmt.Errorf("%s: %w", t.TypeName, err)
@@ -180,6 +184,22 @@ func runIAM(root string) error {
 	fmt.Printf("%s: %d kinds (%s); %d permission policies and trust.json in %s\n",
 		o.namespace, len(served), strings.Join(served, ", "), len(docs), o.out)
 	return nil
+}
+
+// iamTypes are the types an environment's role is made from: the list
+// runIAM filters by name, and, when no kind is named, every type except the
+// replacements of ACK's kinds, which a role holds only on request.
+func iamTypes(cfg config, want map[string]bool) []typeEntry {
+	if len(want) > 0 {
+		return cfg.Types
+	}
+	var out []typeEntry
+	for _, t := range cfg.Types {
+		if t.ReplacesACK == "" {
+			out = append(out, t)
+		}
+	}
+	return out
 }
 
 func readZip(path string) (map[string][]byte, error) {
@@ -260,6 +280,7 @@ type generated struct {
 	Secrets                             []string
 	Unproven                            string
 	NeverDelete                         bool
+	ReplacesACK                         string
 	Live                                bool
 	References                          []cfn.Reference
 	Upjet                               *upjetType
@@ -270,7 +291,7 @@ type generated struct {
 func generate(root string, files map[string][]byte, cfg config) error {
 	out := filepath.Join(root, "cloudcontrol")
 	// Start clean so a type taken off the list leaves nothing behind.
-	for _, d := range []string{"config/crds", "config/iam", "config/rbac", "config/live", "pkg/registry/schemas"} {
+	for _, d := range []string{"config/crds", "config/crds-replacing-ack", "config/iam", "config/rbac", "config/live", "pkg/registry/schemas"} {
 		if err := os.RemoveAll(filepath.Join(out, d)); err != nil {
 			return err
 		}
@@ -313,7 +334,7 @@ func generate(root string, files map[string][]byte, cfg config) error {
 		if err != nil {
 			return err
 		}
-		crd, rep, err := crdgen.Generate(s, crdgen.Options{Group: group, Version: cfg.Version, Kind: kind, Secrets: t.Secrets, Unproven: t.Unproven, NeverDelete: t.NeverDelete, References: refs})
+		crd, rep, err := crdgen.Generate(s, crdgen.Options{Group: group, Version: cfg.Version, Kind: kind, Secrets: t.Secrets, Unproven: t.Unproven, NeverDelete: t.NeverDelete, References: refs, AddCreateOnly: t.ReplacesACK != ""})
 		if err == nil {
 			err = crdcheck.Validate(crd)
 		}
@@ -322,7 +343,7 @@ func generate(root string, files map[string][]byte, cfg config) error {
 			if refs, err = s.References(t.References); err != nil {
 				return err
 			}
-			crd, rep, err = crdgen.Generate(s, crdgen.Options{Group: group, Version: cfg.Version, Kind: kind, Secrets: t.Secrets, Unproven: t.Unproven, NeverDelete: t.NeverDelete, References: refs})
+			crd, rep, err = crdgen.Generate(s, crdgen.Options{Group: group, Version: cfg.Version, Kind: kind, Secrets: t.Secrets, Unproven: t.Unproven, NeverDelete: t.NeverDelete, References: refs, AddCreateOnly: t.ReplacesACK != ""})
 			if err == nil {
 				err = crdcheck.Validate(crd)
 			}
@@ -335,7 +356,7 @@ func generate(root string, files map[string][]byte, cfg config) error {
 			return err
 		}
 		base := group + "_" + crd.Spec.Names.Plural
-		if err := writeFile(filepath.Join(out, "config/crds", base+".yaml"), y); err != nil {
+		if err := writeFile(filepath.Join(out, crdDir(t.ReplacesACK), base+".yaml"), y); err != nil {
 			return err
 		}
 		facts, err := cfn.Facts(raw)
@@ -350,7 +371,7 @@ func generate(root string, files map[string][]byte, cfg config) error {
 		if err := writeFile(filepath.Join(out, "config/iam", base+".json"), append(pj, '\n')); err != nil {
 			return err
 		}
-		gens = append(gens, generated{TypeName: t.TypeName, Group: group, Kind: kind, Plural: crd.Spec.Names.Plural, File: file, Secrets: t.Secrets, Unproven: t.Unproven, NeverDelete: t.NeverDelete, Live: live[t.TypeName], References: refs, Upjet: ut, Report: rep, IAM: pol})
+		gens = append(gens, generated{TypeName: t.TypeName, Group: group, Kind: kind, Plural: crd.Spec.Names.Plural, File: file, Secrets: t.Secrets, Unproven: t.Unproven, NeverDelete: t.NeverDelete, ReplacesACK: t.ReplacesACK, Live: live[t.TypeName], References: refs, Upjet: ut, Report: rep, IAM: pol})
 	}
 	if err := writeRBAC(out, gens); err != nil {
 		return err
@@ -370,13 +391,34 @@ func generate(root string, files map[string][]byte, cfg config) error {
 	return writeReport(out, gens)
 }
 
-func writeKustomization(out string, gens []generated) error {
-	var b bytes.Buffer
-	fmt.Fprintf(&b, "# %s\nresources:\n", header)
-	for _, g := range gens {
-		fmt.Fprintf(&b, "  - %s_%s.yaml\n", g.Group, g.Plural)
+// crdDir is where a kind's CRD goes: the default install's directory, or,
+// for a kind that replaces one of ACK's, the one only config/replace-ack
+// installs.
+func crdDir(replacesACK string) string {
+	if replacesACK != "" {
+		return "config/crds-replacing-ack"
 	}
-	return writeFile(filepath.Join(out, "config/crds/kustomization.yaml"), b.Bytes())
+	return "config/crds"
+}
+
+func writeKustomization(out string, gens []generated) error {
+	for _, dir := range []string{crdDir(""), crdDir("any")} {
+		var b bytes.Buffer
+		fmt.Fprintf(&b, "# %s\nresources:\n", header)
+		var files []string
+		for _, g := range gens {
+			if crdDir(g.ReplacesACK) == dir {
+				files = append(files, g.Group+"_"+g.Plural+".yaml")
+			}
+		}
+		for _, f := range files {
+			fmt.Fprintf(&b, "  - %s\n", f)
+		}
+		if err := writeFile(filepath.Join(out, dir, "kustomization.yaml"), b.Bytes()); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func writeRBAC(out string, gens []generated) error {
@@ -476,6 +518,9 @@ func writeRegistry(out string, cfg config, gens []generated) error {
 		}
 		if g.NeverDelete {
 			secrets += ", NeverDelete: true"
+		}
+		if g.ReplacesACK != "" {
+			secrets += fmt.Sprintf(", ReplacesACK: %q", g.ReplacesACK)
 		}
 		if g.Live {
 			secrets += ", Live: true"

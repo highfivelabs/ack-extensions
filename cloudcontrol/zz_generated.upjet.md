@@ -6,26 +6,29 @@
 
 | | Count |
 | --- | ---: |
-| Cloud Control kinds served | 1366 |
-| with an Upjet resource | 499 |
+| Cloud Control kinds served | 1371 |
+| with an Upjet resource | 504 |
 | of those, not tested by Upjet's maintainers | 83 |
-| kinds with a reference field, before (the overlay alone) | 7 |
-| kinds with a reference field, after (with Upjet's) | 173 |
-| reference fields, before | 16 |
-| reference fields, after | 227 |
-| Upjet references applied | 211 |
+| kinds with a reference field, before (the overlay alone) | 11 |
+| kinds with a reference field, after (with Upjet's) | 178 |
+| reference fields, before | 21 |
+| reference fields, after | 235 |
+| Upjet references applied | 214 |
 | Upjet references the overlay already had | 14 |
-| Upjet references that disagree (listed, not applied) | 0 |
-| Upjet references not applied (reason in the CSV) | 443 |
-| example checks | fixture 183, not-expressible 392 |
-| id checks | agrees 307, differs 92, listed 131 |
-| late-init checks | agrees 6, n/a 11 |
+| Upjet references that disagree (listed, not applied) | 6 |
+| Upjet references not applied (reason in the CSV) | 448 |
+| example checks | fixture 189, not-expressible 395 |
+| id checks | agrees 314, differs 92, listed 131 |
+| late-init checks | agrees 8, n/a 14 |
 | secret checks | listed 1, n/a 2 |
 
 ## References applied
 
 | Type | Property | Reference field | Target | Path | Slice | Upjet |
 | --- | --- | --- | --- | --- | --- | --- |
+| `AWS::EC2::VPC` | `Ipv4IpamPoolId` | `ipv4IpamPoolRef` | `IPAMPool.ec2.cloudcontrol.aws.hfl.dev` | `status.ipamPoolId` | `hack/upjet/provider-upjet-aws.json:33669` | `apis/cluster/ec2/v1beta1/zz_vpc_types.go:173` |
+| `AWS::EC2::Subnet` | `Ipv4IpamPoolId` | `ipv4IpamPoolRef` | `IPAMPool.ec2.cloudcontrol.aws.hfl.dev` | `status.ipamPoolId` | `hack/upjet/provider-upjet-aws.json:31585` | `apis/cluster/ec2/v1beta1/zz_subnet_types.go:239` |
+| `AWS::EC2::NatGateway` | `AllocationId` | `allocationRef` | `ElasticIPAddress.ec2.services.k8s.aws` | `status.allocationID` | `hack/upjet/provider-upjet-aws.json:29385` | `apis/cluster/ec2/v1beta1/zz_natgateway_types.go:234` |
 | `AWS::EC2::TransitGatewayRouteTable` | `TransitGatewayId` | `transitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.transitGatewayID` | `hack/upjet/provider-upjet-aws.json:33166` | `config/cluster/ec2/config.go:83` |
 | `AWS::EC2::TransitGatewayRoute` | `TransitGatewayAttachmentId` | `transitGatewayAttachmentRef` | `TransitGatewayVPCAttachment.ec2.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:32998` | `apis/cluster/ec2/v1beta1/zz_transitgatewayprefixlistreference_types.go:115` |
 | `AWS::EC2::TransitGatewayRoute` | `TransitGatewayRouteTableId` | `transitGatewayRouteTableRef` | `TransitGatewayRouteTable.ec2.cloudcontrol.aws.hfl.dev` | `status.transitGatewayRouteTableId` | `hack/upjet/provider-upjet-aws.json:33096` | `config/cluster/ec2/config.go:77` |
@@ -244,14 +247,20 @@ The overlay is kept; each is a gap to settle by hand.
 
 | Type | Upjet field | Why | Slice |
 | --- | --- | --- | --- |
+| `AWS::EC2::Subnet` | `vpc_id` | types.yaml names VPC.ec2.cloudcontrol.aws.hfl.dev status.vpcId; Upjet's gives VPC.ec2.services.k8s.aws status.vpcID (types.yaml kept) | `hack/upjet/provider-upjet-aws.json:31593` |
+| `AWS::EC2::SecurityGroup` | `vpc_id` | types.yaml names VPC.ec2.cloudcontrol.aws.hfl.dev status.vpcId; Upjet's gives VPC.ec2.services.k8s.aws status.vpcID (types.yaml kept) | `hack/upjet/provider-upjet-aws.json:30583` |
+| `AWS::EC2::SecurityGroup` | `vpc_id` | types.yaml names VPC.ec2.cloudcontrol.aws.hfl.dev status.vpcId; Upjet's gives VPC.ec2.services.k8s.aws status.vpcID (types.yaml kept) | `hack/upjet/provider-upjet-aws.json:30690` |
+| `AWS::EC2::RouteTable` | `vpc_id` | types.yaml names VPC.ec2.cloudcontrol.aws.hfl.dev status.vpcId; Upjet's gives VPC.ec2.services.k8s.aws status.vpcID (types.yaml kept) | `hack/upjet/provider-upjet-aws.json:30523` |
+| `AWS::EC2::NatGateway` | `subnet_id` | types.yaml names Subnet.ec2.cloudcontrol.aws.hfl.dev status.subnetId; Upjet's gives Subnet.ec2.services.k8s.aws status.subnetID (types.yaml kept) | `hack/upjet/provider-upjet-aws.json:29409` |
+| `AWS::EC2::NatGateway` | `vpc_id` | types.yaml names VPC.ec2.cloudcontrol.aws.hfl.dev status.vpcId; Upjet's gives VPC.ec2.services.k8s.aws status.vpcID (types.yaml kept) | `hack/upjet/provider-upjet-aws.json:29416` |
 
 ## Upjet references not applied, by reason
 
 | Reason | References |
 | --- | ---: |
-| nested field | 205 |
-| no top-level property of that name in the CloudFormation schema | 94 |
-| not a string property | 38 |
+| nested field | 208 |
+| no top-level property of that name in the CloudFormation schema | 95 |
+| not a string property | 39 |
 | the reference copies a field other than the target's ARN or ID | 33 |
 | our Cloud Control target's identifier does not fit the property | 29 |
 | our Cloud Control target has a compound identifier | 10 |
@@ -378,6 +387,11 @@ Upjet's external name against the type's primary identifier. `differs` is not a 
 
 | Type | Field | Here |
 | --- | --- | --- |
+| `AWS::EC2::VPC` | `ipv6_cidr_block` | n/a |
+| `AWS::EC2::VPC` | `cidr_block` | agrees |
+| `AWS::EC2::Subnet` | `availability_zone_id` | agrees |
+| `AWS::EC2::SecurityGroup` | `name` | n/a |
+| `AWS::EC2::SecurityGroup` | `name_prefix` | n/a |
 | `AWS::EC2::NetworkInterface` | `interface_type` | agrees |
 | `AWS::EC2::NetworkInterface` | `private_ip_list` | n/a |
 | `AWS::EC2::NetworkInterface` | `private_ips` | n/a |
@@ -406,6 +420,15 @@ Each hand-written example of a served type: a fixture when the kind can express 
 
 | Type | Example | Outcome | Detail |
 | --- | --- | --- | --- |
+| `AWS::EC2::VPC` | `examples/ec2/cluster/v1beta1/vpc-ipampool.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: ipv4IpamPoolId |
+| `AWS::EC2::VPC` | `examples/ec2/cluster/v1beta1/vpc.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
+| `AWS::EC2::VPC` | `examples/neptune/cluster/v1beta1/subnet-group.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
+| `AWS::EC2::Subnet` | `examples/ec2/cluster/v1beta1/subnet.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: vpcId |
+| `AWS::EC2::Subnet` | `examples/unified/cluster/v1beta1/example.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: vpcId |
+| `AWS::EC2::SecurityGroup` | `examples/ec2/cluster/v1beta1/defaultsecuritygroup.yaml` | not-expressible | egress: no top-level property of that name |
+| `AWS::EC2::SecurityGroup` | `examples/ec2/cluster/v1beta1/securitygroup.yaml` | not-expressible | description: no top-level property of that name |
+| `AWS::EC2::RouteTable` | `examples/ec2/cluster/v1beta1/defaultroutetable.yaml` | not-expressible | route: no top-level property of that name |
+| `AWS::EC2::NatGateway` | `examples/ec2/cluster/v1beta1/natgateway.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: subnetId |
 | `AWS::IAM::SAMLProvider` | `examples/iam/cluster/v1beta1/samlprovider.yaml` | not-expressible | saml_metadata_document: "### This content is issued by your IdP.\n### It includes the issuer's name, expiration information and keys.\n### This file content needs to be a valid UTF-8 XML.\n" is outside the schema's lengths |
 | `AWS::EC2::TransitGatewayRouteTable` | `examples/ec2/cluster/v1beta1/transitgatewayroutetable.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: transitGatewayId |
 | `AWS::GuardDuty::Detector` | `examples/guardduty/cluster/v1beta1/detector.yaml` | fixture | runs on the schema fake in TestUpjetExamples |

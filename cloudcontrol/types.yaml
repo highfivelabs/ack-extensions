@@ -10,7 +10,8 @@
 # The group is <service, lower case>.<groupSuffix>; the kind is the
 # resource's name. A type ACK serves, or that ACK's generator could build
 # here with better behaviour, does not belong in this list
-# (docs/cloudcontrol.md, "Which route").
+# (docs/cloudcontrol.md, "Which route"), unless ACK's reports synced while
+# AWS keeps the old value: such a type says `replacesACK`.
 #
 # Per type:
 #   typeName  the CloudFormation type (required);
@@ -32,6 +33,12 @@
 #             false (docs/cloudcontrol.md, section 3). Such a type also
 #             joins config/admission/retain-only.yaml, is left out of the
 #             live-test role and is never swept.
+#   replacesACK the ACK kind (Kind.group) this kind takes over, for a type
+#             where ACK reports synced while AWS keeps the old value
+#             (docs/cloudcontrol-replacements.md). The install switch: its CRD
+#             goes to config/crds-replacing-ack, which only the
+#             config/replace-ack overlay installs, and the role made for
+#             "every kind" leaves its permissions out;
 #   references  the overlay's reference fields (docs/cloudcontrol.md,
 #             section 12, item 4): each lets a top-level ID property be
 #             given as another object's Kubernetes name, as ACK's kinds
@@ -139,6 +146,42 @@ referenceTargets:
   - {group: ses.services.k8s.aws, kind: ConfigurationSet, id: spec.name}
 
 types:
+  # BND-509: kinds that take over ACK's ec2 kinds, whose update code reports
+  # synced on a create-only change AWS never gets (docs/mutation-matrix.md).
+  - typeName: AWS::EC2::VPC
+    replacesACK: VPC.ec2.services.k8s.aws
+  - typeName: AWS::EC2::Subnet
+    replacesACK: Subnet.ec2.services.k8s.aws
+    references:
+      - property: /properties/VpcId
+        group: ec2.cloudcontrol.aws.hfl.dev
+        kind: VPC
+        path: status.vpcId
+  - typeName: AWS::EC2::SecurityGroup
+    replacesACK: SecurityGroup.ec2.services.k8s.aws
+    references:
+      - property: /properties/VpcId
+        group: ec2.cloudcontrol.aws.hfl.dev
+        kind: VPC
+        path: status.vpcId
+  - typeName: AWS::EC2::RouteTable
+    replacesACK: RouteTable.ec2.services.k8s.aws
+    references:
+      - property: /properties/VpcId
+        group: ec2.cloudcontrol.aws.hfl.dev
+        kind: VPC
+        path: status.vpcId
+  - typeName: AWS::EC2::NatGateway
+    replacesACK: NATGateway.ec2.services.k8s.aws
+    references:
+      - property: /properties/VpcId
+        group: ec2.cloudcontrol.aws.hfl.dev
+        kind: VPC
+        path: status.vpcId
+      - property: /properties/SubnetId
+        group: ec2.cloudcontrol.aws.hfl.dev
+        kind: Subnet
+        path: status.subnetId
   # F03: IAM SAML providers. ACK's iam-controller ignores SAMLProvider.
   - typeName: AWS::IAM::SAMLProvider
     # The private key is a secret; RemovePrivateKey, also write-only, is

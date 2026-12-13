@@ -49,6 +49,10 @@ type Type struct {
 	// permissions and the sweeper lists it. Every other type is proven on
 	// the fakes only.
 	Live bool
+	// ReplacesACK, when set, names the ACK kind (Kind.group) this kind
+	// takes over (cloudcontrol/types.yaml): its CRD is installed only by
+	// config/replace-ack.
+	ReplacesACK string
 	// References are the overlay's reference fields (cloudcontrol/types.yaml
 	// `references`): each lets a top-level ID property be given as another
 	// object's Kubernetes name instead.
@@ -62,6 +66,15 @@ type Type struct {
 
 // Reference is one reference field of the overlay (cfn.Reference).
 type Reference = cfn.Reference
+
+// CRDFile is the kind's CRD, relative to cloudcontrol/config.
+func (t *Type) CRDFile() string {
+	dir := "crds"
+	if t.ReplacesACK != "" {
+		dir = "crds-replacing-ack"
+	}
+	return dir + "/" + t.Group + "_" + t.Plural + ".yaml"
+}
 
 // GVK is the kind's group, version and kind.
 func (t *Type) GVK() schema.GroupVersionKind {

@@ -444,6 +444,12 @@ Control API by one generic manager on ACK's runtime, in
 against a fake Cloud Control over moto; **untested on real AWS** until
 each has had a real run.
 
+Five of them take over ACK kinds that report synced while AWS keeps the old
+value: ec2 `VPC`, `Subnet`, `SecurityGroup`, `RouteTable` and `NatGateway`.
+They are not in the default install; `config/replace-ack` adds them, and an
+object moves from ACK's kind by adoption, without recreating the resource
+([`docs/cloudcontrol-replacements.md`](docs/cloudcontrol-replacements.md)).
+
 The full list is `cloudcontrol/types.yaml` (its generation report,
 `cloudcontrol/zz_generated.report.md`, has each kind's fields). A type
 marked `unproven` there has no moto backend: it is tested on the schema

@@ -1,0 +1,319 @@
+{
+  "additionalProperties": false,
+  "conditionalCreateOnlyProperties": [
+    "/properties/InstanceTenancy"
+  ],
+  "createOnlyProperties": [
+    "/properties/CidrBlock",
+    "/properties/Ipv4IpamPoolId",
+    "/properties/Ipv4NetmaskLength",
+    "/properties/VpcEncryptionControl"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
+    },
+    "VpcEncryptionControl": {
+      "additionalProperties": false,
+      "properties": {
+        "EgressOnlyInternetGatewayExclusion": {
+          "enum": [
+            "enable",
+            "disable"
+          ],
+          "type": "string"
+        },
+        "ElasticFileSystemExclusion": {
+          "enum": [
+            "enable",
+            "disable"
+          ],
+          "type": "string"
+        },
+        "InternetGatewayExclusion": {
+          "enum": [
+            "enable",
+            "disable"
+          ],
+          "type": "string"
+        },
+        "LambdaExclusion": {
+          "enum": [
+            "enable",
+            "disable"
+          ],
+          "type": "string"
+        },
+        "Mode": {
+          "enum": [
+            "monitor",
+            "enforce"
+          ],
+          "type": "string"
+        },
+        "NatGatewayExclusion": {
+          "enum": [
+            "enable",
+            "disable"
+          ],
+          "type": "string"
+        },
+        "ResourceExclusions": {
+          "$ref": "#/definitions/VpcEncryptionControlExclusions"
+        },
+        "State": {
+          "type": "string"
+        },
+        "StateMessage": {
+          "type": "string"
+        },
+        "VirtualPrivateGatewayExclusion": {
+          "enum": [
+            "enable",
+            "disable"
+          ],
+          "type": "string"
+        },
+        "VpcEncryptionControlId": {
+          "type": "string"
+        },
+        "VpcId": {
+          "type": "string"
+        },
+        "VpcLatticeExclusion": {
+          "enum": [
+            "enable",
+            "disable"
+          ],
+          "type": "string"
+        },
+        "VpcPeeringExclusion": {
+          "enum": [
+            "enable",
+            "disable"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "VpcEncryptionControlExclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "State": {
+          "type": "string"
+        },
+        "StateMessage": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "VpcEncryptionControlExclusions": {
+      "additionalProperties": false,
+      "properties": {
+        "EgressOnlyInternetGateway": {
+          "$ref": "#/definitions/VpcEncryptionControlExclusion"
+        },
+        "ElasticFileSystem": {
+          "$ref": "#/definitions/VpcEncryptionControlExclusion"
+        },
+        "InternetGateway": {
+          "$ref": "#/definitions/VpcEncryptionControlExclusion"
+        },
+        "Lambda": {
+          "$ref": "#/definitions/VpcEncryptionControlExclusion"
+        },
+        "NatGateway": {
+          "$ref": "#/definitions/VpcEncryptionControlExclusion"
+        },
+        "VirtualPrivateGateway": {
+          "$ref": "#/definitions/VpcEncryptionControlExclusion"
+        },
+        "VpcLattice": {
+          "$ref": "#/definitions/VpcEncryptionControlExclusion"
+        },
+        "VpcPeering": {
+          "$ref": "#/definitions/VpcEncryptionControlExclusion"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ec2:CreateTags",
+        "ec2:CreateVpc",
+        "ec2:CreateVpcEncryptionControl",
+        "ec2:DescribeVpcAttribute",
+        "ec2:DescribeVpcs",
+        "ec2:ModifyVpcAttribute"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "ec2:DeleteVpc",
+        "ec2:DescribeVpcs"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "ec2:DescribeVpcEncryptionControls",
+        "ec2:DescribeVpcs"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "ec2:DescribeNetworkAcls",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeVpcAttribute",
+        "ec2:DescribeVpcEncryptionControls",
+        "ec2:DescribeVpcs"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "ec2:CreateTags",
+        "ec2:ModifyVpcAttribute",
+        "ec2:DescribeVpcAttribute",
+        "ec2:DeleteTags",
+        "ec2:ModifyVpcTenancy"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/VpcId"
+  ],
+  "properties": {
+    "CidrBlock": {
+      "type": "string"
+    },
+    "CidrBlockAssociations": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "DefaultNetworkAcl": {
+      "insertionOrder": false,
+      "type": "string"
+    },
+    "DefaultSecurityGroup": {
+      "insertionOrder": false,
+      "type": "string"
+    },
+    "EnableDnsHostnames": {
+      "type": "boolean"
+    },
+    "EnableDnsSupport": {
+      "type": "boolean"
+    },
+    "InstanceTenancy": {
+      "type": "string"
+    },
+    "Ipv4IpamPoolId": {
+      "type": "string"
+    },
+    "Ipv4NetmaskLength": {
+      "type": "integer"
+    },
+    "Ipv6CidrBlocks": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "VpcEncryptionControl": {
+      "$ref": "#/definitions/VpcEncryptionControl"
+    },
+    "VpcId": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/CidrBlockAssociations",
+    "/properties/DefaultNetworkAcl",
+    "/properties/DefaultSecurityGroup",
+    "/properties/Ipv6CidrBlocks",
+    "/properties/VpcId",
+    "/properties/VpcEncryptionControl/VpcId",
+    "/properties/VpcEncryptionControl/VpcEncryptionControlId",
+    "/properties/VpcEncryptionControl/State",
+    "/properties/VpcEncryptionControl/StateMessage",
+    "/properties/VpcEncryptionControl/ResourceExclusions",
+    "/properties/VpcEncryptionControl/ResourceExclusions/InternetGateway",
+    "/properties/VpcEncryptionControl/ResourceExclusions/InternetGateway/State",
+    "/properties/VpcEncryptionControl/ResourceExclusions/InternetGateway/StateMessage",
+    "/properties/VpcEncryptionControl/ResourceExclusions/EgressOnlyInternetGateway",
+    "/properties/VpcEncryptionControl/ResourceExclusions/EgressOnlyInternetGateway/State",
+    "/properties/VpcEncryptionControl/ResourceExclusions/EgressOnlyInternetGateway/StateMessage",
+    "/properties/VpcEncryptionControl/ResourceExclusions/NatGateway",
+    "/properties/VpcEncryptionControl/ResourceExclusions/NatGateway/State",
+    "/properties/VpcEncryptionControl/ResourceExclusions/NatGateway/StateMessage",
+    "/properties/VpcEncryptionControl/ResourceExclusions/VirtualPrivateGateway",
+    "/properties/VpcEncryptionControl/ResourceExclusions/VirtualPrivateGateway/State",
+    "/properties/VpcEncryptionControl/ResourceExclusions/VirtualPrivateGateway/StateMessage",
+    "/properties/VpcEncryptionControl/ResourceExclusions/VpcPeering",
+    "/properties/VpcEncryptionControl/ResourceExclusions/VpcPeering/State",
+    "/properties/VpcEncryptionControl/ResourceExclusions/VpcPeering/StateMessage",
+    "/properties/VpcEncryptionControl/ResourceExclusions/Lambda",
+    "/properties/VpcEncryptionControl/ResourceExclusions/Lambda/State",
+    "/properties/VpcEncryptionControl/ResourceExclusions/Lambda/StateMessage",
+    "/properties/VpcEncryptionControl/ResourceExclusions/VpcLattice",
+    "/properties/VpcEncryptionControl/ResourceExclusions/VpcLattice/State",
+    "/properties/VpcEncryptionControl/ResourceExclusions/VpcLattice/StateMessage",
+    "/properties/VpcEncryptionControl/ResourceExclusions/ElasticFileSystem",
+    "/properties/VpcEncryptionControl/ResourceExclusions/ElasticFileSystem/State",
+    "/properties/VpcEncryptionControl/ResourceExclusions/ElasticFileSystem/StateMessage"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "ec2:DeleteTags",
+      "ec2:CreateTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::EC2::VPC",
+  "writeOnlyProperties": [
+    "/properties/Ipv4IpamPoolId",
+    "/properties/Ipv4NetmaskLength",
+    "/properties/VpcEncryptionControl/InternetGatewayExclusion",
+    "/properties/VpcEncryptionControl/EgressOnlyInternetGatewayExclusion",
+    "/properties/VpcEncryptionControl/NatGatewayExclusion",
+    "/properties/VpcEncryptionControl/VirtualPrivateGatewayExclusion",
+    "/properties/VpcEncryptionControl/VpcPeeringExclusion",
+    "/properties/VpcEncryptionControl/LambdaExclusion",
+    "/properties/VpcEncryptionControl/VpcLatticeExclusion",
+    "/properties/VpcEncryptionControl/ElasticFileSystemExclusion"
+  ]
+}

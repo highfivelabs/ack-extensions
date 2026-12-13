@@ -83,7 +83,7 @@ func statusValueChecks(t *testing.T, crd *apiextv1.CustomResourceDefinition) []s
 // (config/crds/bases).
 func TestNoValueChecksInStatus(t *testing.T) {
 	var files []string
-	for _, dir := range []string{"../../config/crds", "../../../config/crds/bases"} {
+	for _, dir := range []string{"../../config/crds", "../../config/crds-replacing-ack", "../../../config/crds/bases"} {
 		m, err := filepath.Glob(filepath.Join(dir, "*.yaml"))
 		if err != nil {
 			t.Fatal(err)

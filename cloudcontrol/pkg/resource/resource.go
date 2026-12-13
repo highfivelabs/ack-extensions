@@ -36,6 +36,9 @@ type resource struct {
 	// refuseWhenSet); ReadOne then refuses the object with ACK.Terminal.
 	// Never stored: found again on each reconcile.
 	conflict error
+	// unlistedDefaults is set by EnsureTags on an adopted object that lists
+	// no tags: the default tags, to lay over the server's. Never stored.
+	unlistedDefaults map[string]string
 }
 
 var _ acktypes.AWSResource = &resource{}
@@ -245,7 +248,7 @@ func (r *resource) SetStatus(o acktypes.AWSResource) {
 
 // DeepCopy copies the resource.
 func (r *resource) DeepCopy() acktypes.AWSResource {
-	return &resource{t: r.t, u: r.u.DeepCopy(), conflict: r.conflict}
+	return &resource{t: r.t, u: r.u.DeepCopy(), conflict: r.conflict, unlistedDefaults: r.unlistedDefaults}
 }
 
 // PopulateResourceFromAnnotation reads ACK's adoption-fields annotation:

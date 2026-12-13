@@ -27,6 +27,16 @@ design and the reasons are in `docs/plan.md`.
 
 ### Added
 
+- **Cloud Control kinds that take over ACK's ec2 kinds** (BND-509):
+  `VPC`, `Subnet`, `SecurityGroup`, `RouteTable` and `NatGateway` in
+  `ec2.cloudcontrol.aws.hfl.dev`, installed only by `config/replace-ack`,
+  untested on real AWS. `docs/cloudcontrol-replacements.md` has the
+  migration and what they do not manage.
+- **Fixed: adopting a Cloud Control resource could remove its tags**
+  (BND-509). Where the adoption's write of `spec` was refused (a create-only
+  property the object did not give), the next update replaced every tag
+  with the controller's two. On an object with `adoption-policy: adopt` that
+  lists no tags, the default tags are now laid over the tags AWS holds.
 - **`s3.aws.hfl.dev` `Bucket`**: ACK s3-controller `v1.15.0`'s `Bucket`,
   the same kind in our group, fixed: ACK's read panics (a nil pointer) on
   a bucket whose `GetBucketEncryption` answers

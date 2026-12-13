@@ -2548,6 +2548,7 @@ rules:
   - ipams
   - ipamscopes
   - ippoolroutetableassociations
+  - natgateways
   - networkinsightsaccessscopeanalysises
   - networkinsightsaccessscopes
   - networkinsightsanalysises
@@ -2561,13 +2562,16 @@ rules:
   - routeserverpeers
   - routeserverpropagations
   - routeservers
+  - routetables
   - secondarynetworks
   - securitygroupegresses
   - securitygroupingresses
+  - securitygroups
   - securitygroupvpcassociations
   - snapshotblockpublicaccesses
   - snapshots
   - subnetcidrreservations
+  - subnets
   - trafficmirrorfilterrules
   - trafficmirrorfilters
   - trafficmirrorsessions
@@ -2597,6 +2601,7 @@ rules:
   - vpcblockpublicaccessoptionses
   - vpcencryptioncontrols
   - vpcendpointconnectionnotifications
+  - vpcs
   - vpnconcentrators
   verbs:
   - create
@@ -2632,6 +2637,7 @@ rules:
   - ipams/status
   - ipamscopes/status
   - ippoolroutetableassociations/status
+  - natgateways/status
   - networkinsightsaccessscopeanalysises/status
   - networkinsightsaccessscopes/status
   - networkinsightsanalysises/status
@@ -2645,13 +2651,16 @@ rules:
   - routeserverpeers/status
   - routeserverpropagations/status
   - routeservers/status
+  - routetables/status
   - secondarynetworks/status
   - securitygroupegresses/status
   - securitygroupingresses/status
+  - securitygroups/status
   - securitygroupvpcassociations/status
   - snapshotblockpublicaccesses/status
   - snapshots/status
   - subnetcidrreservations/status
+  - subnets/status
   - trafficmirrorfilterrules/status
   - trafficmirrorfilters/status
   - trafficmirrorsessions/status
@@ -2681,6 +2690,7 @@ rules:
   - vpcblockpublicaccessoptionses/status
   - vpcencryptioncontrols/status
   - vpcendpointconnectionnotifications/status
+  - vpcs/status
   - vpnconcentrators/status
   verbs:
   - get
@@ -7777,12 +7787,14 @@ rules:
   - ipamscopes
   - networkinsightspaths
   - networkinterfaces
+  - subnets
   - trafficmirrorfilters
   - transitgatewayconnects
   - transitgatewaymulticastdomains
   - transitgatewayroutetables
   - verifiedaccessgroups
   - verifiedaccessinstances
+  - vpcs
   verbs:
   - get
 - apiGroups:

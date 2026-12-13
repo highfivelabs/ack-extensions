@@ -43,6 +43,7 @@ func (d *descriptor) ResourceFromRuntimeObject(o rtclient.Object) acktypes.AWSRe
 func (d *descriptor) Delta(a, b acktypes.AWSResource) *ackcompare.Delta {
 	delta := ackcompare.NewDelta()
 	ra, rb := a.(*resource), b.(*resource)
+	ra = ra.withServerTags(rb)
 	s := d.t.Schema()
 	names, _ := cfn.Names(s.Properties)
 	da := s.ToCFN(s.Root(), cfn.Normalise(withoutReferences(d.t, ra.spec()))).(map[string]any)

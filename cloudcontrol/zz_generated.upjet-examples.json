@@ -1,6 +1,97 @@
 {
   "examples": [
     {
+      "typeName": "AWS::EC2::VPC",
+      "group": "ec2.cloudcontrol.aws.hfl.dev",
+      "kind": "VPC",
+      "plural": "vpcs",
+      "example": "ec2/v1beta1/vpc-ipampool",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/vpc-ipampool.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:33702",
+      "referencesStoodIn": [
+        "ipv4IpamPoolId"
+      ],
+      "spec": {
+        "ipv4IpamPoolId": "upjet-ref-ipv4-ipam-pool-id",
+        "ipv4NetmaskLength": 28
+      }
+    },
+    {
+      "typeName": "AWS::EC2::VPC",
+      "group": "ec2.cloudcontrol.aws.hfl.dev",
+      "kind": "VPC",
+      "plural": "vpcs",
+      "example": "ec2/v1beta1/vpc",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/vpc.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:33728",
+      "spec": {
+        "cidrBlock": "172.16.0.0/16"
+      }
+    },
+    {
+      "typeName": "AWS::EC2::VPC",
+      "group": "ec2.cloudcontrol.aws.hfl.dev",
+      "kind": "VPC",
+      "plural": "vpcs",
+      "example": "",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/neptune/cluster/v1beta1/subnet-group.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:33744",
+      "spec": {
+        "cidrBlock": "172.16.0.0/16"
+      }
+    },
+    {
+      "typeName": "AWS::EC2::Subnet",
+      "group": "ec2.cloudcontrol.aws.hfl.dev",
+      "kind": "Subnet",
+      "plural": "subnets",
+      "example": "",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/subnet.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:31624",
+      "referencesStoodIn": [
+        "vpcId"
+      ],
+      "spec": {
+        "availabilityZone": "us-west-1b",
+        "cidrBlock": "172.16.10.0/24",
+        "vpcId": "upjet-ref-vpc-id"
+      }
+    },
+    {
+      "typeName": "AWS::EC2::Subnet",
+      "group": "ec2.cloudcontrol.aws.hfl.dev",
+      "kind": "Subnet",
+      "plural": "subnets",
+      "example": "",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/unified/cluster/v1beta1/example.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:31644",
+      "referencesStoodIn": [
+        "vpcId"
+      ],
+      "spec": {
+        "availabilityZone": "us-west-1b",
+        "cidrBlock": "172.16.10.0/24",
+        "vpcId": "upjet-ref-vpc-id"
+      }
+    },
+    {
+      "typeName": "AWS::EC2::NatGateway",
+      "group": "ec2.cloudcontrol.aws.hfl.dev",
+      "kind": "NatGateway",
+      "plural": "natgateways",
+      "example": "ec2/v1beta1/natgateway",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/natgateway.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:29439",
+      "manualIntervention": "This resource exceeds limit of 8 NAT gateways.",
+      "referencesStoodIn": [
+        "subnetId"
+      ],
+      "spec": {
+        "connectivityType": "private",
+        "subnetId": "upjet-ref-subnet-id"
+      }
+    },
+    {
       "typeName": "AWS::EC2::TransitGatewayRouteTable",
       "group": "ec2.cloudcontrol.aws.hfl.dev",
       "kind": "TransitGatewayRouteTable",

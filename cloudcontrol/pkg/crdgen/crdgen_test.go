@@ -171,3 +171,52 @@ func TestReferenceRefusals(t *testing.T) {
 		}
 	}
 }
+
+// A kind that takes over one of ACK's is adopted: the adoption writes spec
+// from AWS, create-only fields included, so adding one must be allowed
+// (BND-509). Removing or changing one stays refused.
+func TestCreateOnlyAddableForReplacements(t *testing.T) {
+	ty := registry.ByTypeName("AWS::EC2::VPC")
+	rules := func(add bool) map[string]bool {
+		crd, _, err := crdgen.Generate(ty.Schema(), crdgen.Options{Group: ty.Group, Version: ty.Version, Kind: ty.Kind, AddCreateOnly: add})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := crdcheck.Validate(crd); err != nil {
+			t.Fatalf("the API server would refuse the CRD: %v", err)
+		}
+		spec := crd.Spec.Versions[0].Schema.OpenAPIV3Schema.Properties["spec"]
+		got := map[string]bool{}
+		for _, v := range spec.XValidations {
+			got[v.Rule] = true
+		}
+		for _, v := range spec.Properties["cidrBlock"].XValidations {
+			got[v.Rule] = true
+		}
+		return got
+	}
+	if got := rules(false); !got["has(self.cidrBlock) == has(oldSelf.cidrBlock)"] || !got["self == oldSelf"] {
+		t.Errorf("default rules: %v", got)
+	}
+	got := rules(true)
+	if !got["!has(oldSelf.cidrBlock) || has(self.cidrBlock)"] || !got["self == oldSelf"] || got["has(self.cidrBlock) == has(oldSelf.cidrBlock)"] {
+		t.Errorf("replacement rules: %v", got)
+	}
+}
+
+// Adoption can never fill a write-only property, and an update skips one
+// that is also create-only, so adding it stays refused.
+func TestCreateOnlyWriteOnlyStaysRefusedForReplacements(t *testing.T) {
+	ty := registry.ByTypeName("AWS::EC2::Subnet")
+	crd, _, err := crdgen.Generate(ty.Schema(), crdgen.Options{Group: ty.Group, Version: ty.Version, Kind: ty.Kind, AddCreateOnly: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]bool{}
+	for _, v := range crd.Spec.Versions[0].Schema.OpenAPIV3Schema.Properties["spec"].XValidations {
+		got[v.Rule] = true
+	}
+	if !got["has(self.ipv4NetmaskLength) == has(oldSelf.ipv4NetmaskLength)"] {
+		t.Errorf("a write-only create-only field can be added: %v", got)
+	}
+}

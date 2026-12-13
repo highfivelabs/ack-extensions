@@ -127,7 +127,9 @@ and account guardrails live in `tf-infra` under
 `.github/workflows/live-aws.yml` (BND-512) runs `tests/immutable/matrix.sh`,
 the matrix of [`mutation-matrix.md`](mutation-matrix.md), with the install's
 create-only admission policies, against the sandbox account in us-east-2.
-Nothing has run yet.
+Nothing has run yet. It runs ACK's kinds only: no Cloud Control kind, the
+five that take over ACK's ec2 kinds included
+([`cloudcontrol-replacements.md`](cloudcontrol-replacements.md)).
 
 **Starting one:** Actions, `live-aws`, "Run workflow" on `main`, leaving
 `dry_run` off; a reviewer then approves the `live` environment. `only` runs

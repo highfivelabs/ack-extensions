@@ -72,6 +72,12 @@ type Options struct {
 	Unproven string
 	// NeverDelete becomes the AnnotationNeverDelete annotation.
 	NeverDelete bool
+	// AddCreateOnly lets an update add a create-only field the object did
+	// not have (it still cannot change or lose one): adoption writes spec
+	// from AWS, and the reconciler reports a value AWS does not hold as
+	// Terminal. For the kinds that take over one of ACK's (ReplacesACK),
+	// which a user moves to by adopting.
+	AddCreateOnly bool
 	// References are the overlay's reference fields, checked and filled by
 	// cfn.Schema.References.
 	References []cfn.Reference
@@ -99,11 +105,13 @@ type gen struct {
 	sets    cfn.Sets
 	secrets map[string]bool
 	rep     *Report
+	// addCreateOnly is Options.AddCreateOnly.
+	addCreateOnly bool
 }
 
 // Generate makes the CRD.
 func Generate(s *cfn.Schema, o Options) (*apiextv1.CustomResourceDefinition, *Report, error) {
-	g := &gen{s: s, sets: s.Sets(), secrets: map[string]bool{}, rep: &Report{TypeName: s.TypeName}}
+	g := &gen{s: s, sets: s.Sets(), secrets: map[string]bool{}, rep: &Report{TypeName: s.TypeName}, addCreateOnly: o.AddCreateOnly}
 	paths, err := s.SecretPaths(o.Secrets)
 	if err != nil {
 		return nil, nil, err

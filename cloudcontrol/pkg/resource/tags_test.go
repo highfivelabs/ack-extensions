@@ -72,3 +72,62 @@ func TestEnsureTagsKeyOrder(t *testing.T) {
 		}
 	}
 }
+
+// An adopted resource's tags are the server's until the object lists them:
+// the default tags are laid over what AWS holds, not used as the whole
+// list (BND-509: the adoption's spec patch can be refused, or the resource
+// has no tags of its own).
+func TestAdoptedResourceWithUnlistedTags(t *testing.T) {
+	ty := registry.ByTypeName("AWS::EC2::VPC")
+	m := &manager{t: ty, s: ty.Schema(), log: logr.Discard(), cfg: ackcfg.Config{ResourceTags: []string{"a=1"}}}
+	d := &descriptor{t: ty}
+	tag := func(k, v string) any { return map[string]any{"key": k, "value": v} }
+	object := func(adopt bool, spec map[string]any) *resource {
+		r := &resource{t: ty, u: &unstructured.Unstructured{Object: map[string]any{"spec": spec}}}
+		if adopt {
+			r.u.SetAnnotations(map[string]string{"services.k8s.aws/adoption-policy": "adopt"})
+		}
+		if err := m.EnsureTags(context.Background(), r, acktypes.ServiceControllerMetadata{ServiceAlias: "cloudcontrol"}); err != nil {
+			t.Fatal(err)
+		}
+		return r
+	}
+	tags := func(r *resource) map[string]any {
+		out := map[string]any{}
+		list, _ := r.spec()["tags"].([]any)
+		for _, x := range list {
+			tm := x.(map[string]any)
+			out[tm["key"].(string)] = tm["value"]
+		}
+		return out
+	}
+
+	desired := object(true, map[string]any{})
+	if v, ok := desired.spec()["tags"]; ok {
+		t.Fatalf("spec got tags %v before AWS's were read", v)
+	}
+	server := object(false, map[string]any{})
+	server.setSpec(map[string]any{"tags": []any{tag("team", "x"), tag("a", "0")}})
+	if delta := d.Delta(desired, server); !delta.DifferentAt("Spec.tags") {
+		t.Errorf("a default tag AWS holds with another value: delta %v", delta.Differences)
+	}
+	if got := tags(desired.withServerTags(server)); len(got) != 2 || got["team"] != "x" || got["a"] != "1" {
+		t.Errorf("tags to send: %v, want AWS's with the default over them", got)
+	}
+	server.setSpec(map[string]any{"tags": []any{tag("team", "x"), tag("a", "1")}})
+	if delta := d.Delta(desired, server); delta.DifferentAt("Spec") {
+		t.Errorf("tags already there: delta %v", delta.Differences)
+	}
+	// Carried through the runtime's copies.
+	if got := tags(desired.DeepCopy().(*resource).withServerTags(server)); got["team"] != "x" {
+		t.Errorf("a copy lost the pending defaults: %v", got)
+	}
+
+	// Listed tags are the object's, adopted or not; so are a new object's.
+	if got := tags(object(true, map[string]any{"tags": []any{tag("z", "9")}})); len(got) != 2 {
+		t.Errorf("an adopted object's listed tags get the defaults: %v", got)
+	}
+	if got := tags(object(false, map[string]any{})); len(got) != 1 || got["a"] != "1" {
+		t.Errorf("a new object's tags are %v, want the default", got)
+	}
+}
