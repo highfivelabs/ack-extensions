@@ -183,7 +183,9 @@ func build(c config) (*model, error) {
 	}
 
 	// Ours, through Cloud Control: the CRD names its CloudFormation type,
-	// so the resource is exact.
+	// so the resource is exact. The kinds that take over ACK's
+	// (config/crds-replacing-ack) are left out: they are opt-in and ACK
+	// serves their types until live runs agree (BND-509).
 	ccFiles, err := filepath.Glob(filepath.Join(c.root, "cloudcontrol", "config", "crds", "*_*.yaml"))
 	if err != nil {
 		return nil, err
