@@ -21,7 +21,14 @@ import (
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	v4 "github.com/aws/aws-sdk-go-v2/aws/signer/v4"
+
+	"github.com/highfivelabs/ack-extensions/pkg/fakeaws"
 )
+
+// bucketHost is an S3 virtual-hosted request's Host: the bucket, then the
+// name of the in-cluster Service the mutation matrix's controllers take for
+// their endpoint (tests/immutable/cluster.sh).
+var bucketHost = regexp.MustCompile(`^([a-z0-9][a-z0-9.-]*)\.moto\.fake-aws\.svc(?:\.cluster\.local)?(?::\d+)?$`)
 
 // Forwarder is the ACK-kind tests' (tests/e2e) counterpart of the
 // Recorder: a loopback URL that is the one endpoint of the managers and of
@@ -39,6 +46,10 @@ type Forwarder struct {
 	srv     *httptest.Server
 	client  *http.Client
 
+	// upstream, when set, takes every request in place of AWS: the mutation
+	// matrix's dry run, against moto (hack/live/forward).
+	upstream string
+
 	mu    sync.Mutex
 	calls map[string]int // "service Action" -> count, for the run's log
 }
@@ -47,8 +58,8 @@ type Forwarder struct {
 // services of the ACK-generated kinds and of the tests' fixtures.
 var ForwardedServices = map[string]bool{
 	"application-autoscaling": true, "autoscaling": true, "ec2": true, "ecr": true,
-	"ecs": true, "elasticloadbalancing": true, "events": true, "iam": true, "kms": true,
-	"lambda": true, "logs": true, "organizations": true, "rds": true, "s3": true,
+	"ecs": true, "eks": true, "elasticloadbalancing": true, "events": true, "iam": true, "kms": true,
+	"lambda": true, "logs": true, "organizations": true, "rds": true, "route53": true, "s3": true,
 	"scheduler": true, "secretsmanager": true, "sqs": true, "ssm": true, "sts": true,
 	"wafv2": true,
 }
@@ -57,6 +68,21 @@ var ForwardedServices = map[string]bool{
 func NewForwarder(r *Run) *Forwarder {
 	return &Forwarder{cfg: r.Config, account: r.Account, client: &http.Client{Timeout: 120 * time.Second}, calls: map[string]int{}}
 }
+
+// NewDryForwarder forwards to a fake on loopback in place of AWS, so a dry
+// run takes the same path as a live one. cfg must hold fake credentials.
+func NewDryForwarder(cfg aws.Config, account, upstream string) (*Forwarder, error) {
+	e, err := fakeaws.Parse(upstream, fakeaws.Loopback)
+	if err != nil {
+		return nil, fmt.Errorf("live forwarder: dry run: %w", err)
+	}
+	f := NewForwarder(&Run{Config: cfg, Account: account})
+	f.upstream = e.String()
+	return f, nil
+}
+
+// Handler serves the forwarder on a listener of the caller's.
+func (f *Forwarder) Handler() http.Handler { return http.HandlerFunc(f.serve) }
 
 // Start listens on loopback and returns the URL.
 func (f *Forwarder) Start() string {
@@ -89,6 +115,8 @@ func (f *Forwarder) target(service, region string, req *http.Request) (host, sig
 	switch service {
 	case "iam":
 		return "iam.amazonaws.com", "us-east-1", nil
+	case "route53":
+		return "route53.amazonaws.com", "us-east-1", nil
 	case "organizations":
 		return "organizations.us-east-1.amazonaws.com", "us-east-1", nil
 	case "ecr":
@@ -124,7 +152,17 @@ func (f *Forwarder) serve(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 	f.count(service, req, body)
-	out, err := http.NewRequestWithContext(req.Context(), req.Method, "https://"+host+req.URL.RequestURI(), bytes.NewReader(body))
+	url := "https://" + host + req.URL.RequestURI()
+	if f.upstream != "" {
+		url = f.upstream + req.URL.RequestURI()
+	}
+	if m := bucketHost.FindStringSubmatch(req.Host); m != nil && service == "s3" {
+		url = "https://" + m[1] + "." + host + req.URL.RequestURI()
+		if f.upstream != "" {
+			url = f.upstream + "/" + m[1] + req.URL.RequestURI()
+		}
+	}
+	out, err := http.NewRequestWithContext(req.Context(), req.Method, url, bytes.NewReader(body))
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadGateway)
 		return

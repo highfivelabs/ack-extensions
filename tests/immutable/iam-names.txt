@@ -1,0 +1,14 @@
+# The IAM roles and policies the mutation matrix makes on a live run, each
+# under hfl-live-ack-. The live-test role may not list IAM, so the cleanup
+# (task live-matrix-sweep, hack/live/sweep) looks each name up; matrix.py
+# refuses to make one that is not here.
+role matrix-eks-a
+role matrix-eks-b
+role role-desc
+role role-path
+role role-name-old
+role role-name-new
+policy pol-doc
+policy pol-desc
+policy pol-name-old
+policy pol-name-new

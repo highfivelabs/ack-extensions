@@ -8,3 +8,6 @@
 
 # Local git worktrees: highfivelabs/workspace rule (HFL-862).
 /.worktrees/
+
+# Output of the test tasks and live runs.
+/offload-artifacts/
