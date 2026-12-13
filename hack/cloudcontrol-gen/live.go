@@ -51,8 +51,8 @@ const liveSplitChars = 5900
 //
 // Current live-test identity (BND-502): the tf-infra role hfl-ack-live-tests
 // in hfl-test (us-east-2), assumed from GitHub Actions over OIDC in the
-// `live` environment on `main` with a reviewer's approval (workflow_dispatch
-// planned; see docs/live-runs.md). The earlier offload-VM role
+// `live` environment on `main` with a reviewer's approval (see
+// docs/live-runs.md). The earlier offload-VM role
 // ack-extensions-live-tests was an instance of the catalog's
 // google-federated-role chart (its tests/ack-extensions-live-tests.values.yaml),
 // deployed through ACK, which adopted the role the first stack made
