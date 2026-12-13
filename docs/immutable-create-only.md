@@ -226,8 +226,8 @@ the exclusions are in `hack/ack-immutable/main.go`.
 | lambda | Version | `ProvisionedConcurrencyConfig` | `provisionedConcurrencyConfig` | excluded: the controller changes it in place (`updateProvisionedConcurrency`) |
 | lambda | Version | `RuntimePolicy` |  | no spec field |
 | rds | DBCluster | `ClusterScalabilityType` |  | no spec field |
-| rds | DBCluster | `DBClusterIdentifier` | `dbClusterIdentifier` | marked |
-| rds | DBCluster | `DBSubnetGroupName` | `dbSubnetGroupName` | marked |
+| rds | DBCluster | `DBClusterIdentifier` | `dbClusterIdentifier` | marked in the CRD only: AWS stores it in lower case |
+| rds | DBCluster | `DBSubnetGroupName` | `dbSubnetGroupName` | marked in the CRD only: AWS stores it in lower case |
 | rds | DBCluster | `DBSystemId` | `dbSystemID` | marked |
 | rds | DBCluster | `DatabaseName` | `databaseName` | marked |
 | rds | DBCluster | `EngineMode` | `engineMode` | excluded: `ModifyDBCluster` changes it (Serverless v1 to provisioned) |
@@ -236,7 +236,7 @@ the exclusions are in `hack/ack-immutable/main.go`.
 | rds | DBCluster | `RestoreToTime` | `restoreToTime` | marked |
 | rds | DBCluster | `RestoreType` | `restoreType` | marked |
 | rds | DBCluster | `SnapshotIdentifier` | `snapshotIdentifier` | marked |
-| rds | DBCluster | `SourceDBClusterIdentifier` | `sourceDBClusterIdentifier` | marked |
+| rds | DBCluster | `SourceDBClusterIdentifier` | `sourceDBClusterIdentifier` | marked in the CRD only: AWS stores it in lower case |
 | rds | DBCluster | `SourceDbClusterResourceId` |  | no spec field |
 | rds | DBCluster | `SourceRegion` | `sourceRegion` | marked |
 | rds | DBCluster | `StorageEncrypted` | `storageEncrypted` | marked |
@@ -246,17 +246,17 @@ the exclusions are in `hack/ack-immutable/main.go`.
 | rds | DBCluster | `Engine` | `engine` | conditional: not marked |
 | rds | DBCluster | `GlobalClusterIdentifier` | `globalClusterIdentifier` | conditional: not marked |
 | rds | DBCluster | `MasterUsername` | `masterUsername` | conditional: not marked |
-| rds | DBClusterEndpoint | `DBClusterEndpointIdentifier` | `dbClusterEndpointIdentifier` | marked |
-| rds | DBClusterEndpoint | `DBClusterIdentifier` | `dbClusterIdentifier` | marked |
-| rds | DBClusterParameterGroup | `DBClusterParameterGroupName` | `name` | marked |
+| rds | DBClusterEndpoint | `DBClusterEndpointIdentifier` | `dbClusterEndpointIdentifier` | marked in the CRD only: AWS stores it in lower case |
+| rds | DBClusterEndpoint | `DBClusterIdentifier` | `dbClusterIdentifier` | marked in the CRD only: AWS stores it in lower case |
+| rds | DBClusterParameterGroup | `DBClusterParameterGroupName` | `name` | marked in the CRD only: AWS stores it in lower case |
 | rds | DBClusterParameterGroup | `Description` | `description` | marked |
 | rds | DBClusterParameterGroup | `Family` | `family` | marked |
 | rds | DBClusterSnapshot | `-` |  | no CloudFormation type: not classified |
 | rds | DBInstance | `BackupTarget` | `backupTarget` | marked |
 | rds | DBInstance | `CharacterSetName` | `characterSetName` | marked |
 | rds | DBInstance | `CustomIAMInstanceProfile` | `customIAMInstanceProfile` | marked |
-| rds | DBInstance | `DBClusterIdentifier` | `dbClusterIdentifier` | marked |
-| rds | DBInstance | `DBInstanceIdentifier` | `dbInstanceIdentifier` | marked |
+| rds | DBInstance | `DBClusterIdentifier` | `dbClusterIdentifier` | marked in the CRD only: AWS stores it in lower case |
+| rds | DBInstance | `DBInstanceIdentifier` | `dbInstanceIdentifier` | marked in the CRD only: AWS stores it in lower case |
 | rds | DBInstance | `DBName` | `dbName` | marked |
 | rds | DBInstance | `DBSubnetGroupName` | `dbSubnetGroupName` | excluded: `ModifyDBInstance` moves an instance to another VPC's subnet group |
 | rds | DBInstance | `DBSystemId` |  | no spec field |
@@ -282,7 +282,7 @@ the exclusions are in `hack/ack-immutable/main.go`.
 | rds | DBInstance | `SourceDBInstanceIdentifier` | `sourceDBInstanceIdentifier` | conditional: not marked |
 | rds | DBInstance | `SourceDbiResourceId` |  | conditional: not marked |
 | rds | DBInstance | `UseLatestRestorableTime` |  | conditional: not marked |
-| rds | DBParameterGroup | `DBParameterGroupName` | `name` | marked |
+| rds | DBParameterGroup | `DBParameterGroupName` | `name` | marked in the CRD only: AWS stores it in lower case |
 | rds | DBParameterGroup | `Description` | `description` | marked |
 | rds | DBParameterGroup | `Family` | `family` | marked |
 | rds | DBProxy | `DBProxyName` | `name` | marked |
@@ -290,12 +290,12 @@ the exclusions are in `hack/ack-immutable/main.go`.
 | rds | DBProxy | `EngineFamily` | `engineFamily` | marked |
 | rds | DBProxy | `TargetConnectionNetworkType` |  | no spec field |
 | rds | DBProxy | `VpcSubnetIds` | `vpcSubnetIDs` | marked |
-| rds | DBSnapshot | `DBInstanceIdentifier` | `dbInstanceIdentifier` | marked |
-| rds | DBSnapshot | `DBSnapshotIdentifier` | `dbSnapshotIdentifier` | marked |
-| rds | DBSubnetGroup | `DBSubnetGroupName` | `name` | marked |
+| rds | DBSnapshot | `DBInstanceIdentifier` | `dbInstanceIdentifier` | marked in the CRD only: AWS stores it in lower case |
+| rds | DBSnapshot | `DBSnapshotIdentifier` | `dbSnapshotIdentifier` | marked in the CRD only: AWS stores it in lower case |
+| rds | DBSubnetGroup | `DBSubnetGroupName` | `name` | marked in the CRD only: AWS stores it in lower case |
 | rds | GlobalCluster | `Engine` | `engine` | marked |
-| rds | GlobalCluster | `GlobalClusterIdentifier` | `globalClusterIdentifier` | marked |
-| rds | GlobalCluster | `SourceDBClusterIdentifier` | `sourceDBClusterIdentifier` | marked |
+| rds | GlobalCluster | `GlobalClusterIdentifier` | `globalClusterIdentifier` | marked in the CRD only: AWS stores it in lower case |
+| rds | GlobalCluster | `SourceDBClusterIdentifier` | `sourceDBClusterIdentifier` | marked in the CRD only: AWS stores it in lower case |
 | rds | GlobalCluster | `StorageEncrypted` | `storageEncrypted` | marked |
 | s3 | Bucket | `BucketName` | `name` | already marked upstream |
 | s3 | Bucket | `BucketNamePrefix` |  | no spec field |

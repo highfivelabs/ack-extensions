@@ -1,5 +1,5 @@
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbclusterendpoints.yaml b/config/crd/bases/rds.services.k8s.aws_dbclusterendpoints.yaml
-index a3b70f2681b6..b9d3578adb9e 100644
+index a3b70f2681b6..a7d6e42a011d 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbclusterendpoints.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbclusterendpoints.yaml
 @@ -60,11 +60,17 @@ spec:
@@ -8,7 +8,7 @@ index a3b70f2681b6..b9d3578adb9e 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                dbClusterIdentifier:
                  description: |-
                    The DB cluster identifier of the DB cluster associated with the endpoint.
@@ -16,12 +16,12 @@ index a3b70f2681b6..b9d3578adb9e 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                dbClusterIdentifierRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbclusterparametergroups.yaml b/config/crd/bases/rds.services.k8s.aws_dbclusterparametergroups.yaml
-index 88cf8a5b4e39..7371b315fb24 100644
+index 88cf8a5b4e39..396cdcd62422 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbclusterparametergroups.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbclusterparametergroups.yaml
 @@ -49,6 +49,9 @@ spec:
@@ -50,12 +50,12 @@ index 88cf8a5b4e39..7371b315fb24 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                parameterOverrides:
                  additionalProperties:
                    type: string
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbclusters.yaml b/config/crd/bases/rds.services.k8s.aws_dbclusters.yaml
-index 9a7fd87ebfcd..a543678fe6eb 100644
+index 9a7fd87ebfcd..40ad1b3b9b60 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbclusters.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbclusters.yaml
 @@ -153,6 +153,9 @@ spec:
@@ -74,7 +74,7 @@ index 9a7fd87ebfcd..a543678fe6eb 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                dbClusterInstanceClass:
                  description: |-
                    The compute and memory capacity of each DB instance in the Multi-AZ DB cluster,
@@ -84,7 +84,7 @@ index 9a7fd87ebfcd..a543678fe6eb 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                dbSubnetGroupRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
@@ -144,7 +144,7 @@ index 9a7fd87ebfcd..a543678fe6eb 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                sourceDBClusterIdentifierRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
@@ -178,7 +178,7 @@ index 9a7fd87ebfcd..a543678fe6eb 100644
                  description: |-
                    A list of EC2 VPC security groups to associate with this DB cluster.
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbinstances.yaml b/config/crd/bases/rds.services.k8s.aws_dbinstances.yaml
-index e420bed6f444..5c400f507aa6 100644
+index e420bed6f444..9995c6e0fe53 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbinstances.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbinstances.yaml
 @@ -216,6 +216,9 @@ spec:
@@ -217,7 +217,7 @@ index e420bed6f444..5c400f507aa6 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                dbClusterIdentifierRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
@@ -227,7 +227,7 @@ index e420bed6f444..5c400f507aa6 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                dbName:
                  description: |-
                    The meaning of this parameter differs according to the database engine you
@@ -292,7 +292,7 @@ index e420bed6f444..5c400f507aa6 100644
                  description: |-
                    Specifies whether the DB instance class of the DB instance uses its default
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbparametergroups.yaml b/config/crd/bases/rds.services.k8s.aws_dbparametergroups.yaml
-index 3bde690464fa..b7572a35409a 100644
+index 3bde690464fa..8c0c5f7c7d8f 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbparametergroups.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbparametergroups.yaml
 @@ -48,6 +48,9 @@ spec:
@@ -321,7 +321,7 @@ index 3bde690464fa..b7572a35409a 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                parameterOverrides:
                  additionalProperties:
                    type: string
@@ -360,7 +360,7 @@ index 2b7ac3c2b90b..b2682bece9bc 100644
                  items:
                    description: "AWSResourceReferenceWrapper provides a wrapper around
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbsnapshots.yaml b/config/crd/bases/rds.services.k8s.aws_dbsnapshots.yaml
-index 060caa0fdc61..e6745e759e70 100644
+index 060caa0fdc61..f3fe4f9fab02 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbsnapshots.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbsnapshots.yaml
 @@ -52,6 +52,9 @@ spec:
@@ -369,7 +369,7 @@ index 060caa0fdc61..e6745e759e70 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                dbInstanceIdentifierRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
@@ -379,12 +379,12 @@ index 060caa0fdc61..e6745e759e70 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                tags:
                  items:
                    description: |-
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbsubnetgroups.yaml b/config/crd/bases/rds.services.k8s.aws_dbsubnetgroups.yaml
-index 7b132184ab23..fd3e2bac2b3a 100644
+index 7b132184ab23..ab745beec4ea 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbsubnetgroups.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbsubnetgroups.yaml
 @@ -63,6 +63,9 @@ spec:
@@ -393,12 +393,12 @@ index 7b132184ab23..fd3e2bac2b3a 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                subnetIDs:
                  description: The EC2 Subnet IDs for the DB subnet group.
                  items:
 diff --git a/config/crd/bases/rds.services.k8s.aws_globalclusters.yaml b/config/crd/bases/rds.services.k8s.aws_globalclusters.yaml
-index ff97a4723f9f..82ff11e551f0 100644
+index ff97a4723f9f..b660fa53cf10 100644
 --- a/config/crd/bases/rds.services.k8s.aws_globalclusters.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_globalclusters.yaml
 @@ -70,6 +70,9 @@ spec:
@@ -417,7 +417,7 @@ index ff97a4723f9f..82ff11e551f0 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                sourceDBClusterIdentifier:
                  description: |-
                    The Amazon Resource Name (ARN) to use as the primary cluster of the global
@@ -427,7 +427,7 @@ index ff97a4723f9f..82ff11e551f0 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                sourceDBClusterIdentifierRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
@@ -442,10 +442,10 @@ index ff97a4723f9f..82ff11e551f0 100644
                  description: Tags to assign to the global cluster.
                  items:
 diff --git a/generator.yaml b/generator.yaml
-index 10331fbcb445..f9e1895395f0 100644
+index 10331fbcb445..bc7a8ea87d35 100644
 --- a/generator.yaml
 +++ b/generator.yaml
-@@ -193,10 +193,17 @@ resources:
+@@ -193,6 +193,12 @@ resources:
          - StorageQuotaExceeded
          - StorageTypeNotAvailableFault
      fields:
@@ -458,20 +458,7 @@ index 10331fbcb445..f9e1895395f0 100644
        DestinationRegion:
          set:
            - ignore: all
-       DBClusterIdentifier:
-+        is_immutable: true
-         is_primary_key: true
-       MasterUserPassword:
-         is_secret: true
-@@ -263,6 +270,7 @@ resources:
-           resource: DBClusterParameterGroup
-           path: Spec.Name
-       DBSubnetGroupName:
-+        is_immutable: true
-         references:
-           resource: DBSubnetGroup
-           path: Spec.Name
-@@ -272,10 +280,12 @@ resources:
+@@ -272,6 +278,7 @@ resources:
            service_name: ec2
            path: Status.ID
        SnapshotIdentifier:
@@ -479,12 +466,7 @@ index 10331fbcb445..f9e1895395f0 100644
          from:
            operation: RestoreDBClusterFromSnapshot
            path: SnapshotIdentifier
-       SourceDBClusterIdentifier:
-+        is_immutable: true
-         from:
-           operation: RestoreDBClusterToPointInTime
-           path: SourceDBClusterIdentifier
-@@ -283,14 +293,17 @@ resources:
+@@ -283,14 +290,17 @@ resources:
            resource: DBCluster
            path: Spec.DBClusterIdentifier
        RestoreType:
@@ -502,7 +484,7 @@ index 10331fbcb445..f9e1895395f0 100644
          from:
            operation: RestoreDBClusterToPointInTime
            path: UseLatestRestorableTime
-@@ -315,6 +328,7 @@ resources:
+@@ -315,6 +325,7 @@ resources:
          late_initialize:
            skip_incomplete_check: {}
        DatabaseName:
@@ -510,7 +492,7 @@ index 10331fbcb445..f9e1895395f0 100644
          late_initialize:
            skip_incomplete_check: {}
        DeletionProtection:
-@@ -342,6 +356,7 @@ resources:
+@@ -342,6 +353,7 @@ resources:
          late_initialize:
            skip_incomplete_check: {}
        StorageEncrypted:
@@ -518,7 +500,7 @@ index 10331fbcb445..f9e1895395f0 100644
          late_initialize:
            skip_incomplete_check: {}
        # Omitted by DescribeDBClusters for the default "aurora" storage type;
-@@ -392,7 +407,12 @@ resources:
+@@ -392,6 +404,10 @@ resources:
        sdk_create_post_set_output:
          template_path: hooks/db_cluster_parameter_group/sdk_create_post_set_output.go.tpl
      fields:
@@ -527,11 +509,9 @@ index 10331fbcb445..f9e1895395f0 100644
 +      Description:
 +        is_immutable: true
        Name:
-+        is_immutable: true
          is_primary_key: true
        Parameters:
-         from:
-@@ -444,11 +464,20 @@ resources:
+@@ -444,6 +460,14 @@ resources:
      update_operation:
        omit_unchanged_fields: true
      fields:
@@ -546,13 +526,7 @@ index 10331fbcb445..f9e1895395f0 100644
        AvailabilityZone:
          late_initialize:
            skip_incomplete_check: {}
-         is_immutable: true
-       DBInstanceIdentifier:
-+        is_immutable: true
-         is_primary_key: true
-       DBInstanceStatus:
-         print:
-@@ -486,6 +515,7 @@ resources:
+@@ -486,6 +510,7 @@ resources:
            service_name: ec2
            path: Status.ID
        BackupTarget:
@@ -560,7 +534,7 @@ index 10331fbcb445..f9e1895395f0 100644
          late_initialize:
            skip_incomplete_check: {}
        NetworkType:
-@@ -520,11 +550,13 @@ resources:
+@@ -520,11 +545,13 @@ resources:
          compare:
            is_ignored: true
        MasterUsername:
@@ -574,7 +548,7 @@ index 10331fbcb445..f9e1895395f0 100644
          late_initialize:
            skip_incomplete_check: {}
          compare:
-@@ -570,6 +602,7 @@ resources:
+@@ -570,6 +597,7 @@ resources:
          late_initialize:
            skip_incomplete_check: {}
        StorageEncrypted:
@@ -582,15 +556,7 @@ index 10331fbcb445..f9e1895395f0 100644
          late_initialize:
            skip_incomplete_check: {}
        StorageThroughput:
-@@ -593,6 +626,7 @@ resources:
-         late_initialize:
-           skip_incomplete_check: {}
-       DBClusterIdentifier:
-+        is_immutable: true
-         references:
-           resource: DBCluster
-           path: Spec.DBClusterIdentifier
-@@ -631,6 +665,7 @@ resources:
+@@ -631,6 +659,7 @@ resources:
            operation: CreateDBInstanceReadReplica
            path: ReplicaMode
        SourceRegion:
@@ -598,7 +564,7 @@ index 10331fbcb445..f9e1895395f0 100644
          from:
            operation: CreateDBInstanceReadReplica
            path: SourceRegion
-@@ -670,9 +705,15 @@ resources:
+@@ -670,6 +699,10 @@ resources:
        sdk_update_pre_build_request:
          template_path: hooks/global_cluster/sdk_update_pre_build_request.go.tpl
      fields:
@@ -607,14 +573,9 @@ index 10331fbcb445..f9e1895395f0 100644
 +      Engine:
 +        is_immutable: true
        GlobalClusterIdentifier:
-+        is_immutable: true
          is_primary_key: true
        SourceDBClusterIdentifier:
-+        is_immutable: true
-         references:
-           resource: DBCluster
-           path: Status.ACKResourceMetadata.ARN
-@@ -708,7 +749,12 @@ resources:
+@@ -708,6 +741,10 @@ resources:
        sdk_create_post_set_output:
          template_path: hooks/db_parameter_group/sdk_create_post_set_output.go.tpl
      fields:
@@ -623,19 +584,9 @@ index 10331fbcb445..f9e1895395f0 100644
 +      Description:
 +        is_immutable: true
        Name:
-+        is_immutable: true
          is_primary_key: true
        ParameterOverrides:
-         custom_field:
-@@ -767,6 +813,7 @@ resources:
-           resource: Subnet
-           path: Status.SubnetID
-       Name:
-+        is_immutable: true
-         is_primary_key: true
-       Tags:
-         compare:
-@@ -777,7 +824,10 @@ resources:
+@@ -777,7 +814,10 @@ resources:
        terminal_codes:
          - InvalidSubnet
      fields:
@@ -646,7 +597,7 @@ index 10331fbcb445..f9e1895395f0 100644
          is_primary_key: true
        RoleARN:
          references:
-@@ -790,6 +840,7 @@ resources:
+@@ -790,6 +830,7 @@ resources:
            service_name: ec2
            path: Status.ID
        VpcSubnetIds:
@@ -654,30 +605,8 @@ index 10331fbcb445..f9e1895395f0 100644
          references:
            resource: Subnet
            service_name: ec2
-@@ -822,8 +873,10 @@ resources:
-   DBSnapshot:
-     fields:
-       DBSnapshotIdentifier:
-+        is_immutable: true
-         is_primary_key: true
-       DBInstanceIdentifier:
-+        is_immutable: true
-         references:
-           resource: DBInstance
-           path: Spec.DBInstanceIdentifier
-@@ -870,8 +923,10 @@ resources:
-       # the spec...but i also want to keep the standard we have..
-       # any thoughts?
-       DBClusterEndpointIdentifier:
-+        is_immutable: true
-         is_primary_key: true
-       DBClusterIdentifier:
-+        is_immutable: true
-         references:
-           resource: DBCluster
-           path: Spec.DBClusterIdentifier
 diff --git a/helm/crds/rds.services.k8s.aws_dbclusterendpoints.yaml b/helm/crds/rds.services.k8s.aws_dbclusterendpoints.yaml
-index 3a14c07fa136..6c60c0288e26 100644
+index 3a14c07fa136..c9c1b8bfa831 100644
 --- a/helm/crds/rds.services.k8s.aws_dbclusterendpoints.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbclusterendpoints.yaml
 @@ -60,11 +60,17 @@ spec:
@@ -686,7 +615,7 @@ index 3a14c07fa136..6c60c0288e26 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                dbClusterIdentifier:
                  description: |-
                    The DB cluster identifier of the DB cluster associated with the endpoint.
@@ -694,12 +623,12 @@ index 3a14c07fa136..6c60c0288e26 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                dbClusterIdentifierRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
 diff --git a/helm/crds/rds.services.k8s.aws_dbclusterparametergroups.yaml b/helm/crds/rds.services.k8s.aws_dbclusterparametergroups.yaml
-index 88cf8a5b4e39..7371b315fb24 100644
+index 88cf8a5b4e39..396cdcd62422 100644
 --- a/helm/crds/rds.services.k8s.aws_dbclusterparametergroups.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbclusterparametergroups.yaml
 @@ -49,6 +49,9 @@ spec:
@@ -728,12 +657,12 @@ index 88cf8a5b4e39..7371b315fb24 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                parameterOverrides:
                  additionalProperties:
                    type: string
 diff --git a/helm/crds/rds.services.k8s.aws_dbclusters.yaml b/helm/crds/rds.services.k8s.aws_dbclusters.yaml
-index 9a7fd87ebfcd..a543678fe6eb 100644
+index 9a7fd87ebfcd..40ad1b3b9b60 100644
 --- a/helm/crds/rds.services.k8s.aws_dbclusters.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbclusters.yaml
 @@ -153,6 +153,9 @@ spec:
@@ -752,7 +681,7 @@ index 9a7fd87ebfcd..a543678fe6eb 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                dbClusterInstanceClass:
                  description: |-
                    The compute and memory capacity of each DB instance in the Multi-AZ DB cluster,
@@ -762,7 +691,7 @@ index 9a7fd87ebfcd..a543678fe6eb 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                dbSubnetGroupRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
@@ -822,7 +751,7 @@ index 9a7fd87ebfcd..a543678fe6eb 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                sourceDBClusterIdentifierRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
@@ -856,7 +785,7 @@ index 9a7fd87ebfcd..a543678fe6eb 100644
                  description: |-
                    A list of EC2 VPC security groups to associate with this DB cluster.
 diff --git a/helm/crds/rds.services.k8s.aws_dbinstances.yaml b/helm/crds/rds.services.k8s.aws_dbinstances.yaml
-index 3497a01797ce..4652611463fd 100644
+index 3497a01797ce..df3de3264c9d 100644
 --- a/helm/crds/rds.services.k8s.aws_dbinstances.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbinstances.yaml
 @@ -216,6 +216,9 @@ spec:
@@ -895,7 +824,7 @@ index 3497a01797ce..4652611463fd 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                dbClusterIdentifierRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
@@ -905,7 +834,7 @@ index 3497a01797ce..4652611463fd 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                dbName:
                  description: |-
                    The meaning of this parameter differs according to the database engine you
@@ -970,7 +899,7 @@ index 3497a01797ce..4652611463fd 100644
                  description: |-
                    Specifies whether the DB instance class of the DB instance uses its default
 diff --git a/helm/crds/rds.services.k8s.aws_dbparametergroups.yaml b/helm/crds/rds.services.k8s.aws_dbparametergroups.yaml
-index 3bde690464fa..b7572a35409a 100644
+index 3bde690464fa..8c0c5f7c7d8f 100644
 --- a/helm/crds/rds.services.k8s.aws_dbparametergroups.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbparametergroups.yaml
 @@ -48,6 +48,9 @@ spec:
@@ -999,7 +928,7 @@ index 3bde690464fa..b7572a35409a 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                parameterOverrides:
                  additionalProperties:
                    type: string
@@ -1038,7 +967,7 @@ index 2b7ac3c2b90b..b2682bece9bc 100644
                  items:
                    description: "AWSResourceReferenceWrapper provides a wrapper around
 diff --git a/helm/crds/rds.services.k8s.aws_dbsnapshots.yaml b/helm/crds/rds.services.k8s.aws_dbsnapshots.yaml
-index 7730b9aef143..12e7e686918b 100644
+index 7730b9aef143..368748a0a7ca 100644
 --- a/helm/crds/rds.services.k8s.aws_dbsnapshots.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbsnapshots.yaml
 @@ -52,6 +52,9 @@ spec:
@@ -1047,7 +976,7 @@ index 7730b9aef143..12e7e686918b 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                dbInstanceIdentifierRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
@@ -1057,12 +986,12 @@ index 7730b9aef143..12e7e686918b 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                tags:
                  items:
                    description: |-
 diff --git a/helm/crds/rds.services.k8s.aws_dbsubnetgroups.yaml b/helm/crds/rds.services.k8s.aws_dbsubnetgroups.yaml
-index 7b132184ab23..fd3e2bac2b3a 100644
+index 7b132184ab23..ab745beec4ea 100644
 --- a/helm/crds/rds.services.k8s.aws_dbsubnetgroups.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbsubnetgroups.yaml
 @@ -63,6 +63,9 @@ spec:
@@ -1071,12 +1000,12 @@ index 7b132184ab23..fd3e2bac2b3a 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                subnetIDs:
                  description: The EC2 Subnet IDs for the DB subnet group.
                  items:
 diff --git a/helm/crds/rds.services.k8s.aws_globalclusters.yaml b/helm/crds/rds.services.k8s.aws_globalclusters.yaml
-index ff97a4723f9f..82ff11e551f0 100644
+index ff97a4723f9f..b660fa53cf10 100644
 --- a/helm/crds/rds.services.k8s.aws_globalclusters.yaml
 +++ b/helm/crds/rds.services.k8s.aws_globalclusters.yaml
 @@ -70,6 +70,9 @@ spec:
@@ -1095,7 +1024,7 @@ index ff97a4723f9f..82ff11e551f0 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                sourceDBClusterIdentifier:
                  description: |-
                    The Amazon Resource Name (ARN) to use as the primary cluster of the global
@@ -1105,7 +1034,7 @@ index ff97a4723f9f..82ff11e551f0 100644
                  type: string
 +                x-kubernetes-validations:
 +                - message: Value is immutable once set
-+                  rule: self == oldSelf
++                  rule: self == oldSelf || self == oldSelf.lowerAscii()
                sourceDBClusterIdentifierRef:
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax

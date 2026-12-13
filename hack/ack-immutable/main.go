@@ -80,6 +80,29 @@ var excluded = map[string]string{
 	"rds.DBInstance.KmsKeyId":                               "AWS answers with the key's ARN and the controller writes it back into the spec, which the rule would refuse",
 }
 
+// lowercased holds the names AWS stores in lower case. The controller writes
+// the stored value back into the spec, so their rule lets exactly that change
+// through. The generator cannot emit such a rule, so these are marked in the
+// CRDs only, not in generator.yaml.
+var lowercased = map[string]bool{
+	"rds.DBCluster.DBClusterIdentifier":                       true,
+	"rds.DBCluster.DBSubnetGroupName":                         true,
+	"rds.DBCluster.SourceDBClusterIdentifier":                 true,
+	"rds.DBClusterEndpoint.DBClusterEndpointIdentifier":       true,
+	"rds.DBClusterEndpoint.DBClusterIdentifier":               true,
+	"rds.DBClusterParameterGroup.DBClusterParameterGroupName": true,
+	"rds.DBInstance.DBClusterIdentifier":                      true,
+	"rds.DBInstance.DBInstanceIdentifier":                     true,
+	"rds.DBParameterGroup.DBParameterGroupName":               true,
+	"rds.DBSnapshot.DBInstanceIdentifier":                     true,
+	"rds.DBSnapshot.DBSnapshotIdentifier":                     true,
+	"rds.DBSubnetGroup.DBSubnetGroupName":                     true,
+	"rds.GlobalCluster.GlobalClusterIdentifier":               true,
+	"rds.GlobalCluster.SourceDBClusterIdentifier":             true,
+}
+
+const lowerRule = "self == oldSelf || self == oldSelf.lowerAscii()"
+
 type row struct{ Service, Kind, Property, Field, Result string }
 
 func main() {
@@ -281,7 +304,7 @@ func field(spec *yaml.Node, kind string, segs []string) (names []string, marked,
 }
 
 // addRule inserts the CEL rule under a field of one CRD file.
-func addRule(file string, names []string) error {
+func addRule(file string, names []string, rule string) error {
 	root, lines, err := parse(file)
 	if err != nil {
 		return err
@@ -311,7 +334,7 @@ func addRule(file string, names []string) error {
 	lines = insert(lines, end,
 		indent+"x-kubernetes-validations:",
 		indent+"- message: "+celMessage,
-		indent+"  rule: "+celRule)
+		indent+"  rule: "+rule)
 	return os.WriteFile(file, []byte(strings.Join(lines, "")), 0o644)
 }
 
@@ -465,19 +488,24 @@ func run(zipPath, service, dir string) ([]row, error) {
 			case skip && reason != "":
 				r.Result = "excluded: " + reason
 			default:
-				goPath, err := goName(dir, c.kind, names)
-				if err != nil {
-					return nil, err
-				}
-				if err := mark(filepath.Join(dir, "generator.yaml"), sdkName(dir, c.kind), goPath); err != nil {
-					return nil, err
-				}
-				for _, f := range c.files {
-					if err := addRule(f, names); err != nil {
+				rule := celRule
+				r.Result = "marked"
+				if lowercased[key] {
+					rule, r.Result = lowerRule, "marked in the CRD only: AWS stores it in lower case"
+				} else {
+					goPath, err := goName(dir, c.kind, names)
+					if err != nil {
+						return nil, err
+					}
+					if err := mark(filepath.Join(dir, "generator.yaml"), sdkName(dir, c.kind), goPath); err != nil {
 						return nil, err
 					}
 				}
-				r.Result = "marked"
+				for _, f := range c.files {
+					if err := addRule(f, names, rule); err != nil {
+						return nil, err
+					}
+				}
 			}
 			rows = append(rows, r)
 		}
