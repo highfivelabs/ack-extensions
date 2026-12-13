@@ -446,6 +446,38 @@ func TestEC2ReplacementKinds(t *testing.T) {
 		return nil
 	})
 
+	// A VPC with no tags of its own, only the two ACK put there: adopting it
+	// rewrites them with this manager's values (BND-509).
+	const acks = "ec2-v0.0.0"
+	made, err := c.CreateVpc(e.ctx, &ec2.CreateVpcInput{CidrBlock: aws.String("10.61.0.0/16"), TagSpecifications: []ec2types.TagSpecification{{
+		ResourceType: ec2types.ResourceTypeVpc,
+		Tags:         []ec2types.Tag{{Key: aws.String("services.k8s.aws/controller-version"), Value: aws.String(acks)}},
+	}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	bare := objOf("AWS::EC2::VPC", "bare", map[string]any{})
+	bare.SetAnnotations(map[string]string{
+		"services.k8s.aws/adoption-policy": "adopt",
+		"services.k8s.aws/adoption-fields": fmt.Sprintf(`{"identifier": %q}`, aws.ToString(made.Vpc.VpcId)),
+	})
+	if err := e.c.Create(e.ctx, bare); err != nil {
+		t.Fatal(err)
+	}
+	e.waitSynced(t, bare)
+	eventually(t, 60*time.Second, "ACK's tag rewritten", func() error {
+		out, err := c.DescribeVpcs(e.ctx, &ec2.DescribeVpcsInput{VpcIds: []string{aws.ToString(made.Vpc.VpcId)}})
+		if err != nil {
+			return err
+		}
+		for _, tg := range out.Vpcs[0].Tags {
+			if aws.ToString(tg.Key) == "services.k8s.aws/controller-version" && aws.ToString(tg.Value) != acks {
+				return nil
+			}
+		}
+		return fmt.Errorf("tags %v", out.Vpcs[0].Tags)
+	})
+
 	for _, u := range []*unstructured.Unstructured{nat, rt, sg, sub, vpc} {
 		if err := e.c.Delete(e.ctx, u); err != nil {
 			t.Fatal(err)

@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -20,7 +21,6 @@ import (
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
 	ackrequeue "github.com/aws-controllers-k8s/runtime/pkg/requeue"
 	ackrt "github.com/aws-controllers-k8s/runtime/pkg/runtime"
-	acktags "github.com/aws-controllers-k8s/runtime/pkg/tags"
 	acktypes "github.com/aws-controllers-k8s/runtime/pkg/types"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/cloudcontrol"
@@ -360,6 +360,7 @@ func (m *manager) Create(ctx context.Context, res acktypes.AWSResource) (acktype
 // Update sends a JSON Patch of what differs (Patch has the rules).
 func (m *manager) Update(ctx context.Context, desiredRes, latestRes acktypes.AWSResource, _ *ackcompare.Delta) (acktypes.AWSResource, error) {
 	desired, latest := desiredRes.(*resource), latestRes.(*resource)
+	desired = desired.withServerTags(latest)
 	out := desired.DeepCopy().(*resource)
 	out.SetStatus(latest)
 	id := latest.identifier()
@@ -464,20 +465,29 @@ func (m *manager) EnsureTags(_ context.Context, res acktypes.AWSResource, md ack
 	}
 	spec := r.spec()
 	f := cfn.FieldName(tp)
-	existing, _ := spec[f].([]any)
 	// An adopted resource's tags are the server's until the object lists
 	// them: the defaults alone would be the whole list, and an update would
-	// remove the resource's tags (an adoption whose spec patch is refused
-	// leaves spec without them; BND-509).
+	// remove the resource's tags. They are laid over the server's instead,
+	// once those are read (withServerTags).
 	if _, listed := spec[f]; !listed && r.u.GetAnnotations()[ackv1alpha1.AnnotationAdoptionPolicy] == string(ackrt.AdoptionPolicy_Adopt) {
+		r.unlistedDefaults = defaults
 		return nil
 	}
-	have := acktags.NewTags()
-	for _, t := range existing {
+	spec[f] = withTags(spec[f], defaults, false)
+	r.setSpec(spec)
+	return nil
+}
+
+// withTags adds the default tags to a tag list: a key already there keeps
+// its value unless overwrite.
+func withTags(list any, defaults map[string]string, overwrite bool) []any {
+	existing, _ := list.([]any)
+	existing = slices.Clone(existing)
+	have := map[string]int{}
+	for i, t := range existing {
 		if tm, ok := t.(map[string]any); ok {
 			k, _ := tm["key"].(string)
-			v, _ := tm["value"].(string)
-			have[k] = v
+			have[k] = i
 		}
 	}
 	// In key order: defaults is a map, and a list built in its iteration
@@ -488,13 +498,29 @@ func (m *manager) EnsureTags(_ context.Context, res acktypes.AWSResource, md ack
 	}
 	sort.Strings(keys)
 	for _, k := range keys {
-		if _, ok := have[k]; !ok {
-			existing = append(existing, map[string]any{"key": k, "value": defaults[k]})
+		tag := map[string]any{"key": k, "value": defaults[k]}
+		switch i, ok := have[k]; {
+		case !ok:
+			existing = append(existing, tag)
+		case overwrite:
+			existing[i] = tag
 		}
 	}
-	spec[f] = existing
-	r.setSpec(spec)
-	return nil
+	return existing
+}
+
+// withServerTags is r, or for an adopted object that lists no tags, a copy
+// whose tags are the server's (latest's) with the default tags over them.
+func (r *resource) withServerTags(latest *resource) *resource {
+	if r.unlistedDefaults == nil {
+		return r
+	}
+	f := cfn.FieldName(r.schema().TagProperty())
+	out := r.DeepCopy().(*resource)
+	spec := out.spec()
+	spec[f] = withTags(latest.spec()[f], r.unlistedDefaults, true)
+	out.setSpec(spec)
+	return out
 }
 
 // FilterSystemTags drops ACK's default tags and aws: tags from the tag

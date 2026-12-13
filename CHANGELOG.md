@@ -28,8 +28,8 @@ design and the reasons are in `docs/plan.md`.
 - **Fixed: adopting a Cloud Control resource could remove its tags**
   (BND-509). Where the adoption's write of `spec` was refused (a create-only
   property the object did not give), the next update replaced every tag
-  with the controller's two. An object with `adoption-policy: adopt` that
-  lists no tags now leaves them alone.
+  with the controller's two. On an object with `adoption-policy: adopt` that
+  lists no tags, the default tags are now laid over the tags AWS holds.
 - **`s3.aws.hfl.dev` `Bucket`**: ACK s3-controller `v1.15.0`'s `Bucket`,
   the same kind in our group, fixed: ACK's read panics (a nil pointer) on
   a bucket whose `GetBucketEncryption` answers
