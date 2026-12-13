@@ -13,6 +13,10 @@
 //	go run -tags live ./hack/live/sweep --run ID   delete everything of run ID
 //	go run -tags live ./hack/live/sweep --list     list every live-run resource
 //
+// --suite matrix is the mutation matrix's (hack/live/matrix.sh): it deletes
+// everything under the marks of the live-test role, whichever run made it,
+// and fails unless a fresh listing then finds nothing (matrix.go).
+//
 // --suite cloudcontrol or ack sweeps only that suite's kinds (the default,
 // all, sweeps both); hack/live/run.sh passes its own suite.
 package main
@@ -39,10 +43,27 @@ func main() {
 	run := flag.String("run", "", "delete everything of this run")
 	list := flag.Bool("list", false, "list only")
 	older := flag.Duration("older", 2*time.Hour, "without --run: delete runs started longer ago than this")
-	suite := flag.String("suite", "all", "all, cloudcontrol (the Cloud Control kinds) or ack (the ACK-generated kinds)")
+	suite := flag.String("suite", "all", "all, cloudcontrol (the Cloud Control kinds), ack (the ACK-generated kinds) or matrix (the mutation matrix)")
+	fake := flag.String("fake", "", "--suite matrix only, a dry run: sweep this fake on loopback, not AWS")
 	flag.Parse()
+	if *suite == "matrix" {
+		// It deletes everything under the role's marks, whichever run made it.
+		if *run != "" || *older != 2*time.Hour {
+			fmt.Fprintln(os.Stderr, "sweep: --suite matrix is not run-scoped: no --run or --older")
+			os.Exit(2)
+		}
+		if err := matrix(context.Background(), *fake, *list); err != nil {
+			fmt.Fprintln(os.Stderr, "sweep:", err)
+			os.Exit(1)
+		}
+		return
+	}
+	if *fake != "" {
+		fmt.Fprintln(os.Stderr, "sweep: --fake is --suite matrix's only")
+		os.Exit(2)
+	}
 	if *suite != "all" && *suite != "cloudcontrol" && *suite != "ack" {
-		fmt.Fprintln(os.Stderr, "sweep: --suite is all, cloudcontrol or ack")
+		fmt.Fprintln(os.Stderr, "sweep: --suite is all, cloudcontrol, ack or matrix")
 		os.Exit(2)
 	}
 	if err := sweep(context.Background(), *run, *list, *older, *suite); err != nil {

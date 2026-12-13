@@ -5,9 +5,8 @@ applied, refused, or reported as applied while AWS keeps the old value
 (BND-502). Measured on 2026-12-12 and 13 on kind against moto 5.2.5, with
 ACK's released controllers (ec2 v1.23.1, iam v1.11.3, kms v1.7.0,
 rds v1.14.2, s3 v1.15.0, route53 v1.8.0, eks v1.26.0). No run reached real
-AWS yet: the live-test role (`hfl-ack-live-tests`) is built in `tf-infra`,
-and the `workflow_dispatch` workflow on `main` in the `live` environment is
-planned under BND-502 ([`live-runs.md`](live-runs.md)). [`immutable-fields.md`](immutable-fields.md)
+AWS yet: the workflow that makes one is `.github/workflows/live-aws.yml`
+(BND-512; "Live, on real AWS" below). [`immutable-fields.md`](immutable-fields.md)
 has how ACK decides what is immutable.
 
 ```sh
@@ -101,6 +100,53 @@ policies installed. It runs one case more than the table under "Results"
 No case made a second resource, and the mixed-case `DBInstance` synced. The run
 fails unless each case the patches closed is refused with a message naming the
 field.
+
+## Live, on real AWS
+
+`.github/workflows/live-aws.yml` runs this matrix with the install's
+policies on the sandbox account (`docs/live-runs.md`, "The mutation matrix
+on real AWS"). The column is filled from the first approved run's
+`summary.md`.
+
+| Kind | Class | Change | moto, with the policies | Real AWS |
+| --- | --- | --- | --- | --- |
+| VPC | in-place | `tags` | applied | |
+| VPC | create-only | `cidrBlocks (primary)` | not applied, reported | |
+| VPC | create-only | `instanceTenancy (conditional)` | refused at admission | |
+| Subnet | in-place | `mapPublicIPOnLaunch` | applied | |
+| Subnet | create-only | `cidrBlock` | refused at admission | |
+| Subnet | create-only | `availabilityZone` | refused at admission | |
+| SecurityGroup | in-place | `ingressRules` | applied | |
+| SecurityGroup | create-only | `vpcID` | refused at admission | |
+| SecurityGroup | name | `name` | refused at admission | |
+| RouteTable | in-place | `routes` | applied | |
+| RouteTable | create-only | `vpcID` | refused at admission | |
+| RouteTable | create-only | `vpcRef` | refused at admission | |
+| NATGateway | in-place | `tags` | applied | |
+| NATGateway | create-only | `subnetID` | refused at admission | |
+| HostedZone | in-place | `hostedZoneConfig.comment` | silent false success | |
+| HostedZone | name | `name` | refused at admission | |
+| RecordSet | in-place | `ttl` | applied | |
+| RecordSet | create-only | `hostedZoneID` | refused at admission | |
+| RecordSet | name | `name` | refused at admission | |
+| Role | in-place | `description` | applied | |
+| Role | create-only | `path` | refused at admission | |
+| Role | name | `name` | refused at admission | |
+| Policy | in-place | `policyDocument` | applied | |
+| Policy | create-only | `description` | refused at admission | |
+| Policy | name | `name` | refused at admission | |
+| Key | in-place | `description` | refused at admission | |
+| Key | create-only | `keySpec (AWS: fixed; not in CloudFormation's list)` | refused at admission | |
+| Bucket | in-place | `tagging` | not measurable on moto | |
+| Bucket | name | `name` | refused at admission | |
+| DBInstance | in-place | `allocatedStorage` | applied | |
+| DBInstance | create-only | `storageEncrypted` | refused at admission | |
+| DBInstance | name | `dbInstanceIdentifier` | refused at admission | |
+| DBSubnetGroup | in-place | `description` | not measurable on moto | |
+| DBSubnetGroup | name | `name` | refused at admission | |
+| Cluster | in-place | `logging` | applied (object never Ready on moto) || not run (`plan.md` question 32) |
+| Cluster | create-only | `roleARN` | refused at admission | |
+| Cluster | name | `name` | refused at admission | |
 
 ## What the patches are
 

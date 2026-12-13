@@ -4336,6 +4336,8 @@ patches. Left:
   not pinned here.
 - The RDS lower-case rule is in the CRDs only: code-generator cannot emit it.
 - Live runs on AWS of the same matrix, and Cloud Control's real handlers.
+  The matrix's workflow is `.github/workflows/live-aws.yml` (BND-512;
+  `docs/live-runs.md`; question 31): it has run against moto only.
 - `S3 Bucket` tagging and `EKS Cluster` readiness, which moto cannot show.
 
 ## 9. Open questions
@@ -5264,3 +5266,26 @@ patches. Left:
     question 29's policy closes the create-only half for less. Decide after
     the live runs of the same matrix.
 
+
+31. **Should the live-test role also require the workflow file?** (2026-12-13,
+    BND-512.) `tf-infra` trusts any job of this repository in the `live`
+    environment (`sub` and `aud`). The environment deploys from `main` only
+    and each run is approved, so what is left is another workflow on `main`
+    naming `live`, approved by mistake.
+
+    Recommended: yes, before the first run. In `tf-infra`'s
+    `terraform/aws/live-test-role`, add to the trust's `StringEquals`
+    `token.actions.githubusercontent.com:job_workflow_ref` =
+    `highfivelabs/ack-extensions/.github/workflows/live-aws.yml@refs/heads/main`
+    (AWS STS has the condition key). Alternative: leave the trust as it is
+    and rely on the branch rule and the approval.
+
+32. **May the live-test role delete EKS log groups?** (2026-12-13, BND-512.)
+    The matrix's EKS `logging` case turns control-plane logging on, and EKS
+    then makes `/aws/eks/<cluster>/cluster`, which outlives the cluster. The
+    role has no CloudWatch Logs actions, so a live run skips the case.
+
+    Recommended: yes, later. In `tf-infra`, allow `logs:DescribeLogGroups`
+    and `logs:DeleteLogGroup` on `/aws/eks/hfl-live-ack-*`, then run the case
+    and have the matrix sweep delete the group. Alternative: leave the case
+    to moto. The first run does not wait for this.

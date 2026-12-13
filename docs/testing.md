@@ -45,9 +45,9 @@ the example fits our kind, not what the service does with its values.
   (`sts:AssumeRoleWithWebIdentity`, no stored keys, no session tags) in the
   `live` GitHub environment (which deploys from `main` only and requires a
   reviewer's approval on each run), with `ACK_EXT_LIVE=create-real-aws-resources`.
-  A `workflow_dispatch` workflow on `main` in the `live` environment is
-  planned under BND-502 (`docs/live-runs.md`). Never from a laptop, never
-  with a laptop AWS profile or stored keys.
+  `.github/workflows/live-aws.yml` is the one that does so, for the mutation
+  matrix (`docs/live-runs.md`). Never from a laptop, never with a laptop AWS
+  profile or stored keys.
 - **What:** sampled over time, not every kind on every change. Free kinds
   first (configuration objects: filters, rules, policies, settings), then
   cheap ones; anything billed hourly (transit gateways, endpoints, firewalls)

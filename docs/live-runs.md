@@ -30,8 +30,8 @@ identity is the IAM role `hfl-ack-live-tests`, declared in `tf-infra`
 Access in `terragrunt/global/aws/live-tests/account`). It is assumed from
 GitHub Actions over OIDC in the repository's `live` GitHub environment
 (which deploys from `main` only and requires a reviewer's approval on each
-run). No live-run workflow is committed yet; a `workflow_dispatch` workflow
-on `main` in the `live` environment is planned under BND-502 (below).
+run). One workflow uses it, `.github/workflows/live-aws.yml`: the mutation
+matrix (below, BND-512). The ledger's two e2e suites have no workflow yet.
 
 The ledger rows from 2026-11-10 through 2026-11-16 ran earlier against the
 legacy offload-VM role `ack-extensions-live-tests` (a catalog
@@ -122,26 +122,60 @@ and account guardrails live in `tf-infra` under
   enables all four S3 Block Public Access settings across `hfl-test`, so no
   bucket created by a live run can be public.
 
-## Starting a live run (planned, BND-502)
+## The mutation matrix on real AWS
 
-No live-test workflow exists in `.github/workflows/` yet. Under **BND-502**,
-live runs are planned to start from a manual `workflow_dispatch` workflow on
-`main` targeting the `live` GitHub environment:
+`.github/workflows/live-aws.yml` (BND-512) runs `tests/immutable/matrix.sh`,
+the matrix of [`mutation-matrix.md`](mutation-matrix.md), with the install's
+create-only admission policies, against the sandbox account in us-east-2.
+Nothing has run yet.
 
-1. A maintainer dispatches the workflow on `main` (selecting the target
-   suite or tests).
-2. GitHub pauses the job at the `live` environment gate until a required
-   reviewer approves the run.
-3. With `id-token: write`, the job requests a GitHub OIDC token for
-   `sts.amazonaws.com` and assumes `secrets.AWS_LIVE_ROLE_ARN`
-   (`hfl-ack-live-tests`) via `sts:AssumeRoleWithWebIdentity` (no stored
-   keys, no session tags).
-4. The job runs the selected tests in `us-east-2` with
-   `ACK_EXT_LIVE=create-real-aws-resources`, marking EC2/KMS resources with
-   `hfl.dev/live=ack-extensions`, naming IAM/S3/RDS/EKS resources under
-   `hfl-live-ack-`, attaching `secrets.AWS_LIVE_BOUNDARY_ARN`
-   (`hfl-ack-live-boundary`) to any IAM role it creates, and cleaning up all
-   test resources afterward.
+**Starting one:** Actions, `live-aws`, "Run workflow" on `main`, leaving
+`dry_run` off; a reviewer then approves the `live` environment. `only` runs
+the cases whose kind, class or field holds that text (`Subnet`, say).
+`dry_run` runs the same scripts against moto instead, with no approval and
+no credentials; it works from any branch.
+
+**How it is wired** (`hack/live/matrix.sh`): ACK's released controllers run
+on kind on the runner with the fake keys they have on moto. Their endpoint is
+the fake's Service name, which leads to `hack/live/forward` on the runner:
+it alone holds the run's credentials and signs each request again, for the
+services it lists. No AWS credential enters the cluster. The credentials are
+GitHub's OIDC token exchanged for `hfl-ack-live-tests`
+(`hack/live/credentials.sh`).
+
+**What it makes** carries the role's marks: the tags `hfl.dev/live=ack-extensions`
+and `hfl.dev/live-run=<run>` (ACK's `--resource-tags`), names under
+`hfl-live-ack-`, zones under `<run>.hfl-live.test`, and the permissions
+boundary on every IAM role. The most at once: four VPCs, two NAT gateways,
+one Elastic IP, four `db.t3.micro` instances (not publicly reachable, with a
+password made for the run), two EKS clusters and two KMS keys. A run is
+expected to take about an hour and cost a few US dollars (estimates).
+
+**Not run live:** the EKS `logging` case. EKS makes a log group
+(`/aws/eks/<cluster>/cluster`) that outlives the cluster, and the role cannot
+delete it (`plan.md` question 32).
+
+**Cleanup** is the next step of the job, run whether the matrix passed,
+failed or timed out, and once before the matrix: `hack/live/matrix.sh sweep`
+deletes everything under those marks, whichever run made it, and fails
+unless a fresh listing finds nothing (`hack/live/sweep`, `--suite matrix`).
+A KMS key scheduled for deletion (7 days, the shortest) counts as gone. The
+role may not list IAM, so roles and policies are looked up by the names in
+`tests/immutable/iam-names.txt`, and `matrix.py` refuses to make another. If
+the job itself is cancelled or lost, run the workflow again: the first sweep
+clears what was left.
+
+**Limits:** one live run at a time; the matrix step stops after 100 minutes,
+the cleanup after 55, the job after 170.
+
+**Results:** the artifact `mutation-matrix-live` (`summary.md`, `matrix.md`,
+the matrix, sweep, forwarder and controller logs), with the account ID
+replaced; `summary.md` also shows on the run's page. The outcomes go into the
+"Real AWS" column of [`mutation-matrix.md`](mutation-matrix.md).
+
+**Not tried on real AWS**, so the first run may show them: the role's action
+list against what these controllers call, and creating an EKS cluster whose
+role can only read (the boundary).
 
 ## Legacy offload-VM harness (`task test-live`)
 
@@ -157,8 +191,8 @@ live-sweep`, `task live-list`), and the generated legacy files
 `cloudcontrol/config/live/role-policies.yaml` (policies for the earlier
 catalog chart instance, checked by `TestLiveRoleWithinManagedPolicyLimit`)
 and `cloudcontrol/config/live/sandbox-account.yaml` (monthly USD 50 budget
-alarm stack) remain in the repository from that harness until the planned
-GitHub Actions workflow (BND-502) replaces it.
+alarm stack) remain in the repository from that harness, which `task
+test-live` still is for the two e2e suites.
 
 `hack/live/run.sh` runs the tests against the fake, then against the
 account with `CLOUDCONTROL_E2E_TARGET=real`. `SUITE=ack` runs `tests/e2e`

@@ -1,0 +1,117 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# The mutation matrix on real AWS, with the install's create-only admission
+# policies (docs/live-runs.md, BND-512). Started by hand, from main only; the
+# `live` environment holds each run until a reviewer approves it, and its
+# OIDC subject is the only caller tf-infra's hfl-ack-live-tests role trusts.
+# The repository is public: run only what is on main, and never add a
+# trigger that a pull request or a comment can fire.
+name: live-aws
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Run against moto instead of AWS (no approval, no credentials)
+        type: boolean
+        default: false
+      only:
+        description: Only the cases whose kind, class or field holds this text (empty for all)
+        type: string
+        default: ""
+
+permissions: {}
+
+# One run at a time: the cleanup deletes everything under the live marks.
+# A dry run shares nothing with a live one.
+concurrency:
+  group: live-aws-${{ inputs.dry_run && 'dry' || 'real' }}
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    if: inputs.dry_run
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: hack/ci/tools.sh
+      - name: Matrix and cleanup against moto
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          PATH="$(hack/ci/tools.sh --dir):${PATH}" hack/live/matrix.sh dry-run
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mutation-matrix-dry-run
+          path: offload-artifacts/live-matrix/
+          if-no-files-found: warn
+
+  matrix:
+    if: ${{ !inputs.dry_run && github.ref == 'refs/heads/main' }}
+    environment: live
+    runs-on: ubuntu-latest
+    # The steps' own limits (100 and 55 minutes) leave the cleanup its turn.
+    timeout-minutes: 170
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # No cache: nothing another run wrote goes into a job with credentials.
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: hack/ci/tools.sh
+
+      - name: Mutation matrix on AWS
+        timeout-minutes: 100
+        env:
+          ACK_EXT_LIVE: create-real-aws-resources
+          AWS_LIVE_ROLE_ARN: ${{ secrets.AWS_LIVE_ROLE_ARN }}
+          AWS_LIVE_BOUNDARY_ARN: ${{ secrets.AWS_LIVE_BOUNDARY_ARN }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          PATH="$(hack/ci/tools.sh --dir):${PATH}" hack/live/matrix.sh run
+
+      - name: Delete everything under the live marks, and fail if anything is left
+        if: always()
+        timeout-minutes: 55
+        env:
+          ACK_EXT_LIVE: create-real-aws-resources
+          AWS_LIVE_ROLE_ARN: ${{ secrets.AWS_LIVE_ROLE_ARN }}
+          AWS_LIVE_BOUNDARY_ARN: ${{ secrets.AWS_LIVE_BOUNDARY_ARN }}
+        run: |
+          PATH="$(hack/ci/tools.sh --dir):${PATH}" hack/live/matrix.sh sweep
+
+      - name: Take the account ID out of the results
+        id: redact
+        if: always()
+        env:
+          AWS_LIVE_ROLE_ARN: ${{ secrets.AWS_LIVE_ROLE_ARN }}
+        run: hack/live/matrix.sh redact
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.redact.outcome == 'success'
+        with:
+          name: mutation-matrix-live
+          path: offload-artifacts/live-matrix/
+          if-no-files-found: warn
+
+      - name: Table on the run's page
+        if: always() && steps.redact.outcome == 'success'
+        run: |
+          cat offload-artifacts/live-matrix/summary.md >>"${GITHUB_STEP_SUMMARY}" || true

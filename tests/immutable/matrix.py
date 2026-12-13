@@ -9,6 +9,8 @@ applied at once, recorded after SETTLE seconds, reverted and recorded again.
 """
 
 import json
+import os
+import secrets
 import subprocess
 import sys
 import time
@@ -18,6 +20,41 @@ import boto3
 KUBECONFIG, OUT, ONLY = sys.argv[1], sys.argv[2], sys.argv[3]
 SETTLE = int(sys.argv[4])
 POLICY = sys.argv[5] == "1"
+
+# A live run (hack/live/matrix.sh) names everything under the marks the
+# live-test role allows; without MATRIX_LIVE the names are moto's.
+LIVE = os.environ.get("MATRIX_LIVE") == "1"
+PREFIX = os.environ.get("MATRIX_PREFIX", "")
+DOMAIN = os.environ.get("MATRIX_DOMAIN", "matrix.test")
+BUCKET = PREFIX + os.environ.get("MATRIX_RUN", "") + "-" if LIVE else "matrix-"
+BOUNDARY = os.environ.get("MATRIX_BOUNDARY", "")
+# What answers, as distinct from LIVE's names: a dry run has both.
+MOTO = os.environ.get("MATRIX_TARGET", "moto") == "moto"
+WAIT = int(os.environ.get("MATRIX_WAIT", "420"))
+# All the waits together stop here, so a stuck object still leaves time to
+# write the table inside the job's limit.
+BUDGET = int(os.environ.get("MATRIX_BUDGET", "0"))
+DEADLINE = time.time() + BUDGET if BUDGET else float("inf")
+REGION = os.environ.get("AWS_DEFAULT_REGION", "us-west-2")
+AZ_A, AZ_B = REGION + "a", REGION + "b"
+IAM_PATH = "/" + PREFIX if LIVE else "/"
+PASSWORD = "Aa1-" + secrets.token_hex(12) if LIVE else "fake-password-123"
+
+
+def n(name):
+    """The name a resource has in the cloud."""
+    return PREFIX + name
+
+
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "iam-names.txt")) as f:
+    IAM_NAMES = {tuple(line.split()) for line in f if line.strip() and not line.startswith("#")}
+
+
+def listed(kind, spec):
+    """A live run's cleanup finds IAM by name only (iam-names.txt)."""
+    if LIVE and kind in ("Role", "Policy") and "name" in spec:
+        if (kind.lower(), spec["name"].removeprefix(PREFIX)) not in IAM_NAMES:
+            raise SystemExit(f"matrix: {kind} {spec['name']} is not in tests/immutable/iam-names.txt")
 
 # What patches/ closed (docs/mutation-matrix.md): with the install's admission
 # policies, released ACK must refuse each at admission, naming the field.
@@ -49,6 +86,9 @@ def res(obj):
 
 
 def obj(svc, kind, name, spec):
+    listed(kind, spec)
+    if kind == "Role" and BOUNDARY:
+        spec = {**spec, "permissionsBoundary": BOUNDARY}
     return {"svc": svc, "kind": kind, "name": name, "spec": spec}
 
 
@@ -83,12 +123,24 @@ def ready(o):
     return conditions(o).get("Ready", {}).get("status") == "True"
 
 
-def wait(objects, seconds=420):
-    end = time.time() + seconds
-    pending = list(objects)
+def wait(objects, seconds=WAIT):
+    end = min(time.time() + seconds, DEADLINE)
+    report = time.time() + 300
+    pending, terminal = list(objects), []
     while pending and time.time() < end:
-        pending = [o for o in pending if not ready(o)]
+        waiting = []
+        for o in pending:
+            c = conditions(o)
+            if c.get("Ready", {}).get("status") == "True":
+                continue
+            # A terminal object never becomes Ready: waiting tells nothing.
+            (terminal if c.get("ACK.Terminal", {}).get("status") == "True" else waiting).append(o)
+        pending = waiting
+        if pending and time.time() > report:
+            report += 300
+            print("waiting for " + ", ".join(f"{o['kind']}/{o['name']}" for o in pending))
         time.sleep(5)
+    pending += terminal
     for o in pending:
         print(f"NOT READY: {o['kind']}/{o['name']}: {says(o)}")
     return pending
@@ -119,20 +171,22 @@ def doc(action):
 
 
 vpc = obj("ec2", "VPC", "p-vpc", {"cidrBlocks": ["10.60.0.0/16"]})
-vpc2 = obj("ec2", "VPC", "p-vpc2", {"cidrBlocks": ["10.61.0.0/16"]})
+# The second VPC is the tags case's own, which keeps the run to four VPCs:
+# an account allows five in a region, its default one among them.
+vpc2 = obj("ec2", "VPC", "vpc-tag", {"cidrBlocks": ["10.62.0.0/16"], "tags": [{"key": "env", "value": "a"}]})
 apply(vpc)
 apply(vpc2)
 wait([vpc, vpc2])
 VPC, VPC2 = status(vpc, "vpcID"), status(vpc2, "vpcID")
 
-sn_a = obj("ec2", "Subnet", "p-a", {"cidrBlock": "10.60.1.0/24", "availabilityZone": "us-west-2a", "vpcID": VPC})
-sn_b = obj("ec2", "Subnet", "p-b", {"cidrBlock": "10.60.2.0/24", "availabilityZone": "us-west-2b", "vpcID": VPC})
+sn_a = obj("ec2", "Subnet", "p-a", {"cidrBlock": "10.60.1.0/24", "availabilityZone": AZ_A, "vpcID": VPC})
+sn_b = obj("ec2", "Subnet", "p-b", {"cidrBlock": "10.60.2.0/24", "availabilityZone": AZ_B, "vpcID": VPC})
 igw = obj("ec2", "InternetGateway", "p-igw", {"vpc": VPC})
 eip = obj("ec2", "ElasticIPAddress", "p-eip", {"tags": [{"key": "a", "value": "b"}]})
-zone = obj("route53", "HostedZone", "p-zone", {"name": "parent.matrix.test"})
-zone2 = obj("route53", "HostedZone", "p-zone2", {"name": "parent2.matrix.test"})
-role_a = obj("iam", "Role", "p-role-a", {"name": "matrix-eks-a", "assumeRolePolicyDocument": TRUST})
-role_b = obj("iam", "Role", "p-role-b", {"name": "matrix-eks-b", "assumeRolePolicyDocument": TRUST})
+zone = obj("route53", "HostedZone", "p-zone", {"name": f"parent.{DOMAIN}"})
+zone2 = obj("route53", "HostedZone", "p-zone2", {"name": f"parent2.{DOMAIN}"})
+role_a = obj("iam", "Role", "p-role-a", {"name": n("matrix-eks-a"), "assumeRolePolicyDocument": TRUST})
+role_b = obj("iam", "Role", "p-role-b", {"name": n("matrix-eks-b"), "assumeRolePolicyDocument": TRUST})
 parents = [sn_a, sn_b, igw, eip, zone, zone2, role_a, role_b]
 for o in parents:
     apply(o)
@@ -141,7 +195,15 @@ SN_A, SN_B = status(sn_a, "subnetID"), status(sn_b, "subnetID")
 IGW, EIP = status(igw, "internetGatewayID"), status(eip, "allocationID")
 ZONE, ZONE2 = [(status(z, "id") or "").split("/")[-1] for z in (zone, zone2)]
 ROLE_A, ROLE_B = [status(r, "ackResourceMetadata", "arn") for r in (role_a, role_b)]
-kubectl("create", "secret", "generic", "db-pass", "--from-literal=password=fake-password-123")
+kubectl("create", "secret", "generic", "db-pass", f"--from-literal=password={PASSWORD}")
+
+
+if LIVE:
+    # Databases go in the run's own subnets: an account may have no default VPC.
+    dbsg_parent = obj("rds", "DBSubnetGroup", "p-dbsg",
+                      {"name": n("dbsg-parent"), "description": "a", "subnetIDs": [SN_A, SN_B]})
+    apply(dbsg_parent)
+    wait([dbsg_parent])
 
 
 # ---------------------------------------------------------------- readers
@@ -193,21 +255,22 @@ def db(i):
     return client("rds").describe_db_instances(DBInstanceIdentifier=i)["DBInstances"][0]
 
 
-def dbsg(n):
-    return client("rds").describe_db_subnet_groups(DBSubnetGroupName=n)["DBSubnetGroups"][0]
+def dbsg(name):
+    return client("rds").describe_db_subnet_groups(DBSubnetGroupName=name)["DBSubnetGroups"][0]
 
 
-def role(n):
-    return client("iam").get_role(RoleName=n)["Role"]
+def role(name):
+    return client("iam").get_role(RoleName=name)["Role"]
 
 
-def policy(n):
-    a = [p["Arn"] for p in client("iam").list_policies(Scope="Local")["Policies"] if p["PolicyName"] == n]
-    return client("iam").get_policy(PolicyArn=a[0])["Policy"]
+def policy(name):
+    # By ARN: the live-test role may not list policies.
+    account = client("sts").get_caller_identity()["Account"]
+    return client("iam").get_policy(PolicyArn=f"arn:aws:iam::{account}:policy/{name}")["Policy"]
 
 
-def cluster(n):
-    return client("eks").describe_cluster(name=n)["cluster"]
+def cluster(name):
+    return client("eks").describe_cluster(name=name)["cluster"]
 
 
 # ---------------------------------------------------------------- cases
@@ -219,12 +282,13 @@ def case(label, cls, o, change, want, read, revert=None):
     if ONLY not in f"{o['kind']} {cls} {label}":
         return
     back = revert or {k: o["spec"].get(k) for k in change}
+    listed(o["kind"], change)
     CASES.append({"label": label, "cls": cls, "o": o, "change": change, "back": back,
                   "want": want, "read": lambda: cloud(read)})
 
 
 # EC2
-o = obj("ec2", "VPC", "vpc-tag", {"cidrBlocks": ["10.62.0.0/16"], "tags": [{"key": "env", "value": "a"}]})
+o = vpc2
 case("tags", "in-place", o, {"tags": [{"key": "env", "value": "b"}]}, "b",
      lambda o=o: {t["Key"]: t["Value"] for t in ec2_one("describe_vpcs", "Vpcs", "VpcIds", status(o, "vpcID"))["Tags"]}.get("env"))
 o = obj("ec2", "VPC", "vpc-cidr", {"cidrBlocks": ["10.63.0.0/16"]})
@@ -233,12 +297,12 @@ case("cidrBlocks (primary)", "create-only", o, {"cidrBlocks": ["10.64.0.0/16"]},
 o = obj("ec2", "VPC", "vpc-tenancy", {"cidrBlocks": ["10.65.0.0/16"], "instanceTenancy": "default"})
 case("instanceTenancy (conditional)", "create-only", o, {"instanceTenancy": "dedicated"}, "dedicated",
      lambda o=o: ec2_one("describe_vpcs", "Vpcs", "VpcIds", status(o, "vpcID"))["InstanceTenancy"])
-o = obj("ec2", "Subnet", "sn-ip", {"cidrBlock": "10.60.10.0/24", "availabilityZone": "us-west-2a", "vpcID": VPC, "mapPublicIPOnLaunch": False})
+o = obj("ec2", "Subnet", "sn-ip", {"cidrBlock": "10.60.10.0/24", "availabilityZone": AZ_A, "vpcID": VPC, "mapPublicIPOnLaunch": False})
 case("mapPublicIPOnLaunch", "in-place", o, {"mapPublicIPOnLaunch": True}, True, lambda o=o: subnet(o)["MapPublicIpOnLaunch"])
-o = obj("ec2", "Subnet", "sn-cidr", {"cidrBlock": "10.60.11.0/24", "availabilityZone": "us-west-2a", "vpcID": VPC})
+o = obj("ec2", "Subnet", "sn-cidr", {"cidrBlock": "10.60.11.0/24", "availabilityZone": AZ_A, "vpcID": VPC})
 case("cidrBlock", "create-only", o, {"cidrBlock": "10.60.12.0/24"}, "10.60.12.0/24", lambda o=o: subnet(o)["CidrBlock"])
-o = obj("ec2", "Subnet", "sn-az", {"cidrBlock": "10.60.13.0/24", "availabilityZone": "us-west-2a", "vpcID": VPC})
-case("availabilityZone", "create-only", o, {"availabilityZone": "us-west-2b"}, "us-west-2b",
+o = obj("ec2", "Subnet", "sn-az", {"cidrBlock": "10.60.13.0/24", "availabilityZone": AZ_A, "vpcID": VPC})
+case("availabilityZone", "create-only", o, {"availabilityZone": AZ_B}, AZ_B,
      lambda o=o: subnet(o)["AvailabilityZone"])
 rule = lambda port: [{"ipProtocol": "tcp", "fromPort": port, "toPort": port, "ipRanges": [{"cidrIP": "10.0.0.0/8"}]}]
 o = obj("ec2", "SecurityGroup", "sg-rules", {"name": "sg-rules", "description": "d", "vpcID": VPC, "ingressRules": rule(443)})
@@ -257,7 +321,7 @@ o = obj("ec2", "RouteTable", "rt-vpc", {"vpcID": VPC})
 case("vpcID", "create-only", o, {"vpcID": VPC2}, VPC2, lambda o=o: rtb(o)["VpcId"])
 # By reference: the ID never lands in the spec, so a rule on `vpcID` cannot see it.
 o = obj("ec2", "RouteTable", "rt-ref", {"vpcRef": {"from": {"name": "p-vpc"}}})
-case("vpcRef", "create-only", o, {"vpcRef": {"from": {"name": "p-vpc2"}}}, VPC2, lambda o=o: rtb(o)["VpcId"])
+case("vpcRef", "create-only", o, {"vpcRef": {"from": {"name": vpc2["name"]}}}, VPC2, lambda o=o: rtb(o)["VpcId"])
 o = obj("ec2", "NATGateway", "nat-tag", {"subnetID": SN_A, "allocationID": EIP, "tags": [{"key": "env", "value": "a"}]})
 case("tags", "in-place", o, {"tags": [{"key": "env", "value": "b"}]}, "b",
      lambda o=o: {t["Key"]: t["Value"] for t in nat(o)["Tags"]}.get("env"))
@@ -265,12 +329,12 @@ o = obj("ec2", "NATGateway", "nat-subnet", {"subnetID": SN_A, "connectivityType"
 case("subnetID", "create-only", o, {"subnetID": SN_B}, SN_B, lambda o=o: nat(o)["SubnetId"])
 
 # Route 53
-o = obj("route53", "HostedZone", "hz-comment", {"name": "comment.matrix.test", "hostedZoneConfig": {"comment": "a"}})
+o = obj("route53", "HostedZone", "hz-comment", {"name": f"comment.{DOMAIN}", "hostedZoneConfig": {"comment": "a"}})
 case("hostedZoneConfig.comment", "in-place", o, {"hostedZoneConfig": {"comment": "b"}}, "b",
-     lambda: zones()["comment.matrix.test"]["Config"].get("Comment"))
-o = obj("route53", "HostedZone", "hz-name", {"name": "old.matrix.test"})
-case("name", "name", o, {"name": "new.matrix.test"}, RENAMED,
-     lambda: names("new.matrix.test" in zones(), "old.matrix.test" in zones()))
+     lambda: zones()[f"comment.{DOMAIN}"]["Config"].get("Comment"))
+o = obj("route53", "HostedZone", "hz-name", {"name": f"old.{DOMAIN}"})
+case("name", "name", o, {"name": f"new.{DOMAIN}"}, RENAMED,
+     lambda: names(f"new.{DOMAIN}" in zones(), f"old.{DOMAIN}" in zones()))
 
 
 def rec(name, zid, ttl=300):
@@ -278,37 +342,38 @@ def rec(name, zid, ttl=300):
 
 
 o = obj("route53", "RecordSet", "rs-ttl", rec("ttl", ZONE))
-case("ttl", "in-place", o, {"ttl": 600}, 600, lambda: records(ZONE)["ttl.parent.matrix.test"]["TTL"])
+case("ttl", "in-place", o, {"ttl": 600}, 600, lambda: records(ZONE)[f"ttl.parent.{DOMAIN}"]["TTL"])
 o = obj("route53", "RecordSet", "rs-zone", rec("zoned", ZONE))
 case("hostedZoneID", "create-only", o, {"hostedZoneID": ZONE2}, {"new": True, "old": False},
-     lambda: names("zoned.parent2.matrix.test" in records(ZONE2), "zoned.parent.matrix.test" in records(ZONE)))
+     lambda: names(f"zoned.parent2.{DOMAIN}" in records(ZONE2), f"zoned.parent.{DOMAIN}" in records(ZONE)))
 o = obj("route53", "RecordSet", "rs-name", rec("oldrec", ZONE))
 case("name", "name", o, {"name": "newrec"}, RENAMED,
-     lambda: names("newrec.parent.matrix.test" in records(ZONE), "oldrec.parent.matrix.test" in records(ZONE)))
+     lambda: names(f"newrec.parent.{DOMAIN}" in records(ZONE), f"oldrec.parent.{DOMAIN}" in records(ZONE)))
 
 # IAM
-o = obj("iam", "Role", "role-desc", {"name": "role-desc", "description": "a", "assumeRolePolicyDocument": TRUST})
-case("description", "in-place", o, {"description": "b"}, "b", lambda: role("role-desc").get("Description"))
-o = obj("iam", "Role", "role-path", {"name": "role-path", "path": "/a/", "assumeRolePolicyDocument": TRUST})
-case("path", "create-only", o, {"path": "/b/"}, "/b/", lambda: role("role-path")["Path"])
-o = obj("iam", "Role", "role-name", {"name": "role-name-old", "assumeRolePolicyDocument": TRUST})
-case("name", "name", o, {"name": "role-name-new"}, RENAMED,
-     lambda: names(exists(lambda: role("role-name-new")), exists(lambda: role("role-name-old"))))
-o = obj("iam", "Policy", "pol-doc", {"name": "pol-doc", "policyDocument": doc("s3:GetObject")})
+o = obj("iam", "Role", "role-desc", {"name": n("role-desc"), "description": "a", "assumeRolePolicyDocument": TRUST})
+case("description", "in-place", o, {"description": "b"}, "b", lambda: role(n("role-desc")).get("Description"))
+o = obj("iam", "Role", "role-path", {"name": n("role-path"), "path": IAM_PATH + "a/", "assumeRolePolicyDocument": TRUST})
+case("path", "create-only", o, {"path": IAM_PATH + "b/"}, IAM_PATH + "b/",
+     lambda: role(n("role-path"))["Path"])
+o = obj("iam", "Role", "role-name", {"name": n("role-name-old"), "assumeRolePolicyDocument": TRUST})
+case("name", "name", o, {"name": n("role-name-new")}, RENAMED,
+     lambda: names(exists(lambda: role(n("role-name-new"))), exists(lambda: role(n("role-name-old")))))
+o = obj("iam", "Policy", "pol-doc", {"name": n("pol-doc"), "policyDocument": doc("s3:GetObject")})
 
 
 def action():
-    p = policy("pol-doc")
+    p = policy(n("pol-doc"))
     d = client("iam").get_policy_version(PolicyArn=p["Arn"], VersionId=p["DefaultVersionId"])["PolicyVersion"]["Document"]
     return d["Statement"][0]["Action"]
 
 
 case("policyDocument", "in-place", o, {"policyDocument": doc("s3:PutObject")}, "s3:PutObject", action)
-o = obj("iam", "Policy", "pol-desc", {"name": "pol-desc", "description": "a", "policyDocument": doc("s3:GetObject")})
-case("description", "create-only", o, {"description": "b"}, "b", lambda: policy("pol-desc").get("Description"))
-o = obj("iam", "Policy", "pol-name", {"name": "pol-name-old", "policyDocument": doc("s3:GetObject")})
-case("name", "name", o, {"name": "pol-name-new"}, RENAMED,
-     lambda: names(exists(lambda: policy("pol-name-new")), exists(lambda: policy("pol-name-old"))))
+o = obj("iam", "Policy", "pol-desc", {"name": n("pol-desc"), "description": "a", "policyDocument": doc("s3:GetObject")})
+case("description", "create-only", o, {"description": "b"}, "b", lambda: policy(n("pol-desc")).get("Description"))
+o = obj("iam", "Policy", "pol-name", {"name": n("pol-name-old"), "policyDocument": doc("s3:GetObject")})
+case("name", "name", o, {"name": n("pol-name-new")}, RENAMED,
+     lambda: names(exists(lambda: policy(n("pol-name-new"))), exists(lambda: policy(n("pol-name-old")))))
 
 # KMS
 kmsmeta = lambda o: client("kms").describe_key(KeyId=status(o, "keyID"))["KeyMetadata"]
@@ -319,13 +384,13 @@ case("keySpec (AWS: fixed; not in CloudFormation's list)", "create-only", o, {"k
      lambda o=o: kmsmeta(o)["KeySpec"])
 
 # S3
-o = obj("s3", "Bucket", "bkt-tag", {"name": "matrix-bkt-tag", "tagging": {"tagSet": [{"key": "env", "value": "a"}]}})
+o = obj("s3", "Bucket", "bkt-tag", {"name": BUCKET + "bkt-tag", "tagging": {"tagSet": [{"key": "env", "value": "a"}]}})
 case("tagging", "in-place", o, {"tagging": {"tagSet": [{"key": "env", "value": "b"}]}}, ["b"],
-     lambda: [t["Value"] for t in client("s3").get_bucket_tagging(Bucket="matrix-bkt-tag")["TagSet"] if t["Key"] == "env"])
-o = obj("s3", "Bucket", "bkt-name", {"name": "matrix-bkt-old"})
-case("name", "name", o, {"name": "matrix-bkt-new"}, RENAMED,
-     lambda: names(exists(lambda: client("s3").head_bucket(Bucket="matrix-bkt-new")),
-                   exists(lambda: client("s3").head_bucket(Bucket="matrix-bkt-old"))))
+     lambda: [t["Value"] for t in client("s3").get_bucket_tagging(Bucket=BUCKET + "bkt-tag")["TagSet"] if t["Key"] == "env"])
+o = obj("s3", "Bucket", "bkt-name", {"name": BUCKET + "bkt-old"})
+case("name", "name", o, {"name": BUCKET + "bkt-new"}, RENAMED,
+     lambda: names(exists(lambda: client("s3").head_bucket(Bucket=BUCKET + "bkt-new")),
+                   exists(lambda: client("s3").head_bucket(Bucket=BUCKET + "bkt-old"))))
 
 
 # RDS
@@ -334,53 +399,58 @@ def inst(ident, **more):
             "allocatedStorage": 20, "storageEncrypted": False, "masterUsername": "admin",
             "masterUserPassword": {"name": "db-pass", "key": "password"}}
     spec.update(more)
+    if LIVE:
+        spec.update(dbSubnetGroupName=n("dbsg-parent"), publiclyAccessible=False)
     return spec
 
 
-o = obj("rds", "DBInstance", "db-size", inst("db-size"))
-case("allocatedStorage", "in-place", o, {"allocatedStorage": 30}, 30, lambda: db("db-size")["AllocatedStorage"])
-o = obj("rds", "DBInstance", "db-enc", inst("db-enc"))
-case("storageEncrypted", "create-only", o, {"storageEncrypted": True}, True, lambda: db("db-enc")["StorageEncrypted"])
-o = obj("rds", "DBInstance", "db-name", inst("db-name-old"))
-case("dbInstanceIdentifier", "name", o, {"dbInstanceIdentifier": "db-name-new"}, RENAMED,
-     lambda: names(exists(lambda: db("db-name-new")), exists(lambda: db("db-name-old"))))
+o = obj("rds", "DBInstance", "db-size", inst(n("db-size")))
+case("allocatedStorage", "in-place", o, {"allocatedStorage": 30}, 30, lambda: db(n("db-size"))["AllocatedStorage"])
+o = obj("rds", "DBInstance", "db-enc", inst(n("db-enc")))
+case("storageEncrypted", "create-only", o, {"storageEncrypted": True}, True, lambda: db(n("db-enc"))["StorageEncrypted"])
+o = obj("rds", "DBInstance", "db-name", inst(n("db-name-old")))
+case("dbInstanceIdentifier", "name", o, {"dbInstanceIdentifier": n("db-name-new")}, RENAMED,
+     lambda: names(exists(lambda: db(n("db-name-new"))), exists(lambda: db(n("db-name-old")))))
 
 
 def group(name):
-    return {"name": name, "description": "a", "subnetIDs": [SN_A, SN_B]}
+    return {"name": n(name), "description": "a", "subnetIDs": [SN_A, SN_B]}
 
 
 o = obj("rds", "DBSubnetGroup", "dbsg-desc", group("dbsg-desc"))
-case("description", "in-place", o, {"description": "b"}, "b", lambda: dbsg("dbsg-desc")["DBSubnetGroupDescription"])
+case("description", "in-place", o, {"description": "b"}, "b", lambda: dbsg(n("dbsg-desc"))["DBSubnetGroupDescription"])
 o = obj("rds", "DBSubnetGroup", "dbsg-name", group("dbsg-old"))
-case("name", "name", o, {"name": "dbsg-new"}, RENAMED,
-     lambda: names(exists(lambda: dbsg("dbsg-new")), exists(lambda: dbsg("dbsg-old"))))
+case("name", "name", o, {"name": n("dbsg-new")}, RENAMED,
+     lambda: names(exists(lambda: dbsg(n("dbsg-new"))), exists(lambda: dbsg(n("dbsg-old")))))
 
 
 # EKS
 def eks(name):
-    return {"name": name, "roleARN": ROLE_A, "resourcesVPCConfig": {"subnetIDs": [SN_A, SN_B]}}
+    return {"name": n(name), "roleARN": ROLE_A, "resourcesVPCConfig": {"subnetIDs": [SN_A, SN_B]}}
 
 
+# Not on a live run: EKS makes a log group that outlives the cluster, and the
+# live-test role cannot delete it (docs/plan.md question 32).
 o = obj("eks", "Cluster", "eks-log", eks("eks-log"))
-case("logging", "in-place", o, {"logging": {"clusterLogging": [{"enabled": True, "types": ["api"]}]}}, True,
-     lambda: any(l["enabled"] and "api" in l["types"] for l in cluster("eks-log")["logging"]["clusterLogging"]),
-     revert={"logging": {"clusterLogging": [{"enabled": False, "types": ["api"]}]}})
+if not LIVE:
+    case("logging", "in-place", o, {"logging": {"clusterLogging": [{"enabled": True, "types": ["api"]}]}}, True,
+         lambda: any(l["enabled"] and "api" in l["types"] for l in cluster(n("eks-log"))["logging"]["clusterLogging"]),
+         revert={"logging": {"clusterLogging": [{"enabled": False, "types": ["api"]}]}})
 o = obj("eks", "Cluster", "eks-role", eks("eks-role"))
-case("roleARN", "create-only", o, {"roleARN": ROLE_B}, ROLE_B, lambda: cluster("eks-role")["roleArn"])
+case("roleARN", "create-only", o, {"roleARN": ROLE_B}, ROLE_B, lambda: cluster(n("eks-role"))["roleArn"])
 o = obj("eks", "Cluster", "eks-name", eks("eks-name-old"))
-case("name", "name", o, {"name": "eks-name-new"}, RENAMED,
-     lambda: names(exists(lambda: cluster("eks-name-new")), exists(lambda: cluster("eks-name-old"))))
+case("name", "name", o, {"name": n("eks-name-new")}, RENAMED,
+     lambda: names(exists(lambda: cluster(n("eks-name-new"))), exists(lambda: cluster(n("eks-name-old")))))
 
 # ---------------------------------------------------------------- run
 for c in CASES:
     apply(c["o"])
 # A name written in mixed case: AWS lower-cases it and the controller writes
 # that back into the spec, which the create-only rule would refuse.
-mixed = obj("rds", "DBInstance", "db-mixed", inst("Matrix-Mixed-Case"))
+mixed = obj("rds", "DBInstance", "db-mixed", inst(n("Matrix-Mixed-Case")))
 apply(mixed)
 not_ready = wait([c["o"] for c in CASES] + [mixed])
-mixed_says = (f"mixed-case identifier `Matrix-Mixed-Case`: {says(mixed)}; spec holds "
+mixed_says = (f"mixed-case identifier `{n('Matrix-Mixed-Case')}`: {says(mixed)}; spec holds "
               f"`{get(mixed).get('spec', {}).get('dbInstanceIdentifier')}`")
 print(mixed_says)
 for c in CASES:
@@ -412,13 +482,13 @@ for c in CASES:
 
 def outcome(c):
     # moto's ModifyDBSubnetGroup removes the group (moto/rds/models.py).
-    if c["o"]["name"] == "dbsg-desc" and c["admission"] == "accepted":
+    if MOTO and c["o"]["name"] == "dbsg-desc" and c["admission"] == "accepted":
         return "untrusted: moto loses the subnet group on modify"
     if c["admission"] != "accepted":
         return "refused at admission"
     if str(c["before"]).startswith("error"):
-        return "not tested on moto"
-    never = "" if c["synced"] else " (object never Ready on moto)"
+        return "not tested on moto" if MOTO else "could not read the cloud"
+    never = "" if c["synced"] else " (object never Ready" + (" on moto" if MOTO else "") + ")"
     if c["after"] == c["want"]:
         return "applied" + (never or ("" if c["ready"] else ", not Ready"))
     if c["cls"] == "name" and c["after"] == {"new": True, "old": True}:
