@@ -14,6 +14,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"regexp"
 	"strings"
 	"sync"
@@ -46,10 +47,6 @@ type Forwarder struct {
 	srv     *httptest.Server
 	client  *http.Client
 
-	// upstream, when set, takes every request in place of AWS: the mutation
-	// matrix's dry run, against moto (hack/live/forward).
-	upstream string
-
 	mu    sync.Mutex
 	calls map[string]int // "service Action" -> count, for the run's log
 }
@@ -70,15 +67,34 @@ func NewForwarder(r *Run) *Forwarder {
 }
 
 // NewDryForwarder forwards to a fake on loopback in place of AWS, so a dry
-// run takes the same path as a live one. cfg must hold fake credentials.
+// run of the mutation matrix takes the same path as a live one
+// (hack/live/forward). cfg must hold fake credentials. Its client dials
+// loopback only.
 func NewDryForwarder(cfg aws.Config, account, upstream string) (*Forwarder, error) {
 	e, err := fakeaws.Parse(upstream, fakeaws.Loopback)
 	if err != nil {
 		return nil, fmt.Errorf("live forwarder: dry run: %w", err)
 	}
+	u, err := url.Parse(e.String())
+	if err != nil {
+		return nil, fmt.Errorf("live forwarder: dry run: %w", err)
+	}
 	f := NewForwarder(&Run{Config: cfg, Account: account})
-	f.upstream = e.String()
+	f.client = fakeaws.HTTPClient()
+	f.client.Transport = toFake{to: u, next: f.client.Transport}
 	return f, nil
+}
+
+// toFake sends a request for AWS to the fake instead.
+type toFake struct {
+	to   *url.URL
+	next http.RoundTripper
+}
+
+func (t toFake) RoundTrip(req *http.Request) (*http.Response, error) {
+	r := req.Clone(req.Context())
+	r.URL.Scheme, r.URL.Host, r.Host = t.to.Scheme, t.to.Host, ""
+	return t.next.RoundTrip(r)
 }
 
 // Handler serves the forwarder on a listener of the caller's.
@@ -152,17 +168,12 @@ func (f *Forwarder) serve(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 	f.count(service, req, body)
-	url := "https://" + host + req.URL.RequestURI()
-	if f.upstream != "" {
-		url = f.upstream + req.URL.RequestURI()
-	}
+	// An S3 virtual-hosted request names its bucket in the Host; it goes on
+	// in the path, so the host comes only from target.
 	if m := bucketHost.FindStringSubmatch(req.Host); m != nil && service == "s3" {
-		url = "https://" + m[1] + "." + host + req.URL.RequestURI()
-		if f.upstream != "" {
-			url = f.upstream + "/" + m[1] + req.URL.RequestURI()
-		}
+		req.URL.Path, req.URL.RawPath = "/"+m[1]+req.URL.Path, ""
 	}
-	out, err := http.NewRequestWithContext(req.Context(), req.Method, url, bytes.NewReader(body))
+	out, err := http.NewRequestWithContext(req.Context(), req.Method, "https://"+host+req.URL.RequestURI(), bytes.NewReader(body))
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadGateway)
 		return

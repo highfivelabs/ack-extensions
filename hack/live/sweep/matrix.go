@@ -88,7 +88,7 @@ func matrix(ctx context.Context, fake string, list bool) error {
 			return nil
 		}
 		if list || time.Now().After(deadline) {
-			return fmt.Errorf("matrix: %d resource(s) left (listed above); listing error: %v", len(things), err)
+			return errors.Join(fmt.Errorf("matrix: %d resource(s) left (listed above)", len(things)), err)
 		}
 		for _, t := range things {
 			if err := t.del(ctx); err != nil {

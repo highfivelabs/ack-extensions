@@ -68,10 +68,10 @@ func run(ctx context.Context, addrs []string, upstream string) error {
 			return err
 		}
 		// Never a public address: whoever reaches this acts as the run.
-		if ip := net.ParseIP(host); ip == nil || !(ip.IsLoopback() || ip.IsPrivate()) {
+		if ip := net.ParseIP(host); ip == nil || !ip.IsLoopback() && !ip.IsPrivate() {
 			return fmt.Errorf("listen address %q is not a loopback or private IP", a)
 		}
-		l, err := net.Listen("tcp", a)
+		l, err := (&net.ListenConfig{}).Listen(ctx, "tcp", a)
 		if err != nil {
 			return err
 		}
