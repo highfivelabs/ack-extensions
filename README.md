@@ -515,6 +515,14 @@ This installs our CRDs, each manager's ClusterRole, `ACKContext`, and the
 operator in `ack-extensions-system`. The operator then runs our managers
 two ways.
 
+The install also puts admission policies on ACK's own kinds: a change to a
+field AWS cannot modify (a subnet's `cidrBlock`, a role's `path`) is refused
+with an error naming the field, instead of being accepted and never applied
+(`docs/mutation-matrix.md`). To turn one kind's policy off, delete its
+`ValidatingAdmissionPolicyBinding`,
+`ack-extensions-create-only-<service>-<plural>`. Needs Kubernetes 1.30 or
+later.
+
 ### Per environment: `ACKContext` (the default for account-level kinds)
 
 An environment is a namespace. An `ACKContext` named `ack` in it lists
