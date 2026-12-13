@@ -2,13 +2,18 @@
 # SPDX-License-Identifier: Apache-2.0
 # shellcheck shell=bash
 #
-# Federated AWS credentials for a live run, sourced by hack/live/run.sh on
-# an offload VM started with --sa: Google's metadata server gives the VM's
-# service account an ID token for LIVE_AUDIENCE; the AWS SDK exchanges it
-# with AssumeRoleWithWebIdentity for LIVE_ROLE_ARN (the sandbox account's
-# template, cloudcontrol/config/live). No stored keys. Tokens last an hour;
-# a background loop writes a fresh one every 30 minutes, and live_creds_stop
-# ends it.
+# Legacy offload-VM credential helper for task test-live, sourced by
+# hack/live/run.sh on an offload VM started with --sa: Google's metadata
+# server gives the VM's service account an ID token for LIVE_AUDIENCE
+# (defaulting to the earlier role name ack-extensions-live-tests); the AWS
+# SDK exchanges it with AssumeRoleWithWebIdentity for LIVE_ROLE_ARN. No
+# stored keys. Tokens last an hour; a background loop writes a fresh one
+# every 30 minutes, and live_creds_stop ends it.
+#
+# Current live-test identity (BND-502): the tf-infra role hfl-ack-live-tests
+# in hfl-test (us-east-2), assumed from GitHub Actions over OIDC in the
+# `live` environment on `main` with a reviewer's approval (workflow_dispatch
+# planned; see docs/live-runs.md).
 LIVE_AUDIENCE="${LIVE_AUDIENCE:-ack-extensions-live-tests}"
 _live_token_pid=""
 

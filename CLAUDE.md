@@ -91,10 +91,13 @@ itself lives in its own repository and is never changed from here.
 ## Never
 
 - Never reach real AWS except through a live run: sandbox account
-  `$AWS_SANDBOX_ACCOUNT_ID` only, through role `ack-extensions-live-tests` only, from
-  an offload Spot VM only, with `ACK_EXT_LIVE` set (`docs/live-runs.md`).
+  `$AWS_SANDBOX_ACCOUNT_ID` (`hfl-test`) only, through role
+  `hfl-ack-live-tests` only (assumed from GitHub Actions over OIDC in the
+  `live` environment on `main`, with a reviewer's approval on each run;
+  planned `workflow_dispatch` workflow under BND-502; `docs/live-runs.md`),
+  with `ACK_EXT_LIVE` set.
   Never on a laptop, never with stored keys, never in any other account,
-  and never from `task check`. Every live resource carries the run's name
+  and never from `task check`. Every live resource carries the run's mark
   and is deleted by the test or the sweeper.
 - Never open, comment on, review or react to upstream pull requests or
   issues. Reading them (`gh` read-only, `git fetch`) is fine.

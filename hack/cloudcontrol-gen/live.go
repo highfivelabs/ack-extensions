@@ -46,14 +46,17 @@ func liveKinds(cfg config) (map[string]bool, error) {
 // IAM's 6,144 for the chart's longer rendering (writeLiveTemplate).
 const liveSplitChars = 5900
 
-// The live-test role's managed policies and the sandbox account's
+// The legacy live-test role's managed policies and the sandbox account's
 // CloudFormation template (docs/live-runs.md); nothing here deploys either.
 //
-// The role ack-extensions-live-tests is an instance of the catalog's
+// Current live-test identity (BND-502): the tf-infra role hfl-ack-live-tests
+// in hfl-test (us-east-2), assumed from GitHub Actions over OIDC in the
+// `live` environment on `main` with a reviewer's approval (workflow_dispatch
+// planned; see docs/live-runs.md). The earlier offload-VM role
+// ack-extensions-live-tests was an instance of the catalog's
 // google-federated-role chart (its tests/ack-extensions-live-tests.values.yaml),
 // deployed through ACK, which adopted the role the first stack made
-// (2026-11-15, AWSROLE-ADOPT). What it may do follows
-// cloudcontrol/types.yaml, so its policies are generated here, in that
+// (2026-11-15, AWSROLE-ADOPT). Its policies are still generated here in that
 // chart's values shape (config/live/role-policies.yaml, the instance's
 // policies value):
 //

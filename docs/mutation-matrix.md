@@ -5,7 +5,9 @@ applied, refused, or reported as applied while AWS keeps the old value
 (BND-502). Measured on 2026-12-12 and 13 on kind against moto 5.2.5, with
 ACK's released controllers (ec2 v1.23.1, iam v1.11.3, kms v1.7.0,
 rds v1.14.2, s3 v1.15.0, route53 v1.8.0, eks v1.26.0). No run reached real
-AWS: live runs wait for their identities. [`immutable-fields.md`](immutable-fields.md)
+AWS yet: the live-test role (`hfl-ack-live-tests`) is built in `tf-infra`,
+and the `workflow_dispatch` workflow on `main` in the `live` environment is
+planned under BND-502 ([`live-runs.md`](live-runs.md)). [`immutable-fields.md`](immutable-fields.md)
 has how ACK decides what is immutable.
 
 ```sh
