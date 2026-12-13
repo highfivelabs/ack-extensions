@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -135,8 +136,12 @@ func referenceSwapNeedsBindingGone(t *testing.T, e *env, vpcID string) {
 		return e.c.Update(e.ctx, cur, client.DryRunAll)
 	}
 	eventually(t, time.Minute, "the policy refuses the swap", func() error {
-		if err := swap(); err == nil || !strings.Contains(err.Error(), "spec.vpcRef cannot be replaced by spec.vpcID") {
-			return fmt.Errorf("got %v", err)
+		err := swap()
+		if err == nil {
+			return errors.New("the swap was accepted")
+		}
+		if !strings.Contains(err.Error(), "spec.vpcRef cannot be replaced by spec.vpcID") {
+			return fmt.Errorf("refused for another reason: %w", err)
 		}
 		return nil
 	})
