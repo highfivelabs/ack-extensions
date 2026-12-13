@@ -21,4 +21,4 @@ CLUSTER="${CLUSTER:-ack-matrix}"
 # shellcheck source=tests/immutable/cluster.sh
 source "${ROOT}/tests/immutable/cluster.sh"
 
-fake_py "${ROOT}/tests/immutable/matrix.py" "${KUBECONFIG}" "${OUT:-${work}/matrix.md}"
+fake_py "${ROOT}/tests/immutable/matrix.py" "${KUBECONFIG}" "${OUT:-${work}/matrix.md}" "${ONLY:-}" "${SETTLE:-90}"

@@ -1,0 +1,95 @@
+// Copyright 2026 High Five Labs
+// SPDX-License-Identifier: Apache-2.0
+
+package resource
+
+import (
+	"encoding/json"
+	"strings"
+
+	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/cfn"
+)
+
+// keepNestedWriteOnly handles the write-only values inside a property AWS
+// does return (a secret in a list of users, a source group's name in a
+// security group's rules). The object's value of that property stands only
+// while AWS shows everything else it asks for. Otherwise spec keeps what AWS
+// returned, so the difference is sent: taking the object's value regardless
+// reported a change as made that was never sent.
+//
+// spec is the observed spec being built, desired the object's, props what
+// GetResource returned.
+func (m *manager) keepNestedWriteOnly(spec, desired, props map[string]any) {
+	nested := map[string][][]string{}
+	for _, ptr := range m.s.WriteOnlyProperties {
+		parts := strings.Split(strings.TrimPrefix(ptr, "/properties/"), "/")
+		if len(parts) > 1 {
+			nested[parts[0]] = append(nested[parts[0]], parts[1:])
+		}
+	}
+	if len(nested) == 0 {
+		return
+	}
+	names, _ := cfn.Names(m.s.Properties)
+	model := m.s.ToCFN(m.s.Root(), cfn.Normalise(withoutReferences(m.t, desired))).(map[string]any)
+	for name, paths := range nested {
+		f := names.ToField[name]
+		v, ok := desired[f]
+		if !ok || m.s.Sets().WriteOnly.Has(cfn.Pointer(name)) {
+			continue
+		}
+		// A copy, so that stripping it leaves the model's and spec's alone.
+		var rest any
+		b, err := json.Marshal(model[name])
+		if err != nil || json.Unmarshal(b, &rest) != nil {
+			continue
+		}
+		for _, p := range paths {
+			strip(rest, p)
+		}
+		if empty(rest) || m.s.Satisfies(m.s.ComparedProperty(name), rest, props[name]) {
+			spec[f] = v
+		}
+	}
+}
+
+// strip removes the value at a schema path ("*" is every element).
+func strip(v any, path []string) {
+	switch t := v.(type) {
+	case map[string]any:
+		if len(path) == 1 {
+			delete(t, path[0])
+			return
+		}
+		strip(t[path[0]], path[1:])
+	case []any:
+		if path[0] == "*" && len(path) > 1 {
+			for _, e := range t {
+				strip(e, path[1:])
+			}
+		}
+	}
+}
+
+// empty reports a value that asks AWS for nothing.
+func empty(v any) bool {
+	switch t := v.(type) {
+	case nil:
+		return true
+	case map[string]any:
+		for _, e := range t {
+			if !empty(e) {
+				return false
+			}
+		}
+		return true
+	case []any:
+		for _, e := range t {
+			if !empty(e) {
+				return false
+			}
+		}
+		return true
+	}
+	return false
+}

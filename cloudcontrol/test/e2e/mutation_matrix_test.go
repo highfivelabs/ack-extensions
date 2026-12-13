@@ -50,7 +50,7 @@ func TestMutationMatrix(t *testing.T) {
 			{"create-only", "CidrBlock", "10.0.2.0/24"},
 		}},
 		{"SecurityGroup.ec2", map[string]any{"VpcId": "vpc-a", "GroupName": "old", "GroupDescription": "a"}, []change{
-			{"in-place", "SecurityGroupIngress", []any{map[string]any{"ipProtocol": "tcp", "fromPort": int64(443), "toPort": int64(443), "cidrIp": "10.0.0.0/8"}}},
+			{"in-place", "SecurityGroupIngress", []any{map[string]any{cfn.FieldName("IpProtocol"): "tcp", cfn.FieldName("FromPort"): int64(443), cfn.FieldName("ToPort"): int64(443), cfn.FieldName("CidrIp"): "10.0.0.0/8"}}},
 			{"create-only", "GroupDescription", "b"},
 			{"name", "GroupName", "new"},
 		}},

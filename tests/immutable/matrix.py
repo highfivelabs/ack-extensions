@@ -2,23 +2,21 @@
 # SPDX-License-Identifier: Apache-2.0
 """The mutation matrix's cases and runner (tests/immutable/matrix.sh).
 
-    matrix.py KUBECONFIG OUT
+    matrix.py KUBECONFIG OUT ONLY SETTLE
 
 Every case has its own object. All objects are made, then every change is
 applied at once, recorded after SETTLE seconds, reverted and recorded again.
 """
 
 import json
-import os
 import subprocess
 import sys
 import time
 
 import boto3
 
-KUBECONFIG, OUT = sys.argv[1], sys.argv[2]
-SETTLE = int(os.environ.get("SETTLE", "90"))
-ONLY = os.environ.get("ONLY", "")
+KUBECONFIG, OUT, ONLY = sys.argv[1], sys.argv[2], sys.argv[3]
+SETTLE = int(sys.argv[4])
 
 
 def kubectl(*args, stdin=None):
