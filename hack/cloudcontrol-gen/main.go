@@ -27,14 +27,17 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
 	rbacv1 "k8s.io/api/rbac/v1"
 	apiextv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime/schema"
 	"sigs.k8s.io/yaml"
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/cfn"
@@ -351,6 +354,11 @@ func generate(root string, files map[string][]byte, cfg config) error {
 		if err != nil {
 			return fmt.Errorf("%s: the generated CRD would be refused: %w", t.TypeName, err)
 		}
+		if t.ReplacesACK != "" {
+			// Pruning the CRD would delete its objects and can delete their AWS resources.
+			crd.Annotations["argocd.argoproj.io/sync-options"] = "Prune=false"
+			crd.Annotations["kustomize.toolkit.fluxcd.io/prune"] = "disabled"
+		}
 		y, err := crdYAML(crd)
 		if err != nil {
 			return err
@@ -483,6 +491,20 @@ func writeRBAC(out string, gens []generated) error {
 		}
 		sort.Strings(res)
 		role.Rules = append(role.Rules, rbacv1.PolicyRule{APIGroups: []string{g}, Resources: res, Verbs: []string{"get"}})
+	}
+	// Adoption checks list the upstream ACK objects in this environment.
+	// A RoleBinding scopes these read-only permissions to its namespace.
+	replaced := map[string][]string{}
+	for _, g := range gens {
+		if g.ReplacesACK != "" {
+			gk := schema.ParseGroupKind(g.ReplacesACK)
+			replaced[gk.Group] = append(replaced[gk.Group], cfn.KindPlural(gk.Kind))
+		}
+	}
+	for _, group := range slices.Sorted(maps.Keys(replaced)) {
+		resources := replaced[group]
+		sort.Strings(resources)
+		role.Rules = append(role.Rules, rbacv1.PolicyRule{APIGroups: []string{group}, Resources: resources, Verbs: []string{"list"}})
 	}
 	role.Rules = append(role.Rules,
 		rbacv1.PolicyRule{APIGroups: []string{"services.k8s.aws"}, Resources: []string{"fieldexports"}, Verbs: verbs},

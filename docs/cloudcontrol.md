@@ -206,6 +206,12 @@ reconciler does the rest. Nothing in it names a type.
   create-only field, so that the adoption can write `spec`; on every other
   kind the adopting object must already give each create-only property AWS
   returns, or `spec` stays unfilled (BND-510).
+  If `GetResource` reports the adopted resource missing, the object sets
+  `Ready=False` and `ACK.ResourceSynced=False` with reason `ResourceNotFound`.
+  It clears observed status fields and keeps the identifier for later
+  reads. It can update readiness again if that identifier reappears.
+  The [ACK replacements](cloudcontrol-replacements.md#adoption-ownership)
+  also check for an ACK owner in the same namespace before adoption.
 - **Client tokens.** Every request carries a token derived from the object,
   the operation and the input: a request retried because its status could
   not be written is not made twice. The last finished request's token

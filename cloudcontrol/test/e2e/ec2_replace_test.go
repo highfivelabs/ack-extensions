@@ -23,6 +23,8 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/ec2"
 	ec2types "github.com/aws/aws-sdk-go-v2/service/ec2/types"
 	admissionv1 "k8s.io/api/admissionregistration/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -407,6 +409,63 @@ func TestAdoptFromACK(t *testing.T) {
 		}
 		return nil
 	})
+	// Transfer all five back to ACK, then remove the opted-in CRDs.
+	for _, u := range []*unstructured.Unstructured{anat, art, asg, asub, avpc} {
+		if err := e.update(t, u, func(o *unstructured.Unstructured) {
+			a := o.GetAnnotations()
+			a[ackv1alpha1.AnnotationDeletionPolicy] = "retain"
+			o.SetAnnotations(a)
+		}); err != nil {
+			t.Fatal(err)
+		}
+		if err := e.c.Delete(e.ctx, u); err != nil {
+			t.Fatal(err)
+		}
+		e.waitGone(t, u)
+	}
+	for _, item := range []struct {
+		original  *unstructured.Unstructured
+		field, id string
+	}{
+		{vpc, "vpcID", vpcID}, {sub, "subnetID", subID}, {sg, "id", sgID},
+		{rt, "routeTableID", rtID}, {nat, "natGatewayID", natID},
+	} {
+		original := item.original
+		spec, _, _ := unstructured.NestedMap(original.Object, "spec")
+		u := ackObj(original.GetKind(), original.GetName(), spec)
+		u.SetAnnotations(map[string]string{
+			ackv1alpha1.AnnotationAdoptionPolicy: "adopt",
+			ackv1alpha1.AnnotationAdoptionFields: fmt.Sprintf(`{%q: %q}`, item.field, item.id),
+		})
+		if got := ackCreate(t, e, u, item.field); got != item.id {
+			t.Fatalf("ACK %s adopted %q, want %q", original.GetKind(), got, item.id)
+		}
+		if got := e.get(t, u).GetAnnotations()[ackv1alpha1.AnnotationAdopted]; got != "true" {
+			t.Fatalf("ACK %s was not marked adopted", original.GetKind())
+		}
+	}
+	for _, ty := range e.kinds {
+		crd := &unstructured.Unstructured{}
+		crd.SetAPIVersion("apiextensions.k8s.io/v1")
+		crd.SetKind("CustomResourceDefinition")
+		crd.SetName(ty.Plural + "." + ty.Group)
+		if err := e.c.Delete(e.ctx, crd); err != nil {
+			t.Fatal(err)
+		}
+		eventually(t, 20*time.Second, "removal of "+crd.GetName(), func() error {
+			err := e.c.Get(e.ctx, client.ObjectKeyFromObject(crd), crd)
+			if apierrors.IsNotFound(err) {
+				return nil
+			}
+			return fmt.Errorf("CRD still present or read failed: %v", err)
+		})
+	}
+	if got := inventory(t, e, c); got != before {
+		t.Fatalf("reverting to ACK changed EC2:\n before %s\n after  %s", before, got)
+	}
+	if got := teamTagged(); !slices.Equal(got, tagged) {
+		t.Errorf("after reverting %v carry the team tag, want %v", got, tagged)
+	}
 }
 
 // A VPC and what goes in it, made by these kinds alone, by reference;
@@ -551,5 +610,103 @@ func TestEC2ReplacementKinds(t *testing.T) {
 	out, err := c.DescribeVpcs(e.ctx, &ec2.DescribeVpcsInput{Filters: []ec2types.Filter{{Name: aws.String("vpc-id"), Values: []string{vpcID}}}})
 	if err != nil || len(out.Vpcs) != 0 {
 		t.Errorf("VPC %s still in moto: %v %v", vpcID, out, err)
+	}
+}
+
+// Address associations belong to separate CloudFormation resources. VPC
+// adoption reads them and a later VPC update preserves them.
+func TestAdoptVPCAddressing(t *testing.T) {
+	if target(t) == "real" || os.Getenv("ACK_TEST_BACKEND") == "aws-emulator" {
+		t.Skip("moto's independent EC2 API supplies the address fixtures")
+	}
+	e := start(t, "VPC.ec2")
+	c := ec2.NewFromConfig(e.moto)
+	vpc, err := c.CreateVpc(e.ctx, &ec2.CreateVpcInput{CidrBlock: aws.String("10.54.0.0/16")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	id := vpc.Vpc.VpcId
+	ipv4, err := c.AssociateVpcCidrBlock(e.ctx, &ec2.AssociateVpcCidrBlockInput{
+		VpcId: id, CidrBlock: aws.String("10.55.0.0/16"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ipv6, err := c.AssociateVpcCidrBlock(e.ctx, &ec2.AssociateVpcCidrBlockInput{
+		VpcId: id, AmazonProvidedIpv6CidrBlock: aws.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	association := aws.ToString(ipv4.CidrBlockAssociation.AssociationId)
+	cidr := aws.ToString(ipv6.Ipv6CidrBlockAssociation.Ipv6CidrBlock)
+	if association == "" || cidr == "" {
+		t.Fatal("moto did not allocate both CIDR associations")
+	}
+	u := adoptingVPC("addressing", *id, "adopt")
+	if err := e.c.Create(e.ctx, u); err != nil {
+		t.Fatal(err)
+	}
+	got := e.waitSynced(t, u)
+	v4, _, _ := unstructured.NestedStringSlice(got.Object, "status", "cidrBlockAssociations")
+	v6, _, _ := unstructured.NestedStringSlice(got.Object, "status", "ipv6CidrBlocks")
+	if !slices.Contains(v4, association) || !slices.Contains(v6, cidr) {
+		t.Errorf("adopted CIDRs %v, %v, want %q and %q", v4, v6, association, cidr)
+	}
+	if err := e.update(t, u, func(o *unstructured.Unstructured) {
+		_ = unstructured.SetNestedField(o.Object, true, "spec", "enableDnsHostnames")
+	}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, 20*time.Second, "the VPC update in moto", func() error {
+		got, err := c.DescribeVpcAttribute(e.ctx, &ec2.DescribeVpcAttributeInput{
+			VpcId: id, Attribute: ec2types.VpcAttributeNameEnableDnsHostnames,
+		})
+		if err != nil {
+			return err
+		}
+		if !aws.ToBool(got.EnableDnsHostnames.Value) {
+			return fmt.Errorf("enableDnsHostnames is off")
+		}
+		return nil
+	})
+	out, err := c.DescribeVpcs(e.ctx, &ec2.DescribeVpcsInput{VpcIds: []string{*id}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(out.Vpcs) != 1 ||
+		!slices.ContainsFunc(out.Vpcs[0].CidrBlockAssociationSet, func(a ec2types.VpcCidrBlockAssociation) bool {
+			return aws.ToString(a.AssociationId) == association && aws.ToString(a.CidrBlock) == "10.55.0.0/16"
+		}) ||
+		!slices.ContainsFunc(out.Vpcs[0].Ipv6CidrBlockAssociationSet, func(a ec2types.VpcIpv6CidrBlockAssociation) bool {
+			return aws.ToString(a.Ipv6CidrBlock) == cidr
+		}) {
+		t.Fatal("updating the adopted VPC lost a CIDR association")
+	}
+}
+
+// Moto does not provision EC2 IPAM pools. Envtest can still check that
+// the VPC CRD admits the inputs and refuses their mutation.
+func TestVPCIPAMInputsAreCreateOnly(t *testing.T) {
+	if target(t) == "real" {
+		t.Skip("checks the Kubernetes CRD with reconciliation paused")
+	}
+	e := start(t, "VPC.ec2")
+	u := objOf("AWS::EC2::VPC", "ipam", map[string]any{
+		"ipv4IpamPoolId": "ipam-pool-0123456789abcdef0", "ipv4NetmaskLength": int64(24),
+	})
+	u.SetAnnotations(map[string]string{"krm.hfl.dev/reconcile-policy": "pause"})
+	if err := client.WithFieldValidation(e.c, metav1.FieldValidationStrict).Create(e.ctx, u); err != nil {
+		t.Fatal(err)
+	}
+	cur := e.get(t, u)
+	if err := unstructured.SetNestedField(cur.Object, int64(25), "spec", "ipv4NetmaskLength"); err != nil {
+		t.Fatal(err)
+	}
+	if err := e.c.Update(e.ctx, cur, client.DryRunAll); err == nil || !strings.Contains(err.Error(), "create-only") {
+		t.Fatalf("IPAM netmask update = %v, want a create-only refusal", err)
+	}
+	if calls := e.calls("CreateResource", "AWS::EC2::VPC"); len(calls) != 0 {
+		t.Fatalf("admission test created a VPC: %v", calls)
 	}
 }

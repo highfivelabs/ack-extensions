@@ -18,9 +18,9 @@ import (
 //
 // AWS::EC2::VPC, Subnet, SecurityGroup, RouteTable and NatGateway, the
 // Cloud Control kinds that take over ACK's. Each serves the properties
-// moto's EC2 holds; the rest (IPAM, IPv6, VPC encryption control, private
-// DNS name options, regional NAT gateways) are not served here (unproven
-// on the fake).
+// moto's EC2 holds. The VPC backend reports IPv4 and IPv6 CIDR
+// associations. IPAM allocation, VPC encryption control, private DNS
+// name options and regional NAT gateways are unproven on the fake.
 
 // ec2Err turns moto's "not found" into the handler's NotFound.
 func ec2Err(err error, id string) error {
@@ -107,6 +107,20 @@ func (b *VPC) Read(ctx context.Context, id string) (map[string]any, error) {
 			continue
 		}
 		m := map[string]any{"VpcId": id, "CidrBlock": aws.ToString(v.CidrBlock), "InstanceTenancy": string(v.InstanceTenancy)}
+		associations := make([]string, 0, len(v.CidrBlockAssociationSet))
+		for _, assoc := range v.CidrBlockAssociationSet {
+			if assoc.CidrBlockState != nil && assoc.CidrBlockState.State == ec2types.VpcCidrBlockStateCodeAssociated {
+				associations = append(associations, aws.ToString(assoc.AssociationId))
+			}
+		}
+		ipv6Blocks := make([]string, 0, len(v.Ipv6CidrBlockAssociationSet))
+		for _, assoc := range v.Ipv6CidrBlockAssociationSet {
+			if assoc.Ipv6CidrBlockState != nil && assoc.Ipv6CidrBlockState.State == ec2types.VpcCidrBlockStateCodeAssociated {
+				ipv6Blocks = append(ipv6Blocks, aws.ToString(assoc.Ipv6CidrBlock))
+			}
+		}
+		m["CidrBlockAssociations"] = associations
+		m["Ipv6CidrBlocks"] = ipv6Blocks
 		for name, attr := range map[string]ec2types.VpcAttributeName{"EnableDnsSupport": ec2types.VpcAttributeNameEnableDnsSupport, "EnableDnsHostnames": ec2types.VpcAttributeNameEnableDnsHostnames} {
 			a, err := b.EC2.DescribeVpcAttribute(ctx, &ec2.DescribeVpcAttributeInput{VpcId: &id, Attribute: attr})
 			if err != nil {
