@@ -9,11 +9,21 @@ import (
 	"strings"
 	"testing"
 
+	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
+
 	"github.com/aws/aws-sdk-go-v2/aws"
 	svcsdk "github.com/aws/aws-sdk-go-v2/service/s3"
 	svcsdktypes "github.com/aws/aws-sdk-go-v2/service/s3/types"
 	"github.com/aws/smithy-go"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"k8s.io/client-go/tools/record"
+	ctrl "sigs.k8s.io/controller-runtime"
+	"sigs.k8s.io/controller-runtime/pkg/client"
+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+
+	hflextend "github.com/highfivelabs/ack-extensions/pkg/extend"
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 )
 
 // fakeS3 is one bucket's versions and uploads, listed a page at a time.
@@ -173,5 +183,48 @@ func TestWanted(t *testing.T) {
 	u.SetAnnotations(map[string]string{AnnotationForceDestroy: "yes"})
 	if got, err := Wanted(u); got || err == nil {
 		t.Errorf("yes: %v, %v", got, err)
+	}
+}
+
+func TestBucketHoldReportsMissingTenantRole(t *testing.T) {
+	t.Setenv(reconcilepolicy.RequireTenantRoleEnv, "true")
+	ctx := context.Background()
+	u := &unstructured.Unstructured{Object: map[string]any{
+		"spec":   map[string]any{"name": "held-bucket"},
+		"status": map[string]any{"ackResourceMetadata": map[string]any{"region": "us-west-2"}},
+	}}
+	u.SetGroupVersionKind(GVK)
+	u.SetNamespace("default")
+	u.SetName("held")
+	u.SetAnnotations(map[string]string{AnnotationForceDestroy: "true", ackv1alpha1.AnnotationDeletionPolicy: "delete"})
+	u.SetFinalizers([]string{ACKFinalizer, Finalizer})
+	now := metav1.Now()
+	u.SetDeletionTimestamp(&now)
+	fakeClient := fake.NewClientBuilder().WithObjects(u).Build()
+	rec := record.NewFakeRecorder(2)
+	r := &Reconciler{
+		Client: fakeClient, Recorder: rec,
+		NewAPI: func(ctx context.Context, region string) (API, error) {
+			_, err := (hflextend.Env{}).AWSConfig(ctx, region, GVK)
+			return nil, err
+		},
+	}
+	out, err := r.Reconcile(ctx, ctrl.Request{NamespacedName: client.ObjectKeyFromObject(u)})
+	if err != nil || out.RequeueAfter != reconcilepolicy.HeldRetry {
+		t.Fatalf("reconcile returned %v, %v; want a held requeue", out, err)
+	}
+	select {
+	case event := <-rec.Events:
+		if !strings.HasPrefix(event, "Warning "+reconcilepolicy.ReasonTenantRole+" ") {
+			t.Fatalf("unexpected event: %s", event)
+		}
+	default:
+		t.Fatal("no Warning Event recorded for the held bucket")
+	}
+	if err := fakeClient.Get(ctx, client.ObjectKeyFromObject(u), u); err != nil {
+		t.Fatal(err)
+	}
+	if len(u.GetFinalizers()) != 2 {
+		t.Fatalf("lost a finalizer while the bucket was held: %v", u.GetFinalizers())
 	}
 }

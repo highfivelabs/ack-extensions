@@ -400,7 +400,9 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 	}
 	api, err := r.NewAPI(ctx, md.Region)
 	if err != nil {
-		return ctrl.Result{}, err
+		return hflextend.HandleConfigError(err, func(reason, message string) {
+			r.Recorder.Event(u, corev1.EventTypeWarning, reason, message)
+		})
 	}
 	n, err := Empty(ctx, api, name)
 	if n.Versions > 0 || n.Uploads > 0 {

@@ -290,7 +290,9 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 	}
 	api, err := r.NewAPI(ctx, md.Region)
 	if err != nil {
-		return ctrl.Result{}, err
+		return hflextend.HandleConfigError(err, func(reason, message string) {
+			r.note(k, corev1.EventTypeWarning, reason, message)
+		})
 	}
 	done, retry, err := Apply(ctx, api, *k.Status.KeyID, rotationOn, w)
 	for _, d := range done {

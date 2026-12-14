@@ -67,8 +67,10 @@ Annotation-driven extensions use one manager identity. Run them through
 an `ACKContext` for an environment-owned role. An installation dedicated
 to one tenant can instead opt into the beside-ACK manager's base identity
 with `aws.hfl.dev/allow-base-identity: "true"` on the source ACK Deployment.
-Strict beside-ACK managers hold these calls with `TenantRoleRequired`,
-since the annotation-driven controllers lack per-object role selection.
+Strict beside-ACK managers hold these calls and record a
+`TenantRoleRequired` Warning Event on the object. CARM and
+`IAMRoleSelector` mappings apply to the generated managers. The
+annotation-driven controllers use the environment or opted-in base role.
 
 ## How it is built
 
