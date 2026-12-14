@@ -600,6 +600,9 @@ an `IAMRoleSelector`. Resources without a selected role report
 `aws.hfl.dev/allow-base-identity: "true"` on the source ACK Deployment
 explicitly permits resource calls with the controller's base identity.
 `ACKContext` managers use the role bound to their own environment.
+Annotation-driven extensions use that environment role or an explicitly
+permitted base identity. They hold AWS calls when beside-ACK tenant-role
+enforcement is on, since they cannot select a tenant role.
 
 Before upgrading an existing beside-ACK installation, configure a tenant
 role mapping for its resources. If the installation is dedicated to one

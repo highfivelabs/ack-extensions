@@ -3393,13 +3393,17 @@ assume it. A missing tenant role holds reconciliation with
 An installation dedicated to one tenant can explicitly select the base
 identity by annotating the source ACK Deployment
 `aws.hfl.dev/allow-base-identity: "true"`. This switch works with both
-`own` and `ack` service accounts.
+`own` and `ack` service accounts. Annotation-driven extensions cannot
+resolve per-object roles. In beside-ACK mode they hold AWS calls unless
+the source permits its base identity. In an `ACKContext` they use the
+environment role.
 
 ```mermaid
 flowchart LR
     Deployment["Source ACK deployment"] --> Manager["Beside-ACK manager"]
     Resource["Kubernetes AWS resource"] --> Manager
     Manager --> Selection{"CARM or IAMRoleSelector selects a tenant role"}
+    Manager -->|Annotation-driven extension| Base
     Selection -->|Yes| Tenant["Assume tenant role and call AWS"]
     Selection -->|No| Base{"Source explicitly allows base identity"}
     Base -->|Yes| AWS["Call AWS as the base role"]

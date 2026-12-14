@@ -97,10 +97,13 @@ func (e Env) Resync() time.Duration {
 	return 10 * time.Hour
 }
 
-// AWSConfig is an AWS configuration for one Region, as the manager's own
-// identity, made by ACK's runtime as for any of its kinds (the endpoint,
-// credentials and HTTP settings ACK's flags give).
+// AWSConfig builds a client config with the manager's own identity.
+// Annotation-driven extensions lack per-object tenant-role selection.
+// A beside-ACK manager that requires a tenant role holds these calls.
 func (e Env) AWSConfig(ctx context.Context, region string, gvk schema.GroupVersionKind) (aws.Config, error) {
+	if reconcilepolicy.RequiresTenantRole() {
+		return aws.Config{}, fmt.Errorf("%s: annotation-driven extensions require an environment role or explicit base identity", reconcilepolicy.ReasonTenantRole)
+	}
 	var endpoint *string
 	if e.Config.EndpointURL != "" {
 		endpoint = aws.String(e.Config.EndpointURL)

@@ -167,8 +167,9 @@ the manager can claim a matching key.
 An S3 `Object` with matching bytes and metadata keeps its S3 version
 during a move. S3 must allow the destination to read the bytes when it
 has no matching receipt. This requires `kms:Decrypt` for SSE-KMS and
-restoration for an archived version. Cloud Control cannot read
-write-only fields. When
+restoration for an archived version. An adopted S3 object keeps
+verifying its content on resync until the manager writes a new receipt.
+Cloud Control cannot read write-only fields. When
 adopting, it records a digest of the declared values as its baseline,
 so supply the same values already configured in AWS. A later value
 change is sent as an update.

@@ -175,10 +175,15 @@ func Policy(res acktypes.AWSResource) string {
 // RequireTenantRoleEnv is set by the operator on managers running beside ACK.
 const RequireTenantRoleEnv = "ACK_EXT_REQUIRE_TENANT_ROLE"
 
+// RequiresTenantRole reports whether the manager may use only selected tenant roles.
+func RequiresTenantRole() bool {
+	return os.Getenv(RequireTenantRoleEnv) == "true"
+}
+
 // Wrap applies the reconcile policy to every factory's managers.
 func Wrap(factories []acktypes.AWSResourceManagerFactory) []acktypes.AWSResourceManagerFactory {
 	out := make([]acktypes.AWSResourceManagerFactory, len(factories))
-	requireTenantRole := os.Getenv(RequireTenantRoleEnv) == "true"
+	requireTenantRole := RequiresTenantRole()
 	for i, f := range factories {
 		out[i] = &factory{AWSResourceManagerFactory: f, requireTenantRole: requireTenantRole}
 	}
