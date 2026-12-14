@@ -36,7 +36,9 @@ import (
 // test at once. It proves our side (the CRD, the mapping, the reconciler),
 // not the service's: the kinds stay unproven on the fake.
 func TestEveryKindOnSchemaFake(t *testing.T) {
-	e := start(t)
+	// This sweep runs a single manager. Starting every informer at once can
+	// delay lease renewal on a busy CI runner, so run without a lease here.
+	e := startWith(t, []string{"--enable-leader-election=false"}, nil)
 	if e.live {
 		t.Skip("the schema fake is a fake; a live run tests the kinds through their own tests (docs/live-runs.md)")
 	}
