@@ -9,8 +9,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"net"
 	"net/http"
-	"net/url"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -31,7 +31,7 @@ import (
 const (
 	fixture   = "canary-volume"
 	probeTag  = "canary-revision"
-	motoURL   = "http://moto.fake-aws.svc.cluster.local:5000"
+	motoAddr  = "moto.fake-aws.svc.cluster.local:5000"
 	namespace = "ack-canary-system"
 	target    = "ack-ec2"
 )
@@ -136,7 +136,7 @@ func patchVolumeTag(ctx context.Context, volumes dynamic.ResourceInterface, desi
 		_, err = volumes.Patch(ctx, fixture, types.JSONPatchType, patch, metav1.PatchOptions{})
 		return err
 	}
-	return fmt.Errorf("Kubernetes Volume %q is missing tag %q", fixture, probeTag)
+	return fmt.Errorf("volume %q in Kubernetes is missing tag %q", fixture, probeTag)
 }
 
 type result struct {
@@ -192,17 +192,12 @@ func newChecker(check func(context.Context) error, timeout time.Duration) http.H
 	return mux
 }
 
-// motoHTTP limits AWS SDK requests to the in-cluster moto Service.
-type motoHTTP struct {
-	endpoint *url.URL
-	client   *http.Client
-}
-
-func (m motoHTTP) Do(req *http.Request) (*http.Response, error) {
-	if req.URL.Scheme != m.endpoint.Scheme || req.URL.Host != m.endpoint.Host {
-		return nil, fmt.Errorf("checker AWS request outside moto endpoint: %s", req.URL.Host)
+// dialMoto refuses every destination except the local kind Service.
+func dialMoto(ctx context.Context, network, address string) (net.Conn, error) {
+	if address != motoAddr {
+		return nil, fmt.Errorf("checker AWS request outside moto endpoint: %s", address)
 	}
-	return m.client.Do(req)
+	return (&net.Dialer{}).DialContext(ctx, network, address)
 }
 
 func main() {
@@ -217,19 +212,15 @@ func main() {
 	volumes := kube.Resource(schema.GroupVersionResource{
 		Group: "ec2.aws.hfl.dev", Version: "v1alpha1", Resource: "volumes",
 	}).Namespace("canary")
-	moto := fakeaws.MustParse(motoURL, fakeaws.Cluster)
+	moto := fakeaws.MustParse("http://"+motoAddr, fakeaws.Cluster)
 	awsConfig := moto.Config("us-west-2")
-	endpoint, err := url.Parse(moto.String())
-	if err != nil {
-		log.Fatal(err)
-	}
-	awsConfig.HTTPClient = motoHTTP{endpoint, &http.Client{
-		Transport: &http.Transport{},
+	awsConfig.HTTPClient = &http.Client{
+		Transport: &http.Transport{DialContext: dialMoto},
 		Timeout:   4 * time.Second,
 		CheckRedirect: func(*http.Request, []*http.Request) error {
 			return http.ErrUseLastResponse
 		},
-	}}
+	}
 	p := probe{
 		interval: time.Second,
 		read:     readVolume(ec2.NewFromConfig(awsConfig)),

@@ -59,7 +59,7 @@ copies tracked ConfigMaps first and rewrites the primary's references to the
 copies before updating the primary Deployment. A literal watch flag travels
 with the pod template. Config tracking gives the primary its own ConfigMap
 name, with the candidate's data inside it.
-[Flagger Promote implementation](https://github.com/fluxcd/flagger/blob/v1.41.0/pkg/canary/deployment_controller.go#L58-L115)
+[Deployment promotion](https://github.com/fluxcd/flagger/blob/v1.41.0/pkg/canary/deployment_controller.go#L65-L126) · [ConfigMap tracking](https://github.com/fluxcd/flagger/blob/v1.41.0/pkg/canary/config_tracker.go#L296-L350)
 
 For BND-506 and BND-522, a ring controller can own the primary's watch scope,
 configuration and identity separately from the shadow runner. After analysis
