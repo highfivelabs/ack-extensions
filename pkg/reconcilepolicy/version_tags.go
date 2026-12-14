@@ -71,11 +71,9 @@ func (m *manager) EnsureTags(ctx context.Context, res acktypes.AWSResource, md a
 	m.implicitVersionTags = nil
 	if len(m.versionTagKeys) != 0 {
 		tags := tagField(res)
-		if tags.IsValid() {
-			for _, key := range m.versionTagKeys {
-				if v, _ := tagValue(tags, key); !v.IsValid() {
-					m.implicitVersionTags = append(m.implicitVersionTags, key)
-				}
+		for _, key := range m.versionTagKeys {
+			if v, _ := tagValue(tags, key); !v.IsValid() {
+				m.implicitVersionTags = append(m.implicitVersionTags, key)
 			}
 		}
 	}
