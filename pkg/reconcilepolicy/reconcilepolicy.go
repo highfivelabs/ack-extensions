@@ -58,6 +58,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"os"
 	"reflect"
 	"sort"
 	"strings"
@@ -75,6 +76,7 @@ import (
 	"github.com/go-logr/logr"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
 const (
@@ -94,6 +96,7 @@ const (
 	ReasonObserved      = "Observed"
 	ReasonNotFound      = "NotFound"
 	ReasonWriteRefused  = "WriteRefused"
+	ReasonTenantRole    = "TenantRoleRequired"
 	ReasonUnknownDelete = "UnknownDeletionPolicy"
 	reconcilePolicyName = "reconcile-policy"
 )
@@ -169,17 +172,22 @@ func Policy(res acktypes.AWSResource) string {
 	return v
 }
 
+// RequireTenantRoleEnv is set by the operator on managers running beside ACK.
+const RequireTenantRoleEnv = "ACK_EXT_REQUIRE_TENANT_ROLE"
+
 // Wrap applies the reconcile policy to every factory's managers.
 func Wrap(factories []acktypes.AWSResourceManagerFactory) []acktypes.AWSResourceManagerFactory {
 	out := make([]acktypes.AWSResourceManagerFactory, len(factories))
+	requireTenantRole := os.Getenv(RequireTenantRoleEnv) == "true"
 	for i, f := range factories {
-		out[i] = &factory{AWSResourceManagerFactory: f}
+		out[i] = &factory{AWSResourceManagerFactory: f, requireTenantRole: requireTenantRole}
 	}
 	return out
 }
 
 type factory struct {
 	acktypes.AWSResourceManagerFactory
+	requireTenantRole bool
 }
 
 func (f *factory) ManagerFor(
@@ -190,7 +198,10 @@ func (f *factory) ManagerFor(
 	if err != nil {
 		return rm, err
 	}
-	w := &manager{AWSResourceManager: rm, rd: f.ResourceDescriptor()}
+	w := &manager{
+		AWSResourceManager: rm, rd: f.ResourceDescriptor(), versionTagKeys: VersionTagKeys(cfg.ResourceTags),
+		tenantRoleMissing: f.requireTenantRole && roleARN == "",
+	}
 	// The runtime looks for ReferenceEnsurer on the manager; keep it.
 	if e, ok := rm.(acktypes.ReferenceEnsurer); ok {
 		return &ensurer{manager: w, e: e}, nil
@@ -200,7 +211,10 @@ func (f *factory) ManagerFor(
 
 type manager struct {
 	acktypes.AWSResourceManager
-	rd acktypes.AWSResourceDescriptor
+	rd                  acktypes.AWSResourceDescriptor
+	versionTagKeys      []string
+	implicitVersionTags []string
+	tenantRoleMissing   bool
 }
 
 type ensurer struct {
@@ -241,6 +255,21 @@ func refused(res acktypes.AWSResource, policy, what string) (acktypes.AWSResourc
 	return out, ackrequeue.NeededAfter(fmt.Errorf("%w: %s", errHeld, msg), HeldRetry)
 }
 
+func holdForTenantRole(res acktypes.AWSResource) (acktypes.AWSResource, error) {
+	out := res.DeepCopy()
+	reason := ReasonTenantRole
+	msg := "no tenant IAM role selected by CARM or IAMRoleSelector; controller identity is disabled for resource calls"
+	ackcondition.SetSynced(out, corev1.ConditionFalse, &msg, &reason)
+	return out, ackrequeue.NeededAfter(errors.New(msg), HeldRetry)
+}
+
+func (m *manager) ResolveReferences(ctx context.Context, reader client.Reader, res acktypes.AWSResource) (acktypes.AWSResource, bool, error) {
+	if m.tenantRoleMissing {
+		return res, false, nil
+	}
+	return m.AWSResourceManager.ResolveReferences(ctx, reader, res)
+}
+
 // ReadOne makes no call when paused or held. Under observe it reads, then
 // reports the drift and stops the reconcile there, so nothing after the
 // read (create, update, late initialization) runs.
@@ -253,9 +282,17 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 		// where an error from this read would drop it.
 		return res.DeepCopy(), nil
 	}
-	switch p := Policy(res); p {
+	p := Policy(res)
+	if m.tenantRoleMissing && (p == Manage || p == Observe) {
+		return holdForTenantRole(res)
+	}
+	switch p {
 	case Manage:
-		return m.AWSResourceManager.ReadOne(ctx, res)
+		latest, err := m.AWSResourceManager.ReadOne(ctx, res)
+		if err == nil && latest != nil {
+			m.restoreVersionTags(res, latest)
+		}
+		return latest, err
 	case Observe:
 		latest, err := m.AWSResourceManager.ReadOne(ctx, res)
 		if errors.Is(err, ackerr.NotFound) {
@@ -345,6 +382,9 @@ func (m *manager) Create(ctx context.Context, res acktypes.AWSResource) (acktype
 	if p := Policy(res); p != Manage {
 		return refused(res, p, "create")
 	}
+	if m.tenantRoleMissing {
+		return holdForTenantRole(res)
+	}
 	return m.AWSResourceManager.Create(ctx, res)
 }
 
@@ -356,6 +396,9 @@ func (m *manager) Update(ctx context.Context, desired, latest acktypes.AWSResour
 	}
 	if p := Policy(desired); p != Manage {
 		return refused(latest, p, "update")
+	}
+	if m.tenantRoleMissing {
+		return holdForTenantRole(latest)
 	}
 	return m.AWSResourceManager.Update(ctx, desired, latest, delta)
 }
@@ -372,12 +415,15 @@ func (m *manager) Delete(ctx context.Context, observed acktypes.AWSResource) (ac
 	if p := Policy(observed); p != Manage {
 		return refused(observed, p, "delete")
 	}
+	if m.tenantRoleMissing {
+		return holdForTenantRole(observed)
+	}
 	return m.AWSResourceManager.Delete(ctx, observed)
 }
 
 // LateInitialize reads AWS in the generated managers; only manage does.
 func (m *manager) LateInitialize(ctx context.Context, res acktypes.AWSResource) (acktypes.AWSResource, error) {
-	if Policy(res) != Manage {
+	if m.tenantRoleMissing || Policy(res) != Manage {
 		return res, nil
 	}
 	return m.AWSResourceManager.LateInitialize(ctx, res)
@@ -385,6 +431,9 @@ func (m *manager) LateInitialize(ctx context.Context, res acktypes.AWSResource) 
 
 // IsSynced may read AWS in hand-written managers; a held object is not.
 func (m *manager) IsSynced(ctx context.Context, res acktypes.AWSResource) (bool, error) {
+	if m.tenantRoleMissing {
+		return false, nil
+	}
 	switch Policy(res) {
 	case Manage, Observe:
 		return m.AWSResourceManager.IsSynced(ctx, res)

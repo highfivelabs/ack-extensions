@@ -153,8 +153,25 @@ For each object, old slot `blue` to new slot `green`:
 
 From step 2 on, `blue` is refused if anything unpauses it.
 
-Note: ACK's other default tag, `services.k8s.aws/namespace`, changes to
-`green`'s namespace on the first update, as it would on any adoption.
+A version-derived default tag records which controller created the
+resource. A move preserves its observed value. The separate
+`services.k8s.aws/namespace` tag can change with the namespace.
+
+`SSHPublicKey` can use `adopt-or-create` with the same IAM user and key
+body. The manager compares key material, ignoring the optional comment.
+IAM permission to list and get that user's keys is required for lookup
+without an ID. An ambiguous lookup requires an explicit key ID.
+
+An S3 `Object` with matching bytes and metadata keeps its S3 version
+during a move. Cloud Control cannot read write-only fields. When
+adopting, it records a digest of the declared values as its baseline,
+so supply the same values already configured in AWS. A later value
+change is sent as an update.
+
+`RolePolicyAttachment` and `TrafficSourceAttachment` use synthetic
+`status.ackResourceMetadata.arn` values. They scope the attachment to
+its account and role or ASG, and distinguish the policy or set of
+traffic sources. These identities are for status and relocation.
 
 ## Tests
 

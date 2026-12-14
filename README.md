@@ -4,8 +4,8 @@ Kubernetes kinds for AWS that [AWS Controllers for Kubernetes](https://github.co
 (ACK) does not have yet. They are built the way ACK builds its own
 controllers, with ACK's code generator and runtime, and they run beside
 ACK's controllers: per environment (a namespace with an `ACKContext`), as
-that environment's own AWS identity, or beside ACK's controller as the
-same identity.
+that environment's own AWS identity, or beside ACK's controller with a
+tenant IAM role selected for each resource.
 
 ack-extensions is not affiliated with or endorsed by Amazon Web Services.
 
@@ -594,11 +594,17 @@ this way (below); for account-level kinds, narrow ACK's controller's
 
 ### AWS identity, beside ACK's controller
 
+Beside-ACK managers require an IAM role selected through CARM or
+an `IAMRoleSelector`. Resources without a selected role report
+`TenantRoleRequired`. For an installation dedicated to one tenant,
+`aws.hfl.dev/allow-base-identity: "true"` on the source ACK Deployment
+explicitly permits resource calls with the controller's base identity.
+`ACKContext` managers use the role bound to their own environment.
+
 By default (`--identity=own`) our manager runs as its own ServiceAccount,
 `ack-extensions-<service>-manager`, which carries the ACK ServiceAccount's
-`eks.amazonaws.com/role-arn` annotation. It acts as the same IAM role, but
-holds only our kinds' rights in the cluster. AWS needs one more grant per
-role:
+`eks.amazonaws.com/role-arn` annotation. It uses the same base IAM role to assume tenant roles and
+holds our kinds' rights in the cluster. AWS needs one more grant per role:
 
 - IRSA: add our ServiceAccount to the role's trust policy, beside ACK's
   (`system:serviceaccount:<namespace>:ack-extensions-<service>-manager`).

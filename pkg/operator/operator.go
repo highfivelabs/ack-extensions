@@ -40,7 +40,9 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"slices"
 	"sort"
+	"strconv"
 	"strings"
 
 	appsv1 "k8s.io/api/apps/v1"
@@ -58,6 +60,8 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/handler"
 	"sigs.k8s.io/controller-runtime/pkg/log"
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
+
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 )
 
 // Name prefixes every object the operator makes. It is the project's name
@@ -79,6 +83,9 @@ const (
 	// AnnotationIdentity on an ACK controller's Deployment overrides the
 	// operator's default identity for its manager: "own" or "ack".
 	AnnotationIdentity = "aws.hfl.dev/identity"
+	// AnnotationAllowBaseIdentity explicitly permits single-tenant use
+	// of the base role when neither CARM nor a selector supplies one.
+	AnnotationAllowBaseIdentity = "aws.hfl.dev/allow-base-identity"
 
 	IdentityOwn = "own"
 	IdentityACK = "ack"
@@ -356,11 +363,17 @@ func (r *Reconciler) Plan(src *appsv1.Deployment, service string, ackSA *corev1.
 		return nil, fmt.Errorf("no manager image for service %q", service)
 	}
 	pod := src.Spec.Template.Spec.DeepCopy()
+	env := slices.DeleteFunc(slices.Clone(c.Env), func(v corev1.EnvVar) bool {
+		return v.Name == reconcilepolicy.RequireTenantRoleEnv
+	})
+	env = append(env, corev1.EnvVar{
+		Name: reconcilepolicy.RequireTenantRoleEnv, Value: strconv.FormatBool(src.Annotations[AnnotationAllowBaseIdentity] != "true"),
+	})
 	mc := corev1.Container{
 		Name:            "manager",
 		Image:           image,
 		Args:            ManagerArgs(c.Args),
-		Env:             c.Env,
+		Env:             env,
 		EnvFrom:         c.EnvFrom,
 		VolumeMounts:    c.VolumeMounts,
 		Resources:       c.Resources,

@@ -93,6 +93,10 @@ func TestRolePolicyAttachment(t *testing.T) {
 			if ok, why := synced(got.Status.Conditions); !ok {
 				return fmt.Errorf("not synced: %s", why)
 			}
+			if md := got.Status.ACKResourceMetadata; md == nil || md.ARN == nil ||
+				!strings.Contains(string(*md.ARN), ":role-policy-attachment/"+role+"/") {
+				return fmt.Errorf("attachment identity missing: %+v", md)
+			}
 			return nil
 		})
 		m, err := attached(ctx, cloud, role)

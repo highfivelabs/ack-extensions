@@ -319,4 +319,41 @@ func TestS3Object(t *testing.T) {
 			t.Fatalf("retained object: %q (%v)", b, err)
 		}
 	})
+	t.Run("adopting matching content preserves the S3 version", func(t *testing.T) {
+		if _, err := api.PutBucketVersioning(ctx, &s3.PutBucketVersioningInput{
+			Bucket:                  aws.String(bucket),
+			VersioningConfiguration: &s3types.VersioningConfiguration{Status: s3types.BucketVersioningStatusEnabled},
+		}); err != nil {
+			t.Fatal(err)
+		}
+		const key, content = "retained.txt", "same bytes"
+		harness.Eventually(t, 60*time.Second, "versioning enabled", func() error {
+			out, err := api.GetBucketVersioning(ctx, &s3.GetBucketVersioningInput{Bucket: aws.String(bucket)})
+			if err == nil && out.Status != s3types.BucketVersioningStatusEnabled {
+				return fmt.Errorf("bucket versioning status %s", out.Status)
+			}
+			return err
+		})
+		original, err := api.PutObject(ctx, &s3.PutObjectInput{Bucket: aws.String(bucket), Key: aws.String(key), Body: strings.NewReader(content)})
+		if err != nil || aws.ToString(original.VersionId) == "" {
+			t.Fatalf("expected an existing object version: %+v (%v)", original, err)
+		}
+		adopt := &s3v1.Object{
+			ObjectMeta: metav1.ObjectMeta{Name: "retained", Namespace: "default",
+				Annotations: map[string]string{ackv1alpha1.AnnotationAdoptionPolicy: "adopt-or-create",
+					ackv1alpha1.AnnotationDeletionPolicy: string(ackv1alpha1.DeletionPolicyRetain)}},
+			Spec: s3v1.ObjectSpec{BucketName: aws.String(bucket), Key: aws.String(key), Content: aws.String(content)},
+		}
+		if err := env.Client.Create(ctx, adopt); err != nil {
+			t.Fatal(err)
+		}
+		got := waitSynced(t, adopt.Name)
+		out := waitContent(t, key, content)
+		if aws.ToString(out.VersionId) != aws.ToString(original.VersionId) ||
+			aws.ToString(got.Status.VersionID) != aws.ToString(original.VersionId) {
+			t.Fatalf("adopted version: S3 %q, status %q, want %q", aws.ToString(out.VersionId),
+				aws.ToString(got.Status.VersionID), aws.ToString(original.VersionId))
+		}
+	})
+
 }

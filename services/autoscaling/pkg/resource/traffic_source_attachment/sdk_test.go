@@ -105,12 +105,15 @@ func TestTrafficSourceAttachmentCRUD(t *testing.T) {
 	require.Len(t, fake.attachIn, 1)
 	assert.Equal(t, aws.Bool(true), fake.attachIn[0].SkipZonalShiftValidation)
 	assert.Equal(t, "asg-1", aws.ToString(created.ko.Spec.AutoScalingGroupName))
+	require.NotNil(t, created.ko.Status.ACKResourceMetadata.ARN)
+	assert.Contains(t, string(*created.ko.Status.ACKResourceMetadata.ARN), ":traffic-source-attachment/asg-1/")
 
 	// Find ignores unrelated traffic sources on the ASG.
 	fake.attached[trafficSourceKey{identifier: aws.ToString(other.Identifier), sourceType: "elbv2"}] = other
 	found, err := rm.sdkFind(ctx, r)
 	require.NoError(t, err)
 	require.Len(t, found.ko.Status.TrafficSources, 1)
+	assert.Equal(t, created.ko.Status.ACKResourceMetadata.ARN, found.ko.Status.ACKResourceMetadata.ARN)
 	assert.Equal(t, aws.ToString(tg1.Identifier), aws.ToString(found.ko.Status.TrafficSources[0].Identifier))
 
 	synced, err := rm.IsSynced(ctx, found)

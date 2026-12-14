@@ -178,6 +178,43 @@ func TestSSHPublicKey(t *testing.T) {
 		}
 	})
 
+	t.Run("adopt-or-create finds a retained key without adoption fields", func(t *testing.T) {
+		before, err := cloud.ListSSHPublicKeys(ctx, &iam.ListSSHPublicKeysInput{UserName: aws.String("erin")})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var retainedID string
+		for _, key := range before.SSHPublicKeys {
+			if aws.ToString(key.SSHPublicKeyId) != id {
+				retainedID = aws.ToString(key.SSHPublicKeyId)
+			}
+		}
+		if retainedID == "" {
+			t.Fatal("expected a retained backup key")
+		}
+		adopt := &iamv1.SSHPublicKey{
+			ObjectMeta: metav1.ObjectMeta{Name: "erin-moved", Namespace: "default",
+				Annotations: map[string]string{ackv1alpha1.AnnotationAdoptionPolicy: "adopt-or-create"}},
+			Spec: iamv1.SSHPublicKeySpec{UserName: aws.String("erin"),
+				SSHPublicKeyBody: aws.String(sshKeyOnly(sshKeyB) + " moved-comment"), Status: aws.String("Inactive")},
+		}
+		if err := env.Client.Create(ctx, adopt); err != nil {
+			t.Fatal(err)
+		}
+		got := waitSynced(t, adopt)
+		if aws.ToString(got.Status.SSHPublicKeyID) != retainedID || got.Annotations[ackv1alpha1.AnnotationAdopted] != "true" {
+			t.Fatalf("wanted adoption of %s, got %v", retainedID, got.Status.SSHPublicKeyID)
+		}
+		after, err := cloud.ListSSHPublicKeys(ctx, &iam.ListSSHPublicKeysInput{UserName: aws.String("erin")})
+		if err != nil || len(after.SSHPublicKeys) != len(before.SSHPublicKeys) {
+			t.Fatalf("key count changed on adoption: %+v (%v)", after, err)
+		}
+		if err := env.Client.Delete(ctx, adopt); err != nil {
+			t.Fatal(err)
+		}
+		gone(t, adopt)
+	})
+
 	t.Run("delete deletes the key", func(t *testing.T) {
 		if err := env.Client.Delete(ctx, deploy); err != nil {
 			t.Fatal(err)

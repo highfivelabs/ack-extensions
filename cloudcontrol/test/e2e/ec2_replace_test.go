@@ -348,8 +348,7 @@ func TestAdoptFromACK(t *testing.T) {
 	}
 
 	// Over several resyncs, adoption has made and removed nothing, and has
-	// changed only tags: the controller's own two are rewritten with this
-	// manager's values, and the user's tag stays.
+	// changed only tags. The original controller version and the user's tag stay.
 	time.Sleep(12 * time.Second)
 	for _, a := range []string{"CreateResource", "DeleteResource"} {
 		if calls := e.calls(a, ""); len(calls) != 0 {
@@ -510,8 +509,7 @@ func TestEC2ReplacementKinds(t *testing.T) {
 		return nil
 	})
 
-	// A VPC with no tags of its own, only the two ACK put there: adopting it
-	// rewrites them with this manager's values (BND-509).
+	// A VPC with only ACK's controller-version tag retains that version.
 	const acks = "ec2-v0.0.0"
 	made, err := c.CreateVpc(e.ctx, &ec2.CreateVpcInput{CidrBlock: aws.String("10.61.0.0/16"), TagSpecifications: []ec2types.TagSpecification{{
 		ResourceType: ec2types.ResourceTypeVpc,
@@ -529,13 +527,15 @@ func TestEC2ReplacementKinds(t *testing.T) {
 		t.Fatal(err)
 	}
 	e.waitSynced(t, bare)
-	eventually(t, 60*time.Second, "ACK's tag rewritten", func() error {
+	// Allow two resyncs so an update after adoption is also visible.
+	time.Sleep(12 * time.Second)
+	eventually(t, 60*time.Second, "ACK's tag preserved", func() error {
 		out, err := c.DescribeVpcs(e.ctx, &ec2.DescribeVpcsInput{VpcIds: []string{aws.ToString(made.Vpc.VpcId)}})
 		if err != nil {
 			return err
 		}
 		for _, tg := range out.Vpcs[0].Tags {
-			if aws.ToString(tg.Key) == "services.k8s.aws/controller-version" && aws.ToString(tg.Value) != acks {
+			if aws.ToString(tg.Key) == "services.k8s.aws/controller-version" && aws.ToString(tg.Value) == acks {
 				return nil
 			}
 		}

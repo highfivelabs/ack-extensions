@@ -5,7 +5,12 @@ package traffic_source_attachment
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/json"
 	"errors"
+	"fmt"
+	"net/url"
+	"slices"
 	"strings"
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
@@ -85,9 +90,10 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 	}
 
 	ko := r.ko.DeepCopy()
-	ko.Spec.TrafficSources = matchedIDs
 	ko.Status.TrafficSources = matchedStates
 	rm.setStatusDefaults(ko)
+	rm.setARN(ko)
+	ko.Spec.TrafficSources = matchedIDs
 	return &resource{ko}, nil
 }
 
@@ -111,6 +117,7 @@ func (rm *resourceManager) sdkCreate(ctx context.Context, desired *resource) (cr
 
 	ko := desired.ko.DeepCopy()
 	rm.setStatusDefaults(ko)
+	rm.setARN(ko)
 	return &resource{ko}, nil
 }
 
@@ -171,8 +178,9 @@ func (rm *resourceManager) sdkUpdate(
 	}
 
 	ko := desired.ko.DeepCopy()
-	ko.Status = latest.ko.Status
+	latest.ko.Status.DeepCopyInto(&ko.Status)
 	rm.setStatusDefaults(ko)
+	rm.setARN(ko)
 	return &resource{ko}, nil
 }
 
@@ -208,6 +216,25 @@ func (rm *resourceManager) setStatusDefaults(ko *svcapitypes.TrafficSourceAttach
 	if ko.Status.ACKResourceMetadata.Region == nil {
 		ko.Status.ACKResourceMetadata.Region = &rm.awsRegion
 	}
+}
+
+// AWS has no ARN for an attachment. Scope the identity to the ASG and
+// the set of attached source types and IDs, independent of list order.
+func (rm *resourceManager) setARN(ko *svcapitypes.TrafficSourceAttachment) {
+	keys := make([][2]string, 0, len(ko.Spec.TrafficSources))
+	for k := range trafficSourceMap(ko.Spec.TrafficSources) {
+		keys = append(keys, [2]string{k.sourceType, k.identifier})
+	}
+	slices.SortFunc(keys, func(a, b [2]string) int {
+		if c := strings.Compare(a[0], b[0]); c != 0 {
+			return c
+		}
+		return strings.Compare(a[1], b[1])
+	})
+	b, _ := json.Marshal(keys)
+	arn := ackv1alpha1.AWSResourceName(fmt.Sprintf("arn:%s:autoscaling:%s:%s:traffic-source-attachment/%s/%x",
+		rm.awsPartition, rm.awsRegion, rm.awsAccountID, url.PathEscape(aws.ToString(ko.Spec.AutoScalingGroupName)), sha256.Sum256(b)))
+	ko.Status.ACKResourceMetadata.ARN = &arn
 }
 
 func (rm *resourceManager) updateConditions(r *resource, synced bool, err error) (*resource, bool) {

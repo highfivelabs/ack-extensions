@@ -11,6 +11,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"io"
 	"net/url"
 	"sort"
 	"strings"
@@ -88,11 +89,28 @@ func optional(want *string, have *string) *string {
 	return aws.String(aws.ToString(have))
 }
 
-// sdkFind reads the object with HeadObject and its tags with
-// GetObjectTagging. The content is not read back: while the ETag is the
-// one last put and the desired content's SHA-256 is the one last put, the
-// content is desired's; otherwise it is cleared, which is a delta, and the
-// object is put again.
+// contentMatches verifies the bytes when there is no matching local
+// receipt. If the object changed since HeadObject, S3 rejects the read
+// and reconciliation retries before deciding whether to write.
+func (rm *resourceManager) contentMatches(ctx context.Context, ko *svcapitypes.Object, head *svcsdk.HeadObjectOutput, want []byte) (bool, error) {
+	if head.ContentLength != nil && *head.ContentLength != int64(len(want)) {
+		return false, nil
+	}
+	out, err := rm.sdkapi.GetObject(ctx, &svcsdk.GetObjectInput{
+		Bucket: ko.Spec.BucketName, Key: ko.Spec.Key, IfMatch: head.ETag,
+	})
+	rm.metrics.RecordAPICall("READ_ONE", "GetObject", err)
+	if err != nil {
+		return false, err
+	}
+	defer out.Body.Close()
+	h := sha256.New()
+	n, err := io.Copy(h, io.LimitReader(out.Body, int64(len(want))+1))
+	return n == int64(len(want)) && hex.EncodeToString(h.Sum(nil)) == sha(want), err
+}
+
+// sdkFind compares the object's headers, tags and content before deciding
+// whether another PutObject is needed, even when a new CR has no status.
 func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
@@ -112,14 +130,17 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 	ko := r.ko.DeepCopy()
 	rm.setStatusDefaults(ko)
 	rm.setARN(ko)
+	ko.Status.ETag, ko.Status.VersionID = head.ETag, head.VersionId
 
 	want, err := body(r.ko)
 	if err != nil {
 		return nil, err
 	}
-	sameETag := r.ko.Status.ETag != nil && aws.ToString(head.ETag) == *r.ko.Status.ETag
-	sameContent := r.ko.GetAnnotations()[AnnotationLastContentSHA256] == sha(want)
-	if !sameETag || !sameContent {
+	matches, err := rm.contentMatches(ctx, r.ko, head, want)
+	if err != nil {
+		return nil, err
+	}
+	if !matches {
 		ko.Spec.Content, ko.Spec.ContentBase64 = nil, nil
 	}
 
