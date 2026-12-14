@@ -29,9 +29,7 @@ wait_for() {
 go test ./hack/canary
 "${dir}/build.sh"
 [[ "$(crane digest "${moto_image}")" == "${moto_digest}" ]] || fail "moto digest changed"
-for image in "${moto_image}" "${flagger_image}" "${prom_image}"; do
-  docker pull "${image}"
-done
+platform="linux/$(docker info --format '{{.Architecture}}' | sed 's/^aarch64$/arm64/; s/^x86_64$/amd64/')"
 
 work="$(mktemp -d)"
 export KUBECONFIG="${work}/kubeconfig"
@@ -39,7 +37,7 @@ started=0
 cleanup() {
   local status=$?
   if (( started )); then
-    if (( status != 0 )); then
+    if (( status != 0 )) && [[ -s "${KUBECONFIG}" ]]; then
       kubectl --request-timeout=5s get pods -A >&2 || true
       kubectl --request-timeout=5s -n "${ns}" describe canary ack-ec2 >&2 || true
       for deploy in ack-ec2 ack-ec2-primary checker flagger prometheus; do
@@ -54,7 +52,13 @@ trap cleanup EXIT
 
 started=1
 kind create cluster --name "${cluster}" --image "${node_image}" --kubeconfig "${KUBECONFIG}" --wait 180s
-kind load docker-image --name "${cluster}" "${moto_image}" "${flagger_image}" "${prom_image}" \
+# Follow tests/operator/run.sh for public multi-platform images. Docker save
+# can retain index entries for platforms whose content it did not pull.
+for image in "${moto_image}" "${flagger_image}" "${prom_image}"; do
+  crane pull --platform "${platform}" "${image}" "${work}/upstream.tar"
+  kind load image-archive --name "${cluster}" "${work}/upstream.tar"
+done
+kind load docker-image --name "${cluster}" \
   ack-canary-local:stable ack-canary-local:broken ack-canary-local:healthy ack-canary-local:checker
 
 for namespace in "${ns}" primary canary; do kubectl create namespace "${namespace}"; done

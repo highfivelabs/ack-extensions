@@ -41,7 +41,7 @@ metadata:
   name: ack-ec2
   namespace: ack-canary-system
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels: {app: ack-ec2}
   template:
