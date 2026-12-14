@@ -151,24 +151,28 @@ resource unless it is annotated `deletion-policy: retain` or the context's
 
 ### Adoption ownership
 
-The Cloud Control manager checks the matching ACK kind in the same
-namespace before adopting. It matches the AWS identifier in ACK status and
-uses account and region when available. With a match, the Cloud Control
-object reports `Ready=False` with reason `ACKOwnerConflict` and names the ACK
-object. ACK still reconciles with the retain annotation set. After the
-retained ACK object is removed, Cloud Control can adopt on a retry.
+**Never point an ACK object and a Cloud Control object at the same AWS
+resource.** Coordinate the handoff explicitly across clusters.
 
-The check uses the manager's namespace-scoped permissions. If controllers
-operate on the same AWS resource from different namespaces or clusters,
-coordinate their handoff explicitly.
+The Cloud Control manager lists the matching ACK kind across all namespaces
+in its cluster before adoption and on subsequent reconciles. It matches the
+AWS identifier in ACK status and uses account and region when available. A
+match sets `Ready=False` with reason `ACKOwnerConflict` and names the ACK
+object. ACK still reconciles while its retain annotation is set. Cloud Control
+can resume after the retained ACK object is removed.
+
+The operator binds a separate ClusterRole to the ServiceAccount of each
+manager that serves an ACK replacement. Its only grant is cluster-wide
+`list` on the five replaced ACK kinds. The manager's other permissions
+come from a RoleBinding in its own watch namespace.
 
 ```mermaid
 flowchart LR
-  Manager["Cloud Control manager"] -->|"List matching ACK kind in the namespace"| API["Kubernetes API"]
-  Manager -->|"GetResource after ownership check"| CC["AWS Cloud Control API"]
+  Manager["Cloud Control manager"] -->|"List the matching ACK kind across namespaces"| API["Kubernetes API"]
+  Manager -->|"GetResource after the ownership check"| CC["AWS Cloud Control API"]
 ```
 
-The manager uses read-only Kubernetes permissions to check the old owner.
+The ownership check uses the Kubernetes API of the manager's cluster.
 
 ### Moving back to ACK
 

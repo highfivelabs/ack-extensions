@@ -440,11 +440,8 @@ func writeRBAC(out string, gens []generated) error {
 		gnames = append(gnames, g)
 	}
 	sort.Strings(gnames)
-	// The manager's rights, bound in each namespace that enables Cloud
-	// Control by a RoleBinding (pkg/operator), so they hold in that
-	// namespace only: nothing cluster-wide. With one watch namespace ACK's
-	// runtime runs no namespace or CARM cache, so it needs no namespace or
-	// ConfigMap read outside it.
+	// Manager rights granted through a RoleBinding in its watch namespace.
+	// The separate owner-check role is the only cluster-wide grant.
 	role := rbacv1.ClusterRole{
 		TypeMeta:   metav1.TypeMeta{APIVersion: "rbac.authorization.k8s.io/v1", Kind: "ClusterRole"},
 		ObjectMeta: metav1.ObjectMeta{Name: "ack-extensions-cloudcontrol-manager"},
@@ -492,8 +489,11 @@ func writeRBAC(out string, gens []generated) error {
 		sort.Strings(res)
 		role.Rules = append(role.Rules, rbacv1.PolicyRule{APIGroups: []string{g}, Resources: res, Verbs: []string{"get"}})
 	}
-	// Adoption checks list the upstream ACK objects in this environment.
-	// A RoleBinding scopes these read-only permissions to its namespace.
+	// Only the list grants needed by cross-namespace ACK owner checks.
+	owners := rbacv1.ClusterRole{
+		TypeMeta:   role.TypeMeta,
+		ObjectMeta: metav1.ObjectMeta{Name: "ack-extensions-cloudcontrol-ack-owners"},
+	}
 	replaced := map[string][]string{}
 	for _, g := range gens {
 		if g.ReplacesACK != "" {
@@ -504,26 +504,33 @@ func writeRBAC(out string, gens []generated) error {
 	for _, group := range slices.Sorted(maps.Keys(replaced)) {
 		resources := replaced[group]
 		sort.Strings(resources)
-		role.Rules = append(role.Rules, rbacv1.PolicyRule{APIGroups: []string{group}, Resources: resources, Verbs: []string{"list"}})
+		owners.Rules = append(owners.Rules, rbacv1.PolicyRule{APIGroups: []string{group}, Resources: resources, Verbs: []string{"list"}})
 	}
 	role.Rules = append(role.Rules,
 		rbacv1.PolicyRule{APIGroups: []string{"services.k8s.aws"}, Resources: []string{"fieldexports"}, Verbs: verbs},
 		rbacv1.PolicyRule{APIGroups: []string{"services.k8s.aws"}, Resources: []string{"fieldexports/status"}, Verbs: []string{"get", "patch", "update"}},
 	)
-	j, _ := json.Marshal(role)
-	var m map[string]any
-	_ = json.Unmarshal(j, &m)
-	if md, ok := m["metadata"].(map[string]any); ok {
-		delete(md, "creationTimestamp")
+	kustomization := "# " + header + "\nresources:\n"
+	for _, entry := range []struct {
+		file string
+		role rbacv1.ClusterRole
+	}{{"role.yaml", role}, {"ack-owners-role.yaml", owners}} {
+		j, _ := json.Marshal(entry.role)
+		var m map[string]any
+		_ = json.Unmarshal(j, &m)
+		if md, ok := m["metadata"].(map[string]any); ok {
+			delete(md, "creationTimestamp")
+		}
+		y, err := yaml.Marshal(m)
+		if err != nil {
+			return err
+		}
+		if err := writeFile(filepath.Join(out, "config/rbac", entry.file), append([]byte("# "+header+"\n---\n"), y...)); err != nil {
+			return err
+		}
+		kustomization += "  - " + entry.file + "\n"
 	}
-	y, err := yaml.Marshal(m)
-	if err != nil {
-		return err
-	}
-	if err := writeFile(filepath.Join(out, "config/rbac/role.yaml"), append([]byte("# "+header+"\n---\n"), y...)); err != nil {
-		return err
-	}
-	return writeFile(filepath.Join(out, "config/rbac/kustomization.yaml"), []byte("# "+header+"\nresources:\n  - role.yaml\n"))
+	return writeFile(filepath.Join(out, "config/rbac/kustomization.yaml"), []byte(kustomization))
 }
 
 func writeRegistry(out string, cfg config, gens []generated) error {

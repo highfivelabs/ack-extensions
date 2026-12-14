@@ -43,10 +43,10 @@ const ec2Module = "github.com/aws-controllers-k8s/ec2-controller"
 var replacementKinds = []string{"VPC.ec2", "Subnet.ec2", "SecurityGroup.ec2", "RouteTable.ec2", "NatGateway.ec2"}
 
 // startACKEC2 runs ACK's released ec2-controller beside our manager,
-// watching the environment's namespace, against the same fake. It is built
+// watching the given namespace, against the same fake. It is built
 // from its module with the module's own go.mod, so this repository takes
 // no new dependency.
-func startACKEC2(t *testing.T, e *env) {
+func startACKEC2(t *testing.T, e *env, namespace string) {
 	t.Helper()
 	src := moduleDir(t, e.root, ec2Module)
 	bin := filepath.Join(t.TempDir(), "ack-ec2-controller")
@@ -68,7 +68,7 @@ func startACKEC2(t *testing.T, e *env) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cmd, err := fakeaws.Command(ctx, e.endpoint, bin, []string{
 		"--aws-region=" + region,
-		"--watch-namespace=" + envNS,
+		"--watch-namespace=" + namespace,
 		"--enable-carm=false",
 		"--deletion-policy=delete",
 		"--reconcile-resources=VPC,Subnet,SecurityGroup,RouteTable,NATGateway",
@@ -78,7 +78,7 @@ func startACKEC2(t *testing.T, e *env) {
 		"KUBECONFIG="+writeKubeconfig(t, user.Config()),
 		"HOME="+t.TempDir(),
 		"PATH="+os.Getenv("PATH"),
-		"ACK_SYSTEM_NAMESPACE="+envNS,
+		"ACK_SYSTEM_NAMESPACE="+namespace,
 	)
 	if err != nil {
 		cancel()
@@ -233,7 +233,7 @@ func TestAdoptFromACK(t *testing.T) {
 		t.Skip("on the fakes only: it runs ACK's controller")
 	}
 	e := start(t, replacementKinds...)
-	startACKEC2(t, e)
+	startACKEC2(t, e, envNS)
 	installCreateOnly(t, e)
 	c := ec2.NewFromConfig(e.moto)
 

@@ -9,7 +9,8 @@
 # For Cloud Control it reads CloudControlContexts (and puts its finalizer
 # on them), and makes for each a ServiceAccount and a manager Deployment in
 # its own namespace, and in the context's namespace a RoleBinding to the
-# Cloud Control manager's ClusterRole (rights in that namespace only).
+# Cloud Control manager's ClusterRole. Managers serving ACK replacements
+# also get a ClusterRoleBinding to the separate ACK owner list-only role.
 # For ACKContexts the same, per controller the context enables: a
 # ServiceAccount and a manager Deployment in its own namespace, and in the
 # context's namespace a RoleBinding to that service's manager ClusterRole
@@ -40,6 +41,10 @@ rules:
     resources: ["clusterroles"]
     verbs: ["bind"]
     resourceNames: ["ack-extensions-applicationautoscaling-manager", "ack-extensions-autoscaling-manager", "ack-extensions-cloudtrail-manager", "ack-extensions-ec2-manager", "ack-extensions-ecr-manager", "ack-extensions-eventbridge-manager", "ack-extensions-iam-manager", "ack-extensions-kms-manager", "ack-extensions-lambda-manager", "ack-extensions-organizations-manager", "ack-extensions-rds-manager", "ack-extensions-s3-manager", "ack-extensions-s3control-manager", "ack-extensions-scheduler-manager", "ack-extensions-wafv2-manager", "ack-extensions-cloudcontrol-manager"]
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources: ["clusterroles"]
+    verbs: ["bind"]
+    resourceNames: ["ack-extensions-cloudcontrol-ack-owners"]
   # ACK's own controllers' ClusterRoles (config/ack-controllers), bound per
   # environment by an ACKContext (docs/plan.md, section 7.7).
   - apiGroups: ["rbac.authorization.k8s.io"]

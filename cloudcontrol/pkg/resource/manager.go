@@ -245,6 +245,19 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 		latest.conflict = nil
 		return m.onError(latest, r.conflict)
 	}
+	checkOwner := m.t.ReplacesACK != "" && !latest.IsBeingDeleted()
+	checkedID := ""
+	if checkOwner {
+		checkedID = latest.identifier()
+		if checkedID == "" {
+			checkedID = m.identifierFromSpec(latest)
+		}
+		if checkedID != "" {
+			if err := m.checkACKOwner(ctx, latest, checkedID); err != nil {
+				return latest, err
+			}
+		}
+	}
 	if q := latest.request(); q.pending() {
 		out, err := m.api.GetResourceRequestStatus(ctx, &cloudcontrol.GetResourceRequestStatusInput{RequestToken: aws.String(q.Token)})
 		if err != nil {
@@ -288,7 +301,8 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 		return latest, ackerr.NotFound
 	}
 	tryingAdoption := ackrt.NeedAdoption(r) && !(&descriptor{t: m.t}).IsManaged(r)
-	if tryingAdoption && !r.IsBeingDeleted() && m.t.ReplacesACK != "" {
+	// A completed create can supply the first identifier on this pass.
+	if checkOwner && id != checkedID {
 		if err := m.checkACKOwner(ctx, latest, id); err != nil {
 			return latest, err
 		}
@@ -429,6 +443,11 @@ func (m *manager) Delete(ctx context.Context, res acktypes.AWSResource) (acktype
 		return nil, nil
 	}
 	out := r.DeepCopy().(*resource)
+	if m.t.ReplacesACK != "" {
+		if err := m.checkACKOwner(ctx, out, id); err != nil {
+			return out, err
+		}
+	}
 	o, err := m.api.DeleteResource(ctx, &cloudcontrol.DeleteResourceInput{
 		TypeName: m.typeName(), Identifier: aws.String(id), ClientToken: aws.String(token(r, "delete", []byte(id))),
 	})

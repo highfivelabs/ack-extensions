@@ -211,7 +211,7 @@ reconciler does the rest. Nothing in it names a type.
   It clears observed status fields and keeps the identifier for later
   reads. It can update readiness again if that identifier reappears.
   The [ACK replacements](cloudcontrol-replacements.md#adoption-ownership)
-  also check for an ACK owner in the same namespace before adoption.
+  check for an ACK owner across namespaces before and after adoption.
 - **Client tokens.** Every request carries a token derived from the object,
   the operation and the input: a request retried because its status could
   not be written is not made twice. The last finished request's token
@@ -482,9 +482,10 @@ malformed role ARN are refused; an unknown kind sets `Ready=False`
 namespace with the expected arguments, the RoleBinding in the environment,
 owned by the context; `status.podIdentityAssociation`; by
 SubjectAccessReview the manager may manage the kinds, read Secrets and take
-leases in its environment and nothing in another namespace, in the
-operator's namespace or cluster-wide; the ACK side's clean-up leaves it
-alone; deleting the context removes the manager and its ServiceAccount
+leases in its environment. A manager serving an ACK replacement can also
+list the five replaced ACK kinds across namespaces. The ACK side's clean-up
+leaves the manager alone. Deleting the context removes the manager, its
+ServiceAccount and any ACK ownership binding
 (finalizer). On kind (`tests/operator/run.sh`), with the operator from
 `config/default`: the context becomes `Ready` when its manager rolls out,
 the manager runs in `ack-extensions-system` as its environment's
@@ -844,7 +845,8 @@ spec:
 | --- | --- | --- |
 | the operator's namespace (`ack-extensions-system`) | ServiceAccount `ack-extensions-cloudcontrol-<environment>`, no IRSA annotation | the identity the Pod Identity association names; in the operator's namespace, as Config Connector's are in `cnrm-system`, so nobody who may only create pods in the environment's namespace can run as the role and step around admission policy on the kinds |
 | the operator's namespace | Deployment `ack-extensions-cloudcontrol-<environment>`: the manager, `--watch-namespace=<environment>`, `--aws-region`, `--cloudcontrol-kinds` (group-qualified, since two services can have kinds of the same name), `--deletion-policy`, leader election in the environment | one manager per environment, serving every Cloud Control kind it enables |
-| the environment's namespace, owned by the context | RoleBinding `ack-extensions-cloudcontrol-manager` of that ServiceAccount to the generated ClusterRole | Kubernetes rights in that namespace only: its kinds, its Secrets (references), its leases and events; nothing cluster-wide, nothing in the operator's namespace |
+| the environment's namespace, owned by the context | RoleBinding `ack-extensions-cloudcontrol-manager` of that ServiceAccount to the generated manager ClusterRole | rights in the watch namespace for its kinds, Secret references, leases and events |
+| cluster-wide, for a manager serving ACK replacements | ClusterRoleBinding to `ack-extensions-cloudcontrol-ack-owners` | only `list` on the five replaced ACK kinds for [ownership checks](cloudcontrol-replacements.md#adoption-ownership) |
 | the context | a finalizer, and `status`: `podIdentityAssociation` (namespace, ServiceAccount, role), the kinds served, `Ready` when the manager is available | an owner reference cannot cross namespaces; the status says exactly which association to make |
 
 With one watch namespace ACK's runtime runs no namespace or CARM cache, so

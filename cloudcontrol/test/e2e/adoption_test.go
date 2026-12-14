@@ -73,8 +73,9 @@ func TestAdoptionRefusesACKOwner(t *testing.T) {
 		t.Skip("on the fakes only: it runs ACK's controller")
 	}
 	e := start(t, "VPC.ec2")
-	startACKEC2(t, e)
+	startACKEC2(t, e, otherNS)
 	ack := ackObj("VPC", "existing-ack-owner", map[string]any{"cidrBlocks": []any{"10.53.0.0/16"}})
+	ack.SetNamespace(otherNS)
 	id := ackCreate(t, e, ack, "vpcID")
 
 	assertRefused := func(t *testing.T, u *unstructured.Unstructured) {
@@ -85,7 +86,9 @@ func TestAdoptionRefusesACKOwner(t *testing.T) {
 		eventually(t, 20*time.Second, "adoption reports the ACK owner", func() error {
 			got := e.get(t, u)
 			ready, msg := condition(got, ackv1alpha1.ConditionTypeReady)
-			if ready != "False" || !strings.Contains(msg, ack.GetName()) || !strings.Contains(msg, "retain") ||
+			_, reason := conditionReason(got, ackv1alpha1.ConditionTypeReady)
+			if ready != "False" || reason != "ACKOwnerConflict" ||
+				!strings.Contains(msg, otherNS+"/"+ack.GetName()) || !strings.Contains(msg, "retain") ||
 				got.GetAnnotations()[ackv1alpha1.AnnotationAdopted] == "true" || len(got.GetFinalizers()) != 0 {
 				return fmt.Errorf("Ready=%s message=%q annotations=%v finalizers=%v", ready, msg, got.GetAnnotations(), got.GetFinalizers())
 			}
@@ -134,4 +137,47 @@ func TestAdoptionRefusesACKOwner(t *testing.T) {
 	if got.GetAnnotations()[ackv1alpha1.AnnotationAdopted] != "true" {
 		t.Fatalf("adoption did not resume: %v", got.GetAnnotations())
 	}
+}
+
+func TestAdoptedVPCReportsNewACKOwner(t *testing.T) {
+	if target(t) == "real" {
+		t.Skip("on the fakes only: simulates an ACK owner")
+	}
+	e := start(t, "VPC.ec2")
+	ec := ec2.NewFromConfig(e.moto)
+	vpc, err := ec.CreateVpc(e.ctx, &ec2.CreateVpcInput{CidrBlock: aws.String("10.54.0.0/16")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	id := aws.ToString(vpc.Vpc.VpcId)
+	// Install the ACK CRD before adoption so the only change is the new owner.
+	if err := e.c.Create(e.ctx, standInCRD("ec2.services.k8s.aws", "VPC", "vpcs")); err != nil {
+		t.Fatal(err)
+	}
+	u := adoptingVPC("adopted-vpc", id, "adopt")
+	if err := e.c.Create(e.ctx, u); err != nil {
+		t.Fatal(err)
+	}
+	e.waitSynced(t, u)
+
+	ack := ackObj("VPC", "new-ack-owner", nil)
+	ack.SetNamespace(otherNS)
+	if err := e.c.Create(e.ctx, ack); err != nil {
+		t.Fatal(err)
+	}
+	e.setSynced(t, ack, "vpcID", id)
+	eventually(t, 20*time.Second, "adopted VPC reports the new ACK owner", func() error {
+		got := e.get(t, u)
+		ready, reason := conditionReason(got, ackv1alpha1.ConditionTypeReady)
+		_, msg := condition(got, ackv1alpha1.ConditionTypeReady)
+		identifier, _, _ := unstructured.NestedString(got.Object, "status", "cloudControl", "identifier")
+		if ready != "False" || reason != "ACKOwnerConflict" || !strings.Contains(msg, otherNS+"/"+ack.GetName()) || identifier != id {
+			return fmt.Errorf("Ready=%s reason=%s message=%q identifier=%q", ready, reason, msg, identifier)
+		}
+		return nil
+	})
+	if err := e.c.Delete(e.ctx, ack); err != nil {
+		t.Fatal(err)
+	}
+	e.waitSynced(t, u)
 }

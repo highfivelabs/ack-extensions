@@ -13,7 +13,6 @@ import (
 	"k8s.io/apimachinery/pkg/api/meta"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
-	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/cfn"
 )
@@ -28,9 +27,8 @@ var ackIdentifierFields = map[string]string{
 	"NATGateway.ec2.services.k8s.aws":    "natGatewayID",
 }
 
-// checkACKOwner refuses to take ownership while the upstream ACK object is
-// present, even with retain set. Retain controls deletion, while ACK would
-// still reconcile the resource as long as its object exists.
+// checkACKOwner stops reconciliation while an upstream ACK object owns
+// the resource. The retain annotation leaves ACK reconciliation enabled.
 func (m *manager) checkACKOwner(ctx context.Context, r *resource, id string) error {
 	gk := schema.ParseGroupKind(m.t.ReplacesACK)
 	field := ackIdentifierFields[m.t.ReplacesACK]
@@ -39,7 +37,7 @@ func (m *manager) checkACKOwner(ctx context.Context, r *resource, id string) err
 	}
 	objects := &unstructured.UnstructuredList{}
 	objects.SetGroupVersionKind(schema.GroupVersionKind{Group: gk.Group, Version: "v1alpha1", Kind: gk.Kind + "List"})
-	err := m.reader.List(ctx, objects, client.InNamespace(r.u.GetNamespace()))
+	err := m.reader.List(ctx, objects)
 	if meta.IsNoMatchError(err) || apierrors.IsNotFound(err) {
 		return nil // The upstream CRD is absent.
 	}
@@ -58,15 +56,18 @@ func (m *manager) checkACKOwner(ctx context.Context, r *resource, id string) err
 			continue
 		}
 		return adoptionBlocked(r, "ACKOwnerConflict", fmt.Errorf(
-			"cannot adopt %s while ACK %s %s/%s exists; set services.k8s.aws/deletion-policy=retain on the ACK object and remove it first",
+			"cannot reconcile %s while ACK %s %s/%s exists; set services.k8s.aws/deletion-policy=retain on the ACK object and remove it first",
 			id, gk.Kind, obj.GetNamespace(), obj.GetName()))
 	}
 	return nil
 }
 
 func adoptionBlocked(r *resource, reason string, err error) error {
-	// The identifier from adoption-fields has not been adopted yet.
-	r.setIdentifier("")
+	// The runtime supplies a tentative identifier during adoption. Preserve
+	// a managed object's identifier so it can resume using the same resource.
+	if !(&descriptor{t: r.t}).IsManaged(r) {
+		r.setIdentifier("")
+	}
 	message := err.Error()
 	ackcondition.SetSynced(r, corev1.ConditionFalse, &message, &reason)
 	return err
