@@ -52,6 +52,26 @@ tag or replacement Volume fails the check. The webhook returns HTTP 200 or
 check completion time. The Flagger metric requires a fresh success sample,
 and the synchronous webhook checks the current candidate every analysis cycle.
 
+## Results
+
+The PR's end-to-end job ran the spike on kind with moto. Each broken-build
+probe changed the desired tag while moto kept `baseline`. The injected
+controller skipped the write and still reported `ACK.ResourceSynced=True`.
+Two webhook failures reached Flagger's threshold. The primary Deployment's
+generation stayed the same throughout the rejected rollout.
+
+| Build | Flagger phase | Webhook / Prometheus | Primary image | Primary watch namespace | Primary ConfigMap / `data.namespace` |
+| --- | --- | --- | --- | --- | --- |
+| Stable | `Initialized` | — | `stable` | `primary` | `stable-scope-primary` / `primary` |
+| Broken candidate | `Failed` | HTTP 503 / 0 | `stable` | `primary` | `stable-scope-primary` / `primary` |
+| Healthy candidate | `Succeeded` | HTTP 200 / 1 | `healthy` | `canary` | `candidate-scope-primary` / `canary` |
+
+The healthy candidate applied fresh tag values to the same moto Volume.
+Flagger copied its watch flag and ConfigMap data into the newly promoted
+primary. During that promotion, both deployments can reconcile the same
+namespace until Flagger scales the candidate down.
+[End-to-end run](https://github.com/highfivelabs/ack-extensions/actions/runs/49256032923/job/151538193897#step:7:190)
+
 ## Promotion boundary
 
 Stock Flagger promotes the full pod template spec. Its Deployment controller

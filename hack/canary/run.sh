@@ -169,7 +169,7 @@ kubectl -n "${ns}" wait --for=jsonpath='{.status.phase}'=Succeeded canary/ack-ec
 wait_for "healthy candidate still running after promotion" 30 canary_scaled_down
 wait_for "Prometheus did not observe the successful probe" 15 metric_is 1
 kubectl -n "${ns}" rollout status deploy/ack-ec2-primary --timeout=120s
-kubectl -n "${ns}" logs deploy/checker | grep 'check passed'
+kubectl -n "${ns}" logs deploy/checker | grep -E '^[0-9/]+ [0-9:]+ moto Volume | check passed$'
 primary_state healthy canary candidate-scope-primary
 kubectl -n "${ns}" get deploy -o json | go run ./hack/noaws verify-deployments
 echo "Flagger Succeeded, Prometheus=1, primary inherited both forms of scope"
