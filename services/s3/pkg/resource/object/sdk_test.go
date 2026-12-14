@@ -152,10 +152,12 @@ func TestReadWithoutDownloadForKnownContentOrDelete(t *testing.T) {
 		name       string
 		receiptTag string
 		deleting   bool
+		newContent bool
 		wantError  bool
 	}{
 		{name: "legacy receipt"},
 		{name: "paired receipt", receiptTag: `"original"`},
+		{name: "different content from a known receipt", receiptTag: `"original"`, newContent: true},
 		{name: "status updated separately", receiptTag: `"older"`, wantError: true},
 		{name: "deleting without a receipt", deleting: true},
 	} {
@@ -190,9 +192,15 @@ func TestReadWithoutDownloadForKnownContentOrDelete(t *testing.T) {
 					ko.Annotations[annotationLastContentETag] = c.receiptTag
 				}
 			}
-			_, err := rm.sdkFind(context.Background(), &resource{ko})
+			if c.newContent {
+				ko.Spec.Content = aws.String("world")
+			}
+			got, err := rm.sdkFind(context.Background(), &resource{ko})
 			if (err != nil) != c.wantError {
 				t.Fatalf("read error %v, want an error: %v", err, c.wantError)
+			}
+			if c.newContent && got.ko.Spec.Content != nil {
+				t.Fatal("declared content differs from the receipt")
 			}
 		})
 	}

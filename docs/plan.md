@@ -3275,8 +3275,9 @@ the name.
   `s3.aws.hfl.dev/last-content-sha256`. A ConfigMap or Secret whose
   value changed is compared with S3 on the next reconcile.
 - **Drift:** `HeadObject` reads the headers, ETag and version. When the
-  ETag and last-put SHA-256 match, the controller skips the download.
-  Otherwise, when the length matches, an ETag-conditional `GetObject`
+  ETag matches the last-put receipt, the controller compares the stored
+  SHA-256 with the desired content. Otherwise, when the length matches,
+  an ETag-conditional `GetObject`
   compares the content by SHA-256, reading at most the desired length
   plus one byte. A matching object can be adopted without creating a
   new S3 version. A read to prepare deletion uses `HeadObject` alone.

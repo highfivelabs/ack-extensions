@@ -29,7 +29,7 @@ import (
 )
 
 // AnnotationLastContentSHA256 records the SHA-256 of the last put. A
-// matching digest and ETag let the controller skip downloading the body.
+// matching ETag lets the controller compare against the recorded digest.
 const AnnotationLastContentSHA256 = "s3.aws.hfl.dev/last-content-sha256"
 
 // Keep the ETag with the digest in metadata, since ACK writes status in
@@ -149,8 +149,9 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 		// Older controllers kept the ETag only in status.
 		lastETag = aws.ToString(r.ko.Status.ETag)
 	}
-	matches := lastETag != "" && aws.ToString(head.ETag) == lastETag && lastDigest == digest
-	if !matches {
+	haveReceipt := lastETag != "" && aws.ToString(head.ETag) == lastETag && lastDigest != ""
+	matches := lastDigest == digest
+	if !haveReceipt {
 		matches, err = rm.contentMatches(ctx, r.ko, head, int64(len(want)), digest)
 		if err != nil {
 			return nil, err
