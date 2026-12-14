@@ -142,7 +142,7 @@ func main() {
 		fail(err, "unable to create the controller manager")
 	}
 	setupLog.Info("serving Cloud Control kinds", "kinds", len(gvks), "watchNamespace", cfg.WatchNamespace, "version", gitVersion)
-	factories := resource.FactoriesFor(types, mgr.GetAPIReader())
+	factories := resource.FactoriesWithAPIReader(types, mgr.GetAPIReader())
 	sc := ackrt.NewServiceController(alias, apiGroup, acktypes.VersionInfo{
 		GitCommit: gitCommit, GitVersion: gitVersion, BuildDate: buildDate,
 	}).WithLogger(ctrlrt.Log).WithResourceManagerFactories(reconcilepolicy.Wrap(slot.Wrap(factories, slotName, mgr, resource.SlotTags))).WithPrometheusRegistry(ctrlrtmetrics.Registry)

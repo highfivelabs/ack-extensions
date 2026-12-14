@@ -30,9 +30,17 @@ type factory struct {
 
 var _ acktypes.AWSResourceManagerFactory = &factory{}
 
-// FactoriesFor returns a factory per served type. reader reads the API server
-// directly so an adoption sees the current ACK objects in its namespace.
-func FactoriesFor(types []*registry.Type, reader client.Reader) []acktypes.AWSResourceManagerFactory {
+// Factories is one factory per registered type.
+func Factories() []acktypes.AWSResourceManagerFactory { return FactoriesFor(registry.Types) }
+
+// FactoriesFor returns one factory per served type.
+func FactoriesFor(types []*registry.Type) []acktypes.AWSResourceManagerFactory {
+	return FactoriesWithAPIReader(types, nil)
+}
+
+// FactoriesWithAPIReader lets adoption query current ACK objects in the
+// environment through an uncached Kubernetes reader.
+func FactoriesWithAPIReader(types []*registry.Type, reader client.Reader) []acktypes.AWSResourceManagerFactory {
 	var out []acktypes.AWSResourceManagerFactory
 	for _, t := range types {
 		out = append(out, &factory{t: t, reader: reader, rm: map[string]*manager{}})
