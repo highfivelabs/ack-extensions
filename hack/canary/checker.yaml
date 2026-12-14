@@ -1,0 +1,65 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: checker
+  namespace: ack-canary-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: checker
+  namespace: canary
+rules:
+  - apiGroups: [ec2.aws.hfl.dev]
+    resources: [volumes]
+    resourceNames: [canary-volume]
+    verbs: [get, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: checker
+  namespace: canary
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: checker
+subjects:
+  - kind: ServiceAccount
+    name: checker
+    namespace: ack-canary-system
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checker
+  namespace: ack-canary-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: checker}
+  template:
+    metadata:
+      labels: {app: checker}
+    spec:
+      serviceAccountName: checker
+      containers:
+        - name: checker
+          image: ack-canary-local:checker
+          imagePullPolicy: Never
+          ports:
+            - {name: http, containerPort: 8080}
+          readinessProbe:
+            httpGet: {path: /metrics, port: http}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: checker
+  namespace: ack-canary-system
+spec:
+  selector: {app: checker}
+  ports:
+    - {name: http, port: 8080, targetPort: http}

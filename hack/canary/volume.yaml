@@ -1,0 +1,14 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ec2.aws.hfl.dev/v1alpha1
+kind: Volume
+metadata:
+  name: canary-volume
+  namespace: canary
+spec:
+  availabilityZone: us-west-2a
+  size: 1
+  volumeType: gp3
+  tags:
+    - {key: canary-fixture, value: canary-volume}
+    - {key: canary-revision, value: baseline}

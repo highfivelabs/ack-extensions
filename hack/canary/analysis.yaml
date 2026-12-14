@@ -1,0 +1,45 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: flagger.app/v1beta1
+kind: MetricTemplate
+metadata:
+  name: moto-volume-success
+  namespace: ack-canary-system
+spec:
+  provider:
+    type: prometheus
+    address: http://prometheus.ack-canary-system.svc:9090
+  query: |
+    ack_canary_probe_success{kind="Volume"}
+    and (time() - ack_canary_probe_timestamp_seconds{kind="Volume"} < 45)
+---
+apiVersion: flagger.app/v1beta1
+kind: Canary
+metadata:
+  name: ack-ec2
+  namespace: ack-canary-system
+spec:
+  provider: kubernetes
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: ack-ec2
+  progressDeadlineSeconds: 180
+  service:
+    port: 8081
+  analysis:
+    interval: 20s
+    threshold: 2
+    iterations: 2
+    webhooks:
+      - name: change-volume-tag-and-read-moto
+        type: rollout
+        url: http://checker.ack-canary-system.svc:8080/check
+        timeout: 16s
+    metrics:
+      - name: moto-volume-success
+        templateRef:
+          name: moto-volume-success
+        thresholdRange:
+          min: 1
+        interval: 20s
