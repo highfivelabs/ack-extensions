@@ -5,8 +5,14 @@ package ssh_public_key
 
 import (
 	"context"
+	"crypto/rsa"
+	"crypto/x509"
+	"encoding/base64"
+	"encoding/binary"
+	"encoding/pem"
 	"errors"
 	"fmt"
+	"math/big"
 	"strings"
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
@@ -84,13 +90,46 @@ func (rm *resourceManager) getKey(ctx context.Context, user, id *string) (*svcsd
 	return resp.SSHPublicKey, nil
 }
 
-// keyMaterial ignores the optional OpenSSH comment, which IAM may strip.
+// keyMaterial normalizes the OpenSSH and PEM formats IAM accepts to the
+// OpenSSH key without its optional comment.
 func keyMaterial(body string) string {
+	if block, _ := pem.Decode([]byte(body)); block != nil {
+		var key *rsa.PublicKey
+		switch block.Type {
+		case "RSA PUBLIC KEY":
+			key, _ = x509.ParsePKCS1PublicKey(block.Bytes)
+		case "PUBLIC KEY":
+			publicKey, _ := x509.ParsePKIXPublicKey(block.Bytes)
+			key, _ = publicKey.(*rsa.PublicKey)
+		}
+		if key == nil {
+			return ""
+		}
+		return openSSHMaterial(key)
+	}
 	fields := strings.Fields(body)
-	if len(fields) < 2 {
+	if len(fields) < 2 || fields[0] != "ssh-rsa" {
 		return ""
 	}
-	return fields[0] + " " + fields[1]
+	return fields[0] + " " + strings.TrimRight(fields[1], "=")
+}
+
+// The SSH RSA blob contains a string and two positive mpints, each
+// prefixed by its length (RFC 4251 section 5 and RFC 4253 section 6.6).
+func openSSHMaterial(key *rsa.PublicKey) string {
+	var blob []byte
+	algorithm := []byte("ssh-rsa")
+	blob = binary.BigEndian.AppendUint32(blob, uint32(len(algorithm)))
+	blob = append(blob, algorithm...)
+	for _, n := range []*big.Int{big.NewInt(int64(key.E)), key.N} {
+		value := n.Bytes()
+		if len(value) > 0 && value[0]&0x80 != 0 {
+			value = append([]byte{0}, value...)
+		}
+		blob = binary.BigEndian.AppendUint32(blob, uint32(len(value)))
+		blob = append(blob, value...)
+	}
+	return "ssh-rsa " + base64.RawStdEncoding.EncodeToString(blob)
 }
 
 func (rm *resourceManager) findKeyByBody(ctx context.Context, r *resource) (*svcsdktypes.SSHPublicKey, error) {

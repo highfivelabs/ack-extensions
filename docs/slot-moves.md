@@ -158,8 +158,8 @@ resource. A move preserves its observed value. The separate
 `services.k8s.aws/namespace` tag can change with the namespace.
 
 `SSHPublicKey` can use `adopt-or-create` with the same IAM user and key
-body. The manager compares key material, ignoring the optional comment.
-IAM permission to list and get that user's keys is required for lookup
+body. The manager compares the RSA material across OpenSSH and PEM,
+ignoring the optional comment. IAM permission to list and get that user's keys is required for lookup
 without an ID. An ambiguous lookup requires an explicit key ID.
 
 An S3 `Object` with matching bytes and metadata keeps its S3 version

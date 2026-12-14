@@ -625,9 +625,9 @@ there, and records a `SharedNamespace` Warning event on ACK's
 Deployment.
 
 EventBridge Scheduler has no ACK controller. Its manager runs beside ACK's
-EventBridge controller, as that controller's identity, so that role needs
-`scheduler:*`, and `iam:PassRole` for the roles schedules invoke their
-targets with.
+EventBridge controller. The role selected for its resources needs
+`scheduler:*` and `iam:PassRole` for the roles schedules use to invoke
+their targets.
 
 The S3 manager (the `Bucket` extension, `docs/extensions.md`, and our
 fixed copy of ACK's `Bucket`) runs beside ACK's s3-controller; that
