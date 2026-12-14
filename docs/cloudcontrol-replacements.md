@@ -158,8 +158,9 @@ The Cloud Control manager lists the matching ACK kind across all namespaces
 in its cluster before adoption and on subsequent reconciles. It matches the
 AWS identifier in ACK status and uses account and region when available. A
 match sets `Ready=False` with reason `ACKOwnerConflict` and names the ACK
-object. ACK still reconciles while its retain annotation is set. Cloud Control
-can resume after the retained ACK object is removed.
+object and pauses Cloud Control reconciliation, including AWS deletion.
+ACK still reconciles while its retain annotation is set. Cloud Control can
+resume after the retained ACK object is removed.
 
 The operator binds a separate ClusterRole to the ServiceAccount of each
 manager that serves an ACK replacement. Its only grant is cluster-wide

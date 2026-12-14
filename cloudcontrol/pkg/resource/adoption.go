@@ -33,7 +33,7 @@ func (m *manager) checkACKOwner(ctx context.Context, r *resource, id string) err
 	gk := schema.ParseGroupKind(m.t.ReplacesACK)
 	field := ackIdentifierFields[m.t.ReplacesACK]
 	if field == "" || m.reader == nil {
-		return adoptionBlocked(r, "ACKOwnerCheckFailed", fmt.Errorf("cannot check ACK ownership for %s: no identifier mapping or Kubernetes reader", gk))
+		return ackOwnerBlocked(r, "ACKOwnerCheckFailed", fmt.Errorf("cannot check ACK ownership for %s: no identifier mapping or Kubernetes reader", gk))
 	}
 	objects := &unstructured.UnstructuredList{}
 	objects.SetGroupVersionKind(schema.GroupVersionKind{Group: gk.Group, Version: "v1alpha1", Kind: gk.Kind + "List"})
@@ -42,7 +42,7 @@ func (m *manager) checkACKOwner(ctx context.Context, r *resource, id string) err
 		return nil // The upstream CRD is absent.
 	}
 	if err != nil {
-		return adoptionBlocked(r, "ACKOwnerCheckFailed", fmt.Errorf("cannot check ACK ownership for %s: %w", gk, err))
+		return ackOwnerBlocked(r, "ACKOwnerCheckFailed", fmt.Errorf("cannot check ACK ownership for %s: %w", gk, err))
 	}
 	for _, obj := range objects.Items {
 		ownerID, _, _ := unstructured.NestedString(obj.Object, "status", field)
@@ -55,14 +55,14 @@ func (m *manager) checkACKOwner(ctx context.Context, r *resource, id string) err
 			(m.region != "" && region != "" && region != string(m.region)) {
 			continue
 		}
-		return adoptionBlocked(r, "ACKOwnerConflict", fmt.Errorf(
+		return ackOwnerBlocked(r, "ACKOwnerConflict", fmt.Errorf(
 			"cannot reconcile %s while ACK %s %s/%s exists; set services.k8s.aws/deletion-policy=retain on the ACK object and remove it first",
 			id, gk.Kind, obj.GetNamespace(), obj.GetName()))
 	}
 	return nil
 }
 
-func adoptionBlocked(r *resource, reason string, err error) error {
+func ackOwnerBlocked(r *resource, reason string, err error) error {
 	// The runtime supplies a tentative identifier during adoption. Preserve
 	// a managed object's identifier so it can resume using the same resource.
 	if !(&descriptor{t: r.t}).IsManaged(r) {
@@ -70,6 +70,9 @@ func adoptionBlocked(r *resource, reason string, err error) error {
 	}
 	message := err.Error()
 	ackcondition.SetSynced(r, corev1.ConditionFalse, &message, &reason)
+	// The runtime derives Ready from Synced during normal sync. Its delete
+	// path persists the returned conditions directly.
+	ackcondition.SetReady(r, corev1.ConditionFalse, &message, &reason)
 	return err
 }
 

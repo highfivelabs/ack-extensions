@@ -89,6 +89,14 @@ func TestACKOwnerConflict(t *testing.T) {
 			}
 
 			if tc.afterAdoption {
+				blockedDelete, err := m.Delete(ctx, r)
+				if err == nil || !strings.Contains(err.Error(), tc.ownerNamespace+"/ack-owner") {
+					t.Fatalf("delete with an ACK owner: %v, want a conflict naming the owner", err)
+				}
+				ready := ackcondition.Ready(blockedDelete)
+				if ready == nil || ready.Status != corev1.ConditionFalse || aws.ToString(ready.Reason) != "ACKOwnerConflict" {
+					t.Errorf("Ready on delete = %+v, want False with reason ACKOwnerConflict", ready)
+				}
 				if err := c.Delete(ctx, owner); err != nil {
 					t.Fatal(err)
 				}
