@@ -1,0 +1,74 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ack-ec2
+  namespace: ack-canary-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: ack-canary-spike
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: ack-extensions-ec2-manager
+subjects:
+  - kind: ServiceAccount
+    name: ack-ec2
+    namespace: ack-canary-system
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: stable-scope
+  namespace: ack-canary-system
+data:
+  namespace: primary
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: candidate-scope
+  namespace: ack-canary-system
+data:
+  namespace: canary
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ack-ec2
+  namespace: ack-canary-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: ack-ec2}
+  template:
+    metadata:
+      labels: {app: ack-ec2}
+    spec:
+      serviceAccountName: ack-ec2
+      containers:
+        - name: controller
+          image: ack-canary-local:stable
+          imagePullPolicy: Never
+          args:
+            - --watch-namespace=primary
+            - --reconcile-resources=Volume
+            - --enable-leader-election=false
+            - --aws-region=us-west-2
+            - --allow-unsafe-aws-endpoint-urls=true
+            - --aws-endpoint-url=http://moto.fake-aws.svc.cluster.local:5000
+            - --aws-identity-endpoint-url=http://moto.fake-aws.svc.cluster.local:5000
+            - --healthz-addr=:8081
+          env:
+            # A separate scope marker lets the spike test config tracking
+            # independently of the literal watch flag.
+            - name: CONFIGURED_SCOPE
+              valueFrom:
+                configMapKeyRef: {name: stable-scope, key: namespace}
+          ports:
+            - {name: health, containerPort: 8081}
+          readinessProbe:
+            httpGet: {path: /readyz, port: health}
