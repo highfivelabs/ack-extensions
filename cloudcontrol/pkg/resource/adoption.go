@@ -84,7 +84,7 @@ func (m *manager) adoptedResourceMissing(r *resource, id string) error {
 		}
 	}
 	r.setMetadata(m.account, m.region, "")
-	err := fmt.Errorf("Cloud Control %s %q was not found", m.t.TypeName, id)
+	err := fmt.Errorf("adopted Cloud Control %s %q was not found", m.t.TypeName, id)
 	message := err.Error()
 	reason := "ResourceNotFound"
 	ackcondition.SetSynced(r, corev1.ConditionFalse, &message, &reason)

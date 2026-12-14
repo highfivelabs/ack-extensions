@@ -457,7 +457,10 @@ func TestAdoptFromACK(t *testing.T) {
 			if apierrors.IsNotFound(err) {
 				return nil
 			}
-			return fmt.Errorf("CRD still present or read failed: %v", err)
+			if err != nil {
+				return err
+			}
+			return fmt.Errorf("CRD still present")
 		})
 	}
 	if got := inventory(t, e, c); got != before {
