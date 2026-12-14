@@ -35,9 +35,9 @@ replacement.write_text(code.replace(
 PY
 
 image() {
-  tar -C "${work}" -czf - program |
-    docker import --platform "linux/${GOARCH}" --change 'USER 65532:65532' \
-      --change 'ENTRYPOINT ["/program"]' - "ack-canary-local:$1"
+  tar -C "${work}" -cf "${work}/program.tar" program
+  docker import --platform "linux/${GOARCH}" --change 'USER 65532:65532' \
+    --change 'ENTRYPOINT ["/program"]' "${work}/program.tar" "ack-canary-local:$1"
 }
 
 go build -trimpath -ldflags "-s -w -X ${version}=spike-stable" -o "${work}/program" "${manager}"

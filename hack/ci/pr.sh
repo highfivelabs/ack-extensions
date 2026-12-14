@@ -60,6 +60,9 @@ case "${what}" in
       exit 0
     fi
     tools
+    if [[ -n "${BASE_SHA:-}" && -n "$(git diff --name-only "${BASE_SHA}...${HEAD_SHA:-HEAD}" -- hack/canary)" ]]; then
+      hack/canary/run.sh
+    fi
     if [[ "${e2e}" == true ]]; then
       if ! task operator-e2e; then
         task operator-e2e:debug || true
