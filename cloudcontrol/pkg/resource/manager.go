@@ -27,6 +27,7 @@ import (
 	cctypes "github.com/aws/aws-sdk-go-v2/service/cloudcontrol/types"
 	"github.com/go-logr/logr"
 	corev1 "k8s.io/api/core/v1"
+	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/cfn"
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/registry"
@@ -55,6 +56,7 @@ type manager struct {
 	account ackv1alpha1.AWSAccountID
 	region  ackv1alpha1.AWSRegion
 	api     CloudControlAPI
+	reader  client.Reader
 }
 
 var _ acktypes.AWSResourceManager = &manager{}
@@ -243,6 +245,19 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 		latest.conflict = nil
 		return m.onError(latest, r.conflict)
 	}
+	checkOwner := m.t.ReplacesACK != "" && !latest.IsBeingDeleted()
+	checkedID := ""
+	if checkOwner {
+		checkedID = latest.identifier()
+		if checkedID == "" {
+			checkedID = m.identifierFromSpec(latest)
+		}
+		if checkedID != "" {
+			if err := m.checkACKOwner(ctx, latest, checkedID); err != nil {
+				return latest, err
+			}
+		}
+	}
 	if q := latest.request(); q.pending() {
 		out, err := m.api.GetResourceRequestStatus(ctx, &cloudcontrol.GetResourceRequestStatusInput{RequestToken: aws.String(q.Token)})
 		if err != nil {
@@ -285,9 +300,20 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 	if id == "" {
 		return latest, ackerr.NotFound
 	}
+	tryingAdoption := ackrt.NeedAdoption(r) && !(&descriptor{t: m.t}).IsManaged(r)
+	// A completed create can supply the first identifier on this pass.
+	if checkOwner && id != checkedID {
+		if err := m.checkACKOwner(ctx, latest, id); err != nil {
+			return latest, err
+		}
+	}
 	out, err := m.api.GetResource(ctx, &cloudcontrol.GetResourceInput{TypeName: m.typeName(), Identifier: aws.String(id)})
 	if err != nil {
 		if isNotFound(err) {
+			policy, _ := ackrt.GetAdoptionPolicy(r)
+			if !r.IsBeingDeleted() && (ackrt.IsAdopted(r) || (tryingAdoption && policy == ackrt.AdoptionPolicy_Adopt)) {
+				return latest, m.adoptedResourceMissing(latest, id)
+			}
 			return latest, ackerr.NotFound
 		}
 		return m.onError(latest, err)
@@ -417,6 +443,11 @@ func (m *manager) Delete(ctx context.Context, res acktypes.AWSResource) (acktype
 		return nil, nil
 	}
 	out := r.DeepCopy().(*resource)
+	if m.t.ReplacesACK != "" {
+		if err := m.checkACKOwner(ctx, out, id); err != nil {
+			return out, err
+		}
+	}
 	o, err := m.api.DeleteResource(ctx, &cloudcontrol.DeleteResourceInput{
 		TypeName: m.typeName(), Identifier: aws.String(id), ClientToken: aws.String(token(r, "delete", []byte(id))),
 	})

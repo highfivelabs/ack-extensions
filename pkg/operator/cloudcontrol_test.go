@@ -26,7 +26,6 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/envtest"
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
-	"sigs.k8s.io/yaml"
 
 	ccv1alpha1 "github.com/highfivelabs/ack-extensions/cloudcontrol/apis/v1alpha1"
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/registry"
@@ -68,17 +67,12 @@ func startCCEnv(t *testing.T) client.Client {
 	if err != nil {
 		t.Fatal(err)
 	}
-	b, err := os.ReadFile(filepath.Join(root, "cloudcontrol/config/rbac/role.yaml"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	var role rbacv1.ClusterRole
-	if err := yaml.Unmarshal(b, &role); err != nil {
-		t.Fatal(err)
-	}
 	ctx := context.Background()
-	if err := c.Create(ctx, &role); err != nil {
-		t.Fatal(err)
+	for _, name := range []string{"role.yaml", "ack-owners-role.yaml"} {
+		role := readClusterRole(t, filepath.Join(root, "cloudcontrol/config/rbac", name))
+		if err := c.Create(ctx, role); err != nil {
+			t.Fatal(err)
+		}
 	}
 	for _, n := range []string{"team-a-prod", "team-b-prod", sysNS} {
 		if err := c.Create(ctx, &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: n}}); err != nil {
@@ -301,6 +295,53 @@ func TestCloudControlContext(t *testing.T) {
 		}
 	})
 
+	t.Run("ACK replacements get only the cluster-wide ACK owner lists", func(t *testing.T) {
+		cc := getCC(t)
+		cc.Spec.Kinds = []string{"VPC.ec2"}
+		if err := c.Update(ctx, cc); err != nil {
+			t.Fatal(err)
+		}
+		pass(t)
+		const ackEC2 = "ec2.services.k8s.aws"
+		for _, resource := range []string{"vpcs", "subnets", "securitygroups", "routetables", "natgateways"} {
+			if !can(t, c, envManager, "list", ackEC2, resource, "") {
+				t.Errorf("cannot list ACK %s across namespaces", resource)
+			}
+		}
+		for _, tc := range []struct{ verb, group, resource string }{
+			{"watch", ackEC2, "vpcs"},
+			{"get", ackEC2, "vpcs"},
+			{"patch", ackEC2, "vpcs"},
+			{"list", ackEC2, "instances"},
+			{"list", "", "secrets"},
+			{"list", "ec2.cloudcontrol.aws.hfl.dev", "vpcs"},
+		} {
+			if can(t, c, envManager, tc.verb, tc.group, tc.resource, "") {
+				t.Errorf("can %s %s.%s across namespaces", tc.verb, tc.resource, tc.group)
+			}
+		}
+
+		cc = getCC(t)
+		cc.Spec.Kinds = []string{"Detector.guardduty"}
+		if err := c.Update(ctx, cc); err != nil {
+			t.Fatal(err)
+		}
+		pass(t)
+		var binding rbacv1.ClusterRoleBinding
+		key := types.NamespacedName{Name: ackOwnerBindingName(cc.Namespace)}
+		if err := c.Get(ctx, key, &binding); !apierrors.IsNotFound(err) {
+			t.Errorf("ACK owner binding still exists after removing the replacement: %v", err)
+		}
+
+		// Give the context the binding again so the deletion test checks its cleanup.
+		cc = getCC(t)
+		cc.Spec.Kinds = []string{"VPC.ec2"}
+		if err := c.Update(ctx, cc); err != nil {
+			t.Fatal(err)
+		}
+		pass(t)
+	})
+
 	t.Run("the ACK side leaves the Cloud Control objects alone", func(t *testing.T) {
 		ack := &Reconciler{Client: c, Options: Options{Images: map[string]string{"rds": "example.test/rds:dev"}, Identity: IdentityOwn}}
 		if _, err := ack.Reconcile(ctx, allKey); err != nil {
@@ -321,6 +362,10 @@ func TestCloudControlContext(t *testing.T) {
 			if err := c.Get(ctx, types.NamespacedName{Namespace: sysNS, Name: envManager}, o); !apierrors.IsNotFound(err) {
 				t.Errorf("%T still there after the context's deletion: %v", o, err)
 			}
+		}
+		var binding rbacv1.ClusterRoleBinding
+		if err := c.Get(ctx, types.NamespacedName{Name: ackOwnerBindingName(key.Namespace)}, &binding); !apierrors.IsNotFound(err) {
+			t.Errorf("ACK owner binding still there after the context's deletion: %v", err)
 		}
 		var cc ccv1alpha1.CloudControlContext
 		if err := c.Get(ctx, key, &cc); !apierrors.IsNotFound(err) {

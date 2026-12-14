@@ -506,16 +506,18 @@ func startWithOptions(t *testing.T, o startOptions) *env {
 			t.Fatal(err)
 		}
 	}
-	roleYAML, err := os.ReadFile(filepath.Join(root, "cloudcontrol", "config", "rbac", "role.yaml"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	var role rbacv1.ClusterRole
-	if err := yaml.Unmarshal(roleYAML, &role); err != nil {
-		t.Fatal(err)
-	}
-	if err := c.Create(ctx, &role); err != nil {
-		t.Fatal(err)
+	for _, name := range []string{"role.yaml", "ack-owners-role.yaml"} {
+		roleYAML, err := os.ReadFile(filepath.Join(cfgDir, "rbac", name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var role rbacv1.ClusterRole
+		if err := yaml.Unmarshal(roleYAML, &role); err != nil {
+			t.Fatal(err)
+		}
+		if err := c.Create(ctx, &role); err != nil {
+			t.Fatal(err)
+		}
 	}
 	e := &env{c: c, cc: cc, ccURL: ccURL, moto: motoCfg, account: account, live: live, emulator: emu, ctx: context.Background(), schema: sch,
 		te: te, endpoint: endpoint, root: root}
@@ -529,8 +531,8 @@ func startWithOptions(t *testing.T, o startOptions) *env {
 }
 
 // runManager starts the manager for one environment, as the operator
-// starts it for the namespace's CloudControlContext: the RoleBinding to
-// the generated ClusterRole, the manager's arguments, and the identity of
+// starts it for the namespace's CloudControlContext: the generated RBAC
+// bindings, the manager's arguments, and the identity of
 // the environment's ServiceAccount. A second call runs a second manager
 // for another namespace (two version slots, docs/slot-moves.md).
 func (e *env) runManager(t *testing.T, ns string, extraArgs, extraEnv []string) *syncBuffer {
@@ -557,6 +559,10 @@ func (e *env) runManager(t *testing.T, ns string, extraArgs, extraEnv []string) 
 		switch o := o.(type) {
 		case *rbacv1.RoleBinding:
 			o.OwnerReferences = nil
+			if err := e.c.Create(ctx, o); err != nil {
+				t.Fatal(err)
+			}
+		case *rbacv1.ClusterRoleBinding:
 			if err := e.c.Create(ctx, o); err != nil {
 				t.Fatal(err)
 			}

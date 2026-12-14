@@ -6,6 +6,7 @@ package operator
 import (
 	"context"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
@@ -50,8 +51,9 @@ import (
 //     kinds cannot be stepped around with the role's credentials;
 //   - in the environment's namespace, owned by the context: a RoleBinding
 //     of that ServiceAccount to the manager's generated ClusterRole, so its
-//     Kubernetes rights hold there only (its leader-election lease and
-//     events are there too).
+//     Kubernetes writes, Secret access and leader election stay there;
+//   - for managers serving ACK replacements, a ClusterRoleBinding to the
+//     separate list-only role used to check upstream ACK owners.
 //
 // The context carries a finalizer, since an owner reference cannot cross
 // namespaces: deleting it deletes the manager and its ServiceAccount.
@@ -60,7 +62,8 @@ import (
 const (
 	// CloudControlManager names the RoleBinding in each environment and
 	// the manager's ClusterRole.
-	CloudControlManager = Name + "-cloudcontrol-manager"
+	CloudControlManager   = Name + "-cloudcontrol-manager"
+	cloudControlACKOwners = Name + "-cloudcontrol-ack-owners"
 	// ImageCloudControl is the Images key of the Cloud Control manager's
 	// image (MANAGER_IMAGE_CLOUDCONTROL).
 	ImageCloudControl = "cloudcontrol"
@@ -113,6 +116,7 @@ func (r *ContextReconciler) SetupWithManager(mgr ctrl.Manager) error {
 		Named(Name+"-cloudcontrol").
 		For(&ccv1alpha1.CloudControlContext{}).
 		Owns(&rbacv1.RoleBinding{}).
+		Watches(&rbacv1.ClusterRoleBinding{}, toContext).
 		Watches(&appsv1.Deployment{}, toContext).
 		Watches(&corev1.ServiceAccount{}, toContext).
 		Complete(r)
@@ -198,9 +202,23 @@ func ManagerMemory(kinds int) (request, limit resource.Quantity) {
 	return *resource.NewQuantity(roundUp(req), resource.BinarySI), *resource.NewQuantity(roundUp(lim), resource.BinarySI)
 }
 
-// PlanContext is what should exist for a context: the RoleBinding in its
-// namespace, the ServiceAccount and the manager in the operator's.
+// PlanContext is what should exist for a context with explicit kinds.
 func (r *ContextReconciler) PlanContext(cc *ccv1alpha1.CloudControlContext, kinds []string) []client.Object {
+	return r.planContext(cc, kinds, needsACKOwnerCheck(kinds))
+}
+
+func needsACKOwnerCheck(kinds []string) bool {
+	return slices.ContainsFunc(kinds, func(kind string) bool {
+		t := registry.ByRef(kind)
+		return t != nil && t.ReplacesACK != ""
+	})
+}
+
+func ackOwnerBindingName(env string) string {
+	return ccv1alpha1.ManagerName(env) + "-ack-owners"
+}
+
+func (r *ContextReconciler) planContext(cc *ccv1alpha1.CloudControlContext, kinds []string, checkACKOwner bool) []client.Object {
 	env, sys := cc.Namespace, r.systemNamespace()
 	name := ccv1alpha1.ManagerName(env)
 	lbl := ccLabels(env)
@@ -211,7 +229,7 @@ func (r *ContextReconciler) PlanContext(cc *ccv1alpha1.CloudControlContext, kind
 		{Name: "ACK_SYSTEM_NAMESPACE", Value: env},
 	}
 	memRequest, memLimit := ManagerMemory(len(kinds))
-	return []client.Object{
+	objects := []client.Object{
 		&rbacv1.RoleBinding{
 			ObjectMeta: metav1.ObjectMeta{Name: CloudControlManager, Namespace: env, Labels: lbl, OwnerReferences: ccOwner(cc)},
 			RoleRef:    rbacv1.RoleRef{APIGroup: rbacv1.GroupName, Kind: "ClusterRole", Name: CloudControlManager},
@@ -261,10 +279,26 @@ func (r *ContextReconciler) PlanContext(cc *ccv1alpha1.CloudControlContext, kind
 			},
 		},
 	}
+	if checkACKOwner {
+		objects = append(objects, &rbacv1.ClusterRoleBinding{
+			ObjectMeta: metav1.ObjectMeta{Name: ackOwnerBindingName(env), Labels: lbl},
+			RoleRef:    rbacv1.RoleRef{APIGroup: rbacv1.GroupName, Kind: "ClusterRole", Name: cloudControlACKOwners},
+			Subjects:   []rbacv1.Subject{{Kind: rbacv1.ServiceAccountKind, Name: name, Namespace: sys}},
+		})
+	}
+	return objects
 }
 
-// removeManager deletes what a context made in the operator's namespace.
+func (r *ContextReconciler) removeACKOwnerBinding(ctx context.Context, env string) error {
+	binding := &rbacv1.ClusterRoleBinding{ObjectMeta: metav1.ObjectMeta{Name: ackOwnerBindingName(env)}}
+	return client.IgnoreNotFound(r.Client.Delete(ctx, binding))
+}
+
+// removeManager deletes the manager, its ServiceAccount and its cluster-wide binding.
 func (r *ContextReconciler) removeManager(ctx context.Context, env string) error {
+	if err := r.removeACKOwnerBinding(ctx, env); err != nil {
+		return err
+	}
 	sys, name := r.systemNamespace(), ccv1alpha1.ManagerName(env)
 	for _, o := range []client.Object{
 		&appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: sys}},
@@ -326,8 +360,14 @@ func (r *ContextReconciler) Reconcile(ctx context.Context, req reconcile.Request
 			return reconcile.Result{}, err
 		}
 	}
+	checkACKOwner := needsACKOwnerCheck(status.Kinds)
 	var errs []string
-	for _, o := range r.PlanContext(&cc, kinds) {
+	if !checkACKOwner {
+		if err := r.removeACKOwnerBinding(ctx, cc.Namespace); err != nil {
+			errs = append(errs, fmt.Sprintf("remove ACK owner ClusterRoleBinding: %v", err))
+		}
+	}
+	for _, o := range r.planContext(&cc, kinds, checkACKOwner) {
 		if d, ok := o.(*appsv1.Deployment); ok {
 			if err := r.FakeAWS.Fake(&d.Spec.Template.Spec.Containers[0]); err != nil {
 				// Refused: nothing that could reach real AWS is made.

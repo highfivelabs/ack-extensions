@@ -5272,6 +5272,9 @@ patches. Left:
     `NatGateway`, installed only by `config/replace-ack`, with migration by
     adoption; the live runs still decide whether this stays
     (`docs/cloudcontrol-replacements.md`, which lists the other kinds).
+    The replacement manager checks for ACK owners across namespaces before
+    and after adoption (BND-514). The operator grants cluster-wide list
+    access only to the five ACK kinds used by this check.
 
 31. **Should the live-test role also require the workflow file?** (2026-12-13,
     BND-512.) `tf-infra` trusts any job of this repository in the `live`

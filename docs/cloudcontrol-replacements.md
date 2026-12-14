@@ -61,14 +61,16 @@ these CRDs) in its place. Then:
   ... KINDS=...`, listing every kind the environment uses). A role made with
   `KINDS` empty leaves these five out.
 
-**Turning the switch off.** Removing these CRDs (`kubectl delete -k`, or a
-pruning tool moved back to `config/default`) deletes every object of these
-kinds, and a running manager then deletes their resources in AWS. First:
+**Turning the switch off.** The replacement CRDs opt out of automatic
+pruning in Argo CD and Flux. A direct CRD deletion also deletes the objects
+of that kind, so move the objects before removing the CRDs:
 
-1. Annotate every object of these kinds
-   `services.k8s.aws/deletion-policy=retain`, and check it is there.
-2. Delete the objects, and adopt the resources with ACK if wanted.
-3. Then remove the CRDs.
+1. Annotate every replacement object with
+   `services.k8s.aws/deletion-policy=retain` and confirm the annotations.
+2. Delete the objects, wait for them to disappear, and adopt the retained
+   resources with ACK if wanted.
+3. Remove the five kinds from any explicit `CloudControlContext.spec.kinds`
+   lists, then remove the CRDs and return to `config/default`.
 
 | Cloud Control kind (`ec2.cloudcontrol.aws.hfl.dev`) | Takes over (`ec2.services.k8s.aws`) | References |
 | --- | --- | --- |
@@ -147,13 +149,46 @@ rewritten with this manager's values.
 resource unless it is annotated `deletion-policy: retain` or the context's
 `deletionPolicy` is `retain`.
 
-To go back, do the same the other way: retain, delete, and adopt with ACK.
+### Adoption ownership
+
+**Never point an ACK object and a Cloud Control object at the same AWS
+resource.** Coordinate the handoff explicitly across clusters.
+
+The Cloud Control manager lists the matching ACK kind across all namespaces
+in its cluster before adoption and on subsequent reconciles. It matches the
+AWS identifier in ACK status and uses account and region when available. A
+match sets `Ready=False` with reason `ACKOwnerConflict` and names the ACK
+object and pauses Cloud Control reconciliation, including AWS deletion.
+ACK still reconciles while its retain annotation is set. Cloud Control can
+resume after the retained ACK object is removed.
+
+The operator binds a separate ClusterRole to the ServiceAccount of each
+manager that serves an ACK replacement. Its only grant is cluster-wide
+`list` on the five replaced ACK kinds. The manager's other permissions
+come from a RoleBinding in its own watch namespace.
+
+```mermaid
+flowchart LR
+  Manager["Cloud Control manager"] -->|"List the matching ACK kind across namespaces"| API["Kubernetes API"]
+  Manager -->|"GetResource after the ownership check"| CC["AWS Cloud Control API"]
+```
+
+The ownership check uses the Kubernetes API of the manager's cluster.
+
+### Moving back to ACK
+
+Follow the retain and delete steps for the Cloud Control object. Create the
+ACK object with its required spec and `services.k8s.aws/adoption-policy: adopt`.
+Use the ACK status field for the ID in `services.k8s.aws/adoption-fields`, for
+example `{"vpcID":"vpc-0123456789abcdef0"}`. Wait for
+`ACK.ResourceSynced=True` before removing the replacement CRDs.
+`TestAdoptFromACK` exercises both directions for all five kinds, removes
+the opted-in CRDs, and verifies the AWS identifiers and user tags in moto.
 
 ## What this retires, once live runs agree
 
 ACK's ec2 `VPC`, `Subnet`, `SecurityGroup`, `RouteTable` and `NATGateway`.
-Until then both are installed side by side and ACK's stay the default. Never
-point an ACK object and a Cloud Control object at one resource.
+Until then both can be installed side by side and ACK stays the default.
 
 What has to be true first:
 
@@ -185,8 +220,14 @@ Security group rules are covered: they are inline
   change, the defaults it fills, and whether a `GetResource` of a resource
   ACK made returns properties the fake does not (which adoption would then
   write into `spec`).
-- IPAM, IPv6, VPC encryption control, private DNS name options and regional
-  NAT gateways: the fake's backends for these five types do not serve them
-  (`cloudcontrol/test/fake/moto_network.go`).
+- Moto verifies that adopting and updating a VPC preserves its existing
+  secondary IPv4 and IPv6 associations. VPC reports them through
+  `status.cidrBlockAssociations` and `status.ipv6CidrBlocks`, and creation
+  and deletion of the associations are separate CloudFormation operations.
+  [AWS::EC2::VPC](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-vpc.html)
+- Envtest verifies that the VPC CRD admits IPv4 IPAM inputs and refuses a
+  change to the netmask length. IPAM pool provisioning and allocation,
+  VPC encryption control, private DNS name options and regional NAT gateways
+  still need a real handler test.
 - Real permissions: the generated IAM policies of these kinds have not been
   used against AWS.

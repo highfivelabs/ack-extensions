@@ -11,6 +11,8 @@ import (
 	"strings"
 	"testing"
 
+	apiextv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+
 	"sigs.k8s.io/yaml"
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/registry"
@@ -107,5 +109,31 @@ func TestReplacementPermissionsAreNamedOnly(t *testing.T) {
 	named := iamTypes(cfg, map[string]bool{"AWS::EC2::VPC": true})
 	if len(named) != len(cfg.Types) {
 		t.Errorf("naming kinds must leave the whole list to filter: %d of %d", len(named), len(cfg.Types))
+	}
+}
+
+func TestReplacementCRDsProtectAgainstPruning(t *testing.T) {
+	for _, ty := range registry.Types {
+		if ty.ReplacesACK == "" {
+			continue
+		}
+		t.Run(ty.Kind, func(t *testing.T) {
+			b, err := os.ReadFile(filepath.Join("..", "..", "cloudcontrol", "config", ty.CRDFile()))
+			if err != nil {
+				t.Fatal(err)
+			}
+			var crd apiextv1.CustomResourceDefinition
+			if err := yaml.Unmarshal(b, &crd); err != nil {
+				t.Fatal(err)
+			}
+			for key, want := range map[string]string{
+				"argocd.argoproj.io/sync-options":   "Prune=false",
+				"kustomize.toolkit.fluxcd.io/prune": "disabled",
+			} {
+				if got := crd.Annotations[key]; got != want {
+					t.Errorf("annotation %s = %q, want %q", key, got, want)
+				}
+			}
+		})
 	}
 }

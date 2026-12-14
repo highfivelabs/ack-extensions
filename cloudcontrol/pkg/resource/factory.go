@@ -14,6 +14,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/cloudcontrol"
 	"github.com/go-logr/logr"
+	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/registry"
 )
@@ -21,9 +22,10 @@ import (
 // factory makes managers for one type, one per account, region and role,
 // as ACK's generated factories do.
 type factory struct {
-	t  *registry.Type
-	mu sync.RWMutex
-	rm map[string]*manager
+	t      *registry.Type
+	reader client.Reader
+	mu     sync.RWMutex
+	rm     map[string]*manager
 }
 
 var _ acktypes.AWSResourceManagerFactory = &factory{}
@@ -31,11 +33,17 @@ var _ acktypes.AWSResourceManagerFactory = &factory{}
 // Factories is one factory per registered type.
 func Factories() []acktypes.AWSResourceManagerFactory { return FactoriesFor(registry.Types) }
 
-// FactoriesFor is one factory per type given: the kinds a manager serves.
+// FactoriesFor returns one factory per served type.
 func FactoriesFor(types []*registry.Type) []acktypes.AWSResourceManagerFactory {
+	return FactoriesWithAPIReader(types, nil)
+}
+
+// FactoriesWithAPIReader lets adoption query current ACK objects in the
+// environment through an uncached Kubernetes reader.
+func FactoriesWithAPIReader(types []*registry.Type, reader client.Reader) []acktypes.AWSResourceManagerFactory {
 	var out []acktypes.AWSResourceManagerFactory
 	for _, t := range types {
-		out = append(out, &factory{t: t, rm: map[string]*manager{}})
+		out = append(out, &factory{t: t, reader: reader, rm: map[string]*manager{}})
 	}
 	return out
 }
@@ -63,7 +71,7 @@ func (f *factory) ManagerFor(
 	defer f.mu.Unlock()
 	m = &manager{
 		t: f.t, s: f.t.Schema(), cfg: cfg, log: log, rr: rr, account: id, region: region,
-		api: cloudcontrol.NewFromConfig(clientcfg),
+		api: cloudcontrol.NewFromConfig(clientcfg), reader: f.reader,
 	}
 	f.rm[key] = m
 	return m, nil

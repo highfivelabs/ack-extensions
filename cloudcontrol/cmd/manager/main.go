@@ -93,10 +93,9 @@ func main() {
 		// manager restarts.
 		setupLog.Info("not serving the kinds with no CRD installed", "count", len(missing), "served", len(types))
 	}
-	factories := resource.FactoriesFor(types)
-	gvks := make([]schema.GroupVersionKind, 0, len(factories))
-	for _, f := range factories {
-		gvks = append(gvks, f.ResourceDescriptor().GroupVersionKind())
+	gvks := make([]schema.GroupVersionKind, 0, len(types))
+	for _, ty := range types {
+		gvks = append(gvks, ty.GVK())
 	}
 	// The version-slot guard (docs/slot-moves.md): its tag joins ACK's
 	// default tags before Validate reads their keys.
@@ -143,6 +142,7 @@ func main() {
 		fail(err, "unable to create the controller manager")
 	}
 	setupLog.Info("serving Cloud Control kinds", "kinds", len(gvks), "watchNamespace", cfg.WatchNamespace, "version", gitVersion)
+	factories := resource.FactoriesWithAPIReader(types, mgr.GetAPIReader())
 	sc := ackrt.NewServiceController(alias, apiGroup, acktypes.VersionInfo{
 		GitCommit: gitCommit, GitVersion: gitVersion, BuildDate: buildDate,
 	}).WithLogger(ctrlrt.Log).WithResourceManagerFactories(reconcilepolicy.Wrap(slot.Wrap(factories, slotName, mgr, resource.SlotTags))).WithPrometheusRegistry(ctrlrtmetrics.Registry)
