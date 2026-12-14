@@ -172,8 +172,8 @@ func (rm *resourceManager) findKeyByBody(ctx context.Context, r *resource) (*svc
 	return match, nil
 }
 
-// sdkFind uses the known key ID, or finds an existing key by its material
-// during adoption and when recovering an upload whose ID was not saved.
+// sdkFind uses the saved key ID. Adoption can identify a key by its
+// material. An unfinished ordinary create never claims a matching key.
 func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
@@ -186,8 +186,10 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 	switch {
 	case keyID(r.ko) != "":
 		key, err = rm.getKey(ctx, r.ko.Spec.UserName, r.ko.Status.SSHPublicKeyID)
-	case rd.IsManaged(r),
-		reconcilepolicy.NeverCreates(rm.cfg.FeatureGates, rd, r),
+	case r.IsBeingDeleted():
+		return nil, ackerr.NotFound
+	case ackrt.IsAdopted(r),
+		!rd.IsManaged(r) && reconcilepolicy.NeverCreates(rm.cfg.FeatureGates, rd, r),
 		rm.cfg.FeatureGates.IsEnabled(ackfeaturegate.ResourceAdoption) && ackrt.NeedAdoption(r):
 		key, err = rm.findKeyByBody(ctx, r)
 	default:

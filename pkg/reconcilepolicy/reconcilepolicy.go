@@ -309,6 +309,7 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 			// The delete path reads, then calls Delete, which refuses.
 			return latest, nil
 		}
+		m.restoreVersionTags(res, latest)
 		return m.report(res, latest)
 	default:
 		return held(res, p)

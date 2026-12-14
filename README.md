@@ -601,6 +601,11 @@ an `IAMRoleSelector`. Resources without a selected role report
 explicitly permits resource calls with the controller's base identity.
 `ACKContext` managers use the role bound to their own environment.
 
+Before upgrading an existing beside-ACK installation, configure a tenant
+role mapping for its resources. If the installation is dedicated to one
+tenant and deliberately uses the base role, set the source Deployment
+annotation before upgrading.
+
 By default (`--identity=own`) our manager runs as its own ServiceAccount,
 `ack-extensions-<service>-manager`, which carries the ACK ServiceAccount's
 `eks.amazonaws.com/role-arn` annotation. It uses the same base IAM role to assume tenant roles and

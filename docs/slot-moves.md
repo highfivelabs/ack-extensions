@@ -161,9 +161,14 @@ resource. A move preserves its observed value. The separate
 body. The manager compares the RSA material across OpenSSH and PEM,
 ignoring the optional comment. IAM permission to list and get that user's keys is required for lookup
 without an ID. An ambiguous lookup requires an explicit key ID.
+A pending upload with no saved ID also requires explicit adoption before
+the manager can claim a matching key.
 
 An S3 `Object` with matching bytes and metadata keeps its S3 version
-during a move. Cloud Control cannot read write-only fields. When
+during a move. S3 must allow the destination to read the bytes when it
+has no matching receipt. This requires `kms:Decrypt` for SSE-KMS and
+restoration for an archived version. Cloud Control cannot read
+write-only fields. When
 adopting, it records a digest of the declared values as its baseline,
 so supply the same values already configured in AWS. A later value
 change is sent as an update.

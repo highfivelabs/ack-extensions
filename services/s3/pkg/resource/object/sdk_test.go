@@ -6,18 +6,24 @@ package object
 import (
 	"context"
 	"encoding/base64"
+	"io"
+	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"testing"
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
+	ackmetrics "github.com/aws-controllers-k8s/runtime/pkg/metrics"
 	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/aws-sdk-go-v2/service/s3"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
+	"github.com/highfivelabs/ack-extensions/pkg/fakeaws"
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/s3/apis/v1alpha1"
 )
 
@@ -139,4 +145,55 @@ func TestReferences(t *testing.T) {
 
 func isNotSynced(err error) bool {
 	return err.Error() == ackerr.ResourceReferenceNotSyncedFor("Bucket", "default", "new").Error()
+}
+
+func TestReadWithoutDownloadForKnownContentOrDelete(t *testing.T) {
+	for _, c := range []struct {
+		name       string
+		receiptTag string
+		deleting   bool
+		wantError  bool
+	}{
+		{name: "legacy receipt"},
+		{name: "paired receipt", receiptTag: `"original"`},
+		{name: "status updated separately", receiptTag: `"older"`, wantError: true},
+		{name: "deleting without a receipt", deleting: true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				switch {
+				case r.Method == http.MethodHead:
+					w.Header().Set("ETag", `"original"`)
+					w.Header().Set("Content-Length", "5")
+				case r.URL.Query().Has("tagging"):
+					_, _ = io.WriteString(w, "<Tagging><TagSet/></Tagging>")
+				default:
+					w.WriteHeader(http.StatusForbidden)
+				}
+			}))
+			defer s.Close()
+			cfg := fakeaws.MustParse(s.URL, fakeaws.Loopback).Config("us-west-2")
+			rm := &resourceManager{
+				sdkapi:  s3.NewFromConfig(cfg, func(o *s3.Options) { o.UsePathStyle = true }),
+				metrics: ackmetrics.NewMetrics("s3"),
+			}
+			ko := &svcapitypes.Object{Spec: svcapitypes.ObjectSpec{
+				BucketName: aws.String("bucket"), Key: aws.String("object"), Content: aws.String("hello"),
+			}}
+			if c.deleting {
+				now := metav1.Now()
+				ko.DeletionTimestamp = &now
+			} else {
+				ko.Status.ETag = aws.String(`"original"`)
+				ko.Annotations = map[string]string{AnnotationLastContentSHA256: sha([]byte("hello"))}
+				if c.receiptTag != "" {
+					ko.Annotations[annotationLastContentETag] = c.receiptTag
+				}
+			}
+			_, err := rm.sdkFind(context.Background(), &resource{ko})
+			if (err != nil) != c.wantError {
+				t.Fatalf("read error %v, want an error: %v", err, c.wantError)
+			}
+		})
+	}
 }

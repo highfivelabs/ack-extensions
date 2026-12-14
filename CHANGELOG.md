@@ -7,6 +7,13 @@ design and the reasons are in `docs/plan.md`.
 
 ### Changed
 
+- **Beside-ACK managers require a selected tenant role** (HFL-1035).
+  Before upgrading, configure CARM or an IAMRoleSelector for affected
+  resources. Deployments dedicated to one tenant can explicitly continue
+  using the base role by setting `aws.hfl.dev/allow-base-identity: "true"`
+  on the source ACK Deployment before upgrading. Objects held for a missing
+  role report `TenantRoleRequired`.
+
 - **A change AWS cannot apply to an ACK object is refused at admission**
   (BND-507, `docs/plan.md` question 29): the install now carries a
   `ValidatingAdmissionPolicy` per ACK kind for its create-only fields

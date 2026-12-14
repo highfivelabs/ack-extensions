@@ -407,6 +407,20 @@ func TestReconcileKeepsExistingControllerVersionTag(t *testing.T) {
 	}
 }
 
+func TestObserveIgnoresImplicitControllerVersion(t *testing.T) {
+	e := setup(t, "build=%CONTROLLER_VERSION%")
+	desired := e.managed(20, policy(reconcilepolicy.Observe))
+	out, err := e.rec.Sync(context.Background(), e.rm, desired)
+	if err == nil {
+		t.Fatal("expected an observe requeue")
+	}
+	wantCond(t, out, ackv1alpha1.ConditionTypeResourceSynced, corev1.ConditionTrue,
+		reconcilepolicy.ReasonObserved, "matches")
+	if writes := e.aws.writes(); len(writes) != 0 {
+		t.Fatalf("observe made AWS writes: %v", writes)
+	}
+}
+
 func TestMissingTenantRoleMakesNoAWSCalls(t *testing.T) {
 	t.Setenv(reconcilepolicy.RequireTenantRoleEnv, "true")
 	e := setup(t)
