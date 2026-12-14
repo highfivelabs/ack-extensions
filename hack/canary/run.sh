@@ -71,7 +71,7 @@ kubectl -n "${ns}" rollout status deploy/checker --timeout=180s
 kubectl -n "${ns}" rollout status deploy/prometheus --timeout=180s
 
 helm install flagger oci://ghcr.io/fluxcd/charts/flagger --version "${flagger_version}" \
-  -n "${ns}" --set meshProvider=kubernetes --set crd.create=true \
+  -n "${ns}" --set meshProvider=kubernetes \
   --set metricsServer="http://prometheus.${ns}.svc:9090" --set image.pullPolicy=Never \
   --wait --timeout 180s
 
