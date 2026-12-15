@@ -131,6 +131,13 @@ Nothing has run yet. It runs ACK's kinds only: no Cloud Control kind, the
 five that take over ACK's ec2 kinds included
 ([`cloudcontrol-replacements.md`](cloudcontrol-replacements.md)).
 
+**The dry run** (`dry_run` on, any branch; no credentials, no approval)
+runs the same matrix against a fake in place of AWS, one job per fake
+(`fake`: `both` by default, `aws-emulator` or `moto`). AWS Emulator is the
+first, moto the fallback; the two tables agree on 34 of 36 cases (the two others are moto's gaps)
+([`fake-cloud-agreement.md`](fake-cloud-agreement.md)). A dry run passing
+says the harness, names and cleanup work; it says nothing a live run does.
+
 **Starting one:** Actions, `live-aws`, "Run workflow" on `main`, leaving
 `dry_run` off; a reviewer then approves the `live` environment. `only` runs
 the cases whose kind, class or field holds that text (`Subnet`, say).

@@ -36,10 +36,12 @@ task operator-e2e  # the operator on kind, beside ACK's real rds-controller, aga
 task coverage      # regenerate docs/coverage/ and the README's Coverage section (commit the result)
 ```
 
-`tests/immutable/run.sh` (kind, moto and ACK's released controllers; run by
-hand) records what ACK does when an immutable field changes; findings in
+`tests/immutable/run.sh` (kind, AWS Emulator first and moto where
+`tests/immutable/fake-aws.map` says, ACK's released controllers; run by hand
+with `task immutable:run`) records what ACK does when an immutable field changes; findings in
 [`docs/immutable-fields.md`](docs/immutable-fields.md).
-`tests/immutable/matrix.sh` (`PATCHED=1` for this repository's patches) and
+`tests/immutable/matrix.sh` (`task immutable:matrix`; `PATCHED=1` for this
+repository's patches) and
 `tests/immutable/cloudcontrol.sh` rerun
 [`docs/mutation-matrix.md`](docs/mutation-matrix.md); `task ack:immutable`
 regenerates the create-only patches from CloudFormation's schemas after a pin

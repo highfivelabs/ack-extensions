@@ -230,6 +230,15 @@ type's handler, which only a live run shows. Taking these types over would also
 mean a second kind for what ACK serves, references between them, and migrating
 objects (`docs/plan.md` section 9, question 30).
 
+## The fakes, and where they agree
+
+The matrix runs on moto and on AWS Emulator (`FAKE_AWS=moto`,
+`FAKE_AWS=aws-emulator`; the default, `auto`, is the emulator for every
+service). 33 of the 37 cases agree on both, and the four that do not are gaps
+of moto (`Bucket.tagging`, `DBSubnetGroup.description`, the EKS `Cluster`
+cases that never reach Ready there): [`fake-cloud-agreement.md`](fake-cloud-agreement.md).
+Outcomes below that say "on moto" were measured on moto only.
+
 ## What the fakes cannot show
 
 * **Cloud Control column:** the schema fake keeps the model it is sent. It does

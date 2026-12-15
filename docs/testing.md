@@ -16,6 +16,14 @@ pinned to 1.0.338, judged against the expected failures in
 `tests/e2e/aws-emulator-expected-failures.yaml`). What it covers and what
 it gets wrong, and how the CI run is judged: `docs/aws-emulator.md`.
 
+On kind, AWS Emulator is the first fake and moto the fallback per service
+(`task immutable:matrix`, `task immutable:run`, the live matrix's dry run;
+`tests/immutable/fake-aws.map`, `docs/aws-emulator.md` "On kind and in
+Docker"). Where the two fakes give different answers for a case, the table
+is `docs/fake-cloud-agreement.md`. Neither fake evaluates IAM or resource
+policies, and AWS Emulator has one account and one Region: a live run
+decides what the fakes cannot.
+
 ## In `task check`
 
 Every kind is tested on a fake in `task check`, or its CRD says why not.

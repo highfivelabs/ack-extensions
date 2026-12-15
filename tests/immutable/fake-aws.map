@@ -5,3 +5,8 @@
 # A service not listed here is answered by AWS Emulator.
 #
 # <service> <aws-emulator|moto>
+#
+# Empty on 2026-12-15 (docs/fake-cloud-agreement.md): on the matrix and the
+# immutable-field run the emulator agreed with moto on every case but four,
+# and moto was the one that was wrong in those four. Add a line when a
+# service's case needs moto, with the reason beside it.
