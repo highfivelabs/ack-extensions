@@ -148,6 +148,8 @@ ACK_DEPLOY="$(kubectl -n "${ACK_NS}" get deploy -l app.kubernetes.io/name=rds-ch
 # shellcheck disable=SC2046
 kubectl -n "${ACK_NS}" set env "deploy/${ACK_DEPLOY}" $(go run ./hack/noaws env "${FAKE_AWS}" "${KUBE_HOST}") >/dev/null
 kubectl -n "${ACK_NS}" rollout status "deploy/${ACK_DEPLOY}" --timeout=180s >/dev/null
+# The fake single-tenant source uses its base credentials explicitly.
+kubectl -n "${ACK_NS}" annotate deploy "${ACK_DEPLOY}" aws.hfl.dev/allow-base-identity=true >/dev/null
 ok "ACK's controller ${ACK_NS}/${ACK_DEPLOY} running as ${ACK_NS}/ack-rds-controller"
 
 echo "== ours: config/default by ko"
@@ -356,6 +358,7 @@ ORG_DEPLOY="$(org_deploy "${ORG_NS}")"
 ok "ACK's organizations-controller moved to ${ORG_NS}/${ORG_DEPLOY}, alone"
 wait_for 180 "manager ${ORG_NS}/ack-extensions-organizations-manager rolled out" \
   kubectl -n "${ORG_NS}" rollout status deploy/ack-extensions-organizations-manager --timeout=5s
+kubectl -n "${ORG_NS}" annotate deploy "${ORG_DEPLOY}" aws.hfl.dev/allow-base-identity=true >/dev/null
 org_sa_ann="$(kubectl -n "${ORG_NS}" get sa ack-extensions-organizations-manager -o jsonpath='{.metadata.annotations}')"
 [[ "${org_sa_ann}" != *eks.amazonaws.com* ]] || fail "our organizations ServiceAccount carries ${org_sa_ann}"
 ok "its ServiceAccount ${ORG_NS}/ack-extensions-organizations-manager carries no IRSA annotation (Pod Identity: one association for it on EKS)"

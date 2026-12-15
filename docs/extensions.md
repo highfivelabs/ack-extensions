@@ -63,6 +63,15 @@ broken bit. The `Instance` and ACM validation-method fields wait for
 upstream; the first fixed copy is s3-controller's `Bucket` (its read
 panics on a bucket without default encryption).
 
+Annotation-driven extensions use one manager identity. Run them through
+an `ACKContext` for an environment-owned role. An installation dedicated
+to one tenant can instead opt into the beside-ACK manager's base identity
+with `aws.hfl.dev/allow-base-identity: "true"` on the source ACK Deployment.
+Strict beside-ACK managers hold these calls and record a
+`TenantRoleRequired` Warning Event on the object. CARM and
+`IAMRoleSelector` mappings apply to the generated managers. The
+annotation-driven controllers use the environment or opted-in base role.
+
 ## How it is built
 
 - `pkg/extend`: a registry. A service's hand-written code registers an

@@ -23,6 +23,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/url"
 	"reflect"
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
@@ -61,6 +62,11 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 	}
 	ko := r.ko.DeepCopy()
 	rm.setStatusDefaults(ko)
+	// IAM does not issue an ARN for an attachment. Use a scoped identity
+	// containing both parts of the attachment key.
+	arn := ackv1alpha1.AWSResourceName(fmt.Sprintf("arn:%s:iam::%s:role-policy-attachment/%s/%s",
+		rm.awsPartition, rm.awsAccountID, url.PathEscape(*ko.Spec.RoleName), url.PathEscape(*ko.Spec.PolicyARN)))
+	ko.Status.ACKResourceMetadata.ARN = &arn
 	ko.Status.Attached = aws.Bool(true)
 	return &resource{ko: ko}, nil
 }

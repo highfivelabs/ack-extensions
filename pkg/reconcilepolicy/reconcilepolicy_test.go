@@ -43,9 +43,10 @@ import (
 // or none) and every other action with an error, so a write shows up as
 // a recorded call whatever the reconciler does next.
 type ec2 struct {
-	mu      sync.Mutex
-	actions []string
-	missing bool
+	mu         sync.Mutex
+	actions    []string
+	versionTag bool
+	missing    bool
 }
 
 const describeVolumes = `<?xml version="1.0" encoding="UTF-8"?>
@@ -59,6 +60,7 @@ const describeVolumes = `<?xml version="1.0" encoding="UTF-8"?>
       <status>available</status>
       <createTime>2026-12-01T00:00:00.000Z</createTime>
       <volumeType>gp3</volumeType>
+      <tagSet><item><key>build</key><value>original</value></item></tagSet>
       <iops>3000</iops>
       <throughput>125</throughput>
       <encrypted>false</encrypted>
@@ -86,7 +88,11 @@ func (e *ec2) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		if missing {
 			_, _ = io.WriteString(w, noVolumes)
 		} else {
-			_, _ = io.WriteString(w, describeVolumes)
+			response := describeVolumes
+			if !e.versionTag {
+				response = strings.Replace(response, "<tagSet><item><key>build</key><value>original</value></item></tagSet>", "", 1)
+			}
+			_, _ = io.WriteString(w, response)
 		}
 		return
 	}
@@ -125,9 +131,9 @@ type env struct {
 // setup is ACK's real reconciler over the real generated Volume manager,
 // wrapped as the managers' main wraps it, with its AWS client pointed at
 // the loopback EC2.
-func setup(t *testing.T) *env {
+func setup(t *testing.T, resourceTags ...string) *env {
 	t.Helper()
-	e := &ec2{}
+	e := &ec2{versionTag: len(resourceTags) > 0}
 	srv := httptest.NewServer(e)
 	t.Cleanup(srv.Close)
 	awsCfg := fakeaws.MustParse(srv.URL, fakeaws.Loopback).Config("us-west-2")
@@ -144,7 +150,7 @@ func setup(t *testing.T) *env {
 	}
 	wrapped := reconcilepolicy.Wrap([]acktypes.AWSResourceManagerFactory{f})[0]
 
-	cfg := ackcfg.Config{FeatureGates: ackfeaturegate.GetDefaultFeatureGates()}
+	cfg := ackcfg.Config{FeatureGates: ackfeaturegate.GetDefaultFeatureGates(), ResourceTags: resourceTags}
 	sch := runtime.NewScheme()
 	_ = ec2v1.AddToScheme(sch)
 	kc := fake.NewClientBuilder().WithScheme(sch).Build()
@@ -376,5 +382,60 @@ func TestHeldLeavesTheDeclaredObject(t *testing.T) {
 	}
 	if ackcondition.Synced(res.(acktypes.ConditionManager)) != nil || cond(res, reconcilepolicy.ConditionTypePaused) != nil {
 		t.Error("the declared object was given the conditions")
+	}
+}
+
+func TestReconcileKeepsExistingControllerVersionTag(t *testing.T) {
+	for _, explicit := range []bool{false, true} {
+		t.Run(fmt.Sprintf("explicit=%v", explicit), func(t *testing.T) {
+			e := setup(t, "build=%CONTROLLER_VERSION%")
+			desired := e.managed(20, nil)
+			if explicit {
+				desired.RuntimeObject().(*ec2v1.Volume).Spec.Tags = []*ec2v1.Tag{
+					{Key: aws.String("build"), Value: aws.String("declared")},
+				}
+			}
+			_, err := e.rec.Sync(context.Background(), e.rm, desired)
+			writes := e.aws.writes()
+			if !explicit && (err != nil || len(writes) != 0) {
+				t.Fatalf("controller version caused a write: %v (%v)", writes, err)
+			}
+			if explicit && len(writes) == 0 {
+				t.Fatal("explicit version tag change was ignored")
+			}
+		})
+	}
+}
+
+func TestObserveIgnoresImplicitControllerVersion(t *testing.T) {
+	e := setup(t, "build=%CONTROLLER_VERSION%")
+	desired := e.managed(20, policy(reconcilepolicy.Observe))
+	out, err := e.rec.Sync(context.Background(), e.rm, desired)
+	if err == nil {
+		t.Fatal("expected an observe requeue")
+	}
+	wantCond(t, out, ackv1alpha1.ConditionTypeResourceSynced, corev1.ConditionTrue,
+		reconcilepolicy.ReasonObserved, "matches")
+	if writes := e.aws.writes(); len(writes) != 0 {
+		t.Fatalf("observe made AWS writes: %v", writes)
+	}
+}
+
+func TestMissingTenantRoleMakesNoAWSCalls(t *testing.T) {
+	t.Setenv(reconcilepolicy.RequireTenantRoleEnv, "true")
+	e := setup(t)
+	desired := e.managed(20, nil)
+	out, err := e.rec.Sync(context.Background(), e.rm, desired)
+	if err == nil {
+		t.Fatal("expected a requeue while no tenant role is selected")
+	}
+	wantCond(t, out, ackv1alpha1.ConditionTypeResourceSynced, corev1.ConditionFalse,
+		reconcilepolicy.ReasonTenantRole, "no tenant IAM role")
+	desired.MetaObject().SetAnnotations(map[string]string{reconcilepolicy.DeletionPolicyAnnotation: reconcilepolicy.Abandon})
+	if _, err := e.rm.Delete(context.Background(), desired); err != nil {
+		t.Fatalf("abandon with no tenant role: %v", err)
+	}
+	if calls := e.aws.calls(); len(calls) != 0 {
+		t.Fatalf("called AWS with no tenant role: %v", calls)
 	}
 }

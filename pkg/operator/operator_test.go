@@ -7,6 +7,7 @@ import (
 	"context"
 	"os"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -189,7 +190,9 @@ func TestReconcile(t *testing.T) {
 		if !reflect.DeepEqual(mc.Args, ManagerArgs(ackArgs)) {
 			t.Fatalf("args %v", mc.Args)
 		}
-		if !reflect.DeepEqual(mc.Env, rdsDep.Spec.Template.Spec.Containers[0].Env) {
+		wantEnv := append(slices.Clone(rdsDep.Spec.Template.Spec.Containers[0].Env),
+			corev1.EnvVar{Name: "ACK_EXT_REQUIRE_TENANT_ROLE", Value: "true"})
+		if !reflect.DeepEqual(mc.Env, wantEnv) {
 			t.Fatalf("env %v", mc.Env)
 		}
 		if len(pod.Volumes) != 1 || pod.Volumes[0].Name != "aws-credentials" {
@@ -490,5 +493,33 @@ func TestSourceLabel(t *testing.T) {
 	}
 	if errs := validation.IsValidLabelValue(a); len(errs) > 0 {
 		t.Fatalf("%q: %v", a, errs)
+	}
+}
+
+func TestBesideACKRequiresTenantRole(t *testing.T) {
+	r := &Reconciler{Options: Options{Identity: IdentityOwn, Images: map[string]string{"rds": "example.test/rds:dev"}}}
+	src, sa := ackController("rds")
+	// The operator governs this setting even if ACK's deployment supplies it.
+	src.Spec.Template.Spec.Containers[0].Env = append(src.Spec.Template.Spec.Containers[0].Env,
+		corev1.EnvVar{Name: "ACK_EXT_REQUIRE_TENANT_ROLE", Value: "false"})
+	for _, c := range []struct{ annotation, want string }{{"", "true"}, {"true", "false"}} {
+		src.Annotations = map[string]string{"aws.hfl.dev/allow-base-identity": c.annotation}
+		objs, err := r.Plan(src, "rds", sa)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var values []string
+		for _, o := range objs {
+			if dep, ok := o.(*appsv1.Deployment); ok {
+				for _, env := range dep.Spec.Template.Spec.Containers[0].Env {
+					if env.Name == "ACK_EXT_REQUIRE_TENANT_ROLE" {
+						values = append(values, env.Value)
+					}
+				}
+			}
+		}
+		if !reflect.DeepEqual(values, []string{c.want}) {
+			t.Fatalf("allow-base-identity %q: got %v, want [%s]", c.annotation, values, c.want)
+		}
 	}
 }

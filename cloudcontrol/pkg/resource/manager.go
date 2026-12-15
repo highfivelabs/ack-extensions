@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 	"sort"
 	"strings"
@@ -19,6 +20,7 @@ import (
 	ackcompare "github.com/aws-controllers-k8s/runtime/pkg/compare"
 	ackcfg "github.com/aws-controllers-k8s/runtime/pkg/config"
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
+	ackfeaturegate "github.com/aws-controllers-k8s/runtime/pkg/featuregate"
 	ackrequeue "github.com/aws-controllers-k8s/runtime/pkg/requeue"
 	ackrt "github.com/aws-controllers-k8s/runtime/pkg/runtime"
 	acktypes "github.com/aws-controllers-k8s/runtime/pkg/types"
@@ -31,12 +33,17 @@ import (
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/cfn"
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/registry"
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 )
 
 // PollDelay is how long the reconciler waits before asking again about a
 // Cloud Control request still in progress. The reconciler never blocks a
 // worker on a request: it records the request token in status and requeues.
 var PollDelay = 3 * time.Second
+
+// SHA-256 of the empty JSON object distinguishes an adoption with no
+// declared write-only properties from an adoption without a baseline.
+const emptyWriteOnlyDigest = "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 
 // CloudControlAPI is the part of the Cloud Control client the manager uses.
 type CloudControlAPI interface {
@@ -161,6 +168,9 @@ func (m *manager) model(ctx context.Context, r *resource) (map[string]any, strin
 		b, _ := json.Marshal(writeOnly)
 		sum := sha256.Sum256(b)
 		digest = "sha256:" + hex.EncodeToString(sum[:])
+	}
+	if digest == "" && len(m.s.WriteOnlyProperties) > 0 {
+		digest = emptyWriteOnlyDigest
 	}
 	return model, digest, nil
 }
@@ -337,7 +347,15 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 		if err != nil {
 			return m.onError(latest, err)
 		}
-		if digest != r.digest() {
+		rd := &descriptor{t: m.t}
+		adopting := m.cfg.FeatureGates.IsEnabled(ackfeaturegate.ResourceAdoption) &&
+			!rd.IsManaged(r) && ackrt.NeedAdoption(r)
+		if r.digest() == "" && (adopting || ackrt.IsAdopted(r)) &&
+			reconcilepolicy.Policy(r) == reconcilepolicy.Manage && !ackrt.IsReadOnly(r) {
+			// AWS cannot verify these values. Take the declared values as
+			// the adoption baseline and send only later changes.
+			latest.setDigest(digest)
+		} else if digest != emptyWriteOnlyDigest && digest != r.digest() {
 			spec := latest.spec()
 			names, _ := cfn.Names(m.s.Properties)
 			for _, ptr := range m.s.WriteOnlyProperties {
@@ -496,6 +514,17 @@ func (m *manager) EnsureTags(_ context.Context, res acktypes.AWSResource, md ack
 	}
 	spec := r.spec()
 	f := cfn.FieldName(tp)
+	declared, _ := spec[f].([]any)
+	r.versionDefaults = nil
+	for _, k := range reconcilepolicy.VersionTagKeys(m.cfg.ResourceTags) {
+		if _, defaulted := defaults[k]; !defaulted {
+			continue
+		}
+		i := tagIndex(declared, k)
+		if i == -1 {
+			r.versionDefaults = append(r.versionDefaults, k)
+		}
+	}
 	// An adopted resource's tags are the server's until the object lists
 	// them: the defaults alone would be the whole list, and an update would
 	// remove the resource's tags. They are laid over the server's instead,
@@ -540,16 +569,50 @@ func withTags(list any, defaults map[string]string, overwrite bool) []any {
 	return existing
 }
 
-// withServerTags is r, or for an adopted object that lists no tags, a copy
-// whose tags are the server's (latest's) with the default tags over them.
+func tagIndex(tags []any, key string) int {
+	for i, tag := range tags {
+		if entry, ok := tag.(map[string]any); ok && entry["key"] == key {
+			return i
+		}
+	}
+	return -1
+}
+
+// withServerTags supplies omitted adopted tags from AWS and treats each
+// default derived from the controller version as a creation-time tag.
 func (r *resource) withServerTags(latest *resource) *resource {
-	if r.unlistedDefaults == nil {
+	if r.unlistedDefaults == nil && len(r.versionDefaults) == 0 {
 		return r
 	}
 	f := cfn.FieldName(r.schema().TagProperty())
 	out := r.DeepCopy().(*resource)
 	spec := out.spec()
-	spec[f] = withTags(latest.spec()[f], r.unlistedDefaults, true)
+	server, _ := latest.spec()[f].([]any)
+	if r.unlistedDefaults != nil {
+		defaults := maps.Clone(r.unlistedDefaults)
+		for _, k := range r.versionDefaults {
+			delete(defaults, k)
+		}
+		spec[f] = withTags(server, defaults, true)
+	} else {
+		tags, _ := spec[f].([]any)
+		for _, k := range r.versionDefaults {
+			i := tagIndex(tags, k)
+			if i < 0 {
+				continue
+			}
+			if j := tagIndex(server, k); j >= 0 {
+				tags[i] = server[j]
+			} else {
+				tags = slices.Delete(tags, i, i+1)
+			}
+		}
+		if len(tags) == 0 && len(server) == 0 {
+			delete(spec, f)
+		} else {
+			spec[f] = tags
+		}
+	}
 	out.setSpec(spec)
 	return out
 }

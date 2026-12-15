@@ -101,8 +101,7 @@ func TestFakeBesideManager(t *testing.T) {
 		t.Error(err)
 	}
 
-	// Without fake mode (EKS) the manager is ACK's controller's settings,
-	// untouched.
+	// Without fake mode the manager keeps ACK's environment and requires a tenant role.
 	r.Options.FakeAWS = nil
 	objs, err = r.Plan(src, "rds", sa)
 	if err != nil {
@@ -110,7 +109,10 @@ func TestFakeBesideManager(t *testing.T) {
 	}
 	for _, o := range objs {
 		if d, ok := o.(*appsv1.Deployment); ok {
-			if got := d.Spec.Template.Spec.Containers[0].Env; len(got) != 4 {
+			manager := &d.Spec.Template.Spec.Containers[0]
+			got := env(manager)
+			if len(got) != 5 || got["ACK_EXT_REQUIRE_TENANT_ROLE"] != "true" ||
+				got["AWS_PROFILE"] != "default" || got["AWS_ENDPOINT_URL"] != fakeURL {
 				t.Errorf("env changed without fake mode: %v", got)
 			}
 		}

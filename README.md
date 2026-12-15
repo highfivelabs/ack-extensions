@@ -4,8 +4,8 @@ Kubernetes kinds for AWS that [AWS Controllers for Kubernetes](https://github.co
 (ACK) does not have yet. They are built the way ACK builds its own
 controllers, with ACK's code generator and runtime, and they run beside
 ACK's controllers: per environment (a namespace with an `ACKContext`), as
-that environment's own AWS identity, or beside ACK's controller as the
-same identity.
+that environment's own AWS identity, or beside ACK's controller with a
+tenant IAM role selected for each resource.
 
 ack-extensions is not affiliated with or endorsed by Amazon Web Services.
 
@@ -595,11 +595,25 @@ this way (below); for account-level kinds, narrow ACK's controller's
 
 ### AWS identity, beside ACK's controller
 
+Beside-ACK managers require an IAM role selected through CARM or
+an `IAMRoleSelector`. Resources without a selected role report
+`TenantRoleRequired`. For an installation dedicated to one tenant,
+`aws.hfl.dev/allow-base-identity: "true"` on the source ACK Deployment
+explicitly permits resource calls with the controller's base identity.
+`ACKContext` managers use the role bound to their own environment.
+Annotation-driven extensions use that environment role or an explicitly
+permitted base identity. They hold AWS calls when beside-ACK tenant-role
+enforcement is on, since they cannot select a tenant role.
+
+Before upgrading an existing beside-ACK installation, configure a tenant
+role mapping for its resources. If the installation is dedicated to one
+tenant and deliberately uses the base role, set the source Deployment
+annotation before upgrading.
+
 By default (`--identity=own`) our manager runs as its own ServiceAccount,
 `ack-extensions-<service>-manager`, which carries the ACK ServiceAccount's
-`eks.amazonaws.com/role-arn` annotation. It acts as the same IAM role, but
-holds only our kinds' rights in the cluster. AWS needs one more grant per
-role:
+`eks.amazonaws.com/role-arn` annotation. It uses the same base IAM role to assume tenant roles and
+holds our kinds' rights in the cluster. AWS needs one more grant per role:
 
 - IRSA: add our ServiceAccount to the role's trust policy, beside ACK's
   (`system:serviceaccount:<namespace>:ack-extensions-<service>-manager`).
@@ -620,9 +634,9 @@ there, and records a `SharedNamespace` Warning event on ACK's
 Deployment.
 
 EventBridge Scheduler has no ACK controller. Its manager runs beside ACK's
-EventBridge controller, as that controller's identity, so that role needs
-`scheduler:*`, and `iam:PassRole` for the roles schedules invoke their
-targets with.
+EventBridge controller. The role selected for its resources needs
+`scheduler:*` and `iam:PassRole` for the roles schedules use to invoke
+their targets.
 
 The S3 manager (the `Bucket` extension, `docs/extensions.md`, and our
 fixed copy of ACK's `Bucket`) runs beside ACK's s3-controller; that

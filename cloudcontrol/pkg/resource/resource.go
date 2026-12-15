@@ -39,6 +39,7 @@ type resource struct {
 	// unlistedDefaults is set by EnsureTags on an adopted object that lists
 	// no tags: the default tags, to lay over the server's. Never stored.
 	unlistedDefaults map[string]string
+	versionDefaults  []string
 }
 
 var _ acktypes.AWSResource = &resource{}
@@ -248,7 +249,7 @@ func (r *resource) SetStatus(o acktypes.AWSResource) {
 
 // DeepCopy copies the resource.
 func (r *resource) DeepCopy() acktypes.AWSResource {
-	return &resource{t: r.t, u: r.u.DeepCopy(), conflict: r.conflict, unlistedDefaults: r.unlistedDefaults}
+	return &resource{t: r.t, u: r.u.DeepCopy(), conflict: r.conflict, unlistedDefaults: r.unlistedDefaults, versionDefaults: r.versionDefaults}
 }
 
 // PopulateResourceFromAnnotation reads ACK's adoption-fields annotation:

@@ -3272,12 +3272,16 @@ the name.
   of a Secret), checked by the CRD. `contentFrom` is resolved on every
   reconcile, as a reference is, and never written into the stored spec.
   The SHA-256 of what was put is kept in the annotation
-  `s3.aws.hfl.dev/last-content-sha256` (section 6.47's approach): a
-  ConfigMap or Secret whose value changed, with the `Object` unchanged,
-  differs from it and the object is put again on the next resync.
-- **Drift:** `HeadObject`'s ETag against `status.eTag` (the ETag of the
-  last put): an object put outside Kubernetes is put back. The content
-  itself is never read. The headers the spec gives (`contentType`,
+  `s3.aws.hfl.dev/last-content-sha256`. A ConfigMap or Secret whose
+  value changed is compared with S3 on the next reconcile.
+- **Drift:** `HeadObject` reads the headers, ETag and version. When the
+  ETag matches the last-put receipt, the controller compares the stored
+  SHA-256 with the desired content. Otherwise, when the length matches,
+  an ETag-conditional `GetObject`
+  compares the content by SHA-256, reading at most the desired length
+  plus one byte. A matching object can be adopted without creating a
+  new S3 version. A read to prepare deletion uses `HeadObject` alone.
+  The headers the spec gives (`contentType`,
   `cacheControl`, `contentDisposition`, `contentEncoding`,
   `contentLanguage`, `serverSideEncryption`, a KMS key given as an ARN,
   `storageClass`) and the user `metadata` are compared with
@@ -3382,6 +3386,29 @@ So "the same AWS identity" means three things:
 - the same base IAM role;
 - the same CARM ConfigMaps, which means the same namespace;
 - the same flags and feature gates.
+
+Beside-ACK resource calls require a target role. The base role is used to
+assume it. A missing tenant role holds reconciliation with
+`TenantRoleRequired`; retain and abandon can still release the object.
+An installation dedicated to one tenant can explicitly select the base
+identity by annotating the source ACK Deployment
+`aws.hfl.dev/allow-base-identity: "true"`. This switch works with both
+`own` and `ack` service accounts. Annotation-driven extensions cannot
+resolve per-object roles. In beside-ACK mode they hold AWS calls unless
+the source permits its base identity. In an `ACKContext` they use the
+environment role.
+
+```mermaid
+flowchart LR
+    Deployment["Source ACK deployment"] --> Manager["Beside-ACK manager"]
+    Resource["Kubernetes AWS resource"] --> Manager
+    Manager --> Selection{"CARM or IAMRoleSelector selects a tenant role"}
+    Manager -->|Annotation-driven extension| Base
+    Selection -->|Yes| Tenant["Assume tenant role and call AWS"]
+    Selection -->|No| Base{"Source explicitly allows base identity"}
+    Base -->|Yes| AWS["Call AWS as the base role"]
+    Base -->|No| Held["TenantRoleRequired"]
+```
 
 ### 7.2 What ours does
 
@@ -4046,20 +4073,27 @@ and Azure repositories get the same dashboard with the same CSV schema.
 
 ## 8. What is left
 
-Moving a resource between clusters (HFL-1035; `docs/reconcile-policy.md`):
-the fence (`krm.hfl.dev/reconcile-policy: pause`), the observe-only
-drift report (`observe`) and the shared release
-(`krm.hfl.dev/deletion-policy: abandon`, HFL-1101) are built for every
-kind served here, and the six hand-written singleton kinds (the four ec2
-`Default*` kinds, `AccountAlias`, `AccountPasswordPolicy`) read their
-singleton on a new object under `adopt` and `observe` (HFL-1103,
-`docs/slot-moves.md`). Left:
-annotation changes reconcile only at the next resync unless the managers
-run with ACK's `IgnoreFieldDrift` gate; first-reconcile
-writes (s3 `Object`, Cloud Control write-only digests, default tags naming
-a controller version); ARNs on `RolePolicyAttachment` and
-`TrafficSourceAttachment`; and ACK's own controllers, run as ACK's
-images, which do not read the annotations.
+Moving a resource between clusters (HFL-1035, [slot moves](slot-moves.md)).
+The six hand-written singletons read on a new object under `adopt` and
+`observe` (HFL-1103, PR #177). SSH public keys can adopt by their key
+material and IAM user without an adoption ID. An existing S3 object with
+matching bytes keeps its version. Cloud Control baselines declared
+write-only values when adopting. A controller-version default is stamped
+at creation and the observed tag is carried forward on later reads.
+The two attachment kinds report ARN-shaped identities for their
+attachment keys. Beside-ACK resource calls require a tenant role by default
+(section 7.2).
+
+Read-only upstream recheck for HFL-1035 (2026-12-13). Reviewed the latest
+releases, default branches and open pull requests for EC2, IAM, Auto
+Scaling, S3 and the runtime. IAM PR #184 remains open. No upstream change
+replaces these extension kinds. Runtime PR #297 also identifies fallback
+after a selector is removed. This repository enforces a tenant-role
+requirement for beside-ACK managers using its pinned runtime.
+
+Annotation changes still reconcile at the next resync unless managers
+run with ACK's `IgnoreFieldDrift` gate. ACK's own controller images follow
+their upstream reconciliation policy.
 
 Before it can run on a real cluster:
 

@@ -11,6 +11,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"io"
 	"net/url"
 	"sort"
 	"strings"
@@ -27,12 +28,13 @@ import (
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/s3/apis/v1alpha1"
 )
 
-// AnnotationLastContentSHA256 is the SHA-256 (hex) of the content last
-// put, kept on the object as ElastiCache's ReplicationGroup keeps its auth
-// token's (docs/plan.md section 6.47): a ConfigMap's or Secret's value
-// that changed, with contentFrom unchanged, differs from it, and the
-// object is put again.
+// AnnotationLastContentSHA256 records the SHA-256 of the last put. A
+// matching ETag lets the controller compare against the recorded digest.
 const AnnotationLastContentSHA256 = "s3.aws.hfl.dev/last-content-sha256"
+
+// Keep the ETag with the digest in metadata, since ACK writes status in
+// a separate patch. Newly written receipts cannot mix two puts.
+const annotationLastContentETag = "s3.aws.hfl.dev/last-content-etag"
 
 func isAPIError(err error, codes ...string) bool {
 	var apiErr smithy.APIError
@@ -88,11 +90,28 @@ func optional(want *string, have *string) *string {
 	return aws.String(aws.ToString(have))
 }
 
-// sdkFind reads the object with HeadObject and its tags with
-// GetObjectTagging. The content is not read back: while the ETag is the
-// one last put and the desired content's SHA-256 is the one last put, the
-// content is desired's; otherwise it is cleared, which is a delta, and the
-// object is put again.
+// contentMatches verifies the bytes when there is no matching local
+// receipt. If the object changed since HeadObject, S3 rejects the read
+// and reconciliation retries before deciding whether to write.
+func (rm *resourceManager) contentMatches(ctx context.Context, ko *svcapitypes.Object, head *svcsdk.HeadObjectOutput, size int64, digest string) (bool, error) {
+	if head.ContentLength != nil && *head.ContentLength != size {
+		return false, nil
+	}
+	out, err := rm.sdkapi.GetObject(ctx, &svcsdk.GetObjectInput{
+		Bucket: ko.Spec.BucketName, Key: ko.Spec.Key, IfMatch: head.ETag,
+	})
+	rm.metrics.RecordAPICall("READ_ONE", "GetObject", err)
+	if err != nil {
+		return false, fmt.Errorf("verify S3 object content: %w", err)
+	}
+	defer out.Body.Close()
+	h := sha256.New()
+	n, err := io.Copy(h, io.LimitReader(out.Body, size+1))
+	return n == size && hex.EncodeToString(h.Sum(nil)) == digest, err
+}
+
+// sdkFind compares the object's headers, tags and content before deciding
+// whether another PutObject is needed, even when a new CR has no status.
 func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkFind")
@@ -112,15 +131,38 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 	ko := r.ko.DeepCopy()
 	rm.setStatusDefaults(ko)
 	rm.setARN(ko)
+	if r.IsBeingDeleted() {
+		// DeleteObject needs the bucket and key. The HEAD confirmed they
+		// exist, even if this role cannot download the body's bytes.
+		return &resource{ko}, nil
+	}
 
 	want, err := body(r.ko)
 	if err != nil {
 		return nil, err
 	}
-	sameETag := r.ko.Status.ETag != nil && aws.ToString(head.ETag) == *r.ko.Status.ETag
-	sameContent := r.ko.GetAnnotations()[AnnotationLastContentSHA256] == sha(want)
-	if !sameETag || !sameContent {
+	digest := sha(want)
+	annotations := r.ko.GetAnnotations()
+	lastDigest := annotations[AnnotationLastContentSHA256]
+	lastETag := annotations[annotationLastContentETag]
+	if lastETag == "" {
+		// Older controllers kept the ETag only in status.
+		lastETag = aws.ToString(r.ko.Status.ETag)
+	}
+	haveReceipt := lastETag != "" && aws.ToString(head.ETag) == lastETag && lastDigest != ""
+	matches := lastDigest == digest
+	if !haveReceipt {
+		matches, err = rm.contentMatches(ctx, r.ko, head, int64(len(want)), digest)
+		if err != nil {
+			return nil, err
+		}
+	}
+	if !matches {
 		ko.Spec.Content, ko.Spec.ContentBase64 = nil, nil
+	} else if lastDigest == "" || lastDigest == digest {
+		// Only pair a new ETag with the stored digest when they describe
+		// the same content. An adopter without a receipt still gets status.
+		ko.Status.ETag, ko.Status.VersionID = head.ETag, head.VersionId
 	}
 
 	s := r.ko.Spec
@@ -231,6 +273,7 @@ func (rm *resourceManager) put(ctx context.Context, desired *resource, op string
 		ann[k] = v
 	}
 	ann[AnnotationLastContentSHA256] = sha(b)
+	ann[annotationLastContentETag] = aws.ToString(out.ETag)
 	ko.SetAnnotations(ann)
 	return &resource{ko}, nil
 }

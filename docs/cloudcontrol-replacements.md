@@ -141,9 +141,8 @@ For each object:
 5. Wait for `ACK.ResourceSynced=True`. `spec` now holds what AWS holds,
    without the `services.k8s.aws/*` tags.
 
-The one change AWS sees is that ACK's two tags
-(`services.k8s.aws/controller-version` and `services.k8s.aws/namespace`) are
-rewritten with this manager's values.
+The namespace default tag can change if the destination namespace
+differs. The resource keeps its existing controller-version tag.
 
 **After adoption the object owns the resource:** deleting it deletes the
 resource unless it is annotated `deletion-policy: retain` or the context's

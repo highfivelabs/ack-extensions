@@ -5,11 +5,20 @@ package ssh_public_key
 
 import (
 	"context"
+	"crypto/rsa"
+	"crypto/x509"
+	"encoding/base64"
+	"encoding/binary"
+	"encoding/pem"
 	"errors"
 	"fmt"
+	"math/big"
+	"strings"
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
+	ackfeaturegate "github.com/aws-controllers-k8s/runtime/pkg/featuregate"
+	ackrt "github.com/aws-controllers-k8s/runtime/pkg/runtime"
 	ackrtlog "github.com/aws-controllers-k8s/runtime/pkg/runtime/log"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	svcsdk "github.com/aws/aws-sdk-go-v2/service/iam"
@@ -18,6 +27,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/iam/apis/v1alpha1"
 )
 
@@ -53,10 +63,6 @@ func wantStatus(ko *svcapitypes.SSHPublicKey) string {
 	return statusActive
 }
 
-func (rm *resourceManager) requiredFieldsMissingFromReadOneInput(r *resource) bool {
-	return aws.ToString(r.ko.Spec.UserName) == "" || keyID(r.ko) == ""
-}
-
 func setObserved(ko *svcapitypes.SSHPublicKey, k *svcsdktypes.SSHPublicKey) {
 	ko.Status.SSHPublicKeyID = k.SSHPublicKeyId
 	ko.Status.Fingerprint = k.Fingerprint
@@ -67,40 +73,139 @@ func setObserved(ko *svcapitypes.SSHPublicKey, k *svcsdktypes.SSHPublicKey) {
 	}
 }
 
-// sdkFind reads the key by the ID the upload returned. A key not uploaded
-// yet, or deleted, or whose user is gone, is not found. The body is not
-// compared: it is immutable, and IAM may return it in another form; the
-// status is, so a key deactivated outside Kubernetes is set back.
-func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
-	rlog := ackrtlog.FromContext(ctx)
-	exit := rlog.Trace("rm.sdkFind")
-	defer func() { exit(err) }()
-	if rm.requiredFieldsMissingFromReadOneInput(r) {
-		return nil, ackerr.NotFound
-	}
+func (rm *resourceManager) getKey(ctx context.Context, user, id *string) (*svcsdktypes.SSHPublicKey, error) {
 	resp, err := rm.sdkapi.GetSSHPublicKey(ctx, &svcsdk.GetSSHPublicKeyInput{
-		UserName:       r.ko.Spec.UserName,
-		SSHPublicKeyId: r.ko.Status.SSHPublicKeyID,
-		Encoding:       svcsdktypes.EncodingTypeSsh,
+		UserName: user, SSHPublicKeyId: id, Encoding: svcsdktypes.EncodingTypeSsh,
 	})
 	rm.metrics.RecordAPICall("READ_ONE", "GetSSHPublicKey", err)
+	if isAPIError(err, noSuchEntity) {
+		return nil, ackerr.NotFound
+	}
 	if err != nil {
-		if isAPIError(err, noSuchEntity) {
-			return nil, ackerr.NotFound
-		}
 		return nil, err
 	}
 	if resp.SSHPublicKey == nil {
 		return nil, ackerr.NotFound
 	}
+	return resp.SSHPublicKey, nil
+}
+
+// keyMaterial normalizes the OpenSSH and PEM formats IAM accepts to the
+// OpenSSH key without its optional comment.
+func keyMaterial(body string) string {
+	if block, _ := pem.Decode([]byte(body)); block != nil {
+		var key *rsa.PublicKey
+		switch block.Type {
+		case "RSA PUBLIC KEY":
+			key, _ = x509.ParsePKCS1PublicKey(block.Bytes)
+		case "PUBLIC KEY":
+			publicKey, _ := x509.ParsePKIXPublicKey(block.Bytes)
+			key, _ = publicKey.(*rsa.PublicKey)
+		}
+		if key == nil {
+			return ""
+		}
+		return openSSHMaterial(key)
+	}
+	fields := strings.Fields(body)
+	if len(fields) < 2 || fields[0] != "ssh-rsa" {
+		return ""
+	}
+	return fields[0] + " " + strings.TrimRight(fields[1], "=")
+}
+
+// The SSH RSA blob contains a string and two positive mpints, each
+// prefixed by its length (RFC 4251 section 5 and RFC 4253 section 6.6).
+func openSSHMaterial(key *rsa.PublicKey) string {
+	var blob []byte
+	algorithm := []byte("ssh-rsa")
+	blob = binary.BigEndian.AppendUint32(blob, uint32(len(algorithm)))
+	blob = append(blob, algorithm...)
+	for _, n := range []*big.Int{big.NewInt(int64(key.E)), key.N} {
+		value := n.Bytes()
+		if len(value) > 0 && value[0]&0x80 != 0 {
+			value = append([]byte{0}, value...)
+		}
+		blob = binary.BigEndian.AppendUint32(blob, uint32(len(value)))
+		blob = append(blob, value...)
+	}
+	return "ssh-rsa " + base64.RawStdEncoding.EncodeToString(blob)
+}
+
+func (rm *resourceManager) findKeyByBody(ctx context.Context, r *resource) (*svcsdktypes.SSHPublicKey, error) {
+	want := keyMaterial(aws.ToString(r.ko.Spec.SSHPublicKeyBody))
+	if want == "" {
+		return nil, ackerr.NotFound
+	}
+	user := r.ko.Spec.UserName
+	pages := svcsdk.NewListSSHPublicKeysPaginator(rm.sdkapi, &svcsdk.ListSSHPublicKeysInput{UserName: user})
+	var match *svcsdktypes.SSHPublicKey
+	for pages.HasMorePages() {
+		page, err := pages.NextPage(ctx)
+		rm.metrics.RecordAPICall("READ_MANY", "ListSSHPublicKeys", err)
+		if isAPIError(err, noSuchEntity) {
+			return nil, ackerr.NotFound
+		}
+		if err != nil {
+			return nil, err
+		}
+		for _, entry := range page.SSHPublicKeys {
+			key, err := rm.getKey(ctx, user, entry.SSHPublicKeyId)
+			if errors.Is(err, ackerr.NotFound) {
+				continue
+			}
+			if err != nil {
+				return nil, err
+			}
+			if keyMaterial(aws.ToString(key.SSHPublicKeyBody)) != want {
+				continue
+			}
+			if match != nil && aws.ToString(match.SSHPublicKeyId) != aws.ToString(key.SSHPublicKeyId) {
+				return nil, ackerr.NewTerminalError(fmt.Errorf("multiple IAM SSH public keys match; specify sshPublicKeyID in adoption-fields"))
+			}
+			match = key
+		}
+	}
+	if match == nil {
+		return nil, ackerr.NotFound
+	}
+	return match, nil
+}
+
+// sdkFind uses the saved key ID. Adoption can identify a key by its
+// material. An unfinished ordinary create never claims a matching key.
+func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *resource, err error) {
+	rlog := ackrtlog.FromContext(ctx)
+	exit := rlog.Trace("rm.sdkFind")
+	defer func() { exit(err) }()
+	if aws.ToString(r.ko.Spec.UserName) == "" {
+		return nil, ackerr.NotFound
+	}
+	rd := &resourceDescriptor{}
+	var key *svcsdktypes.SSHPublicKey
+	switch {
+	case keyID(r.ko) != "":
+		key, err = rm.getKey(ctx, r.ko.Spec.UserName, r.ko.Status.SSHPublicKeyID)
+	case r.IsBeingDeleted():
+		return nil, ackerr.NotFound
+	case ackrt.IsAdopted(r),
+		!rd.IsManaged(r) && reconcilepolicy.NeverCreates(rm.cfg.FeatureGates, rd, r),
+		rm.cfg.FeatureGates.IsEnabled(ackfeaturegate.ResourceAdoption) && ackrt.NeedAdoption(r):
+		key, err = rm.findKeyByBody(ctx, r)
+	default:
+		return nil, ackerr.NotFound
+	}
+	if err != nil {
+		return nil, err
+	}
 	ko := r.ko.DeepCopy()
 	rm.setStatusDefaults(ko)
 	if ko.Spec.SSHPublicKeyBody == nil {
-		// Adopted by ID: the body is AWS's.
-		ko.Spec.SSHPublicKeyBody = resp.SSHPublicKey.SSHPublicKeyBody
+		// When the spec omits the body, use the key returned by IAM.
+		ko.Spec.SSHPublicKeyBody = key.SSHPublicKeyBody
 	}
-	ko.Spec.Status = aws.String(string(resp.SSHPublicKey.Status))
-	setObserved(ko, resp.SSHPublicKey)
+	ko.Spec.Status = aws.String(string(key.Status))
+	setObserved(ko, key)
 	rm.setARN(ko)
 	return &resource{ko}, nil
 }
@@ -144,7 +249,7 @@ func (rm *resourceManager) sdkCreate(ctx context.Context, desired *resource) (cr
 	rm.setARN(ko)
 	if wantStatus(ko) != string(resp.SSHPublicKey.Status) {
 		if err := rm.setKeyStatus(ctx, ko, "CREATE"); err != nil {
-			return &resource{ko}, err
+			return &resource{ko}, ackerr.WrapPostCreateError(err)
 		}
 	}
 	return &resource{ko}, nil
@@ -174,7 +279,7 @@ func (rm *resourceManager) sdkDelete(ctx context.Context, r *resource) (deleted 
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.sdkDelete")
 	defer func() { exit(err) }()
-	if rm.requiredFieldsMissingFromReadOneInput(r) {
+	if aws.ToString(r.ko.Spec.UserName) == "" || keyID(r.ko) == "" {
 		return nil, nil
 	}
 	_, err = rm.sdkapi.DeleteSSHPublicKey(ctx, &svcsdk.DeleteSSHPublicKeyInput{

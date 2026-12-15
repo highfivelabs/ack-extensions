@@ -17,6 +17,7 @@ package extend
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 	"sync"
@@ -97,10 +98,26 @@ func (e Env) Resync() time.Duration {
 	return 10 * time.Hour
 }
 
-// AWSConfig is an AWS configuration for one Region, as the manager's own
-// identity, made by ACK's runtime as for any of its kinds (the endpoint,
-// credentials and HTTP settings ACK's flags give).
+var errTenantRoleRequired = errors.New("annotation-driven extensions require an environment role or explicit base identity")
+
+// HandleConfigError reports a held identity on the object and retries when
+// the manager may have an eligible identity. Other errors follow the
+// controller-runtime backoff.
+func HandleConfigError(err error, warn func(reason, message string)) (ctrl.Result, error) {
+	if !errors.Is(err, errTenantRoleRequired) {
+		return ctrl.Result{}, err
+	}
+	warn(reconcilepolicy.ReasonTenantRole, err.Error())
+	return ctrl.Result{RequeueAfter: reconcilepolicy.HeldRetry}, nil
+}
+
+// AWSConfig builds a client config with the manager's own identity.
+// Annotation-driven extensions lack per-object tenant-role selection.
+// A beside-ACK manager that requires a tenant role holds these calls.
 func (e Env) AWSConfig(ctx context.Context, region string, gvk schema.GroupVersionKind) (aws.Config, error) {
+	if reconcilepolicy.RequiresTenantRole() {
+		return aws.Config{}, errTenantRoleRequired
+	}
 	var endpoint *string
 	if e.Config.EndpointURL != "" {
 		endpoint = aws.String(e.Config.EndpointURL)
