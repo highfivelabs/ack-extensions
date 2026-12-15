@@ -185,7 +185,7 @@ tasks:
       - task: upstream-check
       - task: upstream:yaml-check
       - task: go:fmt-check
-        vars: {DIRS: services apis pkg cmd tests cloudcontrol hack/cloudcontrol-gen hack/noaws hack/ack-iam hack/emulator-expect}
+        vars: {DIRS: services apis pkg cmd tests cloudcontrol hack/cloudcontrol-gen hack/noaws hack/ack-iam hack/emulator-expect hack/emuproxy}
       - task: noaws
       - task: generate
       - task: go:committed
@@ -314,6 +314,40 @@ tasks:
         vars:
           ENVTEST_K8S_VERSION: '{{.ENVTEST_K8S_VERSION}}'
           CMD: hack/ci/emulator-ack.sh
+
+  # The fake cloud on kind (docs/aws-emulator.md, "On kind and in Docker"):
+  # AWS Emulator first, moto for the services tests/immutable/fake-aws.map
+  # names. Needs docker, kind, kubectl, helm and crane; works on macOS. Never
+  # run by check.
+  "fake-aws:up":
+    desc: 'AWS Emulator in a container on the docker network "kind" (its pinned release; the image is built once and kept): task fake-aws:up [NAME=ack-fake-aws-emulator] [PORT=15002]. Prints "<container ip> <host port>".'
+    cmds:
+      - hack/aws-emulator/run.sh up "{{.NAME | default "ack-fake-aws-emulator"}}" "{{.PORT | default "15002"}}"
+
+  "fake-aws:down":
+    desc: 'Remove the AWS Emulator container: task fake-aws:down [NAME=ack-fake-aws-emulator].'
+    cmds:
+      - hack/aws-emulator/run.sh down "{{.NAME | default "ack-fake-aws-emulator"}}"
+
+  "immutable:run":
+    desc: 'What ACK''s own controllers do when an immutable field changes, on kind against the fake AWS: task immutable:run [FAKE_AWS=auto|aws-emulator|moto] [ONLY=S3] (tests/immutable/run.sh).'
+    cmds:
+      - FAKE_AWS="{{.FAKE_AWS | default "auto"}}" tests/immutable/run.sh
+
+  "immutable:matrix":
+    desc: 'The mutation matrix on kind against the fake AWS: task immutable:matrix [FAKE_AWS=auto|aws-emulator|moto] [ONLY=text] [OUT=file] (docs/mutation-matrix.md).'
+    cmds:
+      - FAKE_AWS="{{.FAKE_AWS | default "auto"}}" tests/immutable/matrix.sh
+
+  "fake-aws:agreement":
+    desc: 'The mutation matrix on moto and on AWS Emulator, then the per-case agreement table (docs/fake-cloud-agreement.md): task fake-aws:agreement [ONLY=text] [DIR=offload-artifacts/agreement].'
+    vars:
+      DIR: '{{.DIR | default (print .ROOT_DIR "/offload-artifacts/agreement")}}'
+    cmds:
+      - mkdir -p "{{.DIR}}"
+      - FAKE_AWS=moto CLUSTER=ack-matrix-moto OUT="{{.DIR}}/matrix-moto.md" tests/immutable/matrix.sh
+      - FAKE_AWS=aws-emulator CLUSTER=ack-matrix-emulator OUT="{{.DIR}}/matrix-aws-emulator.md" tests/immutable/matrix.sh
+      - .cache/moto-venv/bin/python -I tests/immutable/agree.py "{{.DIR}}/matrix-moto.md" "{{.DIR}}/matrix-aws-emulator.md" | tee "{{.DIR}}/agreement.md"
 
   # Live tests against the real sandbox account (docs/live-runs.md). Never
   # run by check or any task it runs (hack/noaws checks that); refuse to

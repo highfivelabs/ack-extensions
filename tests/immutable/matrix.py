@@ -29,7 +29,12 @@ DOMAIN = os.environ.get("MATRIX_DOMAIN", "matrix.test")
 BUCKET = PREFIX + os.environ.get("MATRIX_RUN", "") + "-" if LIVE else "matrix-"
 BOUNDARY = os.environ.get("MATRIX_BOUNDARY", "")
 # What answers, as distinct from LIVE's names: a dry run has both.
-MOTO = os.environ.get("MATRIX_TARGET", "moto") == "moto"
+# The target is moto, aws-emulator or aws (hack/live/matrix.sh).
+TARGET = os.environ.get("MATRIX_TARGET", "moto")
+MOTO_SERVICES = os.environ.get("MATRIX_MOTO_SERVICES", "").split()
+MOTO = TARGET == "moto"
+RDS_ON_MOTO = MOTO or "rds" in MOTO_SERVICES
+FAKE = TARGET != "aws"
 WAIT = int(os.environ.get("MATRIX_WAIT", "420"))
 # All the waits together stop here, so a stuck object still leaves time to
 # write the table inside the job's limit.
@@ -73,8 +78,14 @@ def kubectl(*args, stdin=None):
     return p.returncode, (p.stdout + p.stderr).strip()
 
 
+# Each service at the fake that answers it (cluster.sh's FAKE_PY_ENDPOINTS: a
+# JSON map of service to URL); a service not in it, at AWS_ENDPOINT_URL.
+ENDPOINTS = json.loads(os.environ.get("FAKE_PY_ENDPOINTS") or "{}")
+
+
 def client(service):
-    return boto3.client(service)
+    url = ENDPOINTS.get("iam" if service == "sts" else service)
+    return boto3.client(service, endpoint_url=url) if url else boto3.client(service)
 
 
 GROUP = {"ec2": "ec2", "iam": "iam", "kms": "kms", "rds": "rds", "s3": "s3",
@@ -102,7 +113,10 @@ def apply(o):
 
 def get(o):
     code, out = kubectl("get", res(o), o["name"], "-o", "json")
-    return json.loads(out) if code == 0 else {}
+    if code:
+        return {}
+    # kubectl's warnings share the stream with the JSON: take the object.
+    return json.loads(out[out.index("{"):out.rindex("}") + 1])
 
 
 def conditions(o):
@@ -304,15 +318,18 @@ case("cidrBlock", "create-only", o, {"cidrBlock": "10.60.12.0/24"}, "10.60.12.0/
 o = obj("ec2", "Subnet", "sn-az", {"cidrBlock": "10.60.13.0/24", "availabilityZone": AZ_A, "vpcID": VPC})
 case("availabilityZone", "create-only", o, {"availabilityZone": AZ_B}, AZ_B,
      lambda o=o: subnet(o)["AvailabilityZone"])
+# A group's name may not start with "sg-" (AWS and AWS Emulator refuse it; moto
+# does not), so the cloud names carry another start.
 rule = lambda port: [{"ipProtocol": "tcp", "fromPort": port, "toPort": port, "ipRanges": [{"cidrIP": "10.0.0.0/8"}]}]
-o = obj("ec2", "SecurityGroup", "sg-rules", {"name": "sg-rules", "description": "d", "vpcID": VPC, "ingressRules": rule(443)})
+o = obj("ec2", "SecurityGroup", "sg-rules", {"name": n("matrix-sg-rules"), "description": "d", "vpcID": VPC, "ingressRules": rule(443)})
 case("ingressRules", "in-place", o, {"ingressRules": rule(8443)}, [8443],
      lambda o=o: [p["FromPort"] for p in sg(o)["IpPermissions"]])
-o = obj("ec2", "SecurityGroup", "sg-vpc", {"name": "sg-vpc", "description": "d", "vpcID": VPC})
+o = obj("ec2", "SecurityGroup", "sg-vpc", {"name": n("matrix-sg-vpc"), "description": "d", "vpcID": VPC})
 case("vpcID", "create-only", o, {"vpcID": VPC2}, VPC2, lambda o=o: sg(o)["VpcId"])
-o = obj("ec2", "SecurityGroup", "sg-name", {"name": "sg-name-old", "description": "d", "vpcID": VPC})
+o = obj("ec2", "SecurityGroup", "sg-name", {"name": n("matrix-sg-name-old"), "description": "d", "vpcID": VPC})
 sgn = lambda n: bool(client("ec2").describe_security_groups(Filters=[{"Name": "group-name", "Values": [n]}])["SecurityGroups"])
-case("name", "name", o, {"name": "sg-name-new"}, RENAMED, lambda: names(sgn("sg-name-new"), sgn("sg-name-old")))
+case("name", "name", o, {"name": n("matrix-sg-name-new")}, RENAMED,
+     lambda: names(sgn(n("matrix-sg-name-new")), sgn(n("matrix-sg-name-old"))))
 route = [{"destinationCIDRBlock": "0.0.0.0/0", "gatewayID": IGW}]
 o = obj("ec2", "RouteTable", "rt-routes", {"vpcID": VPC, "routes": []})
 case("routes", "in-place", o, {"routes": route}, True,
@@ -482,13 +499,13 @@ for c in CASES:
 
 def outcome(c):
     # moto's ModifyDBSubnetGroup removes the group (moto/rds/models.py).
-    if MOTO and c["o"]["name"] == "dbsg-desc" and c["admission"] == "accepted":
+    if RDS_ON_MOTO and c["o"]["name"] == "dbsg-desc" and c["admission"] == "accepted":
         return "untrusted: moto loses the subnet group on modify"
     if c["admission"] != "accepted":
         return "refused at admission"
     if str(c["before"]).startswith("error"):
-        return "not tested on moto" if MOTO else "could not read the cloud"
-    never = "" if c["synced"] else " (object never Ready" + (" on moto" if MOTO else "") + ")"
+        return f"not tested on {TARGET}" if FAKE else "could not read the cloud"
+    never = "" if c["synced"] else " (object never Ready" + (f" on {TARGET}" if FAKE else "") + ")"
     if c["after"] == c["want"]:
         return "applied" + (never or ("" if c["ready"] else ", not Ready"))
     if c["cls"] == "name" and c["after"] == {"new": True, "old": True}:

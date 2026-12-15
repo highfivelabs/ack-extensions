@@ -31,7 +31,16 @@ itself lives in its own repository and is never changed from here.
   code where it works. Our latest build is ACK `main` + our fixes + our
   extensions; when ACK ships a kind or field we carry, ours retires (§3).
 - **What is left and known gaps:** `docs/plan.md` §8 "What is left".
-- **The fake cloud:** docs/plan.md §4 (moto in server mode).
+- **The fake cloud:** AWS Emulator first, moto for what it lacks, per
+  service (docs/plan.md §4, `docs/aws-emulator.md`, `docs/testing.md`; the
+  per-case agreement is `docs/fake-cloud-agreement.md`). On kind (the
+  mutation matrix, the live matrix's dry run) AWS Emulator runs in a
+  container built from its pinned release (`hack/aws-emulator/run.sh`,
+  `task fake-aws:up`), and `tests/immutable/fake-aws.map` names the
+  services that go to moto. `task check` and the e2e tests of Cloud Control
+  kinds stay on moto and the schema fake. AWS Emulator is not for security
+  testing (it evaluates no IAM or resource policies, has one account and one
+  Region, and keeps state in memory); live runs stay the authority.
 - **Identity:** the managers run as their own narrow service account by
   default; sharing the upstream operator's is an opt-in (see `docs/plan.md`).
   The Cloud Control manager runs once per environment (a namespace with a

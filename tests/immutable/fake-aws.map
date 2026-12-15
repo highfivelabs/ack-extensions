@@ -1,0 +1,7 @@
+# Which fake AWS answers each service in the kind-based runs (tests/immutable
+# run.sh and matrix.sh with FAKE_AWS=auto, the default): AWS Emulator first,
+# moto for a service the emulator cannot show (docs/aws-emulator.md, "On kind
+# and in Docker"; the agreement table docs/fake-cloud-agreement.md says why).
+# A service not listed here is answered by AWS Emulator.
+#
+# <service> <aws-emulator|moto>
