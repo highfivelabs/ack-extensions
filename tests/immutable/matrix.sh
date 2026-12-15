@@ -39,7 +39,12 @@ fi
 # it is moto for (matrix.py's moto-only notes).
 export MATRIX_TARGET="${MATRIX_TARGET:-${FAKE_AWS_CHOICE}}"
 MATRIX_MOTO_SERVICES=""
-for svc in ${SERVICES}; do [[ "$(backend_of "${svc}")" != moto ]] || MATRIX_MOTO_SERVICES+="${svc} "; done
+# A dry run's one fake is the forwarder (EXTERNAL_AWS): moto only when that is.
+if [[ -z "${EXTERNAL_AWS}" ]]; then
+  for svc in ${SERVICES}; do [[ "$(backend_of "${svc}")" != moto ]] || MATRIX_MOTO_SERVICES+="${svc} "; done
+elif [[ "${MATRIX_TARGET}" == moto ]]; then
+  MATRIX_MOTO_SERVICES="${SERVICES}"
+fi
 export MATRIX_MOTO_SERVICES
 FAKE_PY_ENV=()
 for v in $(compgen -e MATRIX_ || true); do FAKE_PY_ENV+=("${v}=${!v}"); done
