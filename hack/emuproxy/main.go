@@ -78,7 +78,8 @@ func main() {
 	}
 	p := &proxy{up: up, akid: akid, secret: secret, client: newClient(up.Host, pool)}
 	log.Printf("emuproxy: %s -> %s", *listen, up)
-	log.Fatal(http.ListenAndServe(*listen, p))
+	srv := &http.Server{Addr: *listen, Handler: p, ReadHeaderTimeout: 30 * time.Second}
+	log.Fatal(srv.ListenAndServe())
 }
 
 func newClient(addr string, pool *x509.CertPool) *http.Client {
@@ -149,7 +150,9 @@ func (p *proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			path += "/"
 		}
 	}
-	out, err := http.NewRequestWithContext(r.Context(), r.Method, p.up.Scheme+"://"+p.up.Host+path+query(r.URL.RawQuery), bytes.NewReader(body))
+	// The host is the emulator's own loopback address, checked at start; a
+	// caller chooses only the path and query.
+	out, err := http.NewRequestWithContext(r.Context(), r.Method, p.up.Scheme+"://"+p.up.Host+path+query(r.URL.RawQuery), bytes.NewReader(body)) //nolint:gosec // G704: the host is the emulator's loopback address; a caller chooses the path only
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
@@ -165,9 +168,9 @@ func (p *proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if service != "" {
 		sign(out, body, p.akid, p.secret, region, service, time.Now().UTC())
 	}
-	resp, err := p.client.Do(out)
+	resp, err := p.client.Do(out) //nolint:gosec // G704: the request goes to the loopback emulator only (newClient dials nothing else)
 	if err != nil {
-		log.Printf("emuproxy: %s %s: %v", r.Method, path, err)
+		log.Printf("emuproxy: %q %q: %v", r.Method, path, err) //nolint:gosec // G706: quoted with %q; a test proxy on loopback
 		http.Error(w, err.Error(), http.StatusBadGateway)
 		return
 	}
@@ -177,7 +180,7 @@ func (p *proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	w.WriteHeader(resp.StatusCode)
 	_, _ = io.Copy(w, resp.Body)
-	log.Printf("emuproxy: %s %s %s %s -> %d", service, region, r.Method, path, resp.StatusCode)
+	log.Printf("emuproxy: %q %q %q %q -> %d", service, region, r.Method, path, resp.StatusCode) //nolint:gosec // G706: quoted with %q; a test proxy on loopback
 }
 
 func query(raw string) string {
