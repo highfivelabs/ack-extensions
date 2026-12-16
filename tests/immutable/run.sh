@@ -4,13 +4,15 @@
 #
 # What ACK's own controllers (rds, ec2, s3, at the pins in go.mod and
 # upstream.yaml) do when a spec field AWS treats as immutable changes, on
-# kind against the fake AWS (moto). Nothing of ours is installed and nothing
+# kind against the fake AWS (AWS Emulator first, moto where
+# tests/immutable/fake-aws.map says; FAKE_AWS=moto or aws-emulator picks one
+# for every service). Nothing of ours is installed and nothing
 # reaches real AWS.
 #
 # For each case: create, change the field, record the admission answer,
-# conditions, events, controller log lines and moto's state; revert, and
+# conditions, events, controller log lines and the fake's state; revert, and
 # record again. docs/immutable-fields.md says what the results mean and what
-# moto cannot show.
+# the fakes cannot show.
 #
 #   tests/immutable/run.sh          create the cluster, run, delete it
 #   KEEP=1 tests/immutable/run.sh   leave the cluster up
@@ -25,24 +27,27 @@ SERVICES="rds ec2 s3"
 # shellcheck source=tests/immutable/cluster.sh
 source "${ROOT}/tests/immutable/cluster.sh"
 
-# cloud <what> <name>: moto's view of the resource.
+# cloud <what> <name>: the fake's view of the resource.
 cloud() {
   fake_py - "$@" <<'EOF'
-import sys, boto3, json
+import os, sys, boto3, json
 what, key = sys.argv[1], sys.argv[2]
+EP = json.loads(os.environ.get("FAKE_PY_ENDPOINTS") or "{}")
+def C(svc):  # each service at the fake that answers it (cluster.sh)
+    return boto3.client(svc, endpoint_url=EP[svc]) if svc in EP else boto3.client(svc)
 def p(d): print("cloud:", json.dumps(d, default=str, sort_keys=True))
 if what == "db":
-    d = boto3.client("rds").describe_db_instances(DBInstanceIdentifier=key)["DBInstances"][0]
+    d = C("rds").describe_db_instances(DBInstanceIdentifier=key)["DBInstances"][0]
     p({k: d.get(k) for k in ("Engine", "AvailabilityZone", "StorageEncrypted", "MasterUsername", "InstanceCreateTime", "PendingModifiedValues")})
 elif what == "bucket":
-    s3 = boto3.client("s3")
+    s3 = C("s3")
     p({b["Name"]: s3.get_bucket_location(Bucket=b["Name"]).get("LocationConstraint") for b in s3.list_buckets()["Buckets"]})
 elif what == "subnet":
-    p([{k: s.get(k) for k in ("SubnetId", "CidrBlock", "AvailabilityZone", "VpcId")} for s in boto3.client("ec2").describe_subnets(Filters=[{"Name": "tag:case", "Values": [key]}])["Subnets"]])
+    p([{k: s.get(k) for k in ("SubnetId", "CidrBlock", "AvailabilityZone", "VpcId")} for s in C("ec2").describe_subnets(Filters=[{"Name": "tag:case", "Values": [key]}])["Subnets"]])
 elif what == "vpc":
-    p([{"VpcId": v["VpcId"], "CidrBlock": v["CidrBlock"], "assoc": [(a["CidrBlock"], a["CidrBlockState"]["State"]) for a in v.get("CidrBlockAssociationSet", [])]} for v in boto3.client("ec2").describe_vpcs(Filters=[{"Name": "tag:case", "Values": [key]}])["Vpcs"]])
+    p([{"VpcId": v["VpcId"], "CidrBlock": v["CidrBlock"], "assoc": [(a["CidrBlock"], a["CidrBlockState"]["State"]) for a in v.get("CidrBlockAssociationSet", [])]} for v in C("ec2").describe_vpcs(Filters=[{"Name": "tag:case", "Values": [key]}])["Vpcs"]])
 elif what == "sg":
-    p([{k: g.get(k) for k in ("GroupId", "GroupName", "Description")} for g in boto3.client("ec2").describe_security_groups(Filters=[{"Name": "group-name", "Values": [key]}])["SecurityGroups"]])
+    p([{k: g.get(k) for k in ("GroupId", "GroupName", "Description")} for g in C("ec2").describe_security_groups(Filters=[{"Name": "group-name", "Values": [key]}])["SecurityGroups"]])
 EOF
 }
 

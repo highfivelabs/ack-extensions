@@ -267,6 +267,21 @@ So:
 
 ## 4. Testing with a fake AWS
 
+**AWS Emulator first, moto the fallback (decided 2026-11-12, wired on kind
+2026-12-15, HFL-1318).** Where AWS Emulator
+([`docs/aws-emulator.md`](aws-emulator.md)) covers a call it is preferred
+over moto: it is generated from the services' API models, so its responses
+and errors follow AWS's. The kind-based runs (the mutation matrix, the
+immutable-field run, the live matrix's dry run) use it for every service
+(`tests/immutable/fake-aws.map` names any that go to moto instead), in a
+container built from its pinned release. `task check`, the Cloud Control
+e2e tests and `task operator-e2e` still run on moto and the schema fake,
+and CI runs the ACK-kind tests on both. Per-case agreement of the two fakes,
+and the kinds neither can show (policy evaluation, a second account or
+Region): [`fake-cloud-agreement.md`](fake-cloud-agreement.md). AWS Emulator
+is not a security test, and live runs stay the authority. Sections 4.1 to
+4.4 are moto's.
+
 ### 4.1 The choice: moto in server mode
 
 | Option | Verdict |

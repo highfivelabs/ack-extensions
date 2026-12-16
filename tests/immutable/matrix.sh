@@ -4,7 +4,8 @@
 #
 # The mutation matrix (BND-502, docs/mutation-matrix.md): for each kind, one
 # in-place change, one create-only change and, where the kind has a name, a
-# name change, on kind against the fake AWS (moto). Each case records
+# name change, on kind against the fake AWS (FAKE_AWS=auto, aws-emulator or moto, as
+# tests/immutable/run.sh). Each case records
 # admission, conditions, the value the cloud holds, and the same after the
 # change is reverted. Nothing reaches real AWS.
 #
@@ -34,6 +35,17 @@ if [[ "${POLICY:-0}" == 1 ]]; then
   kubectl apply --server-side -f config/admission/create-only.yaml >/dev/null
   sleep 15 # the API server takes a moment to enforce a new policy
 fi
+# MATRIX_TARGET names the fake in the table; MATRIX_MOTO_SERVICES, the services
+# it is moto for (matrix.py's moto-only notes).
+export MATRIX_TARGET="${MATRIX_TARGET:-${FAKE_AWS_CHOICE}}"
+MATRIX_MOTO_SERVICES=""
+# A dry run's one fake is the forwarder (EXTERNAL_AWS): moto only when that is.
+if [[ -z "${EXTERNAL_AWS}" ]]; then
+  for svc in ${SERVICES}; do [[ "$(backend_of "${svc}")" != moto ]] || MATRIX_MOTO_SERVICES+="${svc} "; done
+elif [[ "${MATRIX_TARGET}" == moto ]]; then
+  MATRIX_MOTO_SERVICES="${SERVICES}"
+fi
+export MATRIX_MOTO_SERVICES
 FAKE_PY_ENV=()
 for v in $(compgen -e MATRIX_ || true); do FAKE_PY_ENV+=("${v}=${!v}"); done
 POLICY="${POLICY:-0}" fake_py "${ROOT}/tests/immutable/matrix.py" "${KUBECONFIG}" "${OUT:-${work}/matrix.md}" "${ONLY:-}" "${SETTLE:-90}" "${POLICY:-0}"

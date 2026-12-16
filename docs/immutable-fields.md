@@ -5,7 +5,9 @@ immutable changes. Read on 2026-12-12 (BND-500): the source at the pins
 (`upstream.yaml`: code-generator v0.67.0 `5a7bcc2c`, runtime v0.67.0
 `6655c743`) and a run of the released rds-controller v1.14.2, ec2-controller
 v1.23.1 and s3-controller v1.15.0 on kind against moto
-(`tests/immutable/run.sh`).
+(`tests/immutable/run.sh`). Rerun on AWS Emulator 1.0.338 on 2026-12-15
+(HFL-1318): the same 45 checks, none different
+([`fake-cloud-agreement.md`](fake-cloud-agreement.md)).
 
 The wider measurement (14 kinds, the fields CloudFormation marks create-only,
 and the patches that mark them) is in

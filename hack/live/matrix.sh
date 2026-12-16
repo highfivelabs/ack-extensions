@@ -9,8 +9,10 @@
 #   hack/live/matrix.sh run       sweep leftovers, then run the matrix
 #   hack/live/matrix.sh sweep     delete everything under the live marks and
 #                                 fail unless nothing is left
-#   hack/live/matrix.sh dry-run   run and sweep against moto in place of AWS:
-#                                 the same names, forwarder and cleanup
+#   hack/live/matrix.sh dry-run   run and sweep against a fake in place of AWS:
+#                                 the same names, forwarder and cleanup. FAKE_AWS
+#                                 is aws-emulator (the default; AWS Emulator in a
+#                                 container, hack/aws-emulator/run.sh) or moto
 #   hack/live/matrix.sh redact    take the account ID out of the output (run
 #                                 and sweep do it; this is for a killed step)
 #
@@ -37,7 +39,7 @@ export LIVE_REGION=us-east-2
 out="${ROOT}/offload-artifacts/live-matrix"
 mkdir -p "${out}"
 tmp="$(mktemp -d)"
-forward_pid="" moto_pid=""
+forward_pid="" moto_pid="" emu_name=""
 account=""
 
 # The artifact of a public repository: no account ID, no access key ID.
@@ -49,6 +51,7 @@ cleanup() {
   [[ -z "${forward_pid}" ]] || kill "${forward_pid}" 2>/dev/null || true
   [[ -z "${forward_pid}" ]] || wait "${forward_pid}" 2>/dev/null || true
   [[ -z "${moto_pid}" ]] || kill "${moto_pid}" 2>/dev/null || true
+  [[ -z "${emu_name}" ]] || hack/aws-emulator/run.sh down "${emu_name}" || true
   if declare -f live_creds_stop >/dev/null; then live_creds_stop; fi
   [[ "${dry}" == 1 ]] || redact
   rm -rf "${tmp}"
@@ -70,14 +73,26 @@ fi
 fake_flag=() upstream=()
 if [[ "${dry}" == 1 ]]; then
   [[ -z "${ACK_EXT_LIVE:-}" ]] || { echo "live: a dry run takes no ACK_EXT_LIVE" >&2; exit 2; }
-  hack/moto.sh
-  env -i PATH="${PATH}" HOME="${tmp}" HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 NO_PROXY=127.0.0.1,localhost \
-    .cache/moto-venv/bin/moto_server -H 127.0.0.1 -p 15002 >"${out}/moto.log" 2>&1 &
-  moto_pid=$!
-  moto=http://127.0.0.1:15002
+  hack/moto.sh # boto3 for the boundary policy, whichever fake answers
+  fake="${FAKE_AWS:-aws-emulator}"
+  case "${fake}" in
+    moto)
+      env -i PATH="${PATH}" HOME="${tmp}" HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 NO_PROXY=127.0.0.1,localhost \
+        .cache/moto-venv/bin/moto_server -H 127.0.0.1 -p 15002 >"${out}/moto.log" 2>&1 &
+      moto_pid=$!
+      fake_account=123456789012
+      ;;
+    aws-emulator)
+      emu_name=ack-live-dry-emulator
+      hack/aws-emulator/run.sh up "${emu_name}" 15002 >"${out}/emulator-up.log"
+      fake_account=000000000000
+      ;;
+    *) echo "live: FAKE_AWS=${fake}: aws-emulator or moto" >&2; exit 2 ;;
+  esac
+  moto=http://127.0.0.1:15002 # the fake, whichever it is
   fake_flag=(--fake "${moto}")
-  upstream=(--upstream "${moto}")
-  boundary=arn:aws:iam::123456789012:policy/hfl-ack-live-boundary
+  upstream=(--upstream "${moto}" --fake-account "${fake_account}")
+  boundary="arn:aws:iam::${fake_account}:policy/hfl-ack-live-boundary"
 else
   [[ "${ACK_EXT_LIVE:-}" == create-real-aws-resources ]] \
     || { echo "live: a live run creates real AWS resources; set ACK_EXT_LIVE=create-real-aws-resources to mean it" >&2; exit 2; }
@@ -129,8 +144,8 @@ done
 
 settle=420 wait=1800 budget=3900 target=aws
 if [[ "${dry}" == 1 ]]; then
-  settle="${SETTLE:-60}" wait=420 target=moto
-  # moto holds no boundary policy until one is made.
+  settle="${SETTLE:-60}" wait=420 target="${fake}"
+  # The fake holds no boundary policy until one is made.
   env -i PATH="${PATH}" HOME="${tmp}" AWS_ACCESS_KEY_ID=testing AWS_SECRET_ACCESS_KEY=testing AWS_DEFAULT_REGION=us-east-2 \
     AWS_CONFIG_FILE=/dev/null AWS_SHARED_CREDENTIALS_FILE=/dev/null AWS_EC2_METADATA_DISABLED=true AWS_ENDPOINT_URL="${moto}" \
     HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 NO_PROXY=127.0.0.1,localhost \
@@ -154,7 +169,7 @@ env -u AWS_ROLE_ARN -u AWS_WEB_IDENTITY_TOKEN_FILE -u ACTIONS_ID_TOKEN_REQUEST_U
 kill "${forward_pid}" && wait "${forward_pid}" || true
 forward_pid=""
 {
-  echo "Run \`${run_id}\`, commit \`$(git rev-parse --short HEAD)\`, $(date -u +%Y-%m-%dT%H:%M:%SZ), $([[ "${dry}" == 1 ]] && echo "dry run against moto" || echo "real AWS, ${LIVE_REGION}"), cases \`${ONLY:-all}\`, exit ${status}."
+  echo "Run \`${run_id}\`, commit \`$(git rev-parse --short HEAD)\`, $(date -u +%Y-%m-%dT%H:%M:%SZ), $([[ "${dry}" == 1 ]] && echo "dry run against ${fake}" || echo "real AWS, ${LIVE_REGION}"), cases \`${ONLY:-all}\`, exit ${status}."
   echo
   cat "${out}/matrix.md" 2>/dev/null || echo "No table: the matrix stopped before writing one (matrix.log)."
 } >"${out}/summary.md"

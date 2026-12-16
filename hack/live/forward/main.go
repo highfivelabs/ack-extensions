@@ -30,20 +30,21 @@ import (
 	"github.com/highfivelabs/ack-extensions/pkg/fakeaws"
 )
 
-// fakeAccount is moto's account.
-const fakeAccount = "123456789012"
+// motoAccount is moto's account; AWS Emulator's is 000000000000.
+const motoAccount = "123456789012"
 
 func main() {
 	listen := flag.String("listen", "127.0.0.1:15000", "comma-separated addresses, loopback or private")
 	upstream := flag.String("upstream", "", "dry run: forward to this fake on loopback, not to AWS")
+	account := flag.String("fake-account", motoAccount, "dry run: the account the fake answers as (moto 123456789012, AWS Emulator 000000000000)")
 	flag.Parse()
-	if err := run(context.Background(), strings.Split(*listen, ","), *upstream); err != nil {
+	if err := run(context.Background(), strings.Split(*listen, ","), *upstream, *account); err != nil {
 		fmt.Fprintln(os.Stderr, "forward:", err)
 		os.Exit(1)
 	}
 }
 
-func run(ctx context.Context, addrs []string, upstream string) error {
+func run(ctx context.Context, addrs []string, upstream, fakeAccount string) error {
 	var f *live.Forwarder
 	if upstream != "" {
 		cfg, err := fakeaws.Config(upstream, live.Region())

@@ -379,6 +379,36 @@ is kept under this heading so the expected-failures list's links hold:
 
 `TestDefaultRouteTable` and `TestDefaultVPC` pass on the emulator.
 
+## On kind and in Docker
+
+Added 2026-12-15 (HFL-1318). AWS Emulator is the first fake of the
+kind-based runs, and moto the fallback per service.
+
+| | |
+| --- | --- |
+| Image | `hack/aws-emulator/Dockerfile`, built by `hack/aws-emulator/run.sh` (`task fake-aws:up`). AWS publishes no image; its own Docker guide builds one from the Linux package, as this does: Ubuntu, then `hack/aws-emulator.sh` at the pinned version (the Debian package, its signature checked against the publisher's key fingerprint), then `emuproxy`. The image is tagged `ack-extensions-aws-emulator:<version>-<arch>` and kept: the first build takes minutes, every later start seconds. A build from source is not used: the Rust workspace compiles 400 service crates, and the package is the same release |
+| Pin | `hack/aws-emulator.sh`'s version (1.0.338), shared with CI's Go-test run. `AWS_EMULATOR_VERSION=<release> task fake-aws:up` runs another release |
+| Where it runs | the container's own loopback holds the emulator (telemetry off, the dead proxy, no route out that it uses); `emuproxy` (`hack/emuproxy`, copied from krm-packages' `tools/emuproxy`) serves plain HTTP on 4567 and signs each request again with the emulator's keys. The container sits on the docker network `kind`; kind's pods reach it by a Service and EndpointSlice (`emulator.fake-aws.svc:4567`), the host by `127.0.0.1:15002` |
+| Per service | `tests/immutable/fake-aws.map` names the services that go to moto; every other service goes to the emulator. Each ACK controller is given its service's endpoint, and `matrix.py` and `run.sh` read each service's state from the fake that answers it. `FAKE_AWS=moto` or `FAKE_AWS=aws-emulator` forces one fake for every service |
+| Runs | `task immutable:matrix`, `task immutable:run` (`FAKE_AWS=auto` by default), `task fake-aws:agreement` (both fakes and the table, [`fake-cloud-agreement.md`](fake-cloud-agreement.md)); `hack/live/matrix.sh dry-run` and `live-aws.yml`'s dry run use it (`FAKE_AWS=aws-emulator`, moto the other leg) |
+| Not moved | `task check`, the Cloud Control e2e tests and `task operator-e2e` stay on moto and the schema fake. `hack/aws-emulator.sh` itself still needs apt: the Go-test harness (`ACK_TEST_BACKEND=aws-emulator`) runs on Linux, in CI and on offload VMs |
+
+**What it is not.** The emulator is not a security test. It evaluates no IAM
+policy and no resource policy (a denied call succeeds), has one account
+(`000000000000`) and one Region, and keeps state in memory, so a restart
+loses everything. Kinds that need two accounts or two Regions, or whose point
+is a policy taking effect, are listed in
+[`fake-cloud-agreement.md`](fake-cloud-agreement.md) with the fake that tests
+them (moto, or a live run). Live runs stay the authority
+([`live-runs.md`](live-runs.md)).
+
+**Where it covers a call, it is preferred over moto.** It is generated from
+the services' API models, so its responses and errors follow AWS's; moto's
+are written by hand. The first matrix run on it found a bug moto hid: the
+matrix's security-group fixtures named groups `sg-*`, which AWS refuses
+(`InvalidParameterValue`, "Group name cannot start with sg-"); they now start
+`matrix-sg-`.
+
 ## The operator end to end
 
 Not run. `task operator-e2e` runs moto as a pinned image in the kind

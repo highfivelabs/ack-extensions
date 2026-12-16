@@ -13,9 +13,14 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Run against moto instead of AWS (no approval, no credentials)
+        description: Run against a fake instead of AWS (no approval, no credentials)
         type: boolean
         default: false
+      fake:
+        description: The fake for a dry run, AWS Emulator first and moto the fallback (both runs each)
+        type: choice
+        options: [both, aws-emulator, moto]
+        default: both
       only:
         description: Only the cases whose kind, class or field holds this text (empty for all)
         type: string
@@ -24,7 +29,8 @@ on:
 permissions: {}
 
 # One run at a time: the cleanup deletes everything under the live marks.
-# A dry run shares nothing with a live one.
+# A dry run shares nothing with a live one (its fake is a container or a
+# process on the runner).
 concurrency:
   group: live-aws-${{ inputs.dry_run && 'dry' || 'real' }}
   cancel-in-progress: false
@@ -34,6 +40,12 @@ jobs:
     if: inputs.dry_run
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    # Each fake on its own runner, so neither waits for the other and one's
+    # failure leaves the other's table (docs/fake-cloud-agreement.md).
+    strategy:
+      fail-fast: false
+      matrix:
+        fake: ${{ fromJSON(inputs.fake == 'both' && '["aws-emulator","moto"]' || format('["{0}"]', inputs.fake)) }}
     permissions:
       contents: read
     steps:
@@ -45,15 +57,16 @@ jobs:
           go-version-file: go.mod
           cache: false
       - run: hack/ci/tools.sh
-      - name: Matrix and cleanup against moto
+      - name: Matrix and cleanup against ${{ matrix.fake }}
         env:
           ONLY: ${{ inputs.only }}
+          FAKE_AWS: ${{ matrix.fake }}
         run: |
           PATH="$(hack/ci/tools.sh --dir):${PATH}" hack/live/matrix.sh dry-run
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: mutation-matrix-dry-run
+          name: mutation-matrix-dry-run-${{ matrix.fake }}
           path: offload-artifacts/live-matrix/
           if-no-files-found: warn
 
