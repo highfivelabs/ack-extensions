@@ -58,7 +58,11 @@ pf_pid=""
 cleanup() {
   # Each step may fail (a port-forward already gone); the rest still run.
   [[ -n "${pf_pid}" ]] && kill "${pf_pid}" 2>/dev/null || true
-  [[ -z "${EMU_STARTED:-}" ]] || hack/aws-emulator/run.sh down "${EMU_NAME}" || true
+  # A kept cluster keeps its fake: the emulator's container goes with the
+  # cluster, and `hack/aws-emulator/run.sh down NAME` removes it after KEEP=1.
+  if [[ -n "${EMU_STARTED:-}" ]]; then
+    if [[ "${KEEP}" == 1 ]]; then echo "kept: kind cluster ${CLUSTER} and AWS Emulator container ${EMU_NAME}"; else hack/aws-emulator/run.sh down "${EMU_NAME}" || true; fi
+  fi
   if [[ -n "${LOGS_DIR:-}" ]]; then
     for d in $(kubectl -n "${NS}" get deploy -o name 2>/dev/null); do
       kubectl -n "${NS}" logs "${d}" --tail=-1 >"${LOGS_DIR}/${d##*/}.log" 2>&1 || true
