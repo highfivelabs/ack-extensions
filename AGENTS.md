@@ -150,6 +150,8 @@ The essentials, in case you can't read it:
 - Open pull requests as drafts. Mark one ready only when it's finished and
   green, and put it back in draft before pushing to it again. Ready is how
   you ask a person to look; never leave a PR in draft for someone's review.
+  A draft labelled `preview` (`gh pr edit N --add-label preview`) invites
+  answers to its questions, not a review or a merge; it is still not mergeable.
 - Never put `[skip ci]` in a commit on a repository with required status
   checks: the check never reports and the pull request can't merge. CI
   skips what it can with its own path filter (HFL-1218).
@@ -168,8 +170,10 @@ The essentials, in case you can't read it:
 - The Spectacle method doesn't apply here. The kinds are generated and held
   in place by this repository's own checks.
 - Every non-trivial PR (about 50+ hand-written lines, or IAM, secrets, auth,
-  CI, migrations, breaking changes) gets a walkthrough page when it is
-  marked ready. A PR that contradicts a recorded decision is a blocking
+  CI, migrations, breaking changes) carries a walkthrough record,
+  `walkthroughs/<ISSUE>-<slug>.json`, committed by its author before the PR
+  is marked ready (no model runs in CI; HFL-1239), and gets a walkthrough page
+  when it is marked ready. The record holds no internal URLs. A PR that contradicts a recorded decision is a blocking
   finding and goes back to draft. Findings become Linear items the same
   day. The page link goes on the Linear issue, never in the PR, and
   neither holds internal URLs. Details: workspace `docs/walkthroughs.md`.
