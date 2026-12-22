@@ -6917,6 +6917,12 @@
     },
     {
       "group": "secretsmanager.cloudcontrol.aws.hfl.dev",
+      "kind": "RotationSchedule",
+      "typeName": "AWS::SecretsManager::RotationSchedule",
+      "sha256": "45115e18e57f2a7048376f0275638004b3086efc43a337108d6e8fedba86aa3a"
+    },
+    {
+      "group": "secretsmanager.cloudcontrol.aws.hfl.dev",
       "kind": "SecretTargetAttachment",
       "typeName": "AWS::SecretsManager::SecretTargetAttachment",
       "sha256": "b4a12604ae9a9a52bf76f6a969e4d0e9bc0b121999c01b91a80a57bc5fd37c7c"
