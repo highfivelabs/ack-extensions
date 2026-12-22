@@ -1,0 +1,46 @@
+{
+  "summary": "Show ACK coverage changes on pull requests and keep a committed record of what reaches main.",
+  "primer": {
+    "question": "How can a contributor see what a pull request adds and how coverage changes over time?",
+    "use_cases": [
+      {
+        "name": "Review a PR adding an AWS kind",
+        "teams": ["Contributors", "Reviewers"],
+        "resources": ["Coverage generator", "Pull request comment"],
+        "decided": ["Compare the event's base and head using each revision's coverage generator."],
+        "open_rows": []
+      },
+      {
+        "name": "Check cumulative coverage after several merges",
+        "teams": ["Maintainers"],
+        "resources": ["Coverage history CSV", "Coverage chart"],
+        "decided": ["The main workflow records each first-parent revision on the reporting branch."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Keep measurement read-only",
+      "rationale": "The proposed change can modify the generator itself. The job that runs it has read-only permissions. The main workflow validates the run and reads bounded CSV data before writing a comment.",
+      "example": "A fork adds a new kind. Its generator runs in the read-only job. The publisher checks the current PR head and updates the original coverage comment.",
+      "eli5": "The job that measures the change hands numbers to a different job that can write the comment."
+    },
+    {
+      "title": "Commit live history on the coverage-history branch",
+      "rationale": "Main requires a pull request. A reporting branch can receive generated history on each merge with no bypass and keeps snapshots in Git.",
+      "example": "Two PRs merge while the publisher waits. The next run reads the last recorded main commit and appends both new rows.",
+      "eli5": "The history has its own branch. It can catch up on several changes in one run."
+    }
+  ],
+  "diagram": {
+    "svg": "walkthroughs/diagrams/HFL-1597-coverage-reporting.svg",
+    "caption": "The main workflow reads a data artifact for PR comments and measures merged revisions for history."
+  },
+  "risks": [
+    "Permissions: the measurement job uses a read-only token. The default-branch publisher uses separate jobs for comment and history writes.",
+    "Secrets: no repository secret or cloud credential is used. The publisher uses the built-in Actions token.",
+    "The PR's generated figures can be affected by changes to its generator. The comment identifies the measured commits and links to the underlying data."
+  ],
+  "questions": []
+}

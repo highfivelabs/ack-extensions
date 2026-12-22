@@ -1,0 +1,184 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+"""Commit the main branch's coverage history to a dedicated reporting branch."""
+
+import argparse
+import csv
+from datetime import datetime, timezone
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+from coverage_data import COLUMNS, SHA, ZERO, counts, total
+
+CSV_PATH = "docs/coverage/history.csv"
+SVG_PATH = "docs/coverage/history.svg"
+BRANCH = "refs/heads/coverage-history"
+CATEGORIES = ("platform-foundation", "security-adjacent", "application", "other")
+HEADER = ("date", "commit", "pr", *(
+    f"{category}_{metric}"
+    for category in ("all", *CATEGORIES)
+    for metric in COLUMNS
+))
+
+
+def history_row(date, commit, pr, categories):
+    return (date, commit, pr, *total(categories), *(
+        value for category in CATEGORIES for value in categories.get(category, ZERO)
+    ))
+
+
+def read_history(content):
+    reader = csv.reader(io.StringIO(content))
+    if tuple(next(reader, ())) != HEADER:
+        raise ValueError("unexpected history header")
+    rows = list(reader)
+    if not rows or len({row[1] for row in rows}) != len(rows):
+        raise ValueError("history needs a seed and one row per commit")
+    for row in rows:
+        if len(row) != len(HEADER) or not SHA.fullmatch(row[1]) or (row[2] and not row[2].isdigit()):
+            raise ValueError("invalid history row")
+        if datetime.fromisoformat(row[0]).utcoffset() != timezone.utc.utcoffset(None):
+            raise ValueError("history dates must be UTC")
+        if any(not value.isdigit() or int(value) > 100_000_000 for value in row[3:]):
+            raise ValueError("invalid history count")
+    return rows
+
+
+def write_history(rows):
+    output = io.StringIO()
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(HEADER)
+    writer.writerows(rows)
+    return output.getvalue()
+
+
+def chart(rows):
+    parts = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 344" role="img" aria-labelledby="title desc">',
+        '<title id="title">ACK coverage over time</title>',
+        '<desc id="desc">Coverage as a percentage of the API at each main revision, for resources and distinct writable attributes.</desc>',
+        '<rect width="760" height="344" rx="8" fill="#fff"/>',
+        '<g font-family="system-ui, sans-serif" font-size="13" fill="#182230">',
+        '<text x="24" y="27" font-size="17" font-weight="bold">Coverage over time</text>',
+        '<text x="24" y="51" fill="#254fb0">Official ACK</text>',
+        '<text x="132" y="51" fill="#087763">Official plus extensions</text>',
+    ]
+    for offset, title, start in ((0, "Resources", 3), (122, "Distinct writable attributes", 6)):
+        top = 80 + offset
+        parts.append(f'<text x="66" y="{top - 9}" font-weight="bold">{title}</text>')
+        for percent in (0, 25, 50, 75, 100):
+            y = top + 80 - percent * 0.8
+            parts.append(f'<text x="56" y="{y + 4:g}" text-anchor="end">{percent}%</text>')
+            parts.append(f'<path d="M66 {y:g}H736" stroke="#d7dce3"/>')
+        for combined, color in ((False, "#254fb0"), (True, "#087763")):
+            points = []
+            for i, row in enumerate(rows):
+                denom, official, extra = map(int, row[start:start + 3])
+                if denom:
+                    covered = official + (extra if combined else 0)
+                    x = 66 + 670 * i / max(1, len(rows) - 1)
+                    y = top + 80 - 80 * covered / denom
+                    points.append((x, y))
+            if points:
+                path = " ".join(f"{x:.2f},{y:.2f}" for x, y in points)
+                parts.append(f'<polyline points="{path}" fill="none" stroke="{color}" stroke-width="2"/>')
+                x, y = points[-1]
+                parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3" fill="{color}"/>')
+    first = datetime.fromisoformat(rows[0][0]).date().isoformat()
+    last = datetime.fromisoformat(rows[-1][0]).date().isoformat()
+    parts.append(f'<text x="66" y="308">{first}</text>')
+    if first != last:
+        parts.append(f'<text x="736" y="308" text-anchor="end">{last}</text>')
+    parts.append('<text x="400" y="329" text-anchor="middle">Main revisions in merge order</text>')
+    return "\n".join([*parts, "</g></svg>", ""])
+
+
+def git(*args, data=None, env=None, cwd=None):
+    return subprocess.check_output(["git", *args], input=data, env=env, cwd=cwd, text=True).rstrip("\n")
+
+
+def pr_at(repo, commit):
+    response = subprocess.check_output(["gh", "api", f"repos/{repo}/commits/{commit}/pulls"])
+    for pr in json.loads(response):
+        if pr["merged_at"] and pr["base"]["ref"] == "main" and pr["merge_commit_sha"] == commit:
+            return pr["number"], pr["merged_at"]
+    date = datetime.fromisoformat(git("show", "-s", "--format=%cI", commit))
+    return "", date.astimezone(timezone.utc).isoformat(timespec="seconds")
+
+
+def pending_commits(chain, anchor):
+    if anchor not in chain:
+        raise ValueError(f"last recorded revision {anchor} is missing from main's first-parent history")
+    return list(reversed(chain[:chain.index(anchor)]))
+
+
+def measure(commit, scratch):
+    worktree = scratch / "revision"
+    git("worktree", "add", "--detach", str(worktree), commit)
+    try:
+        (worktree / ".cache").mkdir(exist_ok=True)
+        (worktree / ".cache/coverage").symlink_to(scratch / "cache", target_is_directory=True)
+        env = {**os.environ, "GOTOOLCHAIN": "auto"}
+        env.pop("GH_TOKEN", None)
+        subprocess.run(["hack/coverage/run.sh"], check=True, cwd=worktree, env=env)
+        return counts((worktree / "docs/coverage/categories.csv").read_text(), "category")
+    finally:
+        git("worktree", "remove", "--force", str(worktree))
+
+
+def commit_snapshot(rows, parent, scratch):
+    # Build a tree containing just the two public reports. No existing
+    # reporting-branch file is checked out or executed by the publisher.
+    env = {
+        **os.environ,
+        "GIT_INDEX_FILE": str(scratch / "index"),
+        "GIT_AUTHOR_NAME": "github-actions[bot]",
+        "GIT_AUTHOR_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
+        "GIT_COMMITTER_NAME": "github-actions[bot]",
+        "GIT_COMMITTER_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
+    }
+    for path, content in ((CSV_PATH, write_history(rows)), (SVG_PATH, chart(rows))):
+        blob = git("hash-object", "-w", "--stdin", data=content)
+        git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}", env=env)
+    tree = git("write-tree", env=env)
+    commit = git("commit-tree", tree, *(("-p", parent) if parent else ()),
+                 data="Record ACK coverage on main\n\n"
+                 "Signed-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>\n",
+                 env=env)
+    git("-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential",
+        "push", "origin", f"{commit}:{BRANCH}")
+
+
+def publish(repo):
+    remote = git("ls-remote", "origin", BRANCH)
+    parent = ""
+    if remote:
+        git("fetch", "--no-tags", "origin", BRANCH)
+        parent = git("rev-parse", "FETCH_HEAD")
+    source = git("show", f"{parent or 'HEAD'}:{CSV_PATH}")
+    rows = read_history(source)
+    chain = git("rev-list", "--first-parent", "HEAD").splitlines()
+    commits = pending_commits(chain, rows[-1][1])
+    if not commits and parent:
+        return
+    with tempfile.TemporaryDirectory(prefix="coverage-history-") as directory:
+        scratch = Path(directory)
+        (scratch / "cache").mkdir()
+        for commit in commits:
+            print(f"Recording {commit}", flush=True)
+            pr, date = pr_at(repo, commit)
+            rows.append(history_row(date, commit, pr, measure(commit, scratch)))
+        commit_snapshot(rows, parent, scratch)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("mode", choices=("chart", "publish"))
+    if parser.parse_args().mode == "publish":
+        publish(os.environ["GITHUB_REPOSITORY"])
+    else:
+        Path(SVG_PATH).write_text(chart(read_history(Path(CSV_PATH).read_text())))

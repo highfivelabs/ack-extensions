@@ -1,0 +1,62 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+name: Publish coverage
+
+on:
+  workflow_run:
+    workflows: [Measure coverage]
+    types: [completed]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  comment:
+    # The publisher runs from main and reads bounded CSV data from the PR run.
+    # It never checks out PR code, restores caches or unpacks artifact paths.
+    if: >-
+      github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: coverage-comment-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Update the coverage comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B hack/coverage/reporting/comment.py
+
+  history:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'workflow_run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: coverage-history
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Record merged coverage and publish chart
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B hack/coverage/reporting/history.py publish

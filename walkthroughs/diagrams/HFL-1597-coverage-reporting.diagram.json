@@ -1,0 +1,16 @@
+{
+  "nodes": [
+    {"id":"revision","label":"Pull request\nbase and head","x":100,"y":100,"w":154,"h":76,"color":"blue"},
+    {"id":"measure","label":"Read-only job\nRegenerate coverage","x":310,"y":100,"w":173,"h":76,"color":"blue"},
+    {"id":"comment","label":"Main workflow\nUpdate PR comment","x":590,"y":100,"w":190,"h":76,"color":"green"},
+    {"id":"main","label":"First-parent\nmain commits","x":100,"y":272,"w":154,"h":76,"color":"green"},
+    {"id":"history","label":"Main workflow\nRegenerate history","x":310,"y":272,"w":173,"h":76,"color":"green"},
+    {"id":"reports","label":"Coverage history branch\nCSV and chart","x":590,"y":272,"w":190,"h":76,"color":"green"}
+  ],
+  "arrows": [
+    {"from":"revision","to":"measure"},
+    {"from":"measure","to":"comment","label":"CSV data"},
+    {"from":"main","to":"history"},
+    {"from":"history","to":"reports","label":"Git commit"}
+  ]
+}

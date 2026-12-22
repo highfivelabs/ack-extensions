@@ -16,6 +16,8 @@ How much of AWS the official ACK controllers cover, and how much more this repos
 
 ![Total coverage. Attributes: official 16.7%, ours beyond official 59.7%, uncovered 23.6%. Resources: official 14.2%, ours beyond official 74.1%, uncovered 11.7%.](docs/coverage/bars/_total.svg)
 
+[Coverage over time and pull request deltas](docs/coverage/reporting.md).
+
 Each field counts once: a definition used in several places (QuickSight's analysis, dashboard and template share one visual definition) is counted by the definition and field, 31,805 attributes in all, where counting every path gives 85,831 ([how](docs/coverage/README.md#distinct-attributes)).
 
 Of 31,805 attributes in 1878 resources across 305 services, ACK covers 5,316 (16.7%) and ours adds 18,973 more (59.7%), 26 of them copied from open upstream pull requests. By resource, ACK has a released kind for 267 of 1,878 (14.2%) and ours adds 1392 more (74.1%).
