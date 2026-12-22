@@ -30,5 +30,5 @@ for side in base head; do
   git worktree remove --force "$worktree"
 done
 
-jq '{pr: .number, base: .pull_request.base.sha, head: .pull_request.head.sha}' \
+jq '{pr: .number, base: .pull_request.base.sha, base_ref: .pull_request.base.ref, head: .pull_request.head.sha}' \
   "$GITHUB_EVENT_PATH" > "$RUNNER_TEMP/coverage-data/event.json"

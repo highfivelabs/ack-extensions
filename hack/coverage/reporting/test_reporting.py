@@ -1,6 +1,7 @@
 # Copyright 2026 High Five Labs
 # SPDX-License-Identifier: Apache-2.0
 
+import csv
 import io
 import json
 from pathlib import Path
@@ -9,7 +10,7 @@ from unittest.mock import patch
 from xml.etree import ElementTree
 import zipfile
 
-from comment import FILES, artifact_data, matches_pr, publish
+from comment import FILES, artifact_data, matches_pr, publish, publish_pending
 from coverage_data import COLUMNS, counts, kinds, report
 from history import chart, history_row, pending_commits, read_history, write_history
 
@@ -25,10 +26,10 @@ RUN = {
     "pull_requests": [], "id": 42, "run_attempt": 1,
 }
 PR = {
-    "number": 7, "state": "open", "base": {"repo": {"id": 10}},
+    "number": 7, "state": "open", "base": {"repo": {"id": 10}, "ref": "main"},
     "head": {"sha": HEAD, "ref": "change", "repo": {"id": 20}},
 }
-METADATA = {"pr": 7, "base": BASE, "head": HEAD}
+METADATA = {"pr": 7, "base": BASE, "base_ref": "main", "head": HEAD}
 
 
 def archive(files):
@@ -115,3 +116,38 @@ class PublisherTests(unittest.TestCase):
         api.side_effect = [json.dumps([[bot_comment]]).encode()]
         publish("owner/repo", 10, RUN, [PR], {})
         self.assertEqual(api.call_count, 1)
+
+    @patch("comment.measurement")
+    @patch("comment.existing_comment", return_value=(None, (0, 0)))
+    @patch("comment.api")
+    def test_does_not_post_a_measurement_for_a_former_target(self, api, existing, measurement):
+        measurement.return_value = {"event.json": json.dumps(METADATA)}
+        retargeted = {**PR, "base": {**PR["base"], "ref": "release"}}
+        publish("owner/repo", 10, RUN, [retargeted], {})
+        api.assert_not_called()
+        # Retargeting can also happen after the scheduled job listed open PRs.
+        api.return_value = json.dumps(retargeted).encode()
+        publish("owner/repo", 10, RUN, [PR], {})
+        api.assert_called_once_with("repos/owner/repo/pulls/7")
+
+    @patch("comment.publish")
+    @patch("comment.api")
+    def test_discovers_fresh_attempts_of_old_runs(self, api, publish_run):
+        rerun = {**RUN, "run_attempt": 2, "created_at": "2026-12-01T00:00:00Z"}
+        api.side_effect = [json.dumps([[PR]]).encode(),
+                           json.dumps([{"workflow_runs": [rerun]}]).encode()]
+        publish_pending("owner/repo", 10)
+        self.assertIn(f"head_sha={HEAD}", api.call_args.args[0])
+        self.assertNotIn("created=", api.call_args.args[0])
+        publish_run.assert_called_once_with("owner/repo", 10, rerun, [PR], {})
+
+    @patch("comment.publish")
+    @patch("comment.api")
+    def test_malformed_csv_does_not_block_other_runs(self, api, publish_run):
+        other = {**RUN, "id": 41}
+        api.side_effect = [json.dumps([[PR]]).encode(),
+                           json.dumps([{"workflow_runs": [RUN, other]}]).encode()]
+        publish_run.side_effect = [csv.Error("field larger than field limit"), None]
+        with self.assertRaisesRegex(SystemExit, "42"):
+            publish_pending("owner/repo", 10)
+        self.assertEqual(publish_run.call_count, 2)

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Publish one coverage comment from a read-only pull_request run."""
 
-from datetime import datetime, timedelta, timezone
+import csv
 import io
 import json
 import os
@@ -92,10 +92,14 @@ def publish(repo, repo_id, run, candidates, comments):
         isinstance(metadata[key], str) and SHA.fullmatch(metadata[key]) for key in ("base", "head")
     ):
         raise ValueError("invalid coverage metadata")
-    if number not in eligible or metadata["head"] != run["head_sha"]:
+    if (
+        number not in eligible
+        or metadata["head"] != run["head_sha"]
+        or metadata["base_ref"] != eligible[number]["base"]["ref"]
+    ):
         return
     pr = json.loads(api(f"{root}/pulls/{number}"))
-    if not matches_pr(repo_id, run, pr):
+    if not matches_pr(repo_id, run, pr) or metadata["base_ref"] != pr["base"]["ref"]:
         return
 
     run_url = f"https://github.com/{repo}/actions/runs/{run_id}"
@@ -118,21 +122,25 @@ def publish_pending(repo, repo_id):
     candidates = pages(f"{root}/pulls?state=open&per_page=100")
     if not candidates:
         return
-    # Overlap scheduled runs so a delayed or missed tick does not drop reports.
-    since = (datetime.now(timezone.utc) - timedelta(days=2)).isoformat(timespec="seconds")
-    query = urlencode({"event": "pull_request", "status": "success", "created": f">={since}", "per_page": 100})
-    runs = [
-        run
-        for page in json.loads(api(f"{root}/actions/workflows/coverage-measure.yml/runs?{query}", "--paginate", "--slurp"))
-        for run in page["workflow_runs"]
-    ]
+    # GitHub keeps a run's original creation time when it is rerun. Look up
+    # successful attempts by the currently open heads instead of by date.
+    by_head = {}
+    for pr in candidates:
+        by_head.setdefault(pr["head"]["sha"], []).append(pr)
     comments = {}
     failed = []
-    for run in sorted(runs, key=lambda item: (item["id"], item["run_attempt"]), reverse=True):
-        try:
-            publish(repo, repo_id, run, candidates, comments)
-        except (ValueError, KeyError, TypeError, zipfile.BadZipFile, subprocess.CalledProcessError):
-            failed.append(str(run["id"]))
+    for head, prs in by_head.items():
+        query = urlencode({"event": "pull_request", "status": "success", "head_sha": head, "per_page": 100})
+        runs = [
+            run
+            for page in json.loads(api(f"{root}/actions/workflows/coverage-measure.yml/runs?{query}", "--paginate", "--slurp"))
+            for run in page["workflow_runs"]
+        ]
+        for run in sorted(runs, key=lambda item: (item["id"], item["run_attempt"]), reverse=True):
+            try:
+                publish(repo, repo_id, run, prs, comments)
+            except (ValueError, KeyError, TypeError, csv.Error, zipfile.BadZipFile, subprocess.CalledProcessError):
+                failed.append(str(run["id"]))
     if failed:
         raise SystemExit("Unable to publish some coverage runs: " + ", ".join(failed))
 
