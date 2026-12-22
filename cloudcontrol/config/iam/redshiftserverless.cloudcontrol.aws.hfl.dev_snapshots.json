@@ -1,0 +1,64 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlRedshiftServerlessSnapshot",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftServerlessSnapshotCreate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift-serverless:CreateSnapshot",
+        "redshift-serverless:GetNamespace",
+        "redshift-serverless:GetSnapshot",
+        "redshift-serverless:ListTagsForResource",
+        "redshift-serverless:TagResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftServerlessSnapshotRead",
+      "Effect": "Allow",
+      "Action": [
+        "redshift-serverless:GetNamespace",
+        "redshift-serverless:GetSnapshot",
+        "redshift-serverless:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftServerlessSnapshotUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift-serverless:GetNamespace",
+        "redshift-serverless:GetSnapshot",
+        "redshift-serverless:ListTagsForResource",
+        "redshift-serverless:TagResource",
+        "redshift-serverless:UntagResource",
+        "redshift-serverless:UpdateSnapshot"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftServerlessSnapshotDelete",
+      "Effect": "Allow",
+      "Action": [
+        "redshift-serverless:DeleteSnapshot",
+        "redshift-serverless:GetNamespace",
+        "redshift-serverless:GetSnapshot",
+        "redshift-serverless:ListTagsForResource",
+        "redshift-serverless:UntagResource"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
