@@ -15,7 +15,7 @@ Attributes are writable CloudFormation properties (see [README.md](README.md) fo
 | platform-foundation | 16 | 241 | 55 (22.8%) | 147 (61.0%) | 39 | 2,418 | 28.0% | 43.3% | 28.7% |
 | security-adjacent | 18 | 112 | 14 (12.5%) | 77 (68.8%) | 21 | 2,082 | 37.6% | 51.8% | 10.6% |
 | application | 33 | 263 | 106 (40.3%) | 133 (50.6%) | 24 | 4,788 | 47.9% | 34.2% | 17.9% |
-| other | 238 | 1262 | 92 (7.3%) | 1049 (83.1%) | 121 | 76,543 | 3.0% | 21.7% | 75.3% |
+| other | 238 | 1262 | 92 (7.3%) | 1054 (83.5%) | 116 | 76,543 | 3.0% | 21.8% | 75.2% |
 
 **platform-foundation, by service** (in the order the queue takes them):
 

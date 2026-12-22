@@ -1368,6 +1368,11 @@ resources:
   - networkmanager.cloudcontrol.aws.hfl.dev_vpcattachments.yaml
   - budgets.cloudcontrol.aws.hfl.dev_budgets.yaml
   - secretsmanager.cloudcontrol.aws.hfl.dev_rotationschedules.yaml
+  - iot.cloudcontrol.aws.hfl.dev_policies.yaml
+  - apigateway.cloudcontrol.aws.hfl.dev_models.yaml
+  - redshiftserverless.cloudcontrol.aws.hfl.dev_snapshots.yaml
+  - emr.cloudcontrol.aws.hfl.dev_instancefleetconfigs.yaml
+  - bedrockagentcore.cloudcontrol.aws.hfl.dev_gatewayrules.yaml
   - redshift.cloudcontrol.aws.hfl.dev_endpointaccesses.yaml
   - redshift.cloudcontrol.aws.hfl.dev_endpointauthorizations.yaml
   - redshift.cloudcontrol.aws.hfl.dev_eventsubscriptions.yaml
