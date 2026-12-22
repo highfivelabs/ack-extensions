@@ -6,7 +6,6 @@
 # appears as dir/* only when every file under it is generated. Add new
 # generated kinds' files here; a path missing here is only reviewed, so
 # never list a hand-written file.
-docs/coverage/cloudcontrol-provenance.json
 cloudcontrol/config/iam/*
 cloudcontrol/pkg/registry/schemas/*
 cloudcontrol/config/rbac/*

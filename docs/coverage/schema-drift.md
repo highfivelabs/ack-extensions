@@ -1,6 +1,6 @@
 # Cloud Control schema drift
 
-The Cloud Control generator writes [cloudcontrol-provenance.json](cloudcontrol-provenance.json) alongside the coverage data. It records each generated Kubernetes group and kind, its CloudFormation type, and the SHA-256 of the exact JSON entry used to generate it. The pinned archive contains normalized schema facts with descriptive prose stripped. The versioned manifest identifies the public AWS source archive. Its baseline is the [pinned archive](inputs/CloudformationSchema.zip) in the same checkout.
+The Cloud Control generator writes [cloudcontrol/zz_generated.provenance.json](../../cloudcontrol/zz_generated.provenance.json) alongside its other generated outputs. It records each generated Kubernetes group and kind, its CloudFormation type, and the SHA-256 of the exact JSON entry used to generate it. The pinned archive contains normalized schema facts with descriptive prose stripped. The versioned manifest identifies the public AWS source archive. Its baseline is the [pinned archive](inputs/CloudformationSchema.zip) in the same checkout.
 
 From the repository root, download the current archive for the same region and write the per-kind report under `docs/coverage/`:
 

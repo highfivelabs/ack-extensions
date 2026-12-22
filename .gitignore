@@ -11,6 +11,3 @@
 
 # Output of the test tasks and live runs.
 /offload-artifacts/
-
-# On-demand comparison against the current AWS archive.
-/docs/coverage/cloudcontrol-schema-drift.md

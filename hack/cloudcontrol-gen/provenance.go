@@ -22,7 +22,7 @@ import (
 
 const (
 	schemaZipPath        = "docs/coverage/inputs/CloudformationSchema.zip"
-	provenancePath       = "docs/coverage/cloudcontrol-provenance.json"
+	provenancePath       = "cloudcontrol/zz_generated.provenance.json"
 	cloudFormationSource = "https://schema.cloudformation.us-east-1.amazonaws.com/CloudformationSchema.zip"
 )
 
