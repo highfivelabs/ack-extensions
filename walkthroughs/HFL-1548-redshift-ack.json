@@ -31,7 +31,7 @@
   "risks": [
     "Permissions: a new redshift manager role, which the operator may bind, and an IAM policy for its identity.",
     "Secrets: the manager reads the Kubernetes Secret holding a cluster's master password, as other database managers do.",
-    "Deleting a cluster takes a final snapshot unless the object says to skip it.",
+    "Deleting a cluster waits until the object carries the redshift.services.k8s.aws/skip-final-snapshot or final-snapshot-identifier annotation. A changed password Secret is not detected, as in ACK.",
     "Not proven with a live run."
   ],
   "questions": []

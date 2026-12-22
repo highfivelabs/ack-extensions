@@ -3404,6 +3404,11 @@ served here from that code (HFL-1548), and retire when ACK releases it.
   Beside ACK it runs next to an ACK redshift-controller, which has no
   release to install yet.
 
+Two behaviours to know (both as upstream): a `Cluster` is not deleted
+until it carries `redshift.services.k8s.aws/skip-final-snapshot` or
+`final-snapshot-identifier`, and a changed `masterUserPassword` Secret or
+reference is not sent to AWS.
+
 ## 7. The operator: ACK's identity, beside ACK's controller
 
 ### 7.1 How ACK's controllers get their identity (read at the pins)
