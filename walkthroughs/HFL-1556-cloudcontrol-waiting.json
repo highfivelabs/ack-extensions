@@ -1,0 +1,38 @@
+{
+  "summary": "Seven types that waited on open ACK pull requests are served as Cloud Control kinds. CI's per-package test deadline is raised from 30 to 45 minutes.",
+  "primer": {
+    "question": "Should a type wait for ACK to ship it?",
+    "use_cases": [
+      {
+        "name": "A team declares a type ACK has not released",
+        "teams": [
+          "Deploying team"
+        ],
+        "resources": [
+          "Association",
+          "Scraper",
+          "KnowledgeBase"
+        ],
+        "decided": [
+          "Serve them now through Cloud Control"
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Serve them now through Cloud Control",
+      "rationale": "The plan never waits on upstream; a kind of ours retires when ACK ships it.",
+      "example": "A team creates a Scraper object and it is reconciled today.",
+      "eli5": "Do not wait for someone else to finish."
+    }
+  ],
+  "risks": [
+    "Permissions: each new kind gets a generated IAM policy document and the Cloud Control manager's ClusterRole may manage the kind. An environment's AWS role gets nothing until someone attaches the policy.",
+    "Secrets: none added.",
+    "Moving to ACK's kind later is a change users make.",
+    "Proven against the schema fake only; no live run."
+  ],
+  "questions": []
+}
