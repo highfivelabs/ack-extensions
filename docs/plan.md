@@ -891,6 +891,11 @@ counting four):
 | `neither` | 21 | 44 | no kind |
 | `not-a-resource` | 2 | 2 | `aws_acm_certificate_validation`, `aws_kms_ciphertext` |
 
+The table is the count of 2026-11-12. The CSV's rows are kept current;
+on 2026-12-22 seven that had no kind were found served: the security group
+rules, EC2 key pairs and VPN connection routes by our kinds, and EFS
+replication and S3 Files synchronization by fields of ACK's `FileSystem`.
+
 Built for it on 2026-11-12: `ec2.aws.hfl.dev` `ResourceTag`
 (`aws_ec2_tag`, four modules; section 6.35, pull request #90) and Cloud
 Control batch 14 (pull request #92: Glue `Registry` and `Schema`, MSK
@@ -1134,10 +1139,13 @@ became, by the list's rank on that day:
   Formation `Permissions` and `DataLakeSettings` (81, 85) and MediaLive
   `Channel` (82): ACK-generated candidates for a later round (no ACK
   controller for either service).
-- **A CRD that is not clean** (of ranks 68 to 93, still unserved:
-  `CloudFormation::Stack`, `Lex::Bot`, `EMR::Cluster`): preserve-unknown
-  nodes or skipped CEL rules in `cloudcontrol/readiness.csv`, which the
-  batch tool refuses; a gap of the generator, not of the type.
+- **A CRD that is not clean** (ranks 68, 69, 71, 73, 75, 76, 78, 92 and 93:
+  `BedrockAgentCore::GatewayRule`, `CloudFormation::Stack`,
+  `RedshiftServerless::Snapshot`, `IoT::Policy`,
+  `Lex::Bot`, `ApiGateway::Model`, `EMR::Cluster`,
+  `EMR::InstanceFleetConfig`): preserve-unknown nodes or skipped CEL rules
+  in `cloudcontrol/readiness.csv`, which the batch tool refuses; a gap of
+  the generator, not of the type.
 
 Built before this ranking:
 
@@ -3372,6 +3380,18 @@ the Cloud Control route, so it is not built both ways.
 Added by hand to `cloudcontrol/types.yaml` (2026-12-22); three recursive
 `FilterExpression` operators accept any shape, and the expression is
 replaced whole on update. Schema fake only; a live run is owed.
+
+### 6.51c `AWS::SecretsManager::RotationSchedule` (HFL-1578)
+
+Served as a Cloud Control kind (2026-12-22) rather than as fields on a copy
+of ACK's `Secret` from secretsmanager-controller pull request #69 (open):
+the kind leaves ACK's `Secret` alone, and retires if ACK ships rotation.
+`rotationRules` is replaced whole and `rotateImmediatelyOnUpdate` goes with
+every update. Schema fake only; a live run is owed. `hostedRotationLambda`
+needs a CloudFormation transform, which Cloud Control does not apply (not
+tried): name an existing function in `rotationLambdaARN`. Give `secretId` as
+the ARN: if the handler reads a name back as an ARN, the create-only
+difference is terminal (not checked).
 
 ### 6.51d Five types with free-form nodes (HFL-1580)
 

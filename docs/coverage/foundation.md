@@ -13,7 +13,7 @@ Attributes are writable CloudFormation properties (see [README.md](README.md) fo
 | Category | Services | Resources | ACK | Ours beyond | None | Attributes | ACK | Ours beyond | Uncovered |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | platform-foundation | 16 | 241 | 55 (22.8%) | 147 (61.0%) | 39 | 2,418 | 28.0% | 43.3% | 28.7% |
-| security-adjacent | 18 | 112 | 14 (12.5%) | 76 (67.9%) | 22 | 2,082 | 37.6% | 50.9% | 11.6% |
+| security-adjacent | 18 | 112 | 14 (12.5%) | 77 (68.8%) | 21 | 2,082 | 37.6% | 51.8% | 10.6% |
 | application | 33 | 263 | 106 (40.3%) | 119 (45.2%) | 38 | 4,788 | 47.9% | 31.7% | 20.4% |
 | other | 238 | 1262 | 92 (7.3%) | 1054 (83.5%) | 116 | 76,543 | 3.0% | 21.8% | 75.2% |
 
@@ -45,7 +45,7 @@ Attributes are writable CloudFormation properties (see [README.md](README.md) fo
 | 1 | `config` | 11 | 0 | 11 | 0 | 0.0% / 100.0% / 0.0% | none |
 | 2 | `guardduty` | 11 | 0 | 11 | 0 | 0.0% / 100.0% / 0.0% | none |
 | 3 | `securityhub` | 17 | 0 | 17 | 0 | 0.0% / 100.0% / 0.0% | none |
-| 4 | `secretsmanager` | 4 | 1 | 2 | 1 | 17.8% / 13.3% / 68.9% | `secretsmanager-controller` v1.9.0 |
+| 4 | `secretsmanager` | 4 | 1 | 3 | 0 | 17.8% / 57.8% / 24.4% | `secretsmanager-controller` v1.9.0 |
 | 5 | `wafv2` | 6 | 3 | 3 | 0 | 82.6% / 2.9% / 14.5% | `wafv2-controller` v1.9.0 |
 | 6 | `certificatemanager` | 5 | 4 | 1 | 0 | 88.2% / 2.9% / 8.8% | `acm-controller` v1.12.0 |
 | 7 | `accessanalyzer` | 2 | 0 | 2 | 0 | 0.0% / 100.0% / 0.0% | none |
@@ -83,7 +83,7 @@ Ranked by foundation importance first, then by how many of the tracked Terraform
 | [F14](#f14) | Config: recorder, delivery channel, rules, aggregators, organization rules and conformance packs | security-adjacent | 11 | 0 / 118 / 0 | L (new service, eleven resources); S each after the first | Good for the first six: `PutConfigRule`, `PutConfigurationRecorder`, `PutDeliveryChannel`,... |
 | [F15](#f15) | GuardDuty: detector, filters, IP and threat intel sets, members | security-adjacent | 8 | 0 / 69 / 0 | L (new service) | Partial: `CreateDetector`, `UpdateDetector`, `CreateFilter`, `EnableOrganizationAdminAccou... |
 | [F16](#f16) | Security Hub: hub, standards, organization configuration, aggregator, automation rules | security-adjacent | 9 | 0 / 141 / 0 | L (new service; `AutomationRule` has 105 attributes and `Insight` 238) | Partial: `EnableSecurityHub`, `EnableOrganizationAdminAccount`, `UpdateOrganizationConfigu... |
-| [F17](#f17) | Secrets Manager: resource policy and rotation (wait for ACK on rotation) | security-adjacent | 4 | 8 / 6 / 31 | S | Good: `CreateSecret`, `RotateSecret`, `PutResourcePolicy` are implemented (21 of 23 operat... |
+| [F17](#f17) | Secrets Manager: resource policy and rotation | security-adjacent | 4 | 8 / 26 / 11 | S | Good: `CreateSecret`, `RotateSecret`, `PutResourcePolicy` are implemented (21 of 23 operat... |
 | [F18](#f18) | Access Analyzer, Macie, Inspector, Detective, Firewall Manager, Audit Manager, Security Lake | security-adjacent | 9 | 0 / 224 / 0 | L each for a new service | Macie, Inspector2: partial |
 
 ### F01 AWS Organizations: SCPs and the other policy types, attachment, delegated administrators, organization features, account placement
@@ -292,11 +292,11 @@ Ranked by foundation importance first, then by how many of the tracked Terraform
 - **Approach:** Defer until F01 to F05 are done; build `Hub` and the organization pair on moto.
 - **Done when:** `Hub` and `DelegatedAdmin` proved on moto.
 
-### F17 Secrets Manager: resource policy and rotation (wait for ACK on rotation)
+### F17 Secrets Manager: resource policy and rotation
 
-- **Resources:** `secretsmanager/ResourcePolicy`, `secretsmanager/RotationSchedule`, `secretsmanager/Secret`, `secretsmanager/SecretTargetAttachment`. Today ACK covers 8, ours 6, nothing covers 31 of 45 attributes.
+- **Resources:** `secretsmanager/ResourcePolicy`, `secretsmanager/RotationSchedule`, `secretsmanager/Secret`, `secretsmanager/SecretTargetAttachment`. Today ACK covers 8, ours 26, nothing covers 11 of 45 attributes.
 - **Why first:** Secrets are the security team's first ask after keys; ACK covers `Secret` (8 of 19 attributes). Rotation and a resource policy are the gaps; the catalog ranks them 2nd and 'next'.
-- **Proposed kinds:** `secretsmanager.aws.hfl.dev/ResourcePolicy`, hand-written put/delete (`PutResourcePolicy`/`DeleteResourcePolicy`, `BlockPublicPolicy`). Rotation: wait for ACK PR #69 (open since 2026-06-26).
+- **Proposed kinds:** `secretsmanager.aws.hfl.dev/ResourcePolicy`, hand-written put/delete (`PutResourcePolicy`/`DeleteResourcePolicy`, `BlockPublicPolicy`). Rotation: the `RotationSchedule` Cloud Control kind (plan 6.51c).
 - **Upstream:** ACK PR #69 rotation management on `Secret`; PR #68 `secretString` updates.
 - **moto (5.2.5):** Good: `CreateSecret`, `RotateSecret`, `PutResourcePolicy` are implemented (21 of 23 operations).
 - **Modules:** `secrets-manager` (#20): policy and rotation; `rds` (#8) and `rds-aurora` (#9): rotation; `datadog-forwarders` (#38).
@@ -787,8 +787,8 @@ One section per service in queue order; inside a service, resources that still n
 
 | Resource | ACK | Ours | Missing | Upstream | Modules | moto | Size | Proposed | Item |
 | --- | --- | --- | --- | --- | ---: | --- | --- | --- | --- |
-| `RotationSchedule` | none | - | whole resource (20 attrs) | ACK PR #69 (open since 2026-06-26): wait | 3 | yes: `RotateSecret` is implemented | M | none: wait for ACK PR #69 | [F17](#f17) |
 | `Secret` | `Secret` v1.9.0: 8/19 | - | 11 of 19 attrs: `GenerateSecretString.* (a generated password)`, `Type` and 9 more | kind released; the rest is not in it | 1 | service-level only: moto `secretsmanager`: 21 of 23 operations, including `CreateSecret`, `RotateSecret`, `Put... | M | the fields upstream (ACK PR #69 is rotation) | [F17](#f17) |
+| `RotationSchedule` | none | `RotationSchedule (Cloud Control)`: +20 | none | ACK PR #69 (open) | 3 | yes: `RotateSecret` is implemented | - | `RotationSchedule` (Cloud Control), plan 6.51c | [F17](#f17) |
 | `ResourcePolicy` | none | `ResourcePolicy (Cloud Control)`: +3 | none | controller exists; resource not in it | 1 | yes: `PutResourcePolicy` is implemented | - | `secretsmanager.aws.hfl.dev/ResourcePolicy`, hand-written (`PutResourcePolicy`/`DeleteResourcePolicy`), F17 | [F17](#f17) |
 | `SecretTargetAttachment` | none | `SecretTargetAttachment (Cloud Control)`: +3 | none | controller exists; resource not in it | 0 | service-level only: moto `secretsmanager`: 21 of 23 operations, including `CreateSecret`, `RotateSecret`, `Put... | - | `secretsmanager.aws.hfl.dev/SecretTargetAttachment`; low priority (writes the target's connection details into the secret) | [F17](#f17) |
 ### security-adjacent: `wafv2`

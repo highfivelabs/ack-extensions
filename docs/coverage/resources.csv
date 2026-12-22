@@ -1649,7 +1649,7 @@ scn,Instance,5,,0,Instance (Cloud Control),5,0,false,ours Instance (Cloud Contro
 scn,Namespace,5,,0,Namespace (Cloud Control),5,0,false,ours Namespace (Cloud Control) unproven on fake: moto 5.2.5 has no scn; on the schema fake only,5,0,5,0
 sdb,Domain,1,,0,Domain (Cloud Control),1,0,false,ours Domain (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has sdb); on the schema fake only,1,0,1,0
 secretsmanager,ResourcePolicy,3,,0,ResourcePolicy (Cloud Control),3,0,false,,3,0,3,0
-secretsmanager,RotationSchedule,20,,0,,0,20,false,,20,0,0,20
+secretsmanager,RotationSchedule,20,,0,RotationSchedule (Cloud Control),20,0,false,ours RotationSchedule (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has secretsmanager); on the schema fake only,20,0,20,0
 secretsmanager,Secret,19,Secret,8,,0,11,false,official_unmapped=2,19,8,0,11
 secretsmanager,SecretTargetAttachment,3,,0,SecretTargetAttachment (Cloud Control),3,0,false,ours SecretTargetAttachment (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has secretsmanager); on the schema fake only,3,0,3,0
 securityagent,AgentSpace,39,,0,AgentSpace (Cloud Control),39,0,false,ours AgentSpace (Cloud Control) unproven on fake: moto 5.2.5 has no securityagent; on the schema fake only,39,0,39,0
