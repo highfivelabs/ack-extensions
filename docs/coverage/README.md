@@ -6,6 +6,8 @@ This directory measures how much of AWS is covered by Kubernetes kinds: by the c
 
 ![Total](bars/_total.svg)
 
+![Coverage over time on main](https://raw.githubusercontent.com/highfivelabs/ack-extensions/refs/heads/coverage-history/docs/coverage/history.svg)
+
 [Coverage over time and pull request deltas](reporting.md).
 
 | | Resources | Attributes (each field once) | Attributes per path |
