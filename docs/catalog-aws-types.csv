@@ -4,8 +4,8 @@ aws_cloudwatch_log_group,16,ack,logs LogGroup,via CloudFormation logs::LogGroup
 aws_iam_role_policy_attachment,16,ack-field,iam Role.spec.policies; ours RolePolicyAttachment,ACK Role lists managed policies exclusively; ours attaches one to a role ACK does not manage
 aws_security_group,12,ack,ec2 SecurityGroup,
 aws_iam_policy,11,ack,iam Policy,via CloudFormation iam::ManagedPolicy
-aws_vpc_security_group_egress_rule,11,neither,"(ec2 SecurityGroup.spec.egressRules, exclusive)",standalone rule kind blocked on plan question 7
-aws_vpc_security_group_ingress_rule,11,neither,"(ec2 SecurityGroup.spec.ingressRules, exclusive)",standalone rule kind blocked on plan question 7
+aws_vpc_security_group_egress_rule,11,ours-cc,ec2 SecurityGroupEgress (Cloud Control),built 2026-11-15 (plan question 7)
+aws_vpc_security_group_ingress_rule,11,ours-cc,ec2 SecurityGroupIngress (Cloud Control),built 2026-11-15 (plan question 7)
 aws_iam_instance_profile,5,ack,iam InstanceProfile,via CloudFormation iam::InstanceProfile
 aws_iam_role_policy,5,ack-field,iam Role.spec.inlinePolicies,excluded.yaml (question 1)
 aws_appautoscaling_policy,4,ack,applicationautoscaling ScalingPolicy,
@@ -35,7 +35,7 @@ aws_iam_policy_attachment,2,ack-field,iam Role/User/Group .spec.policies,exclusi
 aws_lambda_function,2,ack,lambda Function,via CloudFormation lambda::Function
 aws_launch_template,2,ack,ec2 LaunchTemplate,via CloudFormation ec2::LaunchTemplate
 aws_route,2,ack-field,ec2 RouteTable.spec.routes,excluded.yaml
-aws_security_group_rule,2,neither,"(ec2 SecurityGroup rules, exclusive)",plan question 7
+aws_security_group_rule,2,ours-cc,ec2 SecurityGroupIngress or SecurityGroupEgress (Cloud Control),its type picks one
 aws_sns_topic,2,ack,sns Topic,via CloudFormation sns::Topic
 aws_sns_topic_policy,2,ack-field,sns Topic.spec.policy,field of ACK Topic (question 1)
 aws_sns_topic_subscription,2,ack,sns Subscription,via CloudFormation sns::Subscription
@@ -141,7 +141,7 @@ aws_efs_backup_policy,1,ack-field,efs FileSystem.spec.backupPolicy,
 aws_efs_file_system,1,ack,efs FileSystem,via CloudFormation efs::FileSystem
 aws_efs_file_system_policy,1,ack-field,efs FileSystem.spec.policy,
 aws_efs_mount_target,1,ack,efs MountTarget,via CloudFormation efs::MountTarget
-aws_efs_replication_configuration,1,neither,,"CreateReplicationConfiguration; AWS::EFS::FileSystem ReplicationConfiguration, not in ACK FileSystem"
+aws_efs_replication_configuration,1,ack-field,efs FileSystem.spec.replicationConfiguration,in ACK efs-controller (read 2026-12-22)
 aws_egress_only_internet_gateway,1,ack,ec2 EgressOnlyInternetGateway,
 aws_eks_access_entry,1,ack,eks AccessEntry,via CloudFormation eks::AccessEntry
 aws_eks_access_policy_association,1,ack-field,eks AccessEntry.spec.accessPolicies,
@@ -175,7 +175,7 @@ aws_iam_user_policy_attachment,1,ack-field,iam User.spec.policies,
 aws_iam_user_ssh_key,1,ours,iam SSHPublicKey,via CloudFormation iam::SSHPublicKey
 aws_instance,1,ack,ec2 Instance,
 aws_internet_gateway,1,ack,ec2 InternetGateway,via CloudFormation ec2::InternetGateway
-aws_key_pair,1,neither,,ec2-controller pull request #396 (excluded.yaml)
+aws_key_pair,1,ours,ec2 KeyPair,from ACK ec2-controller pull request #396
 aws_kms_alias,1,ack,kms Alias,via CloudFormation kms::Alias
 aws_kms_ciphertext,1,not-a-resource,,"an encryption, not a resource"
 aws_kms_external_key,1,ack,kms Key (origin EXTERNAL; key material imported outside),
@@ -286,7 +286,7 @@ aws_s3files_access_point,1,ack,s3files AccessPoint,via CloudFormation s3files::A
 aws_s3files_file_system,1,ack,s3files FileSystem,via CloudFormation s3files::FileSystem
 aws_s3files_file_system_policy,1,ours-cc,s3files FileSystemPolicy (Cloud Control),via CloudFormation s3files::FileSystemPolicy
 aws_s3files_mount_target,1,ack,s3files MountTarget,via CloudFormation s3files::MountTarget
-aws_s3files_synchronization_configuration,1,neither,,not in the pinned CloudFormation schemas
+aws_s3files_synchronization_configuration,1,ack-field,"s3files FileSystem.spec.importDataRules, expirationDataRules",in ACK s3files-controller v1.5.0 (read 2026-12-22)
 aws_s3tables_table,1,ack,s3tables Table,via CloudFormation s3tables::Table
 aws_s3tables_table_bucket,1,ack,s3tables TableBucket,via CloudFormation s3tables::TableBucket
 aws_s3tables_table_bucket_policy,1,ack-field,s3tables TableBucket.spec.policy,excluded.yaml
@@ -317,6 +317,6 @@ aws_vpc_ipv4_cidr_block_association,1,ack-field,ec2 VPC.spec.cidrBlocks,
 aws_vpc_security_group_rules_exclusive,1,ack-field,ec2 SecurityGroup rules,
 aws_vpc_security_group_vpc_association,1,ours-cc,ec2 SecurityGroupVpcAssociation (Cloud Control),via CloudFormation ec2::SecurityGroupVpcAssociation
 aws_vpn_connection,1,ours,ec2 VPNConnection,
-aws_vpn_connection_route,1,neither,,"CreateVpnConnectionRoute; beside VPNConnection (handoff), moto has none"
+aws_vpn_connection_route,1,ours,ec2 VPNConnection.spec.staticRoutes,plan section 6.32
 aws_vpn_gateway,1,ours,ec2 VPNGateway,
 aws_wafv2_web_acl_association,1,ours,wafv2 WebACLAssociation,
