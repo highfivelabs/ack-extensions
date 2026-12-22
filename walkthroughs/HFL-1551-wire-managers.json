@@ -1,6 +1,39 @@
 {
   "summary": "The operator now deploys the CloudWatch Logs, EFS and ElastiCache managers and installs the two Auto Scaling CRDs (LifecycleHook, TrafficSourceAttachment) that were left out. Its ClusterRole may bind the three managers' roles.",
-  "primer": "Question: should every service the repository generates be installed by the operator? Use cases: a LogGroup, an EFS file system or an ElastiCache kind created on a real install was never reconciled. Decided: yes, as for the other services, and a test fails when a generated service or CRD is not installed. No open rows.",
+  "primer": {
+    "question": "Should every service the repository generates be installed by the operator, and be able to read what its kinds reference?",
+    "use_cases": [
+      {
+        "name": "A team creates a kind of a missing service",
+        "teams": [
+          "Deploying team"
+        ],
+        "resources": [
+          "LogGroup",
+          "FileSystem",
+          "CacheCluster"
+        ],
+        "decided": [
+          "Its service's manager is deployed like the others"
+        ],
+        "open_rows": []
+      },
+      {
+        "name": "A cache names an ACK subnet group",
+        "teams": [
+          "Deploying team"
+        ],
+        "resources": [
+          "CacheCluster",
+          "CacheSubnetGroup"
+        ],
+        "decided": [
+          "The manager may read the referenced ACK kinds"
+        ],
+        "open_rows": []
+      }
+    ]
+  },
   "decisions": [
     {
       "title": "Deploy the three missing managers like every other service",
