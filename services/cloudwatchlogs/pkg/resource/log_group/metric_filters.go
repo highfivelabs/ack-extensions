@@ -23,6 +23,7 @@ package log_group
 
 import (
 	"context"
+	"errors"
 	"maps"
 
 	ackrtlog "github.com/aws-controllers-k8s/runtime/pkg/runtime/log"
@@ -33,27 +34,45 @@ import (
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/cloudwatchlogs/apis/v1alpha1"
 )
 
-// updateMetricFilters deletes the filters the spec no longer names and puts
-// those that are new or changed (PutMetricFilter creates or replaces).
+// updateMetricFilters puts the filters that are new or changed
+// (PutMetricFilter creates or replaces), then deletes those the spec no
+// longer names, so that a put AWS rejects does not leave the group without
+// the filter it replaces. At the group's filter limit it deletes first.
 func (rm *resourceManager) updateMetricFilters(ctx context.Context, desired, latest *resource) (err error) {
 	rlog := ackrtlog.FromContext(ctx)
 	exit := rlog.Trace("rm.updateMetricFilters")
 	defer func(err error) { exit(err) }(err)
 
 	toPut, toRemove := compareMetricFilters(desired.ko.Spec.MetricFilters, latest.ko.Spec.MetricFilters)
+	err = rm.putMetricFilters(ctx, desired.ko.Spec.Name, toPut)
+	var full *svcsdktypes.LimitExceededException
+	if err != nil && !errors.As(err, &full) {
+		return err
+	}
 	for _, f := range toRemove {
-		_, err = rm.sdkapi.DeleteMetricFilter(ctx, &svcsdk.DeleteMetricFilterInput{
+		_, derr := rm.sdkapi.DeleteMetricFilter(ctx, &svcsdk.DeleteMetricFilterInput{
 			LogGroupName: desired.ko.Spec.Name,
 			FilterName:   f.FilterName,
 		})
-		rm.metrics.RecordAPICall("UPDATE", "DeleteMetricFilter", err)
-		if err != nil {
-			return err
+		rm.metrics.RecordAPICall("UPDATE", "DeleteMetricFilter", derr)
+		if derr != nil {
+			return derr
 		}
 	}
-	for _, f := range toPut {
+	if err != nil {
+		return rm.putMetricFilters(ctx, desired.ko.Spec.Name, toPut)
+	}
+	return nil
+}
+
+func (rm *resourceManager) putMetricFilters(
+	ctx context.Context,
+	group *string,
+	filters []*svcapitypes.PutMetricFilterInput,
+) error {
+	for _, f := range filters {
 		input := &svcsdk.PutMetricFilterInput{
-			LogGroupName:  desired.ko.Spec.Name,
+			LogGroupName:  group,
 			FilterName:    f.FilterName,
 			FilterPattern: aws.String(aws.ToString(f.FilterPattern)),
 		}
@@ -73,7 +92,7 @@ func (rm *resourceManager) updateMetricFilters(ctx context.Context, desired, lat
 			}
 			input.MetricTransformations = append(input.MetricTransformations, out)
 		}
-		_, err = rm.sdkapi.PutMetricFilter(ctx, input)
+		_, err := rm.sdkapi.PutMetricFilter(ctx, input)
 		rm.metrics.RecordAPICall("UPDATE", "PutMetricFilter", err)
 		if err != nil {
 			return err
