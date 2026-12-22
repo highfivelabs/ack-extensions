@@ -3155,3 +3155,16 @@ types:
     unproven: "no moto proof yet; on the schema fake only"
   - typeName: AWS::BedrockAgentCore::GatewayRule
     unproven: "no moto proof yet; on the schema fake only"
+  # HFL-1556: types that waited on an ACK pull request; retire when ACK ships them
+  - typeName: AWS::APS::Scraper
+    unproven: "moto 5.2.5 has no aps; on the schema fake only"
+  - typeName: AWS::Bedrock::KnowledgeBase
+    unproven: "no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only"
+  - typeName: AWS::ElastiCache::GlobalReplicationGroup
+    unproven: "no moto backend yet (moto 5.2.5 has elasticache); on the schema fake only"
+  - typeName: AWS::Kinesis::StreamConsumer
+    unproven: "no moto backend yet (moto 5.2.5 has kinesis); on the schema fake only"
+  - typeName: AWS::OpenSearchServerless::SecurityConfig
+    unproven: "no moto backend yet (moto 5.2.5 has opensearchserverless); on the schema fake only"
+  - typeName: AWS::SSM::Association
+    unproven: "no moto backend yet (moto 5.2.5 has ssm); on the schema fake only"

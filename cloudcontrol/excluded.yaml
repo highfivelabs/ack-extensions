@@ -67,9 +67,6 @@ types:
   AWS::ECS::ClusterCapacityProviderAssociations: "ACK's ecs-controller Cluster has capacityProviders and defaultCapacityProviderStrategy"
   AWS::AutoScaling::LaunchConfiguration: "deprecated by AWS for launch templates (ACK's ec2-controller LaunchTemplate)"
   # Application tier: upstream has it in a pull request, or is building the service.
-  AWS::SSM::Association: "ACK ssm-controller pull request #85"
-  AWS::ElastiCache::GlobalReplicationGroup: "ACK elasticache-controller pull request #237"
-  AWS::APS::Scraper: "ACK prometheusservice-controller pull request #106"
   AWS::Redshift::Cluster: "ACK redshift-controller is being built (ClusterSubnetGroup merged, unreleased)"
   AWS::Redshift::ClusterParameterGroup: "ACK redshift-controller pull request #4"
   AWS::Redshift::ClusterSubnetGroup: "ACK redshift-controller, merged and unreleased"
@@ -86,11 +83,8 @@ types:
   AWS::Redshift::UsageLimit: "ACK redshift-controller is being built"
   # Tier 3 (batch 15), open ACK pull requests that add the type, read-only
   # 2026-11-12 (CLAUDE.md: upstream first).
-  AWS::Bedrock::KnowledgeBase: "ACK bedrockagent-controller pull request #31"
-  AWS::FSx::DataRepositoryAssociation: "ACK fsx-controller pull request #8"
-  AWS::Cassandra::Type: "ACK keyspaces-controller pull request #41"
-  AWS::Kinesis::StreamConsumer: "ACK kinesis-controller pull request #93"
-  AWS::OpenSearchServerless::SecurityConfig: "ACK opensearchserverless-controller pull request #48"
+  AWS::Cassandra::Type: "AWS lower-cases field types (the schema's propertyTransform), which the generic reconciler does not apply, on a create-only property (HFL-1556)"
+  AWS::FSx::DataRepositoryAssociation: "ACK's fsx-controller has it (v0.6.0)"
   # Too large to serve: its generated CRD is 9.3 MB, beyond the API
   # server's 1.5 MB limit on an object (etcd's request size).
   AWS::QuickSight::Template: "its CRD is 9.3 MB, beyond the API server's object size limit"

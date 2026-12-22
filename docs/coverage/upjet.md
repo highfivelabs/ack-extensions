@@ -6,12 +6,12 @@
 
 | | Before | After |
 | --- | ---: | ---: |
-| Cloud Control kinds with a reference field | 11 | 179 |
-| Upjet references applied (reference fields) | 0 | 215 |
+| Cloud Control kinds with a reference field | 11 | 180 |
+| Upjet references applied (reference fields) | 0 | 216 |
 | Upjet references that agree with the overlay's | | 14 |
-| Upjet hand examples running on the fake (`TestUpjetExamples`) | 0 | 189 |
-| Upjet hand examples the kind cannot express (listed) | | 400 |
-| ID format checks (agree / differ / other) | 0 | 316 / 94 / 133 |
+| Upjet hand examples running on the fake (`TestUpjetExamples`) | 0 | 192 |
+| Upjet hand examples the kind cannot express (listed) | | 404 |
+| ID format checks (agree / differ / other) | 0 | 319 / 94 / 136 |
 | Late-init checks | 0 | 22 |
 | Secret checks (exposed / listed / not top-level) | 0 | 0 / 1 / 2 |
 | Disagreements found (listed, not applied) | 0 | 6 |
@@ -25,9 +25,9 @@
 | --- | ---: |
 | moto | 73 |
 | none | 2 |
-| schema fake only | 1338 |
+| schema fake only | 1344 |
 
-Upjet's flag on the same kinds: tested 459, not tested 84, no Upjet resource 870.
+Upjet's flag on the same kinds: tested 465, not tested 84, no Upjet resource 870.
 
 ## Our ACK-generated kinds: Upjet's references against `generator.yaml`
 
@@ -125,7 +125,7 @@ A reference Upjet gives one of our ACK-generated kinds, to a target served here,
 
 ## Gaps Upjet has a resource for (ranked)
 
-API resources with an Upjet resource and no kind here, ACK's or ours: 96. Ranked by tier (a resource `foundation.yaml` marks covered inline, as a field of another kind, last), then whether Cloud Control could serve it (provisionable, CRD accepted), Upjet's tested flag, a hand example, and references to kinds served here. All are in [upjet-gaps.csv](upjet-gaps.csv). The join inherits the catalog mapping's precision (a name and attribute match): check the Terraform name before starting one. The first 30:
+API resources with an Upjet resource and no kind here, ACK's or ours: 90. Ranked by tier (a resource `foundation.yaml` marks covered inline, as a field of another kind, last), then whether Cloud Control could serve it (provisionable, CRD accepted), Upjet's tested flag, a hand example, and references to kinds served here. All are in [upjet-gaps.csv](upjet-gaps.csv). The join inherits the catalog mapping's precision (a name and attribute match): check the Terraform name before starting one. The first 30:
 
 | Rank | Resource | Tier | Upjet | Tested | References (to served) | Hand examples | Cloud Control |
 | ---: | --- | ---: | --- | --- | ---: | ---: | --- |
@@ -144,18 +144,18 @@ API resources with an Upjet resource and no kind here, ACK's or ours: 96. Ranked
 | 13 | `redshift/Cluster` | 2 | `aws_redshift_cluster` | yes | 4 (4) | 2 | FULLY_MUTABLE |
 | 14 | `s3tables/TableBucketPolicy` | 2 | `aws_s3tables_table_bucket_policy aws_s3tables_table_bucket_replication` | yes | 4 (4) | 2 | FULLY_MUTABLE |
 | 15 | `lambda/EventInvokeConfig` | 2 | `aws_lambda_function_event_invoke_config` | yes | 2 (2) | 2 | FULLY_MUTABLE |
-| 16 | `ssm/Association` | 2 | `aws_ssm_association` | yes | 2 (2) | 2 | FULLY_MUTABLE |
-| 17 | `ecs/ClusterCapacityProviderAssociations` | 2 | `aws_ecs_cluster_capacity_providers` | yes | 1 (1) | 1 | FULLY_MUTABLE |
-| 18 | `elasticache/GlobalReplicationGroup` | 2 | `aws_elasticache_global_replication_group` | yes | 1 (1) | 1 | FULLY_MUTABLE |
-| 19 | `inspector/AssessmentTemplate` | 2 | `aws_inspector_assessment_template` | yes | 2 (1) | 1 | IMMUTABLE |
-| 20 | `redshift/ClusterSubnetGroup` | 2 | `aws_redshift_subnet_group` | yes | 1 (1) | 1 | FULLY_MUTABLE |
-| 21 | `redshift/EndpointAccess` | 2 | `aws_redshift_endpoint_access` | yes | 3 (1) | 1 | FULLY_MUTABLE |
-| 22 | `redshift/EventSubscription` | 2 | `aws_redshift_event_subscription` | yes | 2 (1) | 1 | FULLY_MUTABLE |
-| 23 | `redshift/ScheduledAction` | 2 | `aws_redshift_scheduled_action` | yes | 1 (1) | 2 | FULLY_MUTABLE |
-| 24 | `redshift/SnapshotCopyGrant` | 2 | `aws_redshift_snapshot_copy_grant` | yes | 1 (1) | 1 | FULLY_MUTABLE |
-| 25 | `autoscaling/LaunchConfiguration` | 2 | `aws_launch_configuration` | yes | 0 (0) | 2 | IMMUTABLE |
-| 26 | `inspector/AssessmentTarget` | 2 | `aws_inspector_assessment_target` | yes | 1 (0) | 1 | FULLY_MUTABLE |
-| 27 | `inspector/ResourceGroup` | 2 | `aws_inspector_resource_group` | yes | 0 (0) | 1 | IMMUTABLE |
-| 28 | `redshift/ClusterParameterGroup` | 2 | `aws_redshift_parameter_group` | yes | 0 (0) | 1 | FULLY_MUTABLE |
-| 29 | `redshift/SnapshotSchedule` | 2 | `aws_redshift_snapshot_schedule aws_redshift_snapshot_schedule_association` | yes | 2 (0) | 2 | FULLY_MUTABLE |
-| 30 | `redshift/UsageLimit` | 2 | `aws_redshift_usage_limit` | yes | 1 (0) | 1 | FULLY_MUTABLE |
+| 16 | `ecs/ClusterCapacityProviderAssociations` | 2 | `aws_ecs_cluster_capacity_providers` | yes | 1 (1) | 1 | FULLY_MUTABLE |
+| 17 | `inspector/AssessmentTemplate` | 2 | `aws_inspector_assessment_template` | yes | 2 (1) | 1 | IMMUTABLE |
+| 18 | `redshift/ClusterSubnetGroup` | 2 | `aws_redshift_subnet_group` | yes | 1 (1) | 1 | FULLY_MUTABLE |
+| 19 | `redshift/EndpointAccess` | 2 | `aws_redshift_endpoint_access` | yes | 3 (1) | 1 | FULLY_MUTABLE |
+| 20 | `redshift/EventSubscription` | 2 | `aws_redshift_event_subscription` | yes | 2 (1) | 1 | FULLY_MUTABLE |
+| 21 | `redshift/ScheduledAction` | 2 | `aws_redshift_scheduled_action` | yes | 1 (1) | 2 | FULLY_MUTABLE |
+| 22 | `redshift/SnapshotCopyGrant` | 2 | `aws_redshift_snapshot_copy_grant` | yes | 1 (1) | 1 | FULLY_MUTABLE |
+| 23 | `autoscaling/LaunchConfiguration` | 2 | `aws_launch_configuration` | yes | 0 (0) | 2 | IMMUTABLE |
+| 24 | `inspector/AssessmentTarget` | 2 | `aws_inspector_assessment_target` | yes | 1 (0) | 1 | FULLY_MUTABLE |
+| 25 | `inspector/ResourceGroup` | 2 | `aws_inspector_resource_group` | yes | 0 (0) | 1 | IMMUTABLE |
+| 26 | `redshift/ClusterParameterGroup` | 2 | `aws_redshift_parameter_group` | yes | 0 (0) | 1 | FULLY_MUTABLE |
+| 27 | `redshift/SnapshotSchedule` | 2 | `aws_redshift_snapshot_schedule aws_redshift_snapshot_schedule_association` | yes | 2 (0) | 2 | FULLY_MUTABLE |
+| 28 | `redshift/UsageLimit` | 2 | `aws_redshift_usage_limit` | yes | 1 (0) | 1 | FULLY_MUTABLE |
+| 29 | `sns/TopicPolicy` | 2 | `aws_sns_topic_policy` | yes | 1 (1) | 1 | NON_PROVISIONABLE, CRD: not provisionable |
+| 30 | `sqs/QueuePolicy` | 2 | `aws_sqs_queue_policy` | yes | 1 (1) | 1 | NON_PROVISIONABLE, CRD: not provisionable |
