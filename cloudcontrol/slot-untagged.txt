@@ -69,7 +69,6 @@ AWS::Bedrock::PromptVersion
 AWS::Bedrock::ResourcePolicy
 AWS::BedrockAgentCore::PaymentConnector
 AWS::BedrockAgentCore::ResourcePolicy
-AWS::Cassandra::Type
 AWS::CertificateManager::Account
 AWS::CloudFormation::GeneratedTemplate
 AWS::CloudFormation::GuardHook

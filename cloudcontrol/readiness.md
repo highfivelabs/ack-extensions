@@ -9,8 +9,8 @@ Every `AWS::` type in the pinned schema zip, run through the same generator as `
 | platform-foundation | 241 | 234 | 186 | 48 | 234 | 216 | 39 | 35 | 35 | 35 |
 | security-adjacent | 112 | 94 | 87 | 7 | 94 | 89 | 22 | 4 | 4 | 4 |
 | application | 263 | 251 | 233 | 18 | 251 | 231 | 35 | 24 | 24 | 22 |
-| other | 1262 | 1190 | 1086 | 104 | 1190 | 1139 | 118 | 50 | 50 | 8 |
-| all | 1878 | 1769 | 1592 | 177 | 1769 | 1675 | 214 | 113 | 113 | 69 |
+| other | 1262 | 1190 | 1086 | 104 | 1190 | 1139 | 119 | 51 | 51 | 9 |
+| all | 1878 | 1769 | 1592 | 177 | 1769 | 1675 | 215 | 114 | 114 | 70 |
 
 ## Foundation gaps (platform-foundation and security-adjacent types with no kind)
 

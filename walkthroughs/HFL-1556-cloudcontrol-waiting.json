@@ -1,5 +1,5 @@
 {
-  "summary": "Seven types that waited on open ACK pull requests are served as Cloud Control kinds. CI's per-package test deadline is raised from 30 to 45 minutes.",
+  "summary": "Six types that waited on open ACK pull requests are served as Cloud Control kinds. CI's per-package test deadline is raised from 30 to 45 minutes.",
   "primer": {
     "question": "Should a type wait for ACK to ship it?",
     "use_cases": [

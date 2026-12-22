@@ -83,6 +83,7 @@ types:
   AWS::Redshift::UsageLimit: "ACK redshift-controller is being built"
   # Tier 3 (batch 15), open ACK pull requests that add the type, read-only
   # 2026-11-12 (CLAUDE.md: upstream first).
+  AWS::Cassandra::Type: "AWS lower-cases field types (the schema's propertyTransform), which the generic reconciler does not apply, on a create-only property (HFL-1556)"
   AWS::FSx::DataRepositoryAssociation: "ACK's fsx-controller has it (v0.6.0)"
   # Too large to serve: its generated CRD is 9.3 MB, beyond the API
   # server's 1.5 MB limit on an object (etcd's request size).

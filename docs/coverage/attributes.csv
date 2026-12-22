@@ -5870,10 +5870,10 @@ cassandra,Table,Tags[].Key,string,false,official,spec.tags[].key,,AWS::Cassandra
 cassandra,Table,Tags[].Value,string,false,official,spec.tags[].value,,AWS::Cassandra::Table.Tags[].Value,true
 cassandra,Table,WarmThroughput.ReadUnitsPerSecond,integer,false,none,,,AWS::Cassandra::Table.WarmThroughput.ReadUnitsPerSecond,true
 cassandra,Table,WarmThroughput.WriteUnitsPerSecond,integer,false,none,,,AWS::Cassandra::Table.WarmThroughput.WriteUnitsPerSecond,true
-cassandra,Type,Fields[].FieldName,string,true,ours,,spec.fields[].fieldName,AWS::Cassandra::Type.Fields[].FieldName,true
-cassandra,Type,Fields[].FieldType,string,true,ours,,spec.fields[].fieldType,AWS::Cassandra::Type.Fields[].FieldType,true
-cassandra,Type,KeyspaceName,string,true,ours,,spec.keyspaceName,AWS::Cassandra::Type.KeyspaceName,true
-cassandra,Type,TypeName,string,true,ours,,spec.typeName,AWS::Cassandra::Type.TypeName,true
+cassandra,Type,Fields[].FieldName,string,true,none,,,AWS::Cassandra::Type.Fields[].FieldName,true
+cassandra,Type,Fields[].FieldType,string,true,none,,,AWS::Cassandra::Type.Fields[].FieldType,true
+cassandra,Type,KeyspaceName,string,true,none,,,AWS::Cassandra::Type.KeyspaceName,true
+cassandra,Type,TypeName,string,true,none,,,AWS::Cassandra::Type.TypeName,true
 ce,AnomalyMonitor,MonitorDimension,string,false,ours,,spec.monitorDimension,AWS::CE::AnomalyMonitor.MonitorDimension,true
 ce,AnomalyMonitor,MonitorName,string,true,ours,,spec.monitorName,AWS::CE::AnomalyMonitor.MonitorName,true
 ce,AnomalyMonitor,MonitorSpecification,string,false,ours,,spec.monitorSpecification,AWS::CE::AnomalyMonitor.MonitorSpecification,true

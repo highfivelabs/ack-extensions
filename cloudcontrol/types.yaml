@@ -3139,8 +3139,6 @@ types:
     unproven: "moto 5.2.5 has no aps; on the schema fake only"
   - typeName: AWS::Bedrock::KnowledgeBase
     unproven: "no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only"
-  - typeName: AWS::Cassandra::Type
-    unproven: "moto 5.2.5 has no cassandra; on the schema fake only"
   - typeName: AWS::ElastiCache::GlobalReplicationGroup
     unproven: "no moto backend yet (moto 5.2.5 has elasticache); on the schema fake only"
   - typeName: AWS::Kinesis::StreamConsumer

@@ -243,7 +243,7 @@ AWS::Cases::RelatedItem,cases,RelatedItem,other,FULLY_MUTABLE,,RelatedItem (Clou
 AWS::Cases::Template,cases,Template,other,FULLY_MUTABLE,,Template (Cloud Control),ok,0,0,0,0,0,true
 AWS::Cassandra::Keyspace,cassandra,Keyspace,other,FULLY_MUTABLE,Keyspace,,ok,0,0,0,2,1,true
 AWS::Cassandra::Table,cassandra,Table,other,FULLY_MUTABLE,Table,,ok,0,0,0,2,3,true
-AWS::Cassandra::Type,cassandra,Type,other,IMMUTABLE,,Type (Cloud Control),ok,0,0,0,0,0,true
+AWS::Cassandra::Type,cassandra,Type,other,IMMUTABLE,,,ok,0,0,0,0,0,true
 AWS::CE::AnomalyMonitor,ce,AnomalyMonitor,other,FULLY_MUTABLE,,AnomalyMonitor (Cloud Control),ok,0,0,0,0,0,true
 AWS::CE::AnomalySubscription,ce,AnomalySubscription,other,FULLY_MUTABLE,,AnomalySubscription (Cloud Control),ok,0,0,0,0,0,true
 AWS::CE::CostCategory,ce,CostCategory,other,FULLY_MUTABLE,,CostCategory (Cloud Control),ok,0,0,0,0,0,true

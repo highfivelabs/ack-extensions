@@ -250,7 +250,7 @@ cases,RelatedItem,7,,0,RelatedItem (Cloud Control),7,0,false,ours RelatedItem (C
 cases,Template,10,,0,Template (Cloud Control),10,0,false,ours Template (Cloud Control) unproven on fake: moto 5.2.5 has no cases; on the schema fake only,10,0,10,0
 cassandra,Keyspace,6,Keyspace,5,,0,1,false,,6,5,0,1
 cassandra,Table,48,Table,10,,0,38,false,official_unmapped=10,40,10,0,30
-cassandra,Type,4,,0,Type (Cloud Control),4,0,false,ours Type (Cloud Control) unproven on fake: moto 5.2.5 has no cassandra; on the schema fake only,4,0,4,0
+cassandra,Type,4,,0,,0,4,false,,4,0,0,4
 ce,AnomalyMonitor,6,,0,AnomalyMonitor (Cloud Control),6,0,false,ours AnomalyMonitor (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ce); on the schema fake only,6,0,6,0
 ce,AnomalySubscription,9,,0,AnomalySubscription (Cloud Control),9,0,false,ours AnomalySubscription (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ce); on the schema fake only,9,0,9,0
 ce,CostCategory,7,,0,CostCategory (Cloud Control),7,0,false,ours CostCategory (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ce); on the schema fake only,7,0,7,0

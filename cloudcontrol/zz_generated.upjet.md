@@ -6,7 +6,7 @@
 
 | | Count |
 | --- | ---: |
-| Cloud Control kinds served | 1378 |
+| Cloud Control kinds served | 1377 |
 | with an Upjet resource | 510 |
 | of those, not tested by Upjet's maintainers | 83 |
 | kinds with a reference field, before (the overlay alone) | 11 |

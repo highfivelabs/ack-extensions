@@ -1379,7 +1379,6 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::NetworkManager::VpcAttachment` | `VpcAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 8 | 16 | 12 | 0 | 0 | 2 |
 | `AWS::APS::Scraper` | `Scraper.aps.cloudcontrol.aws.hfl.dev` | 7 | 3 | 2 | 0 | 0 | 11 |
 | `AWS::Bedrock::KnowledgeBase` | `KnowledgeBase.bedrock.cloudcontrol.aws.hfl.dev` | 6 | 6 | 18 | 0 | 0 | 54 |
-| `AWS::Cassandra::Type` | `Type.cassandra.cloudcontrol.aws.hfl.dev` | 3 | 5 | 6 | 0 | 0 | 0 |
 | `AWS::ElastiCache::GlobalReplicationGroup` | `GlobalReplicationGroup.elasticache.cloudcontrol.aws.hfl.dev` | 11 | 3 | 0 | 0 | 0 | 3 |
 | `AWS::Kinesis::StreamConsumer` | `StreamConsumer.kinesis.cloudcontrol.aws.hfl.dev` | 3 | 3 | 6 | 0 | 0 | 2 |
 | `AWS::OpenSearchServerless::SecurityConfig` | `SecurityConfig.opensearchserverless.cloudcontrol.aws.hfl.dev` | 6 | 1 | 6 | 0 | 0 | 5 |
@@ -18039,18 +18038,6 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - IAM actions (22): `bedrock:AssociateThirdPartyKnowledgeBase`, `bedrock:CreateKnowledgeBase`, `bedrock:DeleteKnowledgeBase`, `bedrock:GetKnowledgeBase`, `bedrock:ListDataSources`, `bedrock:ListTagsForResource`, `bedrock:TagResource`, `bedrock:UntagResource`, `bedrock:UpdateKnowledgeBase`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iam:PassRole`, `kms:CreateGrant`, `kms:Decrypt`, `kms:DescribeKey`, `kms:Encrypt`, `kms:GenerateDataKey`, `kms:GenerateDataKeyWithoutPlaintext`, `kms:RetireGrant`
 - Sensitive IAM actions: `iam:PassRole`, `kms:CreateGrant`, `kms:Decrypt`
 - Left out (list handler only): `bedrock:ListKnowledgeBases`
-
-## `AWS::Cassandra::Type`
-
-- Secret references (opted in, `secrets` in types.yaml): none
-- Write-only kept as plain fields: none
-- Of those, write-only strings that could be opted in if they are secrets: none
-- Create-only paths without a CEL rule: none
-- Nodes made `x-kubernetes-preserve-unknown-fields`: none
-- Read-only properties nested in writable objects (dropped): none
-- IAM actions (8): `cassandra:Create`, `cassandra:Drop`, `cassandra:Select`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`
-- Sensitive IAM actions: none
-- Left out (list handler only): none
 
 ## `AWS::ElastiCache::GlobalReplicationGroup`
 

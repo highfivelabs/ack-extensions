@@ -1368,7 +1368,6 @@ resources:
   - networkmanager.cloudcontrol.aws.hfl.dev_vpcattachments.yaml
   - aps.cloudcontrol.aws.hfl.dev_scrapers.yaml
   - bedrock.cloudcontrol.aws.hfl.dev_knowledgebases.yaml
-  - cassandra.cloudcontrol.aws.hfl.dev_types.yaml
   - elasticache.cloudcontrol.aws.hfl.dev_globalreplicationgroups.yaml
   - kinesis.cloudcontrol.aws.hfl.dev_streamconsumers.yaml
   - opensearchserverless.cloudcontrol.aws.hfl.dev_securityconfigs.yaml
