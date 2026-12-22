@@ -3,9 +3,8 @@
 name: Publish coverage
 
 on:
-  workflow_run:
-    workflows: [Measure coverage]
-    types: [completed]
+  schedule:
+    - cron: "4,14,24,34,44,54 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
@@ -16,14 +15,11 @@ jobs:
   comment:
     # The publisher runs from main and reads bounded CSV data from the PR run.
     # It never checks out PR code, restores caches or unpacks artifact paths.
-    if: >-
-      github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' &&
-      github.event.workflow_run.event == 'pull_request' &&
-      github.event.workflow_run.conclusion == 'success'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     concurrency:
-      group: coverage-comment-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
+      group: coverage-comments
     permissions:
       actions: read
       contents: read
@@ -38,7 +34,7 @@ jobs:
         run: python3 -B hack/coverage/reporting/comment.py
 
   history:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'workflow_run'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     concurrency:

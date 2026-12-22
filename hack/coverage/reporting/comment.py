@@ -2,12 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0
 """Publish one coverage comment from a read-only pull_request run."""
 
+from datetime import datetime, timedelta, timezone
 import io
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
+from urllib.parse import urlencode
 import zipfile
 
 from coverage_data import SHA, counts, kinds, report
@@ -35,41 +36,66 @@ def artifact_data(blob):
         return {entry.filename: archive.read(entry).decode() for entry in entries}
 
 
-def matches_pr(repo_id, run, metadata, pr):
+def matches_pr(repo_id, run, pr):
     source = run.get("head_repository") or {}
     head_repo = pr["head"].get("repo") or {}
     associated = {item["number"] for item in run["pull_requests"]}
     return (
         pr["state"] == "open"
         and pr["base"]["repo"]["id"] == repo_id
-        and pr["number"] == metadata["pr"]
         and (not associated or pr["number"] in associated)
         and source.get("id") == head_repo.get("id") is not None
         and pr["head"]["ref"] == run["head_branch"]
-        and pr["head"]["sha"] == run["head_sha"] == metadata["head"]
+        and pr["head"]["sha"] == run["head_sha"]
     )
 
 
-def publish(repo, event):
-    run = event["workflow_run"]
-    if run["event"] != "pull_request" or run["conclusion"] != "success" or run["path"] != ".github/workflows/coverage-measure.yml":
-        return
-    run_id, attempt = run["id"], run["run_attempt"]
-    root = f"repos/{repo}"
-    name = f"coverage-data-{attempt}"
+def pages(path):
+    return [item for page in json.loads(api(path, "--paginate", "--slurp")) for item in page]
+
+
+def existing_comment(root, number):
+    for comment in pages(f"{root}/issues/{number}/comments?per_page=100"):
+        match = MARKER.match(comment["body"] or "")
+        if comment["user"]["login"] == "github-actions[bot]" and match:
+            return comment["id"], tuple(map(int, match.groups()))
+    return None, (0, 0)
+
+
+def measurement(root, run):
+    name = f"coverage-data-{run['run_attempt']}"
+    run_id = run["id"]
     artifacts = json.loads(api(f"{root}/actions/runs/{run_id}/artifacts?name={name}"))["artifacts"]
     if len(artifacts) != 1 or artifacts[0]["expired"] or artifacts[0]["size_in_bytes"] > ARTIFACT_LIMIT:
         raise ValueError("expected one bounded, unexpired coverage artifact")
-    data = artifact_data(api(f"{root}/actions/artifacts/{artifacts[0]['id']}/zip"))
+    return artifact_data(api(f"{root}/actions/artifacts/{artifacts[0]['id']}/zip"))
+
+
+def publish(repo, repo_id, run, candidates, comments):
+    root = f"repos/{repo}"
+    run_id, attempt = run["id"], run["run_attempt"]
+    eligible = {}
+    for pr in candidates:
+        if matches_pr(repo_id, run, pr):
+            number = pr["number"]
+            if number not in comments:
+                comments[number] = existing_comment(root, number)
+            if comments[number][1] < (run_id, attempt):
+                eligible[number] = pr
+    if not eligible:
+        return
+
+    data = measurement(root, run)
     metadata = json.loads(data["event.json"])
     number = metadata["pr"]
-    if type(number) is not int or not 0 < number < 2**31 or not all(
+    if type(number) is not int or not all(
         isinstance(metadata[key], str) and SHA.fullmatch(metadata[key]) for key in ("base", "head")
     ):
         raise ValueError("invalid coverage metadata")
+    if number not in eligible or metadata["head"] != run["head_sha"]:
+        return
     pr = json.loads(api(f"{root}/pulls/{number}"))
-    if not matches_pr(event["repository"]["id"], run, metadata, pr):
-        print("Coverage source no longer matches this open pull request.")
+    if not matches_pr(repo_id, run, pr):
         return
 
     run_url = f"https://github.com/{repo}/actions/runs/{run_id}"
@@ -78,16 +104,38 @@ def publish(repo, event):
         kinds(data["base-resources.csv"]), kinds(data["head-resources.csv"]),
         metadata["base"], metadata["head"], run_url,
     )
-    pages = json.loads(api(f"{root}/issues/{number}/comments?per_page=100", "--paginate", "--slurp"))
-    for comment in (item for page in pages for item in page):
-        match = MARKER.match(comment["body"] or "")
-        if comment["user"]["login"] != "github-actions[bot]" or not match:
-            continue
-        if tuple(map(int, match.groups())) <= (run_id, attempt) and comment["body"] != body:
-            api(f"{root}/issues/comments/{comment['id']}", "--method", "PATCH", body={"body": body})
+    comment_id = comments[number][0]
+    if comment_id:
+        api(f"{root}/issues/comments/{comment_id}", "--method", "PATCH", body={"body": body})
+    else:
+        response = api(f"{root}/issues/{number}/comments", "--method", "POST", body={"body": body})
+        comment_id = json.loads(response)["id"]
+    comments[number] = (comment_id, (run_id, attempt))
+
+
+def publish_pending(repo, repo_id):
+    root = f"repos/{repo}"
+    candidates = pages(f"{root}/pulls?state=open&per_page=100")
+    if not candidates:
         return
-    api(f"{root}/issues/{number}/comments", "--method", "POST", body={"body": body})
+    # Overlap scheduled runs so a delayed or missed tick does not drop reports.
+    since = (datetime.now(timezone.utc) - timedelta(days=2)).isoformat(timespec="seconds")
+    query = urlencode({"event": "pull_request", "status": "success", "created": f">={since}", "per_page": 100})
+    runs = [
+        run
+        for page in json.loads(api(f"{root}/actions/workflows/coverage-measure.yml/runs?{query}", "--paginate", "--slurp"))
+        for run in page["workflow_runs"]
+    ]
+    comments = {}
+    failed = []
+    for run in sorted(runs, key=lambda item: (item["id"], item["run_attempt"]), reverse=True):
+        try:
+            publish(repo, repo_id, run, candidates, comments)
+        except (ValueError, KeyError, TypeError, zipfile.BadZipFile, subprocess.CalledProcessError):
+            failed.append(str(run["id"]))
+    if failed:
+        raise SystemExit("Unable to publish some coverage runs: " + ", ".join(failed))
 
 
 if __name__ == "__main__":
-    publish(os.environ["GITHUB_REPOSITORY"], json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text()))
+    publish_pending(os.environ["GITHUB_REPOSITORY"], int(os.environ["GITHUB_REPOSITORY_ID"]))

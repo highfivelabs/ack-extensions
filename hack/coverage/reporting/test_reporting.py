@@ -75,10 +75,10 @@ class CoverageTests(unittest.TestCase):
 
 class PublisherTests(unittest.TestCase):
     def test_fork_identity_and_stale_head(self):
-        self.assertTrue(matches_pr(10, RUN, METADATA, PR))
-        self.assertFalse(matches_pr(11, RUN, METADATA, PR))
-        self.assertFalse(matches_pr(10, {**RUN, "head_sha": BASE}, METADATA, PR))
-        self.assertFalse(matches_pr(10, {**RUN, "pull_requests": [{"number": 8}]}, METADATA, PR))
+        self.assertTrue(matches_pr(10, RUN, PR))
+        self.assertFalse(matches_pr(11, RUN, PR))
+        self.assertFalse(matches_pr(10, {**RUN, "head_sha": BASE}, PR))
+        self.assertFalse(matches_pr(10, {**RUN, "pull_requests": [{"number": 8}]}, PR))
 
     def test_archive_limits_and_paths(self):
         files = dict.fromkeys(FILES, "")
@@ -100,20 +100,18 @@ class PublisherTests(unittest.TestCase):
             "head-resources.csv": RESOURCES + "rds,A,NewKind\n",
         })
         artifacts = {"artifacts": [{"id": 88, "expired": False, "size_in_bytes": len(data)}]}
-        event = {"workflow_run": RUN, "repository": {"id": 10}}
         for comments, method, endpoint in (
             ([user_comment], "POST", "issues/7/comments"),
             ([user_comment, bot_comment], "PATCH", "issues/comments/100"),
         ):
-            responses = [artifacts, data, PR, [comments], {}]
+            responses = [[comments], artifacts, data, PR, {"id": 100}]
             api.side_effect = [reply if isinstance(reply, bytes) else json.dumps(reply).encode()
                                for reply in responses]
-            publish("owner/repo", event)
+            publish("owner/repo", 10, RUN, [PR], {})
             self.assertEqual(api.call_args.args, ("repos/owner/repo/" + endpoint, "--method", method))
             self.assertIn("NewKind", api.call_args.kwargs["body"]["body"])
         bot_comment["body"] = "<!-- coverage-delta run=43 attempt=1 -->\n"
         api.reset_mock()
-        api.side_effect = [json.dumps(artifacts).encode(), data, json.dumps(PR).encode(),
-                           json.dumps([[bot_comment]]).encode()]
-        publish("owner/repo", event)
-        self.assertEqual(api.call_count, 4)
+        api.side_effect = [json.dumps([[bot_comment]]).encode()]
+        publish("owner/repo", 10, RUN, [PR], {})
+        self.assertEqual(api.call_count, 1)

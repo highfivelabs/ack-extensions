@@ -8,7 +8,7 @@
 
 Measure coverage runs `hack/coverage/run.sh` at the pull request event's base SHA and head SHA, each in a detached worktree. Each revision uses its own generator, pinned inputs and CRDs. The report shows before and after counts and signed deltas for CloudFormation resources and distinct writable attributes, with separate columns for official ACK and the extra coverage from extensions. The totals row includes all services. Service rows appear when counts or the coverage generator's inventory of extension kinds change.
 
-Publish coverage creates or updates one comment on the pull request for a successful measurement. The comment names both measured SHAs. A late result for a superseded head is ignored. Very large diffs link to the complete generator CSVs in the run artifact. Re-running a measurement replaces the comment once the new result is available.
+Publish coverage checks for successful measurements every ten minutes on `main` and creates or updates one comment per pull request. It also runs when `main` advances and can be dispatched manually. Each check looks back two days so a delayed or missed tick can catch up. The comment names both measured SHAs. A late result for a superseded head is ignored. Very large diffs link to the complete generator CSVs in the run artifact. Re-running a measurement replaces the comment once the new result is available.
 
 ## Main history
 
