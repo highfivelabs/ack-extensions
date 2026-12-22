@@ -1166,6 +1166,18 @@ SQL Admin API manages them (gaps-gcp's `SQLUser.databaseRoles`). On AWS
 they are SQL inside the database, so they are out of scope for a
 controller of AWS APIs. Open question 2.
 
+**Redshift stopped waiting on upstream, 2026-12-22** (HFL-1548; section
+3). redshift-controller has no release; its `main` (`7b7f62e`) has
+`Cluster`, `ClusterParameterGroup` and `ClusterSubnetGroup` and ignores
+every other resource. The eleven types it ignores that Cloud Control can
+provision are served as Cloud Control kinds
+(`redshift.cloudcontrol.aws.hfl.dev`: `EndpointAccess`,
+`EndpointAuthorization`, `EventSubscription`, `Integration`,
+`QEV2IdcApplication`, `RedshiftIdcApplication`, `ScheduledAction`,
+`Snapshot`, `SnapshotCopyGrant`, `SnapshotSchedule`, `UsageLimit`), on the
+schema fake only; each retires when ACK ships it. The three on upstream's
+`main` are to be ACK-generated here from that code.
+
 ## 6. The kinds built
 
 ### 6.1 `iam.aws.hfl.dev` `RolePolicyAttachment`

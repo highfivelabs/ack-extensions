@@ -5757,6 +5757,46 @@ rules:
   - patch
   - update
 - apiGroups:
+  - redshift.cloudcontrol.aws.hfl.dev
+  resources:
+  - endpointaccesses
+  - endpointauthorizations
+  - eventsubscriptions
+  - integrations
+  - qev2idcapplications
+  - redshiftidcapplications
+  - scheduledactions
+  - snapshotcopygrants
+  - snapshots
+  - snapshotschedules
+  - usagelimits
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - redshift.cloudcontrol.aws.hfl.dev
+  resources:
+  - endpointaccesses/status
+  - endpointauthorizations/status
+  - eventsubscriptions/status
+  - integrations/status
+  - qev2idcapplications/status
+  - redshiftidcapplications/status
+  - scheduledactions/status
+  - snapshotcopygrants/status
+  - snapshots/status
+  - snapshotschedules/status
+  - usagelimits/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
   - redshiftserverless.cloudcontrol.aws.hfl.dev
   resources:
   - namespaces

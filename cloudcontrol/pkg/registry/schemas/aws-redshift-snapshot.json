@@ -1,0 +1,199 @@
+{
+  "additionalIdentifiers": [
+    [
+      "/properties/ClusterIdentifier",
+      "/properties/SnapshotIdentifier"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/SnapshotIdentifier",
+    "/properties/ClusterIdentifier"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "redshift:CreateClusterSnapshot",
+        "redshift:DescribeClusterSnapshots",
+        "redshift:CreateTags",
+        "redshift:DescribeClusters"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "redshift:DeleteClusterSnapshot",
+        "redshift:DescribeClusterSnapshots",
+        "redshift:DescribeClusters"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "redshift:DescribeClusterSnapshots"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "redshift:DescribeClusterSnapshots"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "redshift:ModifyClusterSnapshot",
+        "redshift:DescribeClusterSnapshots",
+        "redshift:CreateTags",
+        "redshift:DeleteTags"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/SnapshotArn"
+  ],
+  "properties": {
+    "AvailabilityZone": {
+      "type": "string"
+    },
+    "ClusterCreateTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "ClusterIdentifier": {
+      "maxLength": 63,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ClusterVersion": {
+      "type": "string"
+    },
+    "DBName": {
+      "type": "string"
+    },
+    "Encrypted": {
+      "type": "boolean"
+    },
+    "EncryptedWithHSM": {
+      "type": "boolean"
+    },
+    "EngineFullVersion": {
+      "type": "string"
+    },
+    "EnhancedVpcRouting": {
+      "type": "boolean"
+    },
+    "KmsKeyId": {
+      "type": "string"
+    },
+    "MaintenanceTrackName": {
+      "type": "string"
+    },
+    "ManualSnapshotRetentionPeriod": {
+      "maximum": 3653,
+      "minimum": -1,
+      "type": "integer"
+    },
+    "MasterUsername": {
+      "type": "string"
+    },
+    "NodeType": {
+      "type": "string"
+    },
+    "NumberOfNodes": {
+      "type": "integer"
+    },
+    "OwnerAccount": {
+      "type": "string"
+    },
+    "Port": {
+      "type": "integer"
+    },
+    "SnapshotArn": {
+      "pattern": "^arn:aws[a-zA-Z-]*:redshift:[a-z0-9-]+:[0-9]{12}:snapshot:[^:]+/[^:]+$",
+      "type": "string"
+    },
+    "SnapshotCreateTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "SnapshotIdentifier": {
+      "maxLength": 255,
+      "minLength": 1,
+      "type": "string"
+    },
+    "SnapshotType": {
+      "type": "string"
+    },
+    "Status": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    },
+    "VpcId": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/SnapshotArn",
+    "/properties/Status",
+    "/properties/SnapshotType",
+    "/properties/AvailabilityZone",
+    "/properties/ClusterCreateTime",
+    "/properties/MasterUsername",
+    "/properties/ClusterVersion",
+    "/properties/EngineFullVersion",
+    "/properties/SnapshotCreateTime",
+    "/properties/NodeType",
+    "/properties/NumberOfNodes",
+    "/properties/DBName",
+    "/properties/Port",
+    "/properties/VpcId",
+    "/properties/Encrypted",
+    "/properties/EncryptedWithHSM",
+    "/properties/KmsKeyId",
+    "/properties/EnhancedVpcRouting",
+    "/properties/MaintenanceTrackName",
+    "/properties/OwnerAccount"
+  ],
+  "required": [
+    "SnapshotIdentifier",
+    "ClusterIdentifier"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "redshift:CreateTags",
+      "redshift:DeleteTags",
+      "redshift:DescribeClusterSnapshots"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Redshift::Snapshot"
+}

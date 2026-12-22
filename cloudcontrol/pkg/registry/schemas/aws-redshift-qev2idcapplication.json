@@ -1,0 +1,128 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/IdcInstanceArn",
+    "/properties/Qev2IdcApplicationName"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "redshift:CreateQev2IdcApplication",
+        "redshift:CreateTags",
+        "sso:CreateApplication",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:PutApplicationGrant",
+        "sso:PutApplicationAccessScope",
+        "sso:PutApplicationAssignmentConfiguration",
+        "sso:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "redshift:DeleteQev2IdcApplication",
+        "sso:DeleteApplication"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "redshift:DescribeQev2IdcApplications"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "redshift:DescribeQev2IdcApplications"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "redshift:ModifyQev2IdcApplication",
+        "redshift:CreateTags",
+        "redshift:DeleteTags",
+        "sso:UpdateApplication"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Qev2IdcApplicationArn"
+  ],
+  "properties": {
+    "IdcDisplayName": {
+      "maxLength": 127,
+      "minLength": 1,
+      "pattern": "^[\\w+=,.@-]+$",
+      "type": "string"
+    },
+    "IdcInstanceArn": {
+      "type": "string"
+    },
+    "IdcManagedApplicationArn": {
+      "type": "string"
+    },
+    "IdcOnboardStatus": {
+      "type": "string"
+    },
+    "Qev2IdcApplicationArn": {
+      "type": "string"
+    },
+    "Qev2IdcApplicationName": {
+      "maxLength": 63,
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Qev2IdcApplicationArn",
+    "/properties/IdcManagedApplicationArn",
+    "/properties/IdcOnboardStatus"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "IdcInstanceArn",
+    "Qev2IdcApplicationName",
+    "IdcDisplayName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "redshift:CreateTags",
+      "redshift:DeleteTags",
+      "redshift:DescribeQev2IdcApplications"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Redshift::QEV2IdcApplication"
+}

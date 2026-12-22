@@ -1,0 +1,57 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlRedshiftSnapshot",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftSnapshotCreate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:CreateClusterSnapshot",
+        "redshift:CreateTags",
+        "redshift:DescribeClusterSnapshots",
+        "redshift:DescribeClusters"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftSnapshotRead",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DescribeClusterSnapshots"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftSnapshotUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:CreateTags",
+        "redshift:DeleteTags",
+        "redshift:DescribeClusterSnapshots",
+        "redshift:ModifyClusterSnapshot"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftSnapshotDelete",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DeleteClusterSnapshot",
+        "redshift:DescribeClusterSnapshots",
+        "redshift:DescribeClusters"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlRedshiftRedshiftIdcApplication",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftRedshiftIdcApplicationCreate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:CreateRedshiftIdcApplication",
+        "redshift:CreateTags",
+        "redshift:DescribeRedshiftIdcApplications",
+        "sso:CreateApplication",
+        "sso:GetApplicationGrant",
+        "sso:PutApplicationAccessScope",
+        "sso:PutApplicationAssignmentConfiguration",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:PutApplicationGrant",
+        "sso:TagResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftRedshiftIdcApplicationRead",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DescribeRedshiftIdcApplications",
+        "sso:GetApplicationAuthenticationMethod",
+        "sso:GetApplicationGrant",
+        "sso:ListApplicationAccessScopes",
+        "sso:ListApplicationAuthenticationMethods"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftRedshiftIdcApplicationUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:CreateTags",
+        "redshift:DeleteTags",
+        "redshift:DescribeRedshiftIdcApplications",
+        "redshift:ModifyRedshiftIdcApplication",
+        "sso:CreateApplication",
+        "sso:DeleteApplication",
+        "sso:DeleteApplicationAccessScope",
+        "sso:DeleteApplicationAuthenticationMethod",
+        "sso:DeleteApplicationGrant",
+        "sso:DescribeApplication",
+        "sso:GetApplicationAuthenticationMethod",
+        "sso:GetApplicationGrant",
+        "sso:ListApplicationAccessScopes",
+        "sso:ListApplicationAuthenticationMethods",
+        "sso:PutApplicationAccessScope",
+        "sso:PutApplicationAssignmentConfiguration",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:PutApplicationGrant",
+        "sso:TagResource",
+        "sso:UntagResource",
+        "sso:UpdateApplication"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftRedshiftIdcApplicationDelete",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DeleteRedshiftIdcApplication",
+        "sso:DeleteApplication",
+        "sso:UntagResource"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

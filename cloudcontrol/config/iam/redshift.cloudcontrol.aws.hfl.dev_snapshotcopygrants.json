@@ -1,0 +1,53 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlRedshiftSnapshotCopyGrant",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftSnapshotCopyGrantCreate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:CreateSnapshotCopyGrant",
+        "redshift:CreateTags",
+        "redshift:DescribeSnapshotCopyGrants"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftSnapshotCopyGrantRead",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DescribeSnapshotCopyGrants"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftSnapshotCopyGrantUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:CreateTags",
+        "redshift:DeleteTags",
+        "redshift:DescribeSnapshotCopyGrants"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftSnapshotCopyGrantDelete",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DeleteSnapshotCopyGrant"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

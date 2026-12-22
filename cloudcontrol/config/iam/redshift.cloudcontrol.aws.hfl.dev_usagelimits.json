@@ -1,0 +1,53 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlRedshiftUsageLimit",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftUsageLimitCreate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:CreateTags",
+        "redshift:CreateUsageLimit",
+        "redshift:DescribeUsageLimits"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftUsageLimitRead",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DescribeUsageLimits"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftUsageLimitUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:CreateTags",
+        "redshift:DeleteTags",
+        "redshift:ModifyUsageLimit"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftUsageLimitDelete",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DeleteUsageLimit"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

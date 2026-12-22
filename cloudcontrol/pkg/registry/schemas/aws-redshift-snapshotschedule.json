@@ -1,0 +1,119 @@
+{
+  "additionalIdentifiers": [
+    [
+      "/properties/ScheduleIdentifier"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ScheduleIdentifier",
+    "/properties/ScheduleDescription"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 127,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 255,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "redshift:CreateSnapshotSchedule",
+        "redshift:DescribeSnapshotSchedules",
+        "redshift:CreateTags"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "redshift:DeleteSnapshotSchedule",
+        "redshift:DescribeSnapshotSchedules"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "redshift:DescribeSnapshotSchedules"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "redshift:DescribeSnapshotSchedules"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "redshift:ModifySnapshotSchedule",
+        "redshift:DescribeSnapshotSchedules",
+        "redshift:CreateTags",
+        "redshift:DeleteTags"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
+    },
+    "AssociatedClusterCount": {
+      "type": "integer"
+    },
+    "ScheduleDefinitions": {
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "ScheduleDescription": {
+      "type": "string"
+    },
+    "ScheduleIdentifier": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/AssociatedClusterCount"
+  ],
+  "required": [
+    "ScheduleIdentifier",
+    "ScheduleDefinitions"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "redshift:CreateTags",
+      "redshift:DeleteTags",
+      "redshift:DescribeSnapshotSchedules"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Redshift::SnapshotSchedule"
+}

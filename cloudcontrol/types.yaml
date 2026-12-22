@@ -3134,3 +3134,26 @@ types:
     unproven: "no moto backend yet (moto 5.2.5 has networkmanager); on the schema fake only"
   - typeName: AWS::NetworkManager::VpcAttachment
     unproven: "no moto backend yet (moto 5.2.5 has networkmanager); on the schema fake only"
+  # HFL-1548: Redshift types ACK's controller ignores; retire when ACK ships them
+  - typeName: AWS::Redshift::EndpointAccess
+    unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
+  - typeName: AWS::Redshift::EndpointAuthorization
+    unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
+  - typeName: AWS::Redshift::EventSubscription
+    unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
+  - typeName: AWS::Redshift::Integration
+    unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
+  - typeName: AWS::Redshift::QEV2IdcApplication
+    unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
+  - typeName: AWS::Redshift::RedshiftIdcApplication
+    unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
+  - typeName: AWS::Redshift::ScheduledAction
+    unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
+  - typeName: AWS::Redshift::Snapshot
+    unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
+  - typeName: AWS::Redshift::SnapshotCopyGrant
+    unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
+  - typeName: AWS::Redshift::SnapshotSchedule
+    unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
+  - typeName: AWS::Redshift::UsageLimit
+    unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
