@@ -232,7 +232,7 @@ AWS::BillingConductor::CustomLineItem,billingconductor,CustomLineItem,other,FULL
 AWS::BillingConductor::PricingPlan,billingconductor,PricingPlan,other,FULLY_MUTABLE,,PricingPlan (Cloud Control),ok,0,0,0,0,0,true
 AWS::BillingConductor::PricingRule,billingconductor,PricingRule,other,FULLY_MUTABLE,,PricingRule (Cloud Control),ok,0,0,0,0,0,true
 AWS::Braket::SpendingLimit,braket,SpendingLimit,other,FULLY_MUTABLE,,SpendingLimit (Cloud Control),ok,0,0,0,0,0,true
-AWS::Budgets::Budget,budgets,Budget,other,FULLY_MUTABLE,,,ok,3,0,0,0,0,true
+AWS::Budgets::Budget,budgets,Budget,other,FULLY_MUTABLE,,Budget (Cloud Control),ok,3,0,0,0,0,true
 AWS::Budgets::BudgetsAction,budgets,BudgetsAction,other,FULLY_MUTABLE,,BudgetsAction (Cloud Control),ok,0,0,0,0,1,true
 AWS::Cases::Case,cases,Case,other,FULLY_MUTABLE,,Case (Cloud Control),ok,0,0,0,0,0,true
 AWS::Cases::CaseRule,cases,CaseRule,other,FULLY_MUTABLE,,CaseRule (Cloud Control),ok,0,0,0,0,0,true

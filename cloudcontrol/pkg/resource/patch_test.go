@@ -6,6 +6,7 @@ package resource
 import (
 	"encoding/json"
 	"errors"
+	"strings"
 	"testing"
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/registry"
@@ -50,6 +51,39 @@ func TestPatchUnorderedAndMerge(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := `[{"op":"replace","path":"/DataSources","value":{"Kubernetes":{"AuditLogs":{"Enable":true}},"S3Logs":{"Enable":false}}}]`
+	if js(ops) != want {
+		t.Errorf("ops %s\nwant %s", js(ops), want)
+	}
+}
+
+// A budget's filter expression takes one operator: changing it sends the new
+// one alone.
+func TestPatchReplacesBudgetFilterWhole(t *testing.T) {
+	s := registry.ByTypeName("AWS::Budgets::Budget").Schema()
+	budget := func(filter map[string]any) map[string]any {
+		return map[string]any{"Budget": map[string]any{"BudgetType": "COST", "TimeUnit": "MONTHLY", "FilterExpression": filter}}
+	}
+	leaf := map[string]any{"Key": "SERVICE", "Values": []any{"x"}}
+	ops, err := Patch(s, budget(map[string]any{"Tags": leaf}), budget(map[string]any{"Dimensions": leaf}), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := js(ops); strings.Contains(got, "Dimensions") || !strings.Contains(got, "Tags") {
+		t.Errorf("ops %s", got)
+	}
+}
+
+// A rotation rule switches form whole, and rotateImmediatelyOnUpdate goes
+// with every update.
+func TestPatchRotationSchedule(t *testing.T) {
+	s := registry.ByTypeName("AWS::SecretsManager::RotationSchedule").Schema()
+	desired := map[string]any{"SecretId": "s", "RotateImmediatelyOnUpdate": false, "RotationRules": map[string]any{"ScheduleExpression": "rate(10 days)"}}
+	observed := map[string]any{"SecretId": "s", "RotationRules": map[string]any{"AutomaticallyAfterDays": 30}}
+	ops, err := Patch(s, desired, observed, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := `[{"op":"replace","path":"/RotationRules","value":{"ScheduleExpression":"rate(10 days)"}},{"op":"add","path":"/RotateImmediatelyOnUpdate","value":false}]`
 	if js(ops) != want {
 		t.Errorf("ops %s\nwant %s", js(ops), want)
 	}

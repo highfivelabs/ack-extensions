@@ -1377,6 +1377,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::NetworkManager::TransitGatewayRegistration` | `TransitGatewayRegistration.networkmanager.cloudcontrol.aws.hfl.dev` | 2 | 0 | 12 | 0 | 0 | 0 |
 | `AWS::NetworkManager::TransitGatewayRouteTableAttachment` | `TransitGatewayRouteTableAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 5 | 15 | 4 | 0 | 0 | 0 |
 | `AWS::NetworkManager::VpcAttachment` | `VpcAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 8 | 16 | 12 | 0 | 0 | 2 |
+| `AWS::Budgets::Budget` | `Budget.budgets.cloudcontrol.aws.hfl.dev` | 3 | 1 | 4 | 0 | 3 | 0 |
 | `AWS::SecretsManager::RotationSchedule` | `RotationSchedule.secretsmanager.cloudcontrol.aws.hfl.dev` | 7 | 1 | 2 | 0 | 0 | 0 |
 
 ## `AWS::EC2::VPC`
@@ -18008,6 +18009,18 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - IAM actions (19): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:DescribeRegions`, `iam:CreateServiceLinkedRole`, `networkmanager:CreateVpcAttachment`, `networkmanager:DeleteAttachment`, `networkmanager:GetVpcAttachment`, `networkmanager:ListAttachmentNatConfigurations`, `networkmanager:ListAttachmentRoutingPolicyAssociations`, `networkmanager:ListTagsForResource`, `networkmanager:PutAttachmentRoutingPolicyLabel`, `networkmanager:RemoveAttachmentRoutingPolicyLabel`, `networkmanager:TagResource`, `networkmanager:UntagResource`, `networkmanager:UpdateAttachmentNatConfiguration`, `networkmanager:UpdateVpcAttachment`
 - Sensitive IAM actions: `iam:CreateServiceLinkedRole`
 - Left out (list handler only): `networkmanager:ListAttachments`
+
+## `AWS::Budgets::Budget`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Budget/FilterExpression/And/* (recursive definition Expression)`, `/properties/Budget/FilterExpression/Not (recursive definition Expression)`, `/properties/Budget/FilterExpression/Or/* (recursive definition Expression)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (11): `billing:GetBillingViewData`, `budgets:ListTagsForResource`, `budgets:ModifyBudget`, `budgets:TagResource`, `budgets:UntagResource`, `budgets:ViewBudget`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
 
 ## `AWS::SecretsManager::RotationSchedule`
 

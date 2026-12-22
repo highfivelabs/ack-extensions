@@ -1136,7 +1136,7 @@ became, by the list's rank on that day:
   controller for either service).
 - **A CRD that is not clean** (ranks 68, 69, 71, 73, 75, 76, 78, 92 and 93:
   `BedrockAgentCore::GatewayRule`, `CloudFormation::Stack`,
-  `RedshiftServerless::Snapshot`, `Budgets::Budget`, `IoT::Policy`,
+  `RedshiftServerless::Snapshot`, `IoT::Policy`,
   `Lex::Bot`, `ApiGateway::Model`, `EMR::Cluster`,
   `EMR::InstanceFleetConfig`): preserve-unknown nodes or skipped CEL rules
   in `cloudcontrol/readiness.csv`, which the batch tool refuses; a gap of
@@ -3370,14 +3370,23 @@ the Cloud Control route, so it is not built both ways.
   any live run (`docs/live-runs.md`; the live-test role's policies gain
   `ec2:ImportKeyPair`, `ec2:DescribeKeyPairs` and `ec2:DeleteKeyPair`).
 
+### 6.51b `AWS::Budgets::Budget` (HFL-1558)
+
+Added by hand to `cloudcontrol/types.yaml` (2026-12-22); three recursive
+`FilterExpression` operators accept any shape, and the expression is
+replaced whole on update. Schema fake only; a live run is owed.
+
 ### 6.51c `AWS::SecretsManager::RotationSchedule` (HFL-1578)
 
 Served as a Cloud Control kind (2026-12-22) rather than as fields on a copy
 of ACK's `Secret` from secretsmanager-controller pull request #69 (open):
 the kind leaves ACK's `Secret` alone, and retires if ACK ships rotation.
-Schema fake only; a live run is owed. `hostedRotationLambda` needs a
-CloudFormation transform, which Cloud Control does not apply (not tried):
-name an existing function in `rotationLambdaARN`.
+`rotationRules` is replaced whole and `rotateImmediatelyOnUpdate` goes with
+every update. Schema fake only; a live run is owed. `hostedRotationLambda`
+needs a CloudFormation transform, which Cloud Control does not apply (not
+tried): name an existing function in `rotationLambdaARN`. Give `secretId` as
+the ARN: if the handler reads a name back as an ARN, the create-only
+difference is terminal (not checked).
 
 ## 7. The operator: ACK's identity, beside ACK's controller
 

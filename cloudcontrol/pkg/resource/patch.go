@@ -5,6 +5,7 @@ package resource
 
 import (
 	"fmt"
+	"slices"
 	"sort"
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/cfn"
@@ -84,7 +85,36 @@ func Patch(s *cfn.Schema, desired, observed map[string]any, writeOnlyChanged boo
 		}
 		ops = append(ops, Op{Op: "replace", Path: "/" + k, Value: mergeOver(s, sets.ReadOnly, ptr, prop, dv, ov)})
 	}
+	if len(ops) > 0 {
+		ops = withAlwaysSent(s, desired, ops)
+	}
 	return ops, nil
+}
+
+// alwaysSent are write-only properties whose absence from an update means
+// something else than "unchanged": the read model cannot carry them, so they
+// go with every update.
+var alwaysSent = map[string][]string{
+	// Left out, the handler rotates the secret at once.
+	"AWS::SecretsManager::RotationSchedule": {"RotateImmediatelyOnUpdate"},
+}
+
+func withAlwaysSent(s *cfn.Schema, desired map[string]any, ops []Op) []Op {
+	for _, k := range alwaysSent[s.TypeName] {
+		if desired[k] != nil && !slices.ContainsFunc(ops, func(o Op) bool { return o.Path == "/"+k }) {
+			ops = append(ops, Op{Op: "add", Path: "/" + k, Value: desired[k]})
+		}
+	}
+	return ops
+}
+
+// replacedWhole are objects AWS takes one member of, which their schema does
+// not say (no oneOf): merging an observed member into the desired one would
+// send two.
+var replacedWhole = map[string]bool{
+	"AWS::Budgets::Budget/properties/Budget/FilterExpression": true,
+	// RotateSecret takes a schedule expression or a number of days.
+	"AWS::SecretsManager::RotationSchedule/properties/RotationRules": true,
 }
 
 // mergeOver lays desired over observed for objects with declared
@@ -94,7 +124,7 @@ func mergeOver(s *cfn.Schema, readOnly cfn.PointerSet, ptr string, p *cfn.Prop, 
 	d, ok1 := desired.(map[string]any)
 	o, ok2 := observed.(map[string]any)
 	props := s.ObjectProperties(p)
-	if !ok1 || !ok2 || props == nil {
+	if !ok1 || !ok2 || props == nil || replacedWhole[s.TypeName+ptr] {
 		return desired
 	}
 	out := map[string]any{}
