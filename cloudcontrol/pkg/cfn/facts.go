@@ -47,8 +47,13 @@ func dropProse(v any) {
 				dropProse(child)
 			}
 		}
+		handlers, _ := x["handlers"].(map[string]any)
+		for _, value := range handlers {
+			handler, _ := value.(map[string]any)
+			dropProse(handler["handlerSchema"])
+		}
 		for _, key := range []string{
-			"items", "additionalItems", "additionalProperties", "prefixItems",
+			"typeConfiguration", "items", "additionalItems", "additionalProperties", "prefixItems",
 			"unevaluatedItems", "unevaluatedProperties", "contains", "propertyNames",
 			"oneOf", "anyOf", "allOf", "not", "if", "then", "else", "contentSchema",
 		} {
