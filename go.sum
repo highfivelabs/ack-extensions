@@ -90,6 +90,8 @@ github.com/aws/aws-sdk-go-v2/service/organizations v1.37.4 h1:tnZdzF6NRpkixgjgpI
 github.com/aws/aws-sdk-go-v2/service/organizations v1.37.4/go.mod h1:+cn2w8QsHagJJeNGw6GnC+PtffLpF0cEMPoEX2noWWU=
 github.com/aws/aws-sdk-go-v2/service/rds v1.93.8 h1:arPMUy5db44S/YN1AIPIDHGkD6zd1Ov00JWY+Z2YDL4=
 github.com/aws/aws-sdk-go-v2/service/rds v1.93.8/go.mod h1:y3BbL7G7qwMzJsSV1LH90Y/n91PukXPy3TqGg1VVESE=
+github.com/aws/aws-sdk-go-v2/service/redshift v1.71.6 h1:zs2Y6cncJortrymZejl7ojEYgemrkckWpO9MvoPkXcs=
+github.com/aws/aws-sdk-go-v2/service/redshift v1.71.6/go.mod h1:A1dvQydJomqM8AaVW5PViZ5vnqQE/T90OjBuDL16vOs=
 github.com/aws/aws-sdk-go-v2/service/route53 v1.48.3 h1:9m6dc70AMaAIwephy90ApV/smdya4XA48zCWQTITcJE=
 github.com/aws/aws-sdk-go-v2/service/route53 v1.48.3/go.mod h1:CpxUf0l25aMre5K8cD0L2UeivINz0wiWM+CiWrHRxho=
 github.com/aws/aws-sdk-go-v2/service/route53resolver v1.34.9 h1:shcMHkZS3W0XvJlXFSgiVCnXMD+ACO5MLvIxjtNjK0M=

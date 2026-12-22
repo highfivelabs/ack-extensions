@@ -433,6 +433,29 @@ policies:
       - '*'
       sid: ServiceRds
     - actions:
+      - redshift:CreateCluster
+      - redshift:CreateClusterParameterGroup
+      - redshift:CreateClusterSubnetGroup
+      - redshift:CreateTags
+      - redshift:DeleteCluster
+      - redshift:DeleteClusterParameterGroup
+      - redshift:DeleteClusterSubnetGroup
+      - redshift:DeleteTags
+      - redshift:DescribeClusterParameterGroups
+      - redshift:DescribeClusterParameters
+      - redshift:DescribeClusterSubnetGroups
+      - redshift:DescribeClusters
+      - redshift:ModifyCluster
+      - redshift:ModifyClusterIamRoles
+      - redshift:ModifyClusterParameterGroup
+      - redshift:ModifyClusterSnapshotSchedule
+      - redshift:ModifyClusterSubnetGroup
+      - redshift:ResetClusterParameterGroup
+      effect: Allow
+      resources:
+      - '*'
+      sid: ServiceRedshift
+    - actions:
       - route53:CreateHostedZone
       - route53:DeleteHostedZone
       - route53:GetQueryLoggingConfig

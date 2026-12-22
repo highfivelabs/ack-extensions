@@ -3382,6 +3382,28 @@ the Cloud Control route, so it is not built both ways.
   any live run (`docs/live-runs.md`; the live-test role's policies gain
   `ec2:ImportKeyPair`, `ec2:DescribeKeyPairs` and `ec2:DeleteKeyPair`).
 
+### 6.51 `redshift.aws.hfl.dev` `Cluster`, `ClusterSubnetGroup`, `ClusterParameterGroup`
+
+redshift-controller has no release. Read 2026-12-22: `main` (`7b7f62e`)
+has these three and ignores every other resource, so by section 3 they are
+served here from that code (HFL-1548), and retire when ACK releases it.
+
+- **Copied** (`UPSTREAM.md`): `generator.yaml`, `metadata.yaml`, the hook
+  templates and the hand-written `hooks*.go`, import paths only. Generated
+  by our generator at its pin (`v0.67.0`; upstream's is `v0.69.0`) from the
+  same models (`v1.47.3`): the generated `sdk`, `delta`, `manager`,
+  `references`, `resource` and `tags` files equal upstream's but for import
+  paths and API group.
+- **Proven on moto** (`TestRedshift`): the groups and a single-node cluster
+  made with references between them, then deleted. Upstream's unit tests
+  pass on our generated code.
+- **Not proven:** every modify (moto has no `ModifyClusterSubnetGroup`,
+  `ModifyClusterParameterGroup` or `ModifyClusterIamRoles`), the managed
+  master password, final snapshots and any live run.
+- **Where the manager runs:** an `ACKContext` naming `redshift` runs it.
+  Beside ACK it runs next to an ACK redshift-controller, which has no
+  release to install yet.
+
 ## 7. The operator: ACK's identity, beside ACK's controller
 
 ### 7.1 How ACK's controllers get their identity (read at the pins)

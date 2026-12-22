@@ -1431,11 +1431,11 @@ AWS::RDS::EventSubscription,rds,EventSubscription,application,FULLY_MUTABLE,,Eve
 AWS::RDS::GlobalCluster,rds,GlobalCluster,application,FULLY_MUTABLE,GlobalCluster,,ok,0,0,0,0,0,true
 AWS::RDS::Integration,rds,Integration,application,FULLY_MUTABLE,,Integration (Cloud Control),ok,0,0,0,0,1,true
 AWS::RDS::OptionGroup,rds,OptionGroup,application,FULLY_MUTABLE,,OptionGroup,ok,0,0,0,0,1,true
-AWS::Redshift::Cluster,redshift,Cluster,application,FULLY_MUTABLE,,,ok,0,0,2,6,4,true
-AWS::Redshift::ClusterParameterGroup,redshift,ClusterParameterGroup,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
+AWS::Redshift::Cluster,redshift,Cluster,application,FULLY_MUTABLE,,Cluster,ok,0,0,2,6,4,true
+AWS::Redshift::ClusterParameterGroup,redshift,ClusterParameterGroup,application,FULLY_MUTABLE,,ClusterParameterGroup,ok,0,0,0,0,0,true
 AWS::Redshift::ClusterSecurityGroup,redshift,ClusterSecurityGroup,application,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
 AWS::Redshift::ClusterSecurityGroupIngress,redshift,ClusterSecurityGroupIngress,application,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Redshift::ClusterSubnetGroup,redshift,ClusterSubnetGroup,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
+AWS::Redshift::ClusterSubnetGroup,redshift,ClusterSubnetGroup,application,FULLY_MUTABLE,,ClusterSubnetGroup,ok,0,0,0,0,0,true
 AWS::Redshift::EndpointAccess,redshift,EndpointAccess,application,FULLY_MUTABLE,,EndpointAccess (Cloud Control),ok,0,0,0,0,0,true
 AWS::Redshift::EndpointAuthorization,redshift,EndpointAuthorization,application,FULLY_MUTABLE,,EndpointAuthorization (Cloud Control),ok,0,0,0,1,0,true
 AWS::Redshift::EventSubscription,redshift,EventSubscription,application,FULLY_MUTABLE,,EventSubscription (Cloud Control),ok,0,0,0,0,0,true
