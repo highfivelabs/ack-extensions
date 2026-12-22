@@ -7,6 +7,8 @@ resources:
   - bases/autoscaling.aws.hfl.dev_autoscalinggroups.yaml
   - bases/autoscaling.aws.hfl.dev_scalingpolicies.yaml
   - bases/autoscaling.aws.hfl.dev_scheduledactions.yaml
+  - bases/autoscaling.aws.hfl.dev_lifecyclehooks.yaml
+  - bases/autoscaling.aws.hfl.dev_trafficsourceattachments.yaml
   - bases/cloudwatchlogs.aws.hfl.dev_loggroups.yaml
   - bases/ec2.aws.hfl.dev_customergateways.yaml
   - bases/ec2.aws.hfl.dev_keypairs.yaml

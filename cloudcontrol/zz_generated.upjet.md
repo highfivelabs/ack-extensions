@@ -6,8 +6,8 @@
 
 | | Count |
 | --- | ---: |
-| Cloud Control kinds served | 1382 |
-| with an Upjet resource | 511 |
+| Cloud Control kinds served | 1383 |
+| with an Upjet resource | 512 |
 | of those, not tested by Upjet's maintainers | 84 |
 | kinds with a reference field, before (the overlay alone) | 11 |
 | kinds with a reference field, after (with Upjet's) | 181 |
@@ -17,8 +17,8 @@
 | Upjet references the overlay already had | 14 |
 | Upjet references that disagree (listed, not applied) | 6 |
 | Upjet references not applied (reason in the CSV) | 455 |
-| example checks | fixture 191, not-expressible 401 |
-| id checks | agrees 320, differs 93, listed 132 |
+| example checks | fixture 191, not-expressible 403 |
+| id checks | agrees 320, differs 93, listed 133 |
 | late-init checks | agrees 8, n/a 14 |
 | secret checks | listed 1, n/a 2 |
 
@@ -1008,6 +1008,8 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::NetworkManager::TransitGatewayRegistration` | `examples/networkmanager/cluster/v1beta1/transitgatewayregistration.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: globalNetworkId, transitGatewayArn |
 | `AWS::NetworkManager::VpcAttachment` | `examples/networkmanager/cluster/v1beta1/vpcattachment.yaml` | not-expressible | subnet_arns (by reference): SubnetArns is not a string |
 | `AWS::NetworkManager::VpcAttachment` | `examples/networkmanager/cluster/v1beta2/vpcattachment.yaml` | not-expressible | subnet_arns (by reference): SubnetArns is not a string |
+| `AWS::Budgets::Budget` | `examples/budgets/cluster/v1beta1/budget.yaml` | not-expressible | budget_type: no top-level property of that name |
+| `AWS::Budgets::Budget` | `examples/budgets/cluster/v1beta2/budget.yaml` | not-expressible | budget_type: no top-level property of that name |
 | `AWS::Redshift::EndpointAccess` | `examples/redshift/cluster/v1beta1/endpointaccess.yaml` | not-expressible | required EndpointName is not in the example |
 | `AWS::Redshift::EventSubscription` | `examples/redshift/cluster/v1beta1/eventsubscription.yaml` | not-expressible | required SubscriptionName is not in the example |
 | `AWS::Redshift::ScheduledAction` | `examples/redshift/cluster/v1beta1/scheduledaction.yaml` | not-expressible | required ScheduledActionName is not in the example |

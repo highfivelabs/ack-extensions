@@ -1,0 +1,36 @@
+{
+  "summary": "AWS::Budgets::Budget is served as a Cloud Control kind. CI's per-package test deadline is raised from 30 to 45 minutes.",
+  "primer": {
+    "question": "Can a cost budget be declared?",
+    "use_cases": [
+      {
+        "name": "A team declares a monthly cost budget",
+        "teams": [
+          "Deploying team"
+        ],
+        "resources": [
+          "Budget"
+        ],
+        "decided": [
+          "Add Budget to the Cloud Control list by hand"
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Add Budget to the Cloud Control list by hand",
+      "rationale": "The type is used by our Terraform estate and has a published schema.",
+      "example": "A team creates a Budget object with a monthly limit and AWS tracks spend against it.",
+      "eli5": "A spending alarm you can write down in Kubernetes."
+    }
+  ],
+  "risks": [
+    "Permissions: each new kind gets a generated IAM policy document and the Cloud Control manager's ClusterRole may manage the kind. An environment's AWS role gets nothing until someone attaches the policy.",
+    "Secrets: none added. Budget notification addresses are written in the object.",
+    "Three recursive filter fields accept any shape.",
+    "Proven against the schema fake only; no live run."
+  ],
+  "questions": []
+}

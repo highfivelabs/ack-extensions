@@ -1136,7 +1136,7 @@ became, by the list's rank on that day:
   controller for either service).
 - **A CRD that is not clean** (ranks 68, 69, 71, 73, 75, 76, 78, 92 and 93:
   `BedrockAgentCore::GatewayRule`, `CloudFormation::Stack`,
-  `RedshiftServerless::Snapshot`, `Budgets::Budget`, `IoT::Policy`,
+  `RedshiftServerless::Snapshot`, `IoT::Policy`,
   `Lex::Bot`, `ApiGateway::Model`, `EMR::Cluster`,
   `EMR::InstanceFleetConfig`): preserve-unknown nodes or skipped CEL rules
   in `cloudcontrol/readiness.csv`, which the batch tool refuses; a gap of
@@ -1165,18 +1165,6 @@ The upstream recheck that day found:
 SQL Admin API manages them (gaps-gcp's `SQLUser.databaseRoles`). On AWS
 they are SQL inside the database, so they are out of scope for a
 controller of AWS APIs. Open question 2.
-
-**Redshift stopped waiting on upstream, 2026-12-22** (HFL-1548; section
-3). redshift-controller has no release; its `main` (`7b7f62e`) has
-`Cluster`, `ClusterParameterGroup` and `ClusterSubnetGroup` and ignores
-every other resource. The eleven types it ignores that Cloud Control can
-provision are served as Cloud Control kinds
-(`redshift.cloudcontrol.aws.hfl.dev`: `EndpointAccess`,
-`EndpointAuthorization`, `EventSubscription`, `Integration`,
-`QEV2IdcApplication`, `RedshiftIdcApplication`, `ScheduledAction`,
-`Snapshot`, `SnapshotCopyGrant`, `SnapshotSchedule`, `UsageLimit`), on the
-schema fake only; each retires when ACK ships it. The three on upstream's
-`main` are to be ACK-generated here from that code.
 
 ## 6. The kinds built
 
@@ -3382,6 +3370,24 @@ the Cloud Control route, so it is not built both ways.
   any live run (`docs/live-runs.md`; the live-test role's policies gain
   `ec2:ImportKeyPair`, `ec2:DescribeKeyPairs` and `ec2:DeleteKeyPair`).
 
+### 6.51b `AWS::Budgets::Budget` (HFL-1558)
+
+Added by hand to `cloudcontrol/types.yaml` (2026-12-22); three recursive
+`FilterExpression` operators accept any shape, and the expression is
+replaced whole on update. Schema fake only; a live run is owed.
+
+
+**Redshift stopped waiting on upstream, 2026-12-22** (HFL-1548; section
+3). redshift-controller has no release; its `main` (`7b7f62e`) has
+`Cluster`, `ClusterParameterGroup` and `ClusterSubnetGroup` and ignores
+every other resource. The eleven types it ignores that Cloud Control can
+provision are served as Cloud Control kinds
+(`redshift.cloudcontrol.aws.hfl.dev`: `EndpointAccess`,
+`EndpointAuthorization`, `EventSubscription`, `Integration`,
+`QEV2IdcApplication`, `RedshiftIdcApplication`, `ScheduledAction`,
+`Snapshot`, `SnapshotCopyGrant`, `SnapshotSchedule`, `UsageLimit`), on the
+schema fake only; each retires when ACK ships it. The three on upstream's
+`main` are to be ACK-generated here from that code.
 ### 6.51 `redshift.aws.hfl.dev` `Cluster`, `ClusterSubnetGroup`, `ClusterParameterGroup`
 
 redshift-controller has no release. Read 2026-12-22: `main` (`7b7f62e`)

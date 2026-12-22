@@ -47,10 +47,16 @@ spec:
               value: ko://github.com/highfivelabs/ack-extensions/services/autoscaling/cmd/controller
             - name: MANAGER_IMAGE_CLOUDTRAIL
               value: ko://github.com/highfivelabs/ack-extensions/services/cloudtrail/cmd/controller
+            - name: MANAGER_IMAGE_CLOUDWATCHLOGS
+              value: ko://github.com/highfivelabs/ack-extensions/services/cloudwatchlogs/cmd/controller
             - name: MANAGER_IMAGE_EC2
               value: ko://github.com/highfivelabs/ack-extensions/services/ec2/cmd/controller
             - name: MANAGER_IMAGE_ECR
               value: ko://github.com/highfivelabs/ack-extensions/services/ecr/cmd/controller
+            - name: MANAGER_IMAGE_EFS
+              value: ko://github.com/highfivelabs/ack-extensions/services/efs/cmd/controller
+            - name: MANAGER_IMAGE_ELASTICACHE
+              value: ko://github.com/highfivelabs/ack-extensions/services/elasticache/cmd/controller
             - name: MANAGER_IMAGE_EVENTBRIDGE
               value: ko://github.com/highfivelabs/ack-extensions/services/eventbridge/cmd/controller
             - name: MANAGER_IMAGE_IAM

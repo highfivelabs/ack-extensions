@@ -3134,6 +3134,12 @@ types:
     unproven: "no moto backend yet (moto 5.2.5 has networkmanager); on the schema fake only"
   - typeName: AWS::NetworkManager::VpcAttachment
     unproven: "no moto backend yet (moto 5.2.5 has networkmanager); on the schema fake only"
+  # By hand (2026-12-22): a budget, which this company's and design partners'
+  # Terraform declares, and which hack/cloudcontrol-batch skips as not clean:
+  # its filter expression is recursive, so the CRD keeps three nodes as
+  # x-kubernetes-preserve-unknown-fields and Cloud Control validates them.
+  - typeName: AWS::Budgets::Budget
+    unproven: "no moto backend yet (moto 5.2.5 has budgets); on the schema fake only"
   # HFL-1548: Redshift types ACK's controller ignores; retire when ACK ships them
   - typeName: AWS::Redshift::EndpointAccess
     unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
