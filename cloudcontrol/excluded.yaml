@@ -70,9 +70,9 @@ types:
   AWS::SSM::Association: "ACK ssm-controller pull request #85"
   AWS::ElastiCache::GlobalReplicationGroup: "ACK elasticache-controller pull request #237"
   AWS::APS::Scraper: "ACK prometheusservice-controller pull request #106"
-  AWS::Redshift::Cluster: "ACK-generated here from redshift-controller main (plan section 3); HFL-1548"
-  AWS::Redshift::ClusterParameterGroup: "ACK-generated here from redshift-controller main (plan section 3); HFL-1548"
-  AWS::Redshift::ClusterSubnetGroup: "ACK-generated here from redshift-controller main (plan section 3); HFL-1548"
+  AWS::Redshift::Cluster: "build from ACK redshift-controller main as an ACK-generated kind (plan section 3); pull request #226, HFL-1548"
+  AWS::Redshift::ClusterParameterGroup: "build from ACK redshift-controller main as an ACK-generated kind (plan section 3); pull request #226, HFL-1548"
+  AWS::Redshift::ClusterSubnetGroup: "build from ACK redshift-controller main as an ACK-generated kind (plan section 3); pull request #226, HFL-1548"
   # Tier 3 (batch 15), open ACK pull requests that add the type, read-only
   # 2026-11-12 (CLAUDE.md: upstream first).
   AWS::Bedrock::KnowledgeBase: "ACK bedrockagent-controller pull request #31"
