@@ -1136,7 +1136,7 @@ became, by the list's rank on that day:
   controller for either service).
 - **A CRD that is not clean** (ranks 68, 69, 71, 73, 75, 76, 78, 92 and 93:
   `BedrockAgentCore::GatewayRule`, `CloudFormation::Stack`,
-  `RedshiftServerless::Snapshot`, `Budgets::Budget`, `IoT::Policy`,
+  `RedshiftServerless::Snapshot`, `IoT::Policy`,
   `Lex::Bot`, `ApiGateway::Model`, `EMR::Cluster`,
   `EMR::InstanceFleetConfig`): preserve-unknown nodes or skipped CEL rules
   in `cloudcontrol/readiness.csv`, which the batch tool refuses; a gap of
@@ -3369,6 +3369,12 @@ the Cloud Control route, so it is not built both ways.
   key pair has no `publicKeyMaterial`, so it cannot be re-imported) and
   any live run (`docs/live-runs.md`; the live-test role's policies gain
   `ec2:ImportKeyPair`, `ec2:DescribeKeyPairs` and `ec2:DeleteKeyPair`).
+
+### 6.51b `AWS::Budgets::Budget` (HFL-1558)
+
+Added by hand to `cloudcontrol/types.yaml` (2026-12-22); three recursive
+`FilterExpression` operators accept any shape, and the expression is
+replaced whole on update. Schema fake only; a live run is owed.
 
 ### 6.51a Types that waited on ACK pull requests, through Cloud Control (HFL-1556)
 

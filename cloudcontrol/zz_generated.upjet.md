@@ -6,8 +6,8 @@
 
 | | Count |
 | --- | ---: |
-| Cloud Control kinds served | 1377 |
-| with an Upjet resource | 510 |
+| Cloud Control kinds served | 1378 |
+| with an Upjet resource | 511 |
 | of those, not tested by Upjet's maintainers | 83 |
 | kinds with a reference field, before (the overlay alone) | 11 |
 | kinds with a reference field, after (with Upjet's) | 179 |
@@ -17,8 +17,8 @@
 | Upjet references the overlay already had | 14 |
 | Upjet references that disagree (listed, not applied) | 6 |
 | Upjet references not applied (reason in the CSV) | 469 |
-| example checks | fixture 192, not-expressible 399 |
-| id checks | agrees 317, differs 92, listed 134 |
+| example checks | fixture 192, not-expressible 401 |
+| id checks | agrees 317, differs 92, listed 135 |
 | late-init checks | agrees 8, n/a 14 |
 | secret checks | listed 1, n/a 2 |
 
@@ -1005,6 +1005,8 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::NetworkManager::TransitGatewayRegistration` | `examples/networkmanager/cluster/v1beta1/transitgatewayregistration.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: globalNetworkId, transitGatewayArn |
 | `AWS::NetworkManager::VpcAttachment` | `examples/networkmanager/cluster/v1beta1/vpcattachment.yaml` | not-expressible | subnet_arns (by reference): SubnetArns is not a string |
 | `AWS::NetworkManager::VpcAttachment` | `examples/networkmanager/cluster/v1beta2/vpcattachment.yaml` | not-expressible | subnet_arns (by reference): SubnetArns is not a string |
+| `AWS::Budgets::Budget` | `examples/budgets/cluster/v1beta1/budget.yaml` | not-expressible | budget_type: no top-level property of that name |
+| `AWS::Budgets::Budget` | `examples/budgets/cluster/v1beta2/budget.yaml` | not-expressible | budget_type: no top-level property of that name |
 | `AWS::APS::Scraper` | `examples/amp/cluster/v1beta1/scraper.yaml` | not-expressible | destination.amp: no such property |
 | `AWS::Bedrock::KnowledgeBase` | `examples/bedrockagent/cluster/v1beta1/knowledgebase.yaml` | not-expressible | storage_configuration.s3_vectors_configuration.index_arn (by reference): no top-level property of that name |
 | `AWS::ElastiCache::GlobalReplicationGroup` | `examples/elasticache/cluster/v1beta1/globalreplicationgroup.yaml` | not-expressible | primary_replication_group_id (by reference): no top-level property of that name |

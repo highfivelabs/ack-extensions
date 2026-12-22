@@ -10,8 +10,8 @@
 | Upjet references applied (reference fields) | 0 | 215 |
 | Upjet references that agree with the overlay's | | 14 |
 | Upjet hand examples running on the fake (`TestUpjetExamples`) | 0 | 192 |
-| Upjet hand examples the kind cannot express (listed) | | 399 |
-| ID format checks (agree / differ / other) | 0 | 317 / 92 / 134 |
+| Upjet hand examples the kind cannot express (listed) | | 401 |
+| ID format checks (agree / differ / other) | 0 | 317 / 92 / 135 |
 | Late-init checks | 0 | 22 |
 | Secret checks (exposed / listed / not top-level) | 0 | 0 / 1 / 2 |
 | Disagreements found (listed, not applied) | 0 | 6 |
@@ -25,9 +25,9 @@
 | --- | ---: |
 | moto | 73 |
 | none | 2 |
-| schema fake only | 1337 |
+| schema fake only | 1338 |
 
-Upjet's flag on the same kinds: tested 460, not tested 83, no Upjet resource 869.
+Upjet's flag on the same kinds: tested 461, not tested 83, no Upjet resource 869.
 
 ## Our ACK-generated kinds: Upjet's references against `generator.yaml`
 
@@ -125,7 +125,7 @@ A reference Upjet gives one of our ACK-generated kinds, to a target served here,
 
 ## Gaps Upjet has a resource for (ranked)
 
-API resources with an Upjet resource and no kind here, ACK's or ours: 96. Ranked by tier (a resource `foundation.yaml` marks covered inline, as a field of another kind, last), then whether Cloud Control could serve it (provisionable, CRD accepted), Upjet's tested flag, a hand example, and references to kinds served here. All are in [upjet-gaps.csv](upjet-gaps.csv). The join inherits the catalog mapping's precision (a name and attribute match): check the Terraform name before starting one. The first 30:
+API resources with an Upjet resource and no kind here, ACK's or ours: 95. Ranked by tier (a resource `foundation.yaml` marks covered inline, as a field of another kind, last), then whether Cloud Control could serve it (provisionable, CRD accepted), Upjet's tested flag, a hand example, and references to kinds served here. All are in [upjet-gaps.csv](upjet-gaps.csv). The join inherits the catalog mapping's precision (a name and attribute match): check the Terraform name before starting one. The first 30:
 
 | Rank | Resource | Tier | Upjet | Tested | References (to served) | Hand examples | Cloud Control |
 | ---: | --- | ---: | --- | --- | ---: | ---: | --- |
