@@ -71,7 +71,7 @@ func reportSchemaDrift(root, headPath string, out io.Writer) error {
 		return fmt.Errorf("read Cloud Control provenance: %w", err)
 	}
 	if m.Version != 1 || m.Source != cloudFormationSource || len(m.Kinds) == 0 {
-		return fmt.Errorf("Cloud Control provenance has an unsupported version or source, or no kinds")
+		return fmt.Errorf("unsupported or empty Cloud Control provenance")
 	}
 	pinned, err := readZip(filepath.Join(root, schemaZipPath))
 	if err != nil {
