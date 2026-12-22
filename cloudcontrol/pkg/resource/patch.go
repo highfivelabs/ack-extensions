@@ -91,7 +91,7 @@ func Patch(s *cfn.Schema, desired, observed map[string]any, writeOnlyChanged boo
 // not say (no oneOf): merging an observed member into the desired one would
 // send two.
 var replacedWhole = map[string]bool{
-	"AWS::Budgets::Budget/Budget/FilterExpression": true,
+	"AWS::Budgets::Budget/properties/Budget/FilterExpression": true,
 }
 
 // mergeOver lays desired over observed for objects with declared
