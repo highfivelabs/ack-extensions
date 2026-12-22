@@ -53,3 +53,36 @@ func TestEveryServiceIsDeployed(t *testing.T) {
 		}
 	}
 }
+
+// A reference to a kind ACK serves (pkg/ackmirrors) is read by the manager, so
+// its ClusterRole must grant it; the generator writes no marker for one in the
+// manager's own service.
+func TestMirroredReferencesAreReadable(t *testing.T) {
+	root := repoRoot(t)
+	refs, err := filepath.Glob(filepath.Join(root, "services/*/pkg/resource/*/references.go"))
+	if err != nil || len(refs) == 0 {
+		t.Fatalf("no references.go found: %v", err)
+	}
+	alias := regexp.MustCompile(`(\w+) "github.com/highfivelabs/ack-extensions/services/\w+/pkg/ackmirrors"`)
+	for _, f := range refs {
+		src, err := os.ReadFile(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		m := alias.FindSubmatch(src)
+		if m == nil {
+			continue
+		}
+		svc := filepath.Base(filepath.Dir(filepath.Dir(filepath.Dir(filepath.Dir(f)))))
+		role, err := os.ReadFile(filepath.Join(root, "config/rbac", svc+"-manager-role.yaml"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, k := range regexp.MustCompile(`&`+string(m[1])+`\.(\w+)\{\}`).FindAllSubmatch(src, -1) {
+			plural := strings.ToLower(string(k[1])) + "s"
+			if !strings.Contains(string(role), "- "+plural+"\n") {
+				t.Errorf("%s reads %s, which %s-manager-role.yaml does not grant", f, k[1], svc)
+			}
+		}
+	}
+}

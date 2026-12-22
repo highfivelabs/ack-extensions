@@ -1,0 +1,26 @@
+{
+  "summary": "The operator now deploys the CloudWatch Logs, EFS and ElastiCache managers and installs the two Auto Scaling CRDs (LifecycleHook, TrafficSourceAttachment) that were left out. Its ClusterRole may bind the three managers' roles.",
+  "primer": "Question: should every service the repository generates be installed by the operator? Use cases: a LogGroup, an EFS file system or an ElastiCache kind created on a real install was never reconciled. Decided: yes, as for the other services, and a test fails when a generated service or CRD is not installed. No open rows.",
+  "decisions": [
+    {
+      "title": "Deploy the three missing managers like every other service",
+      "rationale": "Their kinds were generated and tested but had no manager image in the operator, so objects stayed unreconciled with no error.",
+      "example": "Someone creates a cloudwatchlogs.aws.hfl.dev LogGroup. Before, nothing happens. After, the operator runs a cloudwatchlogs manager beside ACK's controller where that controller is installed, and the manager makes the log group.",
+      "eli5": "We built three workers but never hired them. Now they start work."
+    },
+    {
+      "title": "A test holds the install lists to the generated services",
+      "rationale": "The same lists were missed three times; a unit test is cheaper than finding it on a cluster.",
+      "example": "A new service is added to hack/generate.sh without an operator image: TestEveryServiceIsDeployed fails and names it.",
+      "eli5": "A checklist the computer checks, so nobody forgets a step."
+    }
+  ],
+  "risks": [
+    "Permissions: the operator's ClusterRole may now bind three more manager roles. Each manager gets only its own service's generated role.",
+    "Permissions: the ElastiCache manager's role also gains get and list on ACK's cache parameter groups, subnet groups, snapshots and user groups, which its references read.",
+    "Secrets: none added. Each manager needs its own AWS identity grant (IRSA or EKS Pod Identity), as the others do.",
+    "Upgrade: where ACK's controller of one of these services is installed, a new manager starts beside it.",
+    "Not proven on a cluster: the operator end-to-end test installs RDS only."
+  ],
+  "questions": []
+}

@@ -7,6 +7,9 @@ design and the reasons are in `docs/plan.md`.
 
 ### Fixed
 
+- The ElastiCache manager may read ACK's cache parameter groups, subnet
+  groups, snapshots and user groups, so `cacheSubnetGroupRef` and the other
+  references to them resolve.
 - **The CloudWatch Logs, EFS and ElastiCache managers are now deployed**
   (HFL-1551). The operator had no image for them, so their kinds
   (`LogGroup`, the EFS kinds, `CacheCluster`, `ReplicationGroup`) were
