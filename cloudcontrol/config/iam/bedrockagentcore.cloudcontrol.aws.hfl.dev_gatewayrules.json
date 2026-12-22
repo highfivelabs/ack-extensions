@@ -1,0 +1,52 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlBedrockAgentCoreGatewayRule",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockAgentCoreGatewayRuleCreate",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:CreateGatewayRule",
+        "bedrock-agentcore:GetGatewayRule"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockAgentCoreGatewayRuleRead",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:GetGatewayRule"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockAgentCoreGatewayRuleUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:GetGatewayRule",
+        "bedrock-agentcore:UpdateGatewayRule"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockAgentCoreGatewayRuleDelete",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:DeleteGatewayRule",
+        "bedrock-agentcore:GetGatewayRule"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

@@ -1379,6 +1379,11 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::NetworkManager::VpcAttachment` | `VpcAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 8 | 16 | 12 | 0 | 0 | 2 |
 | `AWS::Budgets::Budget` | `Budget.budgets.cloudcontrol.aws.hfl.dev` | 3 | 1 | 4 | 0 | 3 | 0 |
 | `AWS::SecretsManager::RotationSchedule` | `RotationSchedule.secretsmanager.cloudcontrol.aws.hfl.dev` | 7 | 1 | 2 | 0 | 0 | 0 |
+| `AWS::IoT::Policy` | `Policy.iot.cloudcontrol.aws.hfl.dev` | 3 | 2 | 2 | 0 | 1 | 0 |
+| `AWS::ApiGateway::Model` | `Model.apigateway.cloudcontrol.aws.hfl.dev` | 5 | 0 | 10 | 0 | 1 | 0 |
+| `AWS::RedshiftServerless::Snapshot` | `Snapshot.redshiftserverless.cloudcontrol.aws.hfl.dev` | 4 | 2 | 6 | 0 | 0 | 4 |
+| `AWS::EMR::InstanceFleetConfig` | `InstanceFleetConfig.emr.cloudcontrol.aws.hfl.dev` | 8 | 1 | 8 | 0 | 1 | 0 |
+| `AWS::BedrockAgentCore::GatewayRule` | `GatewayRule.bedrockagentcore.cloudcontrol.aws.hfl.dev` | 5 | 6 | 2 | 0 | 3 | 24 |
 | `AWS::APS::Scraper` | `Scraper.aps.cloudcontrol.aws.hfl.dev` | 7 | 3 | 2 | 0 | 0 | 11 |
 | `AWS::Bedrock::KnowledgeBase` | `KnowledgeBase.bedrock.cloudcontrol.aws.hfl.dev` | 6 | 6 | 18 | 0 | 0 | 54 |
 | `AWS::ElastiCache::GlobalReplicationGroup` | `GlobalReplicationGroup.elasticache.cloudcontrol.aws.hfl.dev` | 11 | 3 | 0 | 0 | 0 | 3 |
@@ -18039,6 +18044,67 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - IAM actions (10): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iam:PassRole`, `lambda:InvokeFunction`, `secretsmanager:CancelRotateSecret`, `secretsmanager:DescribeSecret`, `secretsmanager:RotateSecret`
 - Sensitive IAM actions: `iam:PassRole`
 - Left out (list handler only): `secretsmanager:ListSecrets`
+
+## `AWS::IoT::Policy`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/PolicyDocument (several types object|string)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (16): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iot:CreatePolicy`, `iot:CreatePolicyVersion`, `iot:DeletePolicy`, `iot:DeletePolicyVersion`, `iot:GetPolicy`, `iot:ListPolicyVersions`, `iot:ListTagsForResource`, `iot:SetDefaultPolicyVersion`, `iot:TagResource`, `iot:UntagResource`, `kms:Decrypt`
+- Sensitive IAM actions: `kms:Decrypt`
+- Left out (list handler only): `iot:ListPolicies`
+
+## `AWS::ApiGateway::Model`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `restApiRef`
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Schema (several types object|string)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (9): `apigateway:DELETE`, `apigateway:GET`, `apigateway:PATCH`, `apigateway:POST`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::RedshiftServerless::Snapshot`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: `/properties/Tags/*/Key (inside an array)`, `/properties/Tags/*/Value (inside an array)`
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (13): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `redshift-serverless:CreateSnapshot`, `redshift-serverless:DeleteSnapshot`, `redshift-serverless:GetNamespace`, `redshift-serverless:GetSnapshot`, `redshift-serverless:ListTagsForResource`, `redshift-serverless:TagResource`, `redshift-serverless:UntagResource`, `redshift-serverless:UpdateSnapshot`
+- Sensitive IAM actions: none
+- Left out (list handler only): `redshift-serverless:ListSnapshots`
+
+## `AWS::EMR::InstanceFleetConfig`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/InstanceTypeConfigs/*/EbsConfiguration/EbsBlockDeviceConfigs/*/VolumesPerInstance`
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/InstanceTypeConfigs/*/Configurations/*/Configurations/* (recursive definition ApplicationConfiguration)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (8): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `elasticmapreduce:AddInstanceFleet`, `elasticmapreduce:ListInstanceFleets`, `elasticmapreduce:ModifyInstanceFleet`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::BedrockAgentCore::GatewayRule`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Actions/*/RouteToTarget/StaticRoute/Fallback/CircuitBreaker/Mode (no type)`, `/properties/Actions/*/RouteToTarget/WeightedRoute/TrafficSplit/*/Fallback/CircuitBreaker/Mode (no type)`, `/properties/Conditions/*/MatchModels/AnyOf/*/Operator (no type)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (9): `bedrock-agentcore:CreateGatewayRule`, `bedrock-agentcore:DeleteGatewayRule`, `bedrock-agentcore:GetGatewayRule`, `bedrock-agentcore:UpdateGatewayRule`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`
+- Sensitive IAM actions: none
+- Left out (list handler only): `bedrock-agentcore:ListGatewayRules`
 
 ## `AWS::APS::Scraper`
 

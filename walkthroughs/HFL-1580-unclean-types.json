@@ -1,0 +1,38 @@
+{
+  "summary": "Five AWS types that the batch tool skipped are served as Cloud Control kinds. CI's per-package test deadline is raised from 30 to 45 minutes.",
+  "primer": {
+    "question": "Should a type be left out because part of its schema is free-form?",
+    "use_cases": [
+      {
+        "name": "A team declares an IoT policy or an API Gateway model",
+        "teams": [
+          "Deploying team"
+        ],
+        "resources": [
+          "Policy",
+          "Model",
+          "Snapshot"
+        ],
+        "decided": [
+          "Serve them, and let Cloud Control validate the free-form parts"
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Serve them, and let Cloud Control validate the free-form parts",
+      "rationale": "The free-form parts are JSON documents, as in many kinds already served.",
+      "example": "A team creates an IoT Policy whose document is checked by AWS rather than by the cluster.",
+      "eli5": "Part of the form is a blank box that AWS reads."
+    }
+  ],
+  "risks": [
+    "Permissions: each kind gets a generated IAM policy and the manager's ClusterRole may manage it; an IoT policy or gateway rule changes who may do what once an environment's role holds the permissions.",
+    "Secrets: none added.",
+    "Free-form nodes are validated only by AWS.",
+    "Schema fake only; no live run."
+  ],
+  "questions": []
+}
