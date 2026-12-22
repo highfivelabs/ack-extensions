@@ -1,0 +1,118 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlAPSScraper",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "APSScraperCreate",
+      "Effect": "Allow",
+      "Action": [
+        "aps:CreateScraper",
+        "aps:DescribeScraper",
+        "aps:DescribeWorkspace",
+        "aps:TagResource",
+        "aps:UpdateScraperLoggingConfiguration",
+        "ec2:AttachNetworkInterface",
+        "ec2:CreateNetworkInterface",
+        "ec2:DeleteNetworkInterface",
+        "ec2:DescribeNetworkInterfaces",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcs",
+        "ec2:DetachNetworkInterface",
+        "ec2:ModifyNetworkInterfaceAttribute",
+        "eks:AssociateAccessPolicy",
+        "eks:CreateAccessEntry",
+        "eks:DescribeCluster",
+        "iam:CreateServiceLinkedRole",
+        "iam:PassRole",
+        "kafka:DescribeCluster",
+        "kafka:DescribeClusterV2",
+        "kafka:GetBootstrapBrokers",
+        "kafka:ListClusters",
+        "kafka:ListNodes",
+        "logs:CreateLogDelivery",
+        "logs:DescribeLogGroups",
+        "logs:GetLogDelivery",
+        "logs:ListLogDeliveries",
+        "logs:PutResourcePolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "APSScraperRead",
+      "Effect": "Allow",
+      "Action": [
+        "aps:DescribeScraper",
+        "aps:DescribeScraperLoggingConfiguration",
+        "aps:ListTagsForResource",
+        "ec2:DescribeNetworkInterfaces"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "APSScraperUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "aps:CreateScraper",
+        "aps:DeleteScraperLoggingConfiguration",
+        "aps:DescribeScraper",
+        "aps:DescribeScraperLoggingConfiguration",
+        "aps:DescribeWorkspace",
+        "aps:ListTagsForResource",
+        "aps:TagResource",
+        "aps:UntagResource",
+        "aps:UpdateScraper",
+        "aps:UpdateScraperLoggingConfiguration",
+        "ec2:DescribeNetworkInterfaces",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcs",
+        "ec2:ModifyNetworkInterfaceAttribute",
+        "iam:PassRole",
+        "kafka:DescribeCluster",
+        "kafka:DescribeClusterV2",
+        "kafka:GetBootstrapBrokers",
+        "logs:CreateLogDelivery",
+        "logs:DescribeLogGroups",
+        "logs:GetLogDelivery",
+        "logs:ListLogDeliveries",
+        "logs:PutResourcePolicy",
+        "logs:UpdateLogDelivery"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "APSScraperDelete",
+      "Effect": "Allow",
+      "Action": [
+        "aps:DeleteScraper",
+        "aps:DeleteScraperLoggingConfiguration",
+        "aps:DescribeScraper",
+        "aps:DescribeWorkspace",
+        "ec2:DeleteNetworkInterface",
+        "ec2:DescribeNetworkInterfaces",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcs",
+        "ec2:DetachNetworkInterface",
+        "eks:AssociateAccessPolicy",
+        "eks:DescribeCluster",
+        "iam:DeleteServiceLinkedRole",
+        "kafka:DescribeCluster",
+        "logs:DeleteLogDelivery"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

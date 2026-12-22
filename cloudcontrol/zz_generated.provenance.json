@@ -544,6 +544,12 @@
       "sha256": "ee0f94dca5ffdfa0eb1fceb46586c6048488164a95134a77d4598ac3bcef7734"
     },
     {
+      "group": "aps.cloudcontrol.aws.hfl.dev",
+      "kind": "Scraper",
+      "typeName": "AWS::APS::Scraper",
+      "sha256": "f99261a7e506fe8bd38daa2dccd8159ef3fd1417097e697cf334c647d307c8bd"
+    },
+    {
       "group": "arczonalshift.cloudcontrol.aws.hfl.dev",
       "kind": "AutoshiftObserverNotificationStatus",
       "typeName": "AWS::ARCZonalShift::AutoshiftObserverNotificationStatus",
@@ -818,6 +824,12 @@
       "kind": "IntelligentPromptRouter",
       "typeName": "AWS::Bedrock::IntelligentPromptRouter",
       "sha256": "489fc7fefbfbac2d2cdc69cd329ea76104d67bccf496baccca8b7c10e3e8303c"
+    },
+    {
+      "group": "bedrock.cloudcontrol.aws.hfl.dev",
+      "kind": "KnowledgeBase",
+      "typeName": "AWS::Bedrock::KnowledgeBase",
+      "sha256": "41f6791dbf1a441e0ce42978748ae66e3af28a8bd4963d608e8d637be6b43044"
     },
     {
       "group": "bedrock.cloudcontrol.aws.hfl.dev",
@@ -3166,6 +3178,12 @@
       "sha256": "b3daa3044a87ef6fcbf4caab77082f8200041e0fd272b52a5d768566e4ea7898"
     },
     {
+      "group": "elasticache.cloudcontrol.aws.hfl.dev",
+      "kind": "GlobalReplicationGroup",
+      "typeName": "AWS::ElastiCache::GlobalReplicationGroup",
+      "sha256": "5b2e714dcd62f5fdd6876c6ba547d0fb4a5b5e025f9eb07e6d4b847ced3a046e"
+    },
+    {
       "group": "elasticbeanstalk.cloudcontrol.aws.hfl.dev",
       "kind": "Application",
       "typeName": "AWS::ElasticBeanstalk::Application",
@@ -4588,6 +4606,12 @@
       "sha256": "52c8635f52c91972feeaf0e84d8a6895a8ca881e38cc9f933f4c282aa8e08fea"
     },
     {
+      "group": "kinesis.cloudcontrol.aws.hfl.dev",
+      "kind": "StreamConsumer",
+      "typeName": "AWS::Kinesis::StreamConsumer",
+      "sha256": "5afd5d696a69a1110d079364e723fd03b6e7a8335c560cdf39b8cb1cf60ef620"
+    },
+    {
       "group": "kinesisanalyticsv2.cloudcontrol.aws.hfl.dev",
       "kind": "Application",
       "typeName": "AWS::KinesisAnalyticsV2::Application",
@@ -5798,6 +5822,12 @@
       "kind": "CollectionIndex",
       "typeName": "AWS::OpenSearchServerless::CollectionIndex",
       "sha256": "efef45f79eb4f2eb03c693a478d7df0698cc13edc08f64c3c4e3e83d40b21b0d"
+    },
+    {
+      "group": "opensearchserverless.cloudcontrol.aws.hfl.dev",
+      "kind": "SecurityConfig",
+      "typeName": "AWS::OpenSearchServerless::SecurityConfig",
+      "sha256": "d35f7dac2390e64339c5157cfe4e821e6601fbf1afe2c04978427885947f6501"
     },
     {
       "group": "opensearchserverless.cloudcontrol.aws.hfl.dev",
@@ -7586,6 +7616,12 @@
       "kind": "VerifiedDestinationNumber",
       "typeName": "AWS::SMSVOICE::VerifiedDestinationNumber",
       "sha256": "bac64ca0d9b05e650f0c881309b7deb3f039e960a4968849723347b74e603a10"
+    },
+    {
+      "group": "ssm.cloudcontrol.aws.hfl.dev",
+      "kind": "Association",
+      "typeName": "AWS::SSM::Association",
+      "sha256": "8c05073d84c2679c3920e376dd3d574665512b72ee0e47ac24747523d74444e9"
     },
     {
       "group": "ssm.cloudcontrol.aws.hfl.dev",

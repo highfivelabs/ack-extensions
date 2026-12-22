@@ -1,0 +1,64 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlElastiCacheGlobalReplicationGroup",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ElastiCacheGlobalReplicationGroupCreate",
+      "Effect": "Allow",
+      "Action": [
+        "elasticache:AddTagsToResource",
+        "elasticache:CreateGlobalReplicationGroup",
+        "elasticache:DescribeGlobalReplicationGroups",
+        "elasticache:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ElastiCacheGlobalReplicationGroupRead",
+      "Effect": "Allow",
+      "Action": [
+        "elasticache:DescribeGlobalReplicationGroups",
+        "elasticache:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ElastiCacheGlobalReplicationGroupUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "elasticache:AddTagsToResource",
+        "elasticache:DecreaseNodeGroupsInGlobalReplicationGroup",
+        "elasticache:DescribeGlobalReplicationGroups",
+        "elasticache:DisassociateGlobalReplicationGroup",
+        "elasticache:FailoverGlobalReplicationGroup",
+        "elasticache:IncreaseNodeGroupsInGlobalReplicationGroup",
+        "elasticache:ListTagsForResource",
+        "elasticache:ModifyGlobalReplicationGroup",
+        "elasticache:RebalanceSlotsInGlobalReplicationGroup",
+        "elasticache:RemoveTagsFromResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ElastiCacheGlobalReplicationGroupDelete",
+      "Effect": "Allow",
+      "Action": [
+        "elasticache:DeleteGlobalReplicationGroup",
+        "elasticache:DescribeGlobalReplicationGroups",
+        "elasticache:DisassociateGlobalReplicationGroup"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

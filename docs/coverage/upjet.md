@@ -6,12 +6,12 @@
 
 | | Before | After |
 | --- | ---: | ---: |
-| Cloud Control kinds with a reference field | 11 | 182 |
-| Upjet references applied (reference fields) | 0 | 218 |
+| Cloud Control kinds with a reference field | 11 | 183 |
+| Upjet references applied (reference fields) | 0 | 219 |
 | Upjet references that agree with the overlay's | | 14 |
-| Upjet hand examples running on the fake (`TestUpjetExamples`) | 0 | 191 |
-| Upjet hand examples the kind cannot express (listed) | | 406 |
-| ID format checks (agree / differ / other) | 0 | 322 / 95 / 134 |
+| Upjet hand examples running on the fake (`TestUpjetExamples`) | 0 | 194 |
+| Upjet hand examples the kind cannot express (listed) | | 410 |
+| ID format checks (agree / differ / other) | 0 | 325 / 95 / 137 |
 | Late-init checks | 0 | 22 |
 | Secret checks (exposed / listed / not top-level) | 0 | 0 / 1 / 2 |
 | Disagreements found (listed, not applied) | 0 | 6 |
@@ -25,9 +25,9 @@
 | --- | ---: |
 | moto | 76 |
 | none | 2 |
-| schema fake only | 1349 |
+| schema fake only | 1355 |
 
-Upjet's flag on the same kinds: tested 468, not tested 85, no Upjet resource 874.
+Upjet's flag on the same kinds: tested 474, not tested 85, no Upjet resource 874.
 
 ## Our ACK-generated kinds: Upjet's references against `generator.yaml`
 
@@ -125,7 +125,7 @@ A reference Upjet gives one of our ACK-generated kinds, to a target served here,
 
 ## Gaps Upjet has a resource for (ranked)
 
-API resources with an Upjet resource and no kind here, ACK's or ours: 86. Ranked by tier (a resource `foundation.yaml` marks covered inline, as a field of another kind, last), then whether Cloud Control could serve it (provisionable, CRD accepted), Upjet's tested flag, a hand example, and references to kinds served here. All are in [upjet-gaps.csv](upjet-gaps.csv). The join inherits the catalog mapping's precision (a name and attribute match): check the Terraform name before starting one. The first 30:
+API resources with an Upjet resource and no kind here, ACK's or ours: 80. Ranked by tier (a resource `foundation.yaml` marks covered inline, as a field of another kind, last), then whether Cloud Control could serve it (provisionable, CRD accepted), Upjet's tested flag, a hand example, and references to kinds served here. All are in [upjet-gaps.csv](upjet-gaps.csv). The join inherits the catalog mapping's precision (a name and attribute match): check the Terraform name before starting one. The first 30:
 
 | Rank | Resource | Tier | Upjet | Tested | References (to served) | Hand examples | Cloud Control |
 | ---: | --- | ---: | --- | --- | ---: | ---: | --- |
@@ -143,19 +143,19 @@ API resources with an Upjet resource and no kind here, ACK's or ours: 86. Ranked
 | 12 | `s3/BucketPolicy` | 2 | `aws_s3_bucket_abac aws_s3_bucket_acl aws_s3_bucket_inventory aws_s3_bucket_logging aws_s3_bucket_metric aws_s3_bucket_object aws_s3_bucket_policy aws_s3_bucket_versioning aws_s3_directory_bucket` | yes | 12 (12) | 16 | FULLY_MUTABLE |
 | 13 | `s3tables/TableBucketPolicy` | 2 | `aws_s3tables_table_bucket_policy aws_s3tables_table_bucket_replication` | yes | 4 (4) | 2 | FULLY_MUTABLE |
 | 14 | `lambda/EventInvokeConfig` | 2 | `aws_lambda_function_event_invoke_config` | yes | 2 (2) | 2 | FULLY_MUTABLE |
-| 15 | `ssm/Association` | 2 | `aws_ssm_association` | yes | 2 (2) | 2 | FULLY_MUTABLE |
-| 16 | `ecs/ClusterCapacityProviderAssociations` | 2 | `aws_ecs_cluster_capacity_providers` | yes | 1 (1) | 1 | FULLY_MUTABLE |
-| 17 | `elasticache/GlobalReplicationGroup` | 2 | `aws_elasticache_global_replication_group` | yes | 1 (1) | 1 | FULLY_MUTABLE |
-| 18 | `inspector/AssessmentTemplate` | 2 | `aws_inspector_assessment_template` | yes | 2 (1) | 1 | IMMUTABLE |
-| 19 | `autoscaling/LaunchConfiguration` | 2 | `aws_launch_configuration` | yes | 0 (0) | 2 | IMMUTABLE |
-| 20 | `inspector/AssessmentTarget` | 2 | `aws_inspector_assessment_target` | yes | 1 (0) | 1 | FULLY_MUTABLE |
-| 21 | `inspector/ResourceGroup` | 2 | `aws_inspector_resource_group` | yes | 0 (0) | 1 | IMMUTABLE |
-| 22 | `sns/TopicPolicy` | 2 | `aws_sns_topic_policy` | yes | 1 (1) | 1 | NON_PROVISIONABLE, CRD: not provisionable |
-| 23 | `sqs/QueuePolicy` | 2 | `aws_sqs_queue_policy` | yes | 1 (1) | 1 | NON_PROVISIONABLE, CRD: not provisionable |
-| 24 | `waf/WebACL` | 2 | `aws_waf_web_acl` | yes | 2 (1) | 2 | NON_PROVISIONABLE, CRD: not provisionable |
-| 25 | `wafregional/WebACL` | 2 | `aws_wafregional_web_acl` | yes | 2 (1) | 2 | NON_PROVISIONABLE, CRD: not provisionable |
-| 26 | `redshift/ClusterSecurityGroup` | 2 | `aws_redshift_parameter_group` | yes | 0 (0) | 1 | NON_PROVISIONABLE, CRD: not provisionable |
-| 27 | `waf/ByteMatchSet` | 2 | `aws_waf_byte_match_set` | yes | 0 (0) | 2 | NON_PROVISIONABLE, CRD: not provisionable |
-| 28 | `waf/IPSet` | 2 | `aws_waf_ipset` | yes | 0 (0) | 1 | NON_PROVISIONABLE, CRD: not provisionable |
-| 29 | `waf/Rule` | 2 | `aws_waf_rate_based_rule aws_waf_rule` | yes | 2 (0) | 2 | NON_PROVISIONABLE, CRD: not provisionable |
-| 30 | `waf/SizeConstraintSet` | 2 | `aws_waf_size_constraint_set` | yes | 0 (0) | 2 | NON_PROVISIONABLE, CRD: not provisionable |
+| 15 | `ecs/ClusterCapacityProviderAssociations` | 2 | `aws_ecs_cluster_capacity_providers` | yes | 1 (1) | 1 | FULLY_MUTABLE |
+| 16 | `inspector/AssessmentTemplate` | 2 | `aws_inspector_assessment_template` | yes | 2 (1) | 1 | IMMUTABLE |
+| 17 | `autoscaling/LaunchConfiguration` | 2 | `aws_launch_configuration` | yes | 0 (0) | 2 | IMMUTABLE |
+| 18 | `inspector/AssessmentTarget` | 2 | `aws_inspector_assessment_target` | yes | 1 (0) | 1 | FULLY_MUTABLE |
+| 19 | `inspector/ResourceGroup` | 2 | `aws_inspector_resource_group` | yes | 0 (0) | 1 | IMMUTABLE |
+| 20 | `sns/TopicPolicy` | 2 | `aws_sns_topic_policy` | yes | 1 (1) | 1 | NON_PROVISIONABLE, CRD: not provisionable |
+| 21 | `sqs/QueuePolicy` | 2 | `aws_sqs_queue_policy` | yes | 1 (1) | 1 | NON_PROVISIONABLE, CRD: not provisionable |
+| 22 | `waf/WebACL` | 2 | `aws_waf_web_acl` | yes | 2 (1) | 2 | NON_PROVISIONABLE, CRD: not provisionable |
+| 23 | `wafregional/WebACL` | 2 | `aws_wafregional_web_acl` | yes | 2 (1) | 2 | NON_PROVISIONABLE, CRD: not provisionable |
+| 24 | `redshift/ClusterSecurityGroup` | 2 | `aws_redshift_parameter_group` | yes | 0 (0) | 1 | NON_PROVISIONABLE, CRD: not provisionable |
+| 25 | `waf/ByteMatchSet` | 2 | `aws_waf_byte_match_set` | yes | 0 (0) | 2 | NON_PROVISIONABLE, CRD: not provisionable |
+| 26 | `waf/IPSet` | 2 | `aws_waf_ipset` | yes | 0 (0) | 1 | NON_PROVISIONABLE, CRD: not provisionable |
+| 27 | `waf/Rule` | 2 | `aws_waf_rate_based_rule aws_waf_rule` | yes | 2 (0) | 2 | NON_PROVISIONABLE, CRD: not provisionable |
+| 28 | `waf/SizeConstraintSet` | 2 | `aws_waf_size_constraint_set` | yes | 0 (0) | 2 | NON_PROVISIONABLE, CRD: not provisionable |
+| 29 | `waf/SqlInjectionMatchSet` | 2 | `aws_waf_sql_injection_match_set` | yes | 0 (0) | 2 | NON_PROVISIONABLE, CRD: not provisionable |
+| 30 | `waf/XssMatchSet` | 2 | `aws_waf_regex_match_set aws_waf_xss_match_set` | yes | 1 (0) | 4 | NON_PROVISIONABLE, CRD: not provisionable |
