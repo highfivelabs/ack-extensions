@@ -87,6 +87,13 @@ func Patch(s *cfn.Schema, desired, observed map[string]any, writeOnlyChanged boo
 	return ops, nil
 }
 
+// replacedWhole are objects AWS takes one member of, which their schema does
+// not say (no oneOf): merging an observed member into the desired one would
+// send two.
+var replacedWhole = map[string]bool{
+	"AWS::Budgets::Budget/properties/Budget/FilterExpression": true,
+}
+
 // mergeOver lays desired over observed for objects with declared
 // properties, recursively, leaving out observed read-only properties;
 // anything else is desired's value.
@@ -94,7 +101,7 @@ func mergeOver(s *cfn.Schema, readOnly cfn.PointerSet, ptr string, p *cfn.Prop, 
 	d, ok1 := desired.(map[string]any)
 	o, ok2 := observed.(map[string]any)
 	props := s.ObjectProperties(p)
-	if !ok1 || !ok2 || props == nil {
+	if !ok1 || !ok2 || props == nil || replacedWhole[s.TypeName+ptr] {
 		return desired
 	}
 	out := map[string]any{}
