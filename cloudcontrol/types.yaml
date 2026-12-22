@@ -3134,3 +3134,15 @@ types:
     unproven: "no moto backend yet (moto 5.2.5 has networkmanager); on the schema fake only"
   - typeName: AWS::NetworkManager::VpcAttachment
     unproven: "no moto backend yet (moto 5.2.5 has networkmanager); on the schema fake only"
+  # By hand (2026-12-22, HFL-1580): types hack/cloudcontrol-batch skips as not
+  # clean: their free-form nodes are JSON documents Cloud Control validates.
+  - typeName: AWS::IoT::Policy
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::ApiGateway::Model
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::RedshiftServerless::Snapshot
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::EMR::InstanceFleetConfig
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::BedrockAgentCore::GatewayRule
+    unproven: "no moto proof yet; on the schema fake only"

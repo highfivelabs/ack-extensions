@@ -198,6 +198,7 @@ rules:
   - domainnameaccessassociations
   - domainnames
   - gatewayresponses
+  - models
   - requestvalidators
   - usageplankeys
   - usageplans
@@ -221,6 +222,7 @@ rules:
   - domainnameaccessassociations/status
   - domainnames/status
   - gatewayresponses/status
+  - models/status
   - requestvalidators/status
   - usageplankeys/status
   - usageplans/status
@@ -936,6 +938,7 @@ rules:
   - consentportals
   - datasets
   - evaluators
+  - gatewayrules
   - oauth2credentialproviders
   - onlineevaluationconfigs
   - paymentconnectors
@@ -958,6 +961,7 @@ rules:
   - consentportals/status
   - datasets/status
   - evaluators/status
+  - gatewayrules/status
   - oauth2credentialproviders/status
   - onlineevaluationconfigs/status
   - paymentconnectors/status
@@ -2867,6 +2871,7 @@ rules:
 - apiGroups:
   - emr.cloudcontrol.aws.hfl.dev
   resources:
+  - instancefleetconfigs
   - steps
   - studios
   - studiosessionmappings
@@ -2882,6 +2887,7 @@ rules:
 - apiGroups:
   - emr.cloudcontrol.aws.hfl.dev
   resources:
+  - instancefleetconfigs/status
   - steps/status
   - studios/status
   - studiosessionmappings/status
@@ -3686,6 +3692,7 @@ rules:
   - loggings
   - mitigationactions
   - otaupdates
+  - policies
   - policyprincipalattachments
   - provisioningtemplates
   - resourcespecificloggings
@@ -3729,6 +3736,7 @@ rules:
   - loggings/status
   - mitigationactions/status
   - otaupdates/status
+  - policies/status
   - policyprincipalattachments/status
   - provisioningtemplates/status
   - resourcespecificloggings/status
@@ -5760,6 +5768,7 @@ rules:
   - redshiftserverless.cloudcontrol.aws.hfl.dev
   resources:
   - namespaces
+  - snapshots
   - workgroups
   verbs:
   - create
@@ -5773,6 +5782,7 @@ rules:
   - redshiftserverless.cloudcontrol.aws.hfl.dev
   resources:
   - namespaces/status
+  - snapshots/status
   - workgroups/status
   verbs:
   - get
