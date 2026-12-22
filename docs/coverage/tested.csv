@@ -1185,6 +1185,7 @@ Cloud Control,scn,Instance,schema fake only,never,unproven on moto: moto 5.2.5 h
 Cloud Control,scn,Namespace,schema fake only,never,unproven on moto: moto 5.2.5 has no scn; on the schema fake only,,none,0
 Cloud Control,sdb,Domain,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has sdb); on the schema fake only,,none,0
 Cloud Control,secretsmanager,ResourcePolicy,moto,never,,,none,0
+Cloud Control,secretsmanager,RotationSchedule,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has secretsmanager); on the schema fake only,,none,0
 Cloud Control,secretsmanager,SecretTargetAttachment,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has secretsmanager); on the schema fake only,,none,0
 Cloud Control,securityagent,AgentSpace,schema fake only,never,unproven on moto: moto 5.2.5 has no securityagent; on the schema fake only,,none,0
 Cloud Control,securityagent,Application,schema fake only,never,unproven on moto: moto 5.2.5 has no securityagent; on the schema fake only,,none,0

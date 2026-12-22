@@ -333,7 +333,7 @@ types:
     unproven: "moto 5.2.5 has no Create/Describe/Update/DeleteActionTarget(s)"
   # F17: Secrets Manager's resource policy on a secret. ACK's
   # secretsmanager-controller v1.8.2 serves Secret and not its policy (no
-  # pull request); rotation waits for its pull request #69. The secret is
+  # pull request); rotation is RotationSchedule (HFL-1578). The secret is
   # named by ARN or name (secretId); a reference to ACK's Secret waits for
   # the overlay.
   - typeName: AWS::SecretsManager::ResourcePolicy
@@ -3140,3 +3140,6 @@ types:
   # x-kubernetes-preserve-unknown-fields and Cloud Control validates them.
   - typeName: AWS::Budgets::Budget
     unproven: "no moto backend yet (moto 5.2.5 has budgets); on the schema fake only"
+  # HFL-1578: ACK's Secret has no rotation (secretsmanager-controller #69)
+  - typeName: AWS::SecretsManager::RotationSchedule
+    unproven: "no moto backend yet (moto 5.2.5 has secretsmanager); on the schema fake only"
