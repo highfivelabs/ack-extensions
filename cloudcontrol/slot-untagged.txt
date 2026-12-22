@@ -447,6 +447,7 @@ AWS::SSO::InstanceAccessControlAttributeConfiguration
 AWS::SageMaker::DeviceFleet
 AWS::SageMaker::ImageVersion
 AWS::SecretsManager::ResourcePolicy
+AWS::SecretsManager::RotationSchedule
 AWS::SecretsManager::SecretTargetAttachment
 AWS::SecurityAgent::Artifact
 AWS::SecurityAgent::Pentest

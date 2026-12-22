@@ -1367,6 +1367,7 @@ resources:
   - networkmanager.cloudcontrol.aws.hfl.dev_transitgatewayroutetableattachments.yaml
   - networkmanager.cloudcontrol.aws.hfl.dev_vpcattachments.yaml
   - budgets.cloudcontrol.aws.hfl.dev_budgets.yaml
+  - secretsmanager.cloudcontrol.aws.hfl.dev_rotationschedules.yaml
   - aps.cloudcontrol.aws.hfl.dev_scrapers.yaml
   - bedrock.cloudcontrol.aws.hfl.dev_knowledgebases.yaml
   - elasticache.cloudcontrol.aws.hfl.dev_globalreplicationgroups.yaml
