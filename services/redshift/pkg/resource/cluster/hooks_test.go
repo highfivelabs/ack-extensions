@@ -13,7 +13,8 @@
 
 // Modified by High Five Labs for ack-extensions: copied from
 // aws-controllers-k8s/redshift-controller 7b7f62e pkg/resource/cluster/hooks_test.go; import
-// paths only.
+// paths, the fake manager (a loopback server through pkg/fakeaws) and two
+// errors.Is comparisons.
 
 package cluster
 
@@ -23,6 +24,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"reflect"
 	"strings"
@@ -40,6 +42,7 @@ import (
 	smithy "github.com/aws/smithy-go"
 	corev1 "k8s.io/api/core/v1"
 
+	"github.com/highfivelabs/ack-extensions/pkg/fakeaws"
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/redshift/apis/v1alpha1"
 )
 
@@ -60,8 +63,8 @@ func deltaWith(paths ...string) *ackcompare.Delta {
 	return d
 }
 
-// fakeTransport records each request's form body and replies with a canned
-// response per Action.
+// fakeTransport is a loopback server that records each request's form body
+// and replies with a canned response per Action.
 type fakeTransport struct {
 	responses map[string]string
 	// statuses overrides the HTTP status for an Action (default 200).
@@ -69,7 +72,7 @@ type fakeTransport struct {
 	calls    []url.Values
 }
 
-func (f *fakeTransport) Do(req *http.Request) (*http.Response, error) {
+func (f *fakeTransport) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 	body, _ := io.ReadAll(req.Body)
 	form, _ := url.ParseQuery(string(body))
 	f.calls = append(f.calls, form)
@@ -78,12 +81,9 @@ func (f *fakeTransport) Do(req *http.Request) (*http.Response, error) {
 	if c, ok := f.statuses[form.Get("Action")]; ok {
 		code = c
 	}
-	return &http.Response{
-		StatusCode: code,
-		Header:     http.Header{"Content-Type": []string{"text/xml"}},
-		Body:       io.NopCloser(strings.NewReader(xml)),
-		Request:    req,
-	}, nil
+	w.Header().Set("Content-Type", "text/xml")
+	w.WriteHeader(code)
+	_, _ = io.WriteString(w, xml)
 }
 
 func (f *fakeTransport) actions() []string {
@@ -102,12 +102,11 @@ func responseXML(action, result string) string {
 
 func newFakeManager(responses map[string]string) (*resourceManager, *fakeTransport) {
 	ft := &fakeTransport{responses: responses}
-	client := svcsdk.New(svcsdk.Options{
-		Region:      "us-west-2",
-		Credentials: aws.AnonymousCredentials{},
-		HTTPClient:  ft,
-		Retryer:     aws.NopRetryer{},
-	})
+	cfg, err := fakeaws.Config(httptest.NewServer(ft).URL, "us-west-2")
+	if err != nil {
+		panic(err)
+	}
+	client := svcsdk.NewFromConfig(cfg, func(o *svcsdk.Options) { o.Retryer = aws.NopRetryer{} })
 	return &resourceManager{
 		sdkapi:       client,
 		metrics:      ackmetrics.NewMetrics("redshift"),
@@ -324,7 +323,7 @@ func TestDeleteOptionsHint(t *testing.T) {
 		{AnnotationSkipFinalSnapshot: "false"},
 		{AnnotationFinalSnapshotIdentifier: "snap"},
 	} {
-		if got := deleteOptionsHint(a, awsErr); got != awsErr {
+		if got := deleteOptionsHint(a, awsErr); !errors.Is(got, awsErr) {
 			t.Errorf("annotations %v: got %v, want the AWS error unchanged", a, got)
 		}
 	}
@@ -348,7 +347,7 @@ func TestDeleteOptionsHint(t *testing.T) {
 
 	// Modeled DeleteCluster faults are unrelated to the missing snapshot.
 	modeled := &smithy.GenericAPIError{Code: "InvalidClusterState", Message: "cluster is modifying"}
-	if got := deleteOptionsHint(nil, modeled); got != error(modeled) {
+	if got := deleteOptionsHint(nil, modeled); !errors.Is(got, modeled) {
 		t.Errorf("modeled fault: got %v, want it unchanged", got)
 	}
 }

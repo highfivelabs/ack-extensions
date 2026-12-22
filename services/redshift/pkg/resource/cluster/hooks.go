@@ -13,7 +13,7 @@
 
 // Modified by High Five Labs for ack-extensions: copied from
 // aws-controllers-k8s/redshift-controller 7b7f62e pkg/resource/cluster/hooks.go; import
-// paths only.
+// paths and one condition rewritten for staticcheck (QF1001).
 
 package cluster
 
@@ -256,9 +256,9 @@ func applyResizeCoupling(
 	desired, latest *svcapitypes.Cluster,
 	delta *ackcompare.Delta,
 ) error {
-	if !((delta.DifferentAt("Spec.NodeType") && desired.Spec.NodeType != nil) ||
-		(delta.DifferentAt("Spec.NumberOfNodes") && desired.Spec.NumberOfNodes != nil) ||
-		(delta.DifferentAt("Spec.Type") && desired.Spec.Type != nil)) {
+	if (!delta.DifferentAt("Spec.NodeType") || desired.Spec.NodeType == nil) &&
+		(!delta.DifferentAt("Spec.NumberOfNodes") || desired.Spec.NumberOfNodes == nil) &&
+		(!delta.DifferentAt("Spec.Type") || desired.Spec.Type == nil) {
 		return nil
 	}
 	nodeType := desired.Spec.NodeType
