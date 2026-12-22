@@ -87,6 +87,22 @@ func TestPatchReplacesBudgetFilterWhole(t *testing.T) {
 	}
 }
 
+// A rotation rule switches form whole, and rotateImmediatelyOnUpdate goes
+// with every update.
+func TestPatchRotationSchedule(t *testing.T) {
+	s := registry.ByTypeName("AWS::SecretsManager::RotationSchedule").Schema()
+	desired := map[string]any{"SecretId": "s", "RotateImmediatelyOnUpdate": false, "RotationRules": map[string]any{"ScheduleExpression": "rate(10 days)"}}
+	observed := map[string]any{"SecretId": "s", "RotationRules": map[string]any{"AutomaticallyAfterDays": 30}}
+	ops, err := Patch(s, desired, observed, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := `[{"op":"replace","path":"/RotationRules","value":{"ScheduleExpression":"rate(10 days)"}},{"op":"add","path":"/RotateImmediatelyOnUpdate","value":false}]`
+	if js(ops) != want {
+		t.Errorf("ops %s\nwant %s", js(ops), want)
+	}
+}
+
 func TestPatchWriteOnly(t *testing.T) {
 	s := registry.ByTypeName("AWS::IAM::SAMLProvider").Schema()
 	desired := map[string]any{"Name": "x", "SamlMetadataDocument": "m", "AddPrivateKey": "secret"}

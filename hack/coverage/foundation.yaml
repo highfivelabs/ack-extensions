@@ -303,7 +303,7 @@ resources:
   "route53resolver/FirewallConfig": {size: S, kinds: "`route53resolver.aws.hfl.dev/FirewallConfig`, hand-written per-VPC setting; F09"}
   "route53resolver/ResolverEndpoint": {matters: ["Protocols[]", "PreferredInstanceType", "OutpostArn", "Dns64Enabled", "Ipv6InternetAccessEnabled"], upstream: "ACK ignores `Protocols`, `PreferredInstanceType` and `OutpostArn` in generator.yaml"}
   "secretsmanager/Secret": {matters: ["GenerateSecretString.* (a generated password)", "Type"], kinds: "the fields upstream (ACK PR #69 is rotation)"}
-  "secretsmanager/RotationSchedule": {size: M, upstream: "ACK PR #69 (open since 2026-06-26): wait", kinds: "none: wait for ACK PR #69", moto: "yes: `RotateSecret` is implemented"}
+  "secretsmanager/RotationSchedule": {size: M, upstream: "ACK PR #69 (open)", kinds: "`RotationSchedule` (Cloud Control), plan 6.51c", moto: "yes: `RotateSecret` is implemented"}
   "secretsmanager/ResourcePolicy": {size: S, kinds: "`secretsmanager.aws.hfl.dev/ResourcePolicy`, hand-written (`PutResourcePolicy`/`DeleteResourcePolicy`), F17", moto: "yes: `PutResourcePolicy` is implemented"}
   "secretsmanager/SecretTargetAttachment": {size: S, kinds: "`secretsmanager.aws.hfl.dev/SecretTargetAttachment`; low priority (writes the target's connection details into the secret)"}
   "certificatemanager/Certificate": {matters: ["ValidationMethod", "CertificateExport", "DomainValidationOptions[].HostedZoneId"], upstream: "ACK PR #104 (import from a TLS Secret) is open; ACK ignores `ValidationMethod` in generator.yaml"}
@@ -555,10 +555,10 @@ queue:
     done: "`Hub` and `DelegatedAdmin` proved on moto."
 
   - id: F17
-    title: "Secrets Manager: resource policy and rotation (wait for ACK on rotation)"
+    title: "Secrets Manager: resource policy and rotation"
     resources: ["secretsmanager/ResourcePolicy", "secretsmanager/RotationSchedule", "secretsmanager/Secret", "secretsmanager/SecretTargetAttachment"]
     why: "Secrets are the security team's first ask after keys; ACK covers `Secret` (8 of 19 attributes). Rotation and a resource policy are the gaps; the catalog ranks them 2nd and 'next'."
-    kinds: "`secretsmanager.aws.hfl.dev/ResourcePolicy`, hand-written put/delete (`PutResourcePolicy`/`DeleteResourcePolicy`, `BlockPublicPolicy`). Rotation: wait for ACK PR #69 (open since 2026-06-26)."
+    kinds: "`secretsmanager.aws.hfl.dev/ResourcePolicy`, hand-written put/delete (`PutResourcePolicy`/`DeleteResourcePolicy`, `BlockPublicPolicy`). Rotation: the `RotationSchedule` Cloud Control kind (plan 6.51c)."
     upstream: "ACK PR #69 rotation management on `Secret`; PR #68 `secretString` updates."
     moto: "Good: `CreateSecret`, `RotateSecret`, `PutResourcePolicy` are implemented (21 of 23 operations)."
     modules: "`secrets-manager` (#20): policy and rotation; `rds` (#8) and `rds-aurora` (#9): rotation; `datadog-forwarders` (#38)."

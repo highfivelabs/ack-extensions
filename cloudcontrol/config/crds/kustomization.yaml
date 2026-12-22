@@ -1367,6 +1367,7 @@ resources:
   - networkmanager.cloudcontrol.aws.hfl.dev_transitgatewayroutetableattachments.yaml
   - networkmanager.cloudcontrol.aws.hfl.dev_vpcattachments.yaml
   - budgets.cloudcontrol.aws.hfl.dev_budgets.yaml
+  - secretsmanager.cloudcontrol.aws.hfl.dev_rotationschedules.yaml
   - redshift.cloudcontrol.aws.hfl.dev_endpointaccesses.yaml
   - redshift.cloudcontrol.aws.hfl.dev_endpointauthorizations.yaml
   - redshift.cloudcontrol.aws.hfl.dev_eventsubscriptions.yaml
