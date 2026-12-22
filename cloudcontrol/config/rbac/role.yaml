@@ -1061,6 +1061,7 @@ rules:
 - apiGroups:
   - budgets.cloudcontrol.aws.hfl.dev
   resources:
+  - budgets
   - budgetsactions
   verbs:
   - create
@@ -1073,6 +1074,7 @@ rules:
 - apiGroups:
   - budgets.cloudcontrol.aws.hfl.dev
   resources:
+  - budgets/status
   - budgetsactions/status
   verbs:
   - get

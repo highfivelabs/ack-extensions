@@ -6,8 +6,8 @@
 
 | | Count |
 | --- | ---: |
-| Cloud Control kinds served | 1376 |
-| with an Upjet resource | 509 |
+| Cloud Control kinds served | 1377 |
+| with an Upjet resource | 510 |
 | of those, not tested by Upjet's maintainers | 84 |
 | kinds with a reference field, before (the overlay alone) | 11 |
 | kinds with a reference field, after (with Upjet's) | 179 |
@@ -17,8 +17,8 @@
 | Upjet references the overlay already had | 14 |
 | Upjet references that disagree (listed, not applied) | 6 |
 | Upjet references not applied (reason in the CSV) | 452 |
-| example checks | fixture 189, not-expressible 398 |
-| id checks | agrees 316, differs 94, listed 132 |
+| example checks | fixture 189, not-expressible 400 |
+| id checks | agrees 316, differs 94, listed 133 |
 | late-init checks | agrees 8, n/a 14 |
 | secret checks | listed 1, n/a 2 |
 
@@ -1007,6 +1007,8 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::NetworkManager::TransitGatewayRegistration` | `examples/networkmanager/cluster/v1beta1/transitgatewayregistration.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: globalNetworkId, transitGatewayArn |
 | `AWS::NetworkManager::VpcAttachment` | `examples/networkmanager/cluster/v1beta1/vpcattachment.yaml` | not-expressible | subnet_arns (by reference): SubnetArns is not a string |
 | `AWS::NetworkManager::VpcAttachment` | `examples/networkmanager/cluster/v1beta2/vpcattachment.yaml` | not-expressible | subnet_arns (by reference): SubnetArns is not a string |
+| `AWS::Budgets::Budget` | `examples/budgets/cluster/v1beta1/budget.yaml` | not-expressible | budget_type: no top-level property of that name |
+| `AWS::Budgets::Budget` | `examples/budgets/cluster/v1beta2/budget.yaml` | not-expressible | budget_type: no top-level property of that name |
 | `AWS::IoT::Policy` | `examples/iot/cluster/v1beta1/policy.yaml` | not-expressible | policy: no top-level property of that name |
 | `AWS::RedshiftServerless::Snapshot` | `examples/redshiftserverless/cluster/v1beta1/snapshot.yaml` | not-expressible | required SnapshotName is not in the example |
 | `AWS::BedrockAgentCore::GatewayRule` | `examples/bedrockagentcore/cluster/v1beta1/gatewayrule.yaml` | not-expressible | action: no top-level property of that name |

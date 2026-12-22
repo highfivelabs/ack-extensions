@@ -239,7 +239,7 @@ billingconductor,CustomLineItem,18,,0,CustomLineItem (Cloud Control),18,0,false,
 billingconductor,PricingPlan,5,,0,PricingPlan (Cloud Control),5,0,false,ours PricingPlan (Cloud Control) unproven on fake: moto 5.2.5 has no billingconductor; on the schema fake only,5,0,5,0
 billingconductor,PricingRule,15,,0,PricingRule (Cloud Control),15,0,false,ours PricingRule (Cloud Control) unproven on fake: moto 5.2.5 has no billingconductor; on the schema fake only,15,0,15,0
 braket,SpendingLimit,6,,0,SpendingLimit (Cloud Control),6,0,false,ours SpendingLimit (Cloud Control) unproven on fake: moto 5.2.5 has no braket; on the schema fake only,6,0,6,0
-budgets,Budget,44,,0,,0,44,false,,44,0,0,44
+budgets,Budget,44,,0,Budget (Cloud Control),44,0,false,ours Budget (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has budgets); on the schema fake only,44,0,44,0
 budgets,BudgetsAction,20,,0,BudgetsAction (Cloud Control),20,0,false,ours BudgetsAction (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has budgets); on the schema fake only,20,0,20,0
 cases,Case,6,,0,Case (Cloud Control),6,0,false,ours Case (Cloud Control) unproven on fake: moto 5.2.5 has no cases; on the schema fake only,6,0,6,0
 cases,CaseRule,31,,0,CaseRule (Cloud Control),31,0,false,ours CaseRule (Cloud Control) unproven on fake: moto 5.2.5 has no cases; on the schema fake only,15,0,15,0

@@ -165,6 +165,7 @@ Cloud Control,billingconductor,CustomLineItem,schema fake only,never,unproven on
 Cloud Control,billingconductor,PricingPlan,schema fake only,never,unproven on moto: moto 5.2.5 has no billingconductor; on the schema fake only,,none,0
 Cloud Control,billingconductor,PricingRule,schema fake only,never,unproven on moto: moto 5.2.5 has no billingconductor; on the schema fake only,,none,0
 Cloud Control,braket,SpendingLimit,schema fake only,never,unproven on moto: moto 5.2.5 has no braket; on the schema fake only,,none,0
+Cloud Control,budgets,Budget,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has budgets); on the schema fake only,aws_budgets_budget,yes,0
 Cloud Control,budgets,BudgetsAction,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has budgets); on the schema fake only,aws_budgets_budget_action,yes,0
 Cloud Control,cases,Case,schema fake only,never,unproven on moto: moto 5.2.5 has no cases; on the schema fake only,,none,0
 Cloud Control,cases,CaseRule,schema fake only,never,unproven on moto: moto 5.2.5 has no cases; on the schema fake only,,none,0
