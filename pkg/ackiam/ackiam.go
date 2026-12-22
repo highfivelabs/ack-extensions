@@ -181,7 +181,7 @@ var Curated = map[string][]string{
 	// Secrets Manager secret Redshift makes as the caller; a customer KMS key
 	// is granted to Redshift; the first cluster makes its service-linked role.
 	"Cluster.redshift": {
-		"iam:PassRole", "iam:CreateServiceLinkedRole", "kms:DescribeKey", "kms:CreateGrant",
+		"iam:PassRole", "iam:CreateServiceLinkedRole", "kms:DescribeKey", "kms:CreateGrant", "kms:GenerateDataKey", "kms:Decrypt",
 		"secretsmanager:CreateSecret", "secretsmanager:TagResource", "secretsmanager:DescribeSecret",
 		"secretsmanager:UpdateSecret", "secretsmanager:RotateSecret", "secretsmanager:DeleteSecret",
 		"secretsmanager:GetRandomPassword",

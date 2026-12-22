@@ -358,12 +358,15 @@ policies:
       - '*'
       sid: ServiceIam
     - actions:
+      - kms:CreateGrant
       - kms:CreateKey
+      - kms:Decrypt
       - kms:DescribeKey
       - kms:DisableKey
       - kms:DisableKeyRotation
       - kms:EnableKey
       - kms:EnableKeyRotation
+      - kms:GenerateDataKey
       - kms:GetKeyPolicy
       - kms:GetKeyRotationStatus
       - kms:ListAliases
@@ -463,15 +466,15 @@ policies:
       resources:
       - '*'
       sid: ServiceRoute53
+  part-3:
+    description: ack-extensions live tests, part 3
+    statements:
     - actions:
       - route53resolver:ListResolverDnssecConfigs
       effect: Allow
       resources:
       - '*'
       sid: ServiceRoute53resolver
-  part-3:
-    description: ack-extensions live tests, part 3
-    statements:
     - actions:
       - s3:AbortMultipartUpload
       - s3:BypassGovernanceRetention
@@ -582,8 +585,11 @@ policies:
       - secretsmanager:CreateSecret
       - secretsmanager:DeleteSecret
       - secretsmanager:DescribeSecret
+      - secretsmanager:GetRandomPassword
       - secretsmanager:GetSecretValue
       - secretsmanager:PutSecretValue
+      - secretsmanager:RotateSecret
+      - secretsmanager:TagResource
       - secretsmanager:UpdateSecret
       effect: Allow
       resources:
