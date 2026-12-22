@@ -2,20 +2,20 @@
 
 # Upjet facts: what they turned into
 
-[`hack/upjet/provider-upjet-aws.json`](../../hack/upjet/provider-upjet-aws.json) is factory's fold of crossplane-contrib/provider-upjet-aws v2.10.0 onto our API resources (HFL-697): references, ID formats, late-init ignores, secrets, the maintainers' tested flag and examples, as data. Nothing runs a Crossplane provider. 791 of our 1050 API resources have an Upjet resource; 259 of ours have none (`noUpjet`). This page counts what the repository's generators and tests now take from it; the details are [`cloudcontrol/zz_generated.upjet.md`](../../cloudcontrol/zz_generated.upjet.md).
+[`hack/upjet/provider-upjet-aws.json`](../../hack/upjet/provider-upjet-aws.json) is factory's fold of crossplane-contrib/provider-upjet-aws v2.10.0 onto our API resources (HFL-697): references, ID formats, late-init ignores, secrets, the maintainers' tested flag and examples, as data. Nothing runs a Crossplane provider. 859 of our 1144 API resources have an Upjet resource; 285 of ours have none (`noUpjet`). This page counts what the repository's generators and tests now take from it; the details are [`cloudcontrol/zz_generated.upjet.md`](../../cloudcontrol/zz_generated.upjet.md).
 
 | | Before | After |
 | --- | ---: | ---: |
-| Cloud Control kinds with a reference field | 7 | 155 |
-| Upjet references applied (reference fields) | 0 | 188 |
-| Upjet references that agree with the overlay's | | 24 |
-| Upjet hand examples running on the fake (`TestUpjetExamples`) | 0 | 173 |
-| Upjet hand examples the kind cannot express (listed) | | 392 |
-| ID format checks (agree / differ / other) | 0 | 302 / 97 / 132 |
-| Late-init checks | 0 | 9 |
+| Cloud Control kinds with a reference field | 11 | 178 |
+| Upjet references applied (reference fields) | 0 | 214 |
+| Upjet references that agree with the overlay's | | 14 |
+| Upjet hand examples running on the fake (`TestUpjetExamples`) | 0 | 189 |
+| Upjet hand examples the kind cannot express (listed) | | 395 |
+| ID format checks (agree / differ / other) | 0 | 314 / 92 / 131 |
+| Late-init checks | 0 | 22 |
 | Secret checks (exposed / listed / not top-level) | 0 | 0 / 1 / 2 |
-| Disagreements found (listed, not applied) | 0 | 2 |
-| Upjet resources on served Cloud Control types that Upjet does not test | | 91 |
+| Disagreements found (listed, not applied) | 0 | 6 |
+| Upjet resources on served Cloud Control types that Upjet does not test | | 85 |
 
 ## Tested where (HFL-701)
 
@@ -27,7 +27,7 @@
 | none | 2 |
 | schema fake only | 1331 |
 
-Upjet's flag on the same kinds: tested 415, not tested 85, no Upjet resource 906.
+Upjet's flag on the same kinds: tested 454, not tested 83, no Upjet resource 869.
 
 ## Our ACK-generated kinds: Upjet's references against `generator.yaml`
 
@@ -35,6 +35,7 @@ A reference Upjet gives one of our ACK-generated kinds, to a target served here,
 
 | Kind | Upjet field | Target | Here |
 | --- | --- | --- | --- |
+| `applicationautoscaling/ScheduledAction` | `role_arn` | aws_iam_role (Role, RolePolicyAttachment) | missing |
 | `autoscaling/AutoScalingGroup` | `launch_template.id` | aws_launch_template (LaunchTemplate) | missing |
 | `autoscaling/AutoScalingGroup` | `mixed_instances_policy.launch_template.launch_template_specification.launch_template_id` | aws_launch_template (LaunchTemplate) | missing |
 | `autoscaling/AutoScalingGroup` | `mixed_instances_policy.launch_template.override.launch_template_specification.launch_template_id` | aws_launch_template (LaunchTemplate) | missing |
@@ -44,20 +45,38 @@ A reference Upjet gives one of our ACK-generated kinds, to a target served here,
 | `autoscaling/LifecycleHook` | `autoscaling_group_name` | aws_autoscaling_group (AutoScalingGroup) | has |
 | `autoscaling/LifecycleHook` | `role_arn` | aws_iam_role (Role, RolePolicyAttachment) | has |
 | `autoscaling/ScalingPolicy` | `autoscaling_group_name` | aws_autoscaling_group (AutoScalingGroup) | missing |
+| `autoscaling/ScheduledAction` | `resource_id` | aws_appautoscaling_target (ScalableTarget, ScheduledAction) | missing |
+| `autoscaling/ScheduledAction` | `scalable_dimension` | aws_appautoscaling_target (ScalableTarget, ScheduledAction) | missing |
+| `autoscaling/ScheduledAction` | `service_namespace` | aws_appautoscaling_target (ScalableTarget, ScheduledAction) | missing |
 | `cloudwatchlogs/LogGroup` | `kms_key_id` | aws_kms_key (Key) | has |
 | `ec2/LaunchTemplate` | `block_device_mappings.ebs.kms_key_id` | aws_kms_key (Key) | has |
 | `ec2/LaunchTemplate` | `iam_instance_profile.arn` | aws_iam_instance_profile (InstanceProfile) | missing |
 | `ec2/LaunchTemplate` | `iam_instance_profile.name` | aws_iam_instance_profile (InstanceProfile) | missing |
 | `ec2/LaunchTemplate` | `network_interfaces.network_interface_id` | aws_network_interface (NetworkInterface (Cloud Control)) | missing |
+| `ec2/LaunchTemplate` | `network_interfaces.security_groups` | aws_security_group (SecurityGroup) | missing |
 | `ec2/LaunchTemplate` | `network_interfaces.subnet_id` | aws_subnet (Subnet) | has |
+| `ec2/LaunchTemplate` | `security_group_names` | aws_security_group (SecurityGroup) | missing |
+| `ec2/LaunchTemplate` | `vpc_security_group_ids` | aws_security_group (SecurityGroup) | missing |
+| `ec2/VPNConnection` | `customer_gateway_id` | aws_customer_gateway (CustomerGateway) | missing |
+| `ec2/VPNConnection` | `transit_gateway_id` | aws_ec2_transit_gateway (TransitGateway) | missing |
+| `ec2/VPNConnection` | `type` | aws_customer_gateway (CustomerGateway) | missing |
+| `ec2/VPNConnection` | `vpn_gateway_id` | aws_vpn_gateway (VPNGateway) | missing |
+| `ec2/VPNGateway` | `vpc_id` | aws_vpc (VPC) | missing |
+| `ec2/VPNGatewayRoutePropagation` | `route_table_id` | aws_route_table (RouteTable) | missing |
+| `ec2/VPNGatewayRoutePropagation` | `vpn_gateway_id` | aws_vpn_gateway (VPNGateway) | missing |
+| `ec2/Volume` | `kms_key_id` | aws_kms_key (Key) | missing |
 | `ec2/VolumeAttachment` | `instance_id` | aws_instance (Instance) | missing |
+| `ec2/VolumeAttachment` | `volume_id` | aws_ebs_volume (Volume) | missing |
 | `efs/FileSystem` | `kms_key_id` | aws_kms_key (Key) | has |
 | `efs/MountTarget` | `file_system_id` | aws_efs_file_system (FileSystem) | has |
+| `efs/MountTarget` | `security_groups` | aws_security_group (SecurityGroup) | has |
 | `efs/MountTarget` | `subnet_id` | aws_subnet (Subnet) | has |
 | `elasticache/CacheCluster` | `parameter_group_name` | aws_elasticache_parameter_group (CacheParameterGroup) | has |
 | `elasticache/CacheCluster` | `replication_group_id` | aws_elasticache_replication_group (ReplicationGroup) | has |
+| `elasticache/CacheCluster` | `security_group_ids` | aws_security_group (SecurityGroup) | has |
 | `elasticache/CacheCluster` | `subnet_group_name` | aws_elasticache_subnet_group (CacheSubnetGroup) | has |
 | `elasticache/ReplicationGroup` | `kms_key_id` | aws_kms_key (Key) | has |
+| `elasticache/ReplicationGroup` | `security_group_ids` | aws_security_group (SecurityGroup) | has |
 | `elasticache/ReplicationGroup` | `subnet_group_name` | aws_elasticache_subnet_group (CacheSubnetGroup) | has |
 | `eventbridge/APIDestination` | `connection_arn` | aws_cloudwatch_event_connection (Connection) | missing |
 | `eventbridge/Connection` | `kms_key_identifier` | aws_kms_key (Key) | missing |
@@ -68,45 +87,75 @@ A reference Upjet gives one of our ACK-generated kinds, to a target served here,
 | `kms/ReplicaKey` | `primary_key_arn` | aws_kms_key (Key) | missing |
 | `lambda/Permission` | `function_name` | aws_lambda_function (Function) | missing |
 | `lambda/Permission` | `qualifier` | aws_lambda_alias (Alias) | missing |
+| `rds/DBRoleAssociation` | `cluster_identifier` | aws_rds_cluster (DBCluster, DBRoleAssociation) | missing |
+| `rds/DBRoleAssociation` | `db_cluster_parameter_group_name` | aws_rds_cluster_parameter_group (DBClusterParameterGroup) | missing |
+| `rds/DBRoleAssociation` | `db_instance_parameter_group_name` | aws_db_parameter_group (DBParameterGroup) | missing |
+| `rds/DBRoleAssociation` | `db_parameter_group_name` | aws_db_parameter_group (DBParameterGroup) | missing |
+| `rds/DBRoleAssociation` | `db_subnet_group_name` | aws_db_subnet_group (DBSubnetGroup) | missing |
+| `rds/DBRoleAssociation` | `db_subnet_group_name` | aws_db_subnet_group (DBSubnetGroup) | missing |
+| `rds/DBRoleAssociation` | `db_subnet_group_name` | aws_db_subnet_group (DBSubnetGroup) | missing |
+| `rds/DBRoleAssociation` | `kms_key_id` | aws_kms_key (Key) | missing |
+| `rds/DBRoleAssociation` | `kms_key_id` | aws_kms_key (Key) | missing |
+| `rds/DBRoleAssociation` | `kms_key_id` | aws_kms_key (Key) | missing |
+| `rds/DBRoleAssociation` | `master_user_secret_kms_key_id` | aws_kms_key (Key) | missing |
+| `rds/DBRoleAssociation` | `master_user_secret_kms_key_id` | aws_kms_key (Key) | missing |
+| `rds/DBRoleAssociation` | `monitoring_role_arn` | aws_iam_role (Role, RolePolicyAttachment) | missing |
+| `rds/DBRoleAssociation` | `monitoring_role_arn` | aws_iam_role (Role, RolePolicyAttachment) | missing |
+| `rds/DBRoleAssociation` | `monitoring_role_arn` | aws_iam_role (Role, RolePolicyAttachment) | missing |
+| `rds/DBRoleAssociation` | `parameter_group_name` | aws_db_parameter_group (DBParameterGroup) | missing |
+| `rds/DBRoleAssociation` | `performance_insights_kms_key_id` | aws_kms_key (Key) | missing |
+| `rds/DBRoleAssociation` | `performance_insights_kms_key_id` | aws_kms_key (Key) | missing |
+| `rds/DBRoleAssociation` | `performance_insights_kms_key_id` | aws_kms_key (Key) | missing |
+| `rds/DBRoleAssociation` | `replicate_source_db` | aws_db_instance (DBInstance, DBRoleAssociation) | missing |
+| `rds/DBRoleAssociation` | `restore_to_point_in_time.source_cluster_identifier` | aws_rds_cluster (DBCluster, DBRoleAssociation) | missing |
+| `rds/DBRoleAssociation` | `restore_to_point_in_time.source_cluster_identifier` | aws_rds_cluster (DBCluster, DBRoleAssociation) | missing |
+| `rds/DBRoleAssociation` | `restore_to_point_in_time.source_db_instance_identifier` | aws_db_instance (DBInstance, DBRoleAssociation) | missing |
+| `rds/DBRoleAssociation` | `s3_import.bucket_name` | aws_s3_bucket (Bucket) | missing |
+| `rds/DBRoleAssociation` | `s3_import.bucket_name` | aws_s3_bucket (Bucket) | missing |
+| `rds/DBRoleAssociation` | `security_group_names` | aws_security_group (SecurityGroup) | missing |
+| `rds/DBRoleAssociation` | `vpc_security_group_ids` | aws_security_group (SecurityGroup) | missing |
+| `rds/DBRoleAssociation` | `vpc_security_group_ids` | aws_security_group (SecurityGroup) | missing |
 | `scheduler/Schedule` | `kms_key_arn` | aws_kms_key (Key) | missing |
 | `scheduler/Schedule` | `target.arn` | aws_sqs_queue (Queue) | missing |
 | `scheduler/Schedule` | `target.role_arn` | aws_iam_role (Role, RolePolicyAttachment) | missing |
+| `wafv2/WebACLAssociation` | `resource_arn` | aws_api_gateway_stage (Stage) | has |
+| `wafv2/WebACLAssociation` | `web_acl_arn` | aws_wafv2_web_acl (WebACL) | has |
 
-22 of 36 have no reference here.
+66 of 85 have no reference here.
 
 ## Gaps Upjet has a resource for (ranked)
 
-API resources with an Upjet resource and no kind here, ACK's or ours: 98. Ranked by tier (a resource `foundation.yaml` marks covered inline, as a field of another kind, last), then whether Cloud Control could serve it (provisionable, CRD accepted), Upjet's tested flag, a hand example, and references to kinds served here. All are in [upjet-gaps.csv](upjet-gaps.csv). The join inherits the catalog mapping's precision (a name and attribute match): check the Terraform name before starting one. The first 30:
+API resources with an Upjet resource and no kind here, ACK's or ours: 102. Ranked by tier (a resource `foundation.yaml` marks covered inline, as a field of another kind, last), then whether Cloud Control could serve it (provisionable, CRD accepted), Upjet's tested flag, a hand example, and references to kinds served here. All are in [upjet-gaps.csv](upjet-gaps.csv). The join inherits the catalog mapping's precision (a name and attribute match): check the Terraform name before starting one. The first 30:
 
 | Rank | Resource | Tier | Upjet | Tested | References (to served) | Hand examples | Cloud Control |
 | ---: | --- | ---: | --- | --- | ---: | ---: | --- |
 | 1 | `ec2/SpotFleet` | 1 | `aws_spot_fleet_request` | yes | 3 (3) | 2 | FULLY_MUTABLE |
-| 2 | `ec2/CarrierGateway` | 1 | `aws_ec2_carrier_gateway aws_egress_only_internet_gateway` | yes | 2 (2) | 2 | FULLY_MUTABLE |
-| 3 | `ec2/EC2Fleet` | 1 | `aws_ec2_fleet` | yes | 2 (2) | 1 | FULLY_MUTABLE |
-| 4 | `directconnect/PrivateVirtualInterface` | 1 | `aws_dx_private_virtual_interface` | yes | 3 (0) | 1 | FULLY_MUTABLE |
-| 5 | `directconnect/PublicVirtualInterface` | 1 | `aws_dx_hosted_public_virtual_interface aws_dx_public_virtual_interface` | yes | 2 (0) | 2 | FULLY_MUTABLE |
-| 6 | `directconnect/TransitVirtualInterface` | 1 | `aws_dx_transit_virtual_interface` | yes | 2 (0) | 1 | FULLY_MUTABLE |
-| 7 | `ec2/Host` | 1 | `aws_ec2_host` | yes | 0 (0) | 1 | FULLY_MUTABLE |
-| 8 | `ec2/LocalGatewayRoute` | 1 | `aws_ec2_local_gateway_route` | no | 0 (0) | 0 | FULLY_MUTABLE |
-| 9 | `ec2/LocalGatewayRouteTableVPCAssociation` | 1 | `aws_ec2_local_gateway_route_table_vpc_association` | no | 0 (0) | 0 | FULLY_MUTABLE |
-| 10 | `sso/Instance` | 1 | `aws_instance` | yes | 7 (5) | 2 | FULLY_MUTABLE; **check the mapping** |
-| 11 | `s3tables/TableBucketPolicy` | 2 | `aws_s3tables_table_bucket_policy aws_s3tables_table_bucket_replication` | yes | 4 (4) | 2 | FULLY_MUTABLE |
-| 12 | `redshift/Cluster` | 2 | `aws_redshift_cluster` | yes | 4 (3) | 2 | FULLY_MUTABLE |
-| 13 | `lambda/EventInvokeConfig` | 2 | `aws_lambda_function_event_invoke_config` | yes | 2 (2) | 2 | FULLY_MUTABLE |
-| 14 | `redshift/EventSubscription` | 2 | `aws_db_event_subscription aws_redshift_event_subscription` | yes | 4 (2) | 2 | FULLY_MUTABLE |
-| 15 | `s3/BucketPolicy` | 2 | `aws_s3_bucket_abac aws_s3_bucket_acl aws_s3_bucket_inventory aws_s3_bucket_logging aws_s3_bucket_metric aws_s3_bucket_object aws_s3_bucket_policy aws_s3_bucket_versioning aws_s3_directory_bucket aws_s3control_bucket_policy` | no | 12 (12) | 16 | FULLY_MUTABLE |
+| 2 | `ec2/EC2Fleet` | 1 | `aws_ec2_fleet` | yes | 2 (2) | 1 | FULLY_MUTABLE |
+| 3 | `directconnect/PrivateVirtualInterface` | 1 | `aws_dx_private_virtual_interface` | yes | 3 (1) | 1 | FULLY_MUTABLE |
+| 4 | `ec2/CarrierGateway` | 1 | `aws_ec2_carrier_gateway` | yes | 1 (1) | 1 | FULLY_MUTABLE |
+| 5 | `directconnect/Connection` | 1 | `aws_dx_connection` | yes | 0 (0) | 2 | FULLY_MUTABLE |
+| 6 | `directconnect/Lag` | 1 | `aws_dx_lag` | yes | 0 (0) | 1 | FULLY_MUTABLE |
+| 7 | `directconnect/PublicVirtualInterface` | 1 | `aws_dx_hosted_public_virtual_interface aws_dx_public_virtual_interface` | yes | 2 (0) | 2 | FULLY_MUTABLE |
+| 8 | `directconnect/TransitVirtualInterface` | 1 | `aws_dx_transit_virtual_interface` | yes | 2 (0) | 1 | FULLY_MUTABLE |
+| 9 | `ec2/Host` | 1 | `aws_ec2_host` | yes | 0 (0) | 1 | FULLY_MUTABLE |
+| 10 | `ec2/LocalGatewayRoute` | 1 | `aws_ec2_local_gateway_route` | no | 0 (0) | 0 | FULLY_MUTABLE |
+| 11 | `ec2/LocalGatewayRouteTableVPCAssociation` | 1 | `aws_ec2_local_gateway_route_table_vpc_association` | no | 0 (0) | 0 | FULLY_MUTABLE |
+| 12 | `s3/BucketPolicy` | 2 | `aws_s3_bucket_abac aws_s3_bucket_acl aws_s3_bucket_inventory aws_s3_bucket_logging aws_s3_bucket_metric aws_s3_bucket_object aws_s3_bucket_policy aws_s3_bucket_versioning aws_s3_directory_bucket` | yes | 12 (12) | 16 | FULLY_MUTABLE |
+| 13 | `redshift/Cluster` | 2 | `aws_redshift_cluster` | yes | 4 (4) | 2 | FULLY_MUTABLE |
+| 14 | `s3tables/TableBucketPolicy` | 2 | `aws_s3tables_table_bucket_policy aws_s3tables_table_bucket_replication` | yes | 4 (4) | 2 | FULLY_MUTABLE |
+| 15 | `lambda/EventInvokeConfig` | 2 | `aws_lambda_function_event_invoke_config` | yes | 2 (2) | 2 | FULLY_MUTABLE |
 | 16 | `ssm/Association` | 2 | `aws_ssm_association` | yes | 2 (2) | 2 | FULLY_MUTABLE |
 | 17 | `ecs/ClusterCapacityProviderAssociations` | 2 | `aws_ecs_cluster_capacity_providers` | yes | 1 (1) | 1 | FULLY_MUTABLE |
 | 18 | `elasticache/GlobalReplicationGroup` | 2 | `aws_elasticache_global_replication_group` | yes | 1 (1) | 1 | FULLY_MUTABLE |
 | 19 | `inspector/AssessmentTemplate` | 2 | `aws_inspector_assessment_template` | yes | 2 (1) | 1 | IMMUTABLE |
 | 20 | `redshift/ClusterSubnetGroup` | 2 | `aws_redshift_subnet_group` | yes | 1 (1) | 1 | FULLY_MUTABLE |
-| 21 | `redshift/EndpointAccess` | 2 | `aws_redshift_endpoint_access aws_redshiftserverless_endpoint_access` | yes | 5 (1) | 2 | FULLY_MUTABLE |
-| 22 | `redshift/ScheduledAction` | 2 | `aws_redshift_scheduled_action` | yes | 1 (1) | 2 | FULLY_MUTABLE |
-| 23 | `redshift/SnapshotCopyGrant` | 2 | `aws_redshift_snapshot_copy_grant` | yes | 1 (1) | 1 | FULLY_MUTABLE |
-| 24 | `redshift/UsageLimit` | 2 | `aws_redshift_usage_limit aws_redshiftserverless_usage_limit` | yes | 2 (1) | 2 | FULLY_MUTABLE |
-| 25 | `sqs/QueueInlinePolicy` | 2 | `aws_sqs_queue_policy` | yes | 1 (1) | 1 | FULLY_MUTABLE |
-| 26 | `autoscaling/LaunchConfiguration` | 2 | `aws_launch_configuration` | yes | 0 (0) | 2 | IMMUTABLE |
-| 27 | `inspector/AssessmentTarget` | 2 | `aws_inspector_assessment_target` | yes | 1 (0) | 1 | FULLY_MUTABLE |
-| 28 | `inspector/ResourceGroup` | 2 | `aws_inspector_resource_group` | yes | 0 (0) | 1 | IMMUTABLE |
-| 29 | `redshift/ClusterParameterGroup` | 2 | `aws_redshift_parameter_group` | yes | 0 (0) | 1 | FULLY_MUTABLE |
-| 30 | `redshift/SnapshotSchedule` | 2 | `aws_redshift_snapshot_schedule aws_redshift_snapshot_schedule_association` | yes | 2 (0) | 2 | FULLY_MUTABLE |
+| 21 | `redshift/EndpointAccess` | 2 | `aws_redshift_endpoint_access` | yes | 3 (1) | 1 | FULLY_MUTABLE |
+| 22 | `redshift/EventSubscription` | 2 | `aws_redshift_event_subscription` | yes | 2 (1) | 1 | FULLY_MUTABLE |
+| 23 | `redshift/ScheduledAction` | 2 | `aws_redshift_scheduled_action` | yes | 1 (1) | 2 | FULLY_MUTABLE |
+| 24 | `redshift/SnapshotCopyGrant` | 2 | `aws_redshift_snapshot_copy_grant` | yes | 1 (1) | 1 | FULLY_MUTABLE |
+| 25 | `autoscaling/LaunchConfiguration` | 2 | `aws_launch_configuration` | yes | 0 (0) | 2 | IMMUTABLE |
+| 26 | `inspector/AssessmentTarget` | 2 | `aws_inspector_assessment_target` | yes | 1 (0) | 1 | FULLY_MUTABLE |
+| 27 | `inspector/ResourceGroup` | 2 | `aws_inspector_resource_group` | yes | 0 (0) | 1 | IMMUTABLE |
+| 28 | `redshift/ClusterParameterGroup` | 2 | `aws_redshift_parameter_group` | yes | 0 (0) | 1 | FULLY_MUTABLE |
+| 29 | `redshift/SnapshotSchedule` | 2 | `aws_redshift_snapshot_schedule aws_redshift_snapshot_schedule_association` | yes | 2 (0) | 2 | FULLY_MUTABLE |
+| 30 | `redshift/UsageLimit` | 2 | `aws_redshift_usage_limit` | yes | 1 (0) | 1 | FULLY_MUTABLE |

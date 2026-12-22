@@ -3370,6 +3370,21 @@ the Cloud Control route, so it is not built both ways.
   any live run (`docs/live-runs.md`; the live-test role's policies gain
   `ec2:ImportKeyPair`, `ec2:DescribeKeyPairs` and `ec2:DeleteKeyPair`).
 
+### 6.52 `cloudwatchlogs.aws.hfl.dev` `LogGroup` `spec.metricFilters`
+
+The metric filter gap (section 5, rank 9; open question 1), filled on our
+copy of `LogGroup` from cloudwatchlogs-controller pull request #61 (open,
+head `19597c9`, read 2026-12-22), by section 3's rule.
+
+- **Differs from the pull request:** there, an omitted list deletes every
+  filter the group has. Here it leaves them alone, so an existing object
+  does not delete filters made elsewhere when the field arrives.
+- **Proven on moto** (`TestLogGroupMetricFilters`): filters put and
+  deleted; a group with no list keeps an outside filter. A change in place
+  is unit-tested only: moto 5.2.5's `PutMetricFilter` adds a second filter
+  of the same name, where AWS replaces it.
+- **Not proven:** a live run; dimensions and default values against AWS.
+
 ## 7. The operator: ACK's identity, beside ACK's controller
 
 ### 7.1 How ACK's controllers get their identity (read at the pins)

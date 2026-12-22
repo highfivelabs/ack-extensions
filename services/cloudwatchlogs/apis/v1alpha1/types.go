@@ -155,10 +155,20 @@ type LogStream struct {
 }
 
 type MetricFilter struct {
-	CreationTime  *int64  `json:"creationTime,omitempty"`
-	FilterName    *string `json:"filterName,omitempty"`
-	FilterPattern *string `json:"filterPattern,omitempty"`
-	LogGroupName  *string `json:"logGroupName,omitempty"`
+	CreationTime          *int64                  `json:"creationTime,omitempty"`
+	FilterName            *string                 `json:"filterName,omitempty"`
+	FilterPattern         *string                 `json:"filterPattern,omitempty"`
+	LogGroupName          *string                 `json:"logGroupName,omitempty"`
+	MetricTransformations []*MetricTransformation `json:"metricTransformations,omitempty"`
+}
+
+type MetricTransformation struct {
+	DefaultValue    *float64           `json:"defaultValue,omitempty"`
+	Dimensions      map[string]*string `json:"dimensions,omitempty"`
+	MetricName      *string            `json:"metricName,omitempty"`
+	MetricNamespace *string            `json:"metricNamespace,omitempty"`
+	MetricValue     *string            `json:"metricValue,omitempty"`
+	Unit            *string            `json:"unit,omitempty"`
 }
 
 type OpenSearchApplication struct {
@@ -178,6 +188,12 @@ type OpenSearchResourceConfig struct {
 type OutputLogEvent struct {
 	IngestionTime *int64 `json:"ingestionTime,omitempty"`
 	Timestamp     *int64 `json:"timestamp,omitempty"`
+}
+
+type PutMetricFilterInput struct {
+	FilterName            *string                 `json:"filterName,omitempty"`
+	FilterPattern         *string                 `json:"filterPattern,omitempty"`
+	MetricTransformations []*MetricTransformation `json:"metricTransformations,omitempty"`
 }
 
 type PutSubscriptionFilterInput struct {

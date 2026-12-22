@@ -100,6 +100,7 @@ and what changed.
 
 | Our file | Source | Source commit | Change |
 | --- | --- | --- | --- |
+| `services/cloudwatchlogs/pkg/resource/log_group/metric_filters.go` | cloudwatchlogs-controller PR #61 `pkg/resource/log_group/hook.go` | `19597c978e9426cd6afeb006426306246a8a2e2b` (PR head) | omitted `metricFilters` leaves the group's filters alone; declared order and AWS's default unit are not a difference |
 | `services/iam/apis/v1alpha1/role_policy_attachment.go` | iam-controller PR #184 `apis/v1alpha1/role_policy_attachment.go` | `78eb350ec61caa74b08e8242380b0545164b5576` (PR head) | none (package path only) |
 | `services/iam/pkg/resource/role_policy_attachment/{delta,descriptor,identifiers,manager,manager_factory,resource,sdk}.go` | iam-controller PR #184 `pkg/resource/role_policy_attachment/` | `78eb350e…` | import path; API group `iam.aws.hfl.dev` |
 | `services/iam/pkg/resource/role_policy_attachment/references.go` | iam-controller PR #184 | `78eb350e…` | import path; API group; `roleRef`/`policyRef` resolve to ACK's own `Role`/`Policy` (`iam.services.k8s.aws`, from ACK's module); RBAC markers to read them |
@@ -256,6 +257,7 @@ Written here: `services/rds/apis/v1alpha1/db_proxy_target.go`,
 
 | PR | Head copied | State (2026-11-08) |
 | --- | --- | --- |
+| aws-controllers-k8s/cloudwatchlogs-controller#61 | `19597c97` | open (read 2026-12-22) |
 | aws-controllers-k8s/iam-controller#184 | `78eb350e` | open, conflicts with base, last updated 2026-07-15; head unchanged |
 | aws-controllers-k8s/kms-controller#112 | `eb4057e4` | open, conflicts with base, not approved, last updated 2026-10-18; a maintainer's review reports its calls act on the primary key |
 | aws-controllers-k8s/rds-controller#257 | `32c3cb23` | open, conflicts with base, last updated 2026-06-19; head unchanged |

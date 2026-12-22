@@ -1142,7 +1142,7 @@ logs,DeliverySource,6,DeliverySource,5,,0,1,false,,6,5,0,1
 logs,Destination,6,,0,Destination (Cloud Control),6,0,false,ours Destination (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has logs); on the schema fake only,6,0,6,0
 logs,Integration,7,,0,Integration (Cloud Control),7,0,false,ours Integration (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has logs); on the schema fake only,7,0,7,0
 logs,LogAnomalyDetector,7,,0,LogAnomalyDetector (Cloud Control),7,0,false,ours LogAnomalyDetector (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has logs); on the schema fake only,7,0,7,0
-logs,LogGroup,11,LogGroup,4,LogGroup,1,6,false,official_unmapped=6;ours_unmapped=6,11,4,1,6
+logs,LogGroup,11,LogGroup,4,LogGroup,1,6,false,official_unmapped=6;ours_unmapped=14,11,4,1,6
 logs,LogStream,2,,0,LogStream (Cloud Control),2,0,false,ours LogStream (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has logs); on the schema fake only,2,0,2,0
 logs,MetricFilter,13,,0,,0,13,false,,13,0,0,13
 logs,QueryDefinition,7,,0,QueryDefinition (Cloud Control),7,0,false,ours QueryDefinition (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has logs); on the schema fake only,7,0,7,0

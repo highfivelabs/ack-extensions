@@ -18,6 +18,10 @@ ignore:
     - SubscriptionFilter
   field_paths:
     - PutSubscriptionFilterInput.LogGroupName
+    - PutMetricFilterInput.LogGroupName
+    - PutMetricFilterInput.ApplyOnTransformedLogs
+    - PutMetricFilterInput.EmitSystemFieldDimensions
+    - PutMetricFilterInput.FieldSelectionCriteria
     - PutResourcePolicyInput.ExpectedRevisionId
     # PolicyScope is not an identifier: it is inferred from whether PolicyName
     # (ACCOUNT) or ResourceARN (RESOURCE) is set. Ignoring it on the ReadMany
@@ -241,6 +245,9 @@ resources:
       Name:
         type: string
         is_primary_key: true
+      MetricFilters:
+        custom_field:
+          list_of: PutMetricFilterInput
       LogGroupClass:
         is_immutable: true
       KMSKeyID:
