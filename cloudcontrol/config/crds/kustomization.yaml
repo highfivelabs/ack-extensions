@@ -1373,3 +1373,9 @@ resources:
   - redshiftserverless.cloudcontrol.aws.hfl.dev_snapshots.yaml
   - emr.cloudcontrol.aws.hfl.dev_instancefleetconfigs.yaml
   - bedrockagentcore.cloudcontrol.aws.hfl.dev_gatewayrules.yaml
+  - aps.cloudcontrol.aws.hfl.dev_scrapers.yaml
+  - bedrock.cloudcontrol.aws.hfl.dev_knowledgebases.yaml
+  - elasticache.cloudcontrol.aws.hfl.dev_globalreplicationgroups.yaml
+  - kinesis.cloudcontrol.aws.hfl.dev_streamconsumers.yaml
+  - opensearchserverless.cloudcontrol.aws.hfl.dev_securityconfigs.yaml
+  - ssm.cloudcontrol.aws.hfl.dev_associations.yaml

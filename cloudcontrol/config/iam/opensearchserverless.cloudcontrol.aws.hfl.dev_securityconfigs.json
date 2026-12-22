@@ -1,0 +1,59 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlOpenSearchServerlessSecurityConfig",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "OpenSearchServerlessSecurityConfigCreate",
+      "Effect": "Allow",
+      "Action": [
+        "aoss:CreateSecurityConfig",
+        "sso:CreateApplication",
+        "sso:DeleteApplication",
+        "sso:ListApplications",
+        "sso:PutApplicationAssignmentConfiguration",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:PutApplicationGrant"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "OpenSearchServerlessSecurityConfigRead",
+      "Effect": "Allow",
+      "Action": [
+        "aoss:GetSecurityConfig"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "OpenSearchServerlessSecurityConfigUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "aoss:GetSecurityConfig",
+        "aoss:UpdateSecurityConfig"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "OpenSearchServerlessSecurityConfigDelete",
+      "Effect": "Allow",
+      "Action": [
+        "aoss:DeleteSecurityConfig",
+        "sso:DeleteApplication",
+        "sso:DeleteApplicationAssignment",
+        "sso:ListApplicationAssignments"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

@@ -3399,6 +3399,16 @@ preserve-unknown nodes or skipped rules, which Cloud Control itself checks.
 Schema fake only; live runs are owed. `CloudFormation::Stack` stays out: a
 kind that runs any template is a security call for the builder.
 
+### 6.51a Types that waited on ACK pull requests, through Cloud Control (HFL-1556)
+
+SSM `Association`, APS `Scraper`, Bedrock `KnowledgeBase`, ElastiCache
+`GlobalReplicationGroup`, Kinesis `StreamConsumer` and OpenSearch
+Serverless `SecurityConfig` are served as Cloud Control kinds (2026-12-22),
+in place of the ACK-generated route the ranking above names. Each retires
+when ACK ships its kind. Schema fake only. Cassandra `Type` stays out: AWS
+lower-cases its create-only field types (`propertyTransform`), which the
+generic reconciler does not apply.
+
 ## 7. The operator: ACK's identity, beside ACK's controller
 
 ### 7.1 How ACK's controllers get their identity (read at the pins)

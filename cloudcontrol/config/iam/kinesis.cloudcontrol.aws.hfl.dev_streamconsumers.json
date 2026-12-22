@@ -1,0 +1,46 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlKinesisStreamConsumer",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "KinesisStreamConsumerCreate",
+      "Effect": "Allow",
+      "Action": [
+        "kinesis:DescribeStreamConsumer",
+        "kinesis:RegisterStreamConsumer",
+        "kinesis:TagResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "KinesisStreamConsumerRead",
+      "Effect": "Allow",
+      "Action": [
+        "kinesis:DescribeStreamConsumer",
+        "kinesis:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "KinesisStreamConsumerDelete",
+      "Effect": "Allow",
+      "Action": [
+        "kinesis:DeregisterStreamConsumer",
+        "kinesis:DescribeStreamConsumer",
+        "kinesis:UntagResource"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
