@@ -82,6 +82,7 @@ type typeEntry struct {
 
 func main() {
 	root := flag.String("root", ".", "the repository root")
+	schemaHead := flag.String("schema-head", "", "report kind drift against this CloudFormation schema zip on stdout")
 	survey := flag.Bool("survey", false, "survey every type in the zip instead")
 	iam := flag.Bool("iam", false, "write one environment's IAM role policies instead (--namespace, --account, --cluster-arn, --kinds, --out)")
 	flag.StringVar(&envOpts.namespace, "namespace", "", "--iam: the environment's namespace")
@@ -92,7 +93,13 @@ func main() {
 	flag.StringVar(&envOpts.out, "out", "", "--iam: the directory to write to")
 	flag.Parse()
 	var err error
-	if *iam {
+	if *schemaHead != "" {
+		if *iam || *survey {
+			err = fmt.Errorf("--schema-head cannot be combined with --iam or --survey")
+		} else {
+			err = reportSchemaDrift(*root, *schemaHead, os.Stdout)
+		}
+	} else if *iam {
 		err = runIAM(*root)
 	} else {
 		err = run(*root, *survey)
@@ -107,7 +114,7 @@ var envOpts struct{ namespace, systemNamespace, account, clusterARN, kinds, out 
 
 func readConfig(root string) (config, map[string][]byte, error) {
 	var cfg config
-	files, err := readZip(filepath.Join(root, "docs/coverage/inputs/CloudformationSchema.zip"))
+	files, err := readZip(filepath.Join(root, schemaZipPath))
 	if err != nil {
 		return cfg, nil, err
 	}
@@ -225,7 +232,11 @@ func readZip(path string) (map[string][]byte, error) {
 		if err != nil {
 			return nil, err
 		}
-		out[filepath.Base(f.Name)] = b
+		name := filepath.Base(f.Name)
+		if _, exists := out[name]; exists {
+			return nil, fmt.Errorf("%s: duplicate schema entry %s", path, name)
+		}
+		out[name] = b
 	}
 	return out, nil
 }
@@ -396,7 +407,10 @@ func generate(root string, files map[string][]byte, cfg config) error {
 	if err := writeUpjet(root, out, up, gens); err != nil {
 		return err
 	}
-	return writeReport(out, gens)
+	if err := writeReport(out, gens); err != nil {
+		return err
+	}
+	return writeProvenance(root, gens, files)
 }
 
 // crdDir is where a kind's CRD goes: the default install's directory, or,

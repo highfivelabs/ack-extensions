@@ -9,6 +9,9 @@ tenant IAM role selected for each resource.
 
 ack-extensions is not affiliated with or endorsed by Amazon Web Services.
 
+See [Cloud Control schema drift](docs/coverage/schema-drift.md) to find
+generated kinds whose CloudFormation source has changed.
+
 <!-- coverage:start -->
 ## Coverage
 
