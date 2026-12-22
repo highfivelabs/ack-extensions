@@ -1,0 +1,66 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlSSMAssociation",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SSMAssociationCreate",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeInstanceStatus",
+        "iam:CreateServiceLinkedRole",
+        "iam:PassRole",
+        "ssm:AddTagsToResource",
+        "ssm:CreateAssociation",
+        "ssm:DescribeAssociation",
+        "ssm:GetCalendarState",
+        "ssm:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SSMAssociationRead",
+      "Effect": "Allow",
+      "Action": [
+        "resource-groups:GetGroupQuery",
+        "resource-groups:ListGroupResources",
+        "resource-groups:ListGroups",
+        "ssm:DescribeAssociation",
+        "ssm:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SSMAssociationUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole",
+        "ssm:AddTagsToResource",
+        "ssm:DescribeAssociation",
+        "ssm:GetCalendarState",
+        "ssm:ListTagsForResource",
+        "ssm:RemoveTagsFromResource",
+        "ssm:UpdateAssociation"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SSMAssociationDelete",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:DeleteAssociation"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

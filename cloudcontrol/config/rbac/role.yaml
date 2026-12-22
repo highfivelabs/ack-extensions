@@ -555,6 +555,7 @@ rules:
   resources:
   - anomalydetectors
   - resourcepolicies
+  - scrapers
   verbs:
   - create
   - delete
@@ -568,6 +569,7 @@ rules:
   resources:
   - anomalydetectors/status
   - resourcepolicies/status
+  - scrapers/status
   verbs:
   - get
   - patch
@@ -889,6 +891,7 @@ rules:
   - guardrailversions
   - intelligentpromptrouters
   - knowledgebasepolicies
+  - knowledgebases
   - prompts
   - promptversions
   - resourcepolicies
@@ -919,6 +922,7 @@ rules:
   - guardrailversions/status
   - intelligentpromptrouters/status
   - knowledgebasepolicies/status
+  - knowledgebases/status
   - prompts/status
   - promptversions/status
   - resourcepolicies/status
@@ -1102,6 +1106,26 @@ rules:
   - layouts/status
   - relateditems/status
   - templates/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - cassandra.cloudcontrol.aws.hfl.dev
+  resources:
+  - types
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - cassandra.cloudcontrol.aws.hfl.dev
+  resources:
+  - types/status
   verbs:
   - get
   - patch
@@ -2775,6 +2799,26 @@ rules:
   - patch
   - update
 - apiGroups:
+  - elasticache.cloudcontrol.aws.hfl.dev
+  resources:
+  - globalreplicationgroups
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - elasticache.cloudcontrol.aws.hfl.dev
+  resources:
+  - globalreplicationgroups/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
   - elasticbeanstalk.cloudcontrol.aws.hfl.dev
   resources:
   - applications
@@ -4091,6 +4135,7 @@ rules:
   resources:
   - channels
   - resourcepolicies
+  - streamconsumers
   verbs:
   - create
   - delete
@@ -4104,6 +4149,7 @@ rules:
   resources:
   - channels/status
   - resourcepolicies/status
+  - streamconsumers/status
   verbs:
   - get
   - patch
@@ -5234,6 +5280,7 @@ rules:
   - opensearchserverless.cloudcontrol.aws.hfl.dev
   resources:
   - collectionindexes
+  - securityconfigs
   - vpcendpoints
   verbs:
   - create
@@ -5247,6 +5294,7 @@ rules:
   - opensearchserverless.cloudcontrol.aws.hfl.dev
   resources:
   - collectionindexes/status
+  - securityconfigs/status
   - vpcendpoints/status
   verbs:
   - get
@@ -6903,6 +6951,7 @@ rules:
 - apiGroups:
   - ssm.cloudcontrol.aws.hfl.dev
   resources:
+  - associations
   - cloudconnectors
   - maintenancewindows
   - maintenancewindowtargets
@@ -6921,6 +6970,7 @@ rules:
 - apiGroups:
   - ssm.cloudcontrol.aws.hfl.dev
   resources:
+  - associations/status
   - cloudconnectors/status
   - maintenancewindows/status
   - maintenancewindowtargets/status

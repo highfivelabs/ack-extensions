@@ -6,19 +6,19 @@
 
 | | Count |
 | --- | ---: |
-| Cloud Control kinds served | 1371 |
-| with an Upjet resource | 504 |
+| Cloud Control kinds served | 1378 |
+| with an Upjet resource | 510 |
 | of those, not tested by Upjet's maintainers | 83 |
 | kinds with a reference field, before (the overlay alone) | 11 |
-| kinds with a reference field, after (with Upjet's) | 178 |
+| kinds with a reference field, after (with Upjet's) | 179 |
 | reference fields, before | 21 |
-| reference fields, after | 235 |
-| Upjet references applied | 214 |
+| reference fields, after | 236 |
+| Upjet references applied | 215 |
 | Upjet references the overlay already had | 14 |
 | Upjet references that disagree (listed, not applied) | 6 |
-| Upjet references not applied (reason in the CSV) | 448 |
-| example checks | fixture 189, not-expressible 395 |
-| id checks | agrees 314, differs 92, listed 131 |
+| Upjet references not applied (reason in the CSV) | 469 |
+| example checks | fixture 192, not-expressible 399 |
+| id checks | agrees 317, differs 92, listed 134 |
 | late-init checks | agrees 8, n/a 14 |
 | secret checks | listed 1, n/a 2 |
 
@@ -240,6 +240,7 @@
 | `AWS::NetworkManager::TransitGatewayRegistration` | `TransitGatewayArn` | `transitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:61414` | `apis/cluster/networkmanager/v1beta1/zz_transitgatewayregistration_types.go:50` |
 | `AWS::NetworkManager::VpcAttachment` | `CoreNetworkId` | `coreNetworkRef` | `CoreNetwork.networkmanager.cloudcontrol.aws.hfl.dev` | `status.coreNetworkId` | `hack/upjet/provider-upjet-aws.json:61501` | `config/cluster/networkmanager/config.go:30` |
 | `AWS::NetworkManager::VpcAttachment` | `VpcArn` | `vpcRef` | `VPC.ec2.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:61516` | `apis/cluster/networkmanager/v1beta2/zz_vpcattachment_types.go:221` |
+| `AWS::Bedrock::KnowledgeBase` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:14138` | `config/cluster/bedrockagent/config.go:191` |
 
 ## Disagreements
 
@@ -258,14 +259,14 @@ The overlay is kept; each is a gap to settle by hand.
 
 | Reason | References |
 | --- | ---: |
-| nested field | 208 |
-| no top-level property of that name in the CloudFormation schema | 95 |
+| nested field | 226 |
+| no top-level property of that name in the CloudFormation schema | 96 |
 | not a string property | 39 |
-| the reference copies a field other than the target's ARN or ID | 33 |
+| the reference copies a field other than the target's ARN or ID | 34 |
 | our Cloud Control target's identifier does not fit the property | 29 |
 | our Cloud Control target has a compound identifier | 10 |
+| ACK's kind serves the target; its ID path is not in `referenceTargets` | 8 |
 | the property is read-only | 8 |
-| ACK's kind serves the target; its ID path is not in `referenceTargets` | 7 |
 | the target is not served here | 7 |
 | our Cloud Control target has no Arn property | 4 |
 | the property takes an ARN; Upjet's reference copies the target's ID | 4 |
@@ -1004,3 +1005,10 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::NetworkManager::TransitGatewayRegistration` | `examples/networkmanager/cluster/v1beta1/transitgatewayregistration.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: globalNetworkId, transitGatewayArn |
 | `AWS::NetworkManager::VpcAttachment` | `examples/networkmanager/cluster/v1beta1/vpcattachment.yaml` | not-expressible | subnet_arns (by reference): SubnetArns is not a string |
 | `AWS::NetworkManager::VpcAttachment` | `examples/networkmanager/cluster/v1beta2/vpcattachment.yaml` | not-expressible | subnet_arns (by reference): SubnetArns is not a string |
+| `AWS::APS::Scraper` | `examples/amp/cluster/v1beta1/scraper.yaml` | not-expressible | destination.amp: no such property |
+| `AWS::Bedrock::KnowledgeBase` | `examples/bedrockagent/cluster/v1beta1/knowledgebase.yaml` | not-expressible | storage_configuration.s3_vectors_configuration.index_arn (by reference): no top-level property of that name |
+| `AWS::ElastiCache::GlobalReplicationGroup` | `examples/elasticache/cluster/v1beta1/globalreplicationgroup.yaml` | not-expressible | primary_replication_group_id (by reference): no top-level property of that name |
+| `AWS::Kinesis::StreamConsumer` | `examples/kinesis/cluster/v1beta1/streamconsumer.yaml` | not-expressible | name: no top-level property of that name |
+| `AWS::OpenSearchServerless::SecurityConfig` | `examples/opensearchserverless/cluster/v1beta1/securityconfig.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
+| `AWS::SSM::Association` | `examples/ssm/cluster/v1beta1/association.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: name |
+| `AWS::SSM::Association` | `examples/ssm/cluster/v1beta2/association.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: name |

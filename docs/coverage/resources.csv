@@ -131,7 +131,7 @@ aps,AnomalyDetector,16,,0,AnomalyDetector (Cloud Control),16,0,false,ours Anomal
 aps,LoggingConfiguration,0,LoggingConfiguration,0,,0,0,false,outside-denominator;official_crd_attributes=2,0,0,0,0
 aps,ResourcePolicy,2,,0,ResourcePolicy (Cloud Control),2,0,false,ours ResourcePolicy (Cloud Control) unproven on fake: moto 5.2.5 has no aps; on the schema fake only,2,0,2,0
 aps,RuleGroupsNamespace,5,RuleGroupsNamespace,4,,0,1,false,official_unmapped=1,5,4,0,1
-aps,Scraper,16,,0,,0,16,false,,16,0,0,16
+aps,Scraper,16,,0,Scraper (Cloud Control),16,0,false,ours Scraper (Cloud Control) unproven on fake: moto 5.2.5 has no aps; on the schema fake only,16,0,16,0
 aps,Workspace,14,Workspace,3,,0,11,false,,14,3,0,11
 arcregionswitch,Plan,144,,0,,0,144,false,,144,0,0,144
 arczonalshift,AutoshiftObserverNotificationStatus,1,,0,AutoshiftObserverNotificationStatus (Cloud Control),1,0,false,ours AutoshiftObserverNotificationStatus (Cloud Control) unproven on fake: moto 5.2.5 has no arczonalshift; on the schema fake only,1,0,1,0
@@ -198,7 +198,7 @@ bedrock,Guardrail,57,,0,Guardrail (Cloud Control),57,0,false,ours Guardrail (Clo
 bedrock,GuardrailVersion,2,,0,GuardrailVersion (Cloud Control),2,0,false,ours GuardrailVersion (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,2,0,2,0
 bedrock,InferenceProfile,0,InferenceProfile,0,,0,0,false,outside-denominator;official_crd_attributes=5,0,0,0,0
 bedrock,IntelligentPromptRouter,7,,0,IntelligentPromptRouter (Cloud Control),7,0,false,ours IntelligentPromptRouter (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,7,0,7,0
-bedrock,KnowledgeBase,87,,0,,0,87,false,,82,0,0,82
+bedrock,KnowledgeBase,87,,0,KnowledgeBase (Cloud Control),87,0,false,ours KnowledgeBase (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,82,0,82,0
 bedrock,KnowledgeBasePolicy,2,,0,KnowledgeBasePolicy (Cloud Control),2,0,false,ours KnowledgeBasePolicy (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,2,0,2,0
 bedrock,Prompt,35,,0,Prompt (Cloud Control),35,0,false,ours Prompt (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,35,0,35,0
 bedrock,PromptVersion,3,,0,PromptVersion (Cloud Control),3,0,false,ours PromptVersion (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,3,0,3,0
@@ -250,7 +250,7 @@ cases,RelatedItem,7,,0,RelatedItem (Cloud Control),7,0,false,ours RelatedItem (C
 cases,Template,10,,0,Template (Cloud Control),10,0,false,ours Template (Cloud Control) unproven on fake: moto 5.2.5 has no cases; on the schema fake only,10,0,10,0
 cassandra,Keyspace,6,Keyspace,5,,0,1,false,,6,5,0,1
 cassandra,Table,48,Table,10,,0,38,false,official_unmapped=10,40,10,0,30
-cassandra,Type,4,,0,,0,4,false,,4,0,0,4
+cassandra,Type,4,,0,Type (Cloud Control),4,0,false,ours Type (Cloud Control) unproven on fake: moto 5.2.5 has no cassandra; on the schema fake only,4,0,4,0
 ce,AnomalyMonitor,6,,0,AnomalyMonitor (Cloud Control),6,0,false,ours AnomalyMonitor (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ce); on the schema fake only,6,0,6,0
 ce,AnomalySubscription,9,,0,AnomalySubscription (Cloud Control),9,0,false,ours AnomalySubscription (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ce); on the schema fake only,9,0,9,0
 ce,CostCategory,7,,0,CostCategory (Cloud Control),7,0,false,ours CostCategory (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ce); on the schema fake only,7,0,7,0
@@ -737,7 +737,7 @@ eks,IdentityProviderConfig,13,IdentityProviderConfig,12,,0,1,false,,13,12,0,1
 eks,Nodegroup,41,Nodegroup,25,,0,16,false,official_unmapped=1,41,25,0,16
 eks,PodIdentityAssociation,9,PodIdentityAssociation,9,,0,0,false,official_unmapped=1,9,9,0,0
 elasticache,CacheCluster,30,CacheCluster,29,CacheCluster,0,1,false,official_unmapped=7;ours_unmapped=8,30,29,0,1
-elasticache,GlobalReplicationGroup,17,,0,,0,17,false,,17,0,0,17
+elasticache,GlobalReplicationGroup,17,,0,GlobalReplicationGroup (Cloud Control),17,0,false,ours GlobalReplicationGroup (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has elasticache); on the schema fake only,17,0,17,0
 elasticache,ParameterGroup,5,CacheParameterGroup,4,,0,1,false,official_unmapped=3,5,4,0,1
 elasticache,ReplicationGroup,49,ReplicationGroup,44,ReplicationGroup,4,1,false,official_unmapped=3;ours_unmapped=5,44,39,4,1
 elasticache,SecurityGroup,3,,0,,0,3,false,,3,0,0,3
@@ -1056,7 +1056,7 @@ kendraranking,ExecutionPlan,5,,0,ExecutionPlan (Cloud Control),5,0,false,ours Ex
 kinesis,Channel,31,,0,Channel (Cloud Control),31,0,false,ours Channel (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has kinesis); on the schema fake only,31,0,31,0
 kinesis,ResourcePolicy,2,,0,ResourcePolicy (Cloud Control),2,0,false,ours ResourcePolicy (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has kinesis); on the schema fake only,2,0,2,0
 kinesis,Stream,12,Stream,5,,0,7,false,,12,5,0,7
-kinesis,StreamConsumer,4,,0,,0,4,false,,4,0,0,4
+kinesis,StreamConsumer,4,,0,StreamConsumer (Cloud Control),4,0,false,ours StreamConsumer (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has kinesis); on the schema fake only,4,0,4,0
 kinesisanalytics,Application,19,,0,,0,19,false,,19,0,0,19
 kinesisanalytics,ApplicationOutput,9,,0,,0,9,false,,9,0,0,9
 kinesisanalytics,ApplicationReferenceDataSource,13,,0,,0,13,false,,9,0,0,9
@@ -1324,7 +1324,7 @@ opensearchserverless,CollectionGroup,10,CollectionGroup,10,,0,0,false,,10,10,0,0
 opensearchserverless,CollectionIndex,3,,0,CollectionIndex (Cloud Control),3,0,false,ours CollectionIndex (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has opensearchserverless); on the schema fake only,3,0,3,0
 opensearchserverless,Index,23,,0,,0,23,false,,23,0,0,23
 opensearchserverless,LifecyclePolicy,4,LifecyclePolicy,4,,0,0,false,,4,4,0,0
-opensearchserverless,SecurityConfig,13,,0,,0,13,false,,13,0,0,13
+opensearchserverless,SecurityConfig,13,,0,SecurityConfig (Cloud Control),13,0,false,ours SecurityConfig (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has opensearchserverless); on the schema fake only,13,0,13,0
 opensearchserverless,SecurityPolicy,4,SecurityPolicy,4,,0,0,false,,4,4,0,0
 opensearchserverless,VpcEndpoint,4,,0,VpcEndpoint (Cloud Control),4,0,false,ours VpcEndpoint (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has opensearchserverless); on the schema fake only,4,0,4,0
 opensearchservice,Application,12,,0,Application (Cloud Control),12,0,false,ours Application (Cloud Control) unproven on fake: moto 5.2.5 has no opensearch CreateApplication; on the schema fake only,12,0,12,0
@@ -1757,7 +1757,7 @@ sns,TopicPolicy,2,,0,,0,2,false,,2,0,0,2
 sqs,Queue,17,Queue,17,,0,0,false,official_unmapped=1,17,17,0,0
 sqs,QueueInlinePolicy,2,,0,,0,2,false,,2,0,0,2
 sqs,QueuePolicy,2,,0,,0,2,false,,2,0,0,2
-ssm,Association,23,,0,,0,23,false,,23,0,0,23
+ssm,Association,23,,0,Association (Cloud Control),23,0,false,ours Association (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ssm); on the schema fake only,23,0,23,0
 ssm,CloudConnector,12,,0,CloudConnector (Cloud Control),12,0,false,ours CloudConnector (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ssm); on the schema fake only,12,0,12,0
 ssm,Document,14,Document,13,,0,1,false,official_unmapped=3,14,13,0,1
 ssm,MaintenanceWindow,12,,0,MaintenanceWindow (Cloud Control),12,0,false,ours MaintenanceWindow (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ssm); on the schema fake only,12,0,12,0
