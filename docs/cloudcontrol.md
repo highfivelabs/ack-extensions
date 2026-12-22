@@ -105,6 +105,10 @@ here with ACK's generator (`<service>.aws.hfl.dev`), and Bundt serves them
 through its own Provider, `hfl.aws-cloudcontrol`. `CloudControlContext` is
 `cloudcontrol.aws.hfl.dev/v1alpha1`.
 
+For each generated kind, the generator also records the source schema digest.
+See [Cloud Control schema drift](coverage/schema-drift.md) to compare that
+baseline with the current AWS archive.
+
 ## 2. The mapping: schema to CRD
 
 | Registry schema | Kubernetes | Notes |
