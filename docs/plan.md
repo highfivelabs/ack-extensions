@@ -1139,13 +1139,10 @@ became, by the list's rank on that day:
   Formation `Permissions` and `DataLakeSettings` (81, 85) and MediaLive
   `Channel` (82): ACK-generated candidates for a later round (no ACK
   controller for either service).
-- **A CRD that is not clean** (ranks 68, 69, 71, 73, 75, 76, 78, 92 and 93:
-  `BedrockAgentCore::GatewayRule`, `CloudFormation::Stack`,
-  `RedshiftServerless::Snapshot`, `IoT::Policy`,
-  `Lex::Bot`, `ApiGateway::Model`, `EMR::Cluster`,
-  `EMR::InstanceFleetConfig`): preserve-unknown nodes or skipped CEL rules
-  in `cloudcontrol/readiness.csv`, which the batch tool refuses; a gap of
-  the generator, not of the type.
+- **A CRD that is not clean** (of ranks 68 to 93, still unserved:
+  `CloudFormation::Stack`, `Lex::Bot`, `EMR::Cluster`): preserve-unknown
+  nodes or skipped CEL rules in `cloudcontrol/readiness.csv`, which the
+  batch tool refuses; a gap of the generator, not of the type.
 
 Built before this ranking:
 
