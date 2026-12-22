@@ -3381,6 +3381,18 @@ Added by hand to `cloudcontrol/types.yaml` (2026-12-22); three recursive
 `FilterExpression` operators accept any shape, and the expression is
 replaced whole on update. Schema fake only; a live run is owed.
 
+### 6.51c `AWS::SecretsManager::RotationSchedule` (HFL-1578)
+
+Served as a Cloud Control kind (2026-12-22) rather than as fields on a copy
+of ACK's `Secret` from secretsmanager-controller pull request #69 (open):
+the kind leaves ACK's `Secret` alone, and retires if ACK ships rotation.
+`rotationRules` is replaced whole and `rotateImmediatelyOnUpdate` goes with
+every update. Schema fake only; a live run is owed. `hostedRotationLambda`
+needs a CloudFormation transform, which Cloud Control does not apply (not
+tried): name an existing function in `rotationLambdaARN`. Give `secretId` as
+the ARN: if the handler reads a name back as an ARN, the create-only
+difference is terminal (not checked).
+
 ## 7. The operator: ACK's identity, beside ACK's controller
 
 ### 7.1 How ACK's controllers get their identity (read at the pins)

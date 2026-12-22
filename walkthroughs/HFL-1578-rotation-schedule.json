@@ -1,0 +1,37 @@
+{
+  "summary": "AWS::SecretsManager::RotationSchedule is served as a Cloud Control kind. CI's per-package test deadline is raised from 30 to 45 minutes.",
+  "primer": {
+    "question": "How is secret rotation declared while ACK's Secret lacks it?",
+    "use_cases": [
+      {
+        "name": "A team rotates a database secret",
+        "teams": [
+          "Deploying team"
+        ],
+        "resources": [
+          "RotationSchedule",
+          "ACK Secret"
+        ],
+        "decided": [
+          "A Cloud Control kind beside ACK's Secret"
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "A Cloud Control kind beside ACK's Secret",
+      "rationale": "It needs no copy of ACK's kind, so nothing fights ACK over the Secret.",
+      "example": "A team creates a RotationSchedule naming a secret, a rotation Lambda and a 30-day rule; AWS rotates it.",
+      "eli5": "A separate note saying how often to change the password."
+    }
+  ],
+  "risks": [
+    "Permissions: the generated IAM policy includes iam:PassRole, lambda:InvokeFunction and secretsmanager:RotateSecret; nothing is granted until an environment's role gets it. The manager's ClusterRole may manage the kind.",
+    "Secrets: the object names a secret and a function, not a secret value.",
+    "hostedRotationLambda is not expected to work through Cloud Control.",
+    "Schema fake only; no live run."
+  ],
+  "questions": []
+}

@@ -696,9 +696,9 @@ SDK release as the GuardDuty client pinned here.
 
 **Batch 8: F17, Secrets Manager's resource policy.** ACK's
 secretsmanager-controller (v1.8.2, 2026-11-02) serves `Secret` and not its
-policy, with no pull request for one; rotation waits for its pull request
-#69 (`docs/coverage/foundation.md` F17), so `RotationSchedule` is not
-served. `AWS::SecretsManager::ResourcePolicy` (identified by the secret's
+policy, with no pull request for one; rotation is served as the
+`RotationSchedule` Cloud Control kind (`docs/plan.md` 6.51c), on the schema
+fake only. `AWS::SecretsManager::ResourcePolicy` (identified by the secret's
 ARN; the policy is `string` or `object` in the schema, so free-form and
 compared whole) runs on moto: `TestSecretResourcePolicy` makes a secret
 through moto's own API, puts a policy on it, checks resyncs make no update,
