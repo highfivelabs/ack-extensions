@@ -3370,6 +3370,15 @@ the Cloud Control route, so it is not built both ways.
   any live run (`docs/live-runs.md`; the live-test role's policies gain
   `ec2:ImportKeyPair`, `ec2:DescribeKeyPairs` and `ec2:DeleteKeyPair`).
 
+### 6.51c `AWS::SecretsManager::RotationSchedule` (HFL-1578)
+
+Served as a Cloud Control kind (2026-12-22) rather than as fields on a copy
+of ACK's `Secret` from secretsmanager-controller pull request #69 (open):
+the kind leaves ACK's `Secret` alone, and retires if ACK ships rotation.
+Schema fake only; a live run is owed. `hostedRotationLambda` needs a
+CloudFormation transform, which Cloud Control does not apply (not tried):
+name an existing function in `rotationLambdaARN`.
+
 ## 7. The operator: ACK's identity, beside ACK's controller
 
 ### 7.1 How ACK's controllers get their identity (read at the pins)

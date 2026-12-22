@@ -6478,6 +6478,7 @@ rules:
   - secretsmanager.cloudcontrol.aws.hfl.dev
   resources:
   - resourcepolicies
+  - rotationschedules
   - secrettargetattachments
   verbs:
   - create
@@ -6491,6 +6492,7 @@ rules:
   - secretsmanager.cloudcontrol.aws.hfl.dev
   resources:
   - resourcepolicies/status
+  - rotationschedules/status
   - secrettargetattachments/status
   verbs:
   - get

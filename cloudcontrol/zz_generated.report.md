@@ -1377,6 +1377,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::NetworkManager::TransitGatewayRegistration` | `TransitGatewayRegistration.networkmanager.cloudcontrol.aws.hfl.dev` | 2 | 0 | 12 | 0 | 0 | 0 |
 | `AWS::NetworkManager::TransitGatewayRouteTableAttachment` | `TransitGatewayRouteTableAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 5 | 15 | 4 | 0 | 0 | 0 |
 | `AWS::NetworkManager::VpcAttachment` | `VpcAttachment.networkmanager.cloudcontrol.aws.hfl.dev` | 8 | 16 | 12 | 0 | 0 | 2 |
+| `AWS::SecretsManager::RotationSchedule` | `RotationSchedule.secretsmanager.cloudcontrol.aws.hfl.dev` | 7 | 1 | 2 | 0 | 0 | 0 |
 
 ## `AWS::EC2::VPC`
 
@@ -18007,3 +18008,15 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - IAM actions (19): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:DescribeRegions`, `iam:CreateServiceLinkedRole`, `networkmanager:CreateVpcAttachment`, `networkmanager:DeleteAttachment`, `networkmanager:GetVpcAttachment`, `networkmanager:ListAttachmentNatConfigurations`, `networkmanager:ListAttachmentRoutingPolicyAssociations`, `networkmanager:ListTagsForResource`, `networkmanager:PutAttachmentRoutingPolicyLabel`, `networkmanager:RemoveAttachmentRoutingPolicyLabel`, `networkmanager:TagResource`, `networkmanager:UntagResource`, `networkmanager:UpdateAttachmentNatConfiguration`, `networkmanager:UpdateVpcAttachment`
 - Sensitive IAM actions: `iam:CreateServiceLinkedRole`
 - Left out (list handler only): `networkmanager:ListAttachments`
+
+## `AWS::SecretsManager::RotationSchedule`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/RotateImmediatelyOnUpdate`, `/properties/HostedRotationLambda`, `/properties/HostedRotationLambda/ExcludeCharacters`, `/properties/HostedRotationLambda/KmsKeyArn`, `/properties/HostedRotationLambda/MasterSecretArn`, `/properties/HostedRotationLambda/MasterSecretKmsKeyArn`, `/properties/HostedRotationLambda/RotationLambdaName`, `/properties/HostedRotationLambda/RotationType`, `/properties/HostedRotationLambda/Runtime`, `/properties/HostedRotationLambda/SuperuserSecretArn`, `/properties/HostedRotationLambda/SuperuserSecretKmsKeyArn`, `/properties/HostedRotationLambda/VpcSecurityGroupIds`, `/properties/HostedRotationLambda/VpcSubnetIds`
+- Of those, write-only strings that could be opted in if they are secrets: `/properties/HostedRotationLambda/ExcludeCharacters`, `/properties/HostedRotationLambda/KmsKeyArn`, `/properties/HostedRotationLambda/MasterSecretArn`, `/properties/HostedRotationLambda/MasterSecretKmsKeyArn`, `/properties/HostedRotationLambda/RotationLambdaName`, `/properties/HostedRotationLambda/RotationType`, `/properties/HostedRotationLambda/Runtime`, `/properties/HostedRotationLambda/SuperuserSecretArn`, `/properties/HostedRotationLambda/SuperuserSecretKmsKeyArn`, `/properties/HostedRotationLambda/VpcSecurityGroupIds`, `/properties/HostedRotationLambda/VpcSubnetIds`
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (10): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iam:PassRole`, `lambda:InvokeFunction`, `secretsmanager:CancelRotateSecret`, `secretsmanager:DescribeSecret`, `secretsmanager:RotateSecret`
+- Sensitive IAM actions: `iam:PassRole`
+- Left out (list handler only): `secretsmanager:ListSecrets`
