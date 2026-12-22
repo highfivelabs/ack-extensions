@@ -62,12 +62,14 @@ AWS::Bedrock::DataSource
 AWS::Bedrock::EnforcedGuardrailConfiguration
 AWS::Bedrock::FlowAlias
 AWS::Bedrock::GuardrailVersion
+AWS::Bedrock::KnowledgeBase
 AWS::Bedrock::KnowledgeBasePolicy
 AWS::Bedrock::Prompt
 AWS::Bedrock::PromptVersion
 AWS::Bedrock::ResourcePolicy
 AWS::BedrockAgentCore::PaymentConnector
 AWS::BedrockAgentCore::ResourcePolicy
+AWS::Cassandra::Type
 AWS::CertificateManager::Account
 AWS::CloudFormation::GeneratedTemplate
 AWS::CloudFormation::GuardHook
@@ -356,6 +358,7 @@ AWS::Omics::Workflow
 AWS::Omics::WorkflowVersion
 AWS::OpenSearch::DataSource
 AWS::OpenSearchServerless::CollectionIndex
+AWS::OpenSearchServerless::SecurityConfig
 AWS::OpenSearchServerless::VpcEndpoint
 AWS::PCAConnectorAD::Connector
 AWS::PCAConnectorAD::DirectoryRegistration
