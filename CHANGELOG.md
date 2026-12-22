@@ -5,6 +5,17 @@ design and the reasons are in `docs/plan.md`.
 
 ## Unreleased
 
+### Fixed
+
+- **The CloudWatch Logs, EFS and ElastiCache managers are now deployed**
+  (HFL-1551). The operator had no image for them, so their kinds
+  (`LogGroup`, the EFS kinds, `CacheCluster`, `ReplicationGroup`) were
+  never reconciled. On upgrade it runs each beside ACK's controller of that
+  service, and any object of ours already applied starts to reconcile.
+  Grant each manager's ServiceAccount the role it needs, as for the others.
+- **The `LifecycleHook` and `TrafficSourceAttachment` CRDs are now
+  installed** (HFL-1551).
+
 ### Changed
 
 - **Beside-ACK managers require a selected tenant role** (HFL-1035).
