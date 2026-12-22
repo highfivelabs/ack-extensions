@@ -41,8 +41,18 @@ func dropProse(v any) {
 				delete(x, k)
 			}
 		}
-		for _, c := range x {
-			dropProse(c)
+		for _, key := range []string{"properties", "patternProperties", "definitions", "$defs", "dependencies", "dependentSchemas"} {
+			children, _ := x[key].(map[string]any)
+			for _, child := range children {
+				dropProse(child)
+			}
+		}
+		for _, key := range []string{
+			"items", "additionalItems", "additionalProperties", "prefixItems",
+			"unevaluatedItems", "unevaluatedProperties", "contains", "propertyNames",
+			"oneOf", "anyOf", "allOf", "not", "if", "then", "else", "contentSchema",
+		} {
+			dropProse(x[key])
 		}
 	case []any:
 		for _, c := range x {
