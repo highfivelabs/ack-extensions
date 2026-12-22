@@ -55,6 +55,20 @@ func TestPatchUnorderedAndMerge(t *testing.T) {
 	}
 }
 
+// Switching a oneOf object to another alternative sends that one alone.
+func TestPatchSwitchesAlternative(t *testing.T) {
+	s := registry.ByTypeName("AWS::Redshift::ScheduledAction").Schema()
+	observed := map[string]any{"ScheduledActionName": "a", "TargetAction": map[string]any{"PauseCluster": map[string]any{"ClusterIdentifier": "c"}}}
+	desired := map[string]any{"ScheduledActionName": "a", "TargetAction": map[string]any{"ResumeCluster": map[string]any{"ClusterIdentifier": "c"}}}
+	ops, err := Patch(s, desired, observed, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := `[{"op":"replace","path":"/TargetAction","value":{"ResumeCluster":{"ClusterIdentifier":"c"}}}]`; js(ops) != want {
+		t.Errorf("ops %s\nwant %s", js(ops), want)
+	}
+}
+
 func TestPatchWriteOnly(t *testing.T) {
 	s := registry.ByTypeName("AWS::IAM::SAMLProvider").Schema()
 	desired := map[string]any{"Name": "x", "SamlMetadataDocument": "m", "AddPrivateKey": "secret"}
