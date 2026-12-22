@@ -7,6 +7,7 @@
 <text x="24" y="51" fill="#254fb0">Official ACK</text>
 <text x="132" y="51" fill="#087763">Official plus extensions</text>
 <text x="66" y="71" font-weight="bold">Resources</text>
+<text x="736" y="71" text-anchor="end">1,659 covered (+2 since first revision)</text>
 <text x="56" y="164" text-anchor="end">0%</text>
 <path d="M66 160H736" stroke="#d7dce3"/>
 <text x="56" y="144" text-anchor="end">25%</text>
@@ -22,6 +23,7 @@
 <polyline points="66.00,89.41 177.67,89.41 289.33,89.37 401.00,89.37 512.67,89.37 624.33,89.37 736.00,89.33" fill="none" stroke="#087763" stroke-width="2"/>
 <circle cx="736.00" cy="89.33" r="3" fill="#087763"/>
 <text x="66" y="193" font-weight="bold">Distinct writable attributes</text>
+<text x="736" y="193" text-anchor="end">24,289 covered (+64 since first revision)</text>
 <text x="56" y="286" text-anchor="end">0%</text>
 <path d="M66 282H736" stroke="#d7dce3"/>
 <text x="56" y="266" text-anchor="end">25%</text>

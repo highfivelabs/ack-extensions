@@ -70,6 +70,10 @@ def chart(rows):
     for offset, title, start in ((0, "Resources", 3), (122, "Distinct writable attributes", 6)):
         top = 80 + offset
         parts.append(f'<text x="66" y="{top - 9}" font-weight="bold">{title}</text>')
+        first = int(rows[0][start + 1]) + int(rows[0][start + 2])
+        latest = int(rows[-1][start + 1]) + int(rows[-1][start + 2])
+        parts.append(f'<text x="736" y="{top - 9}" text-anchor="end">'
+                     f'{latest:,} covered ({latest - first:+,} since first revision)</text>')
         for percent in (0, 25, 50, 75, 100):
             y = top + 80 - percent * 0.8
             parts.append(f'<text x="56" y="{y + 4:g}" text-anchor="end">{percent}%</text>')
