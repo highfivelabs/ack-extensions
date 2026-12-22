@@ -891,6 +891,11 @@ counting four):
 | `neither` | 21 | 44 | no kind |
 | `not-a-resource` | 2 | 2 | `aws_acm_certificate_validation`, `aws_kms_ciphertext` |
 
+The table is the count of 2026-11-12. The CSV's rows are kept current;
+on 2026-12-22 seven that had no kind were found served: the security group
+rules, EC2 key pairs and VPN connection routes by our kinds, and EFS
+replication and S3 Files synchronization by fields of ACK's `FileSystem`.
+
 Built for it on 2026-11-12: `ec2.aws.hfl.dev` `ResourceTag`
 (`aws_ec2_tag`, four modules; section 6.35, pull request #90) and Cloud
 Control batch 14 (pull request #92: Glue `Registry` and `Schema`, MSK
