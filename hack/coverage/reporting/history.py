@@ -17,6 +17,7 @@ from coverage_data import COLUMNS, SHA, ZERO, counts, total
 CSV_PATH = "docs/coverage/history.csv"
 SVG_PATH = "docs/coverage/history.svg"
 BRANCH = "refs/heads/coverage-history"
+BATCH_SIZE = 10
 CATEGORIES = ("platform-foundation", "security-adjacent", "application", "other")
 HEADER = ("date", "commit", "pr", *(
     f"{category}_{metric}"
@@ -155,6 +156,7 @@ def commit_snapshot(rows, parent, scratch):
                  env=env)
     git("-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential",
         "push", "origin", f"{commit}:{BRANCH}")
+    return commit
 
 
 def publish(repo):
@@ -172,11 +174,14 @@ def publish(repo):
     with tempfile.TemporaryDirectory(prefix="coverage-history-") as directory:
         scratch = Path(directory)
         (scratch / "cache").mkdir()
-        for commit in commits:
-            print(f"Recording {commit}", flush=True)
-            pr, date = pr_at(repo, commit)
-            rows.append(history_row(date, commit, pr, measure(commit, scratch)))
-        commit_snapshot(rows, parent, scratch)
+        if not commits:
+            commit_snapshot(rows, parent, scratch)
+        for offset in range(0, len(commits), BATCH_SIZE):
+            for commit in commits[offset:offset + BATCH_SIZE]:
+                print(f"Recording {commit}", flush=True)
+                pr, date = pr_at(repo, commit)
+                rows.append(history_row(date, commit, pr, measure(commit, scratch)))
+            parent = commit_snapshot(rows, parent, scratch)
 
 
 if __name__ == "__main__":
