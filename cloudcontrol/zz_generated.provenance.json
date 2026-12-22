@@ -137,6 +137,12 @@
     },
     {
       "group": "apigateway.cloudcontrol.aws.hfl.dev",
+      "kind": "Model",
+      "typeName": "AWS::ApiGateway::Model",
+      "sha256": "9abe4b9429065ea44403984f4fc4321445b4306575ce1ec1b9733e5cab459acd"
+    },
+    {
+      "group": "apigateway.cloudcontrol.aws.hfl.dev",
       "kind": "RequestValidator",
       "typeName": "AWS::ApiGateway::RequestValidator",
       "sha256": "595b2a716a8ad8e7daf1ecf3e33b1411f35afb964b10029924f096c7e0790d32"
@@ -878,6 +884,12 @@
       "kind": "Evaluator",
       "typeName": "AWS::BedrockAgentCore::Evaluator",
       "sha256": "26b4708f498a139ac702e3d8994e150308cd54766885fd5ed0adc7eb315a9c93"
+    },
+    {
+      "group": "bedrockagentcore.cloudcontrol.aws.hfl.dev",
+      "kind": "GatewayRule",
+      "typeName": "AWS::BedrockAgentCore::GatewayRule",
+      "sha256": "170d6c79722cb3ab91ad975b9b98d1fb1dbc3a4bcdb1c761b66c261c960d747b"
     },
     {
       "group": "bedrockagentcore.cloudcontrol.aws.hfl.dev",
@@ -3209,6 +3221,12 @@
     },
     {
       "group": "emr.cloudcontrol.aws.hfl.dev",
+      "kind": "InstanceFleetConfig",
+      "typeName": "AWS::EMR::InstanceFleetConfig",
+      "sha256": "70e9bb1ee3f0976de44bf9bd35a1746d3cfaaa7e6b4478ac670b1da4b9627466"
+    },
+    {
+      "group": "emr.cloudcontrol.aws.hfl.dev",
       "kind": "Step",
       "typeName": "AWS::EMR::Step",
       "sha256": "553dbfce94b97efb81118433b7a29becf28d893d3e601c8809037fdd4eb5d858"
@@ -4094,6 +4112,12 @@
       "kind": "OTAUpdate",
       "typeName": "AWS::IoT::OTAUpdate",
       "sha256": "7ea39b71b0ac9460ccf3d4791b272d64e7edd1700535e4b3f2215b5d76b88f49"
+    },
+    {
+      "group": "iot.cloudcontrol.aws.hfl.dev",
+      "kind": "Policy",
+      "typeName": "AWS::IoT::Policy",
+      "sha256": "a7dedcf08c7be5f4763695e0986b21cf1697c6d4c71245e7554d269be0a6f5ea"
     },
     {
       "group": "iot.cloudcontrol.aws.hfl.dev",
@@ -6218,6 +6242,12 @@
       "kind": "Namespace",
       "typeName": "AWS::RedshiftServerless::Namespace",
       "sha256": "c0e6ea2eb9007d84fe31fbfd6ba286bc9e4f9a7fe8a15980f6596e1b56bc1128"
+    },
+    {
+      "group": "redshiftserverless.cloudcontrol.aws.hfl.dev",
+      "kind": "Snapshot",
+      "typeName": "AWS::RedshiftServerless::Snapshot",
+      "sha256": "00d9aeaee95bdc709ec299e1fa8bc38baa2f2fa1a4387413acbe51fa223d4d5d"
     },
     {
       "group": "redshiftserverless.cloudcontrol.aws.hfl.dev",
