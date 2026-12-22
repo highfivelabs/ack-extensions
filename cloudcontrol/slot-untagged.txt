@@ -14,6 +14,7 @@ AWS::ApiGateway::BasePathMappingV2
 AWS::ApiGateway::DocumentationPart
 AWS::ApiGateway::DocumentationVersion
 AWS::ApiGateway::GatewayResponse
+AWS::ApiGateway::Model
 AWS::ApiGateway::RequestValidator
 AWS::ApiGateway::UsagePlanKey
 AWS::ApiGatewayV2::ApiGatewayManagedOverrides
@@ -66,6 +67,7 @@ AWS::Bedrock::KnowledgeBasePolicy
 AWS::Bedrock::Prompt
 AWS::Bedrock::PromptVersion
 AWS::Bedrock::ResourcePolicy
+AWS::BedrockAgentCore::GatewayRule
 AWS::BedrockAgentCore::PaymentConnector
 AWS::BedrockAgentCore::ResourcePolicy
 AWS::CertificateManager::Account
@@ -200,6 +202,7 @@ AWS::ECR::SigningConfiguration
 AWS::ECS::GatewayClusterAssociations
 AWS::ECS::PrimaryTaskSet
 AWS::EKS::CertificateAuthority
+AWS::EMR::InstanceFleetConfig
 AWS::EMR::Step
 AWS::EMR::StudioSessionMapping
 AWS::ElasticBeanstalk::Application

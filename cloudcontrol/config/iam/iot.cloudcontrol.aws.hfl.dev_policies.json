@@ -1,0 +1,67 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlIoTPolicy",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "IoTPolicyCreate",
+      "Effect": "Allow",
+      "Action": [
+        "iot:CreatePolicy",
+        "iot:GetPolicy",
+        "iot:ListTagsForResource",
+        "iot:TagResource",
+        "kms:Decrypt"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "IoTPolicyRead",
+      "Effect": "Allow",
+      "Action": [
+        "iot:GetPolicy",
+        "iot:ListTagsForResource",
+        "kms:Decrypt"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "IoTPolicyUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "iot:CreatePolicyVersion",
+        "iot:DeletePolicyVersion",
+        "iot:GetPolicy",
+        "iot:ListPolicyVersions",
+        "iot:ListTagsForResource",
+        "iot:SetDefaultPolicyVersion",
+        "iot:TagResource",
+        "iot:UntagResource",
+        "kms:Decrypt"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "IoTPolicyDelete",
+      "Effect": "Allow",
+      "Action": [
+        "iot:DeletePolicy",
+        "iot:DeletePolicyVersion",
+        "iot:GetPolicy",
+        "iot:ListPolicyVersions",
+        "kms:Decrypt"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
