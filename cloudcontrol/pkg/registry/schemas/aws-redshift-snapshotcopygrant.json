@@ -1,0 +1,111 @@
+{
+  "additionalIdentifiers": [
+    [
+      "/properties/SnapshotCopyGrantName"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/SnapshotCopyGrantName",
+    "/properties/KmsKeyId"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 127,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 255,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "redshift:CreateSnapshotCopyGrant",
+        "redshift:DescribeSnapshotCopyGrants",
+        "redshift:CreateTags"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "redshift:DeleteSnapshotCopyGrant"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "redshift:DescribeSnapshotCopyGrants"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "redshift:DescribeSnapshotCopyGrants"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "redshift:DescribeSnapshotCopyGrants",
+        "redshift:CreateTags",
+        "redshift:DeleteTags"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
+    },
+    "KmsKeyId": {
+      "type": "string"
+    },
+    "SnapshotCopyGrantName": {
+      "maxLength": 63,
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn"
+  ],
+  "required": [
+    "SnapshotCopyGrantName"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "redshift:CreateTags",
+      "redshift:DeleteTags",
+      "redshift:DescribeSnapshotCopyGrants"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Redshift::SnapshotCopyGrant",
+  "writeOnlyProperties": [
+    "/properties/KmsKeyId"
+  ]
+}

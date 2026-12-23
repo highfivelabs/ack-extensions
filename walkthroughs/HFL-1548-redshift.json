@@ -1,0 +1,62 @@
+{
+  "summary": "Redshift can be declared: Cluster, ClusterSubnetGroup and ClusterParameterGroup generated from redshift-controller main and deployed by the operator, and eleven other types as Cloud Control kinds. CI's per-package test deadline is raised from 30 to 45 minutes.",
+  "primer": {
+    "question": "How is each Redshift type served when ACK has not released or ignores it?",
+    "use_cases": [
+      {
+        "name": "A team declares a Redshift scheduled action or snapshot schedule",
+        "teams": [
+          "Deploying team"
+        ],
+        "resources": [
+          "UsageLimit",
+          "ScheduledAction",
+          "SnapshotSchedule"
+        ],
+        "decided": [
+          "Serve them through Cloud Control"
+        ],
+        "open_rows": []
+      },
+      {
+        "name": "A team declares a Redshift cluster",
+        "teams": [
+          "Deploying team"
+        ],
+        "resources": [
+          "Cluster",
+          "ClusterSubnetGroup",
+          "ClusterParameterGroup"
+        ],
+        "decided": [
+          "Generate them from ACK's unreleased main"
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Serve them through Cloud Control",
+      "rationale": "AWS publishes their schemas, so they need no hand-written code.",
+      "example": "A team creates a UsageLimit object and the Cloud Control manager creates the limit.",
+      "eli5": "We reuse the generic worker instead of writing a new one."
+    },
+    {
+      "title": "Generate them from ACK's unreleased main",
+      "rationale": "The plan never waits on upstream releases.",
+      "example": "A team creates a Cluster object; a redshift manager beside ACK's runs it, per ACKContext where used.",
+      "eli5": "We build it ourselves from their latest source."
+    }
+  ],
+  "risks": [
+    "Permissions: each new kind gets a generated IAM policy document and the Cloud Control manager's ClusterRole may manage the kind. An environment's AWS role gets nothing until someone attaches the policy.",
+    "Secrets: none added.",
+    "Proven against the schema fake only; no live run.",
+    "Permissions: a new redshift manager role, which the operator may bind, and an IAM policy for its identity.",
+    "Secrets: the manager reads the Kubernetes Secret holding a cluster's master password, as other database managers do.",
+    "Deleting a cluster waits until the object carries the redshift.services.k8s.aws/skip-final-snapshot or final-snapshot-identifier annotation. A changed password Secret is not detected, as in ACK.",
+    "Not proven with a live run."
+  ],
+  "questions": []
+}

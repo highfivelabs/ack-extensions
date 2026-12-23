@@ -1,0 +1,148 @@
+{
+  "additionalIdentifiers": [
+    [
+      "/properties/UsageLimitId"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ClusterIdentifier",
+    "/properties/FeatureType",
+    "/properties/LimitType",
+    "/properties/Period"
+  ],
+  "definitions": {
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "redshift:CreateUsageLimit",
+        "redshift:DescribeUsageLimits",
+        "redshift:CreateTags"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "redshift:DeleteUsageLimit"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "redshift:DescribeUsageLimits"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "redshift:DescribeUsageLimits"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "redshift:ModifyUsageLimit",
+        "redshift:CreateTags",
+        "redshift:DeleteTags"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Amount": {
+      "type": "number"
+    },
+    "Arn": {
+      "pattern": "^arn:aws[a-z0-9-]*:redshift:[a-z0-9-]+:[0-9]{12}:usagelimit:.+$",
+      "type": "string"
+    },
+    "BreachAction": {
+      "enum": [
+        "log",
+        "emit-metric",
+        "disable"
+      ],
+      "type": "string"
+    },
+    "ClusterIdentifier": {
+      "type": "string"
+    },
+    "FeatureType": {
+      "enum": [
+        "spectrum",
+        "concurrency-scaling",
+        "cross-region-datasharing",
+        "extra-compute-for-automatic-optimization"
+      ],
+      "type": "string"
+    },
+    "LimitType": {
+      "enum": [
+        "time",
+        "data-scanned"
+      ],
+      "type": "string"
+    },
+    "Period": {
+      "enum": [
+        "daily",
+        "weekly",
+        "monthly"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    },
+    "UsageLimitId": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/UsageLimitId"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "ClusterIdentifier",
+    "FeatureType",
+    "LimitType",
+    "Amount"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "redshift:CreateTags",
+      "redshift:DeleteTags",
+      "redshift:DescribeUsageLimits"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Redshift::UsageLimit"
+}

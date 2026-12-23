@@ -51,6 +51,9 @@ resources:
   - bases/rds.aws.hfl.dev_dbproxytargets.yaml
   - bases/rds.aws.hfl.dev_dbroleassociations.yaml
   - bases/rds.aws.hfl.dev_optiongroups.yaml
+  - bases/redshift.aws.hfl.dev_clusterparametergroups.yaml
+  - bases/redshift.aws.hfl.dev_clusters.yaml
+  - bases/redshift.aws.hfl.dev_clustersubnetgroups.yaml
   - bases/s3.aws.hfl.dev_buckets.yaml
   - bases/s3.aws.hfl.dev_objects.yaml
   - bases/s3control.aws.hfl.dev_publicaccessblocks.yaml

@@ -298,6 +298,39 @@ func (s *Schema) ComparedProperty(name string) *Prop {
 // Unordered reports whether an array node's order does not matter.
 func Unordered(p *Prop) bool { return p != nil && p.InsertionOrder != nil && !*p.InsertionOrder }
 
+// OtherAlternatives is the properties of p's oneOf branches that belong to
+// no branch chosen uses: the ones to drop when an object switches from one
+// alternative to another.
+func (s *Schema) OtherAlternatives(p *Prop, chosen map[string]any) map[string]bool {
+	p, _ = s.Resolve(p)
+	if p == nil {
+		return nil
+	}
+	used, unused := map[string]bool{}, map[string]bool{}
+	for _, b := range p.OneOf {
+		props := s.ObjectProperties(b)
+		keys := unused
+		for k := range props {
+			if chosen[k] != nil {
+				keys = used
+			}
+		}
+		for k := range props {
+			keys[k] = true
+		}
+	}
+	if len(used) == 0 {
+		return nil
+	}
+	for k := range used {
+		delete(unused, k)
+	}
+	for k := range p.Properties {
+		delete(unused, k)
+	}
+	return unused
+}
+
 // ObjectProperties is the properties of an object node, merging oneOf,
 // anyOf and allOf branches (the registry uses them for alternatives of an
 // object's fields). Free-form objects return nil.

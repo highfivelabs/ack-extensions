@@ -65,6 +65,7 @@ func TestScan(t *testing.T) {
 		"PublicAccessBlock.s3control": {"s3:GetAccountPublicAccessBlock", "s3:PutAccountPublicAccessBlock"},
 		// curated
 		"DBRoleAssociation.rds": {"rds:AddRoleToDBInstance", "iam:PassRole"},
+		"Cluster.redshift":      {"redshift:CreateCluster", "iam:PassRole", "secretsmanager:CreateSecret", "kms:GenerateDataKey", "kms:Decrypt"},
 		// extensions of ACK's own kinds (pkg/extend)
 		"Key.kms":            {"kms:DescribeKey", "kms:GetKeyRotationStatus", "kms:EnableKeyRotation", "kms:EnableKey", "kms:DisableKey"},
 		"TransitGateway.ec2": {"ec2:DescribeTransitGateways", "ec2:ModifyTransitGateway"},

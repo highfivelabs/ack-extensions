@@ -1,0 +1,60 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlRedshiftEndpointAuthorization",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftEndpointAuthorizationCreate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:AuthorizeEndpointAccess",
+        "redshift:DescribeEndpointAuthorization"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftEndpointAuthorizationRead",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DescribeEndpointAuthorization"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftEndpointAuthorizationUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:AuthorizeEndpointAccess",
+        "redshift:DescribeEndpointAuthorization",
+        "redshift:RevokeEndpointAccess"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftEndpointAuthorizationDelete",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DeleteClientVpnEndpoint",
+        "ec2:DescribeAddresses",
+        "ec2:DescribeInternetGateways",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcAttribute",
+        "redshift:DeleteEndpointAccess",
+        "redshift:DescribeEndpointAuthorization",
+        "redshift:RevokeEndpointAccess"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

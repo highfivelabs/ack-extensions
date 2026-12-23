@@ -1,0 +1,81 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlRedshiftEndpointAccess",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftEndpointAccessCreate",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateClientVpnEndpoint",
+        "ec2:CreateVpcEndpoint",
+        "ec2:DescribeAddresses",
+        "ec2:DescribeInternetGateways",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcAttribute",
+        "redshift:CreateEndpointAccess",
+        "redshift:DescribeEndpointAccess"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftEndpointAccessRead",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeAddresses",
+        "ec2:DescribeClientVpnEndpoints",
+        "ec2:DescribeInternetGateways",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcAttribute",
+        "ec2:DescribeVpcEndpoint",
+        "redshift:DescribeEndpointAccess"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftEndpointAccessUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeAddresses",
+        "ec2:DescribeInternetGateways",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcAttribute",
+        "ec2:ModifyClientVpnEndpoint",
+        "ec2:ModifyVpcEndpoint",
+        "redshift:DescribeEndpointAccess",
+        "redshift:ModifyEndpointAccess"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftEndpointAccessDelete",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DeleteClientVpnEndpoint",
+        "ec2:DeleteVpcEndpoint",
+        "ec2:DescribeAddresses",
+        "ec2:DescribeInternetGateways",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcAttribute",
+        "ec2:DescribeVpcEndpoint",
+        "redshift:DeleteEndpointAccess",
+        "redshift:DescribeEndpointAccess"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

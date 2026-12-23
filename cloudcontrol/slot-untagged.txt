@@ -387,6 +387,9 @@ AWS::RAM::PermissionAssociation
 AWS::RAM::PrincipalAssociation
 AWS::RAM::ResourceAssociation
 AWS::RAM::SourceAssociation
+AWS::Redshift::EndpointAccess
+AWS::Redshift::EndpointAuthorization
+AWS::Redshift::ScheduledAction
 AWS::RefactorSpaces::Application
 AWS::RefactorSpaces::Route
 AWS::RefactorSpaces::Service
