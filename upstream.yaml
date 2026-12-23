@@ -310,6 +310,8 @@ copied:
         - pkg/resource/cluster_subnet_group/hooks.go
   - here: [hack/ack-crds/s3.services.k8s.aws_buckets.yaml]
     from: {pin: s3-controller, paths: [config/crd/bases/s3.services.k8s.aws_buckets.yaml]}
+  - here: [hack/ack-crds/acm.services.k8s.aws_certificates.yaml]
+    from: {pin: acm-controller, paths: [config/crd/bases/acm.services.k8s.aws_certificates.yaml]}
   - here: [hack/ack-crds/cloudtrail.services.k8s.aws_trails.yaml]
     from: {pin: cloudtrail-controller, paths: [config/crd/bases/cloudtrail.services.k8s.aws_trails.yaml]}
   - here: [services/s3/generator.yaml]
