@@ -300,8 +300,10 @@ resources:
         is_secret: true
       Enabled:
         late_initialize: {}
+      # AWS need not give one back.
       DefaultAuthenticationMethod:
-        late_initialize: {}
+        late_initialize:
+          skip_incomplete_check: {}
   APNSSandboxChannel:
     exceptions:
       errors:
@@ -336,8 +338,10 @@ resources:
         is_secret: true
       Enabled:
         late_initialize: {}
+      # AWS need not give one back.
       DefaultAuthenticationMethod:
-        late_initialize: {}
+        late_initialize:
+          skip_incomplete_check: {}
   APNSVoipChannel:
     exceptions:
       errors:
@@ -372,8 +376,10 @@ resources:
         is_secret: true
       Enabled:
         late_initialize: {}
+      # AWS need not give one back.
       DefaultAuthenticationMethod:
-        late_initialize: {}
+        late_initialize:
+          skip_incomplete_check: {}
   APNSVoipSandboxChannel:
     exceptions:
       errors:
@@ -408,8 +414,10 @@ resources:
         is_secret: true
       Enabled:
         late_initialize: {}
+      # AWS need not give one back.
       DefaultAuthenticationMethod:
-        late_initialize: {}
+        late_initialize:
+          skip_incomplete_check: {}
   BaiduChannel:
     exceptions:
       errors:
@@ -474,8 +482,10 @@ resources:
         is_secret: true
       Enabled:
         late_initialize: {}
+      # AWS need not give one back.
       DefaultAuthenticationMethod:
-        late_initialize: {}
+        late_initialize:
+          skip_incomplete_check: {}
   EventStream:
     exceptions:
       errors:

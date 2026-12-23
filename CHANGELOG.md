@@ -39,6 +39,9 @@ design and the reasons are in `docs/plan.md`.
 
 ### Fixed
 
+- **The version-slot guard now covers `LogGroup` and `ReplicaKey`.** It was
+  documented to, but could not read their tags. A manager in one slot now
+  refuses one that carries another slot's tag.
 - **A value AWS rewrites is no longer taken for a change** on 42 Cloud
   Control kinds: a Neptune cluster named `MyCluster`, kept by AWS as
   `mycluster`, turned terminal once made. On upgrade such an object syncs.

@@ -35,7 +35,8 @@ import (
 // pinpointFake answers the calls moto has not (channels and push
 // templates) and hands the others to moto. As on AWS, a channel's write
 // replaces it, credentials are not returned, except GCM's and Baidu's API
-// key as Credential, and what was left out comes back with its default.
+// key as Credential, and what was left out comes back with its default, or,
+// as for Apple's authentication method here, not at all.
 type pinpointFake struct {
 	mu     sync.Mutex
 	bodies map[string]map[string]any // by path: the last write
@@ -118,7 +119,7 @@ func (f *pinpointFake) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if key, ok := stored["ApiKey"]; ok {
 		out["Credential"] = key
 	}
-	if _, ok := out["DefaultAuthenticationMethod"]; !ok && !strings.HasSuffix(path, "/adm") && !strings.HasSuffix(path, "/baidu") {
+	if _, ok := out["DefaultAuthenticationMethod"]; !ok && strings.HasSuffix(path, "/gcm") {
 		out["DefaultAuthenticationMethod"] = "KEY"
 	}
 	reply(http.StatusOK, out)
