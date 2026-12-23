@@ -1144,7 +1144,8 @@ became, by the list's rank on that day:
   work after its end of support (2026-10-30; read again 2026-12-23), so
   they stay open gaps.
 - **A CRD that is not clean** (of ranks 68 to 93, still unserved:
-  `CloudFormation::Stack`, `Lex::Bot`, `EMR::Cluster`): preserve-unknown
+  `CloudFormation::Stack`, `Lex::Bot`; `EMR::Cluster` is built, section
+  6.51f): preserve-unknown
   nodes or skipped CEL rules in `cloudcontrol/readiness.csv`, which the
   batch tool refuses; a gap of the generator, not of the type.
 
@@ -3409,17 +3410,48 @@ Twenty-eight types added by hand to `cloudcontrol/types.yaml` (2026-12-23) for t
 same reason as 6.51d: a free-form JSON node, or a rule CEL cannot state.
 Schema fake only; live runs are owed, and several need a paid service
 (FSx, EMR). A resource policy's document is an open JSON object, as in
-ACK's own kinds. Five more stay out, with the reason in
+ACK's own kinds. Four more stay out, with the reason in
 `cloudcontrol/excluded.yaml`: ODB `CloudVmCluster` (AWS shortens two
 create-only ARNs to IDs, so an object made with an ARN would turn terminal),
-Backup `BackupAccessPoint` (an edit to its create-only access policy would
-be ignored, not refused), SES `MailManagerIngressPoint` (its SMTP
+SES `MailManagerIngressPoint` (its SMTP
 password would sit in the spec as plain text: the generator cannot make a
 Secret reference inside a write-only object), Amplify UI Builder `Component`
 and IoT TwinMaker `Entity`. OpenSearch Serverless `Index`:
 a change to only `refreshInterval` or `knnAlgoParamEfSearch` is not sent,
 as AWS never returns either (docs/cloudcontrol.md, write-only values inside
 a property AWS returns); change another setting with it.
+
+### 6.51f `AWS::EMR::Cluster` and `AWS::Backup::BackupAccessPoint` (HFL-1582)
+
+Added by hand to `cloudcontrol/types.yaml` (2026-12-23), after three changes
+to the reconciler each needed first (docs/cloudcontrol.md, section 3):
+
+- **A cluster that ended is not started again** (`endsItself`). A cluster
+  stops after its last step, or when idle. Making again what is gone, as for
+  every other kind, would start and bill a new one each time.
+- **An edit to a create-only value AWS never returns is refused**
+  (`additionalInfo`, `accessPointPolicy`). It would have been ignored with
+  the object still synced: an account taken off an access policy would have
+  kept its access.
+- **A size an autoscaler sets is not drift.** Each resync would have resized
+  a running cluster.
+
+Known limits:
+
+- `steps` and `bootstrapActions` are read when the cluster is made; `Step`
+  and `InstanceFleetConfig` or `InstanceGroupConfig` are kinds of their own
+  for later ones.
+- The three Kerberos passwords are Secret references, read when the cluster
+  is made; a Secret changed later changes nothing.
+- AWS refuses to delete a cluster with `instances.terminationProtected`; the
+  object waits until it is turned off.
+- An `instanceCount` edited while an autoscaler sizes the group is not sent.
+
+**IAM:** the cluster's create passes roles (`iam:PassRole`) and may make
+EMR's service-linked role; the generated policy lists both as sensitive.
+**Not proven:** AWS itself. Schema fake only; a live run needs a paid cluster
+and is owed. What Cloud Control returns for a resized group is from the
+schema, not seen.
 
 ### 6.51a Types that waited on ACK pull requests, through Cloud Control (HFL-1556)
 

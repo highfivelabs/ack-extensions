@@ -7,6 +7,12 @@ design and the reasons are in `docs/plan.md`.
 
 ### Added
 
+- **`Cluster`** (`emr.cloudcontrol.aws.hfl.dev`). An EMR cluster. One that
+  ended, after its last step or when idle, is reported and never started
+  again; delete the object and create it again for a new one.
+- **`BackupAccessPoint`** (`backup.cloudcontrol.aws.hfl.dev`). An edit to its
+  access policy, which AWS fixes when it is made and never returns, is
+  refused rather than ignored.
 - **`DataLakeSettings`** (`lakeformation.aws.hfl.dev`). An account's Lake
   Formation settings in one Region: its administrators, who may filter
   data outside, and whether new databases and tables are left to IAM. What

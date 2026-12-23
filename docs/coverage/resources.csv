@@ -156,7 +156,7 @@ b2bi,Capability,14,,0,Capability (Cloud Control),14,0,false,ours Capability (Clo
 b2bi,Partnership,30,,0,Partnership (Cloud Control),30,0,false,ours Partnership (Cloud Control) unproven on fake: moto 5.2.5 has no b2bi; on the schema fake only,30,0,30,0
 b2bi,Profile,7,,0,Profile (Cloud Control),7,0,false,ours Profile (Cloud Control) unproven on fake: moto 5.2.5 has no b2bi; on the schema fake only,7,0,7,0
 b2bi,Transformer,38,,0,Transformer (Cloud Control),38,0,false,ours Transformer (Cloud Control) unproven on fake: moto 5.2.5 has no b2bi; on the schema fake only,29,0,29,0
-backup,BackupAccessPoint,6,,0,,0,6,false,"not yet: its access policy is create-only, never returned and a free-form object, so an edit (revoking an account, say) would be ignored with the object still synced, needs the reconciler to refuse it (HFL-1659)",6,0,0,6
+backup,BackupAccessPoint,6,,0,BackupAccessPoint (Cloud Control),6,0,false,ours BackupAccessPoint (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has backup); on the schema fake only,6,0,6,0
 backup,BackupPlan,26,BackupPlan,17,,0,9,false,official_unmapped=11,26,17,0,9
 backup,BackupSelection,16,BackupSelection,15,,0,1,false,official_unmapped=1,16,15,0,1
 backup,BackupVault,9,BackupVault,3,,0,6,false,,9,3,0,6
@@ -763,7 +763,7 @@ elasticloadbalancingv2,TrustStoreRevocation,5,,0,TrustStoreRevocation (Cloud Con
 elasticsearch,Domain,44,ElasticsearchDomain,43,,0,1,false,official_unmapped=12,44,43,0,1
 elementalinference,Dictionary,4,,0,Dictionary (Cloud Control),4,0,false,ours Dictionary (Cloud Control) unproven on fake: moto 5.2.5 has no elementalinference; on the schema fake only,4,0,4,0
 elementalinference,Feed,15,,0,Feed (Cloud Control),15,0,false,ours Feed (Cloud Control) unproven on fake: moto 5.2.5 has no elementalinference; on the schema fake only,15,0,15,0
-emr,Cluster,268,,0,,0,268,false,,110,0,0,110
+emr,Cluster,268,,0,Cluster (Cloud Control),268,0,false,ours Cluster (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,110,0,110,0
 emr,InstanceFleetConfig,35,,0,InstanceFleetConfig (Cloud Control),35,0,false,ours InstanceFleetConfig (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,29,0,29,0
 emr,InstanceGroupConfig,35,,0,InstanceGroupConfig (Cloud Control),35,0,false,ours InstanceGroupConfig (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,35,0,35,0
 emr,SecurityConfiguration,2,SecurityConfiguration,2,,0,0,false,,2,2,0,0

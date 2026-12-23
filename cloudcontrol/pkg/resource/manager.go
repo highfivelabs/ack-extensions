@@ -424,6 +424,7 @@ func (m *manager) Update(ctx context.Context, desiredRes, latestRes acktypes.AWS
 		return m.onError(out, err)
 	}
 	observed := m.s.ToCFN(m.s.Root(), cfn.Normalise(withoutReferences(m.t, latest.spec()))).(map[string]any)
+	keepScaledSizes(m.s.TypeName, model, observed)
 	ops, err := Patch(m.s, model, observed, digest != latest.digest())
 	if err != nil {
 		return m.onError(out, err)

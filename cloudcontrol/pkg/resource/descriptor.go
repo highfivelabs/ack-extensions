@@ -48,6 +48,7 @@ func (d *descriptor) Delta(a, b acktypes.AWSResource) *ackcompare.Delta {
 	names, _ := cfn.Names(s.Properties)
 	da := s.ToCFN(s.Root(), cfn.Normalise(withoutReferences(d.t, ra.spec()))).(map[string]any)
 	db := s.ToCFN(s.Root(), cfn.Normalise(withoutReferences(d.t, rb.spec()))).(map[string]any)
+	keepScaledSizes(s.TypeName, da, db)
 	for _, k := range sortedMapKeys(da) {
 		if da[k] == nil {
 			continue

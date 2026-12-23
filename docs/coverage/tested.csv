@@ -113,6 +113,7 @@ Cloud Control,b2bi,Capability,schema fake only,never,unproven on moto: moto 5.2.
 Cloud Control,b2bi,Partnership,schema fake only,never,unproven on moto: moto 5.2.5 has no b2bi; on the schema fake only,,none,0
 Cloud Control,b2bi,Profile,schema fake only,never,unproven on moto: moto 5.2.5 has no b2bi; on the schema fake only,,none,0
 Cloud Control,b2bi,Transformer,schema fake only,never,unproven on moto: moto 5.2.5 has no b2bi; on the schema fake only,,none,0
+Cloud Control,backup,BackupAccessPoint,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has backup); on the schema fake only,,none,0
 Cloud Control,backup,Framework,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has backup); on the schema fake only,aws_backup_framework,yes,0
 Cloud Control,backup,LegalHold,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has backup); on the schema fake only,,none,0
 Cloud Control,backup,ReportPlan,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has backup); on the schema fake only,aws_backup_report_plan,yes,0
@@ -562,6 +563,7 @@ Cloud Control,elasticloadbalancingv2,TrustStore,schema fake only,never,unproven 
 Cloud Control,elasticloadbalancingv2,TrustStoreRevocation,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has elbv2); on the schema fake only,,none,0
 Cloud Control,elementalinference,Dictionary,schema fake only,never,unproven on moto: moto 5.2.5 has no elementalinference; on the schema fake only,,none,0
 Cloud Control,elementalinference,Feed,schema fake only,never,unproven on moto: moto 5.2.5 has no elementalinference; on the schema fake only,,none,0
+Cloud Control,emr,Cluster,schema fake only,never,unproven on moto: no moto proof yet; on the schema fake only,aws_emr_cluster,no,0
 Cloud Control,emr,InstanceFleetConfig,schema fake only,never,unproven on moto: no moto proof yet; on the schema fake only,aws_emr_instance_fleet,no,0
 Cloud Control,emr,InstanceGroupConfig,schema fake only,never,unproven on moto: no moto proof yet; on the schema fake only,,none,0
 Cloud Control,emr,Step,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has emr); on the schema fake only,,none,0

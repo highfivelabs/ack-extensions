@@ -1,0 +1,89 @@
+// Copyright 2026 High Five Labs
+// SPDX-License-Identifier: Apache-2.0
+
+package resource
+
+import (
+	"context"
+	"encoding/json"
+	"testing"
+
+	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/aws-sdk-go-v2/service/cloudcontrol"
+	cctypes "github.com/aws/aws-sdk-go-v2/service/cloudcontrol/types"
+	"github.com/go-logr/logr"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+
+	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/registry"
+)
+
+// patches keeps the last update's operations.
+type patches struct {
+	CloudControlAPI
+	ops []Op
+}
+
+func (p *patches) UpdateResource(_ context.Context, in *cloudcontrol.UpdateResourceInput, _ ...func(*cloudcontrol.Options)) (*cloudcontrol.UpdateResourceOutput, error) {
+	if err := json.Unmarshal([]byte(aws.ToString(in.PatchDocument)), &p.ops); err != nil {
+		return nil, err
+	}
+	return &cloudcontrol.UpdateResourceOutput{ProgressEvent: &cctypes.ProgressEvent{OperationStatus: cctypes.OperationStatusSuccess}}, nil
+}
+
+// A cluster its autoscaler has resized is not drift, and another change to
+// its instances does not resize it back. Without an autoscaler, and for the
+// primary node, the declared size stands.
+func TestScaledSizesAreTheAutoscalers(t *testing.T) {
+	ty := registry.ByTypeName("AWS::EMR::Cluster")
+	d := &descriptor{t: ty}
+	cluster := func(managed, own bool, primary, core, task int64, protect bool) *resource {
+		group := func(n int64, own bool) map[string]any {
+			g := map[string]any{"instanceType": "m5.xlarge", "instanceCount": n}
+			if own {
+				g["autoScalingPolicy"] = map[string]any{"constraints": map[string]any{"minCapacity": int64(1), "maxCapacity": int64(9)}, "rules": []any{}}
+			}
+			return g
+		}
+		spec := map[string]any{"name": "c", "instances": map[string]any{
+			"terminationProtected": protect,
+			"masterInstanceGroup":  group(primary, false),
+			"coreInstanceGroup":    group(core, own),
+			"taskInstanceGroups":   []any{group(task, false)},
+		}}
+		if managed {
+			spec["managedScalingPolicy"] = map[string]any{"scalingStrategy": "DEFAULT"}
+		}
+		r := &resource{t: ty, u: &unstructured.Unstructured{Object: map[string]any{"spec": spec}}}
+		r.setIdentifier("j-1")
+		return r
+	}
+	for name, c := range map[string]struct {
+		desired, latest *resource
+		differs         bool
+	}{
+		"managed scaling, core and task resized":  {cluster(true, false, 1, 2, 2, false), cluster(true, false, 1, 7, 5, false), false},
+		"managed scaling, the primary differs":    {cluster(true, false, 1, 2, 2, false), cluster(true, false, 3, 2, 2, false), true},
+		"the core group's own policy, core alone": {cluster(false, true, 1, 2, 2, false), cluster(false, true, 1, 7, 2, false), false},
+		"the core group's own policy, task too":   {cluster(false, true, 1, 2, 2, false), cluster(false, true, 1, 7, 5, false), true},
+		"no scaling":                              {cluster(false, false, 1, 2, 2, false), cluster(false, false, 1, 7, 2, false), true},
+	} {
+		if got := len(d.Delta(c.desired, c.latest).Differences) > 0; got != c.differs {
+			t.Errorf("%s: differs = %v, want %v", name, got, c.differs)
+		}
+	}
+
+	api := &patches{}
+	m := &manager{t: ty, s: ty.Schema(), log: logr.Discard(), api: api}
+	if _, err := m.Update(context.Background(), cluster(true, false, 1, 2, 2, true), cluster(true, false, 1, 7, 5, false), nil); err != nil {
+		t.Fatal(err)
+	}
+	if len(api.ops) != 1 || api.ops[0].Path != "/Instances" {
+		t.Fatalf("operations %v, want the instances alone", api.ops)
+	}
+	sent := api.ops[0].Value.(map[string]any)
+	core := sent["CoreInstanceGroup"].(map[string]any)["InstanceCount"]
+	task := sent["TaskInstanceGroups"].([]any)[0].(map[string]any)["InstanceCount"]
+	if core != 7.0 || task != 5.0 || sent["TerminationProtected"] != true {
+		t.Errorf("sent core %v, task %v, protected %v; want 7, 5, true", core, task, sent["TerminationProtected"])
+	}
+}

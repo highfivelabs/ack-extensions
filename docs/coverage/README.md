@@ -10,10 +10,10 @@ This directory measures how much of AWS is covered by Kubernetes kinds: by the c
 | --- | ---: | ---: | ---: |
 | In the CloudFormation schemas (the denominator) | 1,878 | 31,805 | 85,831 |
 | Covered by an official ACK kind | 267 | 5,316 (16.7%) | 6,044 (7.0%) |
-| Covered by ours, beyond official | 1,447 | 20,156 (63.4%) | 21,550 (25.1%) |
-| Covered by neither | 164 | 6,333 (19.9%) | 58,237 (67.9%) |
+| Covered by ours, beyond official | 1,449 | 20,272 (63.7%) | 21,824 (25.4%) |
+| Covered by neither | 162 | 6,217 (19.5%) | 57,963 (67.5%) |
 | Of those, a reason recorded why it cannot be a kind | 95 | | |
-| Of those, still open | 69 | | |
+| Of those, still open | 67 | | |
 | Matched by the Terraform `aws` provider (estimate, [below](#terraform), of the per-path attributes) | | | about 55,279 (64.4%), at least 41,864 (48.8%) |
 
 ## Files
@@ -46,8 +46,8 @@ An identity is **official** when an official kind covers it at any of its paths,
 
 | | Resources (official / ours beyond) | Attributes | Official | Ours beyond | Uncovered |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Per path (before) | 1,878 (267 / 1,447) | 85,831 | 7.0% | 25.1% | 67.9% |
-| Distinct (after) | 1,878 (267 / 1,447) | 31,805 | 16.7% | 63.4% | 19.9% |
+| Per path (before) | 1,878 (267 / 1,449) | 85,831 | 7.0% | 25.4% | 67.5% |
+| Distinct (after) | 1,878 (267 / 1,449) | 31,805 | 16.7% | 63.7% | 19.5% |
 
 The services that move most, by attributes (per path, then distinct):
 
@@ -60,7 +60,7 @@ The services that move most, by attributes (per path, then distinct):
 | `sagemaker` | 1,469 → 1,177 | 49.9% → 47.7% | 30.3% → 34.7% | 19.8% → 17.6% |
 | `medialive` | 1,115 → 917 | 0.0% → 0.0% | 12.9% → 15.7% | 87.1% → 84.3% |
 | `batch` | 456 → 288 | 0.0% → 0.0% | 100.0% → 100.0% | 0.0% → 0.0% |
-| `emr` | 375 → 211 | 0.5% → 0.9% | 28.0% → 46.9% | 71.5% → 52.1% |
+| `emr` | 375 → 211 | 0.5% → 0.9% | 99.5% → 99.1% | 0.0% → 0.0% |
 | `pinpoint` | 494 → 335 | 0.0% → 0.0% | 7.5% → 9.3% | 92.5% → 90.7% |
 | `bedrockagentcore` | 833 → 701 | 36.4% → 43.2% | 37.0% → 40.1% | 26.7% → 16.7% |
 
@@ -98,13 +98,13 @@ Services do not matter equally: `quicksight` alone has more attributes than all 
 | platform-foundation | 16 | 241 | 22.8% | 61.0% | 2,301 | 29.2% | 44.6% | ~51.5% (≥43.5%) |
 | security-adjacent | 18 | 112 | 12.5% | 68.8% | 1,595 | 22.3% | 66.8% | ~74.1% (≥72.0%) |
 | application | 33 | 263 | 40.3% | 52.1% | 4,615 | 48.8% | 35.5% | ~50.8% (≥46.4%) |
-| other | 238 | 1,262 | 7.3% | 86.1% | 23,294 | 8.7% | 70.5% | ~65.4% (≥48.5%) |
+| other | 238 | 1,262 | 7.3% | 86.2% | 23,294 | 8.7% | 71.0% | ~65.4% (≥48.5%) |
 
 | Tier | Services | Resources | ACK | Ours beyond | Attributes | ACK | Ours beyond | Terraform (estimate) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 16 | 241 | 22.8% | 61.0% | 2,301 | 29.2% | 44.6% | ~51.5% (≥43.5%) |
 | 2 | 51 | 375 | 32.0% | 57.1% | 6,210 | 42.0% | 43.5% | ~57.9% (≥54.2%) |
-| 3 | 238 | 1,262 | 7.3% | 86.1% | 23,294 | 8.7% | 70.5% | ~65.4% (≥48.5%) |
+| 3 | 238 | 1,262 | 7.3% | 86.2% | 23,294 | 8.7% | 71.0% | ~65.4% (≥48.5%) |
 
 **The foundation gap report.** [foundation.md](foundation.md) ranks every resource of the platform-foundation and security-adjacent categories as a work queue for the kind agents: ACK coverage, ours, what is missing (whole resources first, then the attributes that matter), whether upstream has it or is building it (ACK controller releases, `generator.yaml` ignore lists, open pull requests and `community` issues, all read-only), how many of the 40 tracked terraform-aws-modules need it, whether moto 5.2.5 implements the API (we can only prove kinds against moto), a size estimate and the proposed kinds. Its numbers are regenerated; its research is `hack/coverage/foundation.yaml`.
 
@@ -128,7 +128,7 @@ Services do not matter equally: `quicksight` alone has more attributes than all 
 
 | Tier | Rule | Official | Ours |
 | --- | --- | ---: | ---: |
-| `exact` | the same path, names compared lower-cased without punctuation, `[]` and `{}` kept (`DBInstanceClass` and `dbInstanceClass`; ACK's `{quantity, items[]}` wrappers count as the list) | 5,185 | 21,597 |
+| `exact` | the same path, names compared lower-cased without punctuation, `[]` and `{}` kept (`DBInstanceClass` and `dbInstanceClass`; ACK's `{quantity, items[]}` wrappers count as the list) | 5,185 | 21,871 |
 | `alias` | a path-prefix rename written by hand in `mappings.yaml` (`ingressRules[]` is `SecurityGroupIngress[]`) | 145 | 31 |
 | `tags-map` | CloudFormation's `Tags[].Key` and `Tags[].Value` against ACK's `tags{}` map | 74 | 2 |
 | `free-form` | the CRD takes a free-form value (`x-kubernetes-preserve-unknown-fields`) above the CloudFormation path, so it covers everything under it | 0 | 0 |
@@ -251,7 +251,7 @@ This repository's own pins (`UPSTREAM.md`) cover only a few of these controllers
 
 ## Known error and caveats
 
-- **Unmapped.** Of the 7,547 spec paths in the 267 official CRDs mapped to a CloudFormation resource, 1,524 matched no CloudFormation property (**unmapped = 1,524**). Some are ACK-only fields (`clientRequestToken`, cross-resource helpers, fields ACK takes from the SDK that CloudFormation lacks); the rest are renames the matcher missed. Ours: 234 of 22,156 spec paths unmapped. Both are listed per resource as `official_unmapped` and `ours_unmapped` in `resources.csv` and per attribute by `-explain`.
+- **Unmapped.** Of the 7,547 spec paths in the 267 official CRDs mapped to a CloudFormation resource, 1,524 matched no CloudFormation property (**unmapped = 1,524**). Some are ACK-only fields (`clientRequestToken`, cross-resource helpers, fields ACK takes from the SDK that CloudFormation lacks); the rest are renames the matcher missed. Ours: 234 of 22,430 spec paths unmapped. Both are listed per resource as `official_unmapped` and `ours_unmapped` in `resources.csv` and per attribute by `-explain`.
 - **Upper bound on the understatement.** Where ACK covers a property under a name the matcher cannot pair, official coverage is under-counted. A resource's misses cannot exceed the smaller of its unmatched CloudFormation attributes and its unmapped spec paths; summed over every official kind that is **499 attributes (0.6% of the denominator, 8.3% of what is counted as official)**. The real figure is far lower, because most unmapped paths have no CloudFormation counterpart: the spot checks below found about 2% of covered attributes missed.
 - **No false credit from the denominator's shape.** An attribute is a leaf, so a resource with a very deep schema weighs more than a flat one. The largest services by attributes are `quicksight` (51,640, 60.2% of the total), `lex` (2,018, 2.4% of the total), `ec2` (1,495, 1.7% of the total), `sagemaker` (1,469, 1.7% of the total), `medialive` (1,115, 1.3% of the total). Percentages by *resource* are in `services.csv` too (`resources_official / resources_total`). A resource with ACK coverage of one field of a hundred still counts as one official resource.
 - **CloudFormation is not the API.** The denominator is CloudFormation's view of each service. Operations CloudFormation does not model (jobs, executions, one-shot actions, data-plane calls) are not in it, and neither is anything an ACK kind covers that CloudFormation lacks; that is why some kinds are outside it (below). A service ACK covers that CloudFormation has no resource for is not penalised, but it is not credited either.
@@ -310,7 +310,7 @@ Every one of these still counts as uncovered in every total: a reason explains a
 - declared through another kind: the older name of ACK's TransitGatewayVPCAttachment: `ec2/TransitGatewayAttachment`.
 - rules for EC2-Classic, which AWS retired on 2022-08-15, in a VPC the EC2 SecurityGroup does this: `elasticache/SecurityGroup`, `elasticache/SecurityGroupIngress`, `rds/DBSecurityGroup`, `rds/DBSecurityGroupIngress`, `redshift/ClusterSecurityGroup`, `redshift/ClusterSecurityGroupIngress`.
 
-**Open (69).** Each could be a kind; `resources.csv` has what it waits on (`not yet:`) where that is known: `amplifyuibuilder/Component`, `appsync/GraphQLSchema`, `autoscaling/LaunchConfiguration`, `backup/BackupAccessPoint`, `cassandra/Type`, `cloudformation/Stack`, `cloudwatch/AnomalyDetector`, `datazone/UserProfile`, `directconnect/Connection`, `directconnect/Lag`, `directconnect/PrivateVirtualInterface`, `directconnect/PublicVirtualInterface`, `directconnect/ResiliencyGroup`, `directconnect/TransitVirtualInterface`, `ec2/CapacityReservationFleet`, `ec2/CarrierGateway`, `ec2/EC2Fleet`, `ec2/FpgaImage`, `ec2/Host`, `ec2/IPv4Pool`, `ec2/LocalGatewayRoute`, `ec2/LocalGatewayRouteTable`, `ec2/LocalGatewayRouteTableVirtualInterfaceGroupAssociation`, `ec2/LocalGatewayRouteTableVPCAssociation`, `ec2/LocalGatewayVirtualInterface`, `ec2/LocalGatewayVirtualInterfaceGroup`, `ec2/SpotFleet`, `ec2/SqlHaStandbyDetectedInstance`, `emr/Cluster`, `frauddetector/List`, `fsx/DataRepositoryAssociation`, `glue/DevEndpoint`, `iottwinmaker/Entity`, `kinesisanalyticsv2/ApplicationCloudWatchLoggingOption`, `lakeformation/Permissions`, `lex/Bot`, `managedblockchain/Member`, `managedblockchain/Node`, `mediaconnect/DestinationEndpoint`, `mediaconnect/SourceEndpoint`, `medialive/Channel`, `odb/CloudVmCluster`, `pinpoint/ADMChannel`, `pinpoint/APNSChannel`, `pinpoint/APNSSandboxChannel`, `pinpoint/APNSVoipChannel`, `pinpoint/APNSVoipSandboxChannel`, `pinpoint/App`, `pinpoint/ApplicationSettings`, `pinpoint/BaiduChannel`, `pinpoint/EmailChannel`, `pinpoint/EmailTemplate`, `pinpoint/EventStream`, `pinpoint/GCMChannel`, `pinpoint/PushTemplate`, `pinpoint/SMSChannel`, `pinpoint/SmsTemplate`, `pinpoint/VoiceChannel`, `pinpointemail/ConfigurationSet`, `pinpointemail/ConfigurationSetEventDestination`, `pinpointemail/DedicatedIpPool`, `pinpointemail/Identity`, `quicksight/RefreshSchedule`, `quicksight/Template`, `route53resolver/OutpostResolver`, `sagemaker/Device`, `sagemaker/ExperimentTrialComponent`, `ses/MailManagerIngressPoint`, `sso/Instance`.
+**Open (67).** Each could be a kind; `resources.csv` has what it waits on (`not yet:`) where that is known: `amplifyuibuilder/Component`, `appsync/GraphQLSchema`, `autoscaling/LaunchConfiguration`, `cassandra/Type`, `cloudformation/Stack`, `cloudwatch/AnomalyDetector`, `datazone/UserProfile`, `directconnect/Connection`, `directconnect/Lag`, `directconnect/PrivateVirtualInterface`, `directconnect/PublicVirtualInterface`, `directconnect/ResiliencyGroup`, `directconnect/TransitVirtualInterface`, `ec2/CapacityReservationFleet`, `ec2/CarrierGateway`, `ec2/EC2Fleet`, `ec2/FpgaImage`, `ec2/Host`, `ec2/IPv4Pool`, `ec2/LocalGatewayRoute`, `ec2/LocalGatewayRouteTable`, `ec2/LocalGatewayRouteTableVirtualInterfaceGroupAssociation`, `ec2/LocalGatewayRouteTableVPCAssociation`, `ec2/LocalGatewayVirtualInterface`, `ec2/LocalGatewayVirtualInterfaceGroup`, `ec2/SpotFleet`, `ec2/SqlHaStandbyDetectedInstance`, `frauddetector/List`, `fsx/DataRepositoryAssociation`, `glue/DevEndpoint`, `iottwinmaker/Entity`, `kinesisanalyticsv2/ApplicationCloudWatchLoggingOption`, `lakeformation/Permissions`, `lex/Bot`, `managedblockchain/Member`, `managedblockchain/Node`, `mediaconnect/DestinationEndpoint`, `mediaconnect/SourceEndpoint`, `medialive/Channel`, `odb/CloudVmCluster`, `pinpoint/ADMChannel`, `pinpoint/APNSChannel`, `pinpoint/APNSSandboxChannel`, `pinpoint/APNSVoipChannel`, `pinpoint/APNSVoipSandboxChannel`, `pinpoint/App`, `pinpoint/ApplicationSettings`, `pinpoint/BaiduChannel`, `pinpoint/EmailChannel`, `pinpoint/EmailTemplate`, `pinpoint/EventStream`, `pinpoint/GCMChannel`, `pinpoint/PushTemplate`, `pinpoint/SMSChannel`, `pinpoint/SmsTemplate`, `pinpoint/VoiceChannel`, `pinpointemail/ConfigurationSet`, `pinpointemail/ConfigurationSetEventDestination`, `pinpointemail/DedicatedIpPool`, `pinpointemail/Identity`, `quicksight/RefreshSchedule`, `quicksight/Template`, `route53resolver/OutpostResolver`, `sagemaker/Device`, `sagemaker/ExperimentTrialComponent`, `ses/MailManagerIngressPoint`, `sso/Instance`.
 
 ## Spot checks
 
