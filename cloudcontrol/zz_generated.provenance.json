@@ -2416,6 +2416,12 @@
       "sha256": "b6a03acd55439b7bbecd5a10c5e0812460b79d25c7f9de28099e3a1bc04e1b38"
     },
     {
+      "group": "datazone.cloudcontrol.aws.hfl.dev",
+      "kind": "UserProfile",
+      "typeName": "AWS::DataZone::UserProfile",
+      "sha256": "e6400d0b2940462e10e94cc54775de14c0e128bddb44595da9d340aef093be55"
+    },
+    {
       "group": "dax.cloudcontrol.aws.hfl.dev",
       "kind": "Cluster",
       "typeName": "AWS::DAX::Cluster",
@@ -4817,6 +4823,12 @@
     },
     {
       "group": "lex.cloudcontrol.aws.hfl.dev",
+      "kind": "Bot",
+      "typeName": "AWS::Lex::Bot",
+      "sha256": "edc281ab74f1c5c9fd37832ecc3e9abde9ce6625f30ff399601364e15b17fbf0"
+    },
+    {
+      "group": "lex.cloudcontrol.aws.hfl.dev",
       "kind": "BotAlias",
       "typeName": "AWS::Lex::BotAlias",
       "sha256": "fbcd19737013faa4f26e9a083a1a5d6ec5524ea573487ab4d8393085090accbe"
@@ -5165,6 +5177,12 @@
     },
     {
       "group": "mediaconnect.cloudcontrol.aws.hfl.dev",
+      "kind": "DestinationEndpoint",
+      "typeName": "AWS::MediaConnect::DestinationEndpoint",
+      "sha256": "db0e51cd26317b763b95c92b3557f57c21e8eb1a372fbd204ad1fe82bfce1f1c"
+    },
+    {
+      "group": "mediaconnect.cloudcontrol.aws.hfl.dev",
       "kind": "Flow",
       "typeName": "AWS::MediaConnect::Flow",
       "sha256": "91c1f13b100fab1da7c4571992a198b822482e5227643302ce990e7fdb62f4a4"
@@ -5222,6 +5240,12 @@
       "kind": "RouterOutput",
       "typeName": "AWS::MediaConnect::RouterOutput",
       "sha256": "3b4429509b2620994a756f0dbf30d204d3efd3492c361fac0e3a2de420cd96e9"
+    },
+    {
+      "group": "mediaconnect.cloudcontrol.aws.hfl.dev",
+      "kind": "SourceEndpoint",
+      "typeName": "AWS::MediaConnect::SourceEndpoint",
+      "sha256": "e703ca14ce26d6733aa959fe6ab2632e42e5541af952f78aee16dfdaef953256"
     },
     {
       "group": "mediaconvert.cloudcontrol.aws.hfl.dev",
@@ -6335,6 +6359,12 @@
     },
     {
       "group": "quicksight.cloudcontrol.aws.hfl.dev",
+      "kind": "RefreshSchedule",
+      "typeName": "AWS::QuickSight::RefreshSchedule",
+      "sha256": "1e43112b10e6304e760628c1b75f585645f1b9a8549a819b27c9804a66f5b8d0"
+    },
+    {
+      "group": "quicksight.cloudcontrol.aws.hfl.dev",
       "kind": "Space",
       "typeName": "AWS::QuickSight::Space",
       "sha256": "55920e85fd4b0a0e3ff90e85c0065fdce23f968dd218d2934886d79ebd28489e"
@@ -7088,6 +7118,12 @@
       "kind": "Context",
       "typeName": "AWS::SageMaker::Context",
       "sha256": "57cecd505a7f1293b6e346d060fd254fe2fabff4914560e8681139ee12457cf3"
+    },
+    {
+      "group": "sagemaker.cloudcontrol.aws.hfl.dev",
+      "kind": "Device",
+      "typeName": "AWS::SageMaker::Device",
+      "sha256": "c8b983f0ebb03aa99a5decd2ec816aa52b1130ac153fb55e3389614d7f0260ca"
     },
     {
       "group": "sagemaker.cloudcontrol.aws.hfl.dev",

@@ -1,0 +1,589 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Configuration/Standard/DestinationNetworkingConfiguration/Vpc",
+    "/properties/Configuration/RouterInput",
+    "/properties/RegionName"
+  ],
+  "definitions": {
+    "DestinationEndpointAssociatedResourceDetails": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Standard": {
+              "$ref": "#/definitions/StandardDestinationEndpointAssociatedResourceDetails"
+            }
+          },
+          "required": [
+            "Standard"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "RouterInput": {
+              "$ref": "#/definitions/RouterInputDestinationEndpointAssociatedResourceDetails"
+            }
+          },
+          "required": [
+            "RouterInput"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "DestinationEndpointConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Standard": {
+              "$ref": "#/definitions/StandardDestinationEndpointConfiguration"
+            }
+          },
+          "required": [
+            "Standard"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "RouterInput": {
+              "$ref": "#/definitions/RouterInputDestinationEndpointConfiguration"
+            }
+          },
+          "required": [
+            "RouterInput"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "DestinationEndpointConnectionState": {
+      "enum": [
+        "CONNECTED",
+        "DISCONNECTED",
+        "CONNECTING",
+        "DISCONNECTING"
+      ],
+      "type": "string"
+    },
+    "DestinationEndpointNetworkingType": {
+      "enum": [
+        "PUBLIC",
+        "VPC"
+      ],
+      "type": "string"
+    },
+    "DestinationEndpointProtocol": {
+      "enum": [
+        "RTP",
+        "RIST",
+        "SRT_CALLER",
+        "SRT_LISTENER"
+      ],
+      "type": "string"
+    },
+    "DestinationEndpointRegistrationState": {
+      "enum": [
+        "REGISTERED",
+        "REGISTERING",
+        "DEREGISTERING",
+        "REGISTRATION_FAILED"
+      ],
+      "type": "string"
+    },
+    "DestinationEndpointType": {
+      "enum": [
+        "STANDARD",
+        "ROUTER_INPUT"
+      ],
+      "type": "string"
+    },
+    "EndpointEncryptionSecretConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "SecretArn": {
+          "pattern": "^arn:(aws[a-zA-Z-]*):secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[a-zA-Z0-9/_+=.@-]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "SecretArn"
+      ],
+      "type": "object"
+    },
+    "EndpointLifecycle": {
+      "enum": [
+        "MANAGED",
+        "UNMANAGED"
+      ],
+      "type": "string"
+    },
+    "ForwardErrorCorrectionState": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
+    },
+    "PublicDestinationEndpointNetworkingConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DestinationAllowRules": {
+          "items": {
+            "$ref": "#/definitions/PublicDestinationEndpointNetworkingConfigurationAllowRule"
+          },
+          "maxItems": 10,
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "required": [
+        "DestinationAllowRules"
+      ],
+      "type": "object"
+    },
+    "PublicDestinationEndpointNetworkingConfigurationAllowRule": {
+      "additionalProperties": false,
+      "properties": {
+        "Cidr": {
+          "pattern": "^(?:[0-9]{1,3}\\.){3}[0-9]{1,3}/([0-9]|[12][0-9]|3[0-2])$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Cidr"
+      ],
+      "type": "object"
+    },
+    "RistStandardDestinationEndpointConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DestinationAddress": {
+          "type": "string"
+        },
+        "DestinationIngestPort": {
+          "maximum": 65531,
+          "minimum": 1024,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "DestinationAddress",
+        "DestinationIngestPort"
+      ],
+      "type": "object"
+    },
+    "RouterInputDestinationEndpointAssociatedResourceDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "MaximumBitrate": {
+          "type": "integer"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "State": {
+          "$ref": "#/definitions/RouterInputState"
+        }
+      },
+      "required": [
+        "MaximumBitrate",
+        "Name",
+        "State"
+      ],
+      "type": "object"
+    },
+    "RouterInputDestinationEndpointConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "RouterInputArn": {
+          "pattern": "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:routerInput:[a-z0-9]{12}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "RouterInputArn"
+      ],
+      "type": "object"
+    },
+    "RouterInputState": {
+      "enum": [
+        "CREATING",
+        "STANDBY",
+        "STARTING",
+        "ACTIVE",
+        "STOPPING",
+        "DELETING",
+        "UPDATING",
+        "ERROR",
+        "RECOVERING",
+        "MIGRATING"
+      ],
+      "type": "string"
+    },
+    "RtpStandardDestinationEndpointConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DestinationAddress": {
+          "type": "string"
+        },
+        "DestinationIngestPort": {
+          "maximum": 65531,
+          "minimum": 1024,
+          "type": "integer"
+        },
+        "ForwardErrorCorrectionState": {
+          "$ref": "#/definitions/ForwardErrorCorrectionState"
+        }
+      },
+      "required": [
+        "DestinationAddress",
+        "DestinationIngestPort",
+        "ForwardErrorCorrectionState"
+      ],
+      "type": "object"
+    },
+    "SrtCallerStandardDestinationEndpointConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EncryptionPassphrase": {
+          "$ref": "#/definitions/EndpointEncryptionSecretConfiguration"
+        },
+        "MinimumLatencyMilliseconds": {
+          "maximum": 10000,
+          "minimum": 10,
+          "type": "integer"
+        },
+        "SourceListenerPort": {
+          "maximum": 30000,
+          "minimum": 3000,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "MinimumLatencyMilliseconds",
+        "SourceListenerPort"
+      ],
+      "type": "object"
+    },
+    "SrtListenerStandardDestinationEndpointConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DestinationAddress": {
+          "type": "string"
+        },
+        "DestinationIngestPort": {
+          "maximum": 65531,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "EncryptionPassphrase": {
+          "$ref": "#/definitions/EndpointEncryptionSecretConfiguration"
+        },
+        "MinimumLatencyMilliseconds": {
+          "maximum": 10000,
+          "minimum": 10,
+          "type": "integer"
+        },
+        "StreamId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "DestinationAddress",
+        "DestinationIngestPort",
+        "MinimumLatencyMilliseconds"
+      ],
+      "type": "object"
+    },
+    "StandardDestinationEndpointAssociatedResourceDetails": {
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "StandardDestinationEndpointConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DestinationNetworkingConfiguration": {
+          "$ref": "#/definitions/StandardDestinationEndpointNetworkingConfiguration"
+        },
+        "DestinationNetworkingType": {
+          "$ref": "#/definitions/DestinationEndpointNetworkingType"
+        },
+        "Name": {
+          "maxLength": 164,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9\\-_]*[a-zA-Z0-9])?$",
+          "type": "string"
+        },
+        "Protocol": {
+          "$ref": "#/definitions/DestinationEndpointProtocol"
+        },
+        "ProtocolConfiguration": {
+          "$ref": "#/definitions/StandardDestinationEndpointProtocolConfiguration"
+        }
+      },
+      "required": [
+        "DestinationNetworkingConfiguration",
+        "Name",
+        "ProtocolConfiguration"
+      ],
+      "type": "object"
+    },
+    "StandardDestinationEndpointNetworkingConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Public": {
+              "$ref": "#/definitions/PublicDestinationEndpointNetworkingConfiguration"
+            }
+          },
+          "required": [
+            "Public"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Vpc": {
+              "$ref": "#/definitions/VpcDestinationEndpointNetworkingConfiguration"
+            }
+          },
+          "required": [
+            "Vpc"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "StandardDestinationEndpointProtocolConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Rist": {
+              "$ref": "#/definitions/RistStandardDestinationEndpointConfiguration"
+            }
+          },
+          "required": [
+            "Rist"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "SrtListener": {
+              "$ref": "#/definitions/SrtListenerStandardDestinationEndpointConfiguration"
+            }
+          },
+          "required": [
+            "SrtListener"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "SrtCaller": {
+              "$ref": "#/definitions/SrtCallerStandardDestinationEndpointConfiguration"
+            }
+          },
+          "required": [
+            "SrtCaller"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Rtp": {
+              "$ref": "#/definitions/RtpStandardDestinationEndpointConfiguration"
+            }
+          },
+          "required": [
+            "Rtp"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "VpcDestinationEndpointNetworkingConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "SecurityGroupIds": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        "SubnetId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "SecurityGroupIds",
+        "SubnetId"
+      ],
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "mediaconnect:GetDestinationEndpoint",
+        "mediaconnect:ListDestinationEndpoints",
+        "ec2:CreateNetworkInterface",
+        "ec2:CreateTags",
+        "iam:CreateServiceLinkedRole",
+        "iam:PassRole",
+        "mediaconnect:AssociateDestination",
+        "mediaconnect:RegisterDestinationEndpoint",
+        "mediaconnect:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "mediaconnect:GetDestinationEndpoint",
+        "mediaconnect:ListDestinationEndpoints",
+        "mediaconnect:DeregisterDestinationEndpoint",
+        "mediaconnect:DisassociateDestination"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "mediaconnect:ListDestinationEndpoints"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "mediaconnect:GetDestinationEndpoint"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "mediaconnect:ListTagsForResource",
+        "mediaconnect:TagResource",
+        "mediaconnect:UntagResource",
+        "mediaconnect:GetDestinationEndpoint",
+        "mediaconnect:UpdateDestinationEndpoint"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 128,
+      "minLength": 64,
+      "pattern": "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:destinationEndpoint:[a-z0-9]{12}$",
+      "type": "string"
+    },
+    "AssociatedResourceDetails": {
+      "$ref": "#/definitions/DestinationEndpointAssociatedResourceDetails"
+    },
+    "AvailabilityZone": {
+      "type": "string"
+    },
+    "AvailabilityZoneId": {
+      "type": "string"
+    },
+    "Configuration": {
+      "$ref": "#/definitions/DestinationEndpointConfiguration"
+    },
+    "ConnectionState": {
+      "$ref": "#/definitions/DestinationEndpointConnectionState"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Description": {
+      "type": "string"
+    },
+    "DestinationType": {
+      "$ref": "#/definitions/DestinationEndpointType"
+    },
+    "Id": {
+      "type": "string"
+    },
+    "LifecycleManagement": {
+      "$ref": "#/definitions/EndpointLifecycle"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "RegionName": {
+      "type": "string"
+    },
+    "RegistrationState": {
+      "$ref": "#/definitions/DestinationEndpointRegistrationState"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/AssociatedResourceDetails",
+    "/properties/AvailabilityZone",
+    "/properties/AvailabilityZoneId",
+    "/properties/ConnectionState",
+    "/properties/CreatedAt",
+    "/properties/DestinationType",
+    "/properties/Id",
+    "/properties/LifecycleManagement",
+    "/properties/Name",
+    "/properties/RegistrationState",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "Configuration"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "mediaconnect:ListTagsForResource",
+      "mediaconnect:TagResource",
+      "mediaconnect:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::MediaConnect::DestinationEndpoint"
+}

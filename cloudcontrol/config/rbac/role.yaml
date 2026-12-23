@@ -2247,6 +2247,7 @@ rules:
   - projectprofiles
   - projects
   - subscriptiontargets
+  - userprofiles
   verbs:
   - create
   - delete
@@ -2274,6 +2275,7 @@ rules:
   - projectprofiles/status
   - projects/status
   - subscriptiontargets/status
+  - userprofiles/status
   verbs:
   - get
   - patch
@@ -4342,6 +4344,7 @@ rules:
   - lex.cloudcontrol.aws.hfl.dev
   resources:
   - botaliases
+  - bots
   - botversions
   - resourcepolicies
   verbs:
@@ -4356,6 +4359,7 @@ rules:
   - lex.cloudcontrol.aws.hfl.dev
   resources:
   - botaliases/status
+  - bots/status
   - botversions/status
   - resourcepolicies/status
   verbs:
@@ -4652,6 +4656,7 @@ rules:
   - bridgeoutputs
   - bridges
   - bridgesources
+  - destinationendpoints
   - flowentitlements
   - flowmediastreams
   - flowoutputs
@@ -4662,6 +4667,7 @@ rules:
   - routerinputs
   - routernetworkinterfaces
   - routeroutputs
+  - sourceendpoints
   verbs:
   - create
   - delete
@@ -4676,6 +4682,7 @@ rules:
   - bridgeoutputs/status
   - bridges/status
   - bridgesources/status
+  - destinationendpoints/status
   - flowentitlements/status
   - flowmediastreams/status
   - flowoutputs/status
@@ -4686,6 +4693,7 @@ rules:
   - routerinputs/status
   - routernetworkinterfaces/status
   - routeroutputs/status
+  - sourceendpoints/status
   verbs:
   - get
   - patch
@@ -5787,6 +5795,7 @@ rules:
   - knowledgebases
   - limitsprofiles
   - oauthclientapplications
+  - refreshschedules
   - spaces
   - themes
   - topics
@@ -5817,6 +5826,7 @@ rules:
   - knowledgebases/status
   - limitsprofiles/status
   - oauthclientapplications/status
+  - refreshschedules/status
   - spaces/status
   - themes/status
   - topics/status
@@ -6548,6 +6558,7 @@ rules:
   - computequotas
   - contexts
   - devicefleets
+  - devices
   - experiments
   - hubs
   - humantaskuis
@@ -6584,6 +6595,7 @@ rules:
   - computequotas/status
   - contexts/status
   - devicefleets/status
+  - devices/status
   - experiments/status
   - hubs/status
   - humantaskuis/status
@@ -8116,6 +8128,12 @@ rules:
   - s3tables.services.k8s.aws
   resources:
   - tables
+  verbs:
+  - get
+- apiGroups:
+  - sagemaker.cloudcontrol.aws.hfl.dev
+  resources:
+  - devicefleets
   verbs:
   - get
 - apiGroups:

@@ -6,19 +6,19 @@
 
 | | Count |
 | --- | ---: |
-| Cloud Control kinds served | 1425 |
-| with an Upjet resource | 525 |
+| Cloud Control kinds served | 1431 |
+| with an Upjet resource | 527 |
 | of those, not tested by Upjet's maintainers | 86 |
 | kinds with a reference field, before (the overlay alone) | 11 |
-| kinds with a reference field, after (with Upjet's) | 184 |
+| kinds with a reference field, after (with Upjet's) | 185 |
 | reference fields, before | 21 |
-| reference fields, after | 242 |
-| Upjet references applied | 221 |
+| reference fields, after | 243 |
+| Upjet references applied | 222 |
 | Upjet references the overlay already had | 14 |
 | Upjet references that disagree (listed, not applied) | 6 |
 | Upjet references not applied (reason in the CSV) | 485 |
-| example checks | fixture 194, not-expressible 411 |
-| id checks | agrees 326, differs 95, listed 138 |
+| example checks | fixture 196, not-expressible 413 |
+| id checks | agrees 326, differs 97, listed 138 |
 | late-init checks | agrees 8, n/a 14 |
 | secret checks | listed 1, n/a 2 |
 
@@ -200,6 +200,7 @@
 | `AWS::QLDB::Stream` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:63253` | `apis/cluster/qldb/v1beta2/zz_stream_types.go:186` |
 | `AWS::RedshiftServerless::Namespace` | `DefaultIamRoleArn` | `defaultIamRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:65700` | `apis/cluster/redshiftserverless/v1beta1/zz_redshiftserverlessnamespace_types.go:174` |
 | `AWS::RedshiftServerless::Namespace` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:65715` | `apis/cluster/redshiftserverless/v1beta1/zz_redshiftserverlessnamespace_types.go:203` |
+| `AWS::SageMaker::Device` | `DeviceFleetName` | `deviceFleetRef` | `DeviceFleet.sagemaker.cloudcontrol.aws.hfl.dev` | `spec.deviceFleetName` | `hack/upjet/provider-upjet-aws.json:71901` | `apis/cluster/sagemaker/v1beta2/zz_device_types.go:102` |
 | `AWS::SageMaker::DeviceFleet` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:72005` | `apis/cluster/sagemaker/v1beta2/zz_devicefleet_types.go:103` |
 | `AWS::SageMaker::MlflowTrackingServer` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:72829` | `apis/cluster/sagemaker/v1beta1/zz_mlflowtrackingserver_types.go:116` |
 | `AWS::ServiceCatalog::LaunchNotificationConstraint` | `PortfolioId` | `portfolioRef` | `Portfolio.servicecatalog.cloudcontrol.aws.hfl.dev` | `status.id` | `hack/upjet/provider-upjet-aws.json:74596` | `apis/cluster/servicecatalog/v1beta1/zz_constraint_types.go:108` |
@@ -357,6 +358,7 @@ Upjet's external name against the type's primary identifier. `differs` is not a 
 | `AWS::IoT::RoleAlias` | provider | Upjet: assigned by AWS; ours written by the user (RoleAlias) |
 | `AWS::IoT::ThingPrincipalAttachment` | provider | Upjet: assigned by AWS; ours written by the user (ThingName|Principal) |
 | `AWS::KinesisVideo::Stream` | provider | Upjet: assigned by AWS; ours written by the user (Name) |
+| `AWS::Lex::Bot` | name | Upjet: a name the user writes; ours assigned by AWS (Id): adoption takes the AWS-assigned identifier |
 | `AWS::Lightsail::Database` | provider | Upjet: assigned by AWS; ours written by the user (RelationalDatabaseName) |
 | `AWS::Lightsail::Domain` | provider | Upjet: assigned by AWS; ours written by the user (DomainName) |
 | `AWS::Lightsail::KeyPair` | provider | Upjet: assigned by AWS; ours written by the user (KeyPairName) |
@@ -369,6 +371,7 @@ Upjet's external name against the type's primary identifier. `differs` is not a 
 | `AWS::OSIS::Pipeline` | parameter | Upjet: a name the user writes (pipeline_name); ours assigned by AWS (PipelineArn): adoption takes the AWS-assigned identifier |
 | `AWS::S3Outposts::BucketPolicy` | provider | Upjet: assigned by AWS; ours written by the user (Bucket) |
 | `AWS::SageMaker::CodeRepository` | parameter | Upjet: a name the user writes (code_repository_name); ours assigned by AWS (CodeRepositoryArn): adoption takes the AWS-assigned identifier |
+| `AWS::SageMaker::Device` | provider | Upjet: assigned by AWS; ours written by the user (Device/DeviceName) |
 | `AWS::SageMaker::HumanTaskUi` | parameter | Upjet: a name the user writes (human_task_ui_name); ours assigned by AWS (HumanTaskUiArn): adoption takes the AWS-assigned identifier |
 | `AWS::SageMaker::Image` | parameter | Upjet: a name the user writes (image_name); ours assigned by AWS (ImageArn): adoption takes the AWS-assigned identifier |
 | `AWS::SageMaker::Workforce` | parameter | Upjet: a name the user writes (workforce_name); ours assigned by AWS (WorkforceArn): adoption takes the AWS-assigned identifier |
@@ -849,6 +852,8 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::KinesisAnalyticsV2::Application` | `examples/kinesisanalyticsv2/cluster/v1beta2/application.yaml` | not-expressible | application_configuration.application_code_configuration: required CodeContent is not in the example |
 | `AWS::KinesisVideo::Stream` | `examples/kinesisvideo/cluster/v1beta1/stream.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::LakeFormation::Resource` | `examples/lakeformation/cluster/v1beta1/resource.yaml` | not-expressible | arn: no top-level property of that name |
+| `AWS::Lex::Bot` | `examples/lexmodels/cluster/v1beta1/bot.yaml` | not-expressible | abort_statement: no top-level property of that name |
+| `AWS::Lex::Bot` | `examples/lexmodels/cluster/v1beta2/bot.yaml` | not-expressible | abort_statement: no top-level property of that name |
 | `AWS::Lex::BotAlias` | `examples/lexmodels/cluster/v1beta1/botalias.yaml` | not-expressible | bot_name: no top-level property of that name |
 | `AWS::Lex::BotAlias` | `examples/lexmodels/cluster/v1beta2/botalias.yaml` | not-expressible | bot_name: no top-level property of that name |
 | `AWS::LicenseManager::LicenseConfiguration` | `examples/licensemanager/cluster/v1beta1/licenseconfiguration.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
@@ -919,6 +924,8 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::SageMaker::AppImageConfig` | `examples/sagemaker/cluster/v1beta2/appimageconfig.yaml` | not-expressible | kernel_gateway_image_config.kernel_spec: no such property |
 | `AWS::SageMaker::CodeRepository` | `examples/sagemaker/cluster/v1beta1/coderepository.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
 | `AWS::SageMaker::CodeRepository` | `examples/sagemaker/cluster/v1beta2/coderepository.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
+| `AWS::SageMaker::Device` | `examples/sagemaker/cluster/v1beta1/device.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: deviceFleetName |
+| `AWS::SageMaker::Device` | `examples/sagemaker/cluster/v1beta2/device.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: deviceFleetName |
 | `AWS::SageMaker::DeviceFleet` | `examples/sagemaker/cluster/v1beta1/devicefleet.yaml` | not-expressible | required DeviceFleetName is not in the example |
 | `AWS::SageMaker::DeviceFleet` | `examples/sagemaker/cluster/v1beta2/devicefleet.yaml` | not-expressible | required DeviceFleetName is not in the example |
 | `AWS::SageMaker::Image` | `examples/sagemaker/cluster/v1beta1/image.yaml` | not-expressible | role_arn (by reference): no top-level property of that name |

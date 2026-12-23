@@ -2652,6 +2652,42 @@
       }
     },
     {
+      "typeName": "AWS::SageMaker::Device",
+      "group": "sagemaker.cloudcontrol.aws.hfl.dev",
+      "kind": "Device",
+      "plural": "devices",
+      "example": "sagemaker/v1beta1/device",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/sagemaker/cluster/v1beta1/device.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:71924",
+      "referencesStoodIn": [
+        "deviceFleetName"
+      ],
+      "spec": {
+        "device": {
+          "deviceName": "example"
+        },
+        "deviceFleetName": "upjet-ref-device-fleet-name"
+      }
+    },
+    {
+      "typeName": "AWS::SageMaker::Device",
+      "group": "sagemaker.cloudcontrol.aws.hfl.dev",
+      "kind": "Device",
+      "plural": "devices",
+      "example": "sagemaker/v1beta2/device",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/sagemaker/cluster/v1beta2/device.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:71951",
+      "referencesStoodIn": [
+        "deviceFleetName"
+      ],
+      "spec": {
+        "device": {
+          "deviceName": "example"
+        },
+        "deviceFleetName": "upjet-ref-device-fleet-name"
+      }
+    },
+    {
       "typeName": "AWS::SageMaker::ImageVersion",
       "group": "sagemaker.cloudcontrol.aws.hfl.dev",
       "kind": "ImageVersion",

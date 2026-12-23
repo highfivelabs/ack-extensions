@@ -1669,6 +1669,8 @@ types:
     unproven: "moto 5.2.5 has no datazone; on the schema fake only"
   - typeName: AWS::DataZone::SubscriptionTarget
     unproven: "moto 5.2.5 has no datazone; on the schema fake only"
+  - typeName: AWS::DataZone::UserProfile
+    unproven: "moto 5.2.5 has no datazone; on the schema fake only"
   - typeName: AWS::DAX::Cluster
     unproven: "no moto backend yet (moto 5.2.5 has dax); on the schema fake only"
   - typeName: AWS::DAX::ParameterGroup
@@ -2157,6 +2159,10 @@ types:
     unproven: "no moto backend yet (moto 5.2.5 has lakeformation); on the schema fake only"
   - typeName: AWS::LaunchWizard::Deployment
     unproven: "moto 5.2.5 has no launchwizard; on the schema fake only"
+  # Its free-form nodes are one leaf 57 times over: a slot value's nested
+  # values, the same shape again, which a CRD cannot describe.
+  - typeName: AWS::Lex::Bot
+    unproven: "moto 5.2.5 has no lex; on the schema fake only"
   - typeName: AWS::Lex::BotAlias
     unproven: "moto 5.2.5 has no lex; on the schema fake only"
   - typeName: AWS::Lex::BotVersion
@@ -2243,6 +2249,8 @@ types:
     unproven: "no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only"
   - typeName: AWS::MediaConnect::BridgeSource
     unproven: "no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only"
+  - typeName: AWS::MediaConnect::DestinationEndpoint
+    unproven: "no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only"
   - typeName: AWS::MediaConnect::Flow
     unproven: "no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only"
   - typeName: AWS::MediaConnect::FlowEntitlement
@@ -2262,6 +2270,8 @@ types:
   - typeName: AWS::MediaConnect::RouterNetworkInterface
     unproven: "no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only"
   - typeName: AWS::MediaConnect::RouterOutput
+    unproven: "no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only"
+  - typeName: AWS::MediaConnect::SourceEndpoint
     unproven: "no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only"
   - typeName: AWS::MediaConvert::CertificateAssociation
     unproven: "moto 5.2.5 has no mediaconvert; on the schema fake only"
@@ -2559,6 +2569,8 @@ types:
     unproven: "no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only"
   - typeName: AWS::QuickSight::OAuthClientApplication
     unproven: "no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only"
+  - typeName: AWS::QuickSight::RefreshSchedule
+    unproven: "no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only"
   - typeName: AWS::QuickSight::Space
     unproven: "no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only"
   - typeName: AWS::QuickSight::Theme
@@ -2702,6 +2714,8 @@ types:
   - typeName: AWS::SageMaker::ComputeQuota
     unproven: "no moto backend yet (moto 5.2.5 has sagemaker); on the schema fake only"
   - typeName: AWS::SageMaker::Context
+    unproven: "no moto backend yet (moto 5.2.5 has sagemaker); on the schema fake only"
+  - typeName: AWS::SageMaker::Device
     unproven: "no moto backend yet (moto 5.2.5 has sagemaker); on the schema fake only"
   - typeName: AWS::SageMaker::DeviceFleet
     unproven: "no moto backend yet (moto 5.2.5 has sagemaker); on the schema fake only"

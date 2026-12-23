@@ -1,0 +1,586 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Configuration/Standard/SourceNetworkingConfiguration/Vpc",
+    "/properties/Configuration/RouterOutput",
+    "/properties/RegionName"
+  ],
+  "definitions": {
+    "EndpointEncryptionSecretConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "SecretArn": {
+          "pattern": "^arn:(aws[a-zA-Z-]*):secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[a-zA-Z0-9/_+=.@-]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "SecretArn"
+      ],
+      "type": "object"
+    },
+    "EndpointLifecycle": {
+      "enum": [
+        "MANAGED",
+        "UNMANAGED"
+      ],
+      "type": "string"
+    },
+    "ForwardErrorCorrectionState": {
+      "enum": [
+        "ENABLED",
+        "DISABLED"
+      ],
+      "type": "string"
+    },
+    "PublicSourceEndpointNetworkingConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "SourceAllowRules": {
+          "items": {
+            "$ref": "#/definitions/PublicSourceEndpointNetworkingConfigurationAllowRule"
+          },
+          "maxItems": 10,
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "required": [
+        "SourceAllowRules"
+      ],
+      "type": "object"
+    },
+    "PublicSourceEndpointNetworkingConfigurationAllowRule": {
+      "additionalProperties": false,
+      "properties": {
+        "Cidr": {
+          "pattern": "^(?:[0-9]{1,3}\\.){3}[0-9]{1,3}/([0-9]|[12][0-9]|3[0-2])$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Cidr"
+      ],
+      "type": "object"
+    },
+    "RistStandardSourceEndpointConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DestinationIngestPort": {
+          "maximum": 30000,
+          "minimum": 3000,
+          "type": "integer"
+        },
+        "RecoveryLatencyMilliseconds": {
+          "maximum": 10000,
+          "minimum": 10,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "DestinationIngestPort",
+        "RecoveryLatencyMilliseconds"
+      ],
+      "type": "object"
+    },
+    "RouterOutputSourceEndpointAssociatedResourceDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "MaximumBitrate": {
+          "type": "integer"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "State": {
+          "$ref": "#/definitions/RouterOutputState"
+        }
+      },
+      "required": [
+        "MaximumBitrate",
+        "Name",
+        "State"
+      ],
+      "type": "object"
+    },
+    "RouterOutputSourceEndpointConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "RouterOutputArn": {
+          "pattern": "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:routerOutput:[a-z0-9]{12}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "RouterOutputArn"
+      ],
+      "type": "object"
+    },
+    "RouterOutputState": {
+      "enum": [
+        "CREATING",
+        "STANDBY",
+        "STARTING",
+        "ACTIVE",
+        "STOPPING",
+        "DELETING",
+        "UPDATING",
+        "ERROR",
+        "RECOVERING",
+        "MIGRATING"
+      ],
+      "type": "string"
+    },
+    "RtpStandardSourceEndpointConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DestinationIngestPort": {
+          "maximum": 30000,
+          "minimum": 3000,
+          "type": "integer"
+        },
+        "ForwardErrorCorrectionState": {
+          "$ref": "#/definitions/ForwardErrorCorrectionState"
+        }
+      },
+      "required": [
+        "DestinationIngestPort",
+        "ForwardErrorCorrectionState"
+      ],
+      "type": "object"
+    },
+    "SourceEndpointAssociatedResourceDetails": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Standard": {
+              "$ref": "#/definitions/StandardSourceEndpointAssociatedResourceDetails"
+            }
+          },
+          "required": [
+            "Standard"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "RouterOutput": {
+              "$ref": "#/definitions/RouterOutputSourceEndpointAssociatedResourceDetails"
+            }
+          },
+          "required": [
+            "RouterOutput"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SourceEndpointConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Standard": {
+              "$ref": "#/definitions/StandardSourceEndpointConfiguration"
+            }
+          },
+          "required": [
+            "Standard"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "RouterOutput": {
+              "$ref": "#/definitions/RouterOutputSourceEndpointConfiguration"
+            }
+          },
+          "required": [
+            "RouterOutput"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SourceEndpointConnectionState": {
+      "enum": [
+        "CONNECTED",
+        "DISCONNECTED",
+        "CONNECTING",
+        "DISCONNECTING"
+      ],
+      "type": "string"
+    },
+    "SourceEndpointNetworkingType": {
+      "enum": [
+        "PUBLIC",
+        "VPC"
+      ],
+      "type": "string"
+    },
+    "SourceEndpointProtocol": {
+      "enum": [
+        "RTP",
+        "RIST",
+        "SRT_CALLER",
+        "SRT_LISTENER"
+      ],
+      "type": "string"
+    },
+    "SourceEndpointRegistrationState": {
+      "enum": [
+        "REGISTERED",
+        "REGISTERING",
+        "DEREGISTERING",
+        "REGISTRATION_FAILED"
+      ],
+      "type": "string"
+    },
+    "SourceEndpointType": {
+      "enum": [
+        "STANDARD",
+        "ROUTER_OUTPUT"
+      ],
+      "type": "string"
+    },
+    "SrtCallerStandardSourceEndpointConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DestinationIngestPort": {
+          "maximum": 30000,
+          "minimum": 3000,
+          "type": "integer"
+        },
+        "EncryptionPassphrase": {
+          "$ref": "#/definitions/EndpointEncryptionSecretConfiguration"
+        },
+        "MinimumLatencyMilliseconds": {
+          "maximum": 10000,
+          "minimum": 10,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "DestinationIngestPort",
+        "MinimumLatencyMilliseconds"
+      ],
+      "type": "object"
+    },
+    "SrtListenerStandardSourceEndpointConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EncryptionPassphrase": {
+          "$ref": "#/definitions/EndpointEncryptionSecretConfiguration"
+        },
+        "MinimumLatencyMilliseconds": {
+          "maximum": 10000,
+          "minimum": 10,
+          "type": "integer"
+        },
+        "SourceAddress": {
+          "type": "string"
+        },
+        "SourceListenerPort": {
+          "maximum": 65535,
+          "minimum": 1024,
+          "type": "integer"
+        },
+        "StreamId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "MinimumLatencyMilliseconds",
+        "SourceAddress",
+        "SourceListenerPort"
+      ],
+      "type": "object"
+    },
+    "StandardSourceEndpointAssociatedResourceDetails": {
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "StandardSourceEndpointConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Name": {
+          "maxLength": 164,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9\\-_]*[a-zA-Z0-9])?$",
+          "type": "string"
+        },
+        "Protocol": {
+          "$ref": "#/definitions/SourceEndpointProtocol"
+        },
+        "ProtocolConfiguration": {
+          "$ref": "#/definitions/StandardSourceEndpointProtocolConfiguration"
+        },
+        "SourceNetworkingConfiguration": {
+          "$ref": "#/definitions/StandardSourceEndpointNetworkingConfiguration"
+        },
+        "SourceNetworkingType": {
+          "$ref": "#/definitions/SourceEndpointNetworkingType"
+        }
+      },
+      "required": [
+        "Name",
+        "ProtocolConfiguration",
+        "SourceNetworkingConfiguration"
+      ],
+      "type": "object"
+    },
+    "StandardSourceEndpointNetworkingConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Public": {
+              "$ref": "#/definitions/PublicSourceEndpointNetworkingConfiguration"
+            }
+          },
+          "required": [
+            "Public"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Vpc": {
+              "$ref": "#/definitions/VpcSourceEndpointNetworkingConfiguration"
+            }
+          },
+          "required": [
+            "Vpc"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "StandardSourceEndpointProtocolConfiguration": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Rist": {
+              "$ref": "#/definitions/RistStandardSourceEndpointConfiguration"
+            }
+          },
+          "required": [
+            "Rist"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "SrtListener": {
+              "$ref": "#/definitions/SrtListenerStandardSourceEndpointConfiguration"
+            }
+          },
+          "required": [
+            "SrtListener"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "SrtCaller": {
+              "$ref": "#/definitions/SrtCallerStandardSourceEndpointConfiguration"
+            }
+          },
+          "required": [
+            "SrtCaller"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "Rtp": {
+              "$ref": "#/definitions/RtpStandardSourceEndpointConfiguration"
+            }
+          },
+          "required": [
+            "Rtp"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "VpcSourceEndpointNetworkingConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "SecurityGroupIds": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        "SubnetId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "SecurityGroupIds",
+        "SubnetId"
+      ],
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "mediaconnect:GetSourceEndpoint",
+        "mediaconnect:ListSourceEndpoints",
+        "ec2:CreateNetworkInterface",
+        "ec2:CreateTags",
+        "iam:CreateServiceLinkedRole",
+        "mediaconnect:AssociateSource",
+        "mediaconnect:RegisterSourceEndpoint",
+        "mediaconnect:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "mediaconnect:GetSourceEndpoint",
+        "mediaconnect:ListSourceEndpoints",
+        "mediaconnect:DeregisterSourceEndpoint",
+        "mediaconnect:DisassociateSource"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "mediaconnect:ListSourceEndpoints"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "mediaconnect:GetSourceEndpoint"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "mediaconnect:ListTagsForResource",
+        "mediaconnect:TagResource",
+        "mediaconnect:UntagResource",
+        "mediaconnect:GetSourceEndpoint",
+        "mediaconnect:UpdateSourceEndpoint"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 128,
+      "minLength": 64,
+      "pattern": "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:sourceEndpoint:[a-z0-9]{12}$",
+      "type": "string"
+    },
+    "AssociatedResourceDetails": {
+      "$ref": "#/definitions/SourceEndpointAssociatedResourceDetails"
+    },
+    "AvailabilityZone": {
+      "type": "string"
+    },
+    "AvailabilityZoneId": {
+      "type": "string"
+    },
+    "Configuration": {
+      "$ref": "#/definitions/SourceEndpointConfiguration"
+    },
+    "ConnectionState": {
+      "$ref": "#/definitions/SourceEndpointConnectionState"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Description": {
+      "type": "string"
+    },
+    "Id": {
+      "type": "string"
+    },
+    "LifecycleManagement": {
+      "$ref": "#/definitions/EndpointLifecycle"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "RegionName": {
+      "type": "string"
+    },
+    "RegistrationState": {
+      "$ref": "#/definitions/SourceEndpointRegistrationState"
+    },
+    "SourceType": {
+      "$ref": "#/definitions/SourceEndpointType"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array"
+    },
+    "UpdatedAt": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Arn",
+    "/properties/AssociatedResourceDetails",
+    "/properties/AvailabilityZone",
+    "/properties/AvailabilityZoneId",
+    "/properties/ConnectionState",
+    "/properties/CreatedAt",
+    "/properties/Id",
+    "/properties/LifecycleManagement",
+    "/properties/Name",
+    "/properties/RegistrationState",
+    "/properties/SourceType",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "Configuration"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "mediaconnect:ListTagsForResource",
+      "mediaconnect:TagResource",
+      "mediaconnect:UntagResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::MediaConnect::SourceEndpoint"
+}

@@ -85,6 +85,11 @@ func (b *SchemaStore) value(name string, n int) any {
 		// is refused by the API server.
 		return p.Enum[0]
 	}
+	if b.Schema.ObjectProperties(p) != nil {
+		// An object, also when only its alternatives (oneOf) say so: none
+		// is made up, as below.
+		return nil
+	}
 	switch p.Type.Single() {
 	case "string", "":
 		res := strings.ToLower(b.Schema.Resource())

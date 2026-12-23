@@ -239,6 +239,25 @@ func exampleSpec(t *testing.T, root string, ty *registry.Type, name string) (map
 			spec[ref.Field] = synth(&p, "spec."+ref.Field)
 		}
 	}
+	// A primary identifier inside an object is the caller's to give, even
+	// where the schema does not require it (a refresh schedule's ID).
+	readOnly := ty.Schema().Sets().ReadOnly
+	for _, p := range ty.Schema().PrimaryIdentifierNames() {
+		if !strings.Contains(p, "/") || readOnly.Covers(cfn.Pointer(p)) {
+			continue
+		}
+		node, parent := specSchema, spec
+		fields := ty.Schema().FieldPath(strings.Split(p, "/"))
+		for i, f := range fields {
+			node = node.Properties[f]
+			if _, ok := parent[f]; !ok {
+				parent[f] = synth(&node, "spec."+strings.Join(fields[:i+1], "."))
+			}
+			if i < len(fields)-1 {
+				parent = parent[f].(map[string]any)
+			}
+		}
+	}
 	var secrets []client.Object
 	for i, p := range ty.SecretPaths() {
 		fields := ty.Schema().FieldPath(p)
