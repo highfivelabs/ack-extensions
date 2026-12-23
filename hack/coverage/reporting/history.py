@@ -17,18 +17,32 @@ from coverage_data import COLUMNS, SHA, ZERO, counts, total
 CSV_PATH = "docs/coverage/history.csv"
 SVG_PATH = "docs/coverage/history.svg"
 BRANCH = "refs/heads/coverage-history"
-BATCH_SIZE = 10
 CATEGORIES = ("platform-foundation", "security-adjacent", "application", "other")
+# The published file outlives any one generator version, so its columns are
+# listed here instead of following coverage_data.COLUMNS. Changing them needs a
+# migration of the coverage-history branch.
+METRICS = (
+    "resources_total",
+    "resources_official",
+    "resources_ours_beyond",
+    "attributes_distinct_total",
+    "attributes_distinct_official",
+    "attributes_distinct_ours_beyond",
+)
 HEADER = ("date", "commit", "pr", *(
     f"{category}_{metric}"
     for category in ("all", *CATEGORIES)
-    for metric in COLUMNS
+    for metric in METRICS
 ))
 
 
 def history_row(date, commit, pr, categories):
-    return (date, commit, pr, *total(categories), *(
-        value for category in CATEGORIES for value in categories.get(category, ZERO)
+    def metrics(values):
+        named = dict(zip(COLUMNS, values, strict=True))
+        return [named[metric] for metric in METRICS]
+
+    return (date, commit, pr, *metrics(total(categories)), *(
+        value for category in CATEGORIES for value in metrics(categories.get(category, ZERO))
     ))
 
 
@@ -176,11 +190,11 @@ def publish(repo):
         (scratch / "cache").mkdir()
         if not commits:
             commit_snapshot(rows, parent, scratch)
-        for offset in range(0, len(commits), BATCH_SIZE):
-            for commit in commits[offset:offset + BATCH_SIZE]:
-                print(f"Recording {commit}", flush=True)
-                pr, date = pr_at(repo, commit)
-                rows.append(history_row(date, commit, pr, measure(commit, scratch)))
+        for commit in commits:
+            print(f"Recording {commit}", flush=True)
+            pr, date = pr_at(repo, commit)
+            rows.append(history_row(date, commit, pr, measure(commit, scratch)))
+            # Push every revision, so a job that times out keeps its progress.
             parent = commit_snapshot(rows, parent, scratch)
 
 

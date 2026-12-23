@@ -20,9 +20,17 @@ SERVICE = re.compile(r"[A-Za-z0-9_. -]{1,100}")
 KIND = re.compile(r"[A-Za-z0-9_. /():+-]{1,180}")
 
 
+def read_rows(content):
+    for row in csv.DictReader(io.StringIO(content)):
+        # DictReader pads a short row with None and puts extra cells under None.
+        if None in row or None in row.values():
+            raise ValueError("coverage row does not match its header")
+        yield row
+
+
 def counts(rows, key):
     result = {}
-    for row in csv.DictReader(io.StringIO(rows)):
+    for row in read_rows(rows):
         name = row[key]
         if not SERVICE.fullmatch(name) or name in result:
             raise ValueError(f"invalid or duplicate {key}")
@@ -39,7 +47,7 @@ def counts(rows, key):
 
 def kinds(rows, column="ours_kinds"):
     result = {}
-    for row in csv.DictReader(io.StringIO(rows)):
+    for row in read_rows(rows):
         service = row["service"]
         names = set(filter(None, row[column].split(";")))
         if not SERVICE.fullmatch(service) or any(not KIND.fullmatch(name) for name in names):

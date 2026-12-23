@@ -5,12 +5,14 @@ import csv
 import io
 import json
 from pathlib import Path
+import subprocess
 import unittest
 from unittest.mock import patch
 from xml.etree import ElementTree
 import zipfile
 
-from comment import FILES, artifact_data, matches_pr, publish, publish_pending
+import history
+from comment import FILES, artifact_data, event_metadata, matches_pr, publish, publish_pending
 from coverage_data import COLUMNS, counts, kinds, report
 from history import chart, history_row, pending_commits, read_history, write_history
 
@@ -57,6 +59,14 @@ class CoverageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             kinds(RESOURCES + "rds,A,<script>\n")
 
+    def test_truncated_rows_are_rejected_but_empty_kinds_are_not(self):
+        self.assertEqual(kinds(RESOURCES + "rds,A,\n"), {"rds": set()})
+        for rows in ("rds,A\n", "rds\n", "rds,A,Kind,extra\n"):
+            with self.assertRaises(ValueError):
+                kinds(RESOURCES + rows)
+        with self.assertRaises(ValueError):
+            counts(SERVICES + "rds,10,2\n", "service")
+
     def test_seed_chart_is_regenerable(self):
         root = Path(__file__).resolve().parents[3]
         rows = read_history((root / "docs/coverage/history.csv").read_text())
@@ -72,6 +82,26 @@ class CoverageTests(unittest.TestCase):
             pending_commits([HEAD], BASE)
         with self.assertRaises(ValueError):
             read_history(write_history([row, row]))
+
+    def test_history_columns_do_not_follow_the_generator(self):
+        with patch("history.COLUMNS", ("new_metric", *COLUMNS)), patch("history.ZERO", (0,) * 7), \
+                patch("history.total", return_value=(9, 10, 2, 2, 100, 10, 20)):
+            row = history_row("2026-12-22T07:30:00Z", BASE, 21, {"application": (9, 10, 2, 2, 100, 10, 20)})
+        self.assertEqual(read_history(write_history([row]))[0][3:9], ["10", "2", "2", "100", "10", "20"])
+
+    def test_each_measured_revision_is_published_before_the_next(self):
+        third = "c" * 40
+        seed = write_history([history_row("2026-12-22T07:30:00Z", BASE, 21, {"other": (1, 0, 0, 1, 0, 0)})])
+        replies = {"ls-remote": "", "show": seed, "rev-list": "\n".join((third, HEAD, BASE))}
+        measured = {"other": (1, 0, 1, 1, 0, 1)}
+        with patch("history.git", side_effect=lambda *args, **kwargs: replies[args[0]]), \
+                patch("history.pr_at", return_value=("", "2026-12-22T08:30:00+00:00")), \
+                patch("history.measure", side_effect=[measured, TimeoutError]), \
+                patch("history.commit_snapshot", return_value="d" * 40) as snapshot:
+            with self.assertRaises(TimeoutError):
+                history.publish("owner/repo")
+        snapshot.assert_called_once()
+        self.assertEqual([row[1] for row in snapshot.call_args.args[0]][-1], HEAD)
 
 
 class PublisherTests(unittest.TestCase):
@@ -151,3 +181,52 @@ class PublisherTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "42"):
             publish_pending("owner/repo", 10)
         self.assertEqual(publish_run.call_count, 2)
+
+    @patch("comment.existing_comment", return_value=(None, (0, 0)))
+    @patch("comment.measurement")
+    @patch("comment.api")
+    def test_bad_artifacts_do_not_block_other_runs(self, api, measurement, existing):
+        good = {
+            "event.json": json.dumps(METADATA), "base-services.csv": BEFORE, "head-services.csv": AFTER,
+            "base-resources.csv": RESOURCES + "rds,A,OldKind\n", "head-resources.csv": RESOURCES + "rds,A,NewKind\n",
+        }
+        older = {**RUN, "id": 41}
+        for bad in (
+            {**good, "head-resources.csv": RESOURCES + "rds,A\n"},
+            {**good, "event.json": "[" * 200_000},
+            {**good, "event.json": "[]"},
+        ):
+            measurement.side_effect = [bad, good]
+            api.reset_mock()
+            api.side_effect = [json.dumps(reply).encode() for reply in (
+                [[PR]], [{"workflow_runs": [RUN, older]}], PR, PR, {"id": 100})]
+            if bad["event.json"] != good["event.json"]:
+                api.side_effect = [json.dumps(reply).encode() for reply in (
+                    [[PR]], [{"workflow_runs": [RUN, older]}], PR, {"id": 100})]
+            with self.assertRaisesRegex(SystemExit, "42$"):
+                publish_pending("owner/repo", 10)
+            self.assertIn("NewKind", api.call_args.kwargs["body"]["body"])
+
+    def test_event_metadata_is_validated(self):
+        self.assertEqual(event_metadata(json.dumps(METADATA)), METADATA)
+        for change in ({"pr": True}, {"base_ref": None}, {"head": "short"}):
+            with self.assertRaises(ValueError):
+                event_metadata(json.dumps({**METADATA, **change}))
+
+    @patch("comment.api")
+    def test_expired_artifact_is_skipped(self, api):
+        expired = {"artifacts": [{"id": 88, "expired": True, "size_in_bytes": 10}]}
+        api.side_effect = [json.dumps(reply).encode() for reply in (
+            [[PR]], [{"workflow_runs": [RUN]}], [[]], expired)]
+        publish_pending("owner/repo", 10)
+        self.assertEqual(api.call_count, 4)
+
+    @patch("comment.publish")
+    @patch("comment.api")
+    def test_failed_lookup_does_not_block_other_heads(self, api, publish_run):
+        second = {**PR, "number": 8, "head": {**PR["head"], "sha": BASE}}
+        api.side_effect = [json.dumps([[PR, second]]).encode(), subprocess.CalledProcessError(1, "gh"),
+                           json.dumps([{"workflow_runs": [RUN]}]).encode()]
+        with self.assertRaisesRegex(SystemExit, "lookup for " + HEAD[:12]):
+            publish_pending("owner/repo", 10)
+        publish_run.assert_called_once_with("owner/repo", 10, RUN, [second], {})

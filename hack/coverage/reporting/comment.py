@@ -10,12 +10,17 @@ import re
 import subprocess
 from urllib.parse import urlencode
 import zipfile
+import zlib
 
 from coverage_data import SHA, counts, kinds, report
 
 MARKER = re.compile(r"^<!-- coverage-delta run=(\d+) attempt=(\d+) -->\n")
 ARTIFACT_LIMIT = 4 * 1024 * 1024
 FILES = {"event.json", "base-services.csv", "head-services.csv", "base-resources.csv", "head-resources.csv"}
+
+
+class ArtifactExpired(Exception):
+    """GitHub no longer retains the measurement."""
 
 
 def api(path, *args, body=None):
@@ -33,7 +38,28 @@ def artifact_data(blob):
         if sum(entry.file_size for entry in entries) > ARTIFACT_LIMIT:
             raise ValueError("coverage artifact is too large")
         # Read these files in memory. Never extract a path from the artifact.
-        return {entry.filename: archive.read(entry).decode() for entry in entries}
+        try:
+            return {entry.filename: archive.read(entry).decode() for entry in entries}
+        except (RuntimeError, EOFError, zlib.error) as error:
+            # Encrypted, unsupported or corrupt entries.
+            raise ValueError("unreadable coverage artifact") from error
+
+
+def event_metadata(content):
+    try:
+        metadata = json.loads(content)
+    except RecursionError as error:
+        raise ValueError("invalid coverage metadata") from error
+    if (
+        not isinstance(metadata, dict)
+        or type(metadata.get("pr")) is not int
+        or not isinstance(metadata.get("base_ref"), str)
+        or not all(
+            isinstance(metadata.get(key), str) and SHA.fullmatch(metadata[key]) for key in ("base", "head")
+        )
+    ):
+        raise ValueError("invalid coverage metadata")
+    return metadata
 
 
 def matches_pr(repo_id, run, pr):
@@ -66,8 +92,10 @@ def measurement(root, run):
     name = f"coverage-data-{run['run_attempt']}"
     run_id = run["id"]
     artifacts = json.loads(api(f"{root}/actions/runs/{run_id}/artifacts?name={name}"))["artifacts"]
-    if len(artifacts) != 1 or artifacts[0]["expired"] or artifacts[0]["size_in_bytes"] > ARTIFACT_LIMIT:
-        raise ValueError("expected one bounded, unexpired coverage artifact")
+    if len(artifacts) != 1 or artifacts[0]["size_in_bytes"] > ARTIFACT_LIMIT:
+        raise ValueError("expected one bounded coverage artifact")
+    if artifacts[0]["expired"]:
+        raise ArtifactExpired
     return artifact_data(api(f"{root}/actions/artifacts/{artifacts[0]['id']}/zip"))
 
 
@@ -86,12 +114,8 @@ def publish(repo, repo_id, run, candidates, comments):
         return
 
     data = measurement(root, run)
-    metadata = json.loads(data["event.json"])
+    metadata = event_metadata(data["event.json"])
     number = metadata["pr"]
-    if type(number) is not int or not all(
-        isinstance(metadata[key], str) and SHA.fullmatch(metadata[key]) for key in ("base", "head")
-    ):
-        raise ValueError("invalid coverage metadata")
     if (
         number not in eligible
         or metadata["head"] != run["head_sha"]
@@ -131,14 +155,20 @@ def publish_pending(repo, repo_id):
     failed = []
     for head, prs in by_head.items():
         query = urlencode({"event": "pull_request", "status": "success", "head_sha": head, "per_page": 100})
-        runs = [
-            run
-            for page in json.loads(api(f"{root}/actions/workflows/coverage-measure.yml/runs?{query}", "--paginate", "--slurp"))
-            for run in page["workflow_runs"]
-        ]
+        try:
+            runs = [
+                run
+                for page in json.loads(api(f"{root}/actions/workflows/coverage-measure.yml/runs?{query}", "--paginate", "--slurp"))
+                for run in page["workflow_runs"]
+            ]
+        except (ValueError, KeyError, TypeError, subprocess.CalledProcessError):
+            failed.append(f"lookup for {head[:12]}")
+            continue
         for run in sorted(runs, key=lambda item: (item["id"], item["run_attempt"]), reverse=True):
             try:
                 publish(repo, repo_id, run, prs, comments)
+            except ArtifactExpired:
+                print(f"Skipping run {run['id']} attempt {run['run_attempt']}: its artifact expired", flush=True)
             except (ValueError, KeyError, TypeError, csv.Error, zipfile.BadZipFile, subprocess.CalledProcessError):
                 failed.append(str(run["id"]))
     if failed:
