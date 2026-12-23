@@ -15,6 +15,9 @@
 #   it never reaches status.
 # - The generator fills only the wrapped request, so the hooks below name the
 #   app, or the template, in the call.
+# - An app's and a template's tags are read with ListTagsForResource. The
+#   read of the thing itself has a field for them, but one left empty there
+#   would clear the tags the object declares.
 # - The SMS, voice and email channels and templates work only for accounts
 #   that used them before 2025-05-20. They stay open gaps.
 operations:
@@ -221,6 +224,11 @@ resources:
             ApplicationId: Id
     update_operation:
       custom_method_name: customUpdate
+    hooks:
+      sdk_create_post_set_output:
+        code: ko.Spec.Tags = desired.ko.Spec.Tags
+      sdk_read_one_post_set_output:
+        template_path: hooks/sdk_read_one_post_set_output.go.tpl
     fields:
       Id:
         is_primary_key: true
@@ -512,6 +520,8 @@ resources:
         code: input.TemplateName = desired.ko.Spec.TemplateName
       sdk_update_post_build_request:
         code: input.TemplateName = desired.ko.Spec.TemplateName
+      sdk_read_one_post_set_output:
+        template_path: hooks/sdk_read_one_post_set_output.go.tpl
       sdk_update_pre_build_request:
         template_path: hooks/push_template/sdk_update_pre_build_request.go.tpl
     fields:

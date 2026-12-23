@@ -36,6 +36,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/pinpoint/apis/v1alpha1"
+	"github.com/highfivelabs/ack-extensions/services/pinpoint/pkg/tagsync"
 )
 
 // Hack to avoid import errors during build...
@@ -119,6 +120,10 @@ func (rm *resourceManager) sdkFind(
 	}
 
 	rm.setStatusDefaults(ko)
+	if ko.Spec.Tags, err = tagsync.Read(ctx, rm.sdkapi, rm.metrics, ko.Status.ACKResourceMetadata); err != nil {
+		return nil, err
+	}
+
 	return &resource{ko}, nil
 }
 
@@ -216,6 +221,7 @@ func (rm *resourceManager) sdkCreate(
 			}
 		}
 	}()
+	ko.Spec.Tags = desired.ko.Spec.Tags
 	return &resource{ko}, nil
 }
 
