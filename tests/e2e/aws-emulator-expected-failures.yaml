@@ -105,3 +105,6 @@ motoOnly:
   - test: TestSingletonsObserveLifted
     reason: the same cases as TestSingletonsReadOnANewObject, also on a moto of its own
     issue: HFL-1325
+  - test: TestPinpoint
+    reason: its fake of the channels and templates stands in front of a moto of its own (harness.Moto), which serves the rest of Pinpoint
+    issue: HFL-1325
