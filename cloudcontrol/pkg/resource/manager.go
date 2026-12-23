@@ -295,7 +295,17 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 					return latest, ackerr.NotFound
 				}
 				if ev.Operation == cctypes.OperationCreate {
-					latest.setIdentifier("")
+					if m.t.EndsItself {
+						// One with an identifier was started, and ended (a
+						// bootstrap action failed): made again on each retry,
+						// it would start and bill again. The next read reports
+						// it as ended, or finds it.
+						if id := aws.ToString(ev.Identifier); id != "" {
+							latest.setIdentifier(id)
+						}
+					} else {
+						latest.setIdentifier("")
+					}
 				}
 				return m.onError(latest, handlerError(ev))
 			default:
@@ -324,8 +334,9 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 			if !r.IsBeingDeleted() && (ackrt.IsAdopted(r) || (tryingAdoption && policy == ackrt.AdoptionPolicy_Adopt)) {
 				return latest, m.adoptedResourceMissing(latest, id)
 			}
-			// Only one this object made: a name in the spec is not that.
-			if m.t.EndsItself && !r.IsBeingDeleted() && latest.identifier() != "" {
+			// Only one this object made: a name in the spec is not that, nor
+			// is one adopt-or-create looked for and did not find.
+			if m.t.EndsItself && !r.IsBeingDeleted() && !tryingAdoption && latest.identifier() != "" {
 				return latest, m.resourceEnded(latest, id)
 			}
 			return latest, ackerr.NotFound

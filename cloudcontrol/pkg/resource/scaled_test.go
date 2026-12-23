@@ -66,6 +66,7 @@ func TestScaledSizesAreTheAutoscalers(t *testing.T) {
 		"the core group's own policy, core alone": {cluster(false, true, 1, 2, 2, false), cluster(false, true, 1, 7, 2, false), false},
 		"the core group's own policy, task too":   {cluster(false, true, 1, 2, 2, false), cluster(false, true, 1, 7, 5, false), true},
 		"no scaling":                              {cluster(false, false, 1, 2, 2, false), cluster(false, false, 1, 7, 2, false), true},
+		"a policy only AWS has":                   {cluster(false, false, 1, 2, 2, false), cluster(true, false, 1, 7, 5, false), false},
 	} {
 		if got := len(d.Delta(c.desired, c.latest).Differences) > 0; got != c.differs {
 			t.Errorf("%s: differs = %v, want %v", name, got, c.differs)
@@ -85,5 +86,37 @@ func TestScaledSizesAreTheAutoscalers(t *testing.T) {
 	task := sent["TaskInstanceGroups"].([]any)[0].(map[string]any)["InstanceCount"]
 	if core != 7.0 || task != 5.0 || sent["TerminationProtected"] != true {
 		t.Errorf("sent core %v, task %v, protected %v; want 7, 5, true", core, task, sent["TerminationProtected"])
+	}
+}
+
+// A task group is found by its name, wherever AWS lists it and whatever else
+// it lists.
+func TestScaledTaskGroupsByName(t *testing.T) {
+	group := func(name any, n int) map[string]any {
+		g := map[string]any{"InstanceType": "m5.xlarge", "InstanceCount": n}
+		if name != nil {
+			g["Name"] = name
+		}
+		return g
+	}
+	model := func(groups ...any) map[string]any {
+		return map[string]any{"ManagedScalingPolicy": map[string]any{}, "Instances": map[string]any{"TaskInstanceGroups": groups}}
+	}
+	for name, c := range map[string]struct {
+		want, have []any
+		sizes      []int
+	}{
+		"another order": {[]any{group("a", 2), group("b", 2)}, []any{group("b", 5), group("a", 7)}, []int{7, 5}},
+		"one more":      {[]any{group("b", 2)}, []any{group("a", 7), group("b", 5)}, []int{5}},
+		"a new one":     {[]any{group("a", 2), group("c", 3)}, []any{group("a", 7)}, []int{7, 3}},
+		"named by AWS":  {[]any{group(nil, 2)}, []any{group("Task - 1", 5)}, []int{5}},
+	} {
+		desired := model(c.want...)
+		keepScaledSizes("AWS::EMR::Cluster", desired, model(c.have...))
+		for i, n := range c.sizes {
+			if got := c.want[i].(map[string]any)["InstanceCount"]; got != n {
+				t.Errorf("%s: group %d has %v, want %d", name, i, got, n)
+			}
+		}
 	}
 }

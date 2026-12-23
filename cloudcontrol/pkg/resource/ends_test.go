@@ -11,6 +11,7 @@ import (
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
+	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/cloudcontrol"
 	cctypes "github.com/aws/aws-sdk-go-v2/service/cloudcontrol/types"
 	"github.com/go-logr/logr"
@@ -44,14 +45,16 @@ func TestEndsItself(t *testing.T) {
 	}
 	for name, c := range map[string]struct {
 		ends, deleting bool
+		adoption       string
 		id             string
 		reads          int
 		again          bool
 	}{
-		"it ended":                 {ends: true, id: "j-1", reads: 1},
-		"another type":             {id: "j-1", reads: 1, again: true},
-		"never made":               {ends: true, again: true},
-		"the object being deleted": {ends: true, deleting: true, id: "j-1", reads: 1, again: true},
+		"it ended":                   {ends: true, id: "j-1", reads: 1},
+		"adopt-or-create, not found": {ends: true, id: "j-1", adoption: "adopt-or-create", reads: 1, again: true},
+		"another type":               {id: "j-1", reads: 1, again: true},
+		"never made":                 {ends: true, again: true},
+		"the object being deleted":   {ends: true, deleting: true, id: "j-1", reads: 1, again: true},
 	} {
 		t.Run(name, func(t *testing.T) {
 			ty := &registry.Type{
@@ -64,6 +67,9 @@ func TestEndsItself(t *testing.T) {
 			if c.id != "" {
 				r.setIdentifier(c.id)
 				r.status()["masterPublicDNS"] = "gone.example"
+			}
+			if c.adoption != "" {
+				r.u.SetAnnotations(map[string]string{ackv1alpha1.AnnotationAdoptionPolicy: c.adoption})
 			}
 			if c.deleting {
 				now := metav1.Now()
@@ -92,6 +98,61 @@ func TestEndsItself(t *testing.T) {
 			}
 			if !found {
 				t.Errorf("no ResourceEnded condition: %v", out.Conditions())
+			}
+		})
+	}
+}
+
+// failedCreateAPI is a create that failed after the resource was started,
+// or, with no identifier, before.
+type failedCreateAPI struct {
+	goneAPI
+	id string
+}
+
+func (f *failedCreateAPI) GetResourceRequestStatus(context.Context, *cloudcontrol.GetResourceRequestStatusInput, ...func(*cloudcontrol.Options)) (*cloudcontrol.GetResourceRequestStatusOutput, error) {
+	ev := &cctypes.ProgressEvent{
+		RequestToken: aws.String("t"), Operation: cctypes.OperationCreate, OperationStatus: cctypes.OperationStatusFailed,
+		ErrorCode: cctypes.HandlerErrorCodeNotStabilized, StatusMessage: aws.String("bootstrap action 1 failed"),
+	}
+	if f.id != "" {
+		ev.Identifier = aws.String(f.id)
+	}
+	return &cloudcontrol.GetResourceRequestStatusOutput{ProgressEvent: ev}, nil
+}
+
+// A cluster that started and ended before its create finished must not be
+// started again on each retry. Nothing was started without an identifier:
+// that create is tried again, as is every other type's.
+func TestFailedCreateOfOneThatEnded(t *testing.T) {
+	base := registry.ByTypeName("AWS::EMR::Cluster")
+	for name, c := range map[string]struct {
+		ends  bool
+		id    string
+		again bool
+	}{
+		"it had started":     {ends: true, id: "j-1"},
+		"it had not started": {ends: true, again: true},
+		"another type":       {id: "j-1", again: true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			ty := &registry.Type{
+				Group: base.Group, Version: base.Version, Kind: base.Kind, Plural: base.Plural,
+				TypeName: base.TypeName, SchemaFile: base.SchemaFile, EndsItself: c.ends,
+			}
+			m := &manager{t: ty, s: ty.Schema(), log: logr.Discard(), api: &failedCreateAPI{id: c.id}}
+			r := &resource{t: ty, u: &unstructured.Unstructured{Object: map[string]any{}}}
+			r.setRequest(request{Token: "t", Operation: "CREATE", Status: "IN_PROGRESS"})
+			out, err := m.ReadOne(context.Background(), r)
+			if err == nil || !strings.Contains(err.Error(), "bootstrap action 1 failed") {
+				t.Fatalf("the failed create: error %v", err)
+			}
+			_, err = m.ReadOne(context.Background(), out)
+			if again := errors.Is(err, ackerr.NotFound); again != c.again {
+				t.Fatalf("the next read: error %v, want not found (made again): %v", err, c.again)
+			}
+			if !c.again && !strings.Contains(err.Error(), "bootstrap action 1 failed") {
+				t.Errorf("the reason is lost: %v", err)
 			}
 		})
 	}

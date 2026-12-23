@@ -70,6 +70,12 @@ func Patch(s *cfn.Schema, desired, observed map[string]any, writeOnlyChanged boo
 			continue
 		}
 		ov, present := observed[k]
+		if sets.CreateOnly.Has(ptr) {
+			// A write-only value inside it is never returned and cannot be
+			// sent: no difference, and a Secret's, resolved in desired, must
+			// not be in the error below.
+			dv, ov = withoutNestedWriteOnly(s, k, dv), withoutNestedWriteOnly(s, k, ov)
+		}
 		if present && s.Satisfies(prop, dv, ov) {
 			continue
 		}

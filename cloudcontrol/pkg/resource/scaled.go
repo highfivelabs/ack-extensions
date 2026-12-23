@@ -3,8 +3,6 @@
 
 package resource
 
-import "reflect"
-
 // scaledSizes, by type, puts AWS's size in the desired model wherever the
 // object leaves the size to an autoscaler. The schema requires the size, so
 // the object cannot leave it out; it is the size to start with. Compared as
@@ -29,11 +27,12 @@ func emrScaledSizes(desired, observed map[string]any) {
 	if want == nil || have == nil {
 		return
 	}
-	managed := desired["ManagedScalingPolicy"] != nil
+	// A policy the object leaves out stays in AWS, and goes on sizing.
+	managed := desired["ManagedScalingPolicy"] != nil || observed["ManagedScalingPolicy"] != nil
 	size := func(want, have any) {
 		w, _ := want.(map[string]any)
 		h, _ := have.(map[string]any)
-		if w == nil || h == nil || !managed && w["AutoScalingPolicy"] == nil {
+		if w == nil || h == nil || !managed && w["AutoScalingPolicy"] == nil && h["AutoScalingPolicy"] == nil {
 			return
 		}
 		for _, k := range []string{"InstanceCount", "TargetOnDemandCapacity", "TargetSpotCapacity"} {
@@ -47,15 +46,28 @@ func emrScaledSizes(desired, observed map[string]any) {
 	for _, k := range []string{"TaskInstanceGroups", "TaskInstanceFleets"} {
 		w, _ := want[k].([]any)
 		h, _ := have[k].([]any)
-		if len(w) != len(h) {
-			continue
-		}
 		for i := range w {
-			wi, _ := w[i].(map[string]any)
-			hi, _ := h[i].(map[string]any)
-			if reflect.DeepEqual(wi["Name"], hi["Name"]) {
-				size(wi, hi)
-			}
+			size(w[i], sameGroup(w[i], i, h))
 		}
 	}
+}
+
+// sameGroup is the group in have that want is: the one of its name, or, for
+// one without a name, the one in its place when that is of the same type.
+func sameGroup(want any, i int, have []any) any {
+	w, _ := want.(map[string]any)
+	if w["Name"] != nil {
+		for _, x := range have {
+			if h, _ := x.(map[string]any); h["Name"] == w["Name"] {
+				return x
+			}
+		}
+		return nil
+	}
+	if i < len(have) {
+		if h, _ := have[i].(map[string]any); h["InstanceType"] == w["InstanceType"] {
+			return have[i]
+		}
+	}
+	return nil
 }

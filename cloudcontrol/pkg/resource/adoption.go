@@ -84,8 +84,12 @@ func (m *manager) adoptedResourceMissing(r *resource, id string) error {
 // for a type that can end by itself (registry.Type.EndsItself). Making it
 // again would start, and bill, a new one each time it ends.
 func (m *manager) resourceEnded(r *resource, id string) error {
+	why := ""
+	if q := r.request(); q.Operation == "CREATE" && q.ErrorCode != "" {
+		why = fmt.Sprintf(" (its create failed: %s: %s)", q.ErrorCode, q.Message)
+	}
 	return m.missing(r, "ResourceEnded", fmt.Errorf(
-		"%s %q ended or was deleted, and is not made again: to start a new one, delete this object and create it again", m.t.TypeName, id))
+		"%s %q ended or was deleted%s, and is not made again: to start a new one, delete this object and create it again", m.t.TypeName, id, why))
 }
 
 // missing records a resource that is gone and must not be made again.

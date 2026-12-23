@@ -3423,8 +3423,8 @@ a property AWS returns); change another setting with it.
 
 ### 6.51f `AWS::EMR::Cluster` and `AWS::Backup::BackupAccessPoint` (HFL-1582)
 
-Added by hand to `cloudcontrol/types.yaml` (2026-12-23), after three changes
-to the reconciler each needed first (docs/cloudcontrol.md, section 3):
+Added by hand to `cloudcontrol/types.yaml` (2026-12-23), after the changes
+to the reconciler they needed first (docs/cloudcontrol.md, section 3):
 
 - **A cluster that ended is not started again** (`endsItself`). A cluster
   stops after its last step, or when idle. Making again what is gone, as for
@@ -3433,6 +3433,9 @@ to the reconciler each needed first (docs/cloudcontrol.md, section 3):
   (`additionalInfo`, `accessPointPolicy`). It would have been ignored with
   the object still synced: an account taken off an access policy would have
   kept its access.
+- **A secret inside a create-only object is not compared or named.** The
+  first review found that any edit to a cluster with Kerberos attributes was
+  refused, with the passwords in the condition's message.
 - **A size an autoscaler sets is not drift.** Each resync would have resized
   a running cluster.
 
@@ -3446,6 +3449,9 @@ Known limits:
 - AWS refuses to delete a cluster with `instances.terminationProtected`; the
   object waits until it is turned off.
 - An `instanceCount` edited while an autoscaler sizes the group is not sent.
+- Declare task groups in one place: the cluster's `taskInstanceGroups`, or
+  `InstanceGroupConfig` objects with that field left out. With both, the
+  cluster sees the other's group as drift.
 
 **IAM:** the cluster's create passes roles (`iam:PassRole`) and may make
 EMR's service-linked role; the generated policy lists both as sensitive.

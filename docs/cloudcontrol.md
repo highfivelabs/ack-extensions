@@ -221,7 +221,9 @@ reconciler does the rest. Nothing in it names a type.
   false). An EMR cluster stops after its last step, or when idle, and
   making it again would start, and bill, a new one each time. The object
   then has `ACK.ResourceSynced=False` with reason `ResourceEnded`, keeps the
-  identifier, and starts nothing, whoever ended the resource. Delete the
+  identifier, and starts nothing, whoever ended the resource. The same holds
+  for one that ended while its create was running (a bootstrap action
+  failed): the message gives the create's error. Delete the
   object and create it again for a new one (`TestEndsItself`,
   `TestEndedClusterIsNotStartedAgain`).
 - **Edits AWS would not show.** A free-form property that is create-only and
@@ -234,10 +236,15 @@ reconciler does the rest. Nothing in it names a type.
   as its own: AWS cannot say what it was made with
   (`TestEditOfAHiddenFixedValueIsRefused`,
   `TestAccessPointPolicyEditIsRefused`).
+- **A secret inside a create-only object** (an EMR cluster's Kerberos
+  passwords). AWS never returns it and no update may send it, so it is left
+  out of the comparison, and out of the error for a real difference beside
+  it: a condition is read by people who may not read the Secret
+  (`TestSecretInsideACreateOnlyObject`).
 - **Sizes an autoscaler sets.** An EMR instance group must give its size, so
   the object cannot leave it to the server. Under a managed scaling policy,
   or the group's own automatic scaling policy, the size is the one to start
-  with: AWS's later size is not drift, and an update of something else keeps
+  with, also when only AWS has the policy: AWS's later size is not drift, and an update of something else keeps
   it (`scaledSizes`, `TestScaledSizesAreTheAutoscalers`).
 - **Client tokens.** Every request carries a token derived from the object,
   the operation and the input: a request retried because its status could
