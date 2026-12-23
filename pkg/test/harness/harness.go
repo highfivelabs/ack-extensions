@@ -113,7 +113,7 @@ func moduleDir(t testing.TB, root, module string) string {
 }
 
 // Start brings up moto, envtest and the controller of one service
-// ("applicationautoscaling", "autoscaling", "cloudtrail", "ec2", "ecr", "elbv2", "eventbridge", "iam", "kms", "lambda", "organizations", "rds", "redshift", "s3", "s3control", "scheduler", "wafv2"), and registers their teardown with t.Cleanup.
+// ("applicationautoscaling", "autoscaling", "cloudtrail", "ec2", "ecr", "elbv2", "eventbridge", "iam", "kms", "lakeformation", "lambda", "organizations", "rds", "redshift", "s3", "s3control", "scheduler", "wafv2"), and registers their teardown with t.Cleanup.
 func Start(t *testing.T, service string, scheme *runtime.Scheme) *Env {
 	t.Helper()
 	env, _ := StartControllers(t, service, scheme, Controller{})

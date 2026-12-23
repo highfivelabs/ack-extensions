@@ -43,6 +43,7 @@ resources:
   - bases/iam.aws.hfl.dev_sshpublickeys.yaml
   - bases/iam.aws.hfl.dev_virtualmfadevices.yaml
   - bases/kms.aws.hfl.dev_replicakeys.yaml
+  - bases/lakeformation.aws.hfl.dev_datalakesettings.yaml
   - bases/lambda.aws.hfl.dev_permissions.yaml
   - bases/organizations.aws.hfl.dev_accountplacements.yaml
   - bases/organizations.aws.hfl.dev_delegatedadministrators.yaml

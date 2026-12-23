@@ -203,7 +203,7 @@ var Curated = map[string][]string{
 
 // sensitive are actions that reach beyond the resource, listed in the
 // report as cloudcontrol/pkg/iamgen lists its own.
-var sensitive = []string{"iam:PassRole", "iam:CreateServiceLinkedRole", "iam:CreateAccessKey", "iam:CreateLoginProfile", "iam:UpdateLoginProfile", "iam:Put", "iam:Attach", "kms:CreateGrant", "kms:PutKeyPolicy", "kms:Decrypt", "secretsmanager:", "sts:AssumeRole", "organizations:"}
+var sensitive = []string{"iam:PassRole", "iam:CreateServiceLinkedRole", "iam:CreateAccessKey", "iam:CreateLoginProfile", "iam:UpdateLoginProfile", "iam:Put", "iam:Attach", "kms:CreateGrant", "kms:PutKeyPolicy", "kms:Decrypt", "lakeformation:PutDataLakeSettings", "secretsmanager:", "sts:AssumeRole", "organizations:"}
 
 // Kind is one kind's permissions.
 type Kind struct {

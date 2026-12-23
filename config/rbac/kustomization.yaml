@@ -15,6 +15,7 @@ resources:
   - eventbridge-manager-role.yaml
   - iam-manager-role.yaml
   - kms-manager-role.yaml
+  - lakeformation-manager-role.yaml
   - lambda-manager-role.yaml
   - organizations-manager-role.yaml
   - rds-manager-role.yaml
