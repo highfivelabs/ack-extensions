@@ -240,16 +240,40 @@ func TestDataLakeSettings(t *testing.T) {
 		watch := object("watch", map[string]string{
 			ackv1alpha1.AnnotationDeletionPolicy: string(ackv1alpha1.DeletionPolicyRetain),
 			"krm.hfl.dev/reconcile-policy":       "observe",
-		}, "never")
+		}, "never", "console-admin")
 		if err := env.Client.Create(ctx, watch); err != nil {
 			t.Fatal(err)
 		}
 		harness.Eventually(t, 60*time.Second, "the administrators reported", func() error {
-			if got := get(t, watch); len(got.Status.UnmanagedDataLakeAdmins) != 3 {
+			if got := get(t, watch); len(got.Status.UnmanagedDataLakeAdmins) != 2 {
 				return fmt.Errorf("unmanaged administrators %v", aws.ToStringSlice(got.Status.UnmanagedDataLakeAdmins))
 			}
 			return nil
 		})
+		adminsAre(t, "console-admin,platform,second-console-admin")
+
+		// It listed another's administrator. Taken off the list while it
+		// only observes, and then managed, it leaves them there.
+		update(t, watch, func(o *lfv1.DataLakeSettings) { o.Spec.DataLakeAdmins = nil })
+		harness.Eventually(t, 60*time.Second, "all three reported", func() error {
+			if got := get(t, watch); len(got.Status.UnmanagedDataLakeAdmins) != 3 || got.Status.OwnedDataLakeAdmins != nil {
+				return fmt.Errorf("unmanaged %v, owned %v", aws.ToStringSlice(got.Status.UnmanagedDataLakeAdmins), aws.ToStringSlice(got.Status.OwnedDataLakeAdmins))
+			}
+			return nil
+		})
+		// ACK's runtime sees an annotation change with the next spec edit;
+		// this one asks for what the account has.
+		update(t, watch, func(o *lfv1.DataLakeSettings) {
+			delete(o.Annotations, "krm.hfl.dev/reconcile-policy")
+			o.Spec.UseOnlyIAMForNewTables = aws.Bool(true)
+		})
+		harness.Eventually(t, 60*time.Second, "the object managed", func() error {
+			if got := get(t, watch); len(got.Finalizers) == 0 {
+				return fmt.Errorf("no finalizer yet")
+			}
+			return nil
+		})
+		waitSynced(t, watch)
 		adminsAre(t, "console-admin,platform,second-console-admin")
 	})
 }

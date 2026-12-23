@@ -1,2 +1,2 @@
-	setRead(ko, resp.DataLakeSettings)
+	setRead(ko, resp.DataLakeSettings, rm.takesOn(r))
 	rm.setARN(ko)
