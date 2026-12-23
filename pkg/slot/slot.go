@@ -150,6 +150,8 @@ var TaggedKinds = map[string]bool{
 	"ReplicationGroup.elasticache.aws.hfl.dev":   true,
 	"Policy.organizations.aws.hfl.dev":           true,
 	"OptionGroup.rds.aws.hfl.dev":                true,
+	"App.pinpoint.aws.hfl.dev":                   true,
+	"PushTemplate.pinpoint.aws.hfl.dev":          true,
 	"ScheduleGroup.scheduler.aws.hfl.dev":        true,
 	"OpenIDConnectProvider.iam.aws.hfl.dev":      true,
 	"Object.s3.aws.hfl.dev":                      true,
