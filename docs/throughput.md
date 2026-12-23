@@ -68,8 +68,10 @@ pull request, and a serial human merge.
    moto has of the service (`moto-services.txt`), and prints the
    write-only strings that are candidates for `secrets:`.
 4. **Exclusions as data** (`cloudcontrol/excluded.yaml`): the types never to
-   add, each with its reason (a field of an ACK kind, an upstream pull
-   request, not foundation). The batch tool skips them.
+   add, each with its reason: `noKind` for one that cannot be a kind of its
+   own (its service is shut down, or another kind declares it), `types` for
+   one that is only not built yet. The batch tool skips both, and the
+   coverage report shows the reason beside each gap.
 5. **No hand list per type**: `tests/operator/run.sh` reads the Cloud
    Control CRDs from the generated `cloudcontrol/config/crds/kustomization.yaml`.
 6. **The live role compacted** (`iamgen.Compact`): the same allowed actions

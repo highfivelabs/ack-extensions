@@ -75,12 +75,24 @@ func run(root, services, types, note string, dry bool) error {
 	var excluded map[string]string
 	if b, err := os.ReadFile(filepath.Join(root, "cloudcontrol", "excluded.yaml")); err == nil {
 		var ex struct {
+			NoKind []struct {
+				Why   string   `json:"why"`
+				Types []string `json:"types"`
+			} `json:"noKind"`
 			Types map[string]string `json:"types"`
 		}
 		if err := yaml.Unmarshal(b, &ex); err != nil {
 			return fmt.Errorf("excluded.yaml: %w", err)
 		}
-		excluded = ex.Types
+		excluded = map[string]string{}
+		for typ, why := range ex.Types {
+			excluded[typ] = why
+		}
+		for _, g := range ex.NoKind {
+			for _, typ := range g.Types {
+				excluded[typ] = g.Why
+			}
+		}
 	}
 	moto := map[string]bool{}
 	mf, err := os.Open(filepath.Join(root, "hack", "cloudcontrol-batch", "moto-services.txt"))

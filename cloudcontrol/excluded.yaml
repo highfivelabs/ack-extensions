@@ -1,39 +1,168 @@
 # Copyright 2026 High Five Labs
 # SPDX-License-Identifier: Apache-2.0
 #
-# Gap types hack/cloudcontrol-batch never adds to cloudcontrol/types.yaml,
-# each with the reason (docs/throughput.md). A type here is a decision
-# made, or one waiting on the builder or upstream; remove its line when
-# that changes. Read by hack/cloudcontrol-batch only.
+# The CloudFormation types nothing here or in ACK serves, each with the
+# reason. hack/cloudcontrol-batch never adds one, and hack/coverage shows
+# the reason beside the gap in docs/coverage/resources.csv. A type listed
+# here still counts as uncovered in every total: a reason explains a gap,
+# it never closes one.
+#
+# noKind: types that cannot be a kind of their own, for good. Only these
+# reasons count: the service is gone, no AWS API creates the thing by
+# itself, or a kind that is served already declares it (a second kind would
+# have two controllers writing one thing, docs/plan.md section 9,
+# question 1). A type that could be a kind goes under "types", or stays out.
+noKind:
+  - why: "AWS has shut the service down: nothing can be created in it (AWS General Reference, services in full shutdown, read 2026-12-23)"
+    types:
+      - AWS::AppMesh::GatewayRoute
+      - AWS::AppMesh::Mesh
+      - AWS::AppMesh::Route
+      - AWS::AppMesh::VirtualGateway
+      - AWS::AppMesh::VirtualNode
+      - AWS::AppMesh::VirtualRouter
+      - AWS::AppMesh::VirtualService
+      - AWS::CodeStar::GitHubRepository
+      - AWS::Greengrass::ConnectorDefinition
+      - AWS::Greengrass::ConnectorDefinitionVersion
+      - AWS::Greengrass::CoreDefinition
+      - AWS::Greengrass::CoreDefinitionVersion
+      - AWS::Greengrass::DeviceDefinition
+      - AWS::Greengrass::DeviceDefinitionVersion
+      - AWS::Greengrass::FunctionDefinition
+      - AWS::Greengrass::FunctionDefinitionVersion
+      - AWS::Greengrass::Group
+      - AWS::Greengrass::GroupVersion
+      - AWS::Greengrass::LoggerDefinition
+      - AWS::Greengrass::LoggerDefinitionVersion
+      - AWS::Greengrass::ResourceDefinition
+      - AWS::Greengrass::ResourceDefinitionVersion
+      - AWS::Greengrass::SubscriptionDefinition
+      - AWS::Greengrass::SubscriptionDefinitionVersion
+      - AWS::Inspector::AssessmentTarget
+      - AWS::Inspector::AssessmentTemplate
+      - AWS::Inspector::ResourceGroup
+      - AWS::IoTThingsGraph::FlowTemplate
+      - AWS::KinesisAnalytics::Application
+      - AWS::KinesisAnalytics::ApplicationOutput
+      - AWS::KinesisAnalytics::ApplicationReferenceDataSource
+      - AWS::MediaStore::Container
+      - AWS::QLDB::Ledger
+      - AWS::WAF::ByteMatchSet
+      - AWS::WAF::IPSet
+      - AWS::WAF::Rule
+      - AWS::WAF::SizeConstraintSet
+      - AWS::WAF::SqlInjectionMatchSet
+      - AWS::WAF::WebACL
+      - AWS::WAF::XssMatchSet
+      - AWS::WAFRegional::ByteMatchSet
+      - AWS::WAFRegional::GeoMatchSet
+      - AWS::WAFRegional::IPSet
+      - AWS::WAFRegional::RateBasedRule
+      - AWS::WAFRegional::RegexPatternSet
+      - AWS::WAFRegional::Rule
+      - AWS::WAFRegional::SizeConstraintSet
+      - AWS::WAFRegional::SqlInjectionMatchSet
+      - AWS::WAFRegional::WebACL
+      - AWS::WAFRegional::WebACLAssociation
+      - AWS::WAFRegional::XssMatchSet
+  - why: "a part of Kinesis Data Analytics for SQL, which AWS has shut down (Managed Service for Apache Flink applications do not have it)"
+    types:
+      - AWS::KinesisAnalyticsV2::ApplicationOutput
+      - AWS::KinesisAnalyticsV2::ApplicationReferenceDataSource
+  - why: "a part of Amazon Pinpoint that ended on 2026-10-30 (segments, campaigns and journeys), the channels and templates still work and stay open gaps"
+    types:
+      - AWS::Pinpoint::Campaign
+      - AWS::Pinpoint::Segment
+  - why: "an RTMP distribution, which CloudFront ended on 2020-12-31"
+    types:
+      - AWS::CloudFront::StreamingDistribution
+  - why: "rules for EC2-Classic, which AWS retired on 2022-08-15, in a VPC the EC2 SecurityGroup does this"
+    types:
+      - AWS::ElastiCache::SecurityGroup
+      - AWS::ElastiCache::SecurityGroupIngress
+      - AWS::RDS::DBSecurityGroup
+      - AWS::RDS::DBSecurityGroupIngress
+      - AWS::Redshift::ClusterSecurityGroup
+      - AWS::Redshift::ClusterSecurityGroupIngress
+  - why: "a construct of a CloudFormation template, with no AWS API that creates it on its own"
+    types:
+      - AWS::CloudFormation::CustomResource
+      - AWS::CloudFormation::Macro
+      - AWS::CloudFormation::WaitCondition
+      - AWS::CloudFormation::WaitConditionHandle
+  - why: "an organization has one Identity Center instance, made by enabling it, its ARN is a field of the other kinds"
+    types:
+      - AWS::SSO::Instance
+  # Declared through another kind.
+  - why: "declared through another kind: ACK's Broker has configuration"
+    types: [AWS::AmazonMQ::ConfigurationAssociation]
+  - why: "declared through another kind: ACK's NetworkACL has entries"
+    types: [AWS::EC2::NetworkAclEntry]
+  - why: "declared through another kind: ACK's RouteTable has routes"
+    types: [AWS::EC2::Route]
+  - why: "declared through another kind: ACK's Subnet has its CIDR blocks"
+    types: [AWS::EC2::SubnetCidrBlock]
+  - why: "declared through another kind: ACK's NetworkACL has associations"
+    types: [AWS::EC2::SubnetNetworkAclAssociation]
+  - why: "declared through another kind: ACK's Subnet has routeTables"
+    types: [AWS::EC2::SubnetRouteTableAssociation]
+  - why: "declared through another kind: the older name of ACK's TransitGatewayVPCAttachment"
+    types: [AWS::EC2::TransitGatewayAttachment]
+  - why: "declared through another kind: ACK's VPC has cidrBlocks"
+    types: [AWS::EC2::VPCCidrBlock]
+  - why: "declared through another kind: ACK's DHCPOptions has vpc"
+    types: [AWS::EC2::VPCDHCPOptionsAssociation]
+  - why: "declared through another kind: ACK's VPCEndpointServiceConfiguration has allowedPrincipals"
+    types: [AWS::EC2::VPCEndpointServicePermissions]
+  - why: "declared through another kind: ACK's InternetGateway and our VPNGateway each have vpc"
+    types: [AWS::EC2::VPCGatewayAttachment]
+  - why: "declared through another kind: our VPNConnection has staticRoutes"
+    types: [AWS::EC2::VPNConnectionRoute]
+  - why: "declared through another kind: ACK's Cluster has capacityProviders and defaultCapacityProviderStrategy"
+    types: [AWS::ECS::ClusterCapacityProviderAssociations]
+  - why: "declared through another kind: ACK's EventBus has policy"
+    types: [AWS::Events::EventBusPolicy]
+  - why: "declared through another kind: ACK's Group has inlinePolicies"
+    types: [AWS::IAM::GroupPolicy]
+  - why: "declared through another kind: ACK's Role, User and Group each have inlinePolicies"
+    types: [AWS::IAM::Policy]
+  - why: "declared through another kind: ACK's Role has inlinePolicies"
+    types: [AWS::IAM::RolePolicy]
+  - why: "declared through another kind: ACK's User has inlinePolicies"
+    types: [AWS::IAM::UserPolicy]
+  - why: "declared through another kind: our UserGroupMembership has a user's groups"
+    types: [AWS::IAM::UserToGroupAddition]
+  - why: "declared through another kind: ACK's Function has functionEventInvokeConfig"
+    types: [AWS::Lambda::EventInvokeConfig]
+  - why: "declared through another kind: our Permission is a statement of it"
+    types: [AWS::Lambda::ResourcePolicy]
+  - why: "declared through another kind: our LogGroup has metricFilters"
+    types: [AWS::Logs::MetricFilter]
+  - why: "declared through another kind: ACK's RecordSet, one for each record"
+    types: [AWS::Route53::RecordSetGroup]
+  - why: "declared through another kind: ACK's Bucket has policy"
+    types: [AWS::S3::BucketPolicy]
+  - why: "declared through another kind: ACK's TableBucket has policy"
+    types: [AWS::S3Tables::TableBucketPolicy]
+  - why: "declared through another kind: ACK's Topic has policy"
+    types: [AWS::SNS::TopicInlinePolicy]
+  - why: "declared through another kind: ACK's Topic has policy"
+    types: [AWS::SNS::TopicPolicy]
+  - why: "declared through another kind: ACK's Queue has policy"
+    types: [AWS::SQS::QueueInlinePolicy]
+  - why: "declared through another kind: ACK's Queue has policy"
+    types: [AWS::SQS::QueuePolicy]
+
+# types: types that could be a kind and are not one yet: a decision made, or
+# a wait on the builder or upstream (docs/throughput.md). Remove the line
+# when that changes.
 types:
-  # A field of an ACK kind already: a second kind for the same thing would
-  # have two controllers writing it (docs/plan.md section 9, question 1).
-  AWS::EC2::Route: "ACK's ec2-controller RouteTable has the routes"
-  AWS::EC2::SubnetRouteTableAssociation: "ACK's Subnet has routeTables"
-  AWS::EC2::VPCGatewayAttachment: "ACK's InternetGateway has vpc"
-  AWS::EC2::VPCCidrBlock: "ACK's VPC has cidrBlocks"
-  AWS::EC2::SubnetCidrBlock: "ACK's Subnet has its CIDR blocks"
-  AWS::EC2::VPCDHCPOptionsAssociation: "ACK's DHCPOptions has vpc"
-  AWS::EC2::SubnetNetworkAclAssociation: "ACK's NetworkACL has associations"
-  AWS::EC2::VPCEndpointServicePermissions: "ACK's VPCEndpointServiceConfiguration has allowedPrincipals"
-  AWS::EC2::TransitGatewayAttachment: "the VPC attachment under its older name: ACK's TransitGatewayVPCAttachment"
-  AWS::IAM::RolePolicy: "ACK's Role has inlinePolicies (plan question 1)"
-  AWS::IAM::UserPolicy: "ACK's User has inlinePolicies (plan question 1)"
-  AWS::IAM::GroupPolicy: "ACK's Group has inlinePolicies (plan question 1)"
-  AWS::S3::BucketPolicy: "ACK's s3-controller Bucket has policy"
-  AWS::S3Tables::TableBucketPolicy: "ACK's s3tables-controller TableBucket has policy"
-  # Upstream has a pull request. Since 2026-11-24 we do not wait for it
-  # (docs/plan.md section 3): build these from the pull request's code, as
-  # ACK-generated kinds, not as Cloud Control kinds.
-  AWS::EC2::KeyPair: "build from ACK ec2-controller pull request #396 (plan section 3, 2026-11-24)"
-  AWS::Logs::MetricFilter: "LogGroup.spec.metricFilters here, from ACK cloudwatchlogs-controller pull request #61 (plan 6.52)"
   # Decided against a kind (docs/handoff.md).
   AWS::SES::MailManagerIngressPoint: "its SMTP password sits inside a write-only object, where `secrets` cannot make it a Secret reference yet; it would be plain text in the spec (HFL-1659)"
   AWS::AmplifyUIBuilder::Component: "59 free-form nodes: its CRD would check almost nothing (HFL-1659)"
   AWS::IoTTwinMaker::Entity: "14 free-form nodes: its CRD would check almost nothing (HFL-1659)"
   AWS::CloudFormation::Stack: "a kind that runs any template: a security call for the builder (plan 6.51d)"
-  AWS::SSO::Instance: "an organization has one Identity Center instance, made by enabling it; its ARN is a field"
-  AWS::EC2::VPNConnectionRoute: "ours already: VPNConnection.spec.staticRoutes, synced exclusively (plan 6.32)"
   # Physical circuits, dedicated hardware, Outposts, Wavelength and fleets
   # of instances: not what a chart creates for a platform foundation.
   AWS::DirectConnect::Connection: "a physical circuit (foundation F13)"
@@ -57,24 +186,8 @@ types:
   AWS::EC2::CarrierGateway: "Wavelength zones"
   AWS::EC2::SqlHaStandbyDetectedInstance: "SQL Server licensing on an instance, not foundation"
   AWS::EC2::IPv4Pool: "bring-your-own addresses, set up with AWS outside a chart"
-  # Amazon Inspector Classic: end of support; InspectorV2 is served.
-  AWS::Inspector::AssessmentTarget: "Inspector Classic, end of support (InspectorV2 is served)"
-  AWS::Inspector::AssessmentTemplate: "Inspector Classic, end of support (InspectorV2 is served)"
-  AWS::Inspector::ResourceGroup: "Inspector Classic, end of support (InspectorV2 is served)"
-  # Application tier (batch 13, 2026-11-11): fields of ACK kinds.
-  AWS::SNS::TopicInlinePolicy: "ACK's sns-controller Topic has policy"
-  AWS::SQS::QueueInlinePolicy: "ACK's sqs-controller Queue has policy"
-  AWS::Events::EventBusPolicy: "ACK's eventbridge-controller EventBus has policy"
-  AWS::Lambda::EventInvokeConfig: "ACK's lambda-controller Function has functionEventInvokeConfig"
-  AWS::Lambda::ResourcePolicy: "a function's whole resource policy, beside our lambda Permission statements"
-  AWS::ECS::ClusterCapacityProviderAssociations: "ACK's ecs-controller Cluster has capacityProviders and defaultCapacityProviderStrategy"
   AWS::AutoScaling::LaunchConfiguration: "deprecated by AWS for launch templates (ACK's ec2-controller LaunchTemplate)"
-  # Application tier: upstream has it in a pull request, or is building the service.
-  AWS::Redshift::Cluster: "build from ACK redshift-controller main as an ACK-generated kind (plan section 3); pull request #226, HFL-1548"
-  AWS::Redshift::ClusterParameterGroup: "build from ACK redshift-controller main as an ACK-generated kind (plan section 3); pull request #226, HFL-1548"
-  AWS::Redshift::ClusterSubnetGroup: "build from ACK redshift-controller main as an ACK-generated kind (plan section 3); pull request #226, HFL-1548"
-  # Tier 3 (batch 15), open ACK pull requests that add the type, read-only
-  # 2026-11-12 (CLAUDE.md: upstream first).
+  # Waiting on the builder or upstream.
   AWS::Backup::BackupAccessPoint: "its access policy is create-only, never returned and a free-form object, so an edit (revoking an account, say) would be ignored with the object still synced; needs the reconciler to refuse it (HFL-1659)"
   AWS::ODB::CloudVmCluster: "AWS shortens two create-only ARNs to IDs (the schema's propertyTransform), which the generic reconciler does not apply: a cluster made with an ARN would turn terminal (HFL-1659)"
   AWS::Cassandra::Type: "AWS lower-cases field types (the schema's propertyTransform), which the generic reconciler does not apply, on a create-only property (HFL-1556)"
