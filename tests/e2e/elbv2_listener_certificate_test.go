@@ -235,6 +235,28 @@ func TestListenerCertificate(t *testing.T) {
 		create(byRef)
 		waitSynced(byRef)
 		wantExtra("added by reference", map[string]bool{certs[1]: true, certs[2]: true})
+		// Any of these would leave certs[2] on the listener with no object.
+		for what, change := range map[string]func(*elbv2v1.ListenerCertificateSpec){
+			"another certificateRef": func(s *elbv2v1.ListenerCertificateSpec) {
+				s.CertificateRef = &ackv1alpha1.AWSResourceReferenceWrapper{From: &ackv1alpha1.AWSResourceReference{Name: aws.String("renewed")}}
+			},
+			"another listenerRef": func(s *elbv2v1.ListenerCertificateSpec) {
+				s.ListenerRef = &ackv1alpha1.AWSResourceReferenceWrapper{From: &ackv1alpha1.AWSResourceReference{Name: aws.String("other")}}
+			},
+			"an ARN for certificateRef": func(s *elbv2v1.ListenerCertificateSpec) {
+				s.CertificateRef, s.CertificateARN = nil, aws.String(certs[1])
+			},
+			"no listenerRef": func(s *elbv2v1.ListenerCertificateSpec) { s.ListenerRef = nil },
+		} {
+			got := &elbv2v1.ListenerCertificate{}
+			if err := env.Client.Get(ctx, client.ObjectKeyFromObject(byRef), got); err != nil {
+				t.Fatal(err)
+			}
+			change(&got.Spec)
+			if err := env.Client.Update(ctx, got); err == nil || !strings.Contains(err.Error(), "immutable") {
+				t.Errorf("%s: %v, want it refused as immutable", what, err)
+			}
+		}
 		remove(byRef)
 		wantExtra("removed", map[string]bool{certs[1]: true, certs[2]: false})
 	})

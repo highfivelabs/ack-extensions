@@ -3506,11 +3506,13 @@ service, `services/elbv2`.
   (ACK's ACM `Certificate`, acm-controller `v1.11.0`), both by
   `status.ackResourceMetadata.arn`. ACK's `Certificate` is synced before
   it is issued (section 5); the add is then retried until ELB takes it.
-- **Immutable:** `listenerARN` and `certificateARN` (CRD rule). There is
-  no update. A changed `listenerRef` or `certificateRef` is not refused by
-  the CRD, as for our other generated kinds. From the generated code, the
-  new certificate is then added and the old one stays on the listener, so
-  delete the object and make another instead.
+- **Immutable:** all four fields (CRD rules). There is no update. The
+  generator's rule covers the ARNs only; `hack/generate.sh` adds the rules
+  for the references, because a changed one would add the new certificate
+  and leave the old one served. To move to a new certificate, make a second
+  object, then delete the first. Not covered: a referenced `Certificate` or
+  `Listener` that is itself replaced under the same name has a new ARN; the
+  old certificate then stays on the old listener until removed by hand.
 - **Adoption:** `adoption-fields` `listenerARN` and `certificateARN`.
 - **Where the manager runs:** beside ACK's elbv2-controller, or through an
   `ACKContext` naming `elbv2`. ACK's own elbv2-controller is not run per

@@ -123,6 +123,18 @@ done
   perl -i -ne '$p ||= /^package /; print unless $p && m{^\s*//(?!\s*\+|go:)}' "${f}"
 done
 
+# is_immutable covers an ARN field and not the reference beside it. On a
+# ListenerCertificate a changed reference would add the new certificate and
+# leave the old one served, so a reference cannot change either, and none of
+# the four fields can be taken away (which a swap of an ARN and a reference
+# is). Setting one that was unset stays possible: adoption writes the ARNs.
+perl -0777 -i -pe '
+  my $m = "// +kubebuilder:validation:XValidation:rule=";
+  my $fields = join "", map { "$m\"!has(oldSelf.$_) || has(self.$_)\",message=\"$_ is immutable once set\"\n" } qw(certificateARN certificateRef listenerARN listenerRef);
+  s{^(type ListenerCertificateSpec struct)}{$fields$1}m or die "no ListenerCertificateSpec";
+  (s{^([ \t]*(?:Certificate|Listener)Ref )}{$m"self == oldSelf",message="Value is immutable once set"\n$1}gm) == 2 or die "not two references";
+' services/elbv2/apis/v1alpha1/listener_certificate.go
+
 # 4. controller-gen over every service at once.
 apis=()
 resources=()

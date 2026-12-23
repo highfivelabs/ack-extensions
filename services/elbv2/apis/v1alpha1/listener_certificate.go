@@ -20,13 +20,19 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
+// +kubebuilder:validation:XValidation:rule="!has(oldSelf.certificateARN) || has(self.certificateARN)",message="certificateARN is immutable once set"
+// +kubebuilder:validation:XValidation:rule="!has(oldSelf.certificateRef) || has(self.certificateRef)",message="certificateRef is immutable once set"
+// +kubebuilder:validation:XValidation:rule="!has(oldSelf.listenerARN) || has(self.listenerARN)",message="listenerARN is immutable once set"
+// +kubebuilder:validation:XValidation:rule="!has(oldSelf.listenerRef) || has(self.listenerRef)",message="listenerRef is immutable once set"
 type ListenerCertificateSpec struct {
 
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
-	CertificateARN *string                                  `json:"certificateARN,omitempty"`
+	CertificateARN *string `json:"certificateARN,omitempty"`
+	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	CertificateRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"certificateRef,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
-	ListenerARN *string                                  `json:"listenerARN,omitempty"`
+	ListenerARN *string `json:"listenerARN,omitempty"`
+	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
 	ListenerRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"listenerRef,omitempty"`
 }
 

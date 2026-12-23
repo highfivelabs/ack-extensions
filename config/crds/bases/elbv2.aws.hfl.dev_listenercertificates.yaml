@@ -59,6 +59,9 @@ spec:
                         type: string
                     type: object
                 type: object
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
               listenerARN:
                 type: string
                 x-kubernetes-validations:
@@ -81,7 +84,19 @@ spec:
                         type: string
                     type: object
                 type: object
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
             type: object
+            x-kubernetes-validations:
+            - message: certificateARN is immutable once set
+              rule: '!has(oldSelf.certificateARN) || has(self.certificateARN)'
+            - message: certificateRef is immutable once set
+              rule: '!has(oldSelf.certificateRef) || has(self.certificateRef)'
+            - message: listenerARN is immutable once set
+              rule: '!has(oldSelf.listenerARN) || has(self.listenerARN)'
+            - message: listenerRef is immutable once set
+              rule: '!has(oldSelf.listenerRef) || has(self.listenerRef)'
           status:
             properties:
               ackResourceMetadata:
