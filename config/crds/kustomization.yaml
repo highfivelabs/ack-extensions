@@ -30,6 +30,7 @@ resources:
   - bases/efs.aws.hfl.dev_mounttargets.yaml
   - bases/elasticache.aws.hfl.dev_cacheclusters.yaml
   - bases/elasticache.aws.hfl.dev_replicationgroups.yaml
+  - bases/elbv2.aws.hfl.dev_listenercertificates.yaml
   - bases/eventbridge.aws.hfl.dev_apidestinations.yaml
   - bases/eventbridge.aws.hfl.dev_connections.yaml
   - bases/iam.aws.hfl.dev_accesskeys.yaml

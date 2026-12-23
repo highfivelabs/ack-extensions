@@ -73,7 +73,12 @@ pins:
   - name: elbv2-controller
     repo: aws-controllers-k8s/elbv2-controller
     version: v1.9.0
-    use: Go module (API types WebACLAssociation's resourceRef and Permission's targetGroupRef reference)
+    use: Go module (API types WebACLAssociation's resourceRef, Permission's targetGroupRef and ListenerCertificate's listenerRef reference); the ELBv2 SDK client at its version
+  - name: acm-controller
+    repo: aws-controllers-k8s/acm-controller
+    version: v1.11.0
+    commit: ae641dedff0e907474959e627ebef688c16564dc
+    use: Go module (API types of Certificate, which ListenerCertificate's certificateRef references); the ACM SDK client the test uses at its version
   - name: lambda-controller
     repo: aws-controllers-k8s/lambda-controller
     version: v1.19.0
@@ -133,6 +138,10 @@ pins:
     branch: main
     commit: 7b7f62e62e54f624b4e111285ea7b077684aeb9a
     use: not a module; unreleased. Its generator.yaml, metadata.yaml, hook templates and hand-written Cluster, ClusterParameterGroup and ClusterSubnetGroup code copied into services/redshift
+  - name: aws-sdk-go-v2 models (elbv2)
+    repo: aws/aws-sdk-go-v2
+    version: v1.32.6
+    use: the Smithy model the generator reads for elbv2, the version elbv2-controller was generated from
   - name: aws-sdk-go-v2 models (redshift)
     repo: aws/aws-sdk-go-v2
     version: v1.47.3

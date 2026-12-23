@@ -11,6 +11,7 @@ resources:
   - ecr-manager-role.yaml
   - efs-manager-role.yaml
   - elasticache-manager-role.yaml
+  - elbv2-manager-role.yaml
   - eventbridge-manager-role.yaml
   - iam-manager-role.yaml
   - kms-manager-role.yaml

@@ -57,6 +57,8 @@ spec:
               value: ko://github.com/highfivelabs/ack-extensions/services/efs/cmd/controller
             - name: MANAGER_IMAGE_ELASTICACHE
               value: ko://github.com/highfivelabs/ack-extensions/services/elasticache/cmd/controller
+            - name: MANAGER_IMAGE_ELBV2
+              value: ko://github.com/highfivelabs/ack-extensions/services/elbv2/cmd/controller
             - name: MANAGER_IMAGE_EVENTBRIDGE
               value: ko://github.com/highfivelabs/ack-extensions/services/eventbridge/cmd/controller
             - name: MANAGER_IMAGE_IAM

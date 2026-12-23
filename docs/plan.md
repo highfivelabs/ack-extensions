@@ -1045,7 +1045,8 @@ is now a Cloud Control kind: batch 17 added the last three, MSK
 with its reason, not provisionable (WAF and WAF Regional Classic, the
 EC2-Classic security groups of RDS, ElastiCache and Redshift, CloudFront
 `StreamingDistribution`, CloudWatch `AnomalyDetector`, ELB
-`ListenerCertificate`, SNS `TopicPolicy`, SQS `QueuePolicy`), or waits:
+`ListenerCertificate` (built 2026-12-23 without Cloud Control, section
+6.53), SNS `TopicPolicy`, SQS `QueuePolicy`), or waits:
 
 - **Fields of ACK's kinds** (Secrets Manager `Secret`'s
   `GenerateSecretString`, WAFv2's newer rule statements, Network
@@ -3480,6 +3481,52 @@ head `19597c9`, read 2026-12-22), by section 3's rule.
   is unit-tested only: moto 5.2.5's `PutMetricFilter` adds a second filter
   of the same name, where AWS replaces it.
 - **Not proven:** a live run; dimensions and default values against AWS.
+
+### 6.53 `elbv2.aws.hfl.dev` `ListenerCertificate`
+
+Built 2026-12-23 (HFL-1582). One extra (SNI) certificate on an ELBv2
+listener. ACK's elbv2-controller (`v1.9.0`, and `main` `846e2f5`) has
+`LoadBalancer`, `Listener`, `Rule` and `TargetGroup`, no
+`ListenerCertificate`, and no open pull request for one. ACK's `Listener`
+manages only the default certificate, so the two do not fight. A new
+service, `services/elbv2`.
+
+- **Generated** from `AddListenerCertificates` (create) and
+  `RemoveListenerCertificates` (delete), mapped in `generator.yaml`. Small
+  hooks put the one certificate in each call's list, and take
+  `ListenerNotFound` on delete as done. The read is hand-written
+  (`hooks.go`), about one file; the rest is the generator's.
+- **Read:** every page of `DescribeListenerCertificates`. Present only
+  when the certificate is listed with `IsDefault` false. A listener that
+  is gone reads as not found.
+- **The default certificate** is a terminal error, also when AWS lists it
+  as an extra one too. An object naming it is never made or removed; being
+  deleted, it is released with no call.
+- **References:** `listenerRef` (ACK's `Listener`) and `certificateRef`
+  (ACK's ACM `Certificate`, acm-controller `v1.11.0`), both by
+  `status.ackResourceMetadata.arn`. ACK's `Certificate` is synced before
+  it is issued (section 5); the add is then retried until ELB takes it.
+- **Immutable:** `listenerARN` and `certificateARN` (CRD rule). There is
+  no update. A changed `listenerRef` or `certificateRef` is not refused by
+  the CRD, as for our other generated kinds. From the generated code, the
+  new certificate is then added and the old one stays on the listener, so
+  delete the object and make another instead.
+- **Adoption:** `adoption-fields` `listenerARN` and `certificateARN`.
+- **Where the manager runs:** beside ACK's elbv2-controller, or through an
+  `ACKContext` naming `elbv2`. ACK's own elbv2-controller is not run per
+  environment (section 7.7).
+- **IAM:** `elasticloadbalancing:AddListenerCertificates`,
+  `DescribeListenerCertificates` and `RemoveListenerCertificates`.
+  **RBAC:** `get`, `list` on ACK's `Listener` and `Certificate`.
+- **Proven on moto** (`TestListenerCertificate`): add by ARN and by
+  references, put back after an outside removal, the default refused and
+  left in place, retain, adoption, delete, and delete after the listener
+  is gone. Unit tests cover the pages, the default, create and delete.
+- **moto 5.2.5 differs:** `DescribeListenerCertificates` ignores
+  `PageSize` and never pages; adding a certificate twice lists it twice;
+  `RemoveListenerCertificates` removes the default certificate, which AWS
+  refuses.
+- **Not proven:** a live run; paging against AWS; AWS Emulator.
 
 ## 7. The operator: ACK's identity, beside ACK's controller
 

@@ -754,7 +754,7 @@ elasticbeanstalk,ConfigurationTemplate,11,,0,ConfigurationTemplate (Cloud Contro
 elasticbeanstalk,Environment,18,,0,Environment (Cloud Control),18,0,false,ours Environment (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has elasticbeanstalk); on the schema fake only,18,0,18,0
 elasticloadbalancing,LoadBalancer,37,,0,LoadBalancer (Cloud Control),37,0,false,ours LoadBalancer (Cloud Control) unproven on fake: moto 5.2.5 has no elasticloadbalancing; on the schema fake only,37,0,37,0
 elasticloadbalancingv2,Listener,55,Listener,47,,0,8,false,official_unmapped=1,55,47,0,8
-elasticloadbalancingv2,ListenerCertificate,2,,0,,0,2,false,,2,0,0,2
+elasticloadbalancingv2,ListenerCertificate,2,,0,ListenerCertificate,2,0,false,,2,0,2,0
 elasticloadbalancingv2,ListenerRule,65,Rule,50,,0,15,false,,44,34,0,10
 elasticloadbalancingv2,LoadBalancer,20,LoadBalancer,15,,0,5,false,official_unmapped=1,20,15,0,5
 elasticloadbalancingv2,TargetGroup,26,TargetGroup,24,,0,2,false,,26,24,0,2

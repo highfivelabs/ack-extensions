@@ -198,6 +198,9 @@ attributes:
 
 # The same for our kinds.
 oursAttributes:
+  # The one certificate of the Certificates list.
+  elbv2/ListenerCertificate:
+    certificateARN: Certificates[].CertificateArn
   applicationautoscaling/ScheduledAction:
     scheduledActionName: ScheduledActions[].ScheduledActionName
     schedule: ScheduledActions[].Schedule

@@ -7,6 +7,10 @@ design and the reasons are in `docs/plan.md`.
 
 ### Added
 
+- **`ListenerCertificate`** (`elbv2.aws.hfl.dev`). One extra (SNI)
+  certificate on a load balancer listener. It never adds or removes the
+  listener's default certificate. The operator runs its manager beside
+  ACK's elbv2-controller.
 - **`LogGroup` `spec.metricFilters`** (`cloudwatchlogs.aws.hfl.dev`). A list
   is made the group's metric filters exactly: filters not in it are deleted,
   and `[]` deletes them all. A `LogGroup` without the field leaves the

@@ -13617,8 +13617,8 @@ elasticloadbalancingv2,Listener,Protocol,string,false,official,spec.protocol,,AW
 elasticloadbalancingv2,Listener,SslPolicy,string,false,official,spec.sslPolicy,,AWS::ElasticLoadBalancingV2::Listener.SslPolicy,true
 elasticloadbalancingv2,Listener,Tags[].Key,string,false,official,spec.tags[].key,,AWS::ElasticLoadBalancingV2::Listener.Tags[].Key,true
 elasticloadbalancingv2,Listener,Tags[].Value,string,false,official,spec.tags[].value,,AWS::ElasticLoadBalancingV2::Listener.Tags[].Value,true
-elasticloadbalancingv2,ListenerCertificate,Certificates[].CertificateArn,string,false,none,,,AWS::ElasticLoadBalancingV2::ListenerCertificate.Certificates[].CertificateArn,true
-elasticloadbalancingv2,ListenerCertificate,ListenerArn,string,true,none,,,AWS::ElasticLoadBalancingV2::ListenerCertificate.ListenerArn,true
+elasticloadbalancingv2,ListenerCertificate,Certificates[].CertificateArn,string,false,ours,,spec.certificateARN,AWS::ElasticLoadBalancingV2::ListenerCertificate.Certificates[].CertificateArn,true
+elasticloadbalancingv2,ListenerCertificate,ListenerArn,string,true,ours,,spec.listenerARN,AWS::ElasticLoadBalancingV2::ListenerCertificate.ListenerArn,true
 elasticloadbalancingv2,ListenerRule,Actions[].AuthenticateCognitoConfig.AuthenticationRequestExtraParams{},string,false,official,spec.actions[].authenticateCognitoConfig.authenticationRequestExtraParams{},,AWS::ElasticLoadBalancingV2::ListenerRule#AuthenticateCognitoConfig.AuthenticationRequestExtraParams{},true
 elasticloadbalancingv2,ListenerRule,Actions[].AuthenticateCognitoConfig.OnUnauthenticatedRequest,string,false,official,spec.actions[].authenticateCognitoConfig.onUnauthenticatedRequest,,AWS::ElasticLoadBalancingV2::ListenerRule#AuthenticateCognitoConfig.OnUnauthenticatedRequest,true
 elasticloadbalancingv2,ListenerRule,Actions[].AuthenticateCognitoConfig.Scope,string,false,official,spec.actions[].authenticateCognitoConfig.scope,,AWS::ElasticLoadBalancingV2::ListenerRule#AuthenticateCognitoConfig.Scope,true

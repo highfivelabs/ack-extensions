@@ -38,13 +38,14 @@ SDK_VERSION_FOR() {
     ec2) echo "v1.41.5" ;;         # includes VolumeInitializationRate on LaunchTemplate EBS block devices
     efs) echo "v1.41.5" ;;         # efs-controller v1.9.0's aws-sdk-go-v2 version
     elasticache) echo "v1.41.5" ;; # matches go.mod aws-sdk-go-v2
+    elbv2) echo "v1.32.6" ;;       # elbv2-controller v1.9.0's ack-generate-metadata.yaml
     redshift) echo "v1.47.3" ;;    # redshift-controller main 7b7f62e's ack-generate-metadata.yaml
     s3) echo "v1.41.5" ;;          # s3-controller v1.15.0's ack-generate-metadata.yaml
     *) echo "${SDK_VERSION}" ;;
   esac
 }
 GROUP_SUFFIX="aws.hfl.dev"
-SERVICES=(applicationautoscaling autoscaling cloudtrail cloudwatchlogs ec2 ecr efs elasticache eventbridge iam kms lambda organizations rds redshift s3 s3control scheduler wafv2)
+SERVICES=(applicationautoscaling autoscaling cloudtrail cloudwatchlogs ec2 ecr efs elasticache elbv2 eventbridge iam kms lambda organizations rds redshift s3 s3control scheduler wafv2)
 GEN="${ROOT}/bin/ack-generate"
 CONTROLLER_GEN="${ROOT}/bin/controller-gen"
 GOIMPORTS="${ROOT}/bin/goimports"

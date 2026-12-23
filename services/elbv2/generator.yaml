@@ -1,0 +1,80 @@
+# Generator configuration for ack-extensions's ELBv2 kinds
+# (elbv2.aws.hfl.dev), beside ACK's elbv2-controller (v1.9.0), which has
+# LoadBalancer, Listener, Rule and TargetGroup.
+#
+# ListenerCertificate is one extra (SNI) certificate on a listener. ACK's
+# Listener manages only the default certificate, so the two do not fight.
+# It is generated from AddListenerCertificates (create) and
+# RemoveListenerCertificates (delete), mapped below. Both take a list of
+# certificates; the spec names one, which the hooks put in the list. There
+# is no update: both fields are immutable.
+#
+# The read is hand-written (find_operation, hooks.go):
+# DescribeListenerCertificates returns every certificate of the listener,
+# the default one among them, in pages. The List mapping below only makes
+# listenerARN an adoption field beside certificateARN.
+#
+# listenerRef names ACK's Listener; the generator writes such a reference
+# as a type of this package, so apis/v1alpha1/ack_kinds.go aliases ACK's
+# type. certificateRef names ACK's ACM Certificate.
+sdk_names:
+  model_name: elastic-load-balancing-v2
+  package_name: elasticloadbalancingv2
+operations:
+  AddListenerCertificates:
+    operation_type: Create
+    resource_name: ListenerCertificate
+  RemoveListenerCertificates:
+    operation_type: Delete
+    resource_name: ListenerCertificate
+  DescribeListenerCertificates:
+    operation_type: List
+    resource_name: ListenerCertificate
+ignore:
+  # The SDK's Listener shape (no field of ours uses it) would clash with the
+  # alias of ACK's Listener kind (apis/v1alpha1/ack_kinds.go).
+  shape_names:
+    - Listener
+  field_paths:
+    # The one certificate is spec.certificateARN (hooks.go).
+    - AddListenerCertificatesInput.Certificates
+    - AddListenerCertificatesOutput.Certificates
+    - RemoveListenerCertificatesInput.Certificates
+  resource_names:
+    - Listener
+    - LoadBalancer
+    - Rule
+    - TargetGroup
+    - TrustStore
+resources:
+  ListenerCertificate:
+    tags:
+      ignore: true
+    exceptions:
+      errors:
+        404:
+          code: ListenerNotFound
+    fields:
+      CertificateARN:
+        type: string
+        is_primary_key: true
+        is_immutable: true
+        is_required: true
+        references:
+          service_name: acm
+          resource: Certificate
+          path: Status.ACKResourceMetadata.ARN
+      ListenerARN:
+        is_immutable: true
+        references:
+          resource: Listener
+          path: Status.ACKResourceMetadata.ARN
+    find_operation:
+      custom_method_name: customFind
+    hooks:
+      sdk_create_post_build_request:
+        code: input.Certificates = certificates(desired.ko)
+      sdk_delete_post_build_request:
+        code: input.Certificates = certificates(r.ko)
+      sdk_delete_post_request:
+        code: err = goneIsDeleted(err)

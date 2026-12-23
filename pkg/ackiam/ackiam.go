@@ -46,6 +46,7 @@ var prefixes = map[string]string{
 	"applicationautoscaling": "application-autoscaling",
 	"cloudwatchlogs":         "logs",
 	"efs":                    "elasticfilesystem",
+	"elbv2":                  "elasticloadbalancing",
 	"eventbridge":            "events",
 	"s3control":              "s3",
 }

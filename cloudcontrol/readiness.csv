@@ -740,7 +740,7 @@ AWS::ElasticBeanstalk::ConfigurationTemplate,elasticbeanstalk,ConfigurationTempl
 AWS::ElasticBeanstalk::Environment,elasticbeanstalk,Environment,other,FULLY_MUTABLE,,Environment (Cloud Control),ok,0,0,1,6,1,true
 AWS::ElasticLoadBalancing::LoadBalancer,elasticloadbalancing,LoadBalancer,other,FULLY_MUTABLE,,LoadBalancer (Cloud Control),ok,0,0,0,0,0,true
 AWS::ElasticLoadBalancingV2::Listener,elasticloadbalancingv2,Listener,application,FULLY_MUTABLE,Listener,,ok,0,0,0,1,0,true
-AWS::ElasticLoadBalancingV2::ListenerCertificate,elasticloadbalancingv2,ListenerCertificate,application,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
+AWS::ElasticLoadBalancingV2::ListenerCertificate,elasticloadbalancingv2,ListenerCertificate,application,NON_PROVISIONABLE,,ListenerCertificate,not provisionable,0,0,0,0,0,false
 AWS::ElasticLoadBalancingV2::ListenerRule,elasticloadbalancingv2,ListenerRule,application,FULLY_MUTABLE,Rule,,ok,0,0,1,2,0,true
 AWS::ElasticLoadBalancingV2::LoadBalancer,elasticloadbalancingv2,LoadBalancer,application,FULLY_MUTABLE,LoadBalancer,,ok,0,0,0,1,0,true
 AWS::ElasticLoadBalancingV2::TargetGroup,elasticloadbalancingv2,TargetGroup,application,FULLY_MUTABLE,TargetGroup,,ok,0,0,0,0,0,true
