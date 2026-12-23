@@ -3481,7 +3481,9 @@ live runs are owed.
   1.5 MB limit. AWS never returns `botLocales` (the intents and slots), so a
   change made to them outside is not seen; an edit is sent. Its write-only
   properties go with every update: the update handler may delete locales,
-  so one without them could empty the bot. Not seen on AWS.
+  so one without them could empty the bot. For the same reason an adopted
+  bot is not updated until its object declares `botLocales` or
+  `botFileS3Location` (`TestAdoptedBotNeedsItsLocales`). Not seen on AWS.
 
 SageMaker `Device` had the same gap as `RefreshSchedule`, but AWS ended
 SageMaker Edge Manager on 2024-04-26 and its API no longer works: no kind

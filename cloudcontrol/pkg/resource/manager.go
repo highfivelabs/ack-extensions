@@ -448,6 +448,11 @@ func (m *manager) Update(ctx context.Context, desiredRes, latestRes acktypes.AWS
 	if len(ops) == 0 {
 		return m.onSuccess(out)
 	}
+	if ackrt.IsAdopted(desired) || ackrt.NeedAdoption(desired) {
+		if err := undeclaredOnceAdopted(m.t.TypeName, model); err != nil {
+			return m.onError(out, err)
+		}
+	}
 	body, _ := json.Marshal(ops)
 	o, err := m.api.UpdateResource(ctx, &cloudcontrol.UpdateResourceInput{
 		TypeName: m.typeName(), Identifier: aws.String(id), PatchDocument: aws.String(string(body)),
