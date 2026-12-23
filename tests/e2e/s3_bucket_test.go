@@ -154,12 +154,15 @@ func TestBucket(t *testing.T) {
 	})
 
 	t.Run("force-destroy empties our Bucket too, and the delete deletes it", func(t *testing.T) {
-		obj := &s3v1.Bucket{}
-		if err := env.Client.Get(ctx, client.ObjectKeyFromObject(b), obj); err != nil {
-			t.Fatal(err)
-		}
-		obj.SetAnnotations(map[string]string{bucket.AnnotationForceDestroy: "true"})
-		if err := env.Client.Update(ctx, obj); err != nil {
+		var obj *s3v1.Bucket
+		if err := retry.RetryOnConflict(retry.DefaultRetry, func() error {
+			obj = &s3v1.Bucket{}
+			if err := env.Client.Get(ctx, client.ObjectKeyFromObject(b), obj); err != nil {
+				return err
+			}
+			obj.SetAnnotations(map[string]string{bucket.AnnotationForceDestroy: "true"})
+			return env.Client.Update(ctx, obj)
+		}); err != nil {
 			t.Fatal(err)
 		}
 		harness.Eventually(t, 30*time.Second, "the extension's finalizer", func() error {
