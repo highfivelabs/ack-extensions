@@ -36,9 +36,10 @@ var sdkPrefixes = map[string]string{
 
 // neverLive are the kinds, as Kind.service, that no live run touches, so
 // the role gets none of their calls: DataLakeSettings are the whole
-// account's and name who administers its data lake; a Pinpoint channel needs
-// a real Google, Apple, Amazon or Baidu credential, and their one test
-// covers the app, its event stream and the template too.
+// account's and name who administers its data lake; Pinpoint's
+// kinds share one test, whose push channels need real Google, Apple, Amazon
+// and Baidu credentials, and whose SMS, voice and email channels need an
+// account that used them before 2025-05-20.
 var neverLive = map[string]bool{
 	"DataLakeSettings.lakeformation":  true,
 	"ADMChannel.pinpoint":             true,

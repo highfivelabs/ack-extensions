@@ -3733,10 +3733,12 @@ through the same API.
   2025-05-20; for a new account the kinds to use are End User Messaging's
   (`smsvoice.cloudcontrol.aws.hfl.dev`) and SES's.
 - **Not covered:** `ApplicationSettings` (limits and quiet times of
-  campaigns, which have ended).
+  campaigns, which have ended), and `VoiceTemplate`, which CloudFormation has
+  no type for, so the coverage does not count it.
 - **Proof:** `TestPinpoint`: the app and the event stream on moto, the
-  channels and the template on a fake in the test, as moto has none. No live
-  run: a channel needs a real credential from Google, Apple, Amazon or Baidu.
+  channels and the templates on a fake in the test, as moto has none. No live
+  run: the push channels need real credentials from Google, Apple, Amazon and
+  Baidu, and SMS, voice and email an account that used them before 2025-05-20.
 
 ## 7. The operator: ACK's identity, beside ACK's controller
 
