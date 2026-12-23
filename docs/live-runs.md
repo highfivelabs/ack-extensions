@@ -318,7 +318,7 @@ each run; the ledger above has the runs.
 | ACK | ecr | ReplicationConfiguration | TestReplicationConfiguration | pending: the test replicates to its own region and account, which real ECR keeps no rule for (`ackx-11160339-2424`); a live run needs a second region, which the organization's service control policy denies (us-east-2 only) |
 | ACK | eventbridge | APIDestination | TestApiDestination | PASS, `ackx-11160339-689d` (2026-11-16) |
 | ACK | eventbridge | Connection | TestConnection | PASS, `ackx-11160339-689d` (2026-11-16) |
-| ACK | elbv2 | ListenerCertificate | TestListenerCertificate | pending: not run live yet (built 2026-12-23). Real ELB takes only an issued certificate and the test requests unvalidated ones, so a live run needs issued certificates first; the live-test role also needs the catalog instance updated from `cloudcontrol/config/live/role-policies.yaml` and applied again |
+| ACK | elbv2 | ListenerCertificate | TestListenerCertificate | pending: not run live yet (built 2026-12-23). The test skips a live run until its network, load balancer and server certificates carry the run's mark and the sweeper knows them; the role then needs those calls too (rename the test's file, `_fakeonly_test.go`) |
 | ACK | iam | AccessKey | TestIAMAccessKey | PASS, `ackx-11160402-b8de` (2026-11-16) |
 | ACK | iam | AccountAlias | TestAccountAlias | PASS, `ackx-11160402-b8de` (2026-11-16); live runs take aliases of the run ID (aliases are unique across AWS) |
 | ACK | iam | AccountPasswordPolicy | TestAccountPasswordPolicy | PASS, `ackx-11160402-b8de` (2026-11-16) |

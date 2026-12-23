@@ -78,7 +78,7 @@ pins:
     repo: aws-controllers-k8s/acm-controller
     version: v1.11.0
     commit: ae641dedff0e907474959e627ebef688c16564dc
-    use: Go module (API types of Certificate, which ListenerCertificate's certificateRef references); the ACM SDK client the test uses at its version
+    use: not a module; the fields of Certificate that ListenerCertificate's certificateRef reads are mirrored (services/elbv2/pkg/ackmirrors), and its CRD is copied into hack/ack-crds for the tests
   - name: lambda-controller
     repo: aws-controllers-k8s/lambda-controller
     version: v1.19.0

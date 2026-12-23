@@ -3503,16 +3503,24 @@ service, `services/elbv2`.
   as an extra one too. An object naming it is never made or removed; being
   deleted, it is released with no call.
 - **References:** `listenerRef` (ACK's `Listener`) and `certificateRef`
-  (ACK's ACM `Certificate`, acm-controller `v1.11.0`), both by
-  `status.ackResourceMetadata.arn`. ACK's `Certificate` is synced before
+  (ACK's ACM `Certificate`), both by `status.ackResourceMetadata.arn`.
+  acm-controller is not a Go module here: `pkg/ackmirrors` has the fields a
+  reference reads, as ElastiCache's does for SNS. ACK's `Certificate` is synced before
   it is issued (section 5); the add is then retried until ELB takes it.
 - **Immutable:** all four fields (CRD rules). There is no update. The
   generator's rule covers the ARNs only; `hack/generate.sh` adds the rules
   for the references, because a changed one would add the new certificate
   and leave the old one served. To move to a new certificate, make a second
-  object, then delete the first. Not covered: a referenced `Certificate` or
-  `Listener` that is itself replaced under the same name has a new ARN; the
-  old certificate then stays on the old listener until removed by hand.
+  object, then delete the first.
+- **What was attached:** `status.attachedListenerARN` and
+  `status.attachedCertificateARN`. A delete removes that pair, whatever the
+  references mean by then. ACK's runtime deletes also when a reference does
+  not resolve, as when the `Certificate` is deleted first (ACM refuses that
+  while a listener uses it, so it stops being synced); without the record,
+  the object went and the certificate stayed. When a referenced object is
+  replaced under the same name, the object is in a terminal error while the
+  attached certificate is still there, and follows the reference once it is
+  gone.
 - **Adoption:** `adoption-fields` `listenerARN` and `certificateARN`.
 - **Where the manager runs:** beside ACK's elbv2-controller, or through an
   `ACKContext` naming `elbv2`. ACK's own elbv2-controller is not run per
@@ -3521,14 +3529,20 @@ service, `services/elbv2`.
   `DescribeListenerCertificates` and `RemoveListenerCertificates`.
   **RBAC:** `get`, `list` on ACK's `Listener` and `Certificate`.
 - **Proven on moto** (`TestListenerCertificate`): add by ARN and by
-  references, put back after an outside removal, the default refused and
-  left in place, retain, adoption, delete, and delete after the listener
-  is gone. Unit tests cover the pages, the default, create and delete.
+  references, put back after an outside removal, changed references
+  refused, the default refused and left in place, retain, adoption, delete,
+  and delete after the listener or the referenced `Certificate` is gone.
+  Unit tests cover the pages, the default, create, delete and a replaced
+  reference. The certificates are IAM server certificates, which a listener
+  takes as it does ACM's.
 - **moto 5.2.5 differs:** `DescribeListenerCertificates` ignores
   `PageSize` and never pages; adding a certificate twice lists it twice;
   `RemoveListenerCertificates` removes the default certificate, which AWS
   refuses.
-- **Not proven:** a live run; paging against AWS; AWS Emulator.
+- **Not proven:** a live run; paging against AWS; AWS Emulator. The test
+  skips a live run, and its file (`_fakeonly_test.go`) is left out of the
+  live-test role, until its network and load balancer carry the run's mark
+  and the sweeper knows them.
 
 ## 7. The operator: ACK's identity, beside ACK's controller
 
