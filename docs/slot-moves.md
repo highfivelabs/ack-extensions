@@ -110,7 +110,7 @@ kind only when the kind has tags and its read returns them.
   `Object` (s3); `ScheduleGroup` (scheduler); `Cluster`,
   `ClusterParameterGroup`, `ClusterSubnetGroup` (redshift),
   `App`, `PushTemplate` (pinpoint)); `TestTaggedKinds` keeps the
-  list equal to the generated reads. The other 37 are unguarded: most have
+  list equal to the generated reads. The other 47 are unguarded: most have
   no tags in AWS (for example attachments, associations, permissions, account settings:
   `RolePolicyAttachment`, `UserGroupMembership`, `LoginProfile`,
   `SSHPublicKey`, `AccessKey`, `AccountAlias`, `AccountPasswordPolicy`,
