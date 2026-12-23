@@ -218,19 +218,30 @@ func TestAdoptedBotNeedsItsLocales(t *testing.T) {
 	}
 	adopted := map[string]string{ackv1alpha1.AnnotationAdopted: "true"}
 	adopting := map[string]string{ackv1alpha1.AnnotationAdoptionPolicy: "adopt"}
+	madeHere := bot("new", false, adopting)
+	(&descriptor{t: ty}).MarkManaged(madeHere)
+	writeOnly := bot("old", false, adopted)
+	writeOnly.u.Object["spec"].(map[string]any)["autoBuildBotLocales"] = true
 	for name, c := range map[string]struct {
 		desired *resource
 		sent    int
 	}{
-		"adopted without them":   {bot("new", false, adopted), 0},
-		"adopting without them":  {bot("new", false, adopting), 0},
-		"adopted with them":      {bot("new", true, adopted), 2},
-		"made without them":      {bot("new", false, nil), 1},
-		"adopted, nothing to do": {bot("old", false, adopted), 0},
+		"made here, policy kept":                  {madeHere, 1},
+		"adopted, only a write-only value edited": {writeOnly, 0},
+		"adopted without them":                    {bot("new", false, adopted), 0},
+		"adopting without them":                   {bot("new", false, adopting), 0},
+		"adopted with them":                       {bot("new", true, adopted), 2},
+		"made without them":                       {bot("new", false, nil), 1},
+		"adopted, nothing to do":                  {bot("old", false, adopted), 0},
 	} {
 		api := &patches{}
 		m := &manager{t: ty, s: ty.Schema(), log: logr.Discard(), api: api}
-		out, err := m.Update(context.Background(), c.desired, bot("old", false, nil), nil)
+		latest := bot("old", false, nil)
+		latest.setDigest("before")
+		if name == "adopted, nothing to do" {
+			latest.setDigest(emptyWriteOnlyDigest)
+		}
+		out, err := m.Update(context.Background(), c.desired, latest, nil)
 		if len(api.ops) != c.sent {
 			t.Errorf("%s: %d operations, want %d: %v", name, len(api.ops), c.sent, api.ops)
 		}
@@ -240,6 +251,10 @@ func TestAdoptedBotNeedsItsLocales(t *testing.T) {
 		}
 		if refused && !strings.Contains(fmt.Sprint(out.(*resource).u.Object["status"]), "spec.botLocales or spec.botFileS3Location") {
 			t.Errorf("%s: the status does not say what to declare", name)
+		}
+		// A refused edit is not recorded as sent, so the next pass refuses too.
+		if refused && out.(*resource).digest() != "before" {
+			t.Errorf("%s: the digest of values never sent is stored", name)
 		}
 	}
 }
