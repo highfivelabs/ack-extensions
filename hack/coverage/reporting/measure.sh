@@ -16,8 +16,11 @@ trap cleanup EXIT
 # Run exactly the generator and pinned inputs at each snapshot. This workflow
 # has read-only permissions, no persisted token and no shared Actions cache.
 mkdir -p "$scratch/cache" "$RUNNER_TEMP/coverage-data"
+# Compare with where the head left the base branch. Its tip may hold changes the
+# pull request does not have, which would show as removed coverage.
+merge_base=$(git merge-base "$BASE_SHA" "$HEAD_SHA")
 for side in base head; do
-  sha=$BASE_SHA
+  sha=$merge_base
   if [[ "$side" == head ]]; then
     sha=$HEAD_SHA
   fi
@@ -30,5 +33,5 @@ for side in base head; do
   git worktree remove --force "$worktree"
 done
 
-jq '{pr: .number, base: .pull_request.base.sha, base_ref: .pull_request.base.ref, head: .pull_request.head.sha}' \
+jq --arg base "$merge_base" '{pr: .number, base: $base, base_ref: .pull_request.base.ref, head: .pull_request.head.sha}' \
   "$GITHUB_EVENT_PATH" > "$RUNNER_TEMP/coverage-data/event.json"

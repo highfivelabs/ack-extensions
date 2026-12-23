@@ -7,6 +7,7 @@ import io
 import json
 import os
 import re
+import struct
 import subprocess
 from urllib.parse import urlencode
 import zipfile
@@ -16,6 +17,7 @@ from coverage_data import SHA, counts, kinds, report
 
 MARKER = re.compile(r"^<!-- coverage-delta run=(\d+) attempt=(\d+) -->\n")
 ARTIFACT_LIMIT = 4 * 1024 * 1024
+COMPRESSION = {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED}
 FILES = {"event.json", "base-services.csv", "head-services.csv", "base-resources.csv", "head-resources.csv"}
 
 
@@ -31,18 +33,32 @@ def api(path, *args, body=None):
 
 
 def artifact_data(blob):
-    with zipfile.ZipFile(io.BytesIO(blob)) as archive:
-        entries = archive.infolist()
-        if len(entries) != len(FILES) or {entry.filename for entry in entries} != FILES:
-            raise ValueError("unexpected coverage artifact contents")
-        if sum(entry.file_size for entry in entries) > ARTIFACT_LIMIT:
-            raise ValueError("coverage artifact is too large")
-        # Read these files in memory. Never extract a path from the artifact.
-        try:
-            return {entry.filename: archive.read(entry).decode() for entry in entries}
-        except (RuntimeError, EOFError, zlib.error) as error:
-            # Encrypted, unsupported or corrupt entries.
-            raise ValueError("unreadable coverage artifact") from error
+    try:
+        with zipfile.ZipFile(io.BytesIO(blob)) as archive:
+            entries = archive.infolist()
+            if len(entries) != len(FILES) or {entry.filename for entry in entries} != FILES:
+                raise ValueError("unexpected coverage artifact contents")
+            # The other decompressors raise their own errors and can expand a
+            # few bytes enormously. upload-artifact writes neither.
+            if any(entry.compress_type not in COMPRESSION for entry in entries):
+                raise ValueError("unsupported coverage artifact compression")
+            if sum(entry.file_size for entry in entries) > ARTIFACT_LIMIT:
+                raise ValueError("coverage artifact is too large")
+            # Read these files in memory. Never extract a path from the artifact.
+            # The sizes above are only what the artifact declares, so bound the
+            # output of each read too.
+            result, remaining = {}, ARTIFACT_LIMIT
+            for entry in entries:
+                with archive.open(entry) as source:
+                    content = source.read(remaining + 1)
+                if len(content) > remaining:
+                    raise ValueError("coverage artifact is too large")
+                remaining -= len(content)
+                result[entry.filename] = content.decode()
+            return result
+    except (RuntimeError, EOFError, OSError, OverflowError, struct.error, zlib.error) as error:
+        # Encrypted, unsupported or corrupt entries.
+        raise ValueError("unreadable coverage artifact") from error
 
 
 def event_metadata(content):

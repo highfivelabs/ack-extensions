@@ -17,6 +17,7 @@ from coverage_data import COLUMNS, SHA, ZERO, counts, total
 CSV_PATH = "docs/coverage/history.csv"
 SVG_PATH = "docs/coverage/history.svg"
 BRANCH = "refs/heads/coverage-history"
+ROWS_LIMIT = 4 * 1024 * 1024
 CATEGORIES = ("platform-foundation", "security-adjacent", "application", "other")
 # The published file outlives any one generator version, so its columns are
 # listed here instead of following coverage_data.COLUMNS. Changing them needs a
@@ -46,13 +47,13 @@ def history_row(date, commit, pr, categories):
     ))
 
 
-def read_history(content):
+def parse_rows(content):
     reader = csv.reader(io.StringIO(content))
     if tuple(next(reader, ())) != HEADER:
         raise ValueError("unexpected history header")
     rows = list(reader)
-    if not rows or len({row[1] for row in rows}) != len(rows):
-        raise ValueError("history needs a seed and one row per commit")
+    if len({row[1] for row in rows}) != len(rows):
+        raise ValueError("history needs one row per commit")
     for row in rows:
         if len(row) != len(HEADER) or not SHA.fullmatch(row[1]) or (row[2] and not row[2].isdigit()):
             raise ValueError("invalid history row")
@@ -60,6 +61,13 @@ def read_history(content):
             raise ValueError("history dates must be UTC")
         if any(not value.isdigit() or int(value) > 100_000_000 for value in row[3:]):
             raise ValueError("invalid history count")
+    return rows
+
+
+def read_history(content):
+    rows = parse_rows(content)
+    if not rows:
+        raise ValueError("history needs a seed")
     return rows
 
 
@@ -135,6 +143,10 @@ def pending_commits(chain, anchor):
     return list(reversed(chain[:chain.index(anchor)]))
 
 
+class MeasureError(Exception):
+    """One revision's generator failed, or wrote output that cannot be read."""
+
+
 def measure(commit, scratch):
     worktree = scratch / "revision"
     git("worktree", "add", "--detach", str(worktree), commit)
@@ -143,8 +155,11 @@ def measure(commit, scratch):
         (worktree / ".cache/coverage").symlink_to(scratch / "cache", target_is_directory=True)
         env = {**os.environ, "GOTOOLCHAIN": "auto"}
         env.pop("GH_TOKEN", None)
-        subprocess.run(["hack/coverage/run.sh"], check=True, cwd=worktree, env=env)
-        return counts((worktree / "docs/coverage/categories.csv").read_text(), "category")
+        try:
+            subprocess.run(["hack/coverage/run.sh"], check=True, cwd=worktree, env=env)
+            return counts((worktree / "docs/coverage/categories.csv").read_text(), "category")
+        except (subprocess.CalledProcessError, OSError, ValueError, KeyError, TypeError, csv.Error) as error:
+            raise MeasureError(error) from error
     finally:
         git("worktree", "remove", "--force", str(worktree))
 
@@ -173,35 +188,102 @@ def commit_snapshot(rows, parent, scratch):
     return commit
 
 
-def publish(repo):
+def branch_history():
+    """The reporting branch's head and rows, and main's first-parent chain."""
     remote = git("ls-remote", "origin", BRANCH)
     parent = ""
     if remote:
         git("fetch", "--no-tags", "origin", BRANCH)
         parent = git("rev-parse", "FETCH_HEAD")
     source = git("show", f"{parent or 'HEAD'}:{CSV_PATH}")
-    rows = read_history(source)
-    chain = git("rev-list", "--first-parent", "HEAD").splitlines()
-    commits = pending_commits(chain, rows[-1][1])
-    if not commits and parent:
-        return
+    return parent, read_history(source), git("rev-list", "--first-parent", "HEAD").splitlines()
+
+
+def save_rows(path, rows):
+    # Replace the file in one step, so a killed run leaves a whole one.
+    partial = path.with_name(path.name + ".partial")
+    partial.write_text(write_history(rows))
+    partial.replace(path)
+
+
+def measure_pending(repo, output):
+    """Measure the revisions the reporting branch lacks. Needs no write access."""
+    _, recorded, chain = branch_history()
+    commits = pending_commits(chain, recorded[-1][1])
+    rows, skipped, failed = [], [], []
+    save_rows(output, rows)
     with tempfile.TemporaryDirectory(prefix="coverage-history-") as directory:
         scratch = Path(directory)
         (scratch / "cache").mkdir()
-        if not commits:
-            commit_snapshot(rows, parent, scratch)
         for commit in commits:
-            print(f"Recording {commit}", flush=True)
+            print(f"Measuring {commit}", flush=True)
             pr, date = pr_at(repo, commit)
-            rows.append(history_row(date, commit, pr, measure(commit, scratch)))
-            # Push every revision, so a job that times out keeps its progress.
-            parent = commit_snapshot(rows, parent, scratch)
+            try:
+                categories = measure(commit, scratch)
+            except MeasureError as error:
+                print(f"Could not measure {commit}: {error}", flush=True)
+                failed.append(commit)
+                continue
+            rows.append(history_row(date, commit, pr, categories))
+            # Save every revision, so a run that times out keeps its progress.
+            save_rows(output, rows)
+            # A later revision measured, so the earlier failures were not the
+            # run's own trouble. The history moves past them.
+            skipped += failed
+            failed = []
+    problems = []
+    if skipped:
+        problems.append("Skipped, and will not be retried: " + ", ".join(skipped))
+    if failed:
+        problems.append("Not measured, to be retried by the next run: " + ", ".join(failed))
+    if problems:
+        raise SystemExit(". ".join(problems))
+
+
+def check_new_row(row, chain):
+    if row[1] not in chain:
+        raise ValueError(f"measured revision {row[1]} is not on main's first-parent history")
+    for start in range(3, len(HEADER), 3):
+        whole, official, beyond = map(int, row[start:start + 3])
+        if official + beyond > whole:
+            raise ValueError("coverage exceeds denominator")
+
+
+def publish(measured):
+    """Append measured rows to the reporting branch. Runs no generator."""
+    if measured.stat().st_size > ROWS_LIMIT:
+        raise ValueError("measured history is too large")
+    new = parse_rows(measured.read_text())
+    parent, rows, chain = branch_history()
+    pending = pending_commits(chain, rows[-1][1])
+    on_main = set(chain)
+    position = -1
+    added = []
+    for row in new:
+        check_new_row(row, on_main)
+        # Another run may have published this revision since it was measured.
+        if row[1] not in pending:
+            continue
+        if pending.index(row[1]) <= position:
+            raise ValueError("measured revisions are out of order")
+        position = pending.index(row[1])
+        added.append(row)
+    if not added and parent:
+        return
+    with tempfile.TemporaryDirectory(prefix="coverage-history-") as directory:
+        commit_snapshot([*rows, *added], parent, Path(directory))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=("chart", "publish"))
-    if parser.parse_args().mode == "publish":
-        publish(os.environ["GITHUB_REPOSITORY"])
+    parser.add_argument("mode", choices=("chart", "measure", "publish"))
+    parser.add_argument("rows", nargs="?", type=Path, help="measured rows: written by measure, read by publish")
+    arguments = parser.parse_args()
+    if arguments.mode != "chart" and arguments.rows is None:
+        parser.error(f"{arguments.mode} needs a rows file")
+    if arguments.mode == "measure":
+        measure_pending(os.environ["GITHUB_REPOSITORY"], arguments.rows)
+    elif arguments.mode == "publish":
+        publish(arguments.rows)
     else:
         Path(SVG_PATH).write_text(chart(read_history(Path(CSV_PATH).read_text())))

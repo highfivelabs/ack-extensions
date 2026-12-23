@@ -7,7 +7,7 @@
         "name": "Review a PR adding an AWS kind",
         "teams": ["Contributors", "Reviewers"],
         "resources": ["Coverage generator", "Pull request comment"],
-        "decided": ["Compare the event's base and head using each revision's coverage generator."],
+        "decided": ["Compare the merge base and head using each revision's coverage generator."],
         "open_rows": []
       },
       {
@@ -38,7 +38,7 @@
     "caption": "The main workflow reads a data artifact for PR comments and measures merged revisions for history."
   },
   "risks": [
-    "Permissions: the measurement job uses a read-only token. The default-branch publisher uses separate jobs for comment and history writes.",
+    "Permissions: the measurement job uses a read-only token. The default-branch publisher uses separate jobs for comment and history writes, and regenerates history in a read-only job.",
     "Secrets: no repository secret or cloud credential is used. The publisher uses the built-in Actions token.",
     "The PR's generated figures can be affected by changes to its generator. The comment identifies the measured commits and links to the underlying data."
   ],

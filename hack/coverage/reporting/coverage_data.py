@@ -14,6 +14,17 @@ COLUMNS = (
     "attributes_distinct_official",
     "attributes_distinct_ours_beyond",
 )
+# What comments and history publish. Each revision's CSVs come from its own
+# generator, so only these have to be there: a column added to COLUMNS later
+# reads as zero from an older one. Renaming one of these needs a mapping here.
+REQUIRED = frozenset((
+    "resources_total",
+    "resources_official",
+    "resources_ours_beyond",
+    "attributes_distinct_total",
+    "attributes_distinct_official",
+    "attributes_distinct_ours_beyond",
+))
 ZERO = (0,) * len(COLUMNS)
 SHA = re.compile(r"[0-9a-f]{40}")
 SERVICE = re.compile(r"[A-Za-z0-9_. -]{1,100}")
@@ -34,7 +45,7 @@ def counts(rows, key):
         name = row[key]
         if not SERVICE.fullmatch(name) or name in result:
             raise ValueError(f"invalid or duplicate {key}")
-        values = tuple(int(row[column]) for column in COLUMNS)
+        values = tuple(int(row[column]) if column in REQUIRED or column in row else 0 for column in COLUMNS)
         if any(not 0 <= value <= 100_000_000 for value in values):
             raise ValueError("coverage count out of range")
         if values[1] + values[2] > values[0] or values[4] + values[5] > values[3]:
@@ -70,7 +81,7 @@ def report(before, after, old_kinds, new_kinds, base_sha, head_sha, run_url):
     lines = [
         "### Coverage delta",
         "",
-        f"Base `{base_sha[:12]}` → head `{head_sha[:12]}`. [Generator run]({run_url})",
+        f"Merge base `{base_sha[:12]}` → head `{head_sha[:12]}`. [Generator run]({run_url})",
         "",
         "Attributes count each distinct writable field once. “Extension” counts coverage beyond official ACK. Only changed services are listed.",
         "",
@@ -90,7 +101,8 @@ def report(before, after, old_kinds, new_kinds, base_sha, head_sha, run_url):
         old, new = before.get(service, ZERO), after.get(service, ZERO)
         old_names, new_names = old_kinds.get(service, set()), new_kinds.get(service, set())
         if old != new or old_names != new_names:
-            line = row(service, old, new, new_names - old_names, old_names - new_names)
+            # A code span keeps GitHub from linking a name from the artifact.
+            line = row(f"`{service}`", old, new, new_names - old_names, old_names - new_names)
             size = len(line.encode()) + 1
             if used + size > 60_000:
                 omitted += 1
