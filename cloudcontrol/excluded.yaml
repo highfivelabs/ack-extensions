@@ -75,6 +75,7 @@ types:
   AWS::Redshift::ClusterSubnetGroup: "build from ACK redshift-controller main as an ACK-generated kind (plan section 3); pull request #226, HFL-1548"
   # Tier 3 (batch 15), open ACK pull requests that add the type, read-only
   # 2026-11-12 (CLAUDE.md: upstream first).
+  AWS::Backup::BackupAccessPoint: "its access policy is create-only, never returned and a free-form object, so an edit (revoking an account, say) would be ignored with the object still synced; needs the reconciler to refuse it (HFL-1659)"
   AWS::ODB::CloudVmCluster: "AWS shortens two create-only ARNs to IDs (the schema's propertyTransform), which the generic reconciler does not apply: a cluster made with an ARN would turn terminal (HFL-1659)"
   AWS::Cassandra::Type: "AWS lower-cases field types (the schema's propertyTransform), which the generic reconciler does not apply, on a create-only property (HFL-1556)"
   AWS::FSx::DataRepositoryAssociation: "ACK's fsx-controller has it (v0.6.0)"

@@ -3401,13 +3401,15 @@ kind that runs any template is a security call for the builder.
 
 ### 6.51e The rest of the types the batch tool skips (HFL-1659)
 
-Twenty-nine types added by hand to `cloudcontrol/types.yaml` (2026-12-23) for the
+Twenty-eight types added by hand to `cloudcontrol/types.yaml` (2026-12-23) for the
 same reason as 6.51d: a free-form JSON node, or a rule CEL cannot state.
 Schema fake only; live runs are owed, and several need a paid service
 (FSx, EMR). A resource policy's document is an open JSON object, as in
-ACK's own kinds. Four more stay out, with the reason in
+ACK's own kinds. Five more stay out, with the reason in
 `cloudcontrol/excluded.yaml`: ODB `CloudVmCluster` (AWS shortens two
-create-only ARNs to IDs, so an object made with an ARN would turn terminal), SES `MailManagerIngressPoint` (its SMTP
+create-only ARNs to IDs, so an object made with an ARN would turn terminal),
+Backup `BackupAccessPoint` (an edit to its create-only access policy would
+be ignored, not refused), SES `MailManagerIngressPoint` (its SMTP
 password would sit in the spec as plain text: the generator cannot make a
 Secret reference inside a write-only object), Amplify UI Builder `Component`
 and IoT TwinMaker `Entity`. OpenSearch Serverless `Index`:

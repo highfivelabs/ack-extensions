@@ -25,9 +25,9 @@
 | --- | ---: |
 | moto | 76 |
 | none | 2 |
-| schema fake only | 1384 |
+| schema fake only | 1383 |
 
-Upjet's flag on the same kinds: tested 475, not tested 85, no Upjet resource 902.
+Upjet's flag on the same kinds: tested 475, not tested 85, no Upjet resource 901.
 
 ## Our ACK-generated kinds: Upjet's references against `generator.yaml`
 

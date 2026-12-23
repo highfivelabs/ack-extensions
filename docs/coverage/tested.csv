@@ -113,7 +113,6 @@ Cloud Control,b2bi,Capability,schema fake only,never,unproven on moto: moto 5.2.
 Cloud Control,b2bi,Partnership,schema fake only,never,unproven on moto: moto 5.2.5 has no b2bi; on the schema fake only,,none,0
 Cloud Control,b2bi,Profile,schema fake only,never,unproven on moto: moto 5.2.5 has no b2bi; on the schema fake only,,none,0
 Cloud Control,b2bi,Transformer,schema fake only,never,unproven on moto: moto 5.2.5 has no b2bi; on the schema fake only,,none,0
-Cloud Control,backup,BackupAccessPoint,schema fake only,never,unproven on moto: no moto proof yet; on the schema fake only,,none,0
 Cloud Control,backup,Framework,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has backup); on the schema fake only,aws_backup_framework,yes,0
 Cloud Control,backup,LegalHold,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has backup); on the schema fake only,,none,0
 Cloud Control,backup,ReportPlan,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has backup); on the schema fake only,aws_backup_report_plan,yes,0

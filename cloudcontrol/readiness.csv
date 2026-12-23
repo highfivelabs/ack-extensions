@@ -1282,7 +1282,7 @@ AWS::ObservabilityAdmin::TelemetryPipelines,observabilityadmin,TelemetryPipeline
 AWS::ObservabilityAdmin::TelemetryRule,observabilityadmin,TelemetryRule,other,FULLY_MUTABLE,,TelemetryRule (Cloud Control),ok,0,0,0,1,1,true
 AWS::ODB::CloudAutonomousVmCluster,odb,CloudAutonomousVmCluster,other,FULLY_MUTABLE,,CloudAutonomousVmCluster (Cloud Control),ok,0,0,0,0,2,true
 AWS::ODB::CloudExadataInfrastructure,odb,CloudExadataInfrastructure,other,FULLY_MUTABLE,,CloudExadataInfrastructure (Cloud Control),ok,0,0,0,0,1,true
-AWS::ODB::CloudVmCluster,odb,CloudVmCluster,other,FULLY_MUTABLE,,CloudVmCluster (Cloud Control),ok,0,1,0,1,2,true
+AWS::ODB::CloudVmCluster,odb,CloudVmCluster,other,FULLY_MUTABLE,,,ok,0,1,0,1,2,true
 AWS::ODB::OdbNetwork,odb,OdbNetwork,other,FULLY_MUTABLE,,OdbNetwork (Cloud Control),ok,0,0,8,10,1,true
 AWS::ODB::OdbPeeringConnection,odb,OdbPeeringConnection,other,FULLY_MUTABLE,,OdbPeeringConnection (Cloud Control),ok,0,0,2,4,1,true
 AWS::Omics::AnnotationStore,omics,AnnotationStore,other,FULLY_MUTABLE,,AnnotationStore (Cloud Control),ok,0,0,0,0,1,true

@@ -3202,8 +3202,6 @@ types:
     unproven: "no moto proof yet; on the schema fake only"
   - typeName: AWS::ARCRegionSwitch::Plan
     unproven: "no moto proof yet; on the schema fake only"
-  - typeName: AWS::Backup::BackupAccessPoint
-    unproven: "no moto proof yet; on the schema fake only"
   - typeName: AWS::BCM::Dashboard
     unproven: "no moto proof yet; on the schema fake only"
   - typeName: AWS::Bedrock::Flow

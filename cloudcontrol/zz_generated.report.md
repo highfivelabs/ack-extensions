@@ -1405,7 +1405,6 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::AmplifyUIBuilder::Theme` | `Theme.amplifyuibuilder.cloudcontrol.aws.hfl.dev` | 6 | 3 | 4 | 0 | 2 | 0 |
 | `AWS::ApiGateway::DomainNameV2` | `DomainNameV2.apigateway.cloudcontrol.aws.hfl.dev` | 8 | 2 | 6 | 0 | 1 | 0 |
 | `AWS::ARCRegionSwitch::Plan` | `Plan.arcregionswitch.cloudcontrol.aws.hfl.dev` | 13 | 6 | 8 | 0 | 8 | 52 |
-| `AWS::Backup::BackupAccessPoint` | `BackupAccessPoint.backup.cloudcontrol.aws.hfl.dev` | 5 | 8 | 6 | 0 | 0 | 5 |
 | `AWS::BCM::Dashboard` | `Dashboard.bcm.cloudcontrol.aws.hfl.dev` | 4 | 4 | 0 | 0 | 11 | 9 |
 | `AWS::Bedrock::Flow` | `Flow.bedrock.cloudcontrol.aws.hfl.dev` | 10 | 7 | 3 | 0 | 2 | 35 |
 | `AWS::Bedrock::FlowVersion` | `FlowVersion.bedrock.cloudcontrol.aws.hfl.dev` | 2 | 8 | 4 | 0 | 1 | 32 |
@@ -18401,18 +18400,6 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - IAM actions (14): `arc-region-switch:CreatePlan`, `arc-region-switch:DeletePlan`, `arc-region-switch:GetPlan`, `arc-region-switch:ListRoute53HealthChecks`, `arc-region-switch:ListTagsForResource`, `arc-region-switch:TagResource`, `arc-region-switch:UntagResource`, `arc-region-switch:UpdatePlan`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iam:PassRole`
 - Sensitive IAM actions: `iam:PassRole`
 - Left out (list handler only): `arc-region-switch:ListPlans`
-
-## `AWS::Backup::BackupAccessPoint`
-
-- Secret references (opted in, `secrets` in types.yaml): none
-- Write-only kept as plain fields: `/properties/AccessPointPolicy`, `/properties/AccessPointInTime`
-- Of those, write-only strings that could be opted in if they are secrets: `/properties/AccessPointInTime`
-- Create-only paths without a CEL rule: `/properties/AccessPointPolicy (free-form value)`
-- Nodes made `x-kubernetes-preserve-unknown-fields`: none
-- Read-only properties nested in writable objects (dropped): none
-- IAM actions (15): `backup:CreateBackupAccessPoint`, `backup:DeleteBackupAccessPoint`, `backup:DescribeBackupAccessPoint`, `backup:ListTags`, `backup:TagResource`, `backup:UntagResource`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `s3:CreateAccessPoint`, `s3:DeleteAccessPoint`, `s3:GetAccessPoint`, `s3:PutAccessPointPolicy`
-- Sensitive IAM actions: none
-- Left out (list handler only): `backup:ListBackupAccessPoints`
 
 ## `AWS::BCM::Dashboard`
 

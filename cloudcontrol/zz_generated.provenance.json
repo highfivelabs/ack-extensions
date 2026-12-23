@@ -659,12 +659,6 @@
     },
     {
       "group": "backup.cloudcontrol.aws.hfl.dev",
-      "kind": "BackupAccessPoint",
-      "typeName": "AWS::Backup::BackupAccessPoint",
-      "sha256": "d3042083a164650387f2c16d268995009b2be98bee8906a56e59e7f758b2962a"
-    },
-    {
-      "group": "backup.cloudcontrol.aws.hfl.dev",
       "kind": "Framework",
       "typeName": "AWS::Backup::Framework",
       "sha256": "647c83a4e544098eca5bc420f8920effb1438c47b654be4fa593a04df6a7bc6a"

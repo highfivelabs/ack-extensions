@@ -1394,7 +1394,6 @@ resources:
   - amplifyuibuilder.cloudcontrol.aws.hfl.dev_themes.yaml
   - apigateway.cloudcontrol.aws.hfl.dev_domainnamev2s.yaml
   - arcregionswitch.cloudcontrol.aws.hfl.dev_plans.yaml
-  - backup.cloudcontrol.aws.hfl.dev_backupaccesspoints.yaml
   - bcm.cloudcontrol.aws.hfl.dev_dashboards.yaml
   - bedrock.cloudcontrol.aws.hfl.dev_flows.yaml
   - bedrock.cloudcontrol.aws.hfl.dev_flowversions.yaml

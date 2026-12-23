@@ -3337,7 +3337,6 @@ AWS::AmplifyUIBuilder::Form,Form.amplifyuibuilder.cloudcontrol.aws.hfl.dev,entry
 AWS::AmplifyUIBuilder::Theme,Theme.amplifyuibuilder.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::ApiGateway::DomainNameV2,DomainNameV2.apigateway.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::ARCRegionSwitch::Plan,Plan.arcregionswitch.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
-AWS::Backup::BackupAccessPoint,BackupAccessPoint.backup.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::BCM::Dashboard,Dashboard.bcm.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::Bedrock::Flow,Flow.bedrock.cloudcontrol.aws.hfl.dev,entry,aws_bedrockagent_flow,tested,bedrockagent.aws.upbound.io/Flow,hack/upjet/provider-upjet-aws.json:13551,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:100
 AWS::Bedrock::Flow,Flow.bedrock.cloudcontrol.aws.hfl.dev,reference,customer_encryption_key_arn -> CustomerEncryptionKeyArn,applied,customerEncryptionKeyRef: Key.kms.services.k8s.aws status.ackResourceMetadata.arn,hack/upjet/provider-upjet-aws.json:13566,crossplane-contrib/provider-upjet-aws@v2.10.0 config/cluster/bedrockagent/config.go:115
