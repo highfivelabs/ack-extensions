@@ -29,6 +29,7 @@ import (
 	cctypes "github.com/aws/aws-sdk-go-v2/service/cloudcontrol/types"
 	"github.com/go-logr/logr"
 	corev1 "k8s.io/api/core/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/cfn"
@@ -225,15 +226,13 @@ func (m *manager) observe(latest *resource, desired *resource, id string, props 
 // identifierFromSpec is the identifier when every primary-identifier
 // property is writable and set (a name the user chose), else "".
 func (m *manager) identifierFromSpec(r *resource) string {
-	names, _ := cfn.Names(m.s.Properties)
 	readOnly := m.s.Sets().ReadOnly
-	spec := r.spec()
 	var parts []string
 	for _, p := range m.s.PrimaryIdentifierNames() {
-		if readOnly.Has(cfn.Pointer(p)) {
+		if readOnly.Covers(cfn.Pointer(p)) {
 			return ""
 		}
-		v, ok := spec[names.ToField[p]].(string)
+		v, ok, _ := unstructured.NestedString(r.spec(), m.s.FieldPath(strings.Split(p, "/"))...)
 		if !ok || v == "" {
 			return ""
 		}

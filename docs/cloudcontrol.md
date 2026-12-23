@@ -200,6 +200,7 @@ reconciler does the rest. Nothing in it names a type.
 - **Adoption.** ACK's `adoption-policy: adopt` (or `adopt-or-create`) with
   `adoption-fields` naming the primary identifier by field
   (`{"transitGatewayRouteTableId": "tgw-rtb-..."}`) or `{"identifier": ...}`;
+  a part inside an object is named by its path (`schedule.scheduleId`);
   adoption fills spec from AWS. A type whose primary identifier is a name
   the user writes is read by that name, as ACK's generated kinds do.
   On an object with `adoption-policy: adopt` that lists no tags, the

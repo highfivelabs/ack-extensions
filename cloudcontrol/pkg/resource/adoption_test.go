@@ -121,3 +121,38 @@ func TestACKIdentifierFieldsCoverReplacements(t *testing.T) {
 		}
 	}
 }
+
+// A refresh schedule's identifier has a part inside an object: it is read
+// from the spec and from adoption-fields like any other.
+func TestNestedIdentifier(t *testing.T) {
+	ty := registry.ByTypeName("AWS::QuickSight::RefreshSchedule")
+	m := &manager{t: ty, s: ty.Schema()}
+	const want = "111111111111|data|daily"
+	r := &resource{t: ty, u: &unstructured.Unstructured{Object: map[string]any{"spec": map[string]any{
+		"awsAccountId": "111111111111", "dataSetId": "data",
+		"schedule": map[string]any{"scheduleId": "daily"},
+	}}}}
+	if got := m.identifierFromSpec(r); got != want {
+		t.Errorf("from the spec: %q, want %q", got, want)
+	}
+	r = &resource{t: ty, u: &unstructured.Unstructured{Object: map[string]any{"spec": map[string]any{
+		"schedule": map[string]any{"refreshType": "FULL_REFRESH"},
+	}}}}
+	if got := m.identifierFromSpec(r); got != "" {
+		t.Errorf("without it: %q, want none", got)
+	}
+	fields := map[string]string{"awsAccountId": "111111111111", "dataSetId": "data"}
+	if err := r.PopulateResourceFromAnnotation(fields); err == nil || !strings.Contains(err.Error(), "schedule.scheduleId") {
+		t.Errorf("adoption-fields without it: %v", err)
+	}
+	fields["schedule.scheduleId"] = "daily"
+	if err := r.PopulateResourceFromAnnotation(fields); err != nil {
+		t.Fatal(err)
+	}
+	if r.identifier() != want || m.identifierFromSpec(r) != want {
+		t.Errorf("adopted: identifier %q, spec %v", r.identifier(), r.spec())
+	}
+	if v, _, _ := unstructured.NestedString(r.spec(), "schedule", "refreshType"); v != "FULL_REFRESH" {
+		t.Error("the rest of the object is lost")
+	}
+}

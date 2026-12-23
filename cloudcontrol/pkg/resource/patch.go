@@ -103,6 +103,13 @@ func Patch(s *cfn.Schema, desired, observed map[string]any, writeOnlyChanged boo
 var alwaysSent = map[string][]string{
 	// Left out, the handler rotates the secret at once.
 	"AWS::SecretsManager::RotationSchedule": {"RotateImmediatelyOnUpdate"},
+	// The handler may delete locales, with their intents and slots, and a
+	// replica, so an update without them could empty the bot; the others say
+	// what the locales are built from. Not seen on AWS yet.
+	"AWS::Lex::Bot": {
+		"BotLocales", "BotFileS3Location", "AutoBuildBotLocales", "TestBotAliasSettings",
+		"TestBotAliasTags", "Replication", "BotMembers",
+	},
 }
 
 func withAlwaysSent(s *cfn.Schema, desired map[string]any, ops []Op) []Op {

@@ -3472,12 +3472,16 @@ live runs are owed.
   filled a status object that is one of several shapes with a string.
 - **QuickSight `RefreshSchedule`.** Its identifier has a part inside an
   object (`schedule.scheduleId`), which the schema does not mark required
-  and the fake's example left out. Give it: AWS needs it.
+  and the fake's example left out. Give it: AWS needs it. The reconciler now
+  reads such a part from the spec and from `adoption-fields`
+  (`TestNestedIdentifier`), which S3 `StorageLens` gains too.
 - **Lex `Bot`.** All its 57 free-form nodes are one leaf: a slot value's
   nested values, which are the same shape again. Everything else is checked.
   Its CRD is 242 KB as stored, the largest here, against the API server's
   1.5 MB limit. AWS never returns `botLocales` (the intents and slots), so a
-  change made to them outside is not seen; an edit is sent.
+  change made to them outside is not seen; an edit is sent. Its write-only
+  properties go with every update: the update handler may delete locales,
+  so one without them could empty the bot. Not seen on AWS.
 
 SageMaker `Device` had the same gap as `RefreshSchedule`, but AWS ended
 SageMaker Edge Manager on 2024-04-26 and its API no longer works: no kind
