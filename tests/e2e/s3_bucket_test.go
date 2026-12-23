@@ -16,6 +16,7 @@ import (
 	"github.com/aws/smithy-go"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/client-go/util/retry"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/highfivelabs/ack-extensions/pkg/test/harness"
@@ -131,12 +132,15 @@ func TestBucket(t *testing.T) {
 	})
 
 	t.Run("its tags change", func(t *testing.T) {
-		obj := &s3v1.Bucket{}
-		if err := env.Client.Get(ctx, client.ObjectKeyFromObject(b), obj); err != nil {
-			t.Fatal(err)
-		}
-		obj.Spec.Tagging = &s3v1.Tagging{TagSet: []*s3v1.Tag{{Key: aws.String("team"), Value: aws.String("data")}}}
-		if err := env.Client.Update(ctx, obj); err != nil {
+		// The controller writes the object at each resync, so this may conflict.
+		if err := retry.RetryOnConflict(retry.DefaultRetry, func() error {
+			obj := &s3v1.Bucket{}
+			if err := env.Client.Get(ctx, client.ObjectKeyFromObject(b), obj); err != nil {
+				return err
+			}
+			obj.Spec.Tagging = &s3v1.Tagging{TagSet: []*s3v1.Tag{{Key: aws.String("team"), Value: aws.String("data")}}}
+			return env.Client.Update(ctx, obj)
+		}); err != nil {
 			t.Fatal(err)
 		}
 		harness.Eventually(t, 60*time.Second, "new tags in the cloud", func() error {
