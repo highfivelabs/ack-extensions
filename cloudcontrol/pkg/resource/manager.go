@@ -444,14 +444,17 @@ func (m *manager) Update(ctx context.Context, desiredRes, latestRes acktypes.AWS
 	if err != nil {
 		return m.onError(out, err)
 	}
-	out.setDigest(digest)
-	if len(ops) == 0 {
-		return m.onSuccess(out)
-	}
-	if ackrt.IsAdopted(desired) || ackrt.NeedAdoption(desired) {
+	// An object made here keeps its adoption policy but is never marked
+	// adopted. Refused before the digest is stored: nothing was sent.
+	adopted := ackrt.IsAdopted(desired) || ackrt.NeedAdoption(desired) && !(&descriptor{t: m.t}).IsManaged(desired)
+	if len(ops) > 0 && adopted {
 		if err := undeclaredOnceAdopted(m.t.TypeName, model); err != nil {
 			return m.onError(out, err)
 		}
+	}
+	out.setDigest(digest)
+	if len(ops) == 0 {
+		return m.onSuccess(out)
 	}
 	body, _ := json.Marshal(ops)
 	o, err := m.api.UpdateResource(ctx, &cloudcontrol.UpdateResourceInput{
