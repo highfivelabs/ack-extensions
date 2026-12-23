@@ -184,6 +184,7 @@ Cloud Control,cases,Field,schema fake only,never,unproven on moto: moto 5.2.5 ha
 Cloud Control,cases,Layout,schema fake only,never,unproven on moto: moto 5.2.5 has no cases; on the schema fake only,,none,0
 Cloud Control,cases,RelatedItem,schema fake only,never,unproven on moto: moto 5.2.5 has no cases; on the schema fake only,,none,0
 Cloud Control,cases,Template,schema fake only,never,unproven on moto: moto 5.2.5 has no cases; on the schema fake only,,none,0
+Cloud Control,cassandra,Type,schema fake only,never,unproven on moto: no moto proof yet; on the schema fake only,,none,0
 Cloud Control,ce,AnomalyMonitor,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has ce); on the schema fake only,aws_ce_anomaly_monitor,yes,0
 Cloud Control,ce,AnomalySubscription,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has ce); on the schema fake only,aws_ce_anomaly_subscription,no,0
 Cloud Control,ce,CostCategory,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has ce); on the schema fake only,aws_ce_cost_category,no,0
@@ -1008,6 +1009,7 @@ Cloud Control,observabilityadmin,TelemetryPipelines,schema fake only,never,unpro
 Cloud Control,observabilityadmin,TelemetryRule,schema fake only,never,unproven on moto: moto 5.2.5 has no observabilityadmin; on the schema fake only,,none,0
 Cloud Control,odb,CloudAutonomousVmCluster,schema fake only,never,unproven on moto: moto 5.2.5 has no odb; on the schema fake only,,none,0
 Cloud Control,odb,CloudExadataInfrastructure,schema fake only,never,unproven on moto: moto 5.2.5 has no odb; on the schema fake only,,none,0
+Cloud Control,odb,CloudVmCluster,schema fake only,never,unproven on moto: moto 5.2.5 has no odb; on the schema fake only,,none,0
 Cloud Control,odb,OdbNetwork,schema fake only,never,unproven on moto: moto 5.2.5 has no odb; on the schema fake only,,none,0
 Cloud Control,odb,OdbPeeringConnection,schema fake only,never,unproven on moto: moto 5.2.5 has no odb; on the schema fake only,,none,0
 Cloud Control,omics,AnnotationStore,schema fake only,never,unproven on moto: moto 5.2.5 has no omics; on the schema fake only,,none,0
@@ -1312,6 +1314,7 @@ Cloud Control,ses,MailManagerAddonInstance,schema fake only,never,unproven on mo
 Cloud Control,ses,MailManagerAddonSubscription,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has ses); on the schema fake only,,none,0
 Cloud Control,ses,MailManagerAddressList,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has ses); on the schema fake only,,none,0
 Cloud Control,ses,MailManagerArchive,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has ses); on the schema fake only,,none,0
+Cloud Control,ses,MailManagerIngressPoint,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has ses); on the schema fake only,,none,0
 Cloud Control,ses,MailManagerRelay,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has ses); on the schema fake only,,none,0
 Cloud Control,ses,MailManagerRuleSet,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has ses); on the schema fake only,,none,0
 Cloud Control,ses,MailManagerTrafficPolicy,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has ses); on the schema fake only,,none,0

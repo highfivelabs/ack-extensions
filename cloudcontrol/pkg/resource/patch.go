@@ -7,6 +7,9 @@ import (
 	"fmt"
 	"slices"
 	"sort"
+	"strings"
+
+	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/cfn"
 )
@@ -110,6 +113,28 @@ var alwaysSent = map[string][]string{
 		"BotLocales", "BotFileS3Location", "AutoBuildBotLocales", "TestBotAliasSettings",
 		"TestBotAliasTags", "Replication", "BotMembers",
 	},
+}
+
+// declaredOnceAdopted are write-only properties of which an adopted resource's
+// object must declare one: AWS does not say what they are, so the adoption
+// cannot fill them in, and an update without them may remove what they made.
+var declaredOnceAdopted = map[string][]string{
+	"AWS::Lex::Bot": {"BotLocales", "BotFileS3Location"},
+}
+
+// undeclaredOnceAdopted refuses the update of an adopted resource that lacks
+// them.
+func undeclaredOnceAdopted(typeName string, desired map[string]any) error {
+	needed := declaredOnceAdopted[typeName]
+	if len(needed) == 0 || slices.ContainsFunc(needed, func(k string) bool { return desired[k] != nil }) {
+		return nil
+	}
+	var fields []string
+	for _, k := range needed {
+		fields = append(fields, "spec."+cfn.FieldName(k))
+	}
+	return ackerr.NewTerminalError(fmt.Errorf("the resource was adopted and AWS does not return its %s: an update without it could remove what is there, so none is sent; declare it as it is in AWS, or only observe the resource (krm.hfl.dev/reconcile-policy: observe)",
+		strings.Join(fields, " or ")))
 }
 
 func withAlwaysSent(s *cfn.Schema, desired map[string]any, ops []Op) []Op {

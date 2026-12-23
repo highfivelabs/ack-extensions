@@ -250,7 +250,7 @@ cases,RelatedItem,7,,0,RelatedItem (Cloud Control),7,0,false,ours RelatedItem (C
 cases,Template,10,,0,Template (Cloud Control),10,0,false,ours Template (Cloud Control) unproven on fake: moto 5.2.5 has no cases; on the schema fake only,10,0,10,0
 cassandra,Keyspace,6,Keyspace,5,,0,1,false,,6,5,0,1
 cassandra,Table,48,Table,10,,0,38,false,official_unmapped=10,40,10,0,30
-cassandra,Type,4,,0,,0,4,false,"not yet: AWS lower-cases field types (the schema's propertyTransform), which the generic reconciler does not apply, on a create-only property (HFL-1556)",4,0,0,4
+cassandra,Type,4,,0,Type (Cloud Control),4,0,false,ours Type (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,4,0,4,0
 ce,AnomalyMonitor,6,,0,AnomalyMonitor (Cloud Control),6,0,false,ours AnomalyMonitor (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ce); on the schema fake only,6,0,6,0
 ce,AnomalySubscription,9,,0,AnomalySubscription (Cloud Control),9,0,false,ours AnomalySubscription (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ce); on the schema fake only,9,0,9,0
 ce,CostCategory,7,,0,CostCategory (Cloud Control),7,0,false,ours CostCategory (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ce); on the schema fake only,7,0,7,0
@@ -1305,7 +1305,7 @@ observabilityadmin,TelemetryPipelines,4,,0,TelemetryPipelines (Cloud Control),4,
 observabilityadmin,TelemetryRule,39,,0,TelemetryRule (Cloud Control),39,0,false,ours TelemetryRule (Cloud Control) unproven on fake: moto 5.2.5 has no observabilityadmin; on the schema fake only,10,0,10,0
 odb,CloudAutonomousVmCluster,24,,0,CloudAutonomousVmCluster (Cloud Control),24,0,false,ours CloudAutonomousVmCluster (Cloud Control) unproven on fake: moto 5.2.5 has no odb; on the schema fake only,24,0,24,0
 odb,CloudExadataInfrastructure,20,,0,CloudExadataInfrastructure (Cloud Control),20,0,false,ours CloudExadataInfrastructure (Cloud Control) unproven on fake: moto 5.2.5 has no odb; on the schema fake only,20,0,20,0
-odb,CloudVmCluster,28,,0,,0,28,false,"not yet: AWS shortens two create-only ARNs to IDs (the schema's propertyTransform), which the generic reconciler does not apply: a cluster made with an ARN would turn terminal (HFL-1659)",28,0,0,28
+odb,CloudVmCluster,28,,0,CloudVmCluster (Cloud Control),28,0,false,ours CloudVmCluster (Cloud Control) unproven on fake: moto 5.2.5 has no odb; on the schema fake only,28,0,28,0
 odb,OdbNetwork,18,,0,OdbNetwork (Cloud Control),18,0,false,ours OdbNetwork (Cloud Control) unproven on fake: moto 5.2.5 has no odb; on the schema fake only,18,0,18,0
 odb,OdbPeeringConnection,7,,0,OdbPeeringConnection (Cloud Control),7,0,false,ours OdbPeeringConnection (Cloud Control) unproven on fake: moto 5.2.5 has no odb; on the schema fake only,7,0,7,0
 omics,AnnotationStore,10,,0,AnnotationStore (Cloud Control),10,0,false,ours AnnotationStore (Cloud Control) unproven on fake: moto 5.2.5 has no omics; on the schema fake only,10,0,10,0
@@ -1718,7 +1718,7 @@ ses,MailManagerAddonInstance,3,,0,MailManagerAddonInstance (Cloud Control),3,0,f
 ses,MailManagerAddonSubscription,3,,0,MailManagerAddonSubscription (Cloud Control),3,0,false,ours MailManagerAddonSubscription (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ses); on the schema fake only,3,0,3,0
 ses,MailManagerAddressList,3,,0,MailManagerAddressList (Cloud Control),3,0,false,ours MailManagerAddressList (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ses); on the schema fake only,3,0,3,0
 ses,MailManagerArchive,5,,0,MailManagerArchive (Cloud Control),5,0,false,ours MailManagerArchive (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ses); on the schema fake only,5,0,5,0
-ses,MailManagerIngressPoint,15,,0,,0,15,false,"not yet: its SMTP password sits inside a write-only object, where `secrets` cannot make it a Secret reference yet, it would be plain text in the spec (HFL-1659)",15,0,0,15
+ses,MailManagerIngressPoint,15,,0,MailManagerIngressPoint (Cloud Control),15,0,false,ours MailManagerIngressPoint (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ses); on the schema fake only,15,0,15,0
 ses,MailManagerRelay,7,,0,MailManagerRelay (Cloud Control),7,0,false,ours MailManagerRelay (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ses); on the schema fake only,7,0,7,0
 ses,MailManagerRuleSet,96,,0,MailManagerRuleSet (Cloud Control),96,0,false,ours MailManagerRuleSet (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ses); on the schema fake only,78,0,78,0
 ses,MailManagerTrafficPolicy,25,,0,MailManagerTrafficPolicy (Cloud Control),25,0,false,ours MailManagerTrafficPolicy (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ses); on the schema fake only,25,0,25,0

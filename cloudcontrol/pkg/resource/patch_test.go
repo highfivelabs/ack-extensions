@@ -4,10 +4,16 @@
 package resource
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"strings"
 	"testing"
+
+	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
+	"github.com/go-logr/logr"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/registry"
 )
@@ -165,6 +171,7 @@ func TestBotUpdateKeepsItsLocales(t *testing.T) {
 	}
 }
 
+<<<<<<< HEAD
 // AWS rewrites some values as the type's schema says. A create-only one it
 // rewrote was refused as a change, which left the object terminal once made;
 // another was sent again on every resync.
@@ -191,6 +198,47 @@ func TestRewrittenValuesAreNoChange(t *testing.T) {
 		ops, err := Patch(registry.ByTypeName(c.typ).Schema(), c.declared, c.aws, false)
 		if (err != nil) != c.terminal || (len(ops) > 0) != c.changed {
 			t.Errorf("%s: declared %v, AWS %v: operations %v, error %v", c.typ, c.declared, c.aws, ops, err)
+=======
+// A bot taken on without its locales is not updated: AWS does not return
+// them, and the update could remove them. One made without any, or taken on
+// with them, is.
+func TestAdoptedBotNeedsItsLocales(t *testing.T) {
+	ty := registry.ByTypeName("AWS::Lex::Bot")
+	bot := func(description string, locales bool, annotations map[string]string) *resource {
+		spec := map[string]any{"name": "b", "description": description}
+		if locales {
+			spec["botLocales"] = []any{map[string]any{"localeId": "en_US", "nluConfidenceThreshold": 0.4}}
+		}
+		r := &resource{t: ty, u: &unstructured.Unstructured{Object: map[string]any{"spec": spec}}}
+		r.u.SetAnnotations(annotations)
+		r.setIdentifier("BOT1")
+		return r
+	}
+	adopted := map[string]string{ackv1alpha1.AnnotationAdopted: "true"}
+	adopting := map[string]string{ackv1alpha1.AnnotationAdoptionPolicy: "adopt"}
+	for name, c := range map[string]struct {
+		desired *resource
+		sent    int
+	}{
+		"adopted without them":   {bot("new", false, adopted), 0},
+		"adopting without them":  {bot("new", false, adopting), 0},
+		"adopted with them":      {bot("new", true, adopted), 2},
+		"made without them":      {bot("new", false, nil), 1},
+		"adopted, nothing to do": {bot("old", false, adopted), 0},
+	} {
+		api := &patches{}
+		m := &manager{t: ty, s: ty.Schema(), log: logr.Discard(), api: api}
+		out, err := m.Update(context.Background(), c.desired, bot("old", false, nil), nil)
+		if len(api.ops) != c.sent {
+			t.Errorf("%s: %d operations, want %d: %v", name, len(api.ops), c.sent, api.ops)
+		}
+		refused := c.sent == 0 && name != "adopted, nothing to do"
+		if (err != nil) != refused {
+			t.Errorf("%s: error %v", name, err)
+		}
+		if refused && !strings.Contains(fmt.Sprint(out.(*resource).u.Object["status"]), "spec.botLocales or spec.botFileS3Location") {
+			t.Errorf("%s: the status does not say what to declare", name)
+>>>>>>> feat/hfl-1582-nested-identifiers
 		}
 	}
 }
