@@ -137,6 +137,8 @@ noKind:
     types: [AWS::Lambda::EventInvokeConfig]
   - why: "declared through another kind: our Permission is a statement of it"
     types: [AWS::Lambda::ResourcePolicy]
+  - why: "declared through another kind: the older form of our PrincipalPermissions, which has every setting of it"
+    types: [AWS::LakeFormation::Permissions]
   - why: "declared through another kind: our LogGroup has metricFilters"
     types: [AWS::Logs::MetricFilter]
   - why: "declared through another kind: ACK's RecordSet, one for each record"

@@ -55,22 +55,13 @@ rank,service,resource,tier,terraform,upjet_kind,upjet_tested,external_name,refer
 54,appmesh,VirtualRouter,3,aws_appmesh_virtual_router,appmesh.aws.upbound.io/VirtualRouter,yes,provider,1,0,2,,NON_PROVISIONABLE,not provisionable,,false
 55,appmesh,VirtualService,3,aws_appmesh_virtual_service,appmesh.aws.upbound.io/VirtualService,yes,provider,3,0,2,,NON_PROVISIONABLE,not provisionable,,false
 56,mediastore,Container,3,aws_media_store_container,mediastore.aws.upbound.io/Container,yes,name,0,0,1,,NON_PROVISIONABLE,not provisionable,,false
-57,pinpoint,App,3,aws_pinpoint_app,pinpoint.aws.upbound.io/App,yes,provider,0,0,2,,NON_PROVISIONABLE,not provisionable,,false
-58,pinpoint,SMSChannel,3,aws_pinpoint_sms_channel,pinpoint.aws.upbound.io/SMSChannel,yes,custom,1,0,1,,NON_PROVISIONABLE,not provisionable,,false
-59,glue,DevEndpoint,3,aws_glue_dev_endpoint,,no,name,0,0,0,,NON_PROVISIONABLE,not provisionable,,false
-60,pinpoint,ADMChannel,3,aws_pinpoint_adm_channel,,no,custom,0,0,0,,NON_PROVISIONABLE,not provisionable,,false
-61,pinpoint,APNSChannel,3,aws_pinpoint_apns_channel,,no,custom,0,0,0,,NON_PROVISIONABLE,not provisionable,,false
-62,pinpoint,APNSSandboxChannel,3,aws_pinpoint_apns_sandbox_channel,,no,custom,0,0,0,,NON_PROVISIONABLE,not provisionable,,false
-63,pinpoint,APNSVoipChannel,3,aws_pinpoint_apns_voip_channel,,no,custom,0,0,0,,NON_PROVISIONABLE,not provisionable,,false
-64,pinpoint,APNSVoipSandboxChannel,3,aws_pinpoint_apns_voip_sandbox_channel,,no,custom,0,0,0,,NON_PROVISIONABLE,not provisionable,,false
-65,pinpoint,BaiduChannel,3,aws_pinpoint_baidu_channel,,no,custom,0,0,0,,NON_PROVISIONABLE,not provisionable,,false
-66,pinpoint,EmailChannel,3,aws_pinpoint_email_channel,,no,custom,0,0,0,,NON_PROVISIONABLE,not provisionable,,false
-67,pinpoint,EventStream,3,aws_pinpoint_event_stream,,no,custom,0,0,0,,NON_PROVISIONABLE,not provisionable,,false
-68,pinpoint,GCMChannel,3,aws_pinpoint_gcm_channel,,no,custom,0,0,0,,NON_PROVISIONABLE,not provisionable,,false
-69,ec2,Route,1,aws_route,ec2.aws.upbound.io/Route,yes,custom,10,10,2,,FULLY_MUTABLE,ok,ACK `RouteTable.spec.routes[]` (14 route fields),false
-70,ec2,SubnetRouteTableAssociation,1,aws_main_route_table_association aws_route_table_association,ec2.aws.upbound.io/MainRouteTableAssociation ec2.aws.upbound.io/RouteTableAssociation,yes,provider,5,5,2,,IMMUTABLE,ok,ACK `Subnet.spec.routeTables[]` and `routeTableRefs`,false
-71,ec2,VPCDHCPOptionsAssociation,1,aws_vpc_dhcp_options_association,ec2.aws.upbound.io/VPCDHCPOptionsAssociation,yes,provider,2,2,1,Requires references to replaced manually.,FULLY_MUTABLE,ok,ACK `DHCPOptions.spec.vpc[]`,false
-72,ec2,VPNConnectionRoute,1,aws_vpn_connection_route,ec2.aws.upbound.io/VPNConnectionRoute,yes,provider,1,1,1,,IMMUTABLE,ok,"ours `VPNConnection.spec.staticRoutes[]` (built, plan 6.32; synced exclusively, so a kind per route would fight it)",false
-73,iam,RolePolicy,1,aws_iam_role_policy,iam.aws.upbound.io/RolePolicy,yes,template,1,1,1,,FULLY_MUTABLE,ok,ACK `Role.spec.inlinePolicies`,false
-74,iam,UserToGroupAddition,1,aws_iam_user_group_membership,iam.aws.upbound.io/UserGroupMembership,yes,custom,2,2,1,,NON_PROVISIONABLE,not provisionable,ours `UserGroupMembership` (user in groups); ACK PR #167 is group-side,false
-75,ec2,SubnetNetworkAclAssociation,1,aws_network_acl_association,,no,provider,0,0,0,,IMMUTABLE,ok,ACK `NetworkACL.spec.associations[]`,true
+57,pinpoint,SMSChannel,3,aws_pinpoint_sms_channel,pinpoint.aws.upbound.io/SMSChannel,yes,custom,1,0,1,,NON_PROVISIONABLE,not provisionable,,false
+58,glue,DevEndpoint,3,aws_glue_dev_endpoint,,no,name,0,0,0,,NON_PROVISIONABLE,not provisionable,,false
+59,pinpoint,EmailChannel,3,aws_pinpoint_email_channel,,no,custom,0,0,0,,NON_PROVISIONABLE,not provisionable,,false
+60,ec2,Route,1,aws_route,ec2.aws.upbound.io/Route,yes,custom,10,10,2,,FULLY_MUTABLE,ok,ACK `RouteTable.spec.routes[]` (14 route fields),false
+61,ec2,SubnetRouteTableAssociation,1,aws_main_route_table_association aws_route_table_association,ec2.aws.upbound.io/MainRouteTableAssociation ec2.aws.upbound.io/RouteTableAssociation,yes,provider,5,5,2,,IMMUTABLE,ok,ACK `Subnet.spec.routeTables[]` and `routeTableRefs`,false
+62,ec2,VPCDHCPOptionsAssociation,1,aws_vpc_dhcp_options_association,ec2.aws.upbound.io/VPCDHCPOptionsAssociation,yes,provider,2,2,1,Requires references to replaced manually.,FULLY_MUTABLE,ok,ACK `DHCPOptions.spec.vpc[]`,false
+63,ec2,VPNConnectionRoute,1,aws_vpn_connection_route,ec2.aws.upbound.io/VPNConnectionRoute,yes,provider,1,1,1,,IMMUTABLE,ok,"ours `VPNConnection.spec.staticRoutes[]` (built, plan 6.32; synced exclusively, so a kind per route would fight it)",false
+64,iam,RolePolicy,1,aws_iam_role_policy,iam.aws.upbound.io/RolePolicy,yes,template,1,1,1,,FULLY_MUTABLE,ok,ACK `Role.spec.inlinePolicies`,false
+65,iam,UserToGroupAddition,1,aws_iam_user_group_membership,iam.aws.upbound.io/UserGroupMembership,yes,custom,2,2,1,,NON_PROVISIONABLE,not provisionable,ours `UserGroupMembership` (user in groups); ACK PR #167 is group-side,false
+66,ec2,SubnetNetworkAclAssociation,1,aws_network_acl_association,,no,provider,0,0,0,,IMMUTABLE,ok,ACK `NetworkACL.spec.associations[]`,true

@@ -1340,21 +1340,21 @@ AWS::Personalize::Recommender,personalize,Recommender,other,FULLY_MUTABLE,,Recom
 AWS::Personalize::Schema,personalize,Schema,other,IMMUTABLE,,Schema (Cloud Control),ok,0,0,0,0,0,true
 AWS::Personalize::Solution,personalize,Solution,other,IMMUTABLE,,Solution (Cloud Control),ok,0,0,0,0,0,true
 AWS::PI::PerfReports,pi,PerfReports,other,IMMUTABLE,,PerfReports (Cloud Control),ok,0,0,0,0,0,true
-AWS::Pinpoint::ADMChannel,pinpoint,ADMChannel,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Pinpoint::APNSChannel,pinpoint,APNSChannel,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Pinpoint::APNSSandboxChannel,pinpoint,APNSSandboxChannel,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Pinpoint::APNSVoipChannel,pinpoint,APNSVoipChannel,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Pinpoint::APNSVoipSandboxChannel,pinpoint,APNSVoipSandboxChannel,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Pinpoint::App,pinpoint,App,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::ADMChannel,pinpoint,ADMChannel,other,NON_PROVISIONABLE,,ADMChannel,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::APNSChannel,pinpoint,APNSChannel,other,NON_PROVISIONABLE,,APNSChannel,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::APNSSandboxChannel,pinpoint,APNSSandboxChannel,other,NON_PROVISIONABLE,,APNSSandboxChannel,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::APNSVoipChannel,pinpoint,APNSVoipChannel,other,NON_PROVISIONABLE,,APNSVoipChannel,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::APNSVoipSandboxChannel,pinpoint,APNSVoipSandboxChannel,other,NON_PROVISIONABLE,,APNSVoipSandboxChannel,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::App,pinpoint,App,other,NON_PROVISIONABLE,,App,not provisionable,0,0,0,0,0,false
 AWS::Pinpoint::ApplicationSettings,pinpoint,ApplicationSettings,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Pinpoint::BaiduChannel,pinpoint,BaiduChannel,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::BaiduChannel,pinpoint,BaiduChannel,other,NON_PROVISIONABLE,,BaiduChannel,not provisionable,0,0,0,0,0,false
 AWS::Pinpoint::Campaign,pinpoint,Campaign,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
 AWS::Pinpoint::EmailChannel,pinpoint,EmailChannel,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
 AWS::Pinpoint::EmailTemplate,pinpoint,EmailTemplate,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Pinpoint::EventStream,pinpoint,EventStream,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Pinpoint::GCMChannel,pinpoint,GCMChannel,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::EventStream,pinpoint,EventStream,other,NON_PROVISIONABLE,,EventStream,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::GCMChannel,pinpoint,GCMChannel,other,NON_PROVISIONABLE,,GCMChannel,not provisionable,0,0,0,0,0,false
 AWS::Pinpoint::InAppTemplate,pinpoint,InAppTemplate,other,FULLY_MUTABLE,,InAppTemplate (Cloud Control),ok,0,0,0,0,0,true
-AWS::Pinpoint::PushTemplate,pinpoint,PushTemplate,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::PushTemplate,pinpoint,PushTemplate,other,NON_PROVISIONABLE,,PushTemplate,not provisionable,0,0,0,0,0,false
 AWS::Pinpoint::Segment,pinpoint,Segment,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
 AWS::Pinpoint::SMSChannel,pinpoint,SMSChannel,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
 AWS::Pinpoint::SmsTemplate,pinpoint,SmsTemplate,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false

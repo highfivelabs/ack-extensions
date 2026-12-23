@@ -1137,12 +1137,15 @@ became, by the list's rank on that day:
   QLDB, MediaStore, Pinpoint and the Glue development endpoint (83, 84,
   86 to 91, 94 to 104): no kind.
 - **Not provisionable through Cloud Control and not deprecated:** Lake
-  Formation `Permissions` (81) and MediaLive `Channel` (82):
-  ACK-generated candidates for a later round (no ACK controller for either
-  service). Lake Formation `DataLakeSettings` (85) is built (section 6.54).
-  Pinpoint's push, SMS, voice and email channels and its templates still
-  work after its end of support (2026-10-30; read again 2026-12-23), so
-  they stay open gaps.
+  Formation `Permissions` (81) and MediaLive `Channel` (82). `Permissions`
+  is the older form of `PrincipalPermissions`, which is served and has every
+  setting of it, so it is recorded as no kind of its own (2026-12-23).
+  `Channel` is an ACK-generated candidate for a later round (no ACK
+  controller for the service). Lake Formation `DataLakeSettings` (85) is
+  built (section 6.54), and so are Pinpoint's app, push channels, event
+  stream and push template (section 6.55). Its SMS, voice and email channels
+  and templates work only for accounts that used them before 2025-05-20
+  (read 2026-12-23): they stay open gaps.
 - **A CRD that is not clean** (of ranks 68 to 93, still unserved:
   `CloudFormation::Stack`; `EMR::Cluster` and `Lex::Bot` are built, sections
   6.51f and 6.51g): preserve-unknown
@@ -3700,6 +3703,37 @@ service, `services/lakeformation`.
 - **Not proven:** AWS itself, and never by a live run (`docs/live-runs.md`);
   AWS Emulator.
 
+### 6.55 `pinpoint.aws.hfl.dev`: an app, its push channels, event stream and push template
+
+Built 2026-12-23 (HFL-1582), ten kinds: `App`, `GCMChannel`, `ADMChannel`,
+`BaiduChannel`, `APNSChannel`, `APNSSandboxChannel`, `APNSVoipChannel`,
+`APNSVoipSandboxChannel`, `EventStream` and `PushTemplate`. ACK has no
+Pinpoint controller, and Cloud Control does not provision the types. A new
+service, `services/pinpoint`; the SDK client is `service/pinpoint`
+`v1.48.12`, the one on this repository's core version.
+
+Pinpoint's campaigns, segments and journeys ended on 2026-10-30. Its apps,
+push channels and push templates go on, as AWS End User Messaging Push,
+through the same API.
+
+- **A channel's write replaces it**, so every edit sends the whole channel,
+  credentials included. One that is there already is refused unless adopted:
+  the read needs only the app.
+- **Credentials are Secret references.** AWS returns GCM's and Baidu's API
+  key in plain text as `Credential`; the generator is told to leave it out,
+  so it is not in the CRD. A new value in the same Secret key is not seen:
+  point the object at another key, or change another field. AWS does not
+  return `teamID`, `bundleID` or `tokenKeyID` either, so a change made to
+  them outside is not seen.
+- **Tags are read with their own call.** The app's read has a field for
+  them, but left empty (as moto leaves it) it would clear the tags the
+  object declares.
+- **Not covered:** `ApplicationSettings` (limits and quiet times of
+  campaigns) and the SMS, voice and email channels and templates.
+- **Proof:** `TestPinpoint`: the app and the event stream on moto, the
+  channels and the template on a fake in the test, as moto has none. No live
+  run: a channel needs a real credential from Google, Apple, Amazon or Baidu.
+
 ## 7. The operator: ACK's identity, beside ACK's controller
 
 ### 7.1 How ACK's controllers get their identity (read at the pins)
@@ -5597,7 +5631,8 @@ patches. Left:
     **Built** (2026-11-23): `s3.aws.hfl.dev` `Object`, section 6.49.
 
 28. **The "not foundation" exclusions against the Upjet ranking**
-    (2026-11-28, HFL-699). `cloudcontrol/excluded.yaml` keeps nine types
+    (2026-11-28, HFL-699; the last paragraph 2026-12-23).
+    `cloudcontrol/excluded.yaml` keeps nine types
     out of the Cloud Control route as not what a chart creates for a
     platform foundation: EC2 `SpotFleet`, `EC2Fleet`, `CarrierGateway`
     (Wavelength) and `Host` (billed while allocated), Direct Connect's
@@ -5620,6 +5655,15 @@ patches. Left:
     keep `Host` and the Outposts types excluded (dedicated hardware,
     billed or set up with AWS outside a chart). Not changed until the
     builder answers.
+
+    The same rule keeps out more types with a clean CRD, each one line in
+    `types.yaml` too: EC2 `FpgaImage`, `IPv4Pool`,
+    `SqlHaStandbyDetectedInstance` and `CapacityReservationFleet`, Direct
+    Connect `Connection`, `Lag` and `ResiliencyGroup`, the other Outposts
+    types, and IAM Identity Center `Instance` (an account's own). The goal
+    is now a kind for everything that can be declared (HFL-1582), and these
+    are most of the gaps left. Recommended: serve them all, `Host` and
+    Outposts included. A kind costs nothing until an object is made.
 29. **Should this install refuse create-only changes on ACK's own kinds?**
     (2026-12-12, BND-502.) ACK's CRDs come from ACK's charts and its
     controllers from upstream's images, so the patches under `patches/` change

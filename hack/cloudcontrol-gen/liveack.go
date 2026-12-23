@@ -36,8 +36,22 @@ var sdkPrefixes = map[string]string{
 
 // neverLive are the kinds, as Kind.service, that no live run touches, so
 // the role gets none of their calls: DataLakeSettings are the whole
-// account's and name who administers its data lake.
-var neverLive = map[string]bool{"DataLakeSettings.lakeformation": true}
+// account's and name who administers its data lake; a Pinpoint channel needs
+// a real Google, Apple, Amazon or Baidu credential, and their one test
+// covers the app, its event stream and the template too.
+var neverLive = map[string]bool{
+	"DataLakeSettings.lakeformation":  true,
+	"ADMChannel.pinpoint":             true,
+	"APNSChannel.pinpoint":            true,
+	"APNSSandboxChannel.pinpoint":     true,
+	"APNSVoipChannel.pinpoint":        true,
+	"APNSVoipSandboxChannel.pinpoint": true,
+	"App.pinpoint":                    true,
+	"BaiduChannel.pinpoint":           true,
+	"EventStream.pinpoint":            true,
+	"GCMChannel.pinpoint":             true,
+	"PushTemplate.pinpoint":           true,
+}
 
 // liveACKActions are the live-test role's actions for the ACK-kind tests
 // (task test-live SUITE=ack, docs/live-runs.md): every ACK-generated kind's

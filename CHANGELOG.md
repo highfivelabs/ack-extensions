@@ -7,6 +7,10 @@ design and the reasons are in `docs/plan.md`.
 
 ### Added
 
+- **Pinpoint's push kinds** (`pinpoint.aws.hfl.dev`): `App`, seven push
+  channels (`GCMChannel`, `ADMChannel`, `BaiduChannel` and four for Apple),
+  `EventStream` and `PushTemplate`. Credentials come from Secrets. A new
+  service: enable it in an `ACKContext` as `pinpoint`.
 - **`Type`** (`cassandra.cloudcontrol.aws.hfl.dev`), **`CloudVmCluster`**
   (`odb`) and **`MailManagerIngressPoint`** (`ses`).
 - **`Bot`** (`lex.cloudcontrol.aws.hfl.dev`), **`UserProfile`**
