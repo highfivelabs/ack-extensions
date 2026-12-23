@@ -164,3 +164,33 @@ func TestBotUpdateKeepsItsLocales(t *testing.T) {
 		t.Errorf("unchanged: %v, %v", ops, err)
 	}
 }
+
+// AWS rewrites some values as the type's schema says. A create-only one it
+// rewrote was refused as a change, which left the object terminal once made;
+// another was sent again on every resync.
+func TestRewrittenValuesAreNoChange(t *testing.T) {
+	const vmc = "arn:aws:odb:us-east-1:111111111111:"
+	for _, c := range []struct {
+		typ               string
+		declared, aws     map[string]any
+		changed, terminal bool
+	}{
+		{typ: "AWS::Neptune::DBCluster", declared: map[string]any{"DBClusterIdentifier": "MyCluster"}, aws: map[string]any{"DBClusterIdentifier": "mycluster"}},
+		{typ: "AWS::Neptune::DBCluster", declared: map[string]any{"DBClusterIdentifier": "MyCluster"}, aws: map[string]any{"DBClusterIdentifier": "other"}, terminal: true},
+		{typ: "AWS::Cassandra::Type",
+			declared: map[string]any{"Fields": []any{map[string]any{"FieldName": "a", "FieldType": "TEXT"}}},
+			aws:      map[string]any{"Fields": []any{map[string]any{"FieldName": "a", "FieldType": "text"}}}},
+		{typ: "AWS::Cassandra::Type",
+			declared: map[string]any{"Fields": []any{map[string]any{"FieldName": "a", "FieldType": "TEXT"}}},
+			aws:      map[string]any{"Fields": []any{map[string]any{"FieldName": "a", "FieldType": "int"}}}, terminal: true},
+		{typ: "AWS::ODB::CloudVmCluster",
+			declared: map[string]any{"OdbNetworkId": vmc + "odb-network/n-1", "CloudExadataInfrastructureId": vmc + "cloud-exadata-infrastructure/e-1"},
+			aws:      map[string]any{"OdbNetworkId": "n-1", "CloudExadataInfrastructureId": "e-1"}},
+		{typ: "AWS::EC2::IPAMPool", declared: map[string]any{"AddressFamily": "IPv4"}, aws: map[string]any{"AddressFamily": "ipv4"}},
+	} {
+		ops, err := Patch(registry.ByTypeName(c.typ).Schema(), c.declared, c.aws, false)
+		if (err != nil) != c.terminal || (len(ops) > 0) != c.changed {
+			t.Errorf("%s: declared %v, AWS %v: operations %v, error %v", c.typ, c.declared, c.aws, ops, err)
+		}
+	}
+}

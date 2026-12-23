@@ -629,6 +629,9 @@ func writeReport(out string, gens []generated) error {
 		fmt.Fprintf(&b, "- Write-only kept as plain fields: %s\n", list(r.PlainWriteOnly))
 		fmt.Fprintf(&b, "- Of those, write-only strings that could be opted in if they are secrets: %s\n", list(r.SecretCandidate))
 		fmt.Fprintf(&b, "- Create-only paths without a CEL rule: %s\n", list(r.CELSkipped))
+		if len(r.UnreadTransforms) > 0 {
+			fmt.Fprintf(&b, "- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: %s\n", list(r.UnreadTransforms))
+		}
 		fmt.Fprintf(&b, "- Nodes made `x-kubernetes-preserve-unknown-fields`: %s\n", list(r.Lossy))
 		fmt.Fprintf(&b, "- Read-only properties nested in writable objects (dropped): %s\n", list(r.NestedReadOnly))
 		fmt.Fprintf(&b, "- IAM actions (%d): %s\n", len(g.IAM.Actions), list(g.IAM.Actions))

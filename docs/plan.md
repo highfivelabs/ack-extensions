@@ -3410,13 +3410,9 @@ Twenty-eight types added by hand to `cloudcontrol/types.yaml` (2026-12-23) for t
 same reason as 6.51d: a free-form JSON node, or a rule CEL cannot state.
 Schema fake only; live runs are owed, and several need a paid service
 (FSx, EMR). A resource policy's document is an open JSON object, as in
-ACK's own kinds. Four more stay out, with the reason in
-`cloudcontrol/excluded.yaml`: ODB `CloudVmCluster` (AWS shortens two
-create-only ARNs to IDs, so an object made with an ARN would turn terminal),
-SES `MailManagerIngressPoint` (its SMTP
-password would sit in the spec as plain text: the generator cannot make a
-Secret reference inside a write-only object), Amplify UI Builder `Component`
-and IoT TwinMaker `Entity`. OpenSearch Serverless `Index`:
+ACK's own kinds. Two more stay out, with the reason in
+`cloudcontrol/excluded.yaml`: Amplify UI Builder `Component` and IoT
+TwinMaker `Entity`. OpenSearch Serverless `Index`:
 a change to only `refreshInterval` or `knnAlgoParamEfSearch` is not sent,
 as AWS never returns either (docs/cloudcontrol.md, write-only values inside
 a property AWS returns); change another setting with it.
@@ -3487,15 +3483,37 @@ SageMaker `Device` had the same gap as `RefreshSchedule`, but AWS ended
 SageMaker Edge Manager on 2024-04-26 and its API no longer works: no kind
 (`noKind`). `DeviceFleet`, served since batch 15, is of the same service.
 
+### 6.51h Values AWS rewrites, and three types (HFL-1582)
+
+A schema's `propertyTransform` says how AWS rewrites a value it is given.
+The comparison did not read it (2026-12-23), so a Neptune cluster declared
+as `MyCluster`, which AWS keeps as `mycluster`, was refused as a create-only
+change once made, and a rewritten value that can change was sent again on
+every resync. Of 118 such values on the kinds served, 86 are now read
+(`cloudcontrol/pkg/cfn/transform.go`): 42 kinds served before gain it, on a
+create-only value for 30 of them. The other 32 are in forms not read, such
+as a subnet's CIDR block; the generation report lists them by type. Each
+only widens what counts as the declared value, and the declared one is what
+is sent.
+
+It unblocked two types, and Secret references inside a write-only object a
+third. Schema fake only; live runs are owed:
+
+- **Keyspaces `Type`** (`AWS::Cassandra::Type`): AWS lower-cases its field
+  types, which are create-only.
+- **ODB `CloudVmCluster`**: AWS cuts two create-only ARNs to IDs.
+- **SES `MailManagerIngressPoint`**: `ingressPointConfiguration.smtpPassword`
+  is a Secret reference. The object around it is write-only, so it is sent
+  whole when it or the Secret changes.
+
 ### 6.51a Types that waited on ACK pull requests, through Cloud Control (HFL-1556)
 
 SSM `Association`, APS `Scraper`, Bedrock `KnowledgeBase`, ElastiCache
 `GlobalReplicationGroup`, Kinesis `StreamConsumer` and OpenSearch
 Serverless `SecurityConfig` are served as Cloud Control kinds (2026-12-22),
 in place of the ACK-generated route the ranking above names. Each retires
-when ACK ships its kind. Schema fake only. Cassandra `Type` stays out: AWS
-lower-cases its create-only field types (`propertyTransform`), which the
-generic reconciler does not apply.
+when ACK ships its kind. Schema fake only. Cassandra `Type`, left out here, is
+built in section 6.51h.
 
 **Redshift stopped waiting on upstream, 2026-12-22** (HFL-1548; section
 3). redshift-controller has no release; its `main` (`7b7f62e`) has

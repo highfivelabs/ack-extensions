@@ -7,6 +7,8 @@ design and the reasons are in `docs/plan.md`.
 
 ### Added
 
+- **`Type`** (`cassandra.cloudcontrol.aws.hfl.dev`), **`CloudVmCluster`**
+  (`odb`) and **`MailManagerIngressPoint`** (`ses`).
 - **`Bot`** (`lex.cloudcontrol.aws.hfl.dev`), **`UserProfile`**
   (`datazone`), **`SourceEndpoint`** and **`DestinationEndpoint`**
   (`mediaconnect`), and **`RefreshSchedule`** (`quicksight`).
@@ -33,6 +35,9 @@ design and the reasons are in `docs/plan.md`.
 
 ### Fixed
 
+- **A value AWS rewrites is no longer taken for a change** on 42 Cloud
+  Control kinds: a Neptune cluster named `MyCluster`, kept by AWS as
+  `mycluster`, turned terminal once made. On upgrade such an object syncs.
 - The ElastiCache manager may read ACK's cache parameter groups, subnet
   groups, snapshots and user groups, so `cacheSubnetGroupRef` and the other
   references to them resolve.

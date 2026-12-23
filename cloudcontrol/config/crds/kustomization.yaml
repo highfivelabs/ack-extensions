@@ -56,6 +56,7 @@ resources:
   - acmpca.cloudcontrol.aws.hfl.dev_permissions.yaml
   - auditmanager.cloudcontrol.aws.hfl.dev_assessments.yaml
   - auditmanager.cloudcontrol.aws.hfl.dev_assessmentframeworks.yaml
+  - cassandra.cloudcontrol.aws.hfl.dev_types.yaml
   - certificatemanager.cloudcontrol.aws.hfl.dev_accounts.yaml
   - detective.cloudcontrol.aws.hfl.dev_graphs.yaml
   - detective.cloudcontrol.aws.hfl.dev_memberinvitations.yaml
@@ -1012,6 +1013,7 @@ resources:
   - observabilityadmin.cloudcontrol.aws.hfl.dev_telemetrypipelineses.yaml
   - observabilityadmin.cloudcontrol.aws.hfl.dev_telemetryrules.yaml
   - odb.cloudcontrol.aws.hfl.dev_cloudautonomousvmclusters.yaml
+  - odb.cloudcontrol.aws.hfl.dev_cloudvmclusters.yaml
   - odb.cloudcontrol.aws.hfl.dev_cloudexadatainfrastructures.yaml
   - odb.cloudcontrol.aws.hfl.dev_odbnetworks.yaml
   - odb.cloudcontrol.aws.hfl.dev_odbpeeringconnections.yaml
@@ -1217,6 +1219,7 @@ resources:
   - ses.cloudcontrol.aws.hfl.dev_mailmanageraddonsubscriptions.yaml
   - ses.cloudcontrol.aws.hfl.dev_mailmanageraddresslists.yaml
   - ses.cloudcontrol.aws.hfl.dev_mailmanagerarchives.yaml
+  - ses.cloudcontrol.aws.hfl.dev_mailmanageringresspoints.yaml
   - ses.cloudcontrol.aws.hfl.dev_mailmanagerrelays.yaml
   - ses.cloudcontrol.aws.hfl.dev_mailmanagerrulesets.yaml
   - ses.cloudcontrol.aws.hfl.dev_mailmanagertrafficpolicies.yaml

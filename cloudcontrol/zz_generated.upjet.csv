@@ -222,6 +222,7 @@ AWS::AuditManager::Assessment,Assessment.auditmanager.cloudcontrol.aws.hfl.dev,e
 AWS::AuditManager::Assessment,Assessment.auditmanager.cloudcontrol.aws.hfl.dev,id,provider,agrees,both assigned by AWS; ours assigned by AWS (AssessmentId),hack/upjet/provider-upjet-aws.json:8882,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalnamenottested.go:523
 AWS::AuditManager::AssessmentFramework,AssessmentFramework.auditmanager.cloudcontrol.aws.hfl.dev,entry,aws_auditmanager_framework,not-tested,/,hack/upjet/provider-upjet-aws.json:8901,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalnamenottested.go:532
 AWS::AuditManager::AssessmentFramework,AssessmentFramework.auditmanager.cloudcontrol.aws.hfl.dev,id,provider,agrees,both assigned by AWS; ours assigned by AWS (Arn),hack/upjet/provider-upjet-aws.json:8901,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalnamenottested.go:532
+AWS::Cassandra::Type,Type.cassandra.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::CertificateManager::Account,Account.certificatemanager.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::Detective::Graph,Graph.detective.cloudcontrol.aws.hfl.dev,entry,aws_detective_graph,tested,detective.aws.upbound.io/Graph,hack/upjet/provider-upjet-aws.json:24194,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:1074
 AWS::Detective::Graph,Graph.detective.cloudcontrol.aws.hfl.dev,id,provider,agrees,both assigned by AWS; ours assigned by AWS (Arn),hack/upjet/provider-upjet-aws.json:24194,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:1074
@@ -2505,6 +2506,7 @@ AWS::ObservabilityAdmin::TelemetryEnrichment,TelemetryEnrichment.observabilityad
 AWS::ObservabilityAdmin::TelemetryPipelines,TelemetryPipelines.observabilityadmin.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::ObservabilityAdmin::TelemetryRule,TelemetryRule.observabilityadmin.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::ODB::CloudAutonomousVmCluster,CloudAutonomousVmCluster.odb.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::ODB::CloudVmCluster,CloudVmCluster.odb.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::ODB::CloudExadataInfrastructure,CloudExadataInfrastructure.odb.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::ODB::OdbNetwork,OdbNetwork.odb.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::ODB::OdbPeeringConnection,OdbPeeringConnection.odb.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
@@ -2883,6 +2885,7 @@ AWS::SES::MailManagerAddonInstance,MailManagerAddonInstance.ses.cloudcontrol.aws
 AWS::SES::MailManagerAddonSubscription,MailManagerAddonSubscription.ses.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::SES::MailManagerAddressList,MailManagerAddressList.ses.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::SES::MailManagerArchive,MailManagerArchive.ses.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::SES::MailManagerIngressPoint,MailManagerIngressPoint.ses.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::SES::MailManagerRelay,MailManagerRelay.ses.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::SES::MailManagerRuleSet,MailManagerRuleSet.ses.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::SES::MailManagerTrafficPolicy,MailManagerTrafficPolicy.ses.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,

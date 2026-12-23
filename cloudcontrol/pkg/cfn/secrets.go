@@ -11,7 +11,8 @@ import (
 
 // SecretPaths checks the write-only properties a type opts in to Kubernetes
 // Secret references (cloudcontrol/types.yaml, `secrets`, as property
-// pointers such as /properties/AddPrivateKey) and returns them as
+// pointers such as /properties/AddPrivateKey, or one inside a write-only
+// object) and returns them as
 // CloudFormation property paths from the top (["AddPrivateKey"], or
 // ["Auth", "Password"] for a nested one).
 //
@@ -33,8 +34,8 @@ func (s *Schema) SecretPaths(opted []string) ([][]string, error) {
 		if !strings.HasPrefix(ptr, "/properties/") {
 			return nil, fmt.Errorf("%s: secret %q is not a property pointer (/properties/...)", s.TypeName, ptr)
 		}
-		if !writeOnly.Has(ptr) {
-			return nil, fmt.Errorf("%s: secret %s is not one of the schema's writeOnlyProperties", s.TypeName, ptr)
+		if !writeOnly.Covers(ptr) {
+			return nil, fmt.Errorf("%s: secret %s is not one of the schema's writeOnlyProperties, nor inside one", s.TypeName, ptr)
 		}
 		parts := strings.Split(strings.TrimPrefix(normalisePointer(ptr), "/properties/"), "/")
 		p := s.propAt(parts)

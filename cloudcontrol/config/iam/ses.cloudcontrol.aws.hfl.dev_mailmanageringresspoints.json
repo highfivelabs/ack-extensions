@@ -1,0 +1,60 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlSESMailManagerIngressPoint",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SESMailManagerIngressPointCreate",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeVpcEndpoints",
+        "iam:CreateServiceLinkedRole",
+        "ses:CreateIngressPoint",
+        "ses:GetIngressPoint",
+        "ses:ListTagsForResource",
+        "ses:TagResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SESMailManagerIngressPointRead",
+      "Effect": "Allow",
+      "Action": [
+        "ses:GetIngressPoint",
+        "ses:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SESMailManagerIngressPointUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "ses:GetIngressPoint",
+        "ses:ListTagsForResource",
+        "ses:TagResource",
+        "ses:UntagResource",
+        "ses:UpdateIngressPoint"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SESMailManagerIngressPointDelete",
+      "Effect": "Allow",
+      "Action": [
+        "ses:DeleteIngressPoint",
+        "ses:GetIngressPoint"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

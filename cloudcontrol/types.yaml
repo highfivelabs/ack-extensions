@@ -361,6 +361,8 @@ types:
     unproven: "moto 5.2.5 has no auditmanager; on the schema fake only"
   - typeName: AWS::AuditManager::AssessmentFramework
     unproven: "moto 5.2.5 has no auditmanager; on the schema fake only"
+  - typeName: AWS::Cassandra::Type
+    unproven: "no moto proof yet; on the schema fake only"
   - typeName: AWS::CertificateManager::Account
     unproven: "no moto backend yet (moto 5.2.5 has acm); on the schema fake only"
   - typeName: AWS::Detective::Graph
@@ -2431,6 +2433,8 @@ types:
     unproven: "moto 5.2.5 has no observabilityadmin; on the schema fake only"
   - typeName: AWS::ODB::CloudAutonomousVmCluster
     unproven: "moto 5.2.5 has no odb; on the schema fake only"
+  - typeName: AWS::ODB::CloudVmCluster
+    unproven: "moto 5.2.5 has no odb; on the schema fake only"
   - typeName: AWS::ODB::CloudExadataInfrastructure
     unproven: "moto 5.2.5 has no odb; on the schema fake only"
   - typeName: AWS::ODB::OdbNetwork
@@ -2841,6 +2845,10 @@ types:
     unproven: "no moto backend yet (moto 5.2.5 has ses); on the schema fake only"
   - typeName: AWS::SES::MailManagerArchive
     unproven: "no moto backend yet (moto 5.2.5 has ses); on the schema fake only"
+  # The password is inside a write-only object, which is sent whole.
+  - typeName: AWS::SES::MailManagerIngressPoint
+    unproven: "no moto backend yet (moto 5.2.5 has ses); on the schema fake only"
+    secrets: [/properties/IngressPointConfiguration/SmtpPassword]
   - typeName: AWS::SES::MailManagerRelay
     unproven: "no moto backend yet (moto 5.2.5 has ses); on the schema fake only"
   - typeName: AWS::SES::MailManagerRuleSet

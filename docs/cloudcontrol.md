@@ -160,7 +160,11 @@ reconciler does the rest. Nothing in it names a type.
   awscc's "every optional attribute is also computed" (which loses drift on
   omitted values *and* on values it once set) and does not fight server
   defaults. Unordered arrays are multisets; scalars a handler returns as
-  strings ("5", "true") equal the number. A drift found on a resync is put
+  strings ("5", "true") equal the number. A value AWS rewrote as the
+  schema's `propertyTransform` says (a name lower-cased, an ARN cut to its
+  ID, a key ID made an ARN) equals the declared one; the forms read are in
+  `cloudcontrol/pkg/cfn/transform.go`, and the generation report lists the
+  properties whose form is not. A drift found on a resync is put
   back with an update.
 - **Update.** An RFC 6902 patch of the top-level properties the spec sets
   that differ: never a read-only property; a create-only difference is an

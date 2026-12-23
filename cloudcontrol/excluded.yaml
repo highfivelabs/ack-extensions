@@ -159,7 +159,6 @@ noKind:
 # when that changes.
 types:
   # Decided against a kind (docs/handoff.md).
-  AWS::SES::MailManagerIngressPoint: "its SMTP password sits inside a write-only object, where `secrets` cannot make it a Secret reference yet; it would be plain text in the spec (HFL-1659)"
   AWS::AmplifyUIBuilder::Component: "59 free-form nodes: its CRD would check almost nothing (HFL-1659)"
   AWS::IoTTwinMaker::Entity: "14 free-form nodes: its CRD would check almost nothing (HFL-1659)"
   AWS::SSO::Instance: "an organization's instance is made by enabling Identity Center; an account instance could be a kind"
@@ -189,8 +188,6 @@ types:
   AWS::EC2::IPv4Pool: "bring-your-own addresses, set up with AWS outside a chart"
   AWS::AutoScaling::LaunchConfiguration: "deprecated by AWS for launch templates (ACK's ec2-controller LaunchTemplate)"
   # Waiting on the builder or upstream.
-  AWS::ODB::CloudVmCluster: "AWS shortens two create-only ARNs to IDs (the schema's propertyTransform), which the generic reconciler does not apply: a cluster made with an ARN would turn terminal (HFL-1659)"
-  AWS::Cassandra::Type: "AWS lower-cases field types (the schema's propertyTransform), which the generic reconciler does not apply, on a create-only property (HFL-1556)"
   AWS::FSx::DataRepositoryAssociation: "ACK's fsx-controller has it (v0.6.0)"
   # Too large to serve: its generated CRD is 9.3 MB, beyond the API
   # server's 1.5 MB limit on an object (etcd's request size).

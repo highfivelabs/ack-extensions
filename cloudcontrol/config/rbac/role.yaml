@@ -1169,6 +1169,26 @@ rules:
   - patch
   - update
 - apiGroups:
+  - cassandra.cloudcontrol.aws.hfl.dev
+  resources:
+  - types
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - cassandra.cloudcontrol.aws.hfl.dev
+  resources:
+  - types/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
   - ce.cloudcontrol.aws.hfl.dev
   resources:
   - anomalymonitors
@@ -5277,6 +5297,7 @@ rules:
   resources:
   - cloudautonomousvmclusters
   - cloudexadatainfrastructures
+  - cloudvmclusters
   - odbnetworks
   - odbpeeringconnections
   verbs:
@@ -5292,6 +5313,7 @@ rules:
   resources:
   - cloudautonomousvmclusters/status
   - cloudexadatainfrastructures/status
+  - cloudvmclusters/status
   - odbnetworks/status
   - odbpeeringconnections/status
   verbs:
@@ -6931,6 +6953,7 @@ rules:
   - mailmanageraddonsubscriptions
   - mailmanageraddresslists
   - mailmanagerarchives
+  - mailmanageringresspoints
   - mailmanagerrelays
   - mailmanagerrulesets
   - mailmanagertrafficpolicies
@@ -6962,6 +6985,7 @@ rules:
   - mailmanageraddonsubscriptions/status
   - mailmanageraddresslists/status
   - mailmanagerarchives/status
+  - mailmanageringresspoints/status
   - mailmanagerrelays/status
   - mailmanagerrulesets/status
   - mailmanagertrafficpolicies/status

@@ -1084,6 +1084,12 @@
       "sha256": "ae69431ed87c1d5ef885b35c64106a5d5d5b73f22e4c185f6a090c402bc706e0"
     },
     {
+      "group": "cassandra.cloudcontrol.aws.hfl.dev",
+      "kind": "Type",
+      "typeName": "AWS::Cassandra::Type",
+      "sha256": "82921409964fd6ecf9b2b115a8f56724fce47fa553532aaada1ee90ff22063d1"
+    },
+    {
       "group": "ce.cloudcontrol.aws.hfl.dev",
       "kind": "AnomalyMonitor",
       "typeName": "AWS::CE::AnomalyMonitor",
@@ -5903,6 +5909,12 @@
     },
     {
       "group": "odb.cloudcontrol.aws.hfl.dev",
+      "kind": "CloudVmCluster",
+      "typeName": "AWS::ODB::CloudVmCluster",
+      "sha256": "a96f9b646a519fe62c0f29736da2b9d849bc5af8ec453652c883bc671fe5b090"
+    },
+    {
+      "group": "odb.cloudcontrol.aws.hfl.dev",
       "kind": "OdbNetwork",
       "typeName": "AWS::ODB::OdbNetwork",
       "sha256": "f9400502bb4c3cabe61f74bfafb57e4134eaa0dcd0d08b32df9bbb7daba45ab3"
@@ -7646,6 +7658,12 @@
       "kind": "MailManagerArchive",
       "typeName": "AWS::SES::MailManagerArchive",
       "sha256": "9894608f4bfdb42b4e6da6bb822a6cd14332df91fcdfabd530f20168fb6c4359"
+    },
+    {
+      "group": "ses.cloudcontrol.aws.hfl.dev",
+      "kind": "MailManagerIngressPoint",
+      "typeName": "AWS::SES::MailManagerIngressPoint",
+      "sha256": "e9f516284f3982430ab6fb4d9c59b29b7873bffecd5dd333577e6b18e3f64156"
     },
     {
       "group": "ses.cloudcontrol.aws.hfl.dev",
