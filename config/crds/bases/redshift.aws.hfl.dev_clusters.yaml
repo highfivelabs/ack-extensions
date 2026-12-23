@@ -1,0 +1,684 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: clusters.redshift.aws.hfl.dev
+spec:
+  group: redshift.aws.hfl.dev
+  names:
+    kind: Cluster
+    listKind: ClusterList
+    plural: clusters
+    singular: cluster
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.status
+      name: STATUS
+      type: string
+    - jsonPath: .status.conditions[?(@.type=="ACK.ResourceSynced")].status
+      name: Synced
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              allowVersionUpgrade:
+                type: boolean
+              automatedSnapshotRetentionPeriod:
+                format: int64
+                type: integer
+              availabilityZone:
+                type: string
+              availabilityZoneRelocation:
+                type: boolean
+              catalogName:
+                type: string
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              clusterParameterGroupName:
+                type: string
+              clusterParameterGroupRef:
+                description: "AWSResourceReferenceWrapper provides a wrapper around
+                  *AWSResourceReference\ntype to provide more user friendly syntax
+                  for references using 'from' field\nEx:\nAPIIDRef:\n\n\tfrom:\n\t
+                  \ name: my-api"
+                properties:
+                  from:
+                    description: |-
+                      AWSResourceReference provides all the values necessary to reference another
+                      k8s resource for finding the identifier(Id/ARN/Name)
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
+              clusterSubnetGroupName:
+                type: string
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              clusterSubnetGroupRef:
+                description: "AWSResourceReferenceWrapper provides a wrapper around
+                  *AWSResourceReference\ntype to provide more user friendly syntax
+                  for references using 'from' field\nEx:\nAPIIDRef:\n\n\tfrom:\n\t
+                  \ name: my-api"
+                properties:
+                  from:
+                    description: |-
+                      AWSResourceReference provides all the values necessary to reference another
+                      k8s resource for finding the identifier(Id/ARN/Name)
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
+              dbName:
+                type: string
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              defaultIAMRoleARN:
+                type: string
+              defaultIAMRoleRef:
+                description: "AWSResourceReferenceWrapper provides a wrapper around
+                  *AWSResourceReference\ntype to provide more user friendly syntax
+                  for references using 'from' field\nEx:\nAPIIDRef:\n\n\tfrom:\n\t
+                  \ name: my-api"
+                properties:
+                  from:
+                    description: |-
+                      AWSResourceReference provides all the values necessary to reference another
+                      k8s resource for finding the identifier(Id/ARN/Name)
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
+              elasticIP:
+                type: string
+              elasticIPRef:
+                description: "AWSResourceReferenceWrapper provides a wrapper around
+                  *AWSResourceReference\ntype to provide more user friendly syntax
+                  for references using 'from' field\nEx:\nAPIIDRef:\n\n\tfrom:\n\t
+                  \ name: my-api"
+                properties:
+                  from:
+                    description: |-
+                      AWSResourceReference provides all the values necessary to reference another
+                      k8s resource for finding the identifier(Id/ARN/Name)
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
+              encrypted:
+                type: boolean
+              enhancedVPCRouting:
+                type: boolean
+              extraComputeForAutomaticOptimization:
+                type: boolean
+              hsmClientCertificateIdentifier:
+                type: string
+              hsmConfigurationIdentifier:
+                type: string
+              iamRoleRefs:
+                items:
+                  description: "AWSResourceReferenceWrapper provides a wrapper around
+                    *AWSResourceReference\ntype to provide more user friendly syntax
+                    for references using 'from' field\nEx:\nAPIIDRef:\n\n\tfrom:\n\t
+                    \ name: my-api"
+                  properties:
+                    from:
+                      description: |-
+                        AWSResourceReference provides all the values necessary to reference another
+                        k8s resource for finding the identifier(Id/ARN/Name)
+                      properties:
+                        name:
+                          type: string
+                        namespace:
+                          type: string
+                      type: object
+                  type: object
+                type: array
+              iamRoles:
+                items:
+                  type: string
+                type: array
+              identifier:
+                type: string
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              ipAddressType:
+                type: string
+              kmsKeyID:
+                type: string
+              kmsKeyRef:
+                description: "AWSResourceReferenceWrapper provides a wrapper around
+                  *AWSResourceReference\ntype to provide more user friendly syntax
+                  for references using 'from' field\nEx:\nAPIIDRef:\n\n\tfrom:\n\t
+                  \ name: my-api"
+                properties:
+                  from:
+                    description: |-
+                      AWSResourceReference provides all the values necessary to reference another
+                      k8s resource for finding the identifier(Id/ARN/Name)
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
+              loadSampleData:
+                type: string
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              maintenanceTrackName:
+                type: string
+              manageMasterPassword:
+                type: boolean
+              manualSnapshotRetentionPeriod:
+                format: int64
+                type: integer
+              masterPasswordSecretKMSKeyID:
+                type: string
+              masterPasswordSecretKMSKeyRef:
+                description: "AWSResourceReferenceWrapper provides a wrapper around
+                  *AWSResourceReference\ntype to provide more user friendly syntax
+                  for references using 'from' field\nEx:\nAPIIDRef:\n\n\tfrom:\n\t
+                  \ name: my-api"
+                properties:
+                  from:
+                    description: |-
+                      AWSResourceReference provides all the values necessary to reference another
+                      k8s resource for finding the identifier(Id/ARN/Name)
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
+              masterUserPassword:
+                description: |-
+                  SecretKeyReference combines a k8s corev1.SecretReference with a
+                  specific key within the referred-to Secret
+                properties:
+                  key:
+                    description: Key is the key within the secret
+                    type: string
+                  name:
+                    description: name is unique within a namespace to reference a
+                      secret resource.
+                    type: string
+                  namespace:
+                    description: namespace defines the space within which the secret
+                      name must be unique.
+                    type: string
+                required:
+                - key
+                type: object
+                x-kubernetes-map-type: atomic
+              masterUsername:
+                type: string
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              multiAZ:
+                type: boolean
+              nodeType:
+                type: string
+              numberOfNodes:
+                format: int64
+                type: integer
+              port:
+                format: int64
+                type: integer
+              preferredMaintenanceWindow:
+                type: string
+              publiclyAccessible:
+                type: boolean
+              redshiftIDCApplicationARN:
+                type: string
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              snapshotScheduleIdentifier:
+                type: string
+              tags:
+                items:
+                  properties:
+                    key:
+                      type: string
+                    value:
+                      type: string
+                  type: object
+                type: array
+              type:
+                type: string
+              version:
+                type: string
+              vpcSecurityGroupIDs:
+                items:
+                  type: string
+                type: array
+              vpcSecurityGroupRefs:
+                items:
+                  description: "AWSResourceReferenceWrapper provides a wrapper around
+                    *AWSResourceReference\ntype to provide more user friendly syntax
+                    for references using 'from' field\nEx:\nAPIIDRef:\n\n\tfrom:\n\t
+                    \ name: my-api"
+                  properties:
+                    from:
+                      description: |-
+                        AWSResourceReference provides all the values necessary to reference another
+                        k8s resource for finding the identifier(Id/ARN/Name)
+                      properties:
+                        name:
+                          type: string
+                        namespace:
+                          type: string
+                      type: object
+                  type: object
+                type: array
+            required:
+            - identifier
+            - masterUsername
+            - nodeType
+            type: object
+          status:
+            properties:
+              ackResourceMetadata:
+                description: |-
+                  ResourceMetadata is common to all custom resources (CRs) managed by an ACK
+                  service controller. It is contained in the CR's `Status` member field and
+                  comprises various status and identifier fields useful to ACK for tracking
+                  state changes between Kubernetes and the backend AWS service API
+                properties:
+                  arn:
+                    description: |-
+                      ARN is the Amazon Resource Name for the resource. This is a
+                      globally-unique identifier and is set only by the ACK service controller
+                      once the controller has orchestrated the creation of the resource OR
+                      when it has verified that an "adopted" resource (a resource where the
+                      ARN annotation was set by the Kubernetes user on the CR) exists and
+                      matches the supplied CR's Spec field values.
+                      https://github.com/aws/aws-controllers-k8s/issues/270
+                    type: string
+                  ownerAccountID:
+                    description: |-
+                      OwnerAccountID is the AWS Account ID of the account that owns the
+                      backend AWS service API resource.
+                    type: string
+                  partition:
+                    description: Partition is the AWS partition in which the resource
+                      exists or will exist
+                    type: string
+                  region:
+                    description: Region is the AWS region in which the resource exists
+                      or will exist.
+                    type: string
+                required:
+                - ownerAccountID
+                - region
+                type: object
+              availabilityStatus:
+                type: string
+              availabilityZoneRelocationStatus:
+                type: string
+              catalogARN:
+                type: string
+              conditions:
+                items:
+                  description: |-
+                    Condition is the common struct used by all CRDs managed by ACK service
+                    controllers to indicate terminal states  of the CR and its backend AWS
+                    service API resource
+                  properties:
+                    lastTransitionTime:
+                      description: Last time the condition transitioned from one status
+                        to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: A human readable message indicating details about
+                        the transition.
+                      type: string
+                    reason:
+                      description: The reason for the condition's last transition.
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, Unknown.
+                      type: string
+                    type:
+                      description: Type is the type of the Condition
+                      type: string
+                  required:
+                  - status
+                  - type
+                  type: object
+                type: array
+              createTime:
+                format: date-time
+                type: string
+              customDomainCertificateARN:
+                type: string
+              customDomainCertificateExpiryDate:
+                format: date-time
+                type: string
+              customDomainName:
+                type: string
+              dataTransferProgress:
+                properties:
+                  currentRateInMegaBytesPerSecond:
+                    type: number
+                  dataTransferredInMegaBytes:
+                    format: int64
+                    type: integer
+                  elapsedTimeInSeconds:
+                    format: int64
+                    type: integer
+                  estimatedTimeToCompletionInSeconds:
+                    format: int64
+                    type: integer
+                  status:
+                    type: string
+                  totalDataInMegaBytes:
+                    format: int64
+                    type: integer
+                type: object
+              deferredMaintenanceWindows:
+                items:
+                  properties:
+                    deferMaintenanceEndTime:
+                      format: date-time
+                      type: string
+                    deferMaintenanceIdentifier:
+                      type: string
+                    deferMaintenanceStartTime:
+                      format: date-time
+                      type: string
+                  type: object
+                type: array
+              elasticIPStatus:
+                properties:
+                  elasticIP:
+                    type: string
+                  status:
+                    type: string
+                type: object
+              elasticResizeNumberOfNodeOptions:
+                type: string
+              endpoint:
+                properties:
+                  address:
+                    type: string
+                  port:
+                    format: int64
+                    type: integer
+                  vpcEndpoints:
+                    items:
+                      properties:
+                        networkInterfaces:
+                          items:
+                            properties:
+                              availabilityZone:
+                                type: string
+                              ipv6Address:
+                                type: string
+                              networkInterfaceID:
+                                type: string
+                              privateIPAddress:
+                                type: string
+                              subnetID:
+                                type: string
+                            type: object
+                          type: array
+                        vpcEndpointID:
+                          type: string
+                        vpcID:
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              expectedNextSnapshotScheduleTime:
+                format: date-time
+                type: string
+              expectedNextSnapshotScheduleTimeStatus:
+                type: string
+              hsmStatus:
+                properties:
+                  hsmClientCertificateIdentifier:
+                    type: string
+                  hsmConfigurationIdentifier:
+                    type: string
+                  status:
+                    type: string
+                type: object
+              lakehouseRegistrationStatus:
+                type: string
+              loggingPublishStatus:
+                properties:
+                  s3Tables:
+                    properties:
+                      enabledAll:
+                        type: boolean
+                      lastIngestionTimes:
+                        additionalProperties:
+                          type: string
+                        type: object
+                      s3TableGranularity:
+                        type: string
+                      s3TableNamespace:
+                        type: string
+                      s3Tables:
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                type: object
+              masterPasswordSecretARN:
+                type: string
+              modifyStatus:
+                type: string
+              multiAZSecondary:
+                properties:
+                  availabilityZone:
+                    type: string
+                  nodes:
+                    items:
+                      properties:
+                        nodeRole:
+                          type: string
+                        privateIPAddress:
+                          type: string
+                        publicIPAddress:
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              namespaceARN:
+                type: string
+              nextMaintenanceWindowStartTime:
+                format: date-time
+                type: string
+              nodes:
+                items:
+                  properties:
+                    nodeRole:
+                      type: string
+                    privateIPAddress:
+                      type: string
+                    publicIPAddress:
+                      type: string
+                  type: object
+                type: array
+              parameterGroups:
+                items:
+                  properties:
+                    parameterApplyStatus:
+                      type: string
+                    parameterGroupName:
+                      type: string
+                    parameterStatusList:
+                      items:
+                        properties:
+                          parameterApplyErrorDescription:
+                            type: string
+                          parameterApplyStatus:
+                            type: string
+                          parameterName:
+                            type: string
+                        type: object
+                      type: array
+                  type: object
+                type: array
+              pendingActions:
+                items:
+                  type: string
+                type: array
+              pendingModifiedValues:
+                properties:
+                  automatedSnapshotRetentionPeriod:
+                    format: int64
+                    type: integer
+                  encryptionType:
+                    type: string
+                  enhancedVPCRouting:
+                    type: boolean
+                  identifier:
+                    type: string
+                  maintenanceTrackName:
+                    type: string
+                  masterUserPassword:
+                    type: string
+                  nodeType:
+                    type: string
+                  numberOfNodes:
+                    format: int64
+                    type: integer
+                  publiclyAccessible:
+                    type: boolean
+                  type:
+                    type: string
+                  version:
+                    type: string
+                type: object
+              publicKey:
+                type: string
+              reservedNodeExchangeStatus:
+                properties:
+                  requestTime:
+                    format: date-time
+                    type: string
+                  reservedNodeExchangeRequestID:
+                    type: string
+                  sourceReservedNodeCount:
+                    format: int64
+                    type: integer
+                  sourceReservedNodeID:
+                    type: string
+                  sourceReservedNodeType:
+                    type: string
+                  status:
+                    type: string
+                  targetReservedNodeCount:
+                    format: int64
+                    type: integer
+                  targetReservedNodeOfferingID:
+                    type: string
+                  targetReservedNodeType:
+                    type: string
+                type: object
+              resizeInfo:
+                properties:
+                  allowCancelResize:
+                    type: boolean
+                  resizeType:
+                    type: string
+                type: object
+              restoreStatus:
+                properties:
+                  currentRestoreRateInMegaBytesPerSecond:
+                    type: number
+                  elapsedTimeInSeconds:
+                    format: int64
+                    type: integer
+                  estimatedTimeToCompletionInSeconds:
+                    format: int64
+                    type: integer
+                  progressInMegaBytes:
+                    format: int64
+                    type: integer
+                  snapshotSizeInMegaBytes:
+                    format: int64
+                    type: integer
+                  status:
+                    type: string
+                type: object
+              revisionNumber:
+                type: string
+              snapshotCopyStatus:
+                properties:
+                  destinationRegion:
+                    type: string
+                  manualSnapshotRetentionPeriod:
+                    format: int64
+                    type: integer
+                  retentionPeriod:
+                    format: int64
+                    type: integer
+                  snapshotCopyGrantName:
+                    type: string
+                type: object
+              snapshotScheduleState:
+                type: string
+              status:
+                type: string
+              totalStorageCapacityInMegaBytes:
+                format: int64
+                type: integer
+              vpcID:
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

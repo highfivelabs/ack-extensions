@@ -1390,6 +1390,17 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::Kinesis::StreamConsumer` | `StreamConsumer.kinesis.cloudcontrol.aws.hfl.dev` | 3 | 3 | 6 | 0 | 0 | 2 |
 | `AWS::OpenSearchServerless::SecurityConfig` | `SecurityConfig.opensearchserverless.cloudcontrol.aws.hfl.dev` | 6 | 1 | 6 | 0 | 0 | 5 |
 | `AWS::SSM::Association` | `Association.ssm.cloudcontrol.aws.hfl.dev` | 19 | 1 | 2 | 0 | 0 | 11 |
+| `AWS::Redshift::EndpointAccess` | `EndpointAccess.redshift.cloudcontrol.aws.hfl.dev` | 5 | 6 | 8 | 0 | 0 | 3 |
+| `AWS::Redshift::EndpointAuthorization` | `EndpointAuthorization.redshift.cloudcontrol.aws.hfl.dev` | 4 | 8 | 4 | 0 | 0 | 6 |
+| `AWS::Redshift::EventSubscription` | `EventSubscription.redshift.cloudcontrol.aws.hfl.dev` | 8 | 6 | 3 | 0 | 0 | 1 |
+| `AWS::Redshift::Integration` | `Integration.redshift.cloudcontrol.aws.hfl.dev` | 6 | 2 | 8 | 0 | 0 | 0 |
+| `AWS::Redshift::QEV2IdcApplication` | `QEV2IdcApplication.redshift.cloudcontrol.aws.hfl.dev` | 4 | 3 | 4 | 0 | 0 | 2 |
+| `AWS::Redshift::RedshiftIdcApplication` | `RedshiftIdcApplication.redshift.cloudcontrol.aws.hfl.dev` | 10 | 3 | 8 | 0 | 0 | 8 |
+| `AWS::Redshift::ScheduledAction` | `ScheduledAction.redshift.cloudcontrol.aws.hfl.dev` | 8 | 2 | 3 | 0 | 0 | 0 |
+| `AWS::Redshift::Snapshot` | `Snapshot.redshift.cloudcontrol.aws.hfl.dev` | 4 | 20 | 4 | 0 | 0 | 1 |
+| `AWS::Redshift::SnapshotCopyGrant` | `SnapshotCopyGrant.redshift.cloudcontrol.aws.hfl.dev` | 3 | 1 | 7 | 0 | 0 | 1 |
+| `AWS::Redshift::SnapshotSchedule` | `SnapshotSchedule.redshift.cloudcontrol.aws.hfl.dev` | 4 | 2 | 4 | 0 | 0 | 0 |
+| `AWS::Redshift::UsageLimit` | `UsageLimit.redshift.cloudcontrol.aws.hfl.dev` | 7 | 2 | 8 | 0 | 0 | 1 |
 
 ## `AWS::EC2::VPC`
 
@@ -18178,3 +18189,138 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - IAM actions (19): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:DescribeInstanceStatus`, `iam:CreateServiceLinkedRole`, `iam:PassRole`, `resource-groups:GetGroupQuery`, `resource-groups:ListGroupResources`, `resource-groups:ListGroups`, `ssm:AddTagsToResource`, `ssm:CreateAssociation`, `ssm:DeleteAssociation`, `ssm:DescribeAssociation`, `ssm:GetCalendarState`, `ssm:ListTagsForResource`, `ssm:RemoveTagsFromResource`, `ssm:UpdateAssociation`
 - Sensitive IAM actions: `iam:CreateServiceLinkedRole`, `iam:PassRole`
 - Left out (list handler only): `ssm:ListAssociations`
+
+## `AWS::Redshift::EndpointAccess`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (22): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:CreateClientVpnEndpoint`, `ec2:CreateVpcEndpoint`, `ec2:DeleteClientVpnEndpoint`, `ec2:DeleteVpcEndpoint`, `ec2:DescribeAddresses`, `ec2:DescribeClientVpnEndpoints`, `ec2:DescribeInternetGateways`, `ec2:DescribeSecurityGroups`, `ec2:DescribeSubnets`, `ec2:DescribeVpcAttribute`, `ec2:DescribeVpcEndpoint`, `ec2:ModifyClientVpnEndpoint`, `ec2:ModifyVpcEndpoint`, `redshift:CreateEndpointAccess`, `redshift:DeleteEndpointAccess`, `redshift:DescribeEndpointAccess`, `redshift:ModifyEndpointAccess`
+- Sensitive IAM actions: none
+- Left out (list handler only): `ec2:DescribeVpcEndpoints`
+
+## `AWS::Redshift::EndpointAuthorization`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/Force`
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (15): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:DeleteClientVpnEndpoint`, `ec2:DescribeAddresses`, `ec2:DescribeInternetGateways`, `ec2:DescribeSecurityGroups`, `ec2:DescribeSubnets`, `ec2:DescribeVpcAttribute`, `redshift:AuthorizeEndpointAccess`, `redshift:DeleteEndpointAccess`, `redshift:DescribeEndpointAuthorization`, `redshift:RevokeEndpointAccess`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::Redshift::EventSubscription`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `snsTopicRef`
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (12): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `redshift:CreateEventSubscription`, `redshift:CreateTags`, `redshift:DeleteEventSubscription`, `redshift:DeleteTags`, `redshift:DescribeEventSubscriptions`, `redshift:DescribeTags`, `redshift:ModifyEventSubscription`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::Redshift::Integration`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (17): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `kms:CreateGrant`, `kms:DescribeKey`, `redshift-serverless:ListNamespaces`, `redshift:CreateInboundIntegration`, `redshift:CreateIntegration`, `redshift:CreateTags`, `redshift:DeleteIntegration`, `redshift:DeleteTags`, `redshift:DescribeClusters`, `redshift:DescribeIntegrations`, `redshift:DescribeTags`, `redshift:ModifyIntegration`
+- Sensitive IAM actions: `kms:CreateGrant`
+- Left out (list handler only): none
+
+## `AWS::Redshift::QEV2IdcApplication`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (19): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `redshift:CreateQev2IdcApplication`, `redshift:CreateTags`, `redshift:DeleteQev2IdcApplication`, `redshift:DeleteTags`, `redshift:DescribeQev2IdcApplications`, `redshift:ModifyQev2IdcApplication`, `sso:CreateApplication`, `sso:DeleteApplication`, `sso:PutApplicationAccessScope`, `sso:PutApplicationAssignmentConfiguration`, `sso:PutApplicationAuthenticationMethod`, `sso:PutApplicationGrant`, `sso:TagResource`, `sso:UpdateApplication`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::Redshift::RedshiftIdcApplication`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/SsoTagKeys`, `/properties/ServiceIntegrations`
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (28): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `redshift:CreateRedshiftIdcApplication`, `redshift:CreateTags`, `redshift:DeleteRedshiftIdcApplication`, `redshift:DeleteTags`, `redshift:DescribeRedshiftIdcApplications`, `redshift:ModifyRedshiftIdcApplication`, `sso:CreateApplication`, `sso:DeleteApplication`, `sso:DeleteApplicationAccessScope`, `sso:DeleteApplicationAuthenticationMethod`, `sso:DeleteApplicationGrant`, `sso:DescribeApplication`, `sso:GetApplicationAuthenticationMethod`, `sso:GetApplicationGrant`, `sso:ListApplicationAccessScopes`, `sso:ListApplicationAuthenticationMethods`, `sso:PutApplicationAccessScope`, `sso:PutApplicationAssignmentConfiguration`, `sso:PutApplicationAuthenticationMethod`, `sso:PutApplicationGrant`, `sso:TagResource`, `sso:UntagResource`, `sso:UpdateApplication`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::Redshift::ScheduledAction`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `iamRoleRef`
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (14): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iam:PassRole`, `redshift:CreateScheduledAction`, `redshift:DeleteScheduledAction`, `redshift:DescribeScheduledActions`, `redshift:DescribeTags`, `redshift:ModifyScheduledAction`, `redshift:PauseCluster`, `redshift:ResizeCluster`, `redshift:ResumeCluster`
+- Sensitive IAM actions: `iam:PassRole`
+- Left out (list handler only): none
+
+## `AWS::Redshift::Snapshot`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (12): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `redshift:CreateClusterSnapshot`, `redshift:CreateTags`, `redshift:DeleteClusterSnapshot`, `redshift:DeleteTags`, `redshift:DescribeClusterSnapshots`, `redshift:DescribeClusters`, `redshift:ModifyClusterSnapshot`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::Redshift::SnapshotCopyGrant`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `kmsKeyRef`
+- Write-only kept as plain fields: `/properties/KmsKeyId`
+- Of those, write-only strings that could be opted in if they are secrets: `/properties/KmsKeyId`
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (10): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `redshift:CreateSnapshotCopyGrant`, `redshift:CreateTags`, `redshift:DeleteSnapshotCopyGrant`, `redshift:DeleteTags`, `redshift:DescribeSnapshotCopyGrants`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::Redshift::SnapshotSchedule`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (11): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `redshift:CreateSnapshotSchedule`, `redshift:CreateTags`, `redshift:DeleteSnapshotSchedule`, `redshift:DeleteTags`, `redshift:DescribeSnapshotSchedules`, `redshift:ModifySnapshotSchedule`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::Redshift::UsageLimit`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (11): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `redshift:CreateTags`, `redshift:CreateUsageLimit`, `redshift:DeleteTags`, `redshift:DeleteUsageLimit`, `redshift:DescribeUsageLimits`, `redshift:ModifyUsageLimit`
+- Sensitive IAM actions: none
+- Left out (list handler only): none

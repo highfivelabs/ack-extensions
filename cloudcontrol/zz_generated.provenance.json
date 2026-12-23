@@ -6268,6 +6268,72 @@
       "sha256": "755e205757d188c9fe08f8cc903b14b464d7f6a1599d91d09c5376dec76844fe"
     },
     {
+      "group": "redshift.cloudcontrol.aws.hfl.dev",
+      "kind": "EndpointAccess",
+      "typeName": "AWS::Redshift::EndpointAccess",
+      "sha256": "a3952986b53e63f655454a138d0db454bd1627a0d2427233b1db27b04630eb7a"
+    },
+    {
+      "group": "redshift.cloudcontrol.aws.hfl.dev",
+      "kind": "EndpointAuthorization",
+      "typeName": "AWS::Redshift::EndpointAuthorization",
+      "sha256": "99f0009975a8853e77a2f1720f71237b6e450ae934b2a30145b1b27d0f12ab7b"
+    },
+    {
+      "group": "redshift.cloudcontrol.aws.hfl.dev",
+      "kind": "EventSubscription",
+      "typeName": "AWS::Redshift::EventSubscription",
+      "sha256": "a08f3a25496a8b12a49aa247bab592d31254b72f63057e7361e5807ae953384a"
+    },
+    {
+      "group": "redshift.cloudcontrol.aws.hfl.dev",
+      "kind": "Integration",
+      "typeName": "AWS::Redshift::Integration",
+      "sha256": "1f31a7b6315c857ce4a96246841c65424f84b4b814123b2469cbf8337c1987b5"
+    },
+    {
+      "group": "redshift.cloudcontrol.aws.hfl.dev",
+      "kind": "QEV2IdcApplication",
+      "typeName": "AWS::Redshift::QEV2IdcApplication",
+      "sha256": "16e34c0ec1db73e662cb4a9eede35cad518df758b3955f982621c3ea30d8bda7"
+    },
+    {
+      "group": "redshift.cloudcontrol.aws.hfl.dev",
+      "kind": "RedshiftIdcApplication",
+      "typeName": "AWS::Redshift::RedshiftIdcApplication",
+      "sha256": "914f40aa7633b9cc1024ad13c4ef4b6565a343152da24b23de8f81b085d05c87"
+    },
+    {
+      "group": "redshift.cloudcontrol.aws.hfl.dev",
+      "kind": "ScheduledAction",
+      "typeName": "AWS::Redshift::ScheduledAction",
+      "sha256": "4921bf2f0b756e5346d3d5c0f751390d2d4c71fc0f5d1e0f052f5361eda28f89"
+    },
+    {
+      "group": "redshift.cloudcontrol.aws.hfl.dev",
+      "kind": "Snapshot",
+      "typeName": "AWS::Redshift::Snapshot",
+      "sha256": "6a3394b1f4bab80c5f3016710fb7b7391fe9cbf5bd39db0890434b4488a64149"
+    },
+    {
+      "group": "redshift.cloudcontrol.aws.hfl.dev",
+      "kind": "SnapshotCopyGrant",
+      "typeName": "AWS::Redshift::SnapshotCopyGrant",
+      "sha256": "14fb20ac761074c8d7678c08683a0849f7f647417a3e269cfd2c6d51f813bfee"
+    },
+    {
+      "group": "redshift.cloudcontrol.aws.hfl.dev",
+      "kind": "SnapshotSchedule",
+      "typeName": "AWS::Redshift::SnapshotSchedule",
+      "sha256": "a6df57890bb24c1df4fbbc7f8aa7528808f2ee8525e912ff03fdfc8164e95c62"
+    },
+    {
+      "group": "redshift.cloudcontrol.aws.hfl.dev",
+      "kind": "UsageLimit",
+      "typeName": "AWS::Redshift::UsageLimit",
+      "sha256": "8d443b504429c7ef5d4a96f151c158c052eed63c8d8811bd2aa3e0653d3b8bf8"
+    },
+    {
       "group": "redshiftserverless.cloudcontrol.aws.hfl.dev",
       "kind": "Namespace",
       "typeName": "AWS::RedshiftServerless::Namespace",

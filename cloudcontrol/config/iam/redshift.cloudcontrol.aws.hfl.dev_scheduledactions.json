@@ -1,0 +1,64 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlRedshiftScheduledAction",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftScheduledActionCreate",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole",
+        "redshift:CreateScheduledAction",
+        "redshift:DescribeScheduledActions",
+        "redshift:DescribeTags",
+        "redshift:PauseCluster",
+        "redshift:ResizeCluster",
+        "redshift:ResumeCluster"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftScheduledActionRead",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DescribeScheduledActions",
+        "redshift:DescribeTags"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftScheduledActionUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole",
+        "redshift:DescribeScheduledActions",
+        "redshift:DescribeTags",
+        "redshift:ModifyScheduledAction",
+        "redshift:PauseCluster",
+        "redshift:ResizeCluster",
+        "redshift:ResumeCluster"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftScheduledActionDelete",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DeleteScheduledAction",
+        "redshift:DescribeScheduledActions",
+        "redshift:DescribeTags"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

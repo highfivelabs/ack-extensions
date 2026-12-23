@@ -1431,22 +1431,22 @@ AWS::RDS::EventSubscription,rds,EventSubscription,application,FULLY_MUTABLE,,Eve
 AWS::RDS::GlobalCluster,rds,GlobalCluster,application,FULLY_MUTABLE,GlobalCluster,,ok,0,0,0,0,0,true
 AWS::RDS::Integration,rds,Integration,application,FULLY_MUTABLE,,Integration (Cloud Control),ok,0,0,0,0,1,true
 AWS::RDS::OptionGroup,rds,OptionGroup,application,FULLY_MUTABLE,,OptionGroup,ok,0,0,0,0,1,true
-AWS::Redshift::Cluster,redshift,Cluster,application,FULLY_MUTABLE,,,ok,0,0,2,6,4,true
-AWS::Redshift::ClusterParameterGroup,redshift,ClusterParameterGroup,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
+AWS::Redshift::Cluster,redshift,Cluster,application,FULLY_MUTABLE,,Cluster,ok,0,0,2,6,4,true
+AWS::Redshift::ClusterParameterGroup,redshift,ClusterParameterGroup,application,FULLY_MUTABLE,,ClusterParameterGroup,ok,0,0,0,0,0,true
 AWS::Redshift::ClusterSecurityGroup,redshift,ClusterSecurityGroup,application,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
 AWS::Redshift::ClusterSecurityGroupIngress,redshift,ClusterSecurityGroupIngress,application,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Redshift::ClusterSubnetGroup,redshift,ClusterSubnetGroup,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
-AWS::Redshift::EndpointAccess,redshift,EndpointAccess,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
-AWS::Redshift::EndpointAuthorization,redshift,EndpointAuthorization,application,FULLY_MUTABLE,,,ok,0,0,0,1,0,true
-AWS::Redshift::EventSubscription,redshift,EventSubscription,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
-AWS::Redshift::Integration,redshift,Integration,application,FULLY_MUTABLE,,,ok,0,0,0,0,1,true
-AWS::Redshift::QEV2IdcApplication,redshift,QEV2IdcApplication,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
-AWS::Redshift::RedshiftIdcApplication,redshift,RedshiftIdcApplication,application,FULLY_MUTABLE,,,ok,0,0,0,2,0,true
-AWS::Redshift::ScheduledAction,redshift,ScheduledAction,application,FULLY_MUTABLE,,,ok,0,0,0,0,1,true
-AWS::Redshift::Snapshot,redshift,Snapshot,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
-AWS::Redshift::SnapshotCopyGrant,redshift,SnapshotCopyGrant,application,FULLY_MUTABLE,,,ok,0,0,1,1,0,true
-AWS::Redshift::SnapshotSchedule,redshift,SnapshotSchedule,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
-AWS::Redshift::UsageLimit,redshift,UsageLimit,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
+AWS::Redshift::ClusterSubnetGroup,redshift,ClusterSubnetGroup,application,FULLY_MUTABLE,,ClusterSubnetGroup,ok,0,0,0,0,0,true
+AWS::Redshift::EndpointAccess,redshift,EndpointAccess,application,FULLY_MUTABLE,,EndpointAccess (Cloud Control),ok,0,0,0,0,0,true
+AWS::Redshift::EndpointAuthorization,redshift,EndpointAuthorization,application,FULLY_MUTABLE,,EndpointAuthorization (Cloud Control),ok,0,0,0,1,0,true
+AWS::Redshift::EventSubscription,redshift,EventSubscription,application,FULLY_MUTABLE,,EventSubscription (Cloud Control),ok,0,0,0,0,0,true
+AWS::Redshift::Integration,redshift,Integration,application,FULLY_MUTABLE,,Integration (Cloud Control),ok,0,0,0,0,1,true
+AWS::Redshift::QEV2IdcApplication,redshift,QEV2IdcApplication,application,FULLY_MUTABLE,,QEV2IdcApplication (Cloud Control),ok,0,0,0,0,0,true
+AWS::Redshift::RedshiftIdcApplication,redshift,RedshiftIdcApplication,application,FULLY_MUTABLE,,RedshiftIdcApplication (Cloud Control),ok,0,0,0,2,0,true
+AWS::Redshift::ScheduledAction,redshift,ScheduledAction,application,FULLY_MUTABLE,,ScheduledAction (Cloud Control),ok,0,0,0,0,1,true
+AWS::Redshift::Snapshot,redshift,Snapshot,application,FULLY_MUTABLE,,Snapshot (Cloud Control),ok,0,0,0,0,0,true
+AWS::Redshift::SnapshotCopyGrant,redshift,SnapshotCopyGrant,application,FULLY_MUTABLE,,SnapshotCopyGrant (Cloud Control),ok,0,0,1,1,0,true
+AWS::Redshift::SnapshotSchedule,redshift,SnapshotSchedule,application,FULLY_MUTABLE,,SnapshotSchedule (Cloud Control),ok,0,0,0,0,0,true
+AWS::Redshift::UsageLimit,redshift,UsageLimit,application,FULLY_MUTABLE,,UsageLimit (Cloud Control),ok,0,0,0,0,0,true
 AWS::RedshiftServerless::Namespace,redshiftserverless,Namespace,other,FULLY_MUTABLE,,Namespace (Cloud Control),ok,0,0,3,5,4,true
 AWS::RedshiftServerless::Snapshot,redshiftserverless,Snapshot,other,FULLY_MUTABLE,,Snapshot (Cloud Control),ok,0,2,0,0,0,true
 AWS::RedshiftServerless::Workgroup,redshiftserverless,Workgroup,other,FULLY_MUTABLE,,Workgroup (Cloud Control),ok,0,0,4,7,0,true

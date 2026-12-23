@@ -1459,22 +1459,22 @@ rds,EventSubscription,8,,0,EventSubscription (Cloud Control),8,0,false,ours Even
 rds,GlobalCluster,9,GlobalCluster,8,,0,1,false,official_unmapped=1,9,8,0,1
 rds,Integration,9,,0,Integration (Cloud Control),9,0,false,ours Integration (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has rds); on the schema fake only,9,0,9,0
 rds,OptionGroup,13,,0,OptionGroup,13,0,true,ours OptionGroup copied from rds-controller#257;ours_unmapped=7,13,0,13,0
-redshift,Cluster,55,,0,,0,55,false,,55,0,0,55
-redshift,ClusterParameterGroup,7,,0,,0,7,false,,7,0,0,7
+redshift,Cluster,55,,0,Cluster,31,24,false,ours_unmapped=8,55,0,31,24
+redshift,ClusterParameterGroup,7,,0,ClusterParameterGroup,5,2,false,ours_unmapped=1,7,0,5,2
 redshift,ClusterSecurityGroup,3,,0,,0,3,false,,3,0,0,3
 redshift,ClusterSecurityGroupIngress,4,,0,,0,4,false,,4,0,0,4
-redshift,ClusterSubnetGroup,4,,0,,0,4,false,,4,0,0,4
-redshift,EndpointAccess,5,,0,,0,5,false,,5,0,0,5
-redshift,EndpointAuthorization,4,,0,,0,4,false,,4,0,0,4
-redshift,EventSubscription,9,,0,,0,9,false,,9,0,0,9
-redshift,Integration,7,,0,,0,7,false,,7,0,0,7
-redshift,QEV2IdcApplication,5,,0,,0,5,false,,5,0,0,5
-redshift,RedshiftIdcApplication,14,,0,,0,14,false,,14,0,0,14
-redshift,ScheduledAction,14,,0,,0,14,false,,14,0,0,14
-redshift,Snapshot,5,,0,,0,5,false,,5,0,0,5
-redshift,SnapshotCopyGrant,4,,0,,0,4,false,,4,0,0,4
-redshift,SnapshotSchedule,5,,0,,0,5,false,,5,0,0,5
-redshift,UsageLimit,8,,0,,0,8,false,,8,0,0,8
+redshift,ClusterSubnetGroup,4,,0,ClusterSubnetGroup,4,0,false,ours_unmapped=1,4,0,4,0
+redshift,EndpointAccess,5,,0,EndpointAccess (Cloud Control),5,0,false,ours EndpointAccess (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,5,0,5,0
+redshift,EndpointAuthorization,4,,0,EndpointAuthorization (Cloud Control),4,0,false,ours EndpointAuthorization (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,4,0,4,0
+redshift,EventSubscription,9,,0,EventSubscription (Cloud Control),9,0,false,ours EventSubscription (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,9,0,9,0
+redshift,Integration,7,,0,Integration (Cloud Control),7,0,false,ours Integration (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,7,0,7,0
+redshift,QEV2IdcApplication,5,,0,QEV2IdcApplication (Cloud Control),5,0,false,ours QEV2IdcApplication (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,5,0,5,0
+redshift,RedshiftIdcApplication,14,,0,RedshiftIdcApplication (Cloud Control),14,0,false,ours RedshiftIdcApplication (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,14,0,14,0
+redshift,ScheduledAction,14,,0,ScheduledAction (Cloud Control),14,0,false,ours ScheduledAction (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,14,0,14,0
+redshift,Snapshot,5,,0,Snapshot (Cloud Control),5,0,false,ours Snapshot (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,5,0,5,0
+redshift,SnapshotCopyGrant,4,,0,SnapshotCopyGrant (Cloud Control),4,0,false,ours SnapshotCopyGrant (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,4,0,4,0
+redshift,SnapshotSchedule,5,,0,SnapshotSchedule (Cloud Control),5,0,false,ours SnapshotSchedule (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,5,0,5,0
+redshift,UsageLimit,8,,0,UsageLimit (Cloud Control),8,0,false,ours UsageLimit (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,8,0,8,0
 redshiftserverless,Namespace,19,,0,Namespace (Cloud Control),19,0,false,ours Namespace (Cloud Control) unproven on fake: moto 5.2.5 has no redshiftserverless; on the schema fake only,19,0,19,0
 redshiftserverless,Snapshot,5,,0,Snapshot (Cloud Control),5,0,false,ours Snapshot (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,5,0,5,0
 redshiftserverless,Workgroup,22,,0,Workgroup (Cloud Control),22,0,false,ours Workgroup (Cloud Control) unproven on fake: moto 5.2.5 has no redshiftserverless; on the schema fake only;ours_unmapped=1,22,0,22,0

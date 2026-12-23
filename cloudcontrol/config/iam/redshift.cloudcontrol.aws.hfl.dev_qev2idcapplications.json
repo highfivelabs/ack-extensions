@@ -1,0 +1,60 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlRedshiftQEV2IdcApplication",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftQEV2IdcApplicationCreate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:CreateQev2IdcApplication",
+        "redshift:CreateTags",
+        "sso:CreateApplication",
+        "sso:PutApplicationAccessScope",
+        "sso:PutApplicationAssignmentConfiguration",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:PutApplicationGrant",
+        "sso:TagResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftQEV2IdcApplicationRead",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DescribeQev2IdcApplications"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftQEV2IdcApplicationUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:CreateTags",
+        "redshift:DeleteTags",
+        "redshift:ModifyQev2IdcApplication",
+        "sso:UpdateApplication"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftQEV2IdcApplicationDelete",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DeleteQev2IdcApplication",
+        "sso:DeleteApplication"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

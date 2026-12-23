@@ -128,6 +128,15 @@ pins:
     repo: aws/aws-sdk-go-v2
     version: v1.34.0
     use: the Smithy models the generator reads (--aws-sdk-go-version)
+  - name: redshift-controller
+    repo: aws-controllers-k8s/redshift-controller
+    branch: main
+    commit: 7b7f62e62e54f624b4e111285ea7b077684aeb9a
+    use: not a module; unreleased. Its generator.yaml, metadata.yaml, hook templates and hand-written Cluster, ClusterParameterGroup and ClusterSubnetGroup code copied into services/redshift
+  - name: aws-sdk-go-v2 models (redshift)
+    repo: aws/aws-sdk-go-v2
+    version: v1.47.3
+    use: the Smithy model the generator reads for redshift, the version redshift-controller was generated from
   - name: aws-sdk-go-v2 models (s3)
     repo: aws/aws-sdk-go-v2
     version: v1.41.5
@@ -248,6 +257,48 @@ copied:
     from: {pin: autoscaling-controller, paths: [pkg/resource/auto_scaling_group/hooks.go]}
   - here: [services/autoscaling/pkg/tags/tags.go]
     from: {pin: autoscaling-controller, paths: [pkg/tags/tags.go]}
+  - here: [services/redshift/generator.yaml]
+    from: {pin: redshift-controller, paths: [generator.yaml]}
+  - here: [services/redshift/metadata.yaml]
+    from: {pin: redshift-controller, paths: [metadata.yaml]}
+  - here:
+      - services/redshift/templates/hooks/cluster/sdk_create_post_set_output.go.tpl
+      - services/redshift/templates/hooks/cluster/sdk_delete_post_build_request.go.tpl
+      - services/redshift/templates/hooks/cluster/sdk_delete_post_request.go.tpl
+      - services/redshift/templates/hooks/cluster/sdk_delete_pre_build_request.go.tpl
+      - services/redshift/templates/hooks/cluster/sdk_read_many_post_set_output.go.tpl
+      - services/redshift/templates/hooks/cluster/sdk_update_post_build_request.go.tpl
+      - services/redshift/templates/hooks/cluster/sdk_update_post_set_output.go.tpl
+      - services/redshift/templates/hooks/cluster_parameter_group/sdk_create_post_set_output.go.tpl
+      - services/redshift/templates/hooks/cluster_parameter_group/sdk_read_many_post_set_output.go.tpl
+      - services/redshift/templates/hooks/cluster_subnet_group/sdk_read_many_post_set_output.go.tpl
+    from:
+      pin: redshift-controller
+      paths:
+        - templates/hooks/cluster/sdk_create_post_set_output.go.tpl
+        - templates/hooks/cluster/sdk_delete_post_build_request.go.tpl
+        - templates/hooks/cluster/sdk_delete_post_request.go.tpl
+        - templates/hooks/cluster/sdk_delete_pre_build_request.go.tpl
+        - templates/hooks/cluster/sdk_read_many_post_set_output.go.tpl
+        - templates/hooks/cluster/sdk_update_post_build_request.go.tpl
+        - templates/hooks/cluster/sdk_update_post_set_output.go.tpl
+        - templates/hooks/cluster_parameter_group/sdk_create_post_set_output.go.tpl
+        - templates/hooks/cluster_parameter_group/sdk_read_many_post_set_output.go.tpl
+        - templates/hooks/cluster_subnet_group/sdk_read_many_post_set_output.go.tpl
+  - here:
+      - services/redshift/pkg/resource/cluster/hooks.go
+      - services/redshift/pkg/resource/cluster/hooks_test.go
+      - services/redshift/pkg/resource/cluster_parameter_group/hooks.go
+      - services/redshift/pkg/resource/cluster_parameter_group/hooks_test.go
+      - services/redshift/pkg/resource/cluster_subnet_group/hooks.go
+    from:
+      pin: redshift-controller
+      paths:
+        - pkg/resource/cluster/hooks.go
+        - pkg/resource/cluster/hooks_test.go
+        - pkg/resource/cluster_parameter_group/hooks.go
+        - pkg/resource/cluster_parameter_group/hooks_test.go
+        - pkg/resource/cluster_subnet_group/hooks.go
   - here: [hack/ack-crds/s3.services.k8s.aws_buckets.yaml]
     from: {pin: s3-controller, paths: [config/crd/bases/s3.services.k8s.aws_buckets.yaml]}
   - here: [hack/ack-crds/cloudtrail.services.k8s.aws_trails.yaml]

@@ -1,0 +1,315 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/IdcInstanceArn",
+    "/properties/RedshiftIdcApplicationName",
+    "/properties/ApplicationType",
+    "/properties/SsoTagKeys"
+  ],
+  "definitions": {
+    "AuthorizedTokenIssuer": {
+      "additionalProperties": false,
+      "properties": {
+        "AuthorizedAudiencesList": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "TrustedTokenIssuerArn": {
+          "pattern": "^arn:aws[a-zA-Z-]*:[a-zA-Z0-9-]+:[a-z0-9-]*:[0-9]*:.+$",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Connect": {
+      "additionalProperties": false,
+      "properties": {
+        "Authorization": {
+          "enum": [
+            "Enabled",
+            "Disabled"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "Authorization"
+      ],
+      "type": "object"
+    },
+    "LakeFormationQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "Authorization": {
+          "enum": [
+            "Enabled",
+            "Disabled"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "Authorization"
+      ],
+      "type": "object"
+    },
+    "LakeFormationScopeUnion": {
+      "additionalProperties": false,
+      "properties": {
+        "LakeFormationQuery": {
+          "$ref": "#/definitions/LakeFormationQuery"
+        }
+      },
+      "type": "object"
+    },
+    "ReadWriteAccess": {
+      "additionalProperties": false,
+      "properties": {
+        "Authorization": {
+          "enum": [
+            "Enabled",
+            "Disabled"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "Authorization"
+      ],
+      "type": "object"
+    },
+    "RedshiftScopeUnion": {
+      "additionalProperties": false,
+      "properties": {
+        "Connect": {
+          "$ref": "#/definitions/Connect"
+        }
+      },
+      "type": "object"
+    },
+    "S3AccessGrantsScopeUnion": {
+      "additionalProperties": false,
+      "properties": {
+        "ReadWriteAccess": {
+          "$ref": "#/definitions/ReadWriteAccess"
+        }
+      },
+      "type": "object"
+    },
+    "ServiceIntegrationsUnion": {
+      "additionalProperties": false,
+      "properties": {
+        "LakeFormation": {
+          "items": {
+            "$ref": "#/definitions/LakeFormationScopeUnion"
+          },
+          "type": "array"
+        },
+        "Redshift": {
+          "items": {
+            "$ref": "#/definitions/RedshiftScopeUnion"
+          },
+          "type": "array"
+        },
+        "S3AccessGrants": {
+          "items": {
+            "$ref": "#/definitions/S3AccessGrantsScopeUnion"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "redshift:CreateRedshiftIdcApplication",
+        "redshift:DescribeRedshiftIdcApplications",
+        "redshift:CreateTags",
+        "sso:CreateApplication",
+        "sso:PutApplicationGrant",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:PutApplicationAccessScope",
+        "sso:PutApplicationAssignmentConfiguration",
+        "sso:TagResource",
+        "sso:GetApplicationGrant"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "redshift:DeleteRedshiftIdcApplication",
+        "sso:DeleteApplication",
+        "sso:UntagResource"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "redshift:DescribeRedshiftIdcApplications",
+        "sso:GetApplicationGrant",
+        "sso:ListApplicationAccessScopes",
+        "sso:GetApplicationAuthenticationMethod",
+        "sso:ListApplicationAuthenticationMethods"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "redshift:DescribeRedshiftIdcApplications",
+        "sso:GetApplicationGrant",
+        "sso:ListApplicationAccessScopes",
+        "sso:GetApplicationAuthenticationMethod",
+        "sso:ListApplicationAuthenticationMethods"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "redshift:ModifyRedshiftIdcApplication",
+        "redshift:DescribeRedshiftIdcApplications",
+        "redshift:CreateTags",
+        "redshift:DeleteTags",
+        "sso:CreateApplication",
+        "sso:DeleteApplication",
+        "sso:PutApplicationGrant",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:PutApplicationAccessScope",
+        "sso:PutApplicationAssignmentConfiguration",
+        "sso:DescribeApplication",
+        "sso:GetApplicationGrant",
+        "sso:ListApplicationAccessScopes",
+        "sso:GetApplicationAuthenticationMethod",
+        "sso:ListApplicationAuthenticationMethods",
+        "sso:DeleteApplicationGrant",
+        "sso:DeleteApplicationAuthenticationMethod",
+        "sso:DeleteApplicationAccessScope",
+        "sso:UpdateApplication",
+        "sso:TagResource",
+        "sso:UntagResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/RedshiftIdcApplicationArn"
+  ],
+  "properties": {
+    "ApplicationType": {
+      "enum": [
+        "None",
+        "Lakehouse"
+      ],
+      "type": "string"
+    },
+    "AuthorizedTokenIssuerList": {
+      "items": {
+        "$ref": "#/definitions/AuthorizedTokenIssuer"
+      },
+      "type": "array"
+    },
+    "IamRoleArn": {
+      "pattern": "^arn:aws[a-zA-Z-]*:[a-zA-Z0-9-]+:[a-z0-9-]*:[0-9]*:.+$",
+      "type": "string"
+    },
+    "IdcDisplayName": {
+      "maxLength": 127,
+      "minLength": 1,
+      "pattern": "^[\\w+=,.@-]+$",
+      "type": "string"
+    },
+    "IdcInstanceArn": {
+      "pattern": "^arn:aws[a-zA-Z-]*:[a-zA-Z0-9-]+:[a-z0-9-]*:[0-9]*:.+$",
+      "type": "string"
+    },
+    "IdcManagedApplicationArn": {
+      "pattern": "^arn:aws[a-zA-Z-]*:[a-zA-Z0-9-]+:[a-z0-9-]*:[0-9]*:.+$",
+      "type": "string"
+    },
+    "IdcOnboardStatus": {
+      "type": "string"
+    },
+    "IdentityNamespace": {
+      "maxLength": 127,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_+.#@$-]+$",
+      "type": "string"
+    },
+    "RedshiftIdcApplicationArn": {
+      "pattern": "^arn:aws[a-zA-Z-]*:[a-zA-Z0-9-]+:[a-z0-9-]*:[0-9]*:.+$",
+      "type": "string"
+    },
+    "RedshiftIdcApplicationName": {
+      "maxLength": 63,
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "ServiceIntegrations": {
+      "items": {
+        "$ref": "#/definitions/ServiceIntegrationsUnion"
+      },
+      "type": "array"
+    },
+    "SsoTagKeys": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/RedshiftIdcApplicationArn",
+    "/properties/IdcManagedApplicationArn",
+    "/properties/IdcOnboardStatus"
+  ],
+  "required": [
+    "IdcInstanceArn",
+    "RedshiftIdcApplicationName",
+    "IdcDisplayName",
+    "IamRoleArn"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "redshift:CreateTags",
+      "redshift:DeleteTags",
+      "redshift:DescribeRedshiftIdcApplications"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Redshift::RedshiftIdcApplication",
+  "writeOnlyProperties": [
+    "/properties/SsoTagKeys",
+    "/properties/ServiceIntegrations"
+  ]
+}

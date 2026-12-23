@@ -1379,3 +1379,14 @@ resources:
   - kinesis.cloudcontrol.aws.hfl.dev_streamconsumers.yaml
   - opensearchserverless.cloudcontrol.aws.hfl.dev_securityconfigs.yaml
   - ssm.cloudcontrol.aws.hfl.dev_associations.yaml
+  - redshift.cloudcontrol.aws.hfl.dev_endpointaccesses.yaml
+  - redshift.cloudcontrol.aws.hfl.dev_endpointauthorizations.yaml
+  - redshift.cloudcontrol.aws.hfl.dev_eventsubscriptions.yaml
+  - redshift.cloudcontrol.aws.hfl.dev_integrations.yaml
+  - redshift.cloudcontrol.aws.hfl.dev_qev2idcapplications.yaml
+  - redshift.cloudcontrol.aws.hfl.dev_redshiftidcapplications.yaml
+  - redshift.cloudcontrol.aws.hfl.dev_scheduledactions.yaml
+  - redshift.cloudcontrol.aws.hfl.dev_snapshots.yaml
+  - redshift.cloudcontrol.aws.hfl.dev_snapshotcopygrants.yaml
+  - redshift.cloudcontrol.aws.hfl.dev_snapshotschedules.yaml
+  - redshift.cloudcontrol.aws.hfl.dev_usagelimits.yaml
