@@ -6,9 +6,9 @@
 
 | | Count |
 | --- | ---: |
-| Cloud Control kinds served | 1423 |
-| with an Upjet resource | 524 |
-| of those, not tested by Upjet's maintainers | 85 |
+| Cloud Control kinds served | 1424 |
+| with an Upjet resource | 525 |
+| of those, not tested by Upjet's maintainers | 86 |
 | kinds with a reference field, before (the overlay alone) | 11 |
 | kinds with a reference field, after (with Upjet's) | 184 |
 | reference fields, before | 21 |
@@ -18,7 +18,7 @@
 | Upjet references that disagree (listed, not applied) | 6 |
 | Upjet references not applied (reason in the CSV) | 485 |
 | example checks | fixture 194, not-expressible 411 |
-| id checks | agrees 325, differs 95, listed 138 |
+| id checks | agrees 326, differs 95, listed 138 |
 | late-init checks | agrees 8, n/a 14 |
 | secret checks | listed 1, n/a 2 |
 

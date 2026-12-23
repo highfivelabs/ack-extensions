@@ -33,6 +33,12 @@
 #             false (docs/cloudcontrol.md, section 3). Such a type also
 #             joins config/admission/retain-only.yaml, is left out of the
 #             live-test role and is never swept.
+#   endsItself  true for a resource that can end without anyone deleting it,
+#             and costs money when made again (an EMR cluster that stops when
+#             idle). One the object made that is gone is reported
+#             (ACK.ResourceSynced False, reason ResourceEnded) and never made
+#             again; the object is deleted and created for a new one. Default
+#             false: what is gone is made again;
 #   replacesACK the ACK kind (Kind.group) this kind takes over, for a type
 #             where ACK reports synced while AWS keeps the old value
 #             (docs/cloudcontrol-replacements.md). The install switch: its CRD
@@ -3212,6 +3218,14 @@ types:
     unproven: "no moto proof yet; on the schema fake only"
   - typeName: AWS::DevOpsAgent::Trigger
     unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::EMR::Cluster
+    unproven: "no moto proof yet; on the schema fake only"
+    # It stops after its last step, or when idle (autoTerminationPolicy).
+    endsItself: true
+    secrets:
+      - /properties/KerberosAttributes/KdcAdminPassword
+      - /properties/KerberosAttributes/CrossRealmTrustPrincipalPassword
+      - /properties/KerberosAttributes/ADDomainJoinPassword
   - typeName: AWS::EMR::InstanceGroupConfig
     unproven: "no moto proof yet; on the schema fake only"
   - typeName: AWS::EMRContainers::Endpoint

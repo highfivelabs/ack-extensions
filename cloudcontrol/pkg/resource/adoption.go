@@ -77,6 +77,19 @@ func ackOwnerBlocked(r *resource, reason string, err error) error {
 }
 
 func (m *manager) adoptedResourceMissing(r *resource, id string) error {
+	return m.missing(r, "ResourceNotFound", fmt.Errorf("adopted Cloud Control %s %q was not found", m.t.TypeName, id))
+}
+
+// resourceEnded is the read of a resource this object made that is gone,
+// for a type that can end by itself (registry.Type.EndsItself). Making it
+// again would start, and bill, a new one each time it ends.
+func (m *manager) resourceEnded(r *resource, id string) error {
+	return m.missing(r, "ResourceEnded", fmt.Errorf(
+		"%s %q ended or was deleted, and is not made again: to start a new one, delete this object and create it again", m.t.TypeName, id))
+}
+
+// missing records a resource that is gone and must not be made again.
+func (m *manager) missing(r *resource, reason string, err error) error {
 	// Keep the lookup key so future reads still target this resource, and
 	// clear the observed fields so other objects cannot use stale outputs.
 	names, _ := cfn.Names(m.s.Properties)
@@ -88,11 +101,10 @@ func (m *manager) adoptedResourceMissing(r *resource, id string) error {
 		}
 	}
 	r.setMetadata(m.account, m.region, "")
-	err := fmt.Errorf("adopted Cloud Control %s %q was not found", m.t.TypeName, id)
 	message := err.Error()
-	reason := "ResourceNotFound"
 	ackcondition.SetSynced(r, corev1.ConditionFalse, &message, &reason)
-	// ACK's NotFound sentinel discards latest on an adoption. A regular
-	// error keeps the conditions and writes status without creating anything.
+	// ACK's NotFound sentinel discards latest on an adoption, and otherwise
+	// makes the resource. A regular error keeps the conditions and writes
+	// status without creating anything.
 	return err
 }

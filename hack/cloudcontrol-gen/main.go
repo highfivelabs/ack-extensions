@@ -72,6 +72,9 @@ type typeEntry struct {
 	// NeverDelete keeps the resource when its object is deleted
 	// (cloudcontrol/types.yaml).
 	NeverDelete bool `json:"neverDelete"`
+	// EndsItself is for a resource that can end without anyone deleting it
+	// (cloudcontrol/types.yaml).
+	EndsItself bool `json:"endsItself"`
 	// ReplacesACK names the ACK kind (Kind.group) this one takes over
 	// (cloudcontrol/types.yaml); such a kind is installed only on request.
 	ReplacesACK string `json:"replacesACK"`
@@ -294,6 +297,7 @@ type generated struct {
 	Secrets                             []string
 	Unproven                            string
 	NeverDelete                         bool
+	EndsItself                          bool
 	ReplacesACK                         string
 	Live                                bool
 	References                          []cfn.Reference
@@ -390,7 +394,7 @@ func generate(root string, files map[string][]byte, cfg config) error {
 		if err := writeFile(filepath.Join(out, "config/iam", base+".json"), append(pj, '\n')); err != nil {
 			return err
 		}
-		gens = append(gens, generated{TypeName: t.TypeName, Group: group, Kind: kind, Plural: crd.Spec.Names.Plural, File: file, Secrets: t.Secrets, Unproven: t.Unproven, NeverDelete: t.NeverDelete, ReplacesACK: t.ReplacesACK, Live: live[t.TypeName], References: refs, Upjet: ut, Report: rep, IAM: pol})
+		gens = append(gens, generated{TypeName: t.TypeName, Group: group, Kind: kind, Plural: crd.Spec.Names.Plural, File: file, Secrets: t.Secrets, Unproven: t.Unproven, NeverDelete: t.NeverDelete, EndsItself: t.EndsItself, ReplacesACK: t.ReplacesACK, Live: live[t.TypeName], References: refs, Upjet: ut, Report: rep, IAM: pol})
 	}
 	if err := writeRBAC(out, gens); err != nil {
 		return err
@@ -561,6 +565,9 @@ func writeRegistry(out string, cfg config, gens []generated) error {
 		}
 		if g.NeverDelete {
 			secrets += ", NeverDelete: true"
+		}
+		if g.EndsItself {
+			secrets += ", EndsItself: true"
 		}
 		if g.ReplacesACK != "" {
 			secrets += fmt.Sprintf(", ReplacesACK: %q", g.ReplacesACK)

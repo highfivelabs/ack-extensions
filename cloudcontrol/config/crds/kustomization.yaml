@@ -1399,6 +1399,7 @@ resources:
   - bedrock.cloudcontrol.aws.hfl.dev_flowversions.yaml
   - connect.cloudcontrol.aws.hfl.dev_evaluationforms.yaml
   - devopsagent.cloudcontrol.aws.hfl.dev_triggers.yaml
+  - emr.cloudcontrol.aws.hfl.dev_clusters.yaml
   - emr.cloudcontrol.aws.hfl.dev_instancegroupconfigs.yaml
   - emrcontainers.cloudcontrol.aws.hfl.dev_endpoints.yaml
   - emrcontainers.cloudcontrol.aws.hfl.dev_jobtemplates.yaml

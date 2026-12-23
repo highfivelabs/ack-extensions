@@ -1410,6 +1410,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::Bedrock::FlowVersion` | `FlowVersion.bedrock.cloudcontrol.aws.hfl.dev` | 2 | 8 | 4 | 0 | 1 | 32 |
 | `AWS::Connect::EvaluationForm` | `EvaluationForm.connect.cloudcontrol.aws.hfl.dev` | 12 | 1 | 0 | 0 | 1 | 17 |
 | `AWS::DevOpsAgent::Trigger` | `Trigger.devopsagent.cloudcontrol.aws.hfl.dev` | 5 | 4 | 6 | 0 | 0 | 0 |
+| `AWS::EMR::Cluster` | `Cluster.emr.cloudcontrol.aws.hfl.dev` | 29 | 2 | 44 | 3 | 8 | 0 |
 | `AWS::EMR::InstanceGroupConfig` | `InstanceGroupConfig.emr.cloudcontrol.aws.hfl.dev` | 11 | 1 | 18 | 0 | 1 | 0 |
 | `AWS::EMRContainers::Endpoint` | `Endpoint.emrcontainers.cloudcontrol.aws.hfl.dev` | 8 | 10 | 14 | 0 | 1 | 2 |
 | `AWS::EMRContainers::JobTemplate` | `JobTemplate.emrcontainers.cloudcontrol.aws.hfl.dev` | 3 | 4 | 6 | 0 | 1 | 18 |
@@ -18461,6 +18462,18 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - IAM actions (9): `aidevops:CreateTrigger`, `aidevops:DeleteTrigger`, `aidevops:GetTrigger`, `aidevops:UpdateTrigger`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`
 - Sensitive IAM actions: none
 - Left out (list handler only): `aidevops:ListTriggers`
+
+## `AWS::EMR::Cluster`
+
+- Secret references (opted in, `secrets` in types.yaml): `/properties/KerberosAttributes/ADDomainJoinPassword`, `/properties/KerberosAttributes/CrossRealmTrustPrincipalPassword`, `/properties/KerberosAttributes/KdcAdminPassword`
+- Write-only kept as plain fields: `/properties/AdditionalInfo`, `/properties/LogEncryptionKmsKeyId`, `/properties/KerberosAttributes/ADDomainJoinUser`, `/properties/Steps`, `/properties/BootstrapActions`
+- Of those, write-only strings that could be opted in if they are secrets: `/properties/KerberosAttributes/ADDomainJoinUser`, `/properties/LogEncryptionKmsKeyId`
+- Create-only paths without a CEL rule: `/properties/AdditionalInfo (free-form value)`
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/AdditionalInfo (several types object|string)`, `/properties/Configurations/*/Configurations/* (recursive definition EMRConfiguration)`, `/properties/Instances/CoreInstanceFleet/InstanceTypeConfigs/*/Configurations/*/Configurations/* (recursive definition EMRConfiguration)`, `/properties/Instances/CoreInstanceGroup/Configurations/*/Configurations/* (recursive definition EMRConfiguration)`, `/properties/Instances/MasterInstanceFleet/InstanceTypeConfigs/*/Configurations/*/Configurations/* (recursive definition EMRConfiguration)`, `/properties/Instances/MasterInstanceGroup/Configurations/*/Configurations/* (recursive definition EMRConfiguration)`, `/properties/Instances/TaskInstanceFleets/*/InstanceTypeConfigs/*/Configurations/*/Configurations/* (recursive definition EMRConfiguration)`, `/properties/Instances/TaskInstanceGroups/*/Configurations/*/Configurations/* (recursive definition EMRConfiguration)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (32): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `elasticmapreduce:AddTags`, `elasticmapreduce:DescribeCluster`, `elasticmapreduce:GetAutoTerminationPolicy`, `elasticmapreduce:GetManagedScalingPolicy`, `elasticmapreduce:ListBootstrapActions`, `elasticmapreduce:ListInstanceFleets`, `elasticmapreduce:ListInstanceGroups`, `elasticmapreduce:ListSteps`, `elasticmapreduce:ModifyCluster`, `elasticmapreduce:ModifyInstanceFleet`, `elasticmapreduce:ModifyInstanceGroups`, `elasticmapreduce:PutAutoScalingPolicy`, `elasticmapreduce:PutAutoTerminationPolicy`, `elasticmapreduce:PutManagedScalingPolicy`, `elasticmapreduce:RemoveAutoScalingPolicy`, `elasticmapreduce:RemoveAutoTerminationPolicy`, `elasticmapreduce:RemoveManagedScalingPolicy`, `elasticmapreduce:RemoveTags`, `elasticmapreduce:RunJobFlow`, `elasticmapreduce:SetTerminationProtection`, `elasticmapreduce:SetUnhealthyNodeReplacement`, `elasticmapreduce:SetVisibleToAllUsers`, `elasticmapreduce:TerminateJobFlows`, `iam:CreateServiceLinkedRole`, `iam:PassRole`, `kms:Decrypt`, `kms:GenerateDataKey`
+- Sensitive IAM actions: `iam:CreateServiceLinkedRole`, `iam:PassRole`, `kms:Decrypt`
+- Left out (list handler only): `elasticmapreduce:ListClusters`
 
 ## `AWS::EMR::InstanceGroupConfig`
 

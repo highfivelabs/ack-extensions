@@ -3293,6 +3293,12 @@
     },
     {
       "group": "emr.cloudcontrol.aws.hfl.dev",
+      "kind": "Cluster",
+      "typeName": "AWS::EMR::Cluster",
+      "sha256": "100b281b33995448e994315224d9e9092f5477f79d27d4bfc308fdcee4ecafea"
+    },
+    {
+      "group": "emr.cloudcontrol.aws.hfl.dev",
       "kind": "InstanceFleetConfig",
       "typeName": "AWS::EMR::InstanceFleetConfig",
       "sha256": "70e9bb1ee3f0976de44bf9bd35a1746d3cfaaa7e6b4478ac670b1da4b9627466"

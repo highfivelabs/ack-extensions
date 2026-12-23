@@ -44,6 +44,10 @@ type Type struct {
 	// (cloudcontrol/types.yaml, for a resource whose delete cannot be
 	// undone).
 	NeverDelete bool
+	// EndsItself, when set, says the resource can end without anyone
+	// deleting it (a cluster that stops when idle). One that was made and is
+	// gone is then reported and never made again (cloudcontrol/types.yaml).
+	EndsItself bool
 	// Live, when set, says the type is sampled on live runs (liveKinds in
 	// cloudcontrol/types.yaml): the sandbox account's role holds its
 	// permissions and the sweeper lists it. Every other type is proven on

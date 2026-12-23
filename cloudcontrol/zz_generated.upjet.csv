@@ -3351,6 +3351,8 @@ AWS::Bedrock::Flow,Flow.bedrock.cloudcontrol.aws.hfl.dev,example,examples/bedroc
 AWS::Bedrock::FlowVersion,FlowVersion.bedrock.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::Connect::EvaluationForm,EvaluationForm.connect.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::DevOpsAgent::Trigger,Trigger.devopsagent.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::EMR::Cluster,Cluster.emr.cloudcontrol.aws.hfl.dev,entry,aws_emr_cluster,not-tested,/,hack/upjet/provider-upjet-aws.json:40343,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalnamenottested.go:261
+AWS::EMR::Cluster,Cluster.emr.cloudcontrol.aws.hfl.dev,id,provider,agrees,both assigned by AWS; ours assigned by AWS (Id),hack/upjet/provider-upjet-aws.json:40343,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalnamenottested.go:261
 AWS::EMR::InstanceGroupConfig,InstanceGroupConfig.emr.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::EMRContainers::Endpoint,Endpoint.emrcontainers.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::EMRContainers::JobTemplate,JobTemplate.emrcontainers.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,

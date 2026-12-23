@@ -2951,6 +2951,7 @@ rules:
 - apiGroups:
   - emr.cloudcontrol.aws.hfl.dev
   resources:
+  - clusters
   - instancefleetconfigs
   - instancegroupconfigs
   - steps
@@ -2968,6 +2969,7 @@ rules:
 - apiGroups:
   - emr.cloudcontrol.aws.hfl.dev
   resources:
+  - clusters/status
   - instancefleetconfigs/status
   - instancegroupconfigs/status
   - steps/status

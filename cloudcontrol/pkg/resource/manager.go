@@ -324,6 +324,10 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 			if !r.IsBeingDeleted() && (ackrt.IsAdopted(r) || (tryingAdoption && policy == ackrt.AdoptionPolicy_Adopt)) {
 				return latest, m.adoptedResourceMissing(latest, id)
 			}
+			// Only one this object made: a name in the spec is not that.
+			if m.t.EndsItself && !r.IsBeingDeleted() && latest.identifier() != "" {
+				return latest, m.resourceEnded(latest, id)
+			}
 			return latest, ackerr.NotFound
 		}
 		return m.onError(latest, err)
