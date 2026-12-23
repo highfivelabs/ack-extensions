@@ -1,0 +1,70 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlQBusinessDataAccessor",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QBusinessDataAccessorCreate",
+      "Effect": "Allow",
+      "Action": [
+        "qbusiness:CreateDataAccessor",
+        "qbusiness:CreateDataAccessorWithTti",
+        "qbusiness:GetDataAccessor",
+        "qbusiness:ListTagsForResource",
+        "qbusiness:TagResource",
+        "sso:CreateApplication",
+        "sso:DescribeTrustedTokenIssuer",
+        "sso:PutApplicationAccessScope",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:PutApplicationGrant"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QBusinessDataAccessorRead",
+      "Effect": "Allow",
+      "Action": [
+        "qbusiness:GetDataAccessor",
+        "qbusiness:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QBusinessDataAccessorUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "qbusiness:GetDataAccessor",
+        "qbusiness:ListTagsForResource",
+        "qbusiness:TagResource",
+        "qbusiness:UntagResource",
+        "qbusiness:UpdateDataAccessor",
+        "sso:DescribeTrustedTokenIssuer",
+        "sso:PutApplicationAccessScope",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:PutApplicationGrant",
+        "sso:UpdateApplication"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QBusinessDataAccessorDelete",
+      "Effect": "Allow",
+      "Action": [
+        "qbusiness:DeleteDataAccessor",
+        "qbusiness:GetDataAccessor",
+        "sso:DeleteApplication"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

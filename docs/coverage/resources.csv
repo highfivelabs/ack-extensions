@@ -18,8 +18,8 @@ amplify,Branch,20,,0,Branch (Cloud Control),20,0,false,ours Branch (Cloud Contro
 amplify,Domain,9,,0,Domain (Cloud Control),9,0,false,ours Domain (Cloud Control) unproven on fake: moto 5.2.5 has no amplify; on the schema fake only,9,0,9,0
 amplify,Webhook,5,,0,Webhook (Cloud Control),5,0,false,ours Webhook (Cloud Control) unproven on fake: moto 5.2.5 has no amplify; on the schema fake only,5,0,5,0
 amplifyuibuilder,Component,481,,0,,0,481,false,,164,0,0,164
-amplifyuibuilder,Form,78,,0,,0,78,false,,78,0,0,78
-amplifyuibuilder,Theme,10,,0,,0,10,false,,10,0,0,10
+amplifyuibuilder,Form,78,,0,Form (Cloud Control),78,0,false,ours Form (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,78,0,78,0
+amplifyuibuilder,Theme,10,,0,Theme (Cloud Control),10,0,false,ours Theme (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,10,0,10,0
 apigateway,Account,1,,0,Account (Cloud Control),1,0,false,ours Account (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has apigateway); on the schema fake only,1,0,1,0
 apigateway,APIIntegrationResponse,0,APIIntegrationResponse,0,,0,0,false,outside-denominator;official_crd_attributes=8,0,0,0,0
 apigateway,ApiKey,10,APIKey,10,,0,0,false,,10,10,0,0
@@ -33,7 +33,7 @@ apigateway,DocumentationPart,7,,0,DocumentationPart (Cloud Control),7,0,false,ou
 apigateway,DocumentationVersion,3,,0,DocumentationVersion (Cloud Control),3,0,false,ours DocumentationVersion (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has apigateway); on the schema fake only,3,0,3,0
 apigateway,DomainName,13,,0,DomainName (Cloud Control),13,0,false,ours DomainName (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has apigateway); on the schema fake only,13,0,13,0
 apigateway,DomainNameAccessAssociation,5,,0,DomainNameAccessAssociation (Cloud Control),5,0,false,ours DomainNameAccessAssociation (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has apigateway); on the schema fake only,5,0,5,0
-apigateway,DomainNameV2,10,,0,,0,10,false,,10,0,0,10
+apigateway,DomainNameV2,10,,0,DomainNameV2 (Cloud Control),10,0,false,ours DomainNameV2 (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,10,0,10,0
 apigateway,GatewayResponse,5,,0,GatewayResponse (Cloud Control),5,0,false,ours GatewayResponse (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has apigateway); on the schema fake only,5,0,5,0
 apigateway,Integration,0,Integration,0,,0,0,false,outside-denominator;official_crd_attributes=19,0,0,0,0
 apigateway,Method,34,Method,11,,0,23,false,,34,11,0,23
@@ -133,7 +133,7 @@ aps,ResourcePolicy,2,,0,ResourcePolicy (Cloud Control),2,0,false,ours ResourcePo
 aps,RuleGroupsNamespace,5,RuleGroupsNamespace,4,,0,1,false,official_unmapped=1,5,4,0,1
 aps,Scraper,16,,0,Scraper (Cloud Control),16,0,false,ours Scraper (Cloud Control) unproven on fake: moto 5.2.5 has no aps; on the schema fake only,16,0,16,0
 aps,Workspace,14,Workspace,3,,0,11,false,,14,3,0,11
-arcregionswitch,Plan,144,,0,,0,144,false,,144,0,0,144
+arcregionswitch,Plan,144,,0,Plan (Cloud Control),144,0,false,ours Plan (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,144,0,144,0
 arczonalshift,AutoshiftObserverNotificationStatus,1,,0,AutoshiftObserverNotificationStatus (Cloud Control),1,0,false,ours AutoshiftObserverNotificationStatus (Cloud Control) unproven on fake: moto 5.2.5 has no arczonalshift; on the schema fake only,1,0,1,0
 arczonalshift,ZonalAutoshiftConfiguration,8,,0,ZonalAutoshiftConfiguration (Cloud Control),8,0,false,ours ZonalAutoshiftConfiguration (Cloud Control) unproven on fake: moto 5.2.5 has no arczonalshift; on the schema fake only,8,0,8,0
 athena,CapacityReservation,5,,0,CapacityReservation (Cloud Control),5,0,false,ours CapacityReservation (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has athena); on the schema fake only,5,0,5,0
@@ -156,7 +156,7 @@ b2bi,Capability,14,,0,Capability (Cloud Control),14,0,false,ours Capability (Clo
 b2bi,Partnership,30,,0,Partnership (Cloud Control),30,0,false,ours Partnership (Cloud Control) unproven on fake: moto 5.2.5 has no b2bi; on the schema fake only,30,0,30,0
 b2bi,Profile,7,,0,Profile (Cloud Control),7,0,false,ours Profile (Cloud Control) unproven on fake: moto 5.2.5 has no b2bi; on the schema fake only,7,0,7,0
 b2bi,Transformer,38,,0,Transformer (Cloud Control),38,0,false,ours Transformer (Cloud Control) unproven on fake: moto 5.2.5 has no b2bi; on the schema fake only,29,0,29,0
-backup,BackupAccessPoint,6,,0,,0,6,false,,6,0,0,6
+backup,BackupAccessPoint,6,,0,BackupAccessPoint (Cloud Control),6,0,false,ours BackupAccessPoint (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,6,0,6,0
 backup,BackupPlan,26,BackupPlan,17,,0,9,false,official_unmapped=11,26,17,0,9
 backup,BackupSelection,16,BackupSelection,15,,0,1,false,official_unmapped=1,16,15,0,1
 backup,BackupVault,9,BackupVault,3,,0,6,false,,9,3,0,6
@@ -175,7 +175,7 @@ batch,JobQueue,14,,0,JobQueue (Cloud Control),14,0,false,ours JobQueue (Cloud Co
 batch,QuotaShare,9,,0,QuotaShare (Cloud Control),9,0,false,ours QuotaShare (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has batch); on the schema fake only,9,0,9,0
 batch,SchedulingPolicy,7,,0,SchedulingPolicy (Cloud Control),7,0,false,ours SchedulingPolicy (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has batch); on the schema fake only,7,0,7,0
 batch,ServiceEnvironment,6,,0,ServiceEnvironment (Cloud Control),6,0,false,ours ServiceEnvironment (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has batch); on the schema fake only,6,0,6,0
-bcm,Dashboard,103,,0,,0,103,false,,50,0,0,50
+bcm,Dashboard,103,,0,Dashboard (Cloud Control),103,0,false,ours Dashboard (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,50,0,50,0
 bcm,ScheduledReport,16,,0,ScheduledReport (Cloud Control),16,0,false,ours ScheduledReport (Cloud Control) unproven on fake: moto 5.2.5 has no bcm; on the schema fake only,16,0,16,0
 bcmdataexports,Export,15,,0,Export (Cloud Control),15,0,false,ours Export (Cloud Control) unproven on fake: moto 5.2.5 has no bcmdataexports; on the schema fake only,15,0,15,0
 bcmpricingcalculator,BillEstimate,5,,0,BillEstimate (Cloud Control),5,0,false,ours BillEstimate (Cloud Control) unproven on fake: moto 5.2.5 has no bcmpricingcalculator; on the schema fake only,5,0,5,0
@@ -191,9 +191,9 @@ bedrock,DataAutomationLibrary,6,,0,DataAutomationLibrary (Cloud Control),6,0,fal
 bedrock,DataAutomationProject,59,,0,DataAutomationProject (Cloud Control),59,0,false,ours DataAutomationProject (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,47,0,47,0
 bedrock,DataSource,70,,0,DataSource (Cloud Control),70,0,false,ours DataSource (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,62,0,62,0
 bedrock,EnforcedGuardrailConfiguration,6,,0,EnforcedGuardrailConfiguration (Cloud Control),6,0,false,ours EnforcedGuardrailConfiguration (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,6,0,6,0
-bedrock,Flow,80,,0,,0,80,false,,68,0,0,68
+bedrock,Flow,80,,0,Flow (Cloud Control),80,0,false,ours Flow (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,68,0,68,0
 bedrock,FlowAlias,7,,0,FlowAlias (Cloud Control),7,0,false,ours FlowAlias (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,7,0,7,0
-bedrock,FlowVersion,2,,0,,0,2,false,,2,0,0,2
+bedrock,FlowVersion,2,,0,FlowVersion (Cloud Control),2,0,false,ours FlowVersion (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,2,0,2,0
 bedrock,Guardrail,57,,0,Guardrail (Cloud Control),57,0,false,ours Guardrail (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,57,0,57,0
 bedrock,GuardrailVersion,2,,0,GuardrailVersion (Cloud Control),2,0,false,ours GuardrailVersion (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,2,0,2,0
 bedrock,InferenceProfile,0,InferenceProfile,0,,0,0,false,outside-denominator;official_crd_attributes=5,0,0,0,0
@@ -422,7 +422,7 @@ connect,DataTable,8,,0,DataTable (Cloud Control),8,0,false,ours DataTable (Cloud
 connect,DataTableAttribute,17,,0,DataTableAttribute (Cloud Control),17,0,false,ours DataTableAttribute (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has connect); on the schema fake only,17,0,17,0
 connect,DataTableRecord,6,,0,DataTableRecord (Cloud Control),6,0,false,ours DataTableRecord (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has connect); on the schema fake only,6,0,6,0
 connect,EmailAddress,7,,0,EmailAddress (Cloud Control),7,0,false,ours EmailAddress (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has connect); on the schema fake only,7,0,7,0
-connect,EvaluationForm,88,,0,,0,88,false,,88,0,0,88
+connect,EvaluationForm,88,,0,EvaluationForm (Cloud Control),84,4,false,ours EvaluationForm (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only;ours_unmapped=4,88,0,84,4
 connect,HoursOfOperation,31,,0,HoursOfOperation (Cloud Control),31,0,false,ours HoursOfOperation (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has connect); on the schema fake only,31,0,31,0
 connect,Instance,19,,0,Instance (Cloud Control),19,0,false,ours Instance (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has connect); on the schema fake only,19,0,19,0
 connect,InstanceStorageConfig,13,,0,InstanceStorageConfig (Cloud Control),13,0,false,ours InstanceStorageConfig (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has connect); on the schema fake only,13,0,13,0
@@ -529,7 +529,7 @@ devopsagent,Asset,8,,0,Asset (Cloud Control),8,0,false,ours Asset (Cloud Control
 devopsagent,Association,66,,0,Association (Cloud Control),66,0,false,ours Association (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has devopsagent); on the schema fake only,66,0,66,0
 devopsagent,PrivateConnection,13,,0,PrivateConnection (Cloud Control),13,0,false,ours PrivateConnection (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has devopsagent); on the schema fake only,13,0,13,0
 devopsagent,Service,79,,0,Service (Cloud Control),79,0,false,ours Service (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has devopsagent); on the schema fake only,71,0,71,0
-devopsagent,Trigger,5,,0,,0,5,false,,5,0,0,5
+devopsagent,Trigger,5,,0,Trigger (Cloud Control),5,0,false,ours Trigger (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,5,0,5,0
 devopsguru,LogAnomalyDetectionIntegration,0,,0,LogAnomalyDetectionIntegration (Cloud Control),0,0,false,ours LogAnomalyDetectionIntegration (Cloud Control) unproven on fake: moto 5.2.5 has no devopsguru; on the schema fake only,0,0,0,0
 devopsguru,NotificationChannel,3,,0,NotificationChannel (Cloud Control),3,0,false,ours NotificationChannel (Cloud Control) unproven on fake: moto 5.2.5 has no devopsguru; on the schema fake only,3,0,3,0
 devopsguru,ResourceCollection,3,,0,ResourceCollection (Cloud Control),3,0,false,ours ResourceCollection (Cloud Control) unproven on fake: moto 5.2.5 has no devopsguru; on the schema fake only,3,0,3,0
@@ -765,15 +765,15 @@ elementalinference,Dictionary,4,,0,Dictionary (Cloud Control),4,0,false,ours Dic
 elementalinference,Feed,15,,0,Feed (Cloud Control),15,0,false,ours Feed (Cloud Control) unproven on fake: moto 5.2.5 has no elementalinference; on the schema fake only,15,0,15,0
 emr,Cluster,268,,0,,0,268,false,,110,0,0,110
 emr,InstanceFleetConfig,35,,0,InstanceFleetConfig (Cloud Control),35,0,false,ours InstanceFleetConfig (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,29,0,29,0
-emr,InstanceGroupConfig,35,,0,,0,35,false,,35,0,6,29
+emr,InstanceGroupConfig,35,,0,InstanceGroupConfig (Cloud Control),35,0,false,ours InstanceGroupConfig (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,35,0,35,0
 emr,SecurityConfiguration,2,SecurityConfiguration,2,,0,0,false,,2,2,0,0
 emr,Step,10,,0,Step (Cloud Control),10,0,false,ours Step (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has emr); on the schema fake only,10,0,10,0
 emr,Studio,18,,0,Studio (Cloud Control),18,0,false,ours Studio (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has emr); on the schema fake only,18,0,18,0
 emr,StudioSessionMapping,4,,0,StudioSessionMapping (Cloud Control),4,0,false,ours StudioSessionMapping (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has emr); on the schema fake only,4,0,4,0
 emr,WALWorkspace,3,,0,WALWorkspace (Cloud Control),3,0,false,ours WALWorkspace (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has emr); on the schema fake only,3,0,3,0
-emrcontainers,Endpoint,17,,0,,0,17,false,,17,0,0,17
+emrcontainers,Endpoint,17,,0,Endpoint (Cloud Control),17,0,false,ours Endpoint (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,17,0,17,0
 emrcontainers,JobRun,0,JobRun,0,,0,0,false,outside-denominator;official_crd_attributes=9,0,0,0,0
-emrcontainers,JobTemplate,20,,0,,0,20,false,,20,0,0,20
+emrcontainers,JobTemplate,20,,0,JobTemplate (Cloud Control),20,0,false,ours JobTemplate (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,20,0,20,0
 emrcontainers,SecurityConfiguration,22,,0,SecurityConfiguration (Cloud Control),22,0,false,ours SecurityConfiguration (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has emrcontainers); on the schema fake only,22,0,22,0
 emrcontainers,VirtualCluster,8,VirtualCluster,6,,0,2,false,,8,6,0,2
 emrserverless,Application,42,Application,37,,0,5,false,official_unmapped=6,42,37,0,5
@@ -824,7 +824,7 @@ fsx,Backup,3,,0,Backup (Cloud Control),3,0,false,ours Backup (Cloud Control) unp
 fsx,DataRepositoryAssociation,9,,0,,0,9,false,,9,0,0,9
 fsx,FileCache,15,,0,FileCache (Cloud Control),15,0,false,ours FileCache (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has fsx); on the schema fake only,15,0,15,0
 fsx,FileSystem,93,FileSystem,91,,0,2,false,official_unmapped=2,93,91,0,2
-fsx,S3AccessPointAttachment,13,,0,,0,13,false,,13,0,0,13
+fsx,S3AccessPointAttachment,13,,0,S3AccessPointAttachment (Cloud Control),13,0,false,ours S3AccessPointAttachment (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,13,0,13,0
 fsx,Snapshot,4,,0,Snapshot (Cloud Control),4,0,false,ours Snapshot (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has fsx); on the schema fake only,4,0,4,0
 fsx,StorageVirtualMachine,14,,0,StorageVirtualMachine (Cloud Control),14,0,false,ours StorageVirtualMachine (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has fsx); on the schema fake only,7,0,7,0
 fsx,Volume,46,,0,Volume (Cloud Control),46,0,false,ours Volume (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has fsx); on the schema fake only,46,0,46,0
@@ -993,7 +993,7 @@ iotanalytics,Datastore,17,,0,Datastore (Cloud Control),17,0,false,ours Datastore
 iotanalytics,Pipeline,38,,0,Pipeline (Cloud Control),38,0,false,ours Pipeline (Cloud Control) unproven on fake: moto 5.2.5 has no iotanalytics; on the schema fake only,38,0,38,0
 iotcoredeviceadvisor,SuiteDefinition,8,,0,SuiteDefinition (Cloud Control),8,0,false,ours SuiteDefinition (Cloud Control) unproven on fake: moto 5.2.5 has no iotcoredeviceadvisor; on the schema fake only,8,0,8,0
 iotfleetwise,Campaign,46,,0,Campaign (Cloud Control),46,0,false,ours Campaign (Cloud Control) unproven on fake: moto 5.2.5 has no iotfleetwise; on the schema fake only,46,0,46,0
-iotfleetwise,DecoderManifest,44,,0,,0,44,false,,44,0,0,44
+iotfleetwise,DecoderManifest,44,,0,DecoderManifest (Cloud Control),44,0,false,ours DecoderManifest (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,44,0,44,0
 iotfleetwise,Fleet,5,,0,Fleet (Cloud Control),5,0,false,ours Fleet (Cloud Control) unproven on fake: moto 5.2.5 has no iotfleetwise; on the schema fake only,5,0,5,0
 iotfleetwise,ModelManifest,7,,0,ModelManifest (Cloud Control),7,0,false,ours ModelManifest (Cloud Control) unproven on fake: moto 5.2.5 has no iotfleetwise; on the schema fake only,7,0,7,0
 iotfleetwise,SignalCatalog,30,,0,SignalCatalog (Cloud Control),30,0,false,ours SignalCatalog (Cloud Control) unproven on fake: moto 5.2.5 has no iotfleetwise; on the schema fake only;ours_unmapped=1,30,0,30,0
@@ -1004,7 +1004,7 @@ iotsitewise,AccessPolicy,6,,0,AccessPolicy (Cloud Control),6,0,false,ours Access
 iotsitewise,Application,6,,0,Application (Cloud Control),6,0,false,ours Application (Cloud Control) unproven on fake: moto 5.2.5 has no iotsitewise; on the schema fake only,6,0,6,0
 iotsitewise,Asset,14,,0,Asset (Cloud Control),14,0,false,ours Asset (Cloud Control) unproven on fake: moto 5.2.5 has no iotsitewise; on the schema fake only,14,0,14,0
 iotsitewise,AssetModel,73,,0,AssetModel (Cloud Control),73,0,false,ours AssetModel (Cloud Control) unproven on fake: moto 5.2.5 has no iotsitewise; on the schema fake only,40,0,40,0
-iotsitewise,ComputationModel,11,,0,,0,11,false,,11,0,0,11
+iotsitewise,ComputationModel,11,,0,ComputationModel (Cloud Control),11,0,false,ours ComputationModel (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,11,0,11,0
 iotsitewise,Dashboard,6,,0,Dashboard (Cloud Control),6,0,false,ours Dashboard (Cloud Control) unproven on fake: moto 5.2.5 has no iotsitewise; on the schema fake only,6,0,6,0
 iotsitewise,Dataset,12,,0,Dataset (Cloud Control),12,0,false,ours Dataset (Cloud Control) unproven on fake: moto 5.2.5 has no iotsitewise; on the schema fake only,12,0,12,0
 iotsitewise,Gateway,9,,0,Gateway (Cloud Control),9,0,false,ours Gateway (Cloud Control) unproven on fake: moto 5.2.5 has no iotsitewise; on the schema fake only,9,0,9,0
@@ -1014,7 +1014,7 @@ iotsitewise,Project,6,,0,Project (Cloud Control),6,0,false,ours Project (Cloud C
 iotsitewise,Task,19,,0,Task (Cloud Control),19,0,false,ours Task (Cloud Control) unproven on fake: moto 5.2.5 has no iotsitewise; on the schema fake only,19,0,19,0
 iotsitewise,Workspace,6,,0,Workspace (Cloud Control),6,0,false,ours Workspace (Cloud Control) unproven on fake: moto 5.2.5 has no iotsitewise; on the schema fake only,6,0,6,0
 iotthingsgraph,FlowTemplate,3,,0,,0,3,false,,3,0,0,3
-iottwinmaker,ComponentType,43,,0,,0,43,false,,33,0,0,33
+iottwinmaker,ComponentType,43,,0,ComponentType (Cloud Control),43,0,false,ours ComponentType (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,33,0,33,0
 iottwinmaker,Entity,110,,0,,0,110,false,,32,0,0,32
 iottwinmaker,Scene,7,,0,Scene (Cloud Control),7,0,false,ours Scene (Cloud Control) unproven on fake: moto 5.2.5 has no iottwinmaker; on the schema fake only,7,0,7,0
 iottwinmaker,SyncJob,4,,0,SyncJob (Cloud Control),4,0,false,ours SyncJob (Cloud Control) unproven on fake: moto 5.2.5 has no iottwinmaker; on the schema fake only,4,0,4,0
@@ -1204,12 +1204,12 @@ mediapackage,PackagingConfiguration,65,,0,PackagingConfiguration (Cloud Control)
 mediapackage,PackagingGroup,6,,0,PackagingGroup (Cloud Control),6,0,false,ours PackagingGroup (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediapackage); on the schema fake only,6,0,6,0
 mediapackagev2,Channel,12,,0,Channel (Cloud Control),12,0,false,ours Channel (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediapackagev2); on the schema fake only,12,0,12,0
 mediapackagev2,ChannelGroup,4,,0,ChannelGroup (Cloud Control),4,0,false,ours ChannelGroup (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediapackagev2); on the schema fake only,4,0,4,0
-mediapackagev2,ChannelPolicy,3,,0,,0,3,false,,3,0,0,3
+mediapackagev2,ChannelPolicy,3,,0,ChannelPolicy (Cloud Control),3,0,false,ours ChannelPolicy (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,3,0,3,0
 mediapackagev2,OriginEndpoint,118,,0,OriginEndpoint (Cloud Control),118,0,false,ours OriginEndpoint (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediapackagev2); on the schema fake only,110,0,110,0
-mediapackagev2,OriginEndpointPolicy,6,,0,,0,6,false,,6,0,0,6
+mediapackagev2,OriginEndpointPolicy,6,,0,OriginEndpointPolicy (Cloud Control),6,0,false,ours OriginEndpointPolicy (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,6,0,6,0
 mediastore,Container,14,,0,,0,14,false,,14,0,0,14
 mediatailor,Channel,18,,0,Channel (Cloud Control),18,0,false,ours Channel (Cloud Control) unproven on fake: moto 5.2.5 has no mediatailor; on the schema fake only,18,0,18,0
-mediatailor,ChannelPolicy,2,,0,,0,2,false,,2,0,0,2
+mediatailor,ChannelPolicy,2,,0,ChannelPolicy (Cloud Control),2,0,false,ours ChannelPolicy (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,2,0,2,0
 mediatailor,Function,52,,0,Function (Cloud Control),52,0,false,ours Function (Cloud Control) unproven on fake: moto 5.2.5 has no mediatailor; on the schema fake only,52,0,52,0
 mediatailor,LiveSource,7,,0,LiveSource (Cloud Control),7,0,false,ours LiveSource (Cloud Control) unproven on fake: moto 5.2.5 has no mediatailor; on the schema fake only,7,0,7,0
 mediatailor,PlaybackConfiguration,44,,0,PlaybackConfiguration (Cloud Control),44,0,false,ours PlaybackConfiguration (Cloud Control) unproven on fake: moto 5.2.5 has no mediatailor; on the schema fake only;ours_unmapped=1,44,0,44,0
@@ -1230,7 +1230,7 @@ mgn,LaunchConfigurationTemplate,31,,0,LaunchConfigurationTemplate (Cloud Control
 mgn,NetworkMigrationDefinition,16,,0,NetworkMigrationDefinition (Cloud Control),16,0,false,ours NetworkMigrationDefinition (Cloud Control) unproven on fake: moto 5.2.5 has no mgn; on the schema fake only,16,0,16,0
 mgn,ReplicationConfigurationTemplate,17,,0,ReplicationConfigurationTemplate (Cloud Control),17,0,false,ours ReplicationConfigurationTemplate (Cloud Control) unproven on fake: moto 5.2.5 has no mgn; on the schema fake only,17,0,17,0
 mgn,Wave,4,,0,Wave (Cloud Control),4,0,false,ours Wave (Cloud Control) unproven on fake: moto 5.2.5 has no mgn; on the schema fake only,4,0,4,0
-mpa,ApprovalTeam,8,,0,,0,8,false,,8,0,0,8
+mpa,ApprovalTeam,8,,0,ApprovalTeam (Cloud Control),8,0,false,ours ApprovalTeam (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,8,0,8,0
 mpa,IdentitySource,4,,0,IdentitySource (Cloud Control),4,0,false,ours IdentitySource (Cloud Control) unproven on fake: moto 5.2.5 has no mpa; on the schema fake only,4,0,4,0
 msk,BatchScramSecret,2,,0,BatchScramSecret (Cloud Control),2,0,false,ours BatchScramSecret (Cloud Control) unproven on fake: moto 5.2.5 has no msk; on the schema fake only,2,0,2,0
 msk,Channel,40,,0,Channel (Cloud Control),40,0,false,ours Channel (Cloud Control) unproven on fake: moto 5.2.5 has no kafka channels; on the schema fake only,40,0,40,0
@@ -1322,7 +1322,7 @@ opensearchserverless,AccessPolicy,4,AccessPolicy,4,,0,0,false,,4,4,0,0
 opensearchserverless,Collection,11,Collection,7,,0,4,false,,11,7,0,4
 opensearchserverless,CollectionGroup,10,CollectionGroup,10,,0,0,false,,10,10,0,0
 opensearchserverless,CollectionIndex,3,,0,CollectionIndex (Cloud Control),3,0,false,ours CollectionIndex (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has opensearchserverless); on the schema fake only,3,0,3,0
-opensearchserverless,Index,23,,0,,0,23,false,,23,0,0,23
+opensearchserverless,Index,23,,0,Index (Cloud Control),23,0,false,ours Index (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,23,0,23,0
 opensearchserverless,LifecyclePolicy,4,LifecyclePolicy,4,,0,0,false,,4,4,0,0
 opensearchserverless,SecurityConfig,13,,0,SecurityConfig (Cloud Control),13,0,false,ours SecurityConfig (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has opensearchserverless); on the schema fake only,13,0,13,0
 opensearchserverless,SecurityPolicy,4,SecurityPolicy,4,,0,0,false,,4,4,0,0
@@ -1397,8 +1397,8 @@ proton,EnvironmentAccountConnection,8,,0,EnvironmentAccountConnection (Cloud Con
 proton,EnvironmentTemplate,7,,0,EnvironmentTemplate (Cloud Control),7,0,false,ours EnvironmentTemplate (Cloud Control) unproven on fake: moto 5.2.5 has no proton; on the schema fake only,7,0,7,0
 proton,ServiceTemplate,7,,0,ServiceTemplate (Cloud Control),7,0,false,ours ServiceTemplate (Cloud Control) unproven on fake: moto 5.2.5 has no proton; on the schema fake only,7,0,7,0
 qbusiness,Application,16,,0,Application (Cloud Control),16,0,false,ours Application (Cloud Control) unproven on fake: moto 5.2.5 has no qbusiness; on the schema fake only,16,0,16,0
-qbusiness,DataAccessor,47,,0,,0,47,false,,19,0,0,19
-qbusiness,DataSource,45,,0,,0,45,false,,29,0,0,29
+qbusiness,DataAccessor,47,,0,DataAccessor (Cloud Control),47,0,false,ours DataAccessor (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,19,0,19,0
+qbusiness,DataSource,45,,0,DataSource (Cloud Control),45,0,false,ours DataSource (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,29,0,29,0
 qbusiness,Index,10,,0,Index (Cloud Control),10,0,false,ours Index (Cloud Control) unproven on fake: moto 5.2.5 has no qbusiness; on the schema fake only,10,0,10,0
 qbusiness,Permission,7,,0,Permission (Cloud Control),7,0,false,ours Permission (Cloud Control) unproven on fake: moto 5.2.5 has no qbusiness; on the schema fake only,7,0,7,0
 qbusiness,Plugin,19,,0,Plugin (Cloud Control),19,0,false,ours Plugin (Cloud Control) unproven on fake: moto 5.2.5 has no qbusiness; on the schema fake only,19,0,19,0
@@ -1418,10 +1418,10 @@ quicksight,Dashboard,16750,Dashboard,39,,0,16711,false,official_unmapped=1,43,31
 quicksight,DataSet,288,DataSet,201,,0,87,false,official_unmapped=2,218,180,0,38
 quicksight,DataSource,267,DataSource,152,,0,115,false,official_unmapped=70,171,113,0,58
 quicksight,DLPSetting,13,,0,DLPSetting (Cloud Control),13,0,false,ours DLPSetting (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,13,0,13,0
-quicksight,Flow,6,,0,,0,6,false,,6,0,0,6
+quicksight,Flow,6,,0,Flow (Cloud Control),6,0,false,ours Flow (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,6,0,6,0
 quicksight,Folder,10,,0,Folder (Cloud Control),10,0,false,ours Folder (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,10,0,10,0
 quicksight,Group,3,,0,Group (Cloud Control),3,0,false,ours Group (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,3,0,3,0
-quicksight,KnowledgeBase,18,,0,,0,18,false,,18,0,0,18
+quicksight,KnowledgeBase,18,,0,KnowledgeBase (Cloud Control),18,0,false,ours KnowledgeBase (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,18,0,18,0
 quicksight,LimitsProfile,5,,0,LimitsProfile (Cloud Control),5,0,false,ours LimitsProfile (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,5,0,5,0
 quicksight,OAuthClientApplication,12,,0,OAuthClientApplication (Cloud Control),12,0,false,ours OAuthClientApplication (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,12,0,12,0
 quicksight,RefreshSchedule,10,,0,,0,10,false,,10,0,0,10
@@ -1568,7 +1568,7 @@ s3,PublicAccessBlock,0,,0,PublicAccessBlock,0,0,false,outside-denominator;ours_c
 s3,StorageLens,47,,0,StorageLens (Cloud Control),47,0,false,ours StorageLens (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has s3); on the schema fake only,40,0,40,0
 s3,StorageLensGroup,27,,0,StorageLensGroup (Cloud Control),27,0,false,ours StorageLensGroup (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has s3); on the schema fake only,27,0,27,0
 s3express,AccessPoint,13,,0,AccessPoint (Cloud Control),13,0,false,ours AccessPoint (Cloud Control) unproven on fake: moto 5.2.5 has no s3express; on the schema fake only,13,0,13,0
-s3express,BucketPolicy,2,,0,,0,2,false,,2,0,0,2
+s3express,BucketPolicy,2,,0,BucketPolicy (Cloud Control),2,0,false,ours BucketPolicy (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,2,0,2,0
 s3express,DirectoryBucket,28,,0,DirectoryBucket (Cloud Control),28,0,false,ours DirectoryBucket (Cloud Control) unproven on fake: moto 5.2.5 has no s3express; on the schema fake only,28,0,28,0
 s3files,AccessPoint,11,AccessPoint,10,,0,1,false,,11,10,0,1
 s3files,FileSystem,12,FileSystem,11,,0,1,false,official_unmapped=1,12,11,0,1
@@ -1620,7 +1620,7 @@ sagemaker,MlflowApp,7,,0,MlflowApp (Cloud Control),7,0,false,ours MlflowApp (Clo
 sagemaker,MlflowTrackingServer,9,,0,MlflowTrackingServer (Cloud Control),9,0,false,ours MlflowTrackingServer (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has sagemaker); on the schema fake only,9,0,9,0
 sagemaker,Model,38,Model,36,,0,2,false,,33,32,0,1
 sagemaker,ModelBiasJobDefinition,47,ModelBiasJobDefinition,33,,0,14,false,official_unmapped=1,35,21,0,14
-sagemaker,ModelCard,72,,0,,0,72,false,,72,0,0,72
+sagemaker,ModelCard,72,,0,ModelCard (Cloud Control),72,0,false,ours ModelCard (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only;ours_unmapped=2,72,0,72,0
 sagemaker,ModelExplainabilityJobDefinition,40,ModelExplainabilityJobDefinition,29,,0,11,false,official_unmapped=4,28,17,0,11
 sagemaker,ModelPackage,152,ModelPackage,120,,0,32,false,official_unmapped=6,116,107,0,9
 sagemaker,ModelPackageGroup,5,ModelPackageGroup,4,,0,1,false,,5,4,0,1
@@ -1776,7 +1776,7 @@ ssmcontacts,Rotation,16,,0,Rotation (Cloud Control),16,0,false,ours Rotation (Cl
 ssmguiconnect,Preferences,3,,0,Preferences (Cloud Control),3,0,false,ours Preferences (Cloud Control) unproven on fake: moto 5.2.5 has no ssmguiconnect; on the schema fake only,3,0,3,0
 ssmincidents,ReplicationSet,5,,0,ReplicationSet (Cloud Control),5,0,false,ours ReplicationSet (Cloud Control) unproven on fake: moto 5.2.5 has no ssmincidents; on the schema fake only,5,0,5,0
 ssmincidents,ResponsePlan,24,,0,ResponsePlan (Cloud Control),24,0,false,ours ResponsePlan (Cloud Control) unproven on fake: moto 5.2.5 has no ssmincidents; on the schema fake only,24,0,24,0
-ssmquicksetup,ConfigurationManager,8,,0,,0,8,false,,8,0,0,8
+ssmquicksetup,ConfigurationManager,8,,0,ConfigurationManager (Cloud Control),8,0,false,ours ConfigurationManager (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,8,0,8,0
 ssmquicksetup,LifecycleAutomation,4,,0,LifecycleAutomation (Cloud Control),4,0,false,ours LifecycleAutomation (Cloud Control) unproven on fake: moto 5.2.5 has no ssmquicksetup; on the schema fake only,4,0,4,0
 sso,Application,10,,0,Application (Cloud Control),10,0,false,ours Application (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ssoadmin); on the schema fake only,10,0,10,0
 sso,ApplicationAssignment,3,,0,ApplicationAssignment (Cloud Control),3,0,false,ours ApplicationAssignment (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ssoadmin); on the schema fake only,3,0,3,0

@@ -1390,3 +1390,32 @@ resources:
   - redshift.cloudcontrol.aws.hfl.dev_snapshotcopygrants.yaml
   - redshift.cloudcontrol.aws.hfl.dev_snapshotschedules.yaml
   - redshift.cloudcontrol.aws.hfl.dev_usagelimits.yaml
+  - amplifyuibuilder.cloudcontrol.aws.hfl.dev_forms.yaml
+  - amplifyuibuilder.cloudcontrol.aws.hfl.dev_themes.yaml
+  - apigateway.cloudcontrol.aws.hfl.dev_domainnamev2s.yaml
+  - arcregionswitch.cloudcontrol.aws.hfl.dev_plans.yaml
+  - backup.cloudcontrol.aws.hfl.dev_backupaccesspoints.yaml
+  - bcm.cloudcontrol.aws.hfl.dev_dashboards.yaml
+  - bedrock.cloudcontrol.aws.hfl.dev_flows.yaml
+  - bedrock.cloudcontrol.aws.hfl.dev_flowversions.yaml
+  - connect.cloudcontrol.aws.hfl.dev_evaluationforms.yaml
+  - devopsagent.cloudcontrol.aws.hfl.dev_triggers.yaml
+  - emr.cloudcontrol.aws.hfl.dev_instancegroupconfigs.yaml
+  - emrcontainers.cloudcontrol.aws.hfl.dev_endpoints.yaml
+  - emrcontainers.cloudcontrol.aws.hfl.dev_jobtemplates.yaml
+  - fsx.cloudcontrol.aws.hfl.dev_s3accesspointattachments.yaml
+  - iotfleetwise.cloudcontrol.aws.hfl.dev_decodermanifests.yaml
+  - iotsitewise.cloudcontrol.aws.hfl.dev_computationmodels.yaml
+  - iottwinmaker.cloudcontrol.aws.hfl.dev_componenttypes.yaml
+  - mediapackagev2.cloudcontrol.aws.hfl.dev_channelpolicies.yaml
+  - mediapackagev2.cloudcontrol.aws.hfl.dev_originendpointpolicies.yaml
+  - mediatailor.cloudcontrol.aws.hfl.dev_channelpolicies.yaml
+  - mpa.cloudcontrol.aws.hfl.dev_approvalteams.yaml
+  - opensearchserverless.cloudcontrol.aws.hfl.dev_indexes.yaml
+  - qbusiness.cloudcontrol.aws.hfl.dev_dataaccessors.yaml
+  - qbusiness.cloudcontrol.aws.hfl.dev_datasources.yaml
+  - quicksight.cloudcontrol.aws.hfl.dev_flows.yaml
+  - quicksight.cloudcontrol.aws.hfl.dev_knowledgebases.yaml
+  - s3express.cloudcontrol.aws.hfl.dev_bucketpolicies.yaml
+  - sagemaker.cloudcontrol.aws.hfl.dev_modelcards.yaml
+  - ssmquicksetup.cloudcontrol.aws.hfl.dev_configurationmanagers.yaml

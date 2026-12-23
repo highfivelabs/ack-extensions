@@ -1,0 +1,64 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlBackupBackupAccessPoint",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BackupBackupAccessPointCreate",
+      "Effect": "Allow",
+      "Action": [
+        "backup:CreateBackupAccessPoint",
+        "backup:DescribeBackupAccessPoint",
+        "backup:ListTags",
+        "backup:TagResource",
+        "s3:CreateAccessPoint",
+        "s3:GetAccessPoint",
+        "s3:PutAccessPointPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BackupBackupAccessPointRead",
+      "Effect": "Allow",
+      "Action": [
+        "backup:DescribeBackupAccessPoint",
+        "backup:ListTags",
+        "s3:GetAccessPoint"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BackupBackupAccessPointUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "backup:DescribeBackupAccessPoint",
+        "backup:ListTags",
+        "backup:TagResource",
+        "backup:UntagResource",
+        "s3:GetAccessPoint"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BackupBackupAccessPointDelete",
+      "Effect": "Allow",
+      "Action": [
+        "backup:DeleteBackupAccessPoint",
+        "backup:DescribeBackupAccessPoint",
+        "s3:DeleteAccessPoint",
+        "s3:GetAccessPoint"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

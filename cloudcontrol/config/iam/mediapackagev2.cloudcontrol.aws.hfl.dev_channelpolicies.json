@@ -1,0 +1,52 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlMediaPackageV2ChannelPolicy",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "MediaPackageV2ChannelPolicyCreate",
+      "Effect": "Allow",
+      "Action": [
+        "mediapackagev2:GetChannelPolicy",
+        "mediapackagev2:PutChannelPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "MediaPackageV2ChannelPolicyRead",
+      "Effect": "Allow",
+      "Action": [
+        "mediapackagev2:GetChannelPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "MediaPackageV2ChannelPolicyUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "mediapackagev2:GetChannelPolicy",
+        "mediapackagev2:PutChannelPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "MediaPackageV2ChannelPolicyDelete",
+      "Effect": "Allow",
+      "Action": [
+        "mediapackagev2:DeleteChannelPolicy",
+        "mediapackagev2:GetChannelPolicy"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

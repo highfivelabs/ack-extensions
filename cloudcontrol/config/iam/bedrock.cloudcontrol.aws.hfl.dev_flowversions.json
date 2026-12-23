@@ -1,0 +1,60 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlBedrockFlowVersion",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockFlowVersionCreate",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:CreateFlowVersion",
+        "bedrock:CreateGuardrail",
+        "bedrock:CreateGuardrailVersion",
+        "bedrock:GetFlowVersion",
+        "bedrock:GetGuardrail",
+        "kms:Decrypt",
+        "kms:GenerateDataKey"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockFlowVersionRead",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetFlowVersion",
+        "bedrock:GetGuardrail",
+        "kms:Decrypt"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockFlowVersionUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "noservice:NoAction"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockFlowVersionDelete",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:DeleteFlowVersion",
+        "bedrock:DeleteGuardrail",
+        "bedrock:GetFlowVersion",
+        "bedrock:GetGuardrail"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

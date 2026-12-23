@@ -1,0 +1,52 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlMediaTailorChannelPolicy",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "MediaTailorChannelPolicyCreate",
+      "Effect": "Allow",
+      "Action": [
+        "mediatailor:GetChannelPolicy",
+        "mediatailor:PutChannelPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "MediaTailorChannelPolicyRead",
+      "Effect": "Allow",
+      "Action": [
+        "mediatailor:GetChannelPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "MediaTailorChannelPolicyUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "mediatailor:GetChannelPolicy",
+        "mediatailor:PutChannelPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "MediaTailorChannelPolicyDelete",
+      "Effect": "Allow",
+      "Action": [
+        "mediatailor:DeleteChannelPolicy",
+        "mediatailor:GetChannelPolicy"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

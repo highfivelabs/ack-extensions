@@ -1,0 +1,58 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlConnectEvaluationForm",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ConnectEvaluationFormCreate",
+      "Effect": "Allow",
+      "Action": [
+        "connect:ActivateEvaluationForm",
+        "connect:CreateEvaluationForm",
+        "connect:TagResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ConnectEvaluationFormRead",
+      "Effect": "Allow",
+      "Action": [
+        "connect:DescribeEvaluationForm",
+        "connect:ListEvaluationFormVersions"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ConnectEvaluationFormUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "connect:ActivateEvaluationForm",
+        "connect:DeactivateEvaluationForm",
+        "connect:ListEvaluationFormVersions",
+        "connect:TagResource",
+        "connect:UntagResource",
+        "connect:UpdateEvaluationForm"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ConnectEvaluationFormDelete",
+      "Effect": "Allow",
+      "Action": [
+        "connect:DeleteEvaluationForm",
+        "connect:UntagResource"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

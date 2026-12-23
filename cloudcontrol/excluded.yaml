@@ -28,6 +28,9 @@ types:
   AWS::EC2::KeyPair: "build from ACK ec2-controller pull request #396 (plan section 3, 2026-11-24)"
   AWS::Logs::MetricFilter: "LogGroup.spec.metricFilters here, from ACK cloudwatchlogs-controller pull request #61 (plan 6.52)"
   # Decided against a kind (docs/handoff.md).
+  AWS::SES::MailManagerIngressPoint: "its SMTP password sits inside a write-only object, where `secrets` cannot make it a Secret reference yet; it would be plain text in the spec (HFL-1659)"
+  AWS::AmplifyUIBuilder::Component: "59 free-form nodes: its CRD would check almost nothing (HFL-1659)"
+  AWS::IoTTwinMaker::Entity: "14 free-form nodes: its CRD would check almost nothing (HFL-1659)"
   AWS::CloudFormation::Stack: "a kind that runs any template: a security call for the builder (plan 6.51d)"
   AWS::SSO::Instance: "an organization has one Identity Center instance, made by enabling it; its ARN is a field"
   AWS::EC2::VPNConnectionRoute: "ours already: VPNConnection.spec.staticRoutes, synced exclusively (plan 6.32)"
@@ -72,6 +75,7 @@ types:
   AWS::Redshift::ClusterSubnetGroup: "build from ACK redshift-controller main as an ACK-generated kind (plan section 3); pull request #226, HFL-1548"
   # Tier 3 (batch 15), open ACK pull requests that add the type, read-only
   # 2026-11-12 (CLAUDE.md: upstream first).
+  AWS::ODB::CloudVmCluster: "AWS shortens two create-only ARNs to IDs (the schema's propertyTransform), which the generic reconciler does not apply: a cluster made with an ARN would turn terminal (HFL-1659)"
   AWS::Cassandra::Type: "AWS lower-cases field types (the schema's propertyTransform), which the generic reconciler does not apply, on a create-only property (HFL-1556)"
   AWS::FSx::DataRepositoryAssociation: "ACK's fsx-controller has it (v0.6.0)"
   # Too large to serve: its generated CRD is 9.3 MB, beyond the API

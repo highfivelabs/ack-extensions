@@ -3191,3 +3191,64 @@ types:
     unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
   - typeName: AWS::Redshift::UsageLimit
     unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
+  # By hand (2026-12-23, HFL-1659): the rest of the provisionable types
+  # hack/cloudcontrol-batch skips as not clean. Each has a free-form JSON node
+  # or a rule CEL cannot state; Cloud Control validates both itself.
+  - typeName: AWS::AmplifyUIBuilder::Form
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::AmplifyUIBuilder::Theme
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::ApiGateway::DomainNameV2
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::ARCRegionSwitch::Plan
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::Backup::BackupAccessPoint
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::BCM::Dashboard
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::Bedrock::Flow
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::Bedrock::FlowVersion
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::Connect::EvaluationForm
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::DevOpsAgent::Trigger
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::EMR::InstanceGroupConfig
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::EMRContainers::Endpoint
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::EMRContainers::JobTemplate
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::FSx::S3AccessPointAttachment
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::IoTFleetWise::DecoderManifest
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::IoTSiteWise::ComputationModel
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::IoTTwinMaker::ComponentType
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::MediaPackageV2::ChannelPolicy
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::MediaPackageV2::OriginEndpointPolicy
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::MediaTailor::ChannelPolicy
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::MPA::ApprovalTeam
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::OpenSearchServerless::Index
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::QBusiness::DataAccessor
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::QBusiness::DataSource
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::QuickSight::Flow
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::QuickSight::KnowledgeBase
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::S3Express::BucketPolicy
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::SageMaker::ModelCard
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::SSMQuickSetup::ConfigurationManager
+    unproven: "no moto proof yet; on the schema fake only"

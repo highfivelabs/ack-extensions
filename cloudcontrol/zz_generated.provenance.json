@@ -82,6 +82,18 @@
       "sha256": "1662c67e0d5fa750488de7e5234504bd1e256cb9556f1f7ace20a3c7e753d4dc"
     },
     {
+      "group": "amplifyuibuilder.cloudcontrol.aws.hfl.dev",
+      "kind": "Form",
+      "typeName": "AWS::AmplifyUIBuilder::Form",
+      "sha256": "cd9e4cae43250f317a4ecc145488f0ea0793d933b407c1a0b3e73e48ba1698b3"
+    },
+    {
+      "group": "amplifyuibuilder.cloudcontrol.aws.hfl.dev",
+      "kind": "Theme",
+      "typeName": "AWS::AmplifyUIBuilder::Theme",
+      "sha256": "7a9e402dad9d2f81f1c2cd5a5eef68786567ea8149902d5a42c992b4ac08b466"
+    },
+    {
       "group": "apigateway.cloudcontrol.aws.hfl.dev",
       "kind": "Account",
       "typeName": "AWS::ApiGateway::Account",
@@ -128,6 +140,12 @@
       "kind": "DomainNameAccessAssociation",
       "typeName": "AWS::ApiGateway::DomainNameAccessAssociation",
       "sha256": "f144dbfc48e4b4f71d44716bf0300ed66e4597007771f1e953e08429e1567d68"
+    },
+    {
+      "group": "apigateway.cloudcontrol.aws.hfl.dev",
+      "kind": "DomainNameV2",
+      "typeName": "AWS::ApiGateway::DomainNameV2",
+      "sha256": "b8c4a9038a618c9272f3c1a00199d87b9559de6cf1b495e8e340c080a0415dd9"
     },
     {
       "group": "apigateway.cloudcontrol.aws.hfl.dev",
@@ -550,6 +568,12 @@
       "sha256": "f99261a7e506fe8bd38daa2dccd8159ef3fd1417097e697cf334c647d307c8bd"
     },
     {
+      "group": "arcregionswitch.cloudcontrol.aws.hfl.dev",
+      "kind": "Plan",
+      "typeName": "AWS::ARCRegionSwitch::Plan",
+      "sha256": "31348a9624cee73cc0e9d5c640bba13abbdeced90d431cf8f5bd91bc3f8ef291"
+    },
+    {
       "group": "arczonalshift.cloudcontrol.aws.hfl.dev",
       "kind": "AutoshiftObserverNotificationStatus",
       "typeName": "AWS::ARCZonalShift::AutoshiftObserverNotificationStatus",
@@ -632,6 +656,12 @@
       "kind": "Transformer",
       "typeName": "AWS::B2BI::Transformer",
       "sha256": "ce8757a5737a98c76981c64083b54af56d05da92dd780a783fa962453c2e0b86"
+    },
+    {
+      "group": "backup.cloudcontrol.aws.hfl.dev",
+      "kind": "BackupAccessPoint",
+      "typeName": "AWS::Backup::BackupAccessPoint",
+      "sha256": "d3042083a164650387f2c16d268995009b2be98bee8906a56e59e7f758b2962a"
     },
     {
       "group": "backup.cloudcontrol.aws.hfl.dev",
@@ -719,6 +749,12 @@
     },
     {
       "group": "bcm.cloudcontrol.aws.hfl.dev",
+      "kind": "Dashboard",
+      "typeName": "AWS::BCM::Dashboard",
+      "sha256": "223b50bad9650568827cc83c2ce5f950717a2b48b662529e013e38d71d09a5d6"
+    },
+    {
+      "group": "bcm.cloudcontrol.aws.hfl.dev",
       "kind": "ScheduledReport",
       "typeName": "AWS::BCM::ScheduledReport",
       "sha256": "57f51b959f023be76f06ebbcd620a0e33c38ebf6315b45fab3a0c177eaa1c475"
@@ -803,9 +839,21 @@
     },
     {
       "group": "bedrock.cloudcontrol.aws.hfl.dev",
+      "kind": "Flow",
+      "typeName": "AWS::Bedrock::Flow",
+      "sha256": "f6b02d1621fe7779574335b9b312ca0f71d0a8714d5b30a7bb73db8cf3435548"
+    },
+    {
+      "group": "bedrock.cloudcontrol.aws.hfl.dev",
       "kind": "FlowAlias",
       "typeName": "AWS::Bedrock::FlowAlias",
       "sha256": "841ef52cb340b85bf03a48418547aee7b93dc0d488872f6c7cd0b07b63db85b5"
+    },
+    {
+      "group": "bedrock.cloudcontrol.aws.hfl.dev",
+      "kind": "FlowVersion",
+      "typeName": "AWS::Bedrock::FlowVersion",
+      "sha256": "1b486abe7ad10caa639e4f361f4a28a937daf73e4242a666fd6c4bdcfb9b33d1"
     },
     {
       "group": "bedrock.cloudcontrol.aws.hfl.dev",
@@ -1877,6 +1925,12 @@
     },
     {
       "group": "connect.cloudcontrol.aws.hfl.dev",
+      "kind": "EvaluationForm",
+      "typeName": "AWS::Connect::EvaluationForm",
+      "sha256": "795aa10ac39ebbb889cf7b0db2a8368c4ae8b6e6f1471f1306eae65d5f24cf9d"
+    },
+    {
+      "group": "connect.cloudcontrol.aws.hfl.dev",
       "kind": "HoursOfOperation",
       "typeName": "AWS::Connect::HoursOfOperation",
       "sha256": "29e9f127bbf54e480693a8ca64f7b7157a0e8cf7be59c1a1202421452dd26b6a"
@@ -2504,6 +2558,12 @@
       "kind": "Service",
       "typeName": "AWS::DevOpsAgent::Service",
       "sha256": "f3061d279399ee7e612bedbd82476f004cf2b10e2f7d54382519b7bca14f7077"
+    },
+    {
+      "group": "devopsagent.cloudcontrol.aws.hfl.dev",
+      "kind": "Trigger",
+      "typeName": "AWS::DevOpsAgent::Trigger",
+      "sha256": "20e0c56a4e936d119034710d44faeeee31ca4970486498c09837b274bfd72997"
     },
     {
       "group": "devopsguru.cloudcontrol.aws.hfl.dev",
@@ -3245,6 +3305,12 @@
     },
     {
       "group": "emr.cloudcontrol.aws.hfl.dev",
+      "kind": "InstanceGroupConfig",
+      "typeName": "AWS::EMR::InstanceGroupConfig",
+      "sha256": "8bc733089bd02a9d8a4faa9c53d555a7017be1c0b6f13d8ab134efbe135054f0"
+    },
+    {
+      "group": "emr.cloudcontrol.aws.hfl.dev",
       "kind": "Step",
       "typeName": "AWS::EMR::Step",
       "sha256": "553dbfce94b97efb81118433b7a29becf28d893d3e601c8809037fdd4eb5d858"
@@ -3266,6 +3332,18 @@
       "kind": "WALWorkspace",
       "typeName": "AWS::EMR::WALWorkspace",
       "sha256": "198703781a8b13a82e2293fdc3414f1fa5de11c85c1283c3b2f7feb19f1cdf99"
+    },
+    {
+      "group": "emrcontainers.cloudcontrol.aws.hfl.dev",
+      "kind": "Endpoint",
+      "typeName": "AWS::EMRContainers::Endpoint",
+      "sha256": "d4cf26c122fe54aa746895c14ef68cb7ebedf859d3b50175b5cc05712b312a6b"
+    },
+    {
+      "group": "emrcontainers.cloudcontrol.aws.hfl.dev",
+      "kind": "JobTemplate",
+      "typeName": "AWS::EMRContainers::JobTemplate",
+      "sha256": "f6396f542534c55880355194c3820a8221fa769a18fbd0b712f43b0ed81e8dec"
     },
     {
       "group": "emrcontainers.cloudcontrol.aws.hfl.dev",
@@ -3494,6 +3572,12 @@
       "kind": "FileCache",
       "typeName": "AWS::FSx::FileCache",
       "sha256": "9adc855f60a2eb16ea0a8d58e9efb99c7d96edc51282cb42fbe6991908a66a58"
+    },
+    {
+      "group": "fsx.cloudcontrol.aws.hfl.dev",
+      "kind": "S3AccessPointAttachment",
+      "typeName": "AWS::FSx::S3AccessPointAttachment",
+      "sha256": "75e0bc69e1832eaf80d21bcc59c13e1f0749a65d12dfac3bd1da4f4b9e872eaa"
     },
     {
       "group": "fsx.cloudcontrol.aws.hfl.dev",
@@ -4265,6 +4349,12 @@
     },
     {
       "group": "iotfleetwise.cloudcontrol.aws.hfl.dev",
+      "kind": "DecoderManifest",
+      "typeName": "AWS::IoTFleetWise::DecoderManifest",
+      "sha256": "03e0ea178d83f5079b32c04786813262991fbf1a1e367ae09f157f6931512ace"
+    },
+    {
+      "group": "iotfleetwise.cloudcontrol.aws.hfl.dev",
       "kind": "Fleet",
       "typeName": "AWS::IoTFleetWise::Fleet",
       "sha256": "c95a47c7001ec3e004363f66cdf0e4e73ca52e208ec0701bb1e80fde539afef7"
@@ -4325,6 +4415,12 @@
     },
     {
       "group": "iotsitewise.cloudcontrol.aws.hfl.dev",
+      "kind": "ComputationModel",
+      "typeName": "AWS::IoTSiteWise::ComputationModel",
+      "sha256": "5280c8da82f4408629d8195dcd7a3ea7c4e5bf754af6d74e0f5d4e03938d5376"
+    },
+    {
+      "group": "iotsitewise.cloudcontrol.aws.hfl.dev",
       "kind": "Dashboard",
       "typeName": "AWS::IoTSiteWise::Dashboard",
       "sha256": "ed23d0a7dd0acae0aa4331f3aa8edf42458d19404625068b7599b5344d52a791"
@@ -4370,6 +4466,12 @@
       "kind": "Workspace",
       "typeName": "AWS::IoTSiteWise::Workspace",
       "sha256": "3795a752552301add258c1d88ace8ef2503696a29ca7d4a63966bd4cbb843166"
+    },
+    {
+      "group": "iottwinmaker.cloudcontrol.aws.hfl.dev",
+      "kind": "ComponentType",
+      "typeName": "AWS::IoTTwinMaker::ComponentType",
+      "sha256": "088f14a16b91dc9d1a8f2e49e49ea891ceaf3f6a604f681c7da75a8b5c716891"
     },
     {
       "group": "iottwinmaker.cloudcontrol.aws.hfl.dev",
@@ -5267,15 +5369,33 @@
     },
     {
       "group": "mediapackagev2.cloudcontrol.aws.hfl.dev",
+      "kind": "ChannelPolicy",
+      "typeName": "AWS::MediaPackageV2::ChannelPolicy",
+      "sha256": "04f533d50d5e4f6c76a25a17853fee55cd4342368aa5f974c2c0d4efaba5fa47"
+    },
+    {
+      "group": "mediapackagev2.cloudcontrol.aws.hfl.dev",
       "kind": "OriginEndpoint",
       "typeName": "AWS::MediaPackageV2::OriginEndpoint",
       "sha256": "9241d56d8c5422c96215902eb08f2374e6bb4fbfad0130676b54362e562ed3c4"
+    },
+    {
+      "group": "mediapackagev2.cloudcontrol.aws.hfl.dev",
+      "kind": "OriginEndpointPolicy",
+      "typeName": "AWS::MediaPackageV2::OriginEndpointPolicy",
+      "sha256": "c131463601fe9456b2dbcad9021d044a4b08e9fb9a1c927bd9ed06c5831e4938"
     },
     {
       "group": "mediatailor.cloudcontrol.aws.hfl.dev",
       "kind": "Channel",
       "typeName": "AWS::MediaTailor::Channel",
       "sha256": "e028d8f6ff7e001f6a8d6d914da62ce744e16ed0f928a4d3ca565a099a2b23cd"
+    },
+    {
+      "group": "mediatailor.cloudcontrol.aws.hfl.dev",
+      "kind": "ChannelPolicy",
+      "typeName": "AWS::MediaTailor::ChannelPolicy",
+      "sha256": "c7178f80e06f6fd9377234056c5e297856e3021b2b27e1fa014fb051a3926829"
     },
     {
       "group": "mediatailor.cloudcontrol.aws.hfl.dev",
@@ -5354,6 +5474,12 @@
       "kind": "Wave",
       "typeName": "AWS::MGN::Wave",
       "sha256": "3c8e735fad5856d37c48dd6553b69e15b241c5a32c137534063e68c55f34be28"
+    },
+    {
+      "group": "mpa.cloudcontrol.aws.hfl.dev",
+      "kind": "ApprovalTeam",
+      "typeName": "AWS::MPA::ApprovalTeam",
+      "sha256": "3cee72ba9c8121375906b91f914536e2ce00343de4f808280b6e28856212437c"
     },
     {
       "group": "mpa.cloudcontrol.aws.hfl.dev",
@@ -5825,6 +5951,12 @@
     },
     {
       "group": "opensearchserverless.cloudcontrol.aws.hfl.dev",
+      "kind": "Index",
+      "typeName": "AWS::OpenSearchServerless::Index",
+      "sha256": "bbdb7f47ee71c7348d9626ceddd60b6f0501abd2ed6f7a433a541d14249b6259"
+    },
+    {
+      "group": "opensearchserverless.cloudcontrol.aws.hfl.dev",
       "kind": "SecurityConfig",
       "typeName": "AWS::OpenSearchServerless::SecurityConfig",
       "sha256": "d35f7dac2390e64339c5157cfe4e821e6601fbf1afe2c04978427885947f6501"
@@ -6065,6 +6197,18 @@
     },
     {
       "group": "qbusiness.cloudcontrol.aws.hfl.dev",
+      "kind": "DataAccessor",
+      "typeName": "AWS::QBusiness::DataAccessor",
+      "sha256": "524008fc629a31ab3bbe69223b5373321ae75f69075a9fc647cc83861608d3e1"
+    },
+    {
+      "group": "qbusiness.cloudcontrol.aws.hfl.dev",
+      "kind": "DataSource",
+      "typeName": "AWS::QBusiness::DataSource",
+      "sha256": "f9f381884ebcce49ba12341decbe6b5115fbecfcba801d4d91613079f6c84f6b"
+    },
+    {
+      "group": "qbusiness.cloudcontrol.aws.hfl.dev",
       "kind": "Index",
       "typeName": "AWS::QBusiness::Index",
       "sha256": "6d72a01cc9687dea343278a501e9f09e2a673412d78915e1305bc24876d839a0"
@@ -6149,6 +6293,12 @@
     },
     {
       "group": "quicksight.cloudcontrol.aws.hfl.dev",
+      "kind": "Flow",
+      "typeName": "AWS::QuickSight::Flow",
+      "sha256": "7b3efa646643003b9e980a615c01f7e6603cc3b5b9b6d042091cbeb3bdf263d1"
+    },
+    {
+      "group": "quicksight.cloudcontrol.aws.hfl.dev",
       "kind": "Folder",
       "typeName": "AWS::QuickSight::Folder",
       "sha256": "08d45ef83c56978a9096ac404cd51c12ced6ccb65caa6a5247353de04f060989"
@@ -6158,6 +6308,12 @@
       "kind": "Group",
       "typeName": "AWS::QuickSight::Group",
       "sha256": "cc59e03824e2369f9abde93fc528513f73fbdeee089b597e4d41a768084b2264"
+    },
+    {
+      "group": "quicksight.cloudcontrol.aws.hfl.dev",
+      "kind": "KnowledgeBase",
+      "typeName": "AWS::QuickSight::KnowledgeBase",
+      "sha256": "5232326828eda715b379e3fd3a39a8ac67c0276d1d23b4ed5a14049ddb1eca12"
     },
     {
       "group": "quicksight.cloudcontrol.aws.hfl.dev",
@@ -6803,6 +6959,12 @@
     },
     {
       "group": "s3express.cloudcontrol.aws.hfl.dev",
+      "kind": "BucketPolicy",
+      "typeName": "AWS::S3Express::BucketPolicy",
+      "sha256": "94f4afb39cbcaedcf488586a8011eb560de545b0fdd803f2e6a19949a5dc2131"
+    },
+    {
+      "group": "s3express.cloudcontrol.aws.hfl.dev",
       "kind": "DirectoryBucket",
       "typeName": "AWS::S3Express::DirectoryBucket",
       "sha256": "82b265bda3f451b9ce9905a9257929dd69e788ffbecbae2246bef7c99add9647"
@@ -6974,6 +7136,12 @@
       "kind": "MlflowTrackingServer",
       "typeName": "AWS::SageMaker::MlflowTrackingServer",
       "sha256": "75b4c235f6ccfe7d172e093589a45e9b66e1d85c00cc7b63fcb196d7264ba966"
+    },
+    {
+      "group": "sagemaker.cloudcontrol.aws.hfl.dev",
+      "kind": "ModelCard",
+      "typeName": "AWS::SageMaker::ModelCard",
+      "sha256": "39c06d7f6955ef3922b11903e7b952919e9e11add0aead9c938190774e934ea5"
     },
     {
       "group": "sagemaker.cloudcontrol.aws.hfl.dev",
@@ -7706,6 +7874,12 @@
       "kind": "ResponsePlan",
       "typeName": "AWS::SSMIncidents::ResponsePlan",
       "sha256": "e19448f63b4b6a398d28b36dcd4d22aacf32e98b0f45cb74bbe6b5319ff282de"
+    },
+    {
+      "group": "ssmquicksetup.cloudcontrol.aws.hfl.dev",
+      "kind": "ConfigurationManager",
+      "typeName": "AWS::SSMQuickSetup::ConfigurationManager",
+      "sha256": "41992ef8f9105c7c87fc6b5e086fc1e4e01b90b9f53ba2943a8159b798a14fb1"
     },
     {
       "group": "ssmquicksetup.cloudcontrol.aws.hfl.dev",

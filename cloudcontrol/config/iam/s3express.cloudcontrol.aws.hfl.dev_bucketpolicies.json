@@ -1,0 +1,52 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlS3ExpressBucketPolicy",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "S3ExpressBucketPolicyCreate",
+      "Effect": "Allow",
+      "Action": [
+        "s3express:GetBucketPolicy",
+        "s3express:PutBucketPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "S3ExpressBucketPolicyRead",
+      "Effect": "Allow",
+      "Action": [
+        "s3express:GetBucketPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "S3ExpressBucketPolicyUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "s3express:GetBucketPolicy",
+        "s3express:PutBucketPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "S3ExpressBucketPolicyDelete",
+      "Effect": "Allow",
+      "Action": [
+        "s3express:DeleteBucketPolicy",
+        "s3express:GetBucketPolicy"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

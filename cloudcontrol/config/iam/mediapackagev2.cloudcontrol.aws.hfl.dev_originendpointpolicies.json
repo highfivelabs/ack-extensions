@@ -1,0 +1,54 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlMediaPackageV2OriginEndpointPolicy",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "MediaPackageV2OriginEndpointPolicyCreate",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole",
+        "mediapackagev2:GetOriginEndpointPolicy",
+        "mediapackagev2:PutOriginEndpointPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "MediaPackageV2OriginEndpointPolicyRead",
+      "Effect": "Allow",
+      "Action": [
+        "mediapackagev2:GetOriginEndpointPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "MediaPackageV2OriginEndpointPolicyUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole",
+        "mediapackagev2:GetOriginEndpointPolicy",
+        "mediapackagev2:PutOriginEndpointPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "MediaPackageV2OriginEndpointPolicyDelete",
+      "Effect": "Allow",
+      "Action": [
+        "mediapackagev2:DeleteOriginEndpointPolicy",
+        "mediapackagev2:GetOriginEndpointPolicy"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

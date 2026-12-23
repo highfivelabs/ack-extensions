@@ -1,0 +1,54 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlQuickSightFlow",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QuickSightFlowCreate",
+      "Effect": "Allow",
+      "Action": [
+        "quicksight:CreateFlow",
+        "quicksight:DescribeFlow"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QuickSightFlowRead",
+      "Effect": "Allow",
+      "Action": [
+        "quicksight:DescribeFlow",
+        "quicksight:GetFlowPermissions"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QuickSightFlowUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "quicksight:DescribeFlow",
+        "quicksight:UpdateFlow",
+        "quicksight:UpdateFlowPermissions"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QuickSightFlowDelete",
+      "Effect": "Allow",
+      "Action": [
+        "quicksight:DeleteFlow",
+        "quicksight:DescribeFlow"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

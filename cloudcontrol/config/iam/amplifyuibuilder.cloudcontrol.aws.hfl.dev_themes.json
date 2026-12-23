@@ -1,0 +1,59 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlAmplifyUIBuilderTheme",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AmplifyUIBuilderThemeCreate",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:GetApp",
+        "amplifyuibuilder:CreateTheme",
+        "amplifyuibuilder:GetTheme",
+        "amplifyuibuilder:TagResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AmplifyUIBuilderThemeRead",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:GetApp",
+        "amplifyuibuilder:GetTheme"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AmplifyUIBuilderThemeUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:GetApp",
+        "amplifyuibuilder:GetTheme",
+        "amplifyuibuilder:TagResource",
+        "amplifyuibuilder:UntagResource",
+        "amplifyuibuilder:UpdateTheme"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AmplifyUIBuilderThemeDelete",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:GetApp",
+        "amplifyuibuilder:DeleteTheme",
+        "amplifyuibuilder:UntagResource"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

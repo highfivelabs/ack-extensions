@@ -187,6 +187,28 @@ rules:
   - patch
   - update
 - apiGroups:
+  - amplifyuibuilder.cloudcontrol.aws.hfl.dev
+  resources:
+  - forms
+  - themes
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - amplifyuibuilder.cloudcontrol.aws.hfl.dev
+  resources:
+  - forms/status
+  - themes/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
   - apigateway.cloudcontrol.aws.hfl.dev
   resources:
   - accounts
@@ -197,6 +219,7 @@ rules:
   - documentationversions
   - domainnameaccessassociations
   - domainnames
+  - domainnamev2s
   - gatewayresponses
   - models
   - requestvalidators
@@ -221,6 +244,7 @@ rules:
   - documentationversions/status
   - domainnameaccessassociations/status
   - domainnames/status
+  - domainnamev2s/status
   - gatewayresponses/status
   - models/status
   - requestvalidators/status
@@ -577,6 +601,26 @@ rules:
   - patch
   - update
 - apiGroups:
+  - arcregionswitch.cloudcontrol.aws.hfl.dev
+  resources:
+  - plans
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - arcregionswitch.cloudcontrol.aws.hfl.dev
+  resources:
+  - plans/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
   - arczonalshift.cloudcontrol.aws.hfl.dev
   resources:
   - autoshiftobservernotificationstatuses
@@ -733,6 +777,7 @@ rules:
 - apiGroups:
   - backup.cloudcontrol.aws.hfl.dev
   resources:
+  - backupaccesspoints
   - frameworks
   - legalholds
   - reportplans
@@ -750,6 +795,7 @@ rules:
 - apiGroups:
   - backup.cloudcontrol.aws.hfl.dev
   resources:
+  - backupaccesspoints/status
   - frameworks/status
   - legalholds/status
   - reportplans/status
@@ -815,6 +861,7 @@ rules:
 - apiGroups:
   - bcm.cloudcontrol.aws.hfl.dev
   resources:
+  - dashboards
   - scheduledreports
   verbs:
   - create
@@ -827,6 +874,7 @@ rules:
 - apiGroups:
   - bcm.cloudcontrol.aws.hfl.dev
   resources:
+  - dashboards/status
   - scheduledreports/status
   verbs:
   - get
@@ -889,6 +937,8 @@ rules:
   - datasources
   - enforcedguardrailconfigurations
   - flowaliases
+  - flows
+  - flowversions
   - guardrails
   - guardrailversions
   - intelligentpromptrouters
@@ -920,6 +970,8 @@ rules:
   - datasources/status
   - enforcedguardrailconfigurations/status
   - flowaliases/status
+  - flows/status
+  - flowversions/status
   - guardrails/status
   - guardrailversions/status
   - intelligentpromptrouters/status
@@ -1855,6 +1907,7 @@ rules:
   - datatablerecords
   - datatables
   - emailaddresses
+  - evaluationforms
   - hoursofoperations
   - instances
   - instancestorageconfigs
@@ -1904,6 +1957,7 @@ rules:
   - datatablerecords/status
   - datatables/status
   - emailaddresses/status
+  - evaluationforms/status
   - hoursofoperations/status
   - instances/status
   - instancestorageconfigs/status
@@ -2324,6 +2378,7 @@ rules:
   - associations
   - privateconnections
   - services
+  - triggers
   verbs:
   - create
   - delete
@@ -2340,6 +2395,7 @@ rules:
   - associations/status
   - privateconnections/status
   - services/status
+  - triggers/status
   verbs:
   - get
   - patch
@@ -2898,6 +2954,7 @@ rules:
   - emr.cloudcontrol.aws.hfl.dev
   resources:
   - instancefleetconfigs
+  - instancegroupconfigs
   - steps
   - studios
   - studiosessionmappings
@@ -2914,6 +2971,7 @@ rules:
   - emr.cloudcontrol.aws.hfl.dev
   resources:
   - instancefleetconfigs/status
+  - instancegroupconfigs/status
   - steps/status
   - studios/status
   - studiosessionmappings/status
@@ -2925,6 +2983,8 @@ rules:
 - apiGroups:
   - emrcontainers.cloudcontrol.aws.hfl.dev
   resources:
+  - endpoints
+  - jobtemplates
   - securityconfigurations
   verbs:
   - create
@@ -2937,6 +2997,8 @@ rules:
 - apiGroups:
   - emrcontainers.cloudcontrol.aws.hfl.dev
   resources:
+  - endpoints/status
+  - jobtemplates/status
   - securityconfigurations/status
   verbs:
   - get
@@ -3197,6 +3259,7 @@ rules:
   resources:
   - backups
   - filecaches
+  - s3accesspointattachments
   - snapshots
   - storagevirtualmachines
   - volumes
@@ -3213,6 +3276,7 @@ rules:
   resources:
   - backups/status
   - filecaches/status
+  - s3accesspointattachments/status
   - snapshots/status
   - storagevirtualmachines/status
   - volumes/status
@@ -3832,6 +3896,7 @@ rules:
   - iotfleetwise.cloudcontrol.aws.hfl.dev
   resources:
   - campaigns
+  - decodermanifests
   - fleets
   - modelmanifests
   - signalcatalogs
@@ -3849,6 +3914,7 @@ rules:
   - iotfleetwise.cloudcontrol.aws.hfl.dev
   resources:
   - campaigns/status
+  - decodermanifests/status
   - fleets/status
   - modelmanifests/status
   - signalcatalogs/status
@@ -3885,6 +3951,7 @@ rules:
   - applications
   - assetmodels
   - assets
+  - computationmodels
   - dashboards
   - datasets
   - gateways
@@ -3908,6 +3975,7 @@ rules:
   - applications/status
   - assetmodels/status
   - assets/status
+  - computationmodels/status
   - dashboards/status
   - datasets/status
   - gateways/status
@@ -3923,6 +3991,7 @@ rules:
 - apiGroups:
   - iottwinmaker.cloudcontrol.aws.hfl.dev
   resources:
+  - componenttypes
   - scenes
   - syncjobs
   - workspaces
@@ -3937,6 +4006,7 @@ rules:
 - apiGroups:
   - iottwinmaker.cloudcontrol.aws.hfl.dev
   resources:
+  - componenttypes/status
   - scenes/status
   - syncjobs/status
   - workspaces/status
@@ -4722,7 +4792,9 @@ rules:
   - mediapackagev2.cloudcontrol.aws.hfl.dev
   resources:
   - channelgroups
+  - channelpolicies
   - channels
+  - originendpointpolicies
   - originendpoints
   verbs:
   - create
@@ -4736,7 +4808,9 @@ rules:
   - mediapackagev2.cloudcontrol.aws.hfl.dev
   resources:
   - channelgroups/status
+  - channelpolicies/status
   - channels/status
+  - originendpointpolicies/status
   - originendpoints/status
   verbs:
   - get
@@ -4745,6 +4819,7 @@ rules:
 - apiGroups:
   - mediatailor.cloudcontrol.aws.hfl.dev
   resources:
+  - channelpolicies
   - channels
   - functions
   - livesources
@@ -4764,6 +4839,7 @@ rules:
 - apiGroups:
   - mediatailor.cloudcontrol.aws.hfl.dev
   resources:
+  - channelpolicies/status
   - channels/status
   - functions/status
   - livesources/status
@@ -4809,6 +4885,7 @@ rules:
 - apiGroups:
   - mpa.cloudcontrol.aws.hfl.dev
   resources:
+  - approvalteams
   - identitysources
   verbs:
   - create
@@ -4821,6 +4898,7 @@ rules:
 - apiGroups:
   - mpa.cloudcontrol.aws.hfl.dev
   resources:
+  - approvalteams/status
   - identitysources/status
   verbs:
   - get
@@ -5270,6 +5348,7 @@ rules:
   - opensearchserverless.cloudcontrol.aws.hfl.dev
   resources:
   - collectionindexes
+  - indexes
   - securityconfigs
   - vpcendpoints
   verbs:
@@ -5284,6 +5363,7 @@ rules:
   - opensearchserverless.cloudcontrol.aws.hfl.dev
   resources:
   - collectionindexes/status
+  - indexes/status
   - securityconfigs/status
   - vpcendpoints/status
   verbs:
@@ -5638,6 +5718,8 @@ rules:
   - qbusiness.cloudcontrol.aws.hfl.dev
   resources:
   - applications
+  - dataaccessors
+  - datasources
   - indexes
   - permissions
   - plugins
@@ -5655,6 +5737,8 @@ rules:
   - qbusiness.cloudcontrol.aws.hfl.dev
   resources:
   - applications/status
+  - dataaccessors/status
+  - datasources/status
   - indexes/status
   - permissions/status
   - plugins/status
@@ -5695,8 +5779,10 @@ rules:
   - customizations
   - custompermissionses
   - dlpsettings
+  - flows
   - folders
   - groups
+  - knowledgebases
   - limitsprofiles
   - oauthclientapplications
   - spaces
@@ -5723,8 +5809,10 @@ rules:
   - customizations/status
   - custompermissionses/status
   - dlpsettings/status
+  - flows/status
   - folders/status
   - groups/status
+  - knowledgebases/status
   - limitsprofiles/status
   - oauthclientapplications/status
   - spaces/status
@@ -6316,6 +6404,7 @@ rules:
   - s3express.cloudcontrol.aws.hfl.dev
   resources:
   - accesspoints
+  - bucketpolicies
   - directorybuckets
   verbs:
   - create
@@ -6329,6 +6418,7 @@ rules:
   - s3express.cloudcontrol.aws.hfl.dev
   resources:
   - accesspoints/status
+  - bucketpolicies/status
   - directorybuckets/status
   verbs:
   - get
@@ -6464,6 +6554,7 @@ rules:
   - inferenceexperiments
   - mlflowapps
   - mlflowtrackingservers
+  - modelcards
   - partnerapps
   - studiolifecycleconfigs
   - trialcomponents
@@ -6499,6 +6590,7 @@ rules:
   - inferenceexperiments/status
   - mlflowapps/status
   - mlflowtrackingservers/status
+  - modelcards/status
   - partnerapps/status
   - studiolifecycleconfigs/status
   - trialcomponents/status
@@ -7087,6 +7179,7 @@ rules:
 - apiGroups:
   - ssmquicksetup.cloudcontrol.aws.hfl.dev
   resources:
+  - configurationmanagers
   - lifecycleautomations
   verbs:
   - create
@@ -7099,6 +7192,7 @@ rules:
 - apiGroups:
   - ssmquicksetup.cloudcontrol.aws.hfl.dev
   resources:
+  - configurationmanagers/status
   - lifecycleautomations/status
   verbs:
   - get

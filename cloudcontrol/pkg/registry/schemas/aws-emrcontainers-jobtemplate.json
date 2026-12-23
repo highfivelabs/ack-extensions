@@ -1,0 +1,372 @@
+{
+  "additionalIdentifiers": [
+    [
+      "/properties/Id"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/JobTemplateData",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "Configuration": {
+      "additionalProperties": false,
+      "properties": {
+        "Classification": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "Configurations": {
+          "items": {
+            "$ref": "#/definitions/Configuration"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "Properties": {
+          "additionalProperties": false,
+          "maxProperties": 100,
+          "patternProperties": {
+            "^.+$": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "Classification"
+      ],
+      "type": "object"
+    },
+    "JobDriver": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "SparkSubmitJobDriver"
+          ]
+        },
+        {
+          "required": [
+            "SparkSqlJobDriver"
+          ]
+        }
+      ],
+      "properties": {
+        "SparkSqlJobDriver": {
+          "$ref": "#/definitions/SparkSqlJobDriver"
+        },
+        "SparkSubmitJobDriver": {
+          "$ref": "#/definitions/SparkSubmitJobDriver"
+        }
+      },
+      "type": "object"
+    },
+    "JobTemplateData": {
+      "additionalProperties": false,
+      "properties": {
+        "ConfigurationOverrides": {
+          "$ref": "#/definitions/ParametricConfigurationOverrides"
+        },
+        "ExecutionRoleArn": {
+          "maxLength": 2048,
+          "minLength": 4,
+          "pattern": "^(^arn:(aws[a-zA-Z0-9-]*):iam::(\\d{12})?:(role((\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F))[\\w+=,.@-]+)$)|([\\.\\-_\\#A-Za-z0-9\\$\\{\\}]+)$",
+          "type": "string"
+        },
+        "JobDriver": {
+          "$ref": "#/definitions/JobDriver"
+        },
+        "JobTags": {
+          "additionalProperties": false,
+          "maxProperties": 50,
+          "patternProperties": {
+            "^.+$": {
+              "maxLength": 256,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "ParameterConfiguration": {
+          "additionalProperties": false,
+          "maxProperties": 100,
+          "patternProperties": {
+            "^[\\.\\-_#A-Za-z0-9]+$": {
+              "$ref": "#/definitions/TemplateParameterConfiguration"
+            }
+          },
+          "type": "object"
+        },
+        "ReleaseLabel": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^([\\.\\-_/A-Za-z0-9]+|\\$\\{[a-zA-Z]\\w*\\})$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ExecutionRoleArn",
+        "ReleaseLabel",
+        "JobDriver"
+      ],
+      "type": "object"
+    },
+    "ParametricCloudWatchMonitoringConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "LogGroupName": {
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "^[\\.\\-_/#A-Za-z0-9\\$\\{\\}]+$",
+          "type": "string"
+        },
+        "LogStreamNamePrefix": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ParametricConfigurationOverrides": {
+      "additionalProperties": false,
+      "properties": {
+        "ApplicationConfiguration": {
+          "items": {
+            "$ref": "#/definitions/Configuration"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "MonitoringConfiguration": {
+          "$ref": "#/definitions/ParametricMonitoringConfiguration"
+        }
+      },
+      "type": "object"
+    },
+    "ParametricMonitoringConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "CloudWatchMonitoringConfiguration": {
+          "$ref": "#/definitions/ParametricCloudWatchMonitoringConfiguration"
+        },
+        "PersistentAppUI": {
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "^[\\.\\-_/#A-Za-z0-9\\$\\{\\}]+$",
+          "type": "string"
+        },
+        "S3MonitoringConfiguration": {
+          "$ref": "#/definitions/ParametricS3MonitoringConfiguration"
+        }
+      },
+      "type": "object"
+    },
+    "ParametricS3MonitoringConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "LogUri": {
+          "maxLength": 10280,
+          "minLength": 1,
+          "pattern": "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\r\\n\\t]*$",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "SparkSqlJobDriver": {
+      "additionalProperties": false,
+      "properties": {
+        "EntryPoint": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "SparkSqlParameters": {
+          "maxLength": 102400,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "SparkSubmitJobDriver": {
+      "additionalProperties": false,
+      "properties": {
+        "EntryPoint": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "EntryPointArguments": {
+          "items": {
+            "maxLength": 10280,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "SparkSubmitParameters": {
+          "maxLength": 102400,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "EntryPoint"
+      ],
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "TemplateParameterConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "DefaultValue": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "Type": {
+          "enum": [
+            "NUMBER",
+            "STRING"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "emr-containers:CreateJobTemplate",
+        "emr-containers:TagResource",
+        "emr-containers:DescribeJobTemplate",
+        "emr-containers:ListTagsForResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "emr-containers:DeleteJobTemplate",
+        "emr-containers:DescribeJobTemplate",
+        "emr-containers:ListTagsForResource"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "emr-containers:ListJobTemplates"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "emr-containers:DescribeJobTemplate",
+        "emr-containers:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "Arn": {
+      "maxLength": 1024,
+      "minLength": 60,
+      "pattern": "^arn:(aws[a-zA-Z0-9-]*):emr-containers:.+:(\\d{12}):\\/jobtemplates\\/[0-9a-zA-Z]+$",
+      "type": "string"
+    },
+    "CreatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "CreatedBy": {
+      "maxLength": 2048,
+      "minLength": 20,
+      "pattern": "^arn:(aws[a-zA-Z0-9-]*):(iam|sts)::(\\d{12})?:[\\w/+=,.@-]+$",
+      "type": "string"
+    },
+    "Id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[0-9a-z]+$",
+      "type": "string"
+    },
+    "JobTemplateData": {
+      "$ref": "#/definitions/JobTemplateData"
+    },
+    "Name": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[\\.\\-_/#A-Za-z0-9]+$",
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Id",
+    "/properties/Arn",
+    "/properties/CreatedAt",
+    "/properties/CreatedBy"
+  ],
+  "required": [
+    "Name",
+    "JobTemplateData"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "emr-containers:TagResource",
+      "emr-containers:UntagResource",
+      "emr-containers:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": false,
+    "taggable": true
+  },
+  "typeName": "AWS::EMRContainers::JobTemplate"
+}

@@ -1,0 +1,64 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlBCMDashboard",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BCMDashboardCreate",
+      "Effect": "Allow",
+      "Action": [
+        "bcm-dashboards:CreateDashboard",
+        "bcm-dashboards:TagResource",
+        "ce:GetCostAndUsage",
+        "ce:GetReservationCoverage",
+        "ce:GetReservationUtilization",
+        "ce:GetSavingsPlansCoverage",
+        "ce:GetSavingsPlansUtilization"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BCMDashboardRead",
+      "Effect": "Allow",
+      "Action": [
+        "bcm-dashboards:GetDashboard",
+        "bcm-dashboards:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BCMDashboardUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "bcm-dashboards:TagResource",
+        "bcm-dashboards:UntagResource",
+        "bcm-dashboards:UpdateDashboard",
+        "ce:GetCostAndUsage",
+        "ce:GetReservationCoverage",
+        "ce:GetReservationUtilization",
+        "ce:GetSavingsPlansCoverage",
+        "ce:GetSavingsPlansUtilization"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BCMDashboardDelete",
+      "Effect": "Allow",
+      "Action": [
+        "bcm-dashboards:DeleteDashboard",
+        "bcm-dashboards:GetDashboard"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

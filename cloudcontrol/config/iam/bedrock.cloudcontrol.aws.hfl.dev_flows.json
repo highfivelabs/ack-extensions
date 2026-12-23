@@ -1,0 +1,79 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlBedrockFlow",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockFlowCreate",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:CreateFlow",
+        "bedrock:CreateGuardrail",
+        "bedrock:CreateGuardrailVersion",
+        "bedrock:GetFlow",
+        "bedrock:GetGuardrail",
+        "bedrock:ListTagsForResource",
+        "bedrock:PrepareFlow",
+        "bedrock:TagResource",
+        "iam:PassRole",
+        "kms:Decrypt",
+        "kms:GenerateDataKey",
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockFlowRead",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetFlow",
+        "bedrock:GetGuardrail",
+        "bedrock:ListTagsForResource",
+        "kms:Decrypt"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockFlowUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetFlow",
+        "bedrock:GetGuardrail",
+        "bedrock:ListTagsForResource",
+        "bedrock:PrepareFlow",
+        "bedrock:TagResource",
+        "bedrock:UntagResource",
+        "bedrock:UpdateFlow",
+        "bedrock:UpdateGuardrail",
+        "iam:PassRole",
+        "kms:Decrypt",
+        "kms:GenerateDataKey",
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockFlowDelete",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:DeleteFlow",
+        "bedrock:DeleteGuardrail",
+        "bedrock:GetFlow",
+        "bedrock:GetGuardrail"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlARCRegionSwitchPlan",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ARCRegionSwitchPlanCreate",
+      "Effect": "Allow",
+      "Action": [
+        "arc-region-switch:CreatePlan",
+        "arc-region-switch:GetPlan",
+        "arc-region-switch:ListRoute53HealthChecks",
+        "arc-region-switch:ListTagsForResource",
+        "arc-region-switch:TagResource",
+        "iam:PassRole"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ARCRegionSwitchPlanRead",
+      "Effect": "Allow",
+      "Action": [
+        "arc-region-switch:GetPlan",
+        "arc-region-switch:ListRoute53HealthChecks",
+        "arc-region-switch:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ARCRegionSwitchPlanUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "arc-region-switch:GetPlan",
+        "arc-region-switch:ListRoute53HealthChecks",
+        "arc-region-switch:ListTagsForResource",
+        "arc-region-switch:TagResource",
+        "arc-region-switch:UntagResource",
+        "arc-region-switch:UpdatePlan",
+        "iam:PassRole"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ARCRegionSwitchPlanDelete",
+      "Effect": "Allow",
+      "Action": [
+        "arc-region-switch:DeletePlan",
+        "arc-region-switch:GetPlan"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

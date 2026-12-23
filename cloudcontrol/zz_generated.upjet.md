@@ -6,19 +6,19 @@
 
 | | Count |
 | --- | ---: |
-| Cloud Control kinds served | 1395 |
-| with an Upjet resource | 523 |
+| Cloud Control kinds served | 1424 |
+| with an Upjet resource | 524 |
 | of those, not tested by Upjet's maintainers | 85 |
 | kinds with a reference field, before (the overlay alone) | 11 |
-| kinds with a reference field, after (with Upjet's) | 183 |
+| kinds with a reference field, after (with Upjet's) | 184 |
 | reference fields, before | 21 |
-| reference fields, after | 240 |
-| Upjet references applied | 219 |
+| reference fields, after | 242 |
+| Upjet references applied | 221 |
 | Upjet references the overlay already had | 14 |
 | Upjet references that disagree (listed, not applied) | 6 |
-| Upjet references not applied (reason in the CSV) | 480 |
-| example checks | fixture 194, not-expressible 410 |
-| id checks | agrees 325, differs 95, listed 137 |
+| Upjet references not applied (reason in the CSV) | 485 |
+| example checks | fixture 194, not-expressible 411 |
+| id checks | agrees 325, differs 95, listed 138 |
 | late-init checks | agrees 8, n/a 14 |
 | secret checks | listed 1, n/a 2 |
 
@@ -245,6 +245,8 @@
 | `AWS::Redshift::EventSubscription` | `SnsTopicArn` | `snsTopicRef` | `Topic.sns.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:66379` | `apis/cluster/redshift/v1beta1/zz_eventsubscription_types.go:133` |
 | `AWS::Redshift::ScheduledAction` | `IamRole` | `iamRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:66480` | `apis/cluster/redshift/v1beta2/zz_scheduledaction_types.go:196` |
 | `AWS::Redshift::SnapshotCopyGrant` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:66601` | `apis/cluster/redshift/v1beta1/zz_snapshotcopygrant_types.go:69` |
+| `AWS::Bedrock::Flow` | `CustomerEncryptionKeyArn` | `customerEncryptionKeyRef` | `Key.kms.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:13566` | `config/cluster/bedrockagent/config.go:115` |
+| `AWS::Bedrock::Flow` | `ExecutionRoleArn` | `executionRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:13611` | `config/cluster/bedrockagent/config.go:136` |
 
 ## Disagreements
 
@@ -263,7 +265,7 @@ The overlay is kept; each is a gap to settle by hand.
 
 | Reason | References |
 | --- | ---: |
-| nested field | 228 |
+| nested field | 233 |
 | no top-level property of that name in the CloudFormation schema | 97 |
 | not a string property | 41 |
 | the reference copies a field other than the target's ARN or ID | 36 |
@@ -1032,3 +1034,4 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::Redshift::SnapshotSchedule` | `examples/redshift/cluster/v1beta1/snapshotschedule.yaml` | not-expressible | definitions: no top-level property of that name |
 | `AWS::Redshift::SnapshotSchedule` | `examples/redshift/cluster/v1beta1/snapshotscheduleassociation.yaml` | not-expressible | cluster_identifier (by reference): no top-level property of that name |
 | `AWS::Redshift::UsageLimit` | `examples/redshift/cluster/v1beta1/usagelimit.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: clusterIdentifier |
+| `AWS::Bedrock::Flow` | `examples/bedrockagent/cluster/v1beta1/flow.yaml` | not-expressible | definition.connection: no such property |

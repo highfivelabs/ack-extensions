@@ -1,0 +1,49 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlFSxS3AccessPointAttachment",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "FSxS3AccessPointAttachmentCreate",
+      "Effect": "Allow",
+      "Action": [
+        "fsx:CreateAndAttachS3AccessPoint",
+        "fsx:DescribeS3AccessPointAttachments",
+        "s3:CreateAccessPoint",
+        "s3:GetAccessPoint",
+        "s3:PutAccessPointPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "FSxS3AccessPointAttachmentRead",
+      "Effect": "Allow",
+      "Action": [
+        "fsx:DescribeS3AccessPointAttachments",
+        "s3:GetAccessPoint"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "FSxS3AccessPointAttachmentDelete",
+      "Effect": "Allow",
+      "Action": [
+        "fsx:DescribeS3AccessPointAttachments",
+        "fsx:DetachAndDeleteS3AccessPoint",
+        "s3:DeleteAccessPoint",
+        "s3:GetAccessPoint"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

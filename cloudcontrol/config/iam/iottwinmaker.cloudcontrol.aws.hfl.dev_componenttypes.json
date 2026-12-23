@@ -1,0 +1,62 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlIoTTwinMakerComponentType",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "IoTTwinMakerComponentTypeCreate",
+      "Effect": "Allow",
+      "Action": [
+        "iottwinmaker:CreateComponentType",
+        "iottwinmaker:GetComponentType",
+        "iottwinmaker:GetWorkspace",
+        "iottwinmaker:ListTagsForResource",
+        "iottwinmaker:TagResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "IoTTwinMakerComponentTypeRead",
+      "Effect": "Allow",
+      "Action": [
+        "iottwinmaker:GetComponentType",
+        "iottwinmaker:GetWorkspace",
+        "iottwinmaker:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "IoTTwinMakerComponentTypeUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "iottwinmaker:GetComponentType",
+        "iottwinmaker:GetWorkspace",
+        "iottwinmaker:ListTagsForResource",
+        "iottwinmaker:TagResource",
+        "iottwinmaker:UntagResource",
+        "iottwinmaker:UpdateComponentType"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "IoTTwinMakerComponentTypeDelete",
+      "Effect": "Allow",
+      "Action": [
+        "iottwinmaker:DeleteComponentType",
+        "iottwinmaker:GetComponentType",
+        "iottwinmaker:GetWorkspace"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
