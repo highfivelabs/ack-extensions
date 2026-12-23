@@ -143,3 +143,24 @@ func TestToken(t *testing.T) {
 		t.Errorf("a retry of the same request got a new token")
 	}
 }
+
+// Every write-only property of a bot goes with an edit to anything else:
+// its update handler may delete a locale the desired state lacks.
+func TestBotUpdateKeepsItsLocales(t *testing.T) {
+	s := registry.ByTypeName("AWS::Lex::Bot").Schema()
+	desired := map[string]any{"Description": "new"}
+	for _, ptr := range s.WriteOnlyProperties {
+		desired[strings.TrimPrefix(ptr, "/properties/")] = "declared"
+	}
+	ops, err := Patch(s, desired, map[string]any{"Description": "old"}, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(ops) != 1+len(s.WriteOnlyProperties) {
+		t.Errorf("%d operations, want the description and the %d write-only properties: %v", len(ops), len(s.WriteOnlyProperties), ops)
+	}
+	// Nothing to change, nothing to send.
+	if ops, err = Patch(s, desired, map[string]any{"Description": "new"}, false); err != nil || len(ops) != 0 {
+		t.Errorf("unchanged: %v, %v", ops, err)
+	}
+}

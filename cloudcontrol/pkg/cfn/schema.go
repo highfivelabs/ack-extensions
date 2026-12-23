@@ -249,8 +249,9 @@ func (s *Schema) Sets() Sets {
 	}
 }
 
-// PrimaryIdentifierNames is the top-level property names that make up the
-// primary identifier, in order. Cloud Control's identifier is their values
+// PrimaryIdentifierNames is the property names that make up the primary
+// identifier, in order; one inside an object is a path ("Schedule/ScheduleId",
+// FieldPath gives its fields). Cloud Control's identifier is their values
 // joined with "|".
 func (s *Schema) PrimaryIdentifierNames() []string {
 	var out []string
