@@ -22,7 +22,7 @@ table), `FAKE_AWS=moto|aws-emulator task immutable:run`, and
 | `tests/immutable/matrix.sh`, released CRDs | 37 cases, 14 kinds | 37 run | 37 run | **33 of 37** (1.0.1245: 33 of 37, the same four) |
 | `live-aws.yml` dry run (create-only admission policies installed) | 36 cases | 36 run | 36 run | **34 of 36** |
 | `tests/immutable/run.sh` (what ACK's own controllers do when an immutable field changes) | 45 checks | 45 ok, 0 mismatch | 45 ok, 0 mismatch | **45 of 45**, the same lines |
-| `tests/e2e`, the ACK-generated kinds | every test | all pass | all but the 18 below | **18 differ**, each an operation the emulator lacks |
+| `tests/e2e`, the ACK-generated kinds | every test | all pass | all but the 19 below, and 2 that run on moto only | **19 differ**, each an operation the emulator lacks |
 | `cloudcontrol/test/e2e`, the 13 Cloud Control kinds with a moto backend | 13 tests | 13 pass | 0 pass | **0 of 13** (its Cloud Control keeps types in its own store, `aws-emulator.md`) |
 
 The first three rows were run for this page. The last two are from
@@ -164,10 +164,12 @@ written for one fake only.
 ## The ACK-kind tests (`tests/e2e`)
 
 Every test of `tests/e2e` passes on moto. On the emulator (CI's
-`task test:aws-emulator:ack`) these 18 fail at 1.0.338, each
+`task test:aws-emulator:ack`) these 19 fail at 1.0.338, each
 because the emulator lacks the operation named; the list is
 `tests/e2e/aws-emulator-expected-failures.yaml` and CI fails if one of them
-passes. Every other test passes on both.
+passes. `TestSingletonsReadOnANewObject` and `TestSingletonsObserveLifted`
+run on moto only: each starts a moto of its own. Every other test passes on
+both.
 
 | Test | What the emulator lacks |
 | --- | --- |
@@ -189,6 +191,7 @@ passes. Every other test passes on both.
 | `TestDefaultNetworkACL` | EC2 CreateTags on a network ACL (InvalidNetworkAclID.NotFound for the default ACL DescribeNetworkAcls returned) |
 | `TestEFSFileSystemAndMountTarget` | EFS FileSystem lifecycle/policy and DescribeMountTargetSecurityGroups |
 | `TestElastiCacheReplicationGroupAndCacheCluster` | ElastiCache CreateReplicationGroup stays creating and DeleteReplicationGroup is missing |
+| `TestKeyPair` | EC2 DeleteTags on a key pair (InvalidID for the ID the emulator itself gave it) |
 
 ## What neither fake can show
 

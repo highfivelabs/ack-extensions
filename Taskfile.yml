@@ -306,7 +306,7 @@ tasks:
   # tests/e2e/aws-emulator-expected-failures.yaml. CI runs it
   # (hack/ci/select.sh's emulator=true); task check does not.
   "test:aws-emulator:ack":
-    desc: 'tests/e2e on AWS Emulator (the pinned release): fails unless every expected failure (tests/e2e/aws-emulator-expected-failures.yaml) fails and every other test passes (hack/ci/emulator-ack.sh).'
+    desc: 'tests/e2e on AWS Emulator (the pinned release): fails unless every expected failure (tests/e2e/aws-emulator-expected-failures.yaml) fails, every moto-only test in it skips and every other test passes (hack/ci/emulator-ack.sh).'
     cmds:
       - task: setup-envtest
       - hack/aws-emulator.sh

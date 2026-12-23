@@ -9,8 +9,8 @@
 #                                  with KUBEBUILDER_ASSETS set
 #
 # Beside moto, not instead of it: task check still runs every test on
-# moto. Fails when any test other than the expected failures fails, skips
-# or does not finish, when an expected failure passes, or when the
+# moto. Fails when any test not listed fails, skips or does not finish,
+# when an expected failure passes, when a moto-only test runs, or when the
 # installed emulator is not the release the list is for
 # (hack/emulator-expect). The emulator must be installed
 # (hack/aws-emulator.sh, the pinned release).
