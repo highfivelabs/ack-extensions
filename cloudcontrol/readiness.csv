@@ -150,7 +150,7 @@ AWS::B2BI::Capability,b2bi,Capability,other,FULLY_MUTABLE,,Capability (Cloud Con
 AWS::B2BI::Partnership,b2bi,Partnership,other,FULLY_MUTABLE,,Partnership (Cloud Control),ok,0,0,0,0,0,true
 AWS::B2BI::Profile,b2bi,Profile,other,FULLY_MUTABLE,,Profile (Cloud Control),ok,0,0,0,0,0,true
 AWS::B2BI::Transformer,b2bi,Transformer,other,FULLY_MUTABLE,,Transformer (Cloud Control),ok,0,0,0,0,0,true
-AWS::Backup::BackupAccessPoint,backup,BackupAccessPoint,other,FULLY_MUTABLE,,BackupAccessPoint (Cloud Control),ok,0,1,1,2,0,true
+AWS::Backup::BackupAccessPoint,backup,BackupAccessPoint,other,FULLY_MUTABLE,,,ok,0,1,1,2,0,true
 AWS::Backup::BackupPlan,backup,BackupPlan,other,FULLY_MUTABLE,BackupPlan,,ok,0,0,0,0,1,true
 AWS::Backup::BackupSelection,backup,BackupSelection,other,IMMUTABLE,BackupSelection,,ok,0,0,0,0,2,true
 AWS::Backup::BackupVault,backup,BackupVault,other,FULLY_MUTABLE,BackupVault,,ok,1,0,0,1,2,true
