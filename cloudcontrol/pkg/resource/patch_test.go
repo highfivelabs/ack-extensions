@@ -171,16 +171,15 @@ func TestBotUpdateKeepsItsLocales(t *testing.T) {
 	}
 }
 
-<<<<<<< HEAD
 // AWS rewrites some values as the type's schema says. A create-only one it
 // rewrote was refused as a change, which left the object terminal once made;
 // another was sent again on every resync.
 func TestRewrittenValuesAreNoChange(t *testing.T) {
 	const vmc = "arn:aws:odb:us-east-1:111111111111:"
 	for _, c := range []struct {
-		typ               string
-		declared, aws     map[string]any
-		changed, terminal bool
+		typ           string
+		declared, aws map[string]any
+		terminal      bool
 	}{
 		{typ: "AWS::Neptune::DBCluster", declared: map[string]any{"DBClusterIdentifier": "MyCluster"}, aws: map[string]any{"DBClusterIdentifier": "mycluster"}},
 		{typ: "AWS::Neptune::DBCluster", declared: map[string]any{"DBClusterIdentifier": "MyCluster"}, aws: map[string]any{"DBClusterIdentifier": "other"}, terminal: true},
@@ -196,9 +195,12 @@ func TestRewrittenValuesAreNoChange(t *testing.T) {
 		{typ: "AWS::EC2::IPAMPool", declared: map[string]any{"AddressFamily": "IPv4"}, aws: map[string]any{"AddressFamily": "ipv4"}},
 	} {
 		ops, err := Patch(registry.ByTypeName(c.typ).Schema(), c.declared, c.aws, false)
-		if (err != nil) != c.terminal || (len(ops) > 0) != c.changed {
+		if (err != nil) != c.terminal || len(ops) != 0 {
 			t.Errorf("%s: declared %v, AWS %v: operations %v, error %v", c.typ, c.declared, c.aws, ops, err)
-=======
+		}
+	}
+}
+
 // A bot taken on without its locales is not updated: AWS does not return
 // them, and the update could remove them. One made without any, or taken on
 // with them, is.
@@ -238,7 +240,6 @@ func TestAdoptedBotNeedsItsLocales(t *testing.T) {
 		}
 		if refused && !strings.Contains(fmt.Sprint(out.(*resource).u.Object["status"]), "spec.botLocales or spec.botFileS3Location") {
 			t.Errorf("%s: the status does not say what to declare", name)
->>>>>>> feat/hfl-1582-nested-identifiers
 		}
 	}
 }
