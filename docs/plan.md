@@ -1144,8 +1144,8 @@ became, by the list's rank on that day:
   work after its end of support (2026-10-30; read again 2026-12-23), so
   they stay open gaps.
 - **A CRD that is not clean** (of ranks 68 to 93, still unserved:
-  `CloudFormation::Stack`, `Lex::Bot`; `EMR::Cluster` is built, section
-  6.51f): preserve-unknown
+  `CloudFormation::Stack`; `EMR::Cluster` and `Lex::Bot` are built, sections
+  6.51f and 6.51g): preserve-unknown
   nodes or skipped CEL rules in `cloudcontrol/readiness.csv`, which the
   batch tool refuses; a gap of the generator, not of the type.
 
@@ -3458,6 +3458,27 @@ EMR's service-linked role; the generated policy lists both as sensitive.
 **Not proven:** AWS itself. Schema fake only; a live run needs a paid cluster
 and is owed. What Cloud Control returns for a resized group is from the
 schema, not seen.
+
+### 6.51g Types our fake could not make, and `AWS::Lex::Bot` (HFL-1582)
+
+Five types added to `cloudcontrol/types.yaml` (2026-12-23). Schema fake only;
+live runs are owed.
+
+- **DataZone `UserProfile`, MediaConnect `SourceEndpoint` and
+  `DestinationEndpoint`.** The kinds were right and the fake was wrong: it
+  filled a status object that is one of several shapes with a string.
+- **QuickSight `RefreshSchedule`.** Its identifier has a part inside an
+  object (`schedule.scheduleId`), which the schema does not mark required
+  and the fake's example left out. Give it: AWS needs it.
+- **Lex `Bot`.** All its 57 free-form nodes are one leaf: a slot value's
+  nested values, which are the same shape again. Everything else is checked.
+  Its CRD is 242 KB as stored, the largest here, against the API server's
+  1.5 MB limit. AWS never returns `botLocales` (the intents and slots), so a
+  change made to them outside is not seen; an edit is sent.
+
+SageMaker `Device` had the same gap as `RefreshSchedule`, but AWS ended
+SageMaker Edge Manager on 2024-04-26 and its API no longer works: no kind
+(`noKind`). `DeviceFleet`, served since batch 15, is of the same service.
 
 ### 6.51a Types that waited on ACK pull requests, through Cloud Control (HFL-1556)
 

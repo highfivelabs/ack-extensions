@@ -7,6 +7,9 @@ design and the reasons are in `docs/plan.md`.
 
 ### Added
 
+- **`Bot`** (`lex.cloudcontrol.aws.hfl.dev`), **`UserProfile`**
+  (`datazone`), **`SourceEndpoint`** and **`DestinationEndpoint`**
+  (`mediaconnect`), and **`RefreshSchedule`** (`quicksight`).
 - **`Cluster`** (`emr.cloudcontrol.aws.hfl.dev`). An EMR cluster. One that
   ended, after its last step or when idle, is reported and never started
   again; delete the object and create it again for a new one.

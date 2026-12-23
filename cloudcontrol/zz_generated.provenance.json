@@ -7121,12 +7121,6 @@
     },
     {
       "group": "sagemaker.cloudcontrol.aws.hfl.dev",
-      "kind": "Device",
-      "typeName": "AWS::SageMaker::Device",
-      "sha256": "c8b983f0ebb03aa99a5decd2ec816aa52b1130ac153fb55e3389614d7f0260ca"
-    },
-    {
-      "group": "sagemaker.cloudcontrol.aws.hfl.dev",
       "kind": "DeviceFleet",
       "typeName": "AWS::SageMaker::DeviceFleet",
       "sha256": "89af3615d04ff57e94f4344d49ba090cbc3c4931d4bea902283ee12fcd6ff723"

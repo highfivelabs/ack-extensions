@@ -2715,8 +2715,6 @@ types:
     unproven: "no moto backend yet (moto 5.2.5 has sagemaker); on the schema fake only"
   - typeName: AWS::SageMaker::Context
     unproven: "no moto backend yet (moto 5.2.5 has sagemaker); on the schema fake only"
-  - typeName: AWS::SageMaker::Device
-    unproven: "no moto backend yet (moto 5.2.5 has sagemaker); on the schema fake only"
   - typeName: AWS::SageMaker::DeviceFleet
     unproven: "no moto backend yet (moto 5.2.5 has sagemaker); on the schema fake only"
   - typeName: AWS::SageMaker::Experiment

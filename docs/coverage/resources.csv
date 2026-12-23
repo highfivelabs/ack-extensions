@@ -504,7 +504,7 @@ datazone,Project,18,,0,Project (Cloud Control),18,0,false,ours Project (Cloud Co
 datazone,ProjectMembership,5,,0,ProjectMembership (Cloud Control),5,0,false,ours ProjectMembership (Cloud Control) unproven on fake: moto 5.2.5 has no datazone; on the schema fake only,5,0,5,0
 datazone,ProjectProfile,22,,0,ProjectProfile (Cloud Control),22,0,false,ours ProjectProfile (Cloud Control) unproven on fake: moto 5.2.5 has no datazone; on the schema fake only,22,0,22,0
 datazone,SubscriptionTarget,10,,0,SubscriptionTarget (Cloud Control),10,0,false,ours SubscriptionTarget (Cloud Control) unproven on fake: moto 5.2.5 has no datazone; on the schema fake only,10,0,10,0
-datazone,UserProfile,5,,0,,0,5,false,"not yet: status.details is an object in the CRD, but the schema fake fills a string the API server refuses: crdgen and the fake disagree on a oneOf",5,0,0,5
+datazone,UserProfile,5,,0,UserProfile (Cloud Control),5,0,false,ours UserProfile (Cloud Control) unproven on fake: moto 5.2.5 has no datazone; on the schema fake only,5,0,5,0
 dax,Cluster,15,,0,Cluster (Cloud Control),15,0,false,ours Cluster (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has dax); on the schema fake only,15,0,15,0
 dax,ParameterGroup,3,,0,ParameterGroup (Cloud Control),3,0,false,ours ParameterGroup (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has dax); on the schema fake only,3,0,3,0
 dax,SubnetGroup,3,,0,SubnetGroup (Cloud Control),3,0,false,ours SubnetGroup (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has dax); on the schema fake only,3,0,3,0
@@ -1098,7 +1098,7 @@ lambda,WebFunctionRevision,15,,0,WebFunctionRevision (Cloud Control),15,0,false,
 lambdamicrovms,Microvm,0,Microvm,0,,0,0,false,outside-denominator;official_crd_attributes=13,0,0,0,0
 lambdamicrovms,MicrovmImage,0,MicrovmImage,0,,0,0,false,outside-denominator;official_crd_attributes=28,0,0,0,0
 launchwizard,Deployment,6,,0,Deployment (Cloud Control),6,0,false,ours Deployment (Cloud Control) unproven on fake: moto 5.2.5 has no launchwizard; on the schema fake only,6,0,6,0
-lex,Bot,1994,,0,,0,1994,false,,268,0,0,268
+lex,Bot,1994,,0,Bot (Cloud Control),1994,0,false,ours Bot (Cloud Control) unproven on fake: moto 5.2.5 has no lex; on the schema fake only,268,0,268,0
 lex,BotAlias,18,,0,BotAlias (Cloud Control),18,0,false,ours BotAlias (Cloud Control) unproven on fake: moto 5.2.5 has no lex; on the schema fake only,18,0,18,0
 lex,BotVersion,4,,0,BotVersion (Cloud Control),4,0,false,ours BotVersion (Cloud Control) unproven on fake: moto 5.2.5 has no lex; on the schema fake only,4,0,4,0
 lex,ResourcePolicy,2,,0,ResourcePolicy (Cloud Control),2,0,false,ours ResourcePolicy (Cloud Control) unproven on fake: moto 5.2.5 has no lex; on the schema fake only,2,0,2,0
@@ -1166,7 +1166,7 @@ managedblockchain,Node,4,,0,,0,4,false,,4,0,0,4
 mediaconnect,Bridge,23,,0,Bridge (Cloud Control),23,0,false,ours Bridge (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,23,0,23,0
 mediaconnect,BridgeOutput,7,,0,BridgeOutput (Cloud Control),7,0,false,ours BridgeOutput (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,7,0,7,0
 mediaconnect,BridgeSource,9,,0,BridgeSource (Cloud Control),9,0,false,ours BridgeSource (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,9,0,9,0
-mediaconnect,DestinationEndpoint,24,,0,,0,24,false,"not yet: status.associatedResourceDetails is an object in the CRD, but the schema fake fills a string the API server refuses: crdgen and the fake disagree on a oneOf",24,0,0,24
+mediaconnect,DestinationEndpoint,24,,0,DestinationEndpoint (Cloud Control),24,0,false,ours DestinationEndpoint (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,24,0,24,0
 mediaconnect,Flow,91,,0,Flow (Cloud Control),91,0,false,ours Flow (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,70,0,70,0
 mediaconnect,FlowEntitlement,17,,0,FlowEntitlement (Cloud Control),17,0,false,ours FlowEntitlement (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,17,0,17,0
 mediaconnect,FlowMediaStream,17,,0,FlowMediaStream (Cloud Control),17,0,false,ours FlowMediaStream (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,17,0,17,0
@@ -1177,7 +1177,7 @@ mediaconnect,Gateway,4,,0,Gateway (Cloud Control),4,0,false,ours Gateway (Cloud 
 mediaconnect,RouterInput,78,,0,RouterInput (Cloud Control),78,0,false,ours RouterInput (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,64,0,64,0
 mediaconnect,RouterNetworkInterface,7,,0,RouterNetworkInterface (Cloud Control),7,0,false,ours RouterNetworkInterface (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,7,0,7,0
 mediaconnect,RouterOutput,52,,0,RouterOutput (Cloud Control),52,0,false,ours RouterOutput (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,44,0,44,0
-mediaconnect,SourceEndpoint,23,,0,,0,23,false,"not yet: status.associatedResourceDetails is an object in the CRD, but the schema fake fills a string the API server refuses: crdgen and the fake disagree on a oneOf",23,0,0,23
+mediaconnect,SourceEndpoint,23,,0,SourceEndpoint (Cloud Control),23,0,false,ours SourceEndpoint (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,23,0,23,0
 mediaconvert,CertificateAssociation,1,,0,CertificateAssociation (Cloud Control),1,0,false,ours CertificateAssociation (Cloud Control) unproven on fake: moto 5.2.5 has no mediaconvert; on the schema fake only,1,0,1,0
 mediaconvert,JobTemplate,12,,0,JobTemplate (Cloud Control),12,0,false,ours JobTemplate (Cloud Control) unproven on fake: moto 5.2.5 has no mediaconvert; on the schema fake only,12,0,12,0
 mediaconvert,Preset,5,,0,Preset (Cloud Control),5,0,false,ours Preset (Cloud Control) unproven on fake: moto 5.2.5 has no mediaconvert; on the schema fake only,5,0,5,0
@@ -1424,7 +1424,7 @@ quicksight,Group,3,,0,Group (Cloud Control),3,0,false,ours Group (Cloud Control)
 quicksight,KnowledgeBase,18,,0,KnowledgeBase (Cloud Control),18,0,false,ours KnowledgeBase (Cloud Control) unproven on fake: no moto proof yet; on the schema fake only,18,0,18,0
 quicksight,LimitsProfile,5,,0,LimitsProfile (Cloud Control),5,0,false,ours LimitsProfile (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,5,0,5,0
 quicksight,OAuthClientApplication,12,,0,OAuthClientApplication (Cloud Control),12,0,false,ours OAuthClientApplication (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,12,0,12,0
-quicksight,RefreshSchedule,10,,0,,0,10,false,"not yet: its primary identifier is nested (/properties/Schedule/ScheduleId), which the schema fake's example does not fill: not proven on any fake",10,0,0,10
+quicksight,RefreshSchedule,10,,0,RefreshSchedule (Cloud Control),10,0,false,ours RefreshSchedule (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,10,0,10,0
 quicksight,Space,10,,0,Space (Cloud Control),10,0,false,ours Space (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,10,0,10,0
 quicksight,Template,16714,,0,,0,16714,false,"not yet: its CRD is 9.3 MB, beyond the API server's object size limit",44,0,0,44
 quicksight,Theme,85,,0,Theme (Cloud Control),85,0,false,ours Theme (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,79,0,79,0
@@ -1600,7 +1600,7 @@ sagemaker,CodeRepository,6,,0,CodeRepository (Cloud Control),6,0,false,ours Code
 sagemaker,ComputeQuota,25,,0,ComputeQuota (Cloud Control),25,0,false,ours ComputeQuota (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has sagemaker); on the schema fake only,18,0,18,0
 sagemaker,Context,9,,0,Context (Cloud Control),9,0,false,ours Context (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has sagemaker); on the schema fake only,9,0,9,0
 sagemaker,DataQualityJobDefinition,40,DataQualityJobDefinition,31,,0,9,false,official_unmapped=6,40,31,0,9
-sagemaker,Device,6,,0,,0,6,false,"not yet: its primary identifier is nested (/properties/Device/DeviceName), which the schema fake's example does not fill: not proven on any fake",6,0,0,6
+sagemaker,Device,6,,0,,0,6,false,"no kind: a part of SageMaker Edge Manager, which AWS ended on 2024-04-26: its API no longer works",6,0,0,6
 sagemaker,DeviceFleet,7,,0,DeviceFleet (Cloud Control),7,0,false,ours DeviceFleet (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has sagemaker); on the schema fake only,7,0,7,0
 sagemaker,Domain,150,Domain,111,,0,39,false,official_unmapped=15,85,63,0,22
 sagemaker,Endpoint,22,Endpoint,19,,0,3,false,,22,19,0,3

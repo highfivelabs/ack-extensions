@@ -1154,7 +1154,6 @@ resources:
   - sagemaker.cloudcontrol.aws.hfl.dev_coderepositories.yaml
   - sagemaker.cloudcontrol.aws.hfl.dev_computequotas.yaml
   - sagemaker.cloudcontrol.aws.hfl.dev_contexts.yaml
-  - sagemaker.cloudcontrol.aws.hfl.dev_devices.yaml
   - sagemaker.cloudcontrol.aws.hfl.dev_devicefleets.yaml
   - sagemaker.cloudcontrol.aws.hfl.dev_experiments.yaml
   - sagemaker.cloudcontrol.aws.hfl.dev_hubs.yaml

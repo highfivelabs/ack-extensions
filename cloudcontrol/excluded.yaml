@@ -74,6 +74,9 @@ noKind:
     types:
       - AWS::Pinpoint::Campaign
       - AWS::Pinpoint::Segment
+  - why: "a part of SageMaker Edge Manager, which AWS ended on 2024-04-26: its API no longer works"
+    types:
+      - AWS::SageMaker::Device
   - why: "an RTMP distribution, which CloudFront ended on 2020-12-31"
     types:
       - AWS::CloudFront::StreamingDistribution

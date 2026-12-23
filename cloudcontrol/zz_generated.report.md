@@ -1165,7 +1165,6 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::SageMaker::CodeRepository` | `CodeRepository.sagemaker.cloudcontrol.aws.hfl.dev` | 3 | 1 | 6 | 0 | 0 | 1 |
 | `AWS::SageMaker::ComputeQuota` | `ComputeQuota.sagemaker.cloudcontrol.aws.hfl.dev` | 7 | 6 | 6 | 0 | 0 | 6 |
 | `AWS::SageMaker::Context` | `Context.sagemaker.cloudcontrol.aws.hfl.dev` | 6 | 3 | 6 | 0 | 0 | 4 |
-| `AWS::SageMaker::Device` | `Device.sagemaker.cloudcontrol.aws.hfl.dev` | 3 | 0 | 4 | 0 | 0 | 6 |
 | `AWS::SageMaker::DeviceFleet` | `DeviceFleet.sagemaker.cloudcontrol.aws.hfl.dev` | 5 | 0 | 4 | 0 | 0 | 7 |
 | `AWS::SageMaker::Experiment` | `Experiment.sagemaker.cloudcontrol.aws.hfl.dev` | 4 | 3 | 2 | 0 | 0 | 5 |
 | `AWS::SageMaker::Hub` | `Hub.sagemaker.cloudcontrol.aws.hfl.dev` | 6 | 4 | 4 | 0 | 0 | 6 |
@@ -15493,19 +15492,6 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - IAM actions (12): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `sagemaker:AddTags`, `sagemaker:CreateContext`, `sagemaker:DeleteContext`, `sagemaker:DeleteTags`, `sagemaker:DescribeContext`, `sagemaker:ListTags`, `sagemaker:UpdateContext`
 - Sensitive IAM actions: none
 - Left out (list handler only): `sagemaker:ListContexts`
-
-## `AWS::SageMaker::Device`
-
-- Secret references (opted in, `secrets` in types.yaml): none
-- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `deviceFleetRef`
-- Write-only kept as plain fields: none
-- Of those, write-only strings that could be opted in if they are secrets: none
-- Create-only paths without a CEL rule: none
-- Nodes made `x-kubernetes-preserve-unknown-fields`: none
-- Read-only properties nested in writable objects (dropped): none
-- IAM actions (9): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `sagemaker:DeregisterDevices`, `sagemaker:DescribeDevice`, `sagemaker:RegisterDevices`, `sagemaker:UpdateDevices`
-- Sensitive IAM actions: none
-- Left out (list handler only): none
 
 ## `AWS::SageMaker::DeviceFleet`
 

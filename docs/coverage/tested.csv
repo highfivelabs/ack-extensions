@@ -406,6 +406,7 @@ Cloud Control,datazone,Project,schema fake only,never,unproven on moto: moto 5.2
 Cloud Control,datazone,ProjectMembership,schema fake only,never,unproven on moto: moto 5.2.5 has no datazone; on the schema fake only,,none,0
 Cloud Control,datazone,ProjectProfile,schema fake only,never,unproven on moto: moto 5.2.5 has no datazone; on the schema fake only,,none,0
 Cloud Control,datazone,SubscriptionTarget,schema fake only,never,unproven on moto: moto 5.2.5 has no datazone; on the schema fake only,,none,0
+Cloud Control,datazone,UserProfile,schema fake only,never,unproven on moto: moto 5.2.5 has no datazone; on the schema fake only,,none,0
 Cloud Control,dax,Cluster,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has dax); on the schema fake only,aws_dax_cluster,yes,2
 Cloud Control,dax,ParameterGroup,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has dax); on the schema fake only,aws_dax_parameter_group,yes,0
 Cloud Control,dax,SubnetGroup,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has dax); on the schema fake only,aws_dax_subnet_group,yes,0
@@ -826,6 +827,7 @@ Cloud Control,lambda,WebFunction,schema fake only,never,unproven on moto: no mot
 Cloud Control,lambda,WebFunctionEndpoint,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has awslambda); on the schema fake only,,none,0
 Cloud Control,lambda,WebFunctionRevision,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has awslambda); on the schema fake only,,none,0
 Cloud Control,launchwizard,Deployment,schema fake only,never,unproven on moto: moto 5.2.5 has no launchwizard; on the schema fake only,,none,0
+Cloud Control,lex,Bot,schema fake only,never,unproven on moto: moto 5.2.5 has no lex; on the schema fake only,aws_lex_bot,yes,0
 Cloud Control,lex,BotAlias,schema fake only,never,unproven on moto: moto 5.2.5 has no lex; on the schema fake only,aws_lex_bot_alias,yes,0
 Cloud Control,lex,BotVersion,schema fake only,never,unproven on moto: moto 5.2.5 has no lex; on the schema fake only,,none,0
 Cloud Control,lex,ResourcePolicy,schema fake only,never,unproven on moto: moto 5.2.5 has no lex; on the schema fake only,,none,0
@@ -885,6 +887,7 @@ Cloud Control,managedblockchain,Accessor,schema fake only,never,unproven on moto
 Cloud Control,mediaconnect,Bridge,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,,none,0
 Cloud Control,mediaconnect,BridgeOutput,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,,none,0
 Cloud Control,mediaconnect,BridgeSource,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,,none,0
+Cloud Control,mediaconnect,DestinationEndpoint,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,,none,0
 Cloud Control,mediaconnect,Flow,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,,none,0
 Cloud Control,mediaconnect,FlowEntitlement,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,,none,0
 Cloud Control,mediaconnect,FlowMediaStream,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,,none,0
@@ -895,6 +898,7 @@ Cloud Control,mediaconnect,Gateway,schema fake only,never,unproven on moto: no m
 Cloud Control,mediaconnect,RouterInput,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,,none,0
 Cloud Control,mediaconnect,RouterNetworkInterface,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,,none,0
 Cloud Control,mediaconnect,RouterOutput,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,,none,0
+Cloud Control,mediaconnect,SourceEndpoint,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only,,none,0
 Cloud Control,mediaconvert,CertificateAssociation,schema fake only,never,unproven on moto: moto 5.2.5 has no mediaconvert; on the schema fake only,,none,0
 Cloud Control,mediaconvert,JobTemplate,schema fake only,never,unproven on moto: moto 5.2.5 has no mediaconvert; on the schema fake only,,none,0
 Cloud Control,mediaconvert,Preset,schema fake only,never,unproven on moto: moto 5.2.5 has no mediaconvert; on the schema fake only,,none,0
@@ -1083,6 +1087,7 @@ Cloud Control,quicksight,Group,schema fake only,never,unproven on moto: no moto 
 Cloud Control,quicksight,KnowledgeBase,schema fake only,never,unproven on moto: no moto proof yet; on the schema fake only,,none,0
 Cloud Control,quicksight,LimitsProfile,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,,none,0
 Cloud Control,quicksight,OAuthClientApplication,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,,none,0
+Cloud Control,quicksight,RefreshSchedule,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,,none,0
 Cloud Control,quicksight,Space,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,,none,0
 Cloud Control,quicksight,Theme,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,,none,0
 Cloud Control,quicksight,Topic,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only,,none,0

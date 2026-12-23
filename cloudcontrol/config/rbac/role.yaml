@@ -6558,7 +6558,6 @@ rules:
   - computequotas
   - contexts
   - devicefleets
-  - devices
   - experiments
   - hubs
   - humantaskuis
@@ -6595,7 +6594,6 @@ rules:
   - computequotas/status
   - contexts/status
   - devicefleets/status
-  - devices/status
   - experiments/status
   - hubs/status
   - humantaskuis/status
@@ -8128,12 +8126,6 @@ rules:
   - s3tables.services.k8s.aws
   resources:
   - tables
-  verbs:
-  - get
-- apiGroups:
-  - sagemaker.cloudcontrol.aws.hfl.dev
-  resources:
-  - devicefleets
   verbs:
   - get
 - apiGroups:
