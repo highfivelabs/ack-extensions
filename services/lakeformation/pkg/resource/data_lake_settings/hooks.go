@@ -13,11 +13,14 @@ package data_lake_settings
 import (
 	"context"
 	"errors"
+	"fmt"
 	"reflect"
 	"sort"
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	ackcompare "github.com/aws-controllers-k8s/runtime/pkg/compare"
+	ackfeaturegate "github.com/aws-controllers-k8s/runtime/pkg/featuregate"
+	ackrt "github.com/aws-controllers-k8s/runtime/pkg/runtime"
 	ackrtlog "github.com/aws-controllers-k8s/runtime/pkg/runtime/log"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	svcsdk "github.com/aws/aws-sdk-go-v2/service/lakeformation"
@@ -45,6 +48,15 @@ func (rm *resourceManager) notMade(r *resource) bool {
 	return !reconcilepolicy.FindsSingleton(rm.cfg.FeatureGates, &resourceDescriptor{}, r, made(r.ko))
 }
 
+// takesOn is whether a read of r makes the entries it lists the object's
+// own: only where ACK manages the object and may write to it. An object
+// that observes, or is read-only, has put nothing there, and must not
+// remove another's entry once it does manage.
+func (rm *resourceManager) takesOn(r *resource) bool {
+	return (&resourceDescriptor{}).IsManaged(r) && reconcilepolicy.Policy(r) == reconcilepolicy.Manage &&
+		!(rm.cfg.FeatureGates.IsEnabled(ackfeaturegate.ReadOnlyResources) && ackrt.IsReadOnly(r))
+}
+
 // setARN names the settings. Lake Formation has no ARN for them, so this is
 // an ARN of the manager's form with a fixed name: the kind's identifier
 // (is_arn_primary_key) and the mark that the object has put the settings,
@@ -67,11 +79,20 @@ func (rm *resourceManager) takeOver(ctx context.Context, desired *resource) (cre
 
 	ko := desired.ko.DeepCopy()
 	rm.setStatusDefaults(ko)
+	disown(ko)
 	if err = rm.put(ctx, ko); err != nil {
 		return nil, err
 	}
 	rm.setARN(ko)
 	return &resource{ko}, nil
+}
+
+// disown empties the owned status lists: an object taking the settings over
+// has put nothing in them yet.
+func disown(ko *svcapitypes.DataLakeSettings) {
+	for _, l := range lists(ko, &svcsdktypes.DataLakeSettings{}) {
+		*l.owned = nil
+	}
 }
 
 // customUpdate is the update.
@@ -97,7 +118,8 @@ func (rm *resourceManager) customUpdate(
 // put reads the settings, applies the object's to them and writes them back
 // when that changed something. Lake Formation has no version to write
 // against: a change someone else makes between the two calls is lost, so
-// they are made one after the other.
+// they are made one after the other. The log has each setting's old and new
+// value, since nothing else keeps the old one.
 func (rm *resourceManager) put(ctx context.Context, ko *svcapitypes.DataLakeSettings) error {
 	resp, err := rm.sdkapi.GetDataLakeSettings(ctx, &svcsdk.GetDataLakeSettingsInput{})
 	rm.metrics.RecordAPICall("READ_ONE", "GetDataLakeSettings", err)
@@ -108,18 +130,20 @@ func (rm *resourceManager) put(ctx context.Context, ko *svcapitypes.DataLakeSett
 		// Writing without them would empty what the object does not set.
 		return errors.New("Lake Formation returned no settings to change")
 	}
-	settings, changed := apply(ko, *resp.DataLakeSettings)
-	if !changed {
+	settings, changes := apply(ko, *resp.DataLakeSettings)
+	if len(changes) == 0 {
 		return nil
 	}
+	ackrtlog.FromContext(ctx).Info("changing the account's Lake Formation settings", "changes", changes)
 	_, err = rm.sdkapi.PutDataLakeSettings(ctx, &svcsdk.PutDataLakeSettingsInput{DataLakeSettings: &settings})
 	rm.metrics.RecordAPICall("UPDATE", "PutDataLakeSettings", err)
 	return err
 }
 
-// list is one additive list: the spec's, the two status lists beside it,
+// list is one additive list: its name, the spec's, the two status lists beside it,
 // and the setting's in Lake Formation.
 type list struct {
+	name                   string
 	spec, owned, unmanaged *[]*string
 	current                []string
 	set                    func([]string)
@@ -129,15 +153,15 @@ type list struct {
 func lists(ko *svcapitypes.DataLakeSettings, s *svcsdktypes.DataLakeSettings) []list {
 	spec, st := &ko.Spec, &ko.Status
 	return []list{
-		{&spec.DataLakeAdmins, &st.OwnedDataLakeAdmins, &st.UnmanagedDataLakeAdmins,
+		{"dataLakeAdmins", &spec.DataLakeAdmins, &st.OwnedDataLakeAdmins, &st.UnmanagedDataLakeAdmins,
 			identifiers(s.DataLakeAdmins), func(v []string) { s.DataLakeAdmins = principals(v) }},
-		{&spec.ReadOnlyAdmins, &st.OwnedReadOnlyAdmins, &st.UnmanagedReadOnlyAdmins,
+		{"readOnlyAdmins", &spec.ReadOnlyAdmins, &st.OwnedReadOnlyAdmins, &st.UnmanagedReadOnlyAdmins,
 			identifiers(s.ReadOnlyAdmins), func(v []string) { s.ReadOnlyAdmins = principals(v) }},
-		{&spec.ExternalDataFilteringAllowList, &st.OwnedExternalDataFilteringAllowList, &st.UnmanagedExternalDataFilteringAllowList,
+		{"externalDataFilteringAllowList", &spec.ExternalDataFilteringAllowList, &st.OwnedExternalDataFilteringAllowList, &st.UnmanagedExternalDataFilteringAllowList,
 			identifiers(s.ExternalDataFilteringAllowList), func(v []string) { s.ExternalDataFilteringAllowList = principals(v) }},
-		{&spec.TrustedResourceOwners, &st.OwnedTrustedResourceOwners, &st.UnmanagedTrustedResourceOwners,
+		{"trustedResourceOwners", &spec.TrustedResourceOwners, &st.OwnedTrustedResourceOwners, &st.UnmanagedTrustedResourceOwners,
 			s.TrustedResourceOwners, func(v []string) { s.TrustedResourceOwners = v }},
-		{&spec.AuthorizedSessionTagValueList, &st.OwnedAuthorizedSessionTagValueList, &st.UnmanagedAuthorizedSessionTagValueList,
+		{"authorizedSessionTagValueList", &spec.AuthorizedSessionTagValueList, &st.OwnedAuthorizedSessionTagValueList, &st.UnmanagedAuthorizedSessionTagValueList,
 			s.AuthorizedSessionTagValueList, func(v []string) { s.AuthorizedSessionTagValueList = v }},
 	}
 }
@@ -145,14 +169,19 @@ func lists(ko *svcapitypes.DataLakeSettings, s *svcsdktypes.DataLakeSettings) []
 // setRead is the read: the settings as they are. A list holds only what the
 // object lists or owns, so the comparison sees what to add and what to
 // remove and never what someone else added; that goes to the unmanaged
-// status list.
-func setRead(ko *svcapitypes.DataLakeSettings, s *svcsdktypes.DataLakeSettings) {
+// status list. takeOn is whether the entries it lists become its own.
+func setRead(ko *svcapitypes.DataLakeSettings, s *svcsdktypes.DataLakeSettings, takeOn bool) {
 	if s == nil {
 		s = &svcsdktypes.DataLakeSettings{}
 	}
 	for _, l := range lists(ko, s) {
 		p := planList(*l.spec, *l.owned, l.current)
-		*l.spec, *l.owned, *l.unmanaged = p.read, p.read, p.unmanaged
+		if takeOn {
+			*l.owned = p.read
+		} else {
+			*l.owned = p.kept
+		}
+		*l.spec, *l.unmanaged = p.read, p.unmanaged
 	}
 	ko.Spec.AllowExternalDataFiltering = aws.Bool(aws.ToBool(s.AllowExternalDataFiltering))
 	ko.Spec.AllowFullTableExternalDataAccess = aws.Bool(aws.ToBool(s.AllowFullTableExternalDataAccess))
@@ -164,41 +193,51 @@ func setRead(ko *svcapitypes.DataLakeSettings, s *svcsdktypes.DataLakeSettings) 
 	}
 }
 
-// apply is the settings s with the object's on top, and whether that
-// differs from s. What the object leaves out keeps its value. It leaves the
-// owned and unmanaged status lists as they are once the result is written.
-func apply(ko *svcapitypes.DataLakeSettings, s svcsdktypes.DataLakeSettings) (svcsdktypes.DataLakeSettings, bool) {
-	changed := false
+// apply is the settings s with the object's on top, and each change that
+// makes to s, for the log. What the object leaves out keeps its value. It
+// leaves the owned and unmanaged status lists as they are once the result
+// is written.
+func apply(ko *svcapitypes.DataLakeSettings, s svcsdktypes.DataLakeSettings) (svcsdktypes.DataLakeSettings, []string) {
+	var changes []string
+	change := func(name string, from, to any) {
+		changes = append(changes, fmt.Sprintf("%s: %v -> %v", name, from, to))
+	}
 	for _, l := range lists(ko, &s) {
 		p := planList(*l.spec, *l.owned, l.current)
 		if p.changed {
+			change(l.name, l.current, p.write)
 			l.set(p.write)
-			changed = true
 		}
 		*l.owned, *l.unmanaged = p.synced, p.unmanaged
 	}
 	for _, b := range []struct {
+		name string
 		want *bool
 		have **bool
 	}{
-		{ko.Spec.AllowExternalDataFiltering, &s.AllowExternalDataFiltering},
-		{ko.Spec.AllowFullTableExternalDataAccess, &s.AllowFullTableExternalDataAccess},
+		{"allowExternalDataFiltering", ko.Spec.AllowExternalDataFiltering, &s.AllowExternalDataFiltering},
+		{"allowFullTableExternalDataAccess", ko.Spec.AllowFullTableExternalDataAccess, &s.AllowFullTableExternalDataAccess},
 	} {
 		if b.want != nil && *b.want != aws.ToBool(*b.have) {
+			change(b.name, aws.ToBool(*b.have), *b.want)
 			*b.have = aws.Bool(*b.want)
-			changed = true
 		}
 	}
 	for _, d := range []struct {
+		name string
 		want *bool
 		have *[]svcsdktypes.PrincipalPermissions
 	}{
-		{ko.Spec.UseOnlyIAMForNewDatabases, &s.CreateDatabaseDefaultPermissions},
-		{ko.Spec.UseOnlyIAMForNewTables, &s.CreateTableDefaultPermissions},
+		{"useOnlyIAMForNewDatabases", ko.Spec.UseOnlyIAMForNewDatabases, &s.CreateDatabaseDefaultPermissions},
+		{"useOnlyIAMForNewTables", ko.Spec.UseOnlyIAMForNewTables, &s.CreateTableDefaultPermissions},
 	} {
-		if d.want != nil && !reflect.DeepEqual(d.want, onlyIAM(*d.have)) {
+		if have := onlyIAM(*d.have); d.want != nil && !reflect.DeepEqual(d.want, have) {
+			from := "neither"
+			if have != nil {
+				from = fmt.Sprint(*have)
+			}
+			change(d.name, from, *d.want)
 			*d.have = defaultPermissions(*d.want)
-			changed = true
 		}
 	}
 	parameters := map[string]string{}
@@ -207,14 +246,14 @@ func apply(ko *svcapitypes.DataLakeSettings, s svcsdktypes.DataLakeSettings) (sv
 	}
 	for k, v := range ko.Spec.Parameters {
 		if have, ok := parameters[k]; v != nil && (!ok || have != *v) {
+			change("parameters."+k, fmt.Sprintf("%q", have), fmt.Sprintf("%q", *v))
 			parameters[k] = *v
-			changed = true
 		}
 	}
 	if len(parameters) > 0 {
 		s.Parameters = parameters
 	}
-	return s, changed
+	return s, changes
 }
 
 // customPreCompare compares what the object sets: a list as a set (the read
@@ -233,7 +272,10 @@ func customPreCompare(delta *ackcompare.Delta, a *resource, b *resource) {
 		{"Spec.AuthorizedSessionTagValueList", want.AuthorizedSessionTagValueList, have.AuthorizedSessionTagValueList},
 	} {
 		if !reflect.DeepEqual(toSet(l.want), toSet(l.have)) {
-			delta.Add(l.path, l.want, l.have)
+			// Never nil: an observed object's drift leaves out a field that
+			// is not set (reconcilepolicy.Drift), and a list no longer set
+			// is entries to remove.
+			delta.Add(l.path, append([]*string{}, l.want...), l.have)
 		}
 	}
 	for _, f := range []struct {
@@ -264,10 +306,11 @@ type plan struct {
 	// no longer listed removed; changed is whether it differs.
 	write   []string
 	changed bool
-	// read is the spec's and the owned list as read: the listed and owned
-	// entries that are there. synced is the owned list once write is
-	// written: the listed entries.
-	read, synced []*string
+	// read is the listed and owned entries that are there: the spec's list
+	// as read, and the owned one where the object takes on what it lists.
+	// kept is the owned entries alone that are there. synced is the owned
+	// list once write is written: the listed entries.
+	read, kept, synced []*string
 	// unmanaged is there, not listed and not owned: kept, and reported for
 	// import.
 	unmanaged []*string
@@ -294,6 +337,7 @@ func planList(listed, owned []*string, current []string) plan {
 		p.changed = true
 	}
 	p.read = sorted(c, func(s string) bool { return l[s] || o[s] })
+	p.kept = sorted(c, func(s string) bool { return o[s] })
 	p.synced = sorted(l, nil)
 	p.unmanaged = sorted(c, func(s string) bool { return !l[s] && !o[s] })
 	return p

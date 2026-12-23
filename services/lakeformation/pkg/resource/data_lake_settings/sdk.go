@@ -90,7 +90,7 @@ func (rm *resourceManager) sdkFind(
 	ko := r.ko.DeepCopy()
 
 	rm.setStatusDefaults(ko)
-	setRead(ko, resp.DataLakeSettings)
+	setRead(ko, resp.DataLakeSettings, rm.takesOn(r))
 	rm.setARN(ko)
 
 	return &resource{ko}, nil

@@ -7,10 +7,14 @@ import (
 	"reflect"
 	"testing"
 
+	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	ackcompare "github.com/aws-controllers-k8s/runtime/pkg/compare"
+	ackcfg "github.com/aws-controllers-k8s/runtime/pkg/config"
+	ackfeaturegate "github.com/aws-controllers-k8s/runtime/pkg/featuregate"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	svcsdktypes "github.com/aws/aws-sdk-go-v2/service/lakeformation/types"
 
+	"github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/lakeformation/apis/v1alpha1"
 )
 
@@ -40,9 +44,9 @@ func ss(v ...string) []*string {
 // An object that sets nothing changes nothing, and what it leaves out
 // survives a write of something else.
 func TestApplyKeepsWhatTheObjectLeavesOut(t *testing.T) {
-	got, changed := apply(&svcapitypes.DataLakeSettings{}, existing())
-	if changed || !reflect.DeepEqual(got, existing()) {
-		t.Fatalf("an empty spec changed the settings (%v): %+v", changed, got)
+	got, changes := apply(&svcapitypes.DataLakeSettings{}, existing())
+	if len(changes) > 0 || !reflect.DeepEqual(got, existing()) {
+		t.Fatalf("an empty spec changed the settings (%v): %+v", changes, got)
 	}
 
 	ko := &svcapitypes.DataLakeSettings{}
@@ -51,14 +55,18 @@ func TestApplyKeepsWhatTheObjectLeavesOut(t *testing.T) {
 	want := existing()
 	want.DataLakeAdmins = principals([]string{"zoe", "ann", "bob"})
 	want.Parameters["CROSS_ACCOUNT_VERSION"] = "5"
-	got, changed = apply(ko, existing())
-	if !changed || !reflect.DeepEqual(got, want) {
+	got, changes = apply(ko, existing())
+	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %+v, want %+v", got, want)
+	}
+	// The log keeps the old value: nothing else does.
+	if want := []string{"dataLakeAdmins: [zoe ann] -> [zoe ann bob]", `parameters.CROSS_ACCOUNT_VERSION: "4" -> "5"`}; !reflect.DeepEqual(changes, want) {
+		t.Fatalf("changes %q, want %q", changes, want)
 	}
 	if !reflect.DeepEqual(ko.Status.OwnedDataLakeAdmins, ss("bob")) || !reflect.DeepEqual(ko.Status.UnmanagedDataLakeAdmins, ss("ann", "zoe")) {
 		t.Fatalf("status: owned %v, unmanaged %v", aws.ToStringSlice(ko.Status.OwnedDataLakeAdmins), aws.ToStringSlice(ko.Status.UnmanagedDataLakeAdmins))
 	}
-	if _, again := apply(ko, got); again {
+	if _, again := apply(ko, got); len(again) > 0 {
 		t.Fatal("applying the same object twice changes the settings twice")
 	}
 }
@@ -67,15 +75,15 @@ func TestApplyBooleans(t *testing.T) {
 	ko := &svcapitypes.DataLakeSettings{}
 	ko.Spec.AllowExternalDataFiltering = aws.Bool(false)
 	ko.Spec.UseOnlyIAMForNewDatabases = aws.Bool(false)
-	got, changed := apply(ko, existing())
+	got, changes := apply(ko, existing())
 	want := existing()
 	want.AllowExternalDataFiltering = aws.Bool(false)
 	want.CreateDatabaseDefaultPermissions = []svcsdktypes.PrincipalPermissions{}
-	if !changed || !reflect.DeepEqual(got, want) {
+	if len(changes) != 2 || !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %+v, want %+v", got, want)
 	}
 	// False is what an unset one is in Lake Formation.
-	if _, changed = apply(ko, svcsdktypes.DataLakeSettings{}); changed {
+	if _, changes = apply(ko, svcsdktypes.DataLakeSettings{}); len(changes) > 0 {
 		t.Fatal("false over unset is a change")
 	}
 	ko.Spec.UseOnlyIAMForNewDatabases = aws.Bool(true)
@@ -101,8 +109,8 @@ func TestOnlyIAM(t *testing.T) {
 	for _, want := range []bool{true, false} {
 		ko := &svcapitypes.DataLakeSettings{}
 		ko.Spec.UseOnlyIAMForNewTables = aws.Bool(want)
-		got, changed := apply(ko, svcsdktypes.DataLakeSettings{CreateTableDefaultPermissions: other})
-		if v := onlyIAM(got.CreateTableDefaultPermissions); !changed || v == nil || *v != want {
+		got, changes := apply(ko, svcsdktypes.DataLakeSettings{CreateTableDefaultPermissions: other})
+		if v := onlyIAM(got.CreateTableDefaultPermissions); len(changes) != 1 || v == nil || *v != want {
 			t.Errorf("want %v, got %+v", want, got.CreateTableDefaultPermissions)
 		}
 	}
@@ -169,7 +177,7 @@ func TestCompareAgreesWithApply(t *testing.T) {
 			desired := &svcapitypes.DataLakeSettings{}
 			c.change(desired)
 			s, latest := existing(), desired.DeepCopy()
-			setRead(latest, &s)
+			setRead(latest, &s, true)
 			delta := ackcompare.NewDelta()
 			customPreCompare(delta, &resource{desired}, &resource{latest})
 			if differ := len(delta.Differences) > 0; differ != c.differ {
@@ -178,9 +186,74 @@ func TestCompareAgreesWithApply(t *testing.T) {
 			// As customUpdate does: the read's status under the spec.
 			ko := desired.DeepCopy()
 			ko.Status = latest.Status
-			if _, changed := apply(ko, existing()); changed != c.differ {
-				t.Errorf("a write changes something: %v, want %v", changed, c.differ)
+			if _, changes := apply(ko, existing()); (len(changes) > 0) != c.differ {
+				t.Errorf("a write changes %q, want a change: %v", changes, c.differ)
 			}
 		})
+	}
+}
+
+// A read owns what it lists only where the object is managed and written.
+// An observer that lists another's administrator and takes them off again
+// must not remove them once it manages.
+func TestObservingOwnsNothing(t *testing.T) {
+	s, ko := existing(), &svcapitypes.DataLakeSettings{}
+	ko.Spec.DataLakeAdmins = ss("ann")
+	setRead(ko, &s, false)
+	if ko.Status.OwnedDataLakeAdmins != nil || !reflect.DeepEqual(ko.Spec.DataLakeAdmins, ss("ann")) {
+		t.Fatalf("an observer owns %v, reads %v", aws.ToStringSlice(ko.Status.OwnedDataLakeAdmins), aws.ToStringSlice(ko.Spec.DataLakeAdmins))
+	}
+	// What it owned before it observed stays its own.
+	ko.Status.OwnedDataLakeAdmins = ss("zoe")
+	setRead(ko, &s, false)
+	if !reflect.DeepEqual(ko.Status.OwnedDataLakeAdmins, ss("zoe")) {
+		t.Fatalf("owned %v, want zoe", aws.ToStringSlice(ko.Status.OwnedDataLakeAdmins))
+	}
+	setRead(ko, &s, true)
+	if !reflect.DeepEqual(ko.Status.OwnedDataLakeAdmins, ss("ann", "zoe")) {
+		t.Fatalf("a managed read owns %v, want ann and zoe", aws.ToStringSlice(ko.Status.OwnedDataLakeAdmins))
+	}
+	ko.Status.OwnedTrustedResourceOwners = ss("444455556666")
+	disown(ko)
+	if ko.Status.OwnedDataLakeAdmins != nil || ko.Status.OwnedTrustedResourceOwners != nil {
+		t.Fatalf("a take-over starts owning: %+v", ko.Status)
+	}
+}
+
+func TestTakesOn(t *testing.T) {
+	gates := ackfeaturegate.GetDefaultFeatureGates()
+	gates[ackfeaturegate.ReadOnlyResources] = ackfeaturegate.Feature{Enabled: true}
+	rm := &resourceManager{cfg: ackcfg.Config{FeatureGates: gates}}
+	for name, c := range map[string]struct {
+		managed     bool
+		annotations map[string]string
+		want        bool
+	}{
+		"managed":               {true, nil, true},
+		"not managed yet":       {false, nil, false},
+		"observing":             {false, map[string]string{reconcilepolicy.Annotation: reconcilepolicy.Observe}, false},
+		"managed and observing": {true, map[string]string{reconcilepolicy.Annotation: reconcilepolicy.Observe}, false},
+		"read-only":             {true, map[string]string{ackv1alpha1.AnnotationReadOnly: "true"}, false},
+	} {
+		r := &resource{&svcapitypes.DataLakeSettings{}}
+		r.ko.Annotations = c.annotations
+		if c.managed {
+			(&resourceDescriptor{}).MarkManaged(r)
+		}
+		if got := rm.takesOn(r); got != c.want {
+			t.Errorf("%s: %v, want %v", name, got, c.want)
+		}
+	}
+}
+
+// An observed object whose list no longer has what it owns shows the
+// removal managing it again would make.
+func TestAnEmptiedListIsDrift(t *testing.T) {
+	s, desired := existing(), &svcapitypes.DataLakeSettings{}
+	desired.Status.OwnedDataLakeAdmins = ss("ann")
+	latest := desired.DeepCopy()
+	setRead(latest, &s, false)
+	if got := reconcilepolicy.Drift(&resourceDescriptor{}, &resource{desired}, &resource{latest}); !reflect.DeepEqual(got, []string{"Spec.DataLakeAdmins"}) {
+		t.Fatalf("drift %q", got)
 	}
 }
