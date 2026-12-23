@@ -155,6 +155,7 @@ AWS::DataZone::Project
 AWS::DataZone::ProjectMembership
 AWS::DataZone::ProjectProfile
 AWS::DataZone::SubscriptionTarget
+AWS::DataZone::UserProfile
 AWS::Deadline::Limit
 AWS::Deadline::MeteredProduct
 AWS::Deadline::QueueEnvironment
@@ -397,6 +398,7 @@ AWS::QuickSight::Assignment
 AWS::QuickSight::Flow
 AWS::QuickSight::Group
 AWS::QuickSight::LimitsProfile
+AWS::QuickSight::RefreshSchedule
 AWS::RAM::PermissionAssociation
 AWS::RAM::PrincipalAssociation
 AWS::RAM::ResourceAssociation
