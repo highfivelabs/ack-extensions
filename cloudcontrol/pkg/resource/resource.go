@@ -115,6 +115,19 @@ func (r *resource) setDigest(d string) {
 	r.cc()["writeOnlyDigest"] = d
 }
 
+// fixedDigest is the digest of the type's HiddenFixed values as the
+// resource was made, or as they were when the object took it on.
+func (r *resource) fixedDigest() string {
+	s, _, _ := unstructured.NestedString(r.u.Object, "status", "cloudControl", "createOnlyDigest")
+	return s
+}
+
+func (r *resource) setFixedDigest(d string) {
+	if d != "" {
+		r.cc()["createOnlyDigest"] = d
+	}
+}
+
 // request is status.cloudControl.request.
 type request struct {
 	Token     string `json:"token,omitempty"`

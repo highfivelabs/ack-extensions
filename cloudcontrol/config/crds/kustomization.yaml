@@ -395,6 +395,7 @@ resources:
   - b2bi.cloudcontrol.aws.hfl.dev_partnerships.yaml
   - b2bi.cloudcontrol.aws.hfl.dev_profiles.yaml
   - b2bi.cloudcontrol.aws.hfl.dev_transformers.yaml
+  - backup.cloudcontrol.aws.hfl.dev_backupaccesspoints.yaml
   - backup.cloudcontrol.aws.hfl.dev_frameworks.yaml
   - backup.cloudcontrol.aws.hfl.dev_legalholds.yaml
   - backup.cloudcontrol.aws.hfl.dev_reportplans.yaml

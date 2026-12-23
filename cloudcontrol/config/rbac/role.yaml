@@ -777,6 +777,7 @@ rules:
 - apiGroups:
   - backup.cloudcontrol.aws.hfl.dev
   resources:
+  - backupaccesspoints
   - frameworks
   - legalholds
   - reportplans
@@ -794,6 +795,7 @@ rules:
 - apiGroups:
   - backup.cloudcontrol.aws.hfl.dev
   resources:
+  - backupaccesspoints/status
   - frameworks/status
   - legalholds/status
   - reportplans/status

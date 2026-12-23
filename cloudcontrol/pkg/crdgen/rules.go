@@ -79,6 +79,10 @@ func (g *gen) createOnlyRules(spec *apiextv1.JSONSchemaProps) error {
 			continue
 		default:
 			g.rep.CELSkipped = append(g.rep.CELSkipped, ptr+" ("+why+")")
+			// Never read back either: only the reconciler can see an edit.
+			if why == "free-form value" && len(parts) == 1 && g.sets.WriteOnly.Has(ptr) {
+				g.rep.HiddenFixed = append(g.rep.HiddenFixed, ptr)
+			}
 			continue
 		}
 		g.rep.CELRules += 2
@@ -101,7 +105,20 @@ func edit(n *apiextv1.JSONSchemaProps, fields []string, fn func(parent *apiextv1
 	n.Properties[fields[0]] = child
 }
 
-func statusSchema() apiextv1.JSONSchemaProps {
+// statusSchema is what every kind's status has. hiddenFixed adds the digest
+// kept for a type with such properties (Report.HiddenFixed).
+func statusSchema(hiddenFixed bool) apiextv1.JSONSchemaProps {
+	st := commonStatus()
+	if hiddenFixed {
+		st.Properties["cloudControl"].Properties["createOnlyDigest"] = apiextv1.JSONSchemaProps{
+			Description: "A digest of the create-only values Cloud Control never returns, as the resource was made, so an edit to one is refused.",
+			Type:        "string",
+		}
+	}
+	return st
+}
+
+func commonStatus() apiextv1.JSONSchemaProps {
 	str := apiextv1.JSONSchemaProps{Type: "string"}
 	return apiextv1.JSONSchemaProps{
 		Type: "object",

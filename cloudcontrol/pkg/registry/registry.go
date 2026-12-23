@@ -48,6 +48,10 @@ type Type struct {
 	// deleting it (a cluster that stops when idle). One that was made and is
 	// gone is then reported and never made again (cloudcontrol/types.yaml).
 	EndsItself bool
+	// HiddenFixed are the create-only properties AWS never returns and no
+	// CRD rule can guard (a free-form value): the reconciler refuses an edit
+	// to one, which would otherwise be ignored (crdgen.Report.HiddenFixed).
+	HiddenFixed []string
 	// Live, when set, says the type is sampled on live runs (liveKinds in
 	// cloudcontrol/types.yaml): the sandbox account's role holds its
 	// permissions and the sweeper lists it. Every other type is proven on

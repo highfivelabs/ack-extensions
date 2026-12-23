@@ -1193,6 +1193,10 @@ types:
     unproven: "moto 5.2.5 has no b2bi; on the schema fake only"
   - typeName: AWS::B2BI::Transformer
     unproven: "moto 5.2.5 has no b2bi; on the schema fake only"
+  # Its accessPointPolicy is free-form, create-only and never returned: the
+  # reconciler refuses an edit to it (docs/cloudcontrol.md, section 3).
+  - typeName: AWS::Backup::BackupAccessPoint
+    unproven: "no moto backend yet (moto 5.2.5 has backup); on the schema fake only"
   - typeName: AWS::Backup::Framework
     unproven: "no moto backend yet (moto 5.2.5 has backup); on the schema fake only"
   - typeName: AWS::Backup::LegalHold

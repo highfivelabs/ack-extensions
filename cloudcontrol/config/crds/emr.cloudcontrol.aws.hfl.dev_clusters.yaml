@@ -1548,6 +1548,11 @@ spec:
               cloudControl:
                 description: Cloud Control's view of the resource.
                 properties:
+                  createOnlyDigest:
+                    description: A digest of the create-only values Cloud Control
+                      never returns, as the resource was made, so an edit to one is
+                      refused.
+                    type: string
                   identifier:
                     description: 'Cloud Control''s identifier of the resource: the
                       primary identifier''s values joined with |.'

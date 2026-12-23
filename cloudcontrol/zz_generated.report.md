@@ -406,6 +406,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::B2BI::Partnership` | `Partnership.b2bi.cloudcontrol.aws.hfl.dev` | 7 | 5 | 6 | 0 | 0 | 18 |
 | `AWS::B2BI::Profile` | `Profile.b2bi.cloudcontrol.aws.hfl.dev` | 6 | 5 | 2 | 0 | 0 | 3 |
 | `AWS::B2BI::Transformer` | `Transformer.b2bi.cloudcontrol.aws.hfl.dev` | 11 | 4 | 0 | 0 | 0 | 8 |
+| `AWS::Backup::BackupAccessPoint` | `BackupAccessPoint.backup.cloudcontrol.aws.hfl.dev` | 5 | 8 | 6 | 0 | 0 | 5 |
 | `AWS::Backup::Framework` | `Framework.backup.cloudcontrol.aws.hfl.dev` | 4 | 4 | 2 | 0 | 0 | 1 |
 | `AWS::Backup::LegalHold` | `LegalHold.backup.cloudcontrol.aws.hfl.dev` | 4 | 4 | 6 | 0 | 0 | 0 |
 | `AWS::Backup::ReportPlan` | `ReportPlan.backup.cloudcontrol.aws.hfl.dev` | 5 | 1 | 2 | 0 | 0 | 2 |
@@ -6311,6 +6312,18 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - IAM actions (22): `b2bi:CreateTransformer`, `b2bi:DeleteTransformer`, `b2bi:GetTransformer`, `b2bi:ListTagsForResource`, `b2bi:TagResource`, `b2bi:UntagResource`, `b2bi:UpdateTransformer`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `logs:CreateLogDelivery`, `logs:CreateLogGroup`, `logs:CreateLogStream`, `logs:DeleteLogDelivery`, `logs:DescribeLogGroups`, `logs:DescribeLogStreams`, `logs:DescribeResourcePolicies`, `logs:ListLogDeliveries`, `logs:PutLogEvents`, `logs:PutResourcePolicy`
 - Sensitive IAM actions: none
 - Left out (list handler only): `b2bi:ListTransformers`
+
+## `AWS::Backup::BackupAccessPoint`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/AccessPointPolicy`, `/properties/AccessPointInTime`
+- Of those, write-only strings that could be opted in if they are secrets: `/properties/AccessPointInTime`
+- Create-only paths without a CEL rule: `/properties/AccessPointPolicy (free-form value)`
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (15): `backup:CreateBackupAccessPoint`, `backup:DeleteBackupAccessPoint`, `backup:DescribeBackupAccessPoint`, `backup:ListTags`, `backup:TagResource`, `backup:UntagResource`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `s3:CreateAccessPoint`, `s3:DeleteAccessPoint`, `s3:GetAccessPoint`, `s3:PutAccessPointPolicy`
+- Sensitive IAM actions: none
+- Left out (list handler only): `backup:ListBackupAccessPoints`
 
 ## `AWS::Backup::Framework`
 

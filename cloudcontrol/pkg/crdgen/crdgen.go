@@ -94,6 +94,7 @@ type Report struct {
 	PlainWriteOnly  []string // write-only properties kept as plain fields
 	SecretCandidate []string // plain write-only strings that could be opted in
 	CELSkipped      []string // create-only paths no CEL rule can reach
+	HiddenFixed     []string // of those, whole free-form properties AWS never returns
 	Lossy           []string // nodes made x-kubernetes-preserve-unknown-fields
 	NestedReadOnly  []string // read-only properties inside writable objects, dropped
 	DroppedPatterns int
@@ -154,7 +155,7 @@ func Generate(s *cfn.Schema, o Options) (*apiextv1.CustomResourceDefinition, *Re
 	}
 	g.references(&spec, o.References)
 
-	status := statusSchema()
+	status := statusSchema(len(g.rep.HiddenFixed) > 0)
 	for _, name := range sortedKeys(s.Properties) {
 		ptr := cfn.Pointer(name)
 		if !g.sets.ReadOnly.Has(ptr) {

@@ -1172,6 +1172,7 @@ AWS::B2BI::Capability,Capability.b2bi.cloudcontrol.aws.hfl.dev,entry,,none,no Up
 AWS::B2BI::Partnership,Partnership.b2bi.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::B2BI::Profile,Profile.b2bi.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::B2BI::Transformer,Transformer.b2bi.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::Backup::BackupAccessPoint,BackupAccessPoint.backup.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::Backup::Framework,Framework.backup.cloudcontrol.aws.hfl.dev,entry,aws_backup_framework,tested,backup.aws.upbound.io/Framework,hack/upjet/provider-upjet-aws.json:10079,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:708
 AWS::Backup::Framework,Framework.backup.cloudcontrol.aws.hfl.dev,id,provider,agrees,both assigned by AWS; ours assigned by AWS (FrameworkArn),hack/upjet/provider-upjet-aws.json:10079,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:708
 AWS::Backup::Framework,Framework.backup.cloudcontrol.aws.hfl.dev,example,examples/backup/cluster/v1beta1/framework.yaml,not-expressible,control: no top-level property of that name,hack/upjet/provider-upjet-aws.json:10114,crossplane-contrib/provider-upjet-aws@v2.10.0 examples/backup/cluster/v1beta1/framework.yaml

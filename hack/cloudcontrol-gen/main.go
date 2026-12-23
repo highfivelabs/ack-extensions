@@ -569,6 +569,9 @@ func writeRegistry(out string, cfg config, gens []generated) error {
 		if g.EndsItself {
 			secrets += ", EndsItself: true"
 		}
+		if len(g.Report.HiddenFixed) > 0 {
+			secrets += fmt.Sprintf(", HiddenFixed: %#v", g.Report.HiddenFixed)
+		}
 		if g.ReplacesACK != "" {
 			secrets += fmt.Sprintf(", ReplacesACK: %q", g.ReplacesACK)
 		}

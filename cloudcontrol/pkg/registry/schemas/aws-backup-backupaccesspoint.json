@@ -1,0 +1,197 @@
+{
+  "additionalIdentifiers": [
+    [
+      "/properties/Name"
+    ]
+  ],
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/RecoveryPointArn",
+    "/properties/AccessPointPolicy",
+    "/properties/AccessPointInTime"
+  ],
+  "definitions": {
+    "AccessPointMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "AccessPointInTime": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "S3AccessPointAlias": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "S3AccessPointArn": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "backup:CreateBackupAccessPoint",
+        "backup:DescribeBackupAccessPoint",
+        "backup:ListTags",
+        "backup:TagResource",
+        "s3:CreateAccessPoint",
+        "s3:GetAccessPoint",
+        "s3:PutAccessPointPolicy"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "backup:DeleteBackupAccessPoint",
+        "backup:DescribeBackupAccessPoint",
+        "s3:DeleteAccessPoint",
+        "s3:GetAccessPoint"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "backup:ListBackupAccessPoints"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "backup:DescribeBackupAccessPoint",
+        "backup:ListTags",
+        "s3:GetAccessPoint"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "backup:DescribeBackupAccessPoint",
+        "backup:ListTags",
+        "backup:TagResource",
+        "backup:UntagResource",
+        "s3:GetAccessPoint"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/Arn"
+  ],
+  "properties": {
+    "AccessPointInTime": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "AccessPointMetadata": {
+      "$ref": "#/definitions/AccessPointMetadata"
+    },
+    "AccessPointPolicy": {
+      "type": "object"
+    },
+    "Arn": {
+      "pattern": "^(arn:aws[a-z-]*:backup:[a-z-\\d]+:\\d{12}:accesspoint/)[\\da-z]{1}[\\da-z-]{1,48}[\\da-z]{1}(?<!-s3alias)(?<!-ext-s3alias)$",
+      "type": "string"
+    },
+    "BackupVaultArn": {
+      "type": "string"
+    },
+    "BackupVaultName": {
+      "pattern": "^[a-zA-Z0-9\\-\\_]{2,50}$",
+      "type": "string"
+    },
+    "CreationTime": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "Name": {
+      "maxLength": 50,
+      "minLength": 3,
+      "pattern": "^[\\da-z]{1}[\\da-z-]{1,48}[\\da-z]{1}(?<!-s3alias)(?<!-ext-s3alias)$",
+      "type": "string"
+    },
+    "RecoveryPointArn": {
+      "pattern": "^(arn:aws[a-z-]*:[a-z-\\d]+:[a-z-\\d]+:).+$",
+      "type": "string"
+    },
+    "ResourceArn": {
+      "pattern": "^(arn:aws[a-z-]*:[a-z-\\d]+:).+$",
+      "type": "string"
+    },
+    "ResourceType": {
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "AVAILABLE",
+        "CREATING",
+        "DELETING",
+        "DISASSOCIATED",
+        "DISASSOCIATING",
+        "EXPIRED",
+        "FAILED"
+      ],
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 200,
+      "type": "array"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/AccessPointMetadata",
+    "/properties/AccessPointMetadata/AccessPointInTime",
+    "/properties/AccessPointMetadata/S3AccessPointAlias",
+    "/properties/AccessPointMetadata/S3AccessPointArn",
+    "/properties/Arn",
+    "/properties/BackupVaultArn",
+    "/properties/BackupVaultName",
+    "/properties/CreationTime",
+    "/properties/ResourceArn",
+    "/properties/ResourceType",
+    "/properties/Status"
+  ],
+  "replacementStrategy": "delete_then_create",
+  "required": [
+    "RecoveryPointArn"
+  ],
+  "tagging": {
+    "cloudFormationSystemTags": true,
+    "permissions": [
+      "backup:TagResource",
+      "backup:UntagResource",
+      "backup:ListTags"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::Backup::BackupAccessPoint",
+  "writeOnlyProperties": [
+    "/properties/AccessPointPolicy",
+    "/properties/AccessPointInTime"
+  ]
+}

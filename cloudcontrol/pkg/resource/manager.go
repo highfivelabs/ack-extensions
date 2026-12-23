@@ -371,6 +371,9 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 			latest.setSpec(spec)
 		}
 	}
+	if err := m.checkHiddenFixed(r, latest); err != nil {
+		return m.onError(latest, err)
+	}
 	return m.onSuccess(latest)
 }
 
@@ -393,6 +396,7 @@ func (m *manager) Create(ctx context.Context, res acktypes.AWSResource) (acktype
 	ev := o.ProgressEvent
 	out.setRequest(toRequest(ev))
 	out.setDigest(digest)
+	out.setFixedDigest(m.hiddenFixedDigest(r))
 	out.setIdentifier(aws.ToString(ev.Identifier))
 	out.setMetadata(m.account, m.region, "")
 	switch ev.OperationStatus {
