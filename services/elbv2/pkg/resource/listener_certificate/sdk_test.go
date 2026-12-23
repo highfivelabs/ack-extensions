@@ -293,9 +293,10 @@ func TestDeleteInASlotRemovesWhatWasAttached(t *testing.T) {
 	for name, r := range map[string]*resource{"unresolved": unresolved(), "resolved to another certificate": changed} {
 		t.Run(name, func(t *testing.T) {
 			s := &standIn{pages: twoPages()}
-			f := oneManager{newResourceManagerFactory(), standInManager(t, s)}
+			inner := standInManager(t, s)
+			f := oneManager{newResourceManagerFactory(), inner}
 			wrapped := slot.Wrap([]acktypes.AWSResourceManagerFactory{f}, "blue", slotManager{}, slot.GeneratedTags)
-			rm, err := wrapped[0].ManagerFor(ackcfg.Config{}, aws.Config{}, logr.Discard(), nil, nil, "", region, "")
+			rm, err := wrapped[0].ManagerFor(ackcfg.Config{}, inner.clientcfg, logr.Discard(), nil, nil, "", region, "")
 			if err != nil {
 				t.Fatal(err)
 			}
