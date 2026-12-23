@@ -309,10 +309,11 @@ type CampaignDateRangeKpiResponse struct {
 }
 
 type CampaignEmailMessage struct {
-	Body        *string `json:"body,omitempty"`
-	FromAddress *string `json:"fromAddress,omitempty"`
-	HTMLBody    *string `json:"htmlBody,omitempty"`
-	Title       *string `json:"title,omitempty"`
+	Body        *string          `json:"body,omitempty"`
+	FromAddress *string          `json:"fromAddress,omitempty"`
+	Headers     []*MessageHeader `json:"headers,omitempty"`
+	HTMLBody    *string          `json:"htmlBody,omitempty"`
+	Title       *string          `json:"title,omitempty"`
 }
 
 type CampaignHook struct {
@@ -468,9 +469,7 @@ type EmailChannelResponse struct {
 	Enabled                     *bool   `json:"enabled,omitempty"`
 	FromAddress                 *string `json:"fromAddress,omitempty"`
 	HasCredential               *bool   `json:"hasCredential,omitempty"`
-	ID                          *string `json:"id,omitempty"`
 	Identity                    *string `json:"identity,omitempty"`
-	IsArchived                  *bool   `json:"isArchived,omitempty"`
 	LastModifiedBy              *string `json:"lastModifiedBy,omitempty"`
 	LastModifiedDate            *string `json:"lastModifiedDate,omitempty"`
 	MessagesPerSecond           *int64  `json:"messagesPerSecond,omitempty"`
@@ -494,8 +493,8 @@ type EmailMessageActivity struct {
 
 type EmailTemplateRequest struct {
 	DefaultSubstitutions *string            `json:"defaultSubstitutions,omitempty"`
+	Headers              []*MessageHeader   `json:"headers,omitempty"`
 	HTMLPart             *string            `json:"htmlPart,omitempty"`
-	RecommenderID        *string            `json:"recommenderID,omitempty"`
 	Subject              *string            `json:"subject,omitempty"`
 	Tags                 map[string]*string `json:"tags,omitempty"`
 	TemplateDescription  *string            `json:"templateDescription,omitempty"`
@@ -506,6 +505,7 @@ type EmailTemplateResponse struct {
 	ARN                  *string            `json:"arn,omitempty"`
 	CreationDate         *string            `json:"creationDate,omitempty"`
 	DefaultSubstitutions *string            `json:"defaultSubstitutions,omitempty"`
+	Headers              []*MessageHeader   `json:"headers,omitempty"`
 	HTMLPart             *string            `json:"htmlPart,omitempty"`
 	LastModifiedDate     *string            `json:"lastModifiedDate,omitempty"`
 	RecommenderID        *string            `json:"recommenderID,omitempty"`
@@ -1070,8 +1070,6 @@ type SMSChannelResponse struct {
 	CreationDate                   *string `json:"creationDate,omitempty"`
 	Enabled                        *bool   `json:"enabled,omitempty"`
 	HasCredential                  *bool   `json:"hasCredential,omitempty"`
-	ID                             *string `json:"id,omitempty"`
-	IsArchived                     *bool   `json:"isArchived,omitempty"`
 	LastModifiedBy                 *string `json:"lastModifiedBy,omitempty"`
 	LastModifiedDate               *string `json:"lastModifiedDate,omitempty"`
 	Platform                       *string `json:"platform,omitempty"`
@@ -1101,7 +1099,6 @@ type SMSMessageActivity struct {
 type SMSTemplateRequest struct {
 	Body                 *string            `json:"body,omitempty"`
 	DefaultSubstitutions *string            `json:"defaultSubstitutions,omitempty"`
-	RecommenderID        *string            `json:"recommenderID,omitempty"`
 	Tags                 map[string]*string `json:"tags,omitempty"`
 	TemplateDescription  *string            `json:"templateDescription,omitempty"`
 }
@@ -1187,6 +1184,10 @@ type Session struct {
 	ID             *string `json:"id,omitempty"`
 	StartTimestamp *string `json:"startTimestamp,omitempty"`
 	StopTimestamp  *string `json:"stopTimestamp,omitempty"`
+}
+
+type SimpleEmail struct {
+	Headers []*MessageHeader `json:"headers,omitempty"`
 }
 
 type SimpleEmailPart struct {
@@ -1287,8 +1288,6 @@ type VoiceChannelResponse struct {
 	CreationDate     *string `json:"creationDate,omitempty"`
 	Enabled          *bool   `json:"enabled,omitempty"`
 	HasCredential    *bool   `json:"hasCredential,omitempty"`
-	ID               *string `json:"id,omitempty"`
-	IsArchived       *bool   `json:"isArchived,omitempty"`
 	LastModifiedBy   *string `json:"lastModifiedBy,omitempty"`
 	LastModifiedDate *string `json:"lastModifiedDate,omitempty"`
 	Platform         *string `json:"platform,omitempty"`

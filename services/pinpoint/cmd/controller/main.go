@@ -52,9 +52,14 @@ import (
 	_ "github.com/highfivelabs/ack-extensions/services/pinpoint/pkg/resource/apns_voip_sandbox_channel"
 	_ "github.com/highfivelabs/ack-extensions/services/pinpoint/pkg/resource/app"
 	_ "github.com/highfivelabs/ack-extensions/services/pinpoint/pkg/resource/baidu_channel"
+	_ "github.com/highfivelabs/ack-extensions/services/pinpoint/pkg/resource/email_channel"
+	_ "github.com/highfivelabs/ack-extensions/services/pinpoint/pkg/resource/email_template"
 	_ "github.com/highfivelabs/ack-extensions/services/pinpoint/pkg/resource/event_stream"
 	_ "github.com/highfivelabs/ack-extensions/services/pinpoint/pkg/resource/gcm_channel"
 	_ "github.com/highfivelabs/ack-extensions/services/pinpoint/pkg/resource/push_template"
+	_ "github.com/highfivelabs/ack-extensions/services/pinpoint/pkg/resource/sms_channel"
+	_ "github.com/highfivelabs/ack-extensions/services/pinpoint/pkg/resource/sms_template"
+	_ "github.com/highfivelabs/ack-extensions/services/pinpoint/pkg/resource/voice_channel"
 
 	"github.com/highfivelabs/ack-extensions/services/pinpoint/pkg/version"
 )

@@ -162,6 +162,8 @@ var Curated = map[string][]string{
 	"DBRoleAssociation.rds": {"iam:PassRole"},
 	// The role Pinpoint writes the events with.
 	"EventStream.pinpoint": {"iam:PassRole"},
+	// The roles it sends email with.
+	"EmailChannel.pinpoint": {"iam:PassRole"},
 	// A schedule's target role is handed to EventBridge Scheduler.
 	"Schedule.scheduler": {"iam:PassRole"},
 	// A connection's credentials are kept in a Secrets Manager secret that

@@ -151,6 +151,8 @@ var TaggedKinds = map[string]bool{
 	"Policy.organizations.aws.hfl.dev":           true,
 	"OptionGroup.rds.aws.hfl.dev":                true,
 	"App.pinpoint.aws.hfl.dev":                   true,
+	"EmailTemplate.pinpoint.aws.hfl.dev":         true,
+	"SMSTemplate.pinpoint.aws.hfl.dev":           true,
 	"PushTemplate.pinpoint.aws.hfl.dev":          true,
 	"ScheduleGroup.scheduler.aws.hfl.dev":        true,
 	"OpenIDConnectProvider.iam.aws.hfl.dev":      true,

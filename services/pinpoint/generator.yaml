@@ -1,10 +1,11 @@
 # Generator configuration for ack-extensions's Pinpoint kinds
-# (pinpoint.aws.hfl.dev): an app, its push channels, its event stream and
-# push templates. There is no ACK controller for the service.
+# (pinpoint.aws.hfl.dev): an app, its channels, its event stream and message
+# templates. There is no ACK controller for the service.
 #
 # Amazon Pinpoint's campaigns, segments and journeys ended on 2026-10-30.
-# Its apps, push channels and push templates are still served, now as AWS
-# End User Messaging Push, through the same API.
+# Its apps, channels and templates are still served through the same API: push
+# to every account (as AWS End User Messaging Push), SMS, voice and email
+# only to those that used them before 2025-05-20.
 #
 # - A channel is one per platform and app, made and changed by the same
 #   call, Update<Platform>Channel, which replaces what is there. The read
@@ -18,8 +19,6 @@
 # - An app's and a template's tags are read with ListTagsForResource. The
 #   read of the thing itself has a field for them, but one left empty there
 #   would clear the tags the object declares.
-# - The SMS, voice and email channels and templates work only for accounts
-#   that used them before 2025-05-20. They stay open gaps.
 operations:
   CreateApp:
     operation_type:
@@ -144,6 +143,54 @@ operations:
     operation_type:
       - Delete
     resource_name: GCMChannel
+  UpdateEmailChannel:
+    operation_type:
+      - Create
+      - Update
+    resource_name: EmailChannel
+    input_wrapper_field_path: EmailChannelRequest
+    output_wrapper_field_path: EmailChannelResponse
+  GetEmailChannel:
+    operation_type:
+      - ReadOne
+    resource_name: EmailChannel
+    output_wrapper_field_path: EmailChannelResponse
+  DeleteEmailChannel:
+    operation_type:
+      - Delete
+    resource_name: EmailChannel
+  UpdateSmsChannel:
+    operation_type:
+      - Create
+      - Update
+    resource_name: SMSChannel
+    input_wrapper_field_path: SMSChannelRequest
+    output_wrapper_field_path: SMSChannelResponse
+  GetSmsChannel:
+    operation_type:
+      - ReadOne
+    resource_name: SMSChannel
+    output_wrapper_field_path: SMSChannelResponse
+  DeleteSmsChannel:
+    operation_type:
+      - Delete
+    resource_name: SMSChannel
+  UpdateVoiceChannel:
+    operation_type:
+      - Create
+      - Update
+    resource_name: VoiceChannel
+    input_wrapper_field_path: VoiceChannelRequest
+    output_wrapper_field_path: VoiceChannelResponse
+  GetVoiceChannel:
+    operation_type:
+      - ReadOne
+    resource_name: VoiceChannel
+    output_wrapper_field_path: VoiceChannelResponse
+  DeleteVoiceChannel:
+    operation_type:
+      - Delete
+    resource_name: VoiceChannel
   PutEventStream:
     operation_type:
       - Create
@@ -156,6 +203,26 @@ operations:
       - ReadOne
     resource_name: EventStream
     output_wrapper_field_path: EventStream
+  CreateEmailTemplate:
+    operation_type:
+      - Create
+    resource_name: EmailTemplate
+    input_wrapper_field_path: EmailTemplateRequest
+    output_wrapper_field_path: CreateTemplateMessageBody
+  GetEmailTemplate:
+    operation_type:
+      - ReadOne
+    resource_name: EmailTemplate
+    output_wrapper_field_path: EmailTemplateResponse
+  UpdateEmailTemplate:
+    operation_type:
+      - Update
+    resource_name: EmailTemplate
+    input_wrapper_field_path: EmailTemplateRequest
+  DeleteEmailTemplate:
+    operation_type:
+      - Delete
+    resource_name: EmailTemplate
   CreatePushTemplate:
     operation_type:
       - Create
@@ -172,6 +239,30 @@ operations:
       - Update
     resource_name: PushTemplate
     input_wrapper_field_path: PushNotificationTemplateRequest
+  DeletePushTemplate:
+    operation_type:
+      - Delete
+    resource_name: PushTemplate
+  CreateSmsTemplate:
+    operation_type:
+      - Create
+    resource_name: SMSTemplate
+    input_wrapper_field_path: SMSTemplateRequest
+    output_wrapper_field_path: CreateTemplateMessageBody
+  GetSmsTemplate:
+    operation_type:
+      - ReadOne
+    resource_name: SMSTemplate
+    output_wrapper_field_path: SMSTemplateResponse
+  UpdateSmsTemplate:
+    operation_type:
+      - Update
+    resource_name: SMSTemplate
+    input_wrapper_field_path: SMSTemplateRequest
+  DeleteSmsTemplate:
+    operation_type:
+      - Delete
+    resource_name: SMSTemplate
 ignore:
   field_paths:
     - GCMChannelResponse.Credential
@@ -190,20 +281,26 @@ ignore:
     - BaiduChannelResponse.IsArchived
     - GCMChannelResponse.Id
     - GCMChannelResponse.IsArchived
+    - EmailChannelResponse.Id
+    - EmailChannelResponse.IsArchived
+    - SMSChannelResponse.Id
+    - SMSChannelResponse.IsArchived
+    - VoiceChannelResponse.Id
+    - VoiceChannelResponse.IsArchived
     # Only for Pinpoint's recommendation models, which ended with it.
+    - EmailTemplateRequest.RecommenderId
     - PushNotificationTemplateRequest.RecommenderId
+    - SMSTemplateRequest.RecommenderId
     - CreateTemplateMessageBody.Message
     - CreateTemplateMessageBody.RequestID
   resource_names:
     - Campaign
-    - EmailTemplate
     - ExportJob
     - ImportJob
     - InAppTemplate
     - Journey
     - RecommenderConfiguration
     - Segment
-    - SmsTemplate
     - VoiceTemplate
 resources:
   App:
@@ -476,6 +573,100 @@ resources:
         late_initialize: {}
       DefaultAuthenticationMethod:
         late_initialize: {}
+  EmailChannel:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    tags:
+      ignore: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+      sdk_update_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+    fields:
+      ApplicationId:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: UpdateEmailChannel
+          path: ApplicationId
+        references:
+          resource: App
+          path: Status.ID
+      Enabled:
+        late_initialize: {}
+      RoleArn:
+        references:
+          service_name: iam
+          resource: Role
+          path: Status.ACKResourceMetadata.ARN
+      OrchestrationSendingRoleArn:
+        references:
+          service_name: iam
+          resource: Role
+          path: Status.ACKResourceMetadata.ARN
+  SMSChannel:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    tags:
+      ignore: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+      sdk_update_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+    fields:
+      ApplicationId:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: UpdateSmsChannel
+          path: ApplicationId
+        references:
+          resource: App
+          path: Status.ID
+      Enabled:
+        late_initialize: {}
+  VoiceChannel:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    tags:
+      ignore: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+      sdk_update_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+    fields:
+      ApplicationId:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: UpdateVoiceChannel
+          path: ApplicationId
+        references:
+          resource: App
+          path: Status.ID
+      Enabled:
+        late_initialize: {}
   EventStream:
     exceptions:
       errors:
@@ -507,6 +698,31 @@ resources:
           service_name: iam
           resource: Role
           path: Status.ACKResourceMetadata.ARN
+  EmailTemplate:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.TemplateName = desired.ko.Spec.TemplateName
+      sdk_update_post_build_request:
+        code: input.TemplateName = desired.ko.Spec.TemplateName
+      sdk_read_one_post_set_output:
+        template_path: hooks/sdk_read_one_post_set_output.go.tpl
+      sdk_update_pre_build_request:
+        template_path: hooks/sdk_update_pre_build_request.go.tpl
+    fields:
+      TemplateName:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: CreateEmailTemplate
+          path: TemplateName
   PushTemplate:
     exceptions:
       errors:
@@ -523,7 +739,7 @@ resources:
       sdk_read_one_post_set_output:
         template_path: hooks/sdk_read_one_post_set_output.go.tpl
       sdk_update_pre_build_request:
-        template_path: hooks/push_template/sdk_update_pre_build_request.go.tpl
+        template_path: hooks/sdk_update_pre_build_request.go.tpl
     fields:
       TemplateName:
         is_primary_key: true
@@ -540,3 +756,28 @@ resources:
         go_tag: json:"gcm,omitempty"
       Default:
         go_tag: json:"default,omitempty"
+  SMSTemplate:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.TemplateName = desired.ko.Spec.TemplateName
+      sdk_update_post_build_request:
+        code: input.TemplateName = desired.ko.Spec.TemplateName
+      sdk_read_one_post_set_output:
+        template_path: hooks/sdk_read_one_post_set_output.go.tpl
+      sdk_update_pre_build_request:
+        template_path: hooks/sdk_update_pre_build_request.go.tpl
+    fields:
+      TemplateName:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: CreateSmsTemplate
+          path: TemplateName

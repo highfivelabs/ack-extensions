@@ -47,9 +47,14 @@ rules:
   - apnsvoipsandboxchannels
   - apps
   - baiduchannels
+  - emailchannels
+  - emailtemplates
   - eventstreams
   - gcmchannels
   - pushtemplates
+  - smschannels
+  - smstemplates
+  - voicechannels
   verbs:
   - create
   - delete
@@ -68,9 +73,14 @@ rules:
   - apnsvoipsandboxchannels/status
   - apps/status
   - baiduchannels/status
+  - emailchannels/status
+  - emailtemplates/status
   - eventstreams/status
   - gcmchannels/status
   - pushtemplates/status
+  - smschannels/status
+  - smstemplates/status
+  - voicechannels/status
   verbs:
   - get
   - patch

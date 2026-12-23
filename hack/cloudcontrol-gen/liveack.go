@@ -48,8 +48,13 @@ var neverLive = map[string]bool{
 	"APNSVoipSandboxChannel.pinpoint": true,
 	"App.pinpoint":                    true,
 	"BaiduChannel.pinpoint":           true,
+	"EmailChannel.pinpoint":           true,
+	"EmailTemplate.pinpoint":          true,
 	"EventStream.pinpoint":            true,
 	"GCMChannel.pinpoint":             true,
+	"SMSChannel.pinpoint":             true,
+	"SMSTemplate.pinpoint":            true,
+	"VoiceChannel.pinpoint":           true,
 	"PushTemplate.pinpoint":           true,
 }
 
