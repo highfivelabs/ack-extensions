@@ -25,7 +25,9 @@ import (
 //     positional patches on such arrays);
 //   - other arrays are compared in order and must have the same length;
 //   - a scalar the handler returned as a string ("5", "true") equals the
-//     number or boolean.
+//     number or boolean;
+//   - a value AWS rewrote as the schema says it does (a name lower-cased,
+//     an ARN cut to its ID) equals the one it was given (transform.go).
 func (s *Schema) Satisfies(p *Prop, desired, observed any) bool {
 	return s.satisfies(p, desired, observed, 0)
 }
@@ -55,6 +57,10 @@ func asDocuments(a, b any) (any, any) {
 func (s *Schema) satisfies(p *Prop, desired, observed any, depth int) bool {
 	if depth > 64 {
 		return reflect.DeepEqual(desired, observed)
+	}
+	var rewritten transform
+	if p != nil {
+		rewritten = p.transform
 	}
 	p, _ = s.Resolve(p)
 	// A node typed object or string (a policy document) may be written in
@@ -119,7 +125,7 @@ func (s *Schema) satisfies(p *Prop, desired, observed any, depth int) bool {
 		}
 		return true
 	default:
-		return reflect.DeepEqual(scalar(p, desired), scalar(p, observed))
+		return reflect.DeepEqual(scalar(p, desired), scalar(p, observed)) || rewritten.satisfies(desired, observed)
 	}
 }
 

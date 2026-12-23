@@ -32,6 +32,10 @@ type Schema struct {
 	Handlers              map[string]*Handler `json:"handlers"`
 	Tagging               *Tagging            `json:"tagging"`
 	SourceURL             string              `json:"sourceUrl"`
+	// PropertyTransform says how AWS rewrites a value (transform.go).
+	PropertyTransform map[string]string `json:"propertyTransform"`
+
+	unread []string
 }
 
 // Handler is one of create, read, update, delete, list.
@@ -73,6 +77,8 @@ type Prop struct {
 	Pattern              string           `json:"pattern"`
 	Format               string           `json:"format"`
 	RelationshipRef      *RelationshipRef `json:"relationshipRef"`
+
+	transform transform
 }
 
 // RelationshipRef is the registry's hint that a property holds another
@@ -117,6 +123,7 @@ func Parse(b []byte) (*Schema, error) {
 	if s.TypeName == "" {
 		return nil, fmt.Errorf("schema has no typeName")
 	}
+	s.readTransforms()
 	return &s, nil
 }
 
