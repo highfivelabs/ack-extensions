@@ -252,9 +252,6 @@ func (rm *resourceManager) incompleteLateInitialization(
 	res acktypes.AWSResource,
 ) bool {
 	ko := rm.concreteResource(res).ko.DeepCopy()
-	if ko.Spec.DefaultAuthenticationMethod == nil {
-		return true
-	}
 	if ko.Spec.Enabled == nil {
 		return true
 	}

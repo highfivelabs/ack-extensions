@@ -32,14 +32,15 @@ import (
 	ppv1 "github.com/highfivelabs/ack-extensions/services/pinpoint/apis/v1alpha1"
 )
 
-// pinpointFake answers the calls moto has not (channels and push
+// pinpointFake answers the calls moto has not (channels and message
 // templates) and hands the others to moto. As on AWS, a channel's write
 // replaces it, credentials are not returned, except GCM's and Baidu's API
-// key as Credential, and what was left out comes back with its default.
+// key as Credential, and what was left out comes back with its default, or,
+// as for Apple's authentication method here, not at all.
 type pinpointFake struct {
 	mu     sync.Mutex
 	bodies map[string]map[string]any // by path: the last write
-	tags   map[string]any            // a template's
+	tags   map[string]map[string]any // by a template's "name/TYPE"
 	writes map[string]int
 	moto   http.Handler
 }
@@ -62,17 +63,18 @@ func (f *pinpointFake) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(v)
 	}
 	if templateTags {
+		tags := f.tags[path[strings.Index(path, ":templates/")+len(":templates/"):]]
 		if r.Method == http.MethodGet {
-			reply(http.StatusOK, map[string]any{"tags": f.tags})
+			reply(http.StatusOK, map[string]any{"tags": tags})
 			return
 		}
 		if r.Method == http.MethodDelete {
 			for _, k := range r.URL.Query()["tagKeys"] {
-				delete(f.tags, k)
+				delete(tags, k)
 			}
 		} else {
 			for k, v := range body["tags"].(map[string]any) {
-				f.tags[k] = v
+				tags[k] = v
 			}
 		}
 		w.WriteHeader(http.StatusNoContent)
@@ -84,7 +86,8 @@ func (f *pinpointFake) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		f.writes[path]++
 		f.bodies[path], stored = body, body
 		if tags, ok := body["tags"].(map[string]any); ok && r.Method == http.MethodPost {
-			f.tags = tags
+			part := strings.Split(path, "/")
+			f.tags[part[3]+"/"+strings.ToUpper(part[4])] = tags
 		}
 	case http.MethodDelete:
 		delete(f.bodies, path)
@@ -95,13 +98,13 @@ func (f *pinpointFake) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if template {
-		name := strings.Split(path, "/")[3]
-		arn := "arn:aws:mobiletargeting:us-east-1:123456789012:templates/" + name + "/PUSH"
+		name, typ := strings.Split(path, "/")[3], strings.ToUpper(strings.Split(path, "/")[4])
+		arn := "arn:aws:mobiletargeting:us-east-1:123456789012:templates/" + name + "/" + typ
 		if r.Method != http.MethodGet {
 			reply(http.StatusCreated, map[string]any{"Arn": arn, "Message": "Accepted"})
 			return
 		}
-		out := map[string]any{"Arn": arn, "TemplateName": name, "TemplateType": "PUSH", "CreationDate": "d", "LastModifiedDate": "d", "Version": "1"}
+		out := map[string]any{"Arn": arn, "TemplateName": name, "TemplateType": typ, "CreationDate": "d", "LastModifiedDate": "d", "Version": "1"}
 		for k, v := range stored {
 			out[k] = v
 		}
@@ -110,7 +113,7 @@ func (f *pinpointFake) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	out := map[string]any{"ApplicationId": strings.Split(path, "/")[3], "Platform": "P", "Enabled": false, "HasCredential": true, "Version": 1}
-	for _, k := range []string{"Enabled", "DefaultAuthenticationMethod"} {
+	for _, k := range []string{"Enabled", "DefaultAuthenticationMethod", "SenderId", "ShortCode", "FromAddress", "Identity", "ConfigurationSet", "RoleArn"} {
 		if v, ok := stored[k]; ok {
 			out[k] = v
 		}
@@ -118,7 +121,7 @@ func (f *pinpointFake) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if key, ok := stored["ApiKey"]; ok {
 		out["Credential"] = key
 	}
-	if _, ok := out["DefaultAuthenticationMethod"]; !ok && !strings.HasSuffix(path, "/adm") && !strings.HasSuffix(path, "/baidu") {
+	if _, ok := out["DefaultAuthenticationMethod"]; !ok && strings.HasSuffix(path, "/gcm") {
 		out["DefaultAuthenticationMethod"] = "KEY"
 	}
 	reply(http.StatusOK, out)
@@ -150,7 +153,7 @@ func TestPinpoint(t *testing.T) {
 		r.Header.Set("Content-Length", fmt.Sprint(len(b)))
 		return nil
 	}
-	fake := &pinpointFake{bodies: map[string]map[string]any{}, tags: map[string]any{}, writes: map[string]int{}, moto: moto}
+	fake := &pinpointFake{bodies: map[string]map[string]any{}, tags: map[string]map[string]any{}, writes: map[string]int{}, moto: moto}
 	server := httptest.NewServer(fake)
 	t.Cleanup(server.Close)
 	t.Setenv("MOTO_URL", server.URL)
@@ -254,6 +257,7 @@ func TestPinpoint(t *testing.T) {
 	ref := &ackv1alpha1.AWSResourceReferenceWrapper{From: &ackv1alpha1.AWSResourceReference{Name: aws.String("shop")}}
 	on := aws.Bool(true)
 	gcm := &ppv1.GCMChannel{ObjectMeta: meta("gcm"), Spec: ppv1.GCMChannelSpec{ApplicationRef: ref, Enabled: on, APIKey: from("ApiKey"), ServiceJSON: from("ServiceJson")}}
+	sms := &ppv1.SMSChannel{ObjectMeta: meta("sms"), Spec: ppv1.SMSChannelSpec{ApplicationRef: ref, Enabled: on, SenderID: aws.String("SHOP")}}
 	channels := []struct {
 		platform string
 		object   client.Object
@@ -266,6 +270,12 @@ func TestPinpoint(t *testing.T) {
 		{"apns_sandbox", &ppv1.APNSSandboxChannel{ObjectMeta: meta("apns-sandbox"), Spec: ppv1.APNSSandboxChannelSpec{ApplicationRef: ref, TokenKey: from("TokenKey"), TeamID: aws.String("T"), BundleID: aws.String("B"), TokenKeyID: aws.String("K")}}, []string{"TokenKey"}},
 		{"apns_voip", &ppv1.APNSVoipChannel{ObjectMeta: meta("apns-voip"), Spec: ppv1.APNSVoipChannelSpec{ApplicationRef: ref, TokenKey: from("TokenKey")}}, []string{"TokenKey"}},
 		{"apns_voip_sandbox", &ppv1.APNSVoipSandboxChannel{ObjectMeta: meta("apns-voip-sandbox"), Spec: ppv1.APNSVoipSandboxChannelSpec{ApplicationRef: ref, TokenKey: from("TokenKey")}}, []string{"TokenKey"}},
+		{"sms", sms, nil},
+		{"voice", &ppv1.VoiceChannel{ObjectMeta: meta("voice"), Spec: ppv1.VoiceChannelSpec{ApplicationRef: ref, Enabled: on}}, nil},
+		{"email", &ppv1.EmailChannel{ObjectMeta: meta("email"), Spec: ppv1.EmailChannelSpec{
+			ApplicationRef: ref, FromAddress: aws.String("shop@example.com"), Identity: aws.String("arn:aws:ses:us-east-1:" + env.Account + ":identity/example.com"),
+			RoleARN: aws.String("arn:aws:iam::" + env.Account + ":role/events"),
+		}}, nil},
 	}
 	path := func(platform string) string { return "/v1/apps/" + id + "/channels/" + platform }
 	for _, c := range channels {
@@ -292,10 +302,20 @@ func TestPinpoint(t *testing.T) {
 	create(tpl)
 	waitSynced(tpl)
 	const tplPath = "/v1/templates/hello/push"
+	// The other two templates may share its name.
+	mail := &ppv1.EmailTemplate{ObjectMeta: meta("hello"), Spec: ppv1.EmailTemplateSpec{
+		TemplateName: aws.String("hello"), Subject: aws.String("Hi"), TextPart: aws.String("Hello"), HTMLPart: aws.String("<p>Hello</p>"),
+		Headers: []*ppv1.MessageHeader{{Name: aws.String("X-Shop"), Value: aws.String("1")}}, Tags: map[string]*string{"team": aws.String("mail")},
+	}}
+	text := &ppv1.SMSTemplate{ObjectMeta: meta("hello"), Spec: ppv1.SMSTemplateSpec{TemplateName: aws.String("hello"), Body: aws.String("Hello")}}
+	create(mail)
+	create(text)
+	waitSynced(mail)
+	waitSynced(text)
 
 	// Nothing is sent again while nothing changes (a resync is 5 seconds).
 	time.Sleep(12 * time.Second)
-	for _, p := range []string{path("gcm"), path("adm"), path("apns"), path("apns_sandbox"), tplPath} {
+	for _, p := range []string{path("gcm"), path("adm"), path("apns"), path("apns_sandbox"), path("sms"), path("voice"), path("email"), tplPath, "/v1/templates/hello/email", "/v1/templates/hello/sms"} {
 		if _, n := fake.last(p); n != 1 {
 			t.Errorf("%s: written %d times, want once", p, n)
 		}
@@ -305,8 +325,11 @@ func TestPinpoint(t *testing.T) {
 	harness.Eventually(t, 60*time.Second, "the template's tags", func() error {
 		fake.mu.Lock()
 		defer fake.mu.Unlock()
-		if fake.tags["team"] != "mobile" || fake.tags["old"] != nil {
-			return fmt.Errorf("tags %v", fake.tags)
+		if tags := fake.tags["hello/PUSH"]; tags["team"] != "mobile" || tags["old"] != nil {
+			return fmt.Errorf("tags %v", tags)
+		}
+		if fake.tags["hello/EMAIL"]["team"] != "mail" {
+			return fmt.Errorf("the email template's tags changed: %v", fake.tags)
 		}
 		return nil
 	})
@@ -318,6 +341,19 @@ func TestPinpoint(t *testing.T) {
 		body, _ := fake.last(tplPath)
 		if d, _ := body["Default"].(map[string]any); d["Title"] != "Hello" {
 			return fmt.Errorf("the template is %v", body)
+		}
+		return nil
+	})
+
+	update(text, func() { text.Spec.Body = aws.String("Bye") })
+	update(mail, func() { mail.Spec.Subject = aws.String("Bye") })
+	update(sms, func() { sms.Spec.SenderID = aws.String("STORE") })
+	harness.Eventually(t, 60*time.Second, "the edits of a text, an email and the SMS channel", func() error {
+		body, _ := fake.last("/v1/templates/hello/sms")
+		email, _ := fake.last("/v1/templates/hello/email")
+		channel, _ := fake.last(path("sms"))
+		if body["Body"] != "Bye" || email["Subject"] != "Bye" || email["TextPart"] != "Hello" || channel["SenderId"] != "STORE" || channel["Enabled"] != true {
+			return fmt.Errorf("they are %v, %v, %v", body, email, channel)
 		}
 		return nil
 	})
@@ -381,6 +417,8 @@ func TestPinpoint(t *testing.T) {
 
 	remove(stream)
 	remove(tpl)
+	remove(mail)
+	remove(text)
 	for _, c := range channels {
 		remove(c.object)
 		if body, _ := fake.last(path(c.platform)); body != nil {

@@ -160,7 +160,7 @@ var TaggedKinds = map[string]bool{
 }
 
 // GeneratedTags is the TagsFunc of the ACK-generated managers: spec.tags,
-// a list of {key, value}, for the kinds in TaggedKinds.
+// a list of {key, value} or a map, for the kinds in TaggedKinds.
 func GeneratedTags(gk schema.GroupKind, observed acktypes.AWSResource) (map[string]string, bool) {
 	if !TaggedKinds[gk.Kind+"."+gk.Group] {
 		return nil, false
@@ -173,14 +173,25 @@ func GeneratedTags(gk schema.GroupKind, observed acktypes.AWSResource) (map[stri
 	return KeyValueTags(spec["tags"]), true
 }
 
-// KeyValueTags reads a list of {key, value} objects into a map.
+// KeyValueTags reads tags as an object has them, a list of {key, value}
+// objects ({tagKey, tagValue} in KMS) or a map, into a map.
 func KeyValueTags(v any) map[string]string {
 	out := map[string]string{}
+	if m, ok := v.(map[string]any); ok {
+		for k, val := range m {
+			out[k], _ = val.(string)
+		}
+		return out
+	}
 	l, _ := v.([]any)
 	for _, x := range l {
 		m, _ := x.(map[string]any)
 		k, _ := m["key"].(string)
 		val, _ := m["value"].(string)
+		if k == "" {
+			k, _ = m["tagKey"].(string)
+			val, _ = m["tagValue"].(string)
+		}
 		if k != "" {
 			out[k] = val
 		}

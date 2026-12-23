@@ -57,9 +57,14 @@ resources:
   - bases/pinpoint.aws.hfl.dev_apnsvoipsandboxchannels.yaml
   - bases/pinpoint.aws.hfl.dev_apps.yaml
   - bases/pinpoint.aws.hfl.dev_baiduchannels.yaml
+  - bases/pinpoint.aws.hfl.dev_emailchannels.yaml
+  - bases/pinpoint.aws.hfl.dev_emailtemplates.yaml
   - bases/pinpoint.aws.hfl.dev_eventstreams.yaml
   - bases/pinpoint.aws.hfl.dev_gcmchannels.yaml
   - bases/pinpoint.aws.hfl.dev_pushtemplates.yaml
+  - bases/pinpoint.aws.hfl.dev_smschannels.yaml
+  - bases/pinpoint.aws.hfl.dev_smstemplates.yaml
+  - bases/pinpoint.aws.hfl.dev_voicechannels.yaml
   - bases/rds.aws.hfl.dev_dbproxytargets.yaml
   - bases/rds.aws.hfl.dev_dbroleassociations.yaml
   - bases/rds.aws.hfl.dev_optiongroups.yaml
