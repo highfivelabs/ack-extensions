@@ -48,6 +48,7 @@ var prefixes = map[string]string{
 	"efs":                    "elasticfilesystem",
 	"elbv2":                  "elasticloadbalancing",
 	"eventbridge":            "events",
+	"pinpoint":               "mobiletargeting",
 	"s3control":              "s3",
 }
 
@@ -159,6 +160,8 @@ func Prefix(service string) string {
 var Curated = map[string][]string{
 	// AddRoleToDBInstance and AddRoleToDBCluster hand the role to RDS.
 	"DBRoleAssociation.rds": {"iam:PassRole"},
+	// The role Pinpoint writes the events with.
+	"EventStream.pinpoint": {"iam:PassRole"},
 	// A schedule's target role is handed to EventBridge Scheduler.
 	"Schedule.scheduler": {"iam:PassRole"},
 	// A connection's credentials are kept in a Secrets Manager secret that

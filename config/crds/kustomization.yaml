@@ -50,6 +50,16 @@ resources:
   - bases/organizations.aws.hfl.dev_organizations.yaml
   - bases/organizations.aws.hfl.dev_policies.yaml
   - bases/organizations.aws.hfl.dev_policyattachments.yaml
+  - bases/pinpoint.aws.hfl.dev_admchannels.yaml
+  - bases/pinpoint.aws.hfl.dev_apnschannels.yaml
+  - bases/pinpoint.aws.hfl.dev_apnssandboxchannels.yaml
+  - bases/pinpoint.aws.hfl.dev_apnsvoipchannels.yaml
+  - bases/pinpoint.aws.hfl.dev_apnsvoipsandboxchannels.yaml
+  - bases/pinpoint.aws.hfl.dev_apps.yaml
+  - bases/pinpoint.aws.hfl.dev_baiduchannels.yaml
+  - bases/pinpoint.aws.hfl.dev_eventstreams.yaml
+  - bases/pinpoint.aws.hfl.dev_gcmchannels.yaml
+  - bases/pinpoint.aws.hfl.dev_pushtemplates.yaml
   - bases/rds.aws.hfl.dev_dbproxytargets.yaml
   - bases/rds.aws.hfl.dev_dbroleassociations.yaml
   - bases/rds.aws.hfl.dev_optiongroups.yaml

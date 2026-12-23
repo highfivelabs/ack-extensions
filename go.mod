@@ -39,6 +39,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/lambda v1.88.5
 	github.com/aws/aws-sdk-go-v2/service/macie2 v1.60.5
 	github.com/aws/aws-sdk-go-v2/service/organizations v1.37.4
+	github.com/aws/aws-sdk-go-v2/service/pinpoint v1.48.12
 	github.com/aws/aws-sdk-go-v2/service/rds v1.93.8
 	github.com/aws/aws-sdk-go-v2/service/redshift v1.71.6
 	github.com/aws/aws-sdk-go-v2/service/route53 v1.48.3

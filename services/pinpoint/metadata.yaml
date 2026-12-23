@@ -1,0 +1,8 @@
+service:
+  full_name: "Amazon Pinpoint"
+  short_name: "Pinpoint"
+  link: "https://aws.amazon.com/pinpoint/"
+  documentation: "https://docs.aws.amazon.com/pinpoint/latest/apireference/welcome.html"
+api_versions:
+  - api_version: v1alpha1
+    status: available

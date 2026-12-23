@@ -18,6 +18,7 @@ resources:
   - lakeformation-manager-role.yaml
   - lambda-manager-role.yaml
   - organizations-manager-role.yaml
+  - pinpoint-manager-role.yaml
   - rds-manager-role.yaml
   - redshift-manager-role.yaml
   - s3-manager-role.yaml
