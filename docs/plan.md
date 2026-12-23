@@ -3452,6 +3452,9 @@ Known limits:
 - Declare task groups in one place: the cluster's `taskInstanceGroups`, or
   `InstanceGroupConfig` objects with that field left out. With both, the
   cluster sees the other's group as drift.
+- Under managed scaling, declare them on the cluster: an
+  `InstanceGroupConfig` cannot see the cluster's policy, and would set its
+  own size back. Under its own automatic scaling policy it does not.
 
 **IAM:** the cluster's create passes roles (`iam:PassRole`) and may make
 EMR's service-linked role; the generated policy lists both as sensitive.

@@ -10,6 +10,22 @@ package resource
 // models are CloudFormation-cased; desired is changed in place.
 var scaledSizes = map[string]func(desired, observed map[string]any){
 	"AWS::EMR::Cluster": emrScaledSizes,
+	// A group of its own knows its own policy only: under a cluster's managed
+	// scaling, groups are declared on the cluster (docs/plan.md, 6.51f).
+	"AWS::EMR::InstanceGroupConfig": func(desired, observed map[string]any) {
+		if desired["AutoScalingPolicy"] != nil || observed["AutoScalingPolicy"] != nil {
+			keepSizes(desired, observed)
+		}
+	},
+}
+
+// keepSizes puts the observed size where the desired one sets a size.
+func keepSizes(desired, observed map[string]any) {
+	for _, k := range []string{"InstanceCount", "TargetOnDemandCapacity", "TargetSpotCapacity"} {
+		if desired[k] != nil && observed[k] != nil {
+			desired[k] = observed[k]
+		}
+	}
 }
 
 func keepScaledSizes(typeName string, desired, observed map[string]any) {
@@ -35,11 +51,7 @@ func emrScaledSizes(desired, observed map[string]any) {
 		if w == nil || h == nil || !managed && w["AutoScalingPolicy"] == nil && h["AutoScalingPolicy"] == nil {
 			return
 		}
-		for _, k := range []string{"InstanceCount", "TargetOnDemandCapacity", "TargetSpotCapacity"} {
-			if w[k] != nil && h[k] != nil {
-				w[k] = h[k]
-			}
-		}
+		keepSizes(w, h)
 	}
 	size(want["CoreInstanceGroup"], have["CoreInstanceGroup"])
 	size(want["CoreInstanceFleet"], have["CoreInstanceFleet"])
@@ -48,6 +60,9 @@ func emrScaledSizes(desired, observed map[string]any) {
 		h, _ := have[k].([]any)
 		for i := range w {
 			size(w[i], sameGroup(w[i], i, h))
+		}
+		if len(w) > 0 {
+			want[k] = inOrderOf(w, h)
 		}
 	}
 }
@@ -70,4 +85,32 @@ func sameGroup(want any, i int, have []any) any {
 		}
 	}
 	return nil
+}
+
+// inOrderOf puts want's groups in the order have lists them, by name: the
+// order says nothing, and compared in place another one would be drift. It
+// leaves want as it is unless each of its groups has a name of its own.
+func inOrderOf(want, have []any) []any {
+	left := map[any]any{}
+	for _, x := range want {
+		w, _ := x.(map[string]any)
+		if w["Name"] == nil || left[w["Name"]] != nil {
+			return want
+		}
+		left[w["Name"]] = x
+	}
+	var out []any
+	for _, x := range have {
+		h, _ := x.(map[string]any)
+		if w := left[h["Name"]]; w != nil {
+			out = append(out, w)
+			delete(left, h["Name"])
+		}
+	}
+	for _, x := range want {
+		if left[x.(map[string]any)["Name"]] != nil {
+			out = append(out, x)
+		}
+	}
+	return out
 }
