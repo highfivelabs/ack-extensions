@@ -101,7 +101,7 @@ lease, a tag on the AWS resource.
 The guard reads the tag from what the manager reads back, so it covers a
 kind only when the kind has tags and its read returns them.
 
-- **ACK-generated**: guarded are the 22 kinds in `slot.TaggedKinds`
+- **ACK-generated**: guarded are the 24 kinds in `slot.TaggedKinds`
   (`AutoScalingGroup` (autoscaling); `LogGroup` (cloudwatchlogs);
   `CustomerGateway`, `LaunchTemplate`, `Volume`, `VPNConnection`,
   `VPNGateway`, `KeyPair` (ec2); `FileSystem` (efs); `CacheCluster`,
@@ -109,8 +109,9 @@ kind only when the kind has tags and its read returns them.
   `ReplicaKey` (kms); `Policy` (organizations); `OptionGroup` (rds);
   `Object` (s3); `ScheduleGroup` (scheduler); `Cluster`,
   `ClusterParameterGroup`, `ClusterSubnetGroup` (redshift),
-  `App`, `PushTemplate` (pinpoint)); `TestTaggedKinds` keeps the
-  list equal to the generated reads. The other 47 are unguarded: most have
+  `App`, `PushTemplate`,
+  `EmailTemplate`, `SMSTemplate` (pinpoint)); `TestTaggedKinds` keeps the
+  list equal to the generated reads. The other 50 are unguarded: most have
   no tags in AWS (for example attachments, associations, permissions, account settings:
   `RolePolicyAttachment`, `UserGroupMembership`, `LoginProfile`,
   `SSHPublicKey`, `AccessKey`, `AccountAlias`, `AccountPasswordPolicy`,

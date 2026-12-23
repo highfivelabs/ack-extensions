@@ -1143,9 +1143,8 @@ became, by the list's rank on that day:
   `Channel` is an ACK-generated candidate for a later round (no ACK
   controller for the service). Lake Formation `DataLakeSettings` (85) is
   built (section 6.54), and so are Pinpoint's app, push channels, event
-  stream and push template (section 6.55). Its SMS, voice and email channels
-  and templates work only for accounts that used them before 2025-05-20
-  (read 2026-12-23): they stay open gaps.
+  stream and push template, then its SMS, voice and email kinds (section
+  6.55). Its `ApplicationSettings` stays an open gap.
 - **A CRD that is not clean** (of ranks 68 to 93, still unserved:
   `CloudFormation::Stack`; `EMR::Cluster` and `Lex::Bot` are built, sections
   6.51f and 6.51g): preserve-unknown
@@ -3703,7 +3702,7 @@ service, `services/lakeformation`.
 - **Not proven:** AWS itself, and never by a live run (`docs/live-runs.md`);
   AWS Emulator.
 
-### 6.55 `pinpoint.aws.hfl.dev`: an app, its push channels, event stream and push template
+### 6.55 `pinpoint.aws.hfl.dev`: an app, its channels, event stream and templates
 
 Built 2026-12-23 (HFL-1582), ten kinds: `App`, `GCMChannel`, `ADMChannel`,
 `BaiduChannel`, `APNSChannel`, `APNSSandboxChannel`, `APNSVoipChannel`,
@@ -3728,8 +3727,13 @@ through the same API.
 - **Tags are read with their own call.** The app's read has a field for
   them, but left empty (as moto leaves it) it would clear the tags the
   object declares.
+- **SMS, voice and email** came next, the same day: `SMSChannel`,
+  `VoiceChannel`, `EmailChannel`, `SMSTemplate` and `EmailTemplate`. AWS
+  sends through these channels only for accounts that used them before
+  2025-05-20; for a new account the kinds to use are End User Messaging's
+  (`smsvoice.cloudcontrol.aws.hfl.dev`) and SES's.
 - **Not covered:** `ApplicationSettings` (limits and quiet times of
-  campaigns) and the SMS, voice and email channels and templates.
+  campaigns, which have ended).
 - **Proof:** `TestPinpoint`: the app and the event stream on moto, the
   channels and the template on a fake in the test, as moto has none. No live
   run: a channel needs a real credential from Google, Apple, Amazon or Baidu.

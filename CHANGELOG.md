@@ -11,6 +11,9 @@ design and the reasons are in `docs/plan.md`.
   channels (`GCMChannel`, `ADMChannel`, `BaiduChannel` and four for Apple),
   `EventStream` and `PushTemplate`. Credentials come from Secrets. A new
   service: enable it in an `ACKContext` as `pinpoint`.
+- **Pinpoint's SMS, voice and email kinds**: `SMSChannel`, `VoiceChannel`,
+  `EmailChannel`, `SMSTemplate` and `EmailTemplate`. AWS sends through these
+  channels only for accounts that used them before 2025-05-20.
 - **`Type`** (`cassandra.cloudcontrol.aws.hfl.dev`), **`CloudVmCluster`**
   (`odb`) and **`MailManagerIngressPoint`** (`ses`).
 - **`Bot`** (`lex.cloudcontrol.aws.hfl.dev`), **`UserProfile`**

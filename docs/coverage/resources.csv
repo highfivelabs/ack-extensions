@@ -1376,16 +1376,16 @@ pinpoint,App,2,,0,App,2,0,false,,2,0,2,0
 pinpoint,ApplicationSettings,11,,0,,0,11,false,,11,0,0,11
 pinpoint,BaiduChannel,4,,0,BaiduChannel,4,0,false,,4,0,4,0
 pinpoint,Campaign,276,,0,,0,276,false,"no kind: a part of Amazon Pinpoint that ended on 2026-10-30 (segments, campaigns and journeys), the channels and templates still work and stay open gaps",145,0,0,145
-pinpoint,EmailChannel,7,,0,,0,7,false,,7,0,0,7
-pinpoint,EmailTemplate,7,,0,,0,7,false,,7,0,0,7
+pinpoint,EmailChannel,7,,0,EmailChannel,7,0,false,,7,0,7,0
+pinpoint,EmailTemplate,7,,0,EmailTemplate,7,0,false,ours_unmapped=2,7,0,7,0
 pinpoint,EventStream,3,,0,EventStream,3,0,false,,3,0,3,0
 pinpoint,GCMChannel,5,,0,GCMChannel,5,0,false,,5,0,5,0
 pinpoint,InAppTemplate,37,,0,InAppTemplate (Cloud Control),37,0,false,ours InAppTemplate (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has pinpoint); on the schema fake only,31,0,31,0
 pinpoint,PushTemplate,39,,0,PushTemplate,39,0,false,ours_unmapped=4,39,0,39,0
 pinpoint,Segment,52,,0,,0,52,false,"no kind: a part of Amazon Pinpoint that ended on 2026-10-30 (segments, campaigns and journeys), the channels and templates still work and stay open gaps",30,0,0,30
-pinpoint,SMSChannel,4,,0,,0,4,false,,4,0,0,4
-pinpoint,SmsTemplate,5,,0,,0,5,false,,5,0,0,5
-pinpoint,VoiceChannel,2,,0,,0,2,false,,2,0,0,2
+pinpoint,SMSChannel,4,,0,SMSChannel,4,0,false,,4,0,4,0
+pinpoint,SmsTemplate,5,,0,SMSTemplate,5,0,false,,5,0,5,0
+pinpoint,VoiceChannel,2,,0,VoiceChannel,2,0,false,,2,0,2,0
 pinpointemail,ConfigurationSet,7,,0,,0,7,false,,7,0,0,7
 pinpointemail,ConfigurationSetEventDestination,11,,0,,0,11,false,,11,0,0,11
 pinpointemail,DedicatedIpPool,3,,0,,0,3,false,,3,0,0,3

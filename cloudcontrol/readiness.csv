@@ -1349,16 +1349,16 @@ AWS::Pinpoint::App,pinpoint,App,other,NON_PROVISIONABLE,,App,not provisionable,0
 AWS::Pinpoint::ApplicationSettings,pinpoint,ApplicationSettings,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
 AWS::Pinpoint::BaiduChannel,pinpoint,BaiduChannel,other,NON_PROVISIONABLE,,BaiduChannel,not provisionable,0,0,0,0,0,false
 AWS::Pinpoint::Campaign,pinpoint,Campaign,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Pinpoint::EmailChannel,pinpoint,EmailChannel,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Pinpoint::EmailTemplate,pinpoint,EmailTemplate,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::EmailChannel,pinpoint,EmailChannel,other,NON_PROVISIONABLE,,EmailChannel,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::EmailTemplate,pinpoint,EmailTemplate,other,NON_PROVISIONABLE,,EmailTemplate,not provisionable,0,0,0,0,0,false
 AWS::Pinpoint::EventStream,pinpoint,EventStream,other,NON_PROVISIONABLE,,EventStream,not provisionable,0,0,0,0,0,false
 AWS::Pinpoint::GCMChannel,pinpoint,GCMChannel,other,NON_PROVISIONABLE,,GCMChannel,not provisionable,0,0,0,0,0,false
 AWS::Pinpoint::InAppTemplate,pinpoint,InAppTemplate,other,FULLY_MUTABLE,,InAppTemplate (Cloud Control),ok,0,0,0,0,0,true
 AWS::Pinpoint::PushTemplate,pinpoint,PushTemplate,other,NON_PROVISIONABLE,,PushTemplate,not provisionable,0,0,0,0,0,false
 AWS::Pinpoint::Segment,pinpoint,Segment,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Pinpoint::SMSChannel,pinpoint,SMSChannel,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Pinpoint::SmsTemplate,pinpoint,SmsTemplate,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Pinpoint::VoiceChannel,pinpoint,VoiceChannel,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::SMSChannel,pinpoint,SMSChannel,other,NON_PROVISIONABLE,,SMSChannel,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::SmsTemplate,pinpoint,SmsTemplate,other,NON_PROVISIONABLE,,SMSTemplate,not provisionable,0,0,0,0,0,false
+AWS::Pinpoint::VoiceChannel,pinpoint,VoiceChannel,other,NON_PROVISIONABLE,,VoiceChannel,not provisionable,0,0,0,0,0,false
 AWS::PinpointEmail::ConfigurationSet,pinpointemail,ConfigurationSet,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
 AWS::PinpointEmail::ConfigurationSetEventDestination,pinpointemail,ConfigurationSetEventDestination,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
 AWS::PinpointEmail::DedicatedIpPool,pinpointemail,DedicatedIpPool,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
