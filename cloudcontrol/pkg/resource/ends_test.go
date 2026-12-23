@@ -11,6 +11,7 @@ import (
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
+	acktypes "github.com/aws-controllers-k8s/runtime/pkg/types"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/cloudcontrol"
 	cctypes "github.com/aws/aws-sdk-go-v2/service/cloudcontrol/types"
@@ -108,6 +109,8 @@ func TestEndsItself(t *testing.T) {
 type failedCreateAPI struct {
 	goneAPI
 	id string
+	// started is the identifier a first event, in progress, gives.
+	started string
 }
 
 func (f *failedCreateAPI) GetResourceRequestStatus(context.Context, *cloudcontrol.GetResourceRequestStatusInput, ...func(*cloudcontrol.Options)) (*cloudcontrol.GetResourceRequestStatusOutput, error) {
@@ -118,6 +121,11 @@ func (f *failedCreateAPI) GetResourceRequestStatus(context.Context, *cloudcontro
 	if f.id != "" {
 		ev.Identifier = aws.String(f.id)
 	}
+	if f.started != "" {
+		ev.OperationStatus, ev.ErrorCode, ev.StatusMessage = cctypes.OperationStatusInProgress, "", nil
+		ev.Identifier = aws.String(f.started)
+		f.started = ""
+	}
 	return &cloudcontrol.GetResourceRequestStatusOutput{ProgressEvent: ev}, nil
 }
 
@@ -127,23 +135,33 @@ func (f *failedCreateAPI) GetResourceRequestStatus(context.Context, *cloudcontro
 func TestFailedCreateOfOneThatEnded(t *testing.T) {
 	base := registry.ByTypeName("AWS::EMR::Cluster")
 	for name, c := range map[string]struct {
-		ends  bool
-		id    string
-		again bool
+		ends    bool
+		id      string
+		started string
+		again   bool
 	}{
-		"it had started":     {ends: true, id: "j-1"},
-		"it had not started": {ends: true, again: true},
-		"another type":       {id: "j-1", again: true},
+		"it had started":                  {ends: true, id: "j-1"},
+		"said only while it was starting": {ends: true, started: "j-1"},
+		"another type, the same":          {started: "j-1", again: true},
+		"it had not started":              {ends: true, again: true},
+		"another type":                    {id: "j-1", again: true},
 	} {
 		t.Run(name, func(t *testing.T) {
 			ty := &registry.Type{
 				Group: base.Group, Version: base.Version, Kind: base.Kind, Plural: base.Plural,
 				TypeName: base.TypeName, SchemaFile: base.SchemaFile, EndsItself: c.ends,
 			}
-			m := &manager{t: ty, s: ty.Schema(), log: logr.Discard(), api: &failedCreateAPI{id: c.id}}
+			m := &manager{t: ty, s: ty.Schema(), log: logr.Discard(), api: &failedCreateAPI{id: c.id, started: c.started}}
 			r := &resource{t: ty, u: &unstructured.Unstructured{Object: map[string]any{}}}
 			r.setRequest(request{Token: "t", Operation: "CREATE", Status: "IN_PROGRESS"})
-			out, err := m.ReadOne(context.Background(), r)
+			var out acktypes.AWSResource = r
+			var err error
+			if c.started != "" {
+				if out, err = m.ReadOne(context.Background(), out); err == nil {
+					t.Fatal("in progress: no error")
+				}
+			}
+			out, err = m.ReadOne(context.Background(), out)
 			if err == nil || !strings.Contains(err.Error(), "bootstrap action 1 failed") {
 				t.Fatalf("the failed create: error %v", err)
 			}

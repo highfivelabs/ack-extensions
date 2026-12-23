@@ -309,6 +309,11 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 				}
 				return m.onError(latest, handlerError(ev))
 			default:
+				// The event that ends a failed create may leave out the
+				// identifier an earlier one gave.
+				if id := aws.ToString(ev.Identifier); m.t.EndsItself && ev.Operation == cctypes.OperationCreate && id != "" {
+					latest.setIdentifier(id)
+				}
 				return latest, inProgress(ev)
 			}
 		}

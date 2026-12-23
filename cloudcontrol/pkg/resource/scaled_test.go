@@ -6,6 +6,7 @@ package resource
 import (
 	"context"
 	"encoding/json"
+	"reflect"
 	"testing"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
@@ -111,12 +112,43 @@ func TestScaledTaskGroupsByName(t *testing.T) {
 		"a new one":     {[]any{group("a", 2), group("c", 3)}, []any{group("a", 7)}, []int{7, 3}},
 		"named by AWS":  {[]any{group(nil, 2)}, []any{group("Task - 1", 5)}, []int{5}},
 	} {
-		desired := model(c.want...)
-		keepScaledSizes("AWS::EMR::Cluster", desired, model(c.have...))
+		desired, observed := model(c.want...), model(c.have...)
+		keepScaledSizes("AWS::EMR::Cluster", desired, observed)
+		if name == "another order" && !reflect.DeepEqual(desired, observed) {
+			t.Errorf("%s: still differs: %v, AWS %v", name, desired, observed)
+		}
+		if n := len(desired["Instances"].(map[string]any)["TaskInstanceGroups"].([]any)); n != len(c.want) {
+			t.Errorf("%s: %d groups, want %d", name, n, len(c.want))
+		}
 		for i, n := range c.sizes {
 			if got := c.want[i].(map[string]any)["InstanceCount"]; got != n {
 				t.Errorf("%s: group %d has %v, want %d", name, i, got, n)
 			}
+		}
+	}
+}
+
+// The same for a group declared on its own, under its own policy.
+func TestScaledSizeOfAGroupOfItsOwn(t *testing.T) {
+	for name, c := range map[string]struct {
+		want, have any
+		size       int
+	}{
+		"its policy":       {map[string]any{}, map[string]any{}, 7},
+		"only AWS has one": {nil, map[string]any{}, 7},
+		"none":             {nil, nil, 2},
+	} {
+		desired := map[string]any{"InstanceCount": 2}
+		observed := map[string]any{"InstanceCount": 7}
+		if c.want != nil {
+			desired["AutoScalingPolicy"] = c.want
+		}
+		if c.have != nil {
+			observed["AutoScalingPolicy"] = c.have
+		}
+		keepScaledSizes("AWS::EMR::InstanceGroupConfig", desired, observed)
+		if desired["InstanceCount"] != c.size {
+			t.Errorf("%s: size %v, want %d", name, desired["InstanceCount"], c.size)
 		}
 	}
 }
