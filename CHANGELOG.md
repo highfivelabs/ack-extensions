@@ -7,6 +7,12 @@ design and the reasons are in `docs/plan.md`.
 
 ### Added
 
+- **`DataLakeSettings`** (`lakeformation.aws.hfl.dev`). An account's Lake
+  Formation settings in one Region: its administrators, who may filter
+  data outside, and whether new databases and tables are left to IAM. What
+  the object leaves out keeps its value, and another's administrator is
+  reported, never removed. Runs for an environment whose `ACKContext` names
+  `lakeformation`.
 - **`ListenerCertificate`** (`elbv2.aws.hfl.dev`). One extra (SNI)
   certificate on a load balancer listener. It never adds or removes the
   listener's default certificate. The operator runs its manager beside

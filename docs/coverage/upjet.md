@@ -23,11 +23,11 @@
 
 | Fake | Kinds |
 | --- | ---: |
-| moto | 77 |
+| moto | 78 |
 | none | 2 |
 | schema fake only | 1383 |
 
-Upjet's flag on the same kinds: tested 476, not tested 85, no Upjet resource 901.
+Upjet's flag on the same kinds: tested 477, not tested 85, no Upjet resource 901.
 
 ## Our ACK-generated kinds: Upjet's references against `generator.yaml`
 
@@ -125,7 +125,7 @@ A reference Upjet gives one of our ACK-generated kinds, to a target served here,
 
 ## Gaps Upjet has a resource for (ranked)
 
-API resources with an Upjet resource and no kind here, ACK's or ours: 78. Ranked by tier (a resource `foundation.yaml` marks covered inline, as a field of another kind, last), then whether Cloud Control could serve it (provisionable, CRD accepted), Upjet's tested flag, a hand example, and references to kinds served here. All are in [upjet-gaps.csv](upjet-gaps.csv). The join inherits the catalog mapping's precision (a name and attribute match): check the Terraform name before starting one. The first 30:
+API resources with an Upjet resource and no kind here, ACK's or ours: 77. Ranked by tier (a resource `foundation.yaml` marks covered inline, as a field of another kind, last), then whether Cloud Control could serve it (provisionable, CRD accepted), Upjet's tested flag, a hand example, and references to kinds served here. All are in [upjet-gaps.csv](upjet-gaps.csv). The join inherits the catalog mapping's precision (a name and attribute match): check the Terraform name before starting one. The first 30:
 
 | Rank | Resource | Tier | Upjet | Tested | References (to served) | Hand examples | Cloud Control |
 | ---: | --- | ---: | --- | --- | ---: | ---: | --- |

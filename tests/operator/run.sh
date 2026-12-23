@@ -203,6 +203,9 @@ refused "an AccountPlacement without the annotation" kubectl apply --dry-run=ser
 # Control Tower's LandingZone (Cloud Control, never deleted) is retain-only.
 printf '{"apiVersion":"controltower.cloudcontrol.aws.hfl.dev/v1alpha1","kind":"LandingZone","metadata":{"name":"lz","namespace":"default"},"spec":{"version":"3.3","manifest":{"governedRegions":["us-west-2"]}}}' >"${work}/lz-bare.json"
 refused "a LandingZone without the annotation" kubectl apply --dry-run=server -f "${work}/lz-bare.json"
+# Lake Formation's settings have no delete.
+printf '{"apiVersion":"lakeformation.aws.hfl.dev/v1alpha1","kind":"DataLakeSettings","metadata":{"name":"lake","namespace":"default"},"spec":{"allowExternalDataFiltering":false}}' >"${work}/lake-bare.json"
+refused "DataLakeSettings without the annotation" kubectl apply --dry-run=server -f "${work}/lake-bare.json"
 refused "the annotation changed to delete" kubectl -n default annotate organizations.organizations.aws.hfl.dev org services.k8s.aws/deletion-policy=delete --overwrite
 refused "the annotation removed" kubectl -n default annotate organizations.organizations.aws.hfl.dev org services.k8s.aws/deletion-policy-
 kubectl delete -f "${work}/org-retain.json" --wait=true >/dev/null || fail "the Organization could not be deleted"

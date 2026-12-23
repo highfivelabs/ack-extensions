@@ -1052,7 +1052,7 @@ AWS::KMS::Alias,kms,Alias,platform-foundation,FULLY_MUTABLE,Alias,,ok,0,0,0,0,0,
 AWS::KMS::Key,kms,Key,platform-foundation,FULLY_MUTABLE,Key,,ok,1,0,0,3,0,true
 AWS::KMS::ReplicaKey,kms,ReplicaKey,platform-foundation,FULLY_MUTABLE,,ReplicaKey,ok,1,0,0,1,0,true
 AWS::LakeFormation::DataCellsFilter,lakeformation,DataCellsFilter,other,IMMUTABLE,,DataCellsFilter (Cloud Control),ok,0,0,0,0,0,true
-AWS::LakeFormation::DataLakeSettings,lakeformation,DataLakeSettings,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
+AWS::LakeFormation::DataLakeSettings,lakeformation,DataLakeSettings,other,NON_PROVISIONABLE,,DataLakeSettings,not provisionable,0,0,0,0,0,false
 AWS::LakeFormation::Permissions,lakeformation,Permissions,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
 AWS::LakeFormation::PrincipalPermissions,lakeformation,PrincipalPermissions,other,IMMUTABLE,,PrincipalPermissions (Cloud Control),ok,0,0,1,1,0,true
 AWS::LakeFormation::Resource,lakeformation,Resource,other,FULLY_MUTABLE,,Resource (Cloud Control),ok,0,0,0,1,3,true

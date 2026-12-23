@@ -1045,8 +1045,8 @@ is now a Cloud Control kind: batch 17 added the last three, MSK
 with its reason, not provisionable (WAF and WAF Regional Classic, the
 EC2-Classic security groups of RDS, ElastiCache and Redshift, CloudFront
 `StreamingDistribution`, CloudWatch `AnomalyDetector`, ELB
-`ListenerCertificate` (built 2026-12-23 without Cloud Control, section
-6.53), SNS `TopicPolicy`, SQS `QueuePolicy`), or waits:
+`ListenerCertificate` and Lake Formation `DataLakeSettings` (built
+2026-12-23 without Cloud Control, sections 6.53 and 6.54), SNS `TopicPolicy`, SQS `QueuePolicy`), or waits:
 
 - **Fields of ACK's kinds** (Secrets Manager `Secret`'s
   `GenerateSecretString`, WAFv2's newer rule statements, Network
@@ -1137,9 +1137,12 @@ became, by the list's rank on that day:
   QLDB, MediaStore, Pinpoint and the Glue development endpoint (83, 84,
   86 to 91, 94 to 104): no kind.
 - **Not provisionable through Cloud Control and not deprecated:** Lake
-  Formation `Permissions` and `DataLakeSettings` (81, 85) and MediaLive
-  `Channel` (82): ACK-generated candidates for a later round (no ACK
-  controller for either service).
+  Formation `Permissions` (81) and MediaLive `Channel` (82):
+  ACK-generated candidates for a later round (no ACK controller for either
+  service). Lake Formation `DataLakeSettings` (85) is built (section 6.54).
+  Pinpoint's push, SMS, voice and email channels and its templates still
+  work after its end of support (2026-10-30; read again 2026-12-23), so
+  they stay open gaps.
 - **A CRD that is not clean** (of ranks 68 to 93, still unserved:
   `CloudFormation::Stack`, `Lex::Bot`, `EMR::Cluster`): preserve-unknown
   nodes or skipped CEL rules in `cloudcontrol/readiness.csv`, which the
@@ -3543,6 +3546,66 @@ service, `services/elbv2`.
   skips a live run, and its file (`_fakeonly_test.go`) is left out of the
   live-test role, until its network and load balancer carry the run's mark
   and the sweeper knows them.
+
+### 6.54 `lakeformation.aws.hfl.dev` `DataLakeSettings`
+
+Built 2026-12-23 (HFL-1582). An account's Lake Formation settings in one
+Region (`aws_lakeformation_data_lake_settings`). ACK has no Lake Formation
+controller to extend, and Cloud Control does not provision the type. A new
+service, `services/lakeformation`.
+
+- **Generated** from `PutDataLakeSettings` (create and update) and
+  `GetDataLakeSettings` (read). The settings are custom fields and their
+  handling is hand-written (`hooks.go`). The SDK client is
+  `service/lakeformation` `v1.58.0`, the one on this repository's core
+  version.
+- **Read, change, write.** `PutDataLakeSettings` replaces every setting, and
+  empties one left out of the call: an object naming one administrator would
+  drop the others and take new databases and tables away from IAM. So each
+  write starts from the settings as they are, and what the object leaves out
+  keeps its value. Nothing is written when nothing differs. The generated
+  create, which would send the object's fields alone, never runs.
+- **Five additive lists** (decision A3, 2026-11-10, as `Organization`'s,
+  section 6.28): `dataLakeAdmins`, `readOnlyAdmins`,
+  `externalDataFilteringAllowList`, `trustedResourceOwners` and
+  `authorizedSessionTagValueList`. `status.owned...` is what the object put
+  there or took on, all it ever removes; `status.unmanaged...` is the rest,
+  reported for import. **Unlike `Organization`'s, an emptied list removes
+  what the object owns:** an administrator taken off the list must not stay
+  one because they were the last.
+- **Two booleans for two lists.** AWS takes two values for each default
+  permission, none and `ALL` to `IAM_ALLOWED_PRINCIPALS`, and an empty list
+  is the same as an unset one in ACK's types. `useOnlyIAMForNewDatabases`
+  and `useOnlyIAMForNewTables` say it, after the console's settings.
+- **`parameters`** changes the keys it lists. A key, or a boolean, taken out
+  of the spec keeps its last value.
+- **Never deleted.** Lake Formation has no call for it. The object needs
+  ACK's `deletion-policy: retain` (`config/admission/retain-only.yaml`), and
+  deleting it leaves the settings, its administrators with them: empty the
+  lists first to remove those.
+- **An unknown principal** is an error the controller tries again, not a
+  terminal one: a role made beside the settings takes a moment to be known.
+- **Where the manager runs:** only for an environment whose `ACKContext`
+  names `lakeformation`, as that environment's role. ACK has no controller
+  to run it beside, and beside another service's it would give that
+  controller's role the data lake (`Beside`, `pkg/operator`).
+- **IAM:** `lakeformation:GetDataLakeSettings` and `PutDataLakeSettings`.
+  The put can make anyone an administrator of the data lake, so
+  `pkg/ackiam` lists it as sensitive. **RBAC:** the kind's own.
+- **Proven on moto** (`TestDataLakeSettings`), on an account with every
+  setting in use: added to and the rest kept, put back after an outside
+  change, removed when taken off the list, the last one too, kept on delete,
+  refused without the annotation, and untouched under `observe`. Unit tests
+  also check that the comparison differs exactly when a write would change
+  something.
+- **Not covered:** `IdpSettings`, newer than this SDK version; AWS keeps it
+  when a call leaves it out. Another account's catalog. References to ACK's
+  `Role`: administrators are ARNs.
+- **Known limit:** Lake Formation has no version to write against, so a
+  change someone else makes between the read and the write, two calls apart,
+  is lost.
+- **Not proven:** AWS itself, and never by a live run (`docs/live-runs.md`);
+  AWS Emulator.
 
 ## 7. The operator: ACK's identity, beside ACK's controller
 
