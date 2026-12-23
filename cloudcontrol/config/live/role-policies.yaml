@@ -9,12 +9,6 @@ policies:
     description: ack-extensions live tests, part 1
     statements:
     - actions:
-      - acm:RequestCertificate
-      effect: Allow
-      resources:
-      - '*'
-      sid: ServiceAcm
-    - actions:
       - apigateway:SetWebACL
       effect: Allow
       resources:
@@ -269,10 +263,6 @@ policies:
       sid: ServiceElasticfilesystem
     - actions:
       - elasticloadbalancing:AddListenerCertificates
-      - elasticloadbalancing:CreateListener
-      - elasticloadbalancing:CreateLoadBalancer
-      - elasticloadbalancing:DeleteListener
-      - elasticloadbalancing:DeleteLoadBalancer
       - elasticloadbalancing:DescribeListenerCertificates
       - elasticloadbalancing:RemoveListenerCertificates
       - elasticloadbalancing:SetWebAcl
@@ -451,9 +441,6 @@ policies:
       resources:
       - '*'
       sid: ServiceRds
-  part-3:
-    description: ack-extensions live tests, part 3
-    statements:
     - actions:
       - redshift:CreateCluster
       - redshift:CreateClusterParameterGroup
@@ -477,6 +464,9 @@ policies:
       resources:
       - '*'
       sid: ServiceRedshift
+  part-3:
+    description: ack-extensions live tests, part 3
+    statements:
     - actions:
       - route53:CreateHostedZone
       - route53:DeleteHostedZone

@@ -37,6 +37,8 @@ func (in *Certificate) DeepCopyObject() runtime.Object {
 
 // AddToScheme registers the mirror under ACK's group and version.
 func AddToScheme(s *runtime.Scheme) error {
-	s.AddKnownTypes(schema.GroupVersion{Group: "acm.services.k8s.aws", Version: "v1alpha1"}, &Certificate{})
+	gv := schema.GroupVersion{Group: "acm.services.k8s.aws", Version: "v1alpha1"}
+	s.AddKnownTypes(gv, &Certificate{})
+	metav1.AddToGroupVersion(s, gv)
 	return nil
 }
