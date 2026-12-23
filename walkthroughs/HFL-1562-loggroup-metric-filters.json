@@ -1,0 +1,42 @@
+{
+  "summary": "LogGroup gets spec.metricFilters, from ACK cloudwatchlogs-controller pull request #61.",
+  "primer": {
+    "question": "How are metric filters declared, and what happens to filters made elsewhere?",
+    "use_cases": [
+      {
+        "name": "A team alarms on a log pattern",
+        "teams": [
+          "Deploying team"
+        ],
+        "resources": [
+          "LogGroup"
+        ],
+        "decided": [
+          "A list on LogGroup, not a new kind",
+          "An omitted list leaves the filters alone"
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "A list on LogGroup, not a new kind",
+      "rationale": "It follows subscription filters and adds no kind.",
+      "example": "A LogGroup lists an errors filter; the manager puts it on the group.",
+      "eli5": "The filter lives with the logs it watches."
+    },
+    {
+      "title": "An omitted list leaves the filters alone",
+      "rationale": "Upstream deletes them all, which would remove filters made elsewhere on upgrade.",
+      "example": "An existing LogGroup with no metricFilters keeps a filter made in the console; an empty list deletes it.",
+      "eli5": "Saying nothing changes nothing."
+    }
+  ],
+  "risks": [
+    "Permissions: the manager's IAM policy gains putting, listing and deleting metric filters.",
+    "Secrets: none.",
+    "A change in place is unit-tested only; no live run."
+  ],
+  "questions": []
+}

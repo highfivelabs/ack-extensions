@@ -26,7 +26,7 @@ types:
   # (docs/plan.md section 3): build these from the pull request's code, as
   # ACK-generated kinds, not as Cloud Control kinds.
   AWS::EC2::KeyPair: "build from ACK ec2-controller pull request #396 (plan section 3, 2026-11-24)"
-  AWS::Logs::MetricFilter: "build from ACK cloudwatchlogs-controller pull request #61, a field on LogGroup (plan section 3, 2026-11-24)"
+  AWS::Logs::MetricFilter: "LogGroup.spec.metricFilters here, from ACK cloudwatchlogs-controller pull request #61 (plan 6.52)"
   # Decided against a kind (docs/handoff.md).
   AWS::CloudFormation::Stack: "a kind that runs any template: a security call for the builder (plan 6.51d)"
   AWS::SSO::Instance: "an organization has one Identity Center instance, made by enabling it; its ARN is a field"

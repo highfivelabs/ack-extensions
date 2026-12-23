@@ -143,6 +143,11 @@ pins:
     use: the Smithy models the generator reads for s3 alone, s3-controller v1.15.0's, so our copy of its Bucket is generated the same
 
 pull_requests:
+  - ref: aws-controllers-k8s/cloudwatchlogs-controller#61
+    head: 19597c978e9426cd6afeb006426306246a8a2e2b
+    read_on: "2026-12-22"
+    role: copied
+    for: LogGroup spec.metricFilters
   - ref: aws-controllers-k8s/iam-controller#184
     head: 78eb350ec61caa74b08e8242380b0545164b5576
     read_on: "2026-11-08"
@@ -206,6 +211,8 @@ patches:
 # "What is copied": here (our paths) and from (the source's paths at a
 # pin's release, or at a pull request's head; a directory ends in /).
 copied:
+  - here: [services/cloudwatchlogs/pkg/resource/log_group/metric_filters.go]
+    from: {pr: "aws-controllers-k8s/cloudwatchlogs-controller#61", paths: [pkg/resource/log_group/hook.go]}
   - here: [hack/ack-crds/eks.services.k8s.aws_clusters.yaml]
     from: {pin: eks-controller, paths: [config/crd/bases/eks.services.k8s.aws_clusters.yaml]}
   - here: [services/iam/generator.yaml]

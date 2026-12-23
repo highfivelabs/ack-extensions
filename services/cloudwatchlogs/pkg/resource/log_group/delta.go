@@ -60,6 +60,13 @@ func newResourceDelta(
 			delta.Add("Spec.LogGroupClass", a.ko.Spec.LogGroupClass, b.ko.Spec.LogGroupClass)
 		}
 	}
+	if len(a.ko.Spec.MetricFilters) != len(b.ko.Spec.MetricFilters) {
+		delta.Add("Spec.MetricFilters", a.ko.Spec.MetricFilters, b.ko.Spec.MetricFilters)
+	} else if len(a.ko.Spec.MetricFilters) > 0 {
+		if !equality.Semantic.Equalities.DeepEqual(a.ko.Spec.MetricFilters, b.ko.Spec.MetricFilters) {
+			delta.Add("Spec.MetricFilters", a.ko.Spec.MetricFilters, b.ko.Spec.MetricFilters)
+		}
+	}
 	if ackcompare.HasNilDifference(a.ko.Spec.Name, b.ko.Spec.Name) {
 		delta.Add("Spec.Name", a.ko.Spec.Name, b.ko.Spec.Name)
 	} else if a.ko.Spec.Name != nil && b.ko.Spec.Name != nil {

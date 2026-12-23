@@ -398,11 +398,14 @@ policies:
     - actions:
       - logs:CreateLogGroup
       - logs:DeleteLogGroup
+      - logs:DeleteMetricFilter
       - logs:DeleteRetentionPolicy
       - logs:DeleteSubscriptionFilter
       - logs:DescribeLogGroups
+      - logs:DescribeMetricFilters
       - logs:DescribeSubscriptionFilters
       - logs:ListTagsForResource
+      - logs:PutMetricFilter
       - logs:PutRetentionPolicy
       - logs:PutSubscriptionFilter
       - logs:TagResource
