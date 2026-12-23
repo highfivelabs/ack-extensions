@@ -61,6 +61,30 @@ func (m *manager) keepNestedWriteOnly(spec, desired, props map[string]any) {
 	}
 }
 
+// withoutNestedWriteOnly is a top-level property's value (CloudFormation-cased)
+// less the write-only values inside it. v is left as it is.
+func withoutNestedWriteOnly(s *cfn.Schema, name string, v any) any {
+	var paths [][]string
+	for ptr := range s.Sets().WriteOnly {
+		parts := strings.Split(strings.TrimPrefix(ptr, "/properties/"), "/")
+		if len(parts) > 1 && parts[0] == name {
+			paths = append(paths, parts[1:])
+		}
+	}
+	if len(paths) == 0 || v == nil {
+		return v
+	}
+	var out any
+	b, err := json.Marshal(v)
+	if err != nil || json.Unmarshal(b, &out) != nil {
+		return nil
+	}
+	for _, p := range paths {
+		strip(out, p)
+	}
+	return out
+}
+
 // strip removes the value at a schema path ("*" is every element).
 func strip(v any, path []string) {
 	switch t := v.(type) {
