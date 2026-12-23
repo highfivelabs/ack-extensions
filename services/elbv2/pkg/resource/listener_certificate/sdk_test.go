@@ -5,6 +5,7 @@ package listener_certificate
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -221,5 +222,84 @@ func TestDeleteRemovesTheOneCertificate(t *testing.T) {
 				t.Fatalf("calls %+v, want %+v", s.calls, want)
 			}
 		})
+	}
+}
+
+// unresolved is an object made by references, as ACK's runtime hands it to
+// a delete when they no longer resolve: no ARNs in the spec.
+func unresolved() *resource {
+	now := metav1.Now()
+	r := object("")
+	r.ko.Spec.ListenerARN, r.ko.Spec.CertificateARN = nil, nil
+	r.ko.Status.AttachedListenerARN, r.ko.Status.AttachedCertificateARN = aws.String(listenerARN), aws.String(extraARN)
+	r.ko.DeletionTimestamp = &now
+	return r
+}
+
+// The certificate comes off the listener though no reference resolves, or
+// one resolves to something else by then.
+func TestDeleteRemovesWhatWasAttached(t *testing.T) {
+	changed := unresolved()
+	changed.ko.Spec.ListenerARN, changed.ko.Spec.CertificateARN = aws.String(listenerARN), aws.String(otherARN)
+	for name, r := range map[string]*resource{"unresolved": unresolved(), "resolved to another certificate": changed} {
+		t.Run(name, func(t *testing.T) {
+			s := &standIn{pages: twoPages()}
+			rm := standInManager(t, s)
+			observed, err := rm.sdkFind(context.Background(), r)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := rm.sdkDelete(context.Background(), observed); err != nil {
+				t.Fatal(err)
+			}
+			want := call{action: "RemoveListenerCertificates", listener: listenerARN, certificate: extraARN}
+			if got := s.calls[len(s.calls)-1]; got != want {
+				t.Fatalf("last call %+v, want %+v", got, want)
+			}
+		})
+	}
+}
+
+// An object that never attached anything is released when its references do
+// not resolve.
+func TestDeleteOfWhatWasNeverAttached(t *testing.T) {
+	r := unresolved()
+	r.ko.Status.AttachedListenerARN, r.ko.Status.AttachedCertificateARN = nil, nil
+	s := &standIn{pages: twoPages()}
+	if _, err := standInManager(t, s).sdkFind(context.Background(), r); err != ackerr.NotFound || len(s.calls) != 0 {
+		t.Fatalf("got %v after calls %+v, want NotFound and no call", err, s.calls)
+	}
+}
+
+// A referenced object replaced under the same name: refused while what was
+// attached is still there, followed once it is gone.
+func TestAReplacedReference(t *testing.T) {
+	r := object(alsoExtraARN)
+	r.ko.Status.AttachedListenerARN, r.ko.Status.AttachedCertificateARN = aws.String(listenerARN), aws.String(extraARN)
+	_, err := standInManager(t, &standIn{pages: twoPages()}).sdkFind(context.Background(), r)
+	var terminal *ackerr.TerminalError
+	if !errors.As(err, &terminal) || !strings.Contains(err.Error(), "delete this object") {
+		t.Fatalf("still attached: %v, want a terminal error", err)
+	}
+	if _, err := standInManager(t, &standIn{pages: [][]listed{{{defaultARN, true}}}}).sdkFind(context.Background(), r); err != ackerr.NotFound {
+		t.Fatalf("no longer attached: %v, want NotFound, so that it is made", err)
+	}
+}
+
+func TestCreateAndFindRecordWhatIsAttached(t *testing.T) {
+	s := &standIn{pages: twoPages()}
+	rm := standInManager(t, s)
+	created, err := rm.sdkCreate(context.Background(), object(extraARN))
+	if err != nil {
+		t.Fatal(err)
+	}
+	found, err := rm.sdkFind(context.Background(), object(extraARN))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, r := range map[string]*resource{"created": created, "found": found} {
+		if l, c := attached(r.ko); l != listenerARN || c != extraARN {
+			t.Errorf("%s: attached %q, %q", name, l, c)
+		}
 	}
 }

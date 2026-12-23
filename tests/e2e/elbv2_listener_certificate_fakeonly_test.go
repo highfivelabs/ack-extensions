@@ -5,19 +5,25 @@ package e2e
 
 import (
 	"context"
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/x509"
+	"crypto/x509/pkix"
+	"encoding/pem"
 	"fmt"
+	"math/big"
 	"strings"
 	"testing"
 	"time"
 
-	ackacm "github.com/aws-controllers-k8s/acm-controller/apis/v1alpha1"
 	ackelbv2 "github.com/aws-controllers-k8s/elbv2-controller/apis/v1alpha1"
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	"github.com/aws/aws-sdk-go-v2/aws"
-	"github.com/aws/aws-sdk-go-v2/service/acm"
 	"github.com/aws/aws-sdk-go-v2/service/ec2"
 	"github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2"
 	elbv2types "github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2/types"
+	"github.com/aws/aws-sdk-go-v2/service/iam"
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -26,6 +32,7 @@ import (
 
 	"github.com/highfivelabs/ack-extensions/pkg/test/harness"
 	elbv2v1 "github.com/highfivelabs/ack-extensions/services/elbv2/apis/v1alpha1"
+	"github.com/highfivelabs/ack-extensions/services/elbv2/pkg/ackmirrors"
 )
 
 // TestListenerCertificate: an extra certificate on a listener, by ARN and
@@ -35,15 +42,22 @@ import (
 // lets RemoveListenerCertificates remove the default certificate, which
 // AWS refuses, so the default staying here shows the controller never
 // asked.
+//
+// It does not run live yet: its network and load balancer carry no run mark
+// and nothing sweeps them (docs/live-runs.md). The file's name keeps its
+// calls out of the live-test role (hack/cloudcontrol-gen/liveack.go).
 func TestListenerCertificate(t *testing.T) {
+	if harness.IsLive() {
+		t.Skip("fake only: its fixtures are not marked for the live sweeper")
+	}
 	scheme := runtime.NewScheme()
 	_ = elbv2v1.AddToScheme(scheme)
 	_ = ackelbv2.AddToScheme(scheme)
-	_ = ackacm.AddToScheme(scheme)
+	_ = ackmirrors.AddToScheme(scheme)
 	env := harness.Start(t, "elbv2", scheme)
 	cloud := elasticloadbalancingv2.NewFromConfig(env.AWS)
 	network := ec2.NewFromConfig(env.AWS)
-	certificates := acm.NewFromConfig(env.AWS)
+	certificates := iam.NewFromConfig(env.AWS)
 	ctx := context.Background()
 
 	vpc, err := network.CreateVpc(ctx, &ec2.CreateVpcInput{CidrBlock: aws.String("10.0.0.0/16")})
@@ -67,11 +81,16 @@ func TestListenerCertificate(t *testing.T) {
 	}
 	var certs []string // the default, then the extra ones
 	for _, name := range []string{"default", "by-arn", "by-ref"} {
-		out, err := certificates.RequestCertificate(ctx, &acm.RequestCertificateInput{DomainName: aws.String(name + ".example.com")})
+		// An IAM server certificate: a listener takes one as it does an ACM
+		// certificate, and it needs no validation by a certificate authority.
+		body, key := selfSigned(t, name+".example.com")
+		out, err := certificates.UploadServerCertificate(ctx, &iam.UploadServerCertificateInput{
+			ServerCertificateName: aws.String("ackx-" + name), CertificateBody: aws.String(body), PrivateKey: aws.String(key),
+		})
 		if err != nil {
 			t.Fatal(err)
 		}
-		certs = append(certs, aws.ToString(out.CertificateArn))
+		certs = append(certs, aws.ToString(out.ServerCertificateMetadata.Arn))
 	}
 	l, err := cloud.CreateListener(ctx, &elasticloadbalancingv2.CreateListenerInput{
 		LoadBalancerArn: lb.LoadBalancers[0].LoadBalancerArn,
@@ -223,7 +242,7 @@ func TestListenerCertificate(t *testing.T) {
 		if err := env.Client.Status().Update(ctx, ackListener); err != nil {
 			t.Fatal(err)
 		}
-		ackCertificate := &ackacm.Certificate{ObjectMeta: metav1.ObjectMeta{Name: "web", Namespace: "default"}}
+		ackCertificate := &ackmirrors.Certificate{ObjectMeta: metav1.ObjectMeta{Name: "web", Namespace: "default"}}
 		create(ackCertificate)
 		ackCertificate.Status.ACKResourceMetadata, ackCertificate.Status.Conditions = arnOf(certs[2]), isSynced
 		if err := env.Client.Status().Update(ctx, ackCertificate); err != nil {
@@ -257,8 +276,38 @@ func TestListenerCertificate(t *testing.T) {
 				t.Errorf("%s: %v, want it refused as immutable", what, err)
 			}
 		}
+		// ACM refuses to delete a certificate that a listener uses, so a
+		// Certificate deleted first stops being synced and the reference no
+		// longer resolves. The certificate must come off the listener anyway.
+		ackCertificate.Status.Conditions = []*ackv1alpha1.Condition{{Type: ackv1alpha1.ConditionTypeResourceSynced, Status: corev1.ConditionFalse}}
+		if err := env.Client.Status().Update(ctx, ackCertificate); err != nil {
+			t.Fatal(err)
+		}
 		remove(byRef)
 		wantExtra("removed", map[string]bool{certs[1]: true, certs[2]: false})
+	})
+
+	t.Run("a certificate comes off when the referenced objects are gone", func(t *testing.T) {
+		synced := []*ackv1alpha1.Condition{{Type: ackv1alpha1.ConditionTypeResourceSynced, Status: corev1.ConditionTrue}}
+		arn, owner, region := ackv1alpha1.AWSResourceName(certs[2]), ackv1alpha1.AWSAccountID(env.Account), ackv1alpha1.AWSRegion(harness.Region)
+		short := &ackmirrors.Certificate{ObjectMeta: metav1.ObjectMeta{Name: "short", Namespace: "default"}}
+		create(short)
+		short.Status.ACKResourceMetadata = &ackv1alpha1.ResourceMetadata{ARN: &arn, OwnerAccountID: &owner, Region: &region}
+		short.Status.Conditions = synced
+		if err := env.Client.Status().Update(ctx, short); err != nil {
+			t.Fatal(err)
+		}
+		o := object("short", "", nil)
+		o.Spec.ListenerARN = aws.String(listener)
+		o.Spec.CertificateRef = &ackv1alpha1.AWSResourceReferenceWrapper{From: &ackv1alpha1.AWSResourceReference{Name: aws.String("short")}}
+		create(o)
+		waitSynced(o)
+		wantExtra("added", map[string]bool{certs[2]: true})
+		if err := env.Client.Delete(ctx, short); err != nil {
+			t.Fatal(err)
+		}
+		remove(o)
+		wantExtra("removed", map[string]bool{certs[2]: false})
 	})
 
 	t.Run("the default certificate is refused and never removed", func(t *testing.T) {
@@ -319,4 +368,26 @@ func TestListenerCertificate(t *testing.T) {
 		}
 		remove(o)
 	})
+}
+
+// selfSigned is a certificate for name and its key, in PEM.
+func selfSigned(t *testing.T, name string) (certificate, key string) {
+	t.Helper()
+	private, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	template := &x509.Certificate{
+		SerialNumber: big.NewInt(time.Now().UnixNano()), Subject: pkix.Name{CommonName: name}, DNSNames: []string{name},
+		NotBefore: time.Now().Add(-time.Hour), NotAfter: time.Now().Add(24 * time.Hour),
+	}
+	der, err := x509.CreateCertificate(rand.Reader, template, template, &private.PublicKey, private)
+	if err != nil {
+		t.Fatal(err)
+	}
+	keyDER, err := x509.MarshalPKCS8PrivateKey(private)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der})), string(pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: keyDER}))
 }

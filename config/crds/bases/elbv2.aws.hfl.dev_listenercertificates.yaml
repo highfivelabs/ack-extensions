@@ -133,6 +133,10 @@ spec:
                 - ownerAccountID
                 - region
                 type: object
+              attachedCertificateARN:
+                type: string
+              attachedListenerARN:
+                type: string
               conditions:
                 items:
                   description: |-

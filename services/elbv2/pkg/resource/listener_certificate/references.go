@@ -23,11 +23,11 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	acmapitypes "github.com/aws-controllers-k8s/acm-controller/apis/v1alpha1"
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
 	ackrt "github.com/aws-controllers-k8s/runtime/pkg/runtime"
 	acktypes "github.com/aws-controllers-k8s/runtime/pkg/types"
+	acmapitypes "github.com/highfivelabs/ack-extensions/services/elbv2/pkg/ackmirrors"
 
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/elbv2/apis/v1alpha1"
 )

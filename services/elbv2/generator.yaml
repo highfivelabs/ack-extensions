@@ -16,7 +16,8 @@
 #
 # listenerRef names ACK's Listener; the generator writes such a reference
 # as a type of this package, so apis/v1alpha1/ack_kinds.go aliases ACK's
-# type. certificateRef names ACK's ACM Certificate.
+# type. certificateRef names ACK's ACM Certificate, of which
+# pkg/ackmirrors has the fields a reference reads.
 sdk_names:
   model_name: elastic-load-balancing-v2
   package_name: elasticloadbalancingv2
@@ -69,12 +70,22 @@ resources:
         references:
           resource: Listener
           path: Status.ACKResourceMetadata.ARN
+      # What this object put on a listener, so that a delete removes exactly
+      # that when a reference no longer resolves (hooks.go).
+      AttachedCertificateARN:
+        type: string
+        is_read_only: true
+      AttachedListenerARN:
+        type: string
+        is_read_only: true
     find_operation:
       custom_method_name: customFind
     hooks:
       sdk_create_post_build_request:
         code: input.Certificates = certificates(desired.ko)
+      sdk_create_post_set_output:
+        code: setAttached(ko)
       sdk_delete_post_build_request:
-        code: input.Certificates = certificates(r.ko)
+        code: removeAttached(input, r.ko)
       sdk_delete_post_request:
         code: err = goneIsDeleted(err)

@@ -21,7 +21,6 @@ import (
 	goruntime "runtime"
 	"runtime/debug"
 
-	acmapitypes "github.com/aws-controllers-k8s/acm-controller/apis/v1alpha1"
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	ackcfg "github.com/aws-controllers-k8s/runtime/pkg/config"
 	ackrt "github.com/aws-controllers-k8s/runtime/pkg/runtime"
@@ -32,6 +31,7 @@ import (
 	hflpolicy "github.com/highfivelabs/ack-extensions/pkg/reconcilepolicy"
 	hflslot "github.com/highfivelabs/ack-extensions/pkg/slot"
 	elbv2apitypes "github.com/highfivelabs/ack-extensions/services/elbv2/apis/v1alpha1"
+	acmapitypes "github.com/highfivelabs/ack-extensions/services/elbv2/pkg/ackmirrors"
 	flag "github.com/spf13/pflag"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/runtime/schema"

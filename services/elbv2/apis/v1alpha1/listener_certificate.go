@@ -41,6 +41,10 @@ type ListenerCertificateStatus struct {
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
+	// +kubebuilder:validation:Optional
+	AttachedCertificateARN *string `json:"attachedCertificateARN,omitempty"`
+	// +kubebuilder:validation:Optional
+	AttachedListenerARN *string `json:"attachedListenerARN,omitempty"`
 }
 
 // +kubebuilder:object:root=true

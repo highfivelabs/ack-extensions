@@ -64,7 +64,9 @@ func liveACKActions(root string) ([]string, error) {
 	}
 	fset := token.NewFileSet()
 	for _, f := range files {
-		if strings.HasPrefix(filepath.Base(f), "organizations_") {
+		// A _fakeonly_test.go file's tests skip a live run, so the role
+		// needs none of their fixtures' calls.
+		if strings.HasPrefix(filepath.Base(f), "organizations_") || strings.HasSuffix(f, "_fakeonly_test.go") {
 			continue
 		}
 		file, err := parser.ParseFile(fset, f, nil, parser.SkipObjectResolution)

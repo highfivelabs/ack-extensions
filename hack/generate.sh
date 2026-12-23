@@ -94,6 +94,11 @@ for svc in "${SERVICES[@]}"; do
       perl -pi -e 's#r\.ko\.Spec\.Tags = fromACKTags\([^)]+\)#$&\n\tpreserveTagPropagateAtLaunch(existingTags, r.ko.Spec.Tags)#g; s#a\.ko\.Spec\.Tags = fromACKTags\([^)]+\)#$&\n\tpreserveTagPropagateAtLaunch(existingDesiredTags, a.ko.Spec.Tags)#g' "${mgr_file}"
     fi
   fi
+  # certificateRef reads a mirror of ACK's Certificate, not acm-controller.
+  if [[ "${svc}" == "elbv2" ]]; then
+    perl -pi -e 's#"github\.com/aws-controllers-k8s/acm-controller/apis/v1alpha1"#"github.com/highfivelabs/ack-extensions/services/elbv2/pkg/ackmirrors"#g' \
+      "${out}/cmd/controller/main.go" "${out}/pkg/resource/listener_certificate/references.go"
+  fi
   if [[ "${svc}" == "elasticache" ]]; then
     for ref_file in "${out}/cmd/controller/main.go" "${out}/pkg/resource/cache_cluster/references.go" "${out}/pkg/resource/replication_group/references.go"; do
       if [[ -f "${ref_file}" ]]; then

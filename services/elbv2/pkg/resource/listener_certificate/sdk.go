@@ -102,6 +102,7 @@ func (rm *resourceManager) sdkCreate(
 			}
 		}
 	}()
+	setAttached(ko)
 	return &resource{ko}, nil
 }
 
@@ -145,7 +146,7 @@ func (rm *resourceManager) sdkDelete(
 	if err != nil {
 		return nil, err
 	}
-	input.Certificates = certificates(r.ko)
+	removeAttached(input, r.ko)
 	var resp *svcsdk.RemoveListenerCertificatesOutput
 	_ = resp
 	resp, err = rm.sdkapi.RemoveListenerCertificates(ctx, input)
