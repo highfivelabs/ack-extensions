@@ -91,9 +91,6 @@ noKind:
       - AWS::CloudFormation::Macro
       - AWS::CloudFormation::WaitCondition
       - AWS::CloudFormation::WaitConditionHandle
-  - why: "an organization has one Identity Center instance, made by enabling it, its ARN is a field of the other kinds"
-    types:
-      - AWS::SSO::Instance
   # Declared through another kind.
   - why: "declared through another kind: ACK's Broker has configuration"
     types: [AWS::AmazonMQ::ConfigurationAssociation]
@@ -162,6 +159,7 @@ types:
   AWS::SES::MailManagerIngressPoint: "its SMTP password sits inside a write-only object, where `secrets` cannot make it a Secret reference yet; it would be plain text in the spec (HFL-1659)"
   AWS::AmplifyUIBuilder::Component: "59 free-form nodes: its CRD would check almost nothing (HFL-1659)"
   AWS::IoTTwinMaker::Entity: "14 free-form nodes: its CRD would check almost nothing (HFL-1659)"
+  AWS::SSO::Instance: "an organization's instance is made by enabling Identity Center; an account instance could be a kind"
   AWS::CloudFormation::Stack: "a kind that runs any template: a security call for the builder (plan 6.51d)"
   # Physical circuits, dedicated hardware, Outposts, Wavelength and fleets
   # of instances: not what a chart creates for a platform foundation.

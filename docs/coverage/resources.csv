@@ -1781,7 +1781,7 @@ ssmquicksetup,LifecycleAutomation,4,,0,LifecycleAutomation (Cloud Control),4,0,f
 sso,Application,10,,0,Application (Cloud Control),10,0,false,ours Application (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ssoadmin); on the schema fake only,10,0,10,0
 sso,ApplicationAssignment,3,,0,ApplicationAssignment (Cloud Control),3,0,false,ours ApplicationAssignment (Cloud Control) unproven on fake: no moto backend yet (moto 5.2.5 has ssoadmin); on the schema fake only,3,0,3,0
 sso,Assignment,6,,0,Assignment (Cloud Control),6,0,false,,6,0,6,0
-sso,Instance,3,,0,,0,3,false,"no kind: an organization has one Identity Center instance, made by enabling it, its ARN is a field of the other kinds",3,0,0,3
+sso,Instance,3,,0,,0,3,false,"not yet: an organization's instance is made by enabling Identity Center, an account instance could be a kind",3,0,0,3
 sso,InstanceAccessControlAttributeConfiguration,5,,0,InstanceAccessControlAttributeConfiguration (Cloud Control),5,0,false,ours InstanceAccessControlAttributeConfiguration (Cloud Control) unproven on fake: moto 5.2.5 has no Create/Describe/Update/DeleteInstanceAccessControlAttributeConfiguration,5,0,5,0
 sso,PermissionSet,14,,0,PermissionSet (Cloud Control),14,0,false,,14,0,14,0
 stepfunctions,Activity,6,Activity,3,,0,3,false,,6,3,0,3

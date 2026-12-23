@@ -30,6 +30,7 @@ import (
 	"sigs.k8s.io/yaml"
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/cfn"
+	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/excluded"
 )
 
 // motoName is moto's module for a CloudFormation service, where the two
@@ -72,27 +73,9 @@ func run(root, services, types, note string, dry bool) error {
 	if len(wantSvc) == 0 && len(wantType) == 0 {
 		return fmt.Errorf("name --services or --types")
 	}
-	var excluded map[string]string
-	if b, err := os.ReadFile(filepath.Join(root, "cloudcontrol", "excluded.yaml")); err == nil {
-		var ex struct {
-			NoKind []struct {
-				Why   string   `json:"why"`
-				Types []string `json:"types"`
-			} `json:"noKind"`
-			Types map[string]string `json:"types"`
-		}
-		if err := yaml.Unmarshal(b, &ex); err != nil {
-			return fmt.Errorf("excluded.yaml: %w", err)
-		}
-		excluded = map[string]string{}
-		for typ, why := range ex.Types {
-			excluded[typ] = why
-		}
-		for _, g := range ex.NoKind {
-			for _, typ := range g.Types {
-				excluded[typ] = g.Why
-			}
-		}
+	ex, err := excluded.Load(root)
+	if err != nil {
+		return err
 	}
 	moto := map[string]bool{}
 	mf, err := os.Open(filepath.Join(root, "hack", "cloudcontrol-batch", "moto-services.txt"))
@@ -171,8 +154,8 @@ func run(root, services, types, note string, dry bool) error {
 			why = "not provisionable through Cloud Control"
 		case get("crd") != "ok" || get("lossy_nodes") != "0" || get("cel_skipped") != "0":
 			why = fmt.Sprintf("CRD not clean (crd %s, lossy %s, CEL skipped %s)", get("crd"), get("lossy_nodes"), get("cel_skipped"))
-		case excluded[typ] != "":
-			why = "excluded: " + excluded[typ]
+		case ex.Why(typ) != "":
+			why = "excluded: " + ex.Why(typ)
 		}
 		if why != "" {
 			skipped = append(skipped, typ+": "+why)

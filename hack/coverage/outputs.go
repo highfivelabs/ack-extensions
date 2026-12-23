@@ -165,7 +165,7 @@ func (m *model) compute() *results {
 		if n, ok := m.maps.Notes[key]; ok {
 			rr.notes = append(rr.notes, n)
 		}
-		if n := m.gaps.note(key); n != "" {
+		if n := m.gapNote(res.TypeName); n != "" {
 			rr.notes = append(rr.notes, n)
 		}
 		r.res = append(r.res, rr)

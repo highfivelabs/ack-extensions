@@ -32,8 +32,8 @@ func docsReadme(m *model, r *results) []byte {
 	w("| Covered by ours, beyond official | %s | %s (%s%%) | %s (%s%%) |\n", commas(t.resOursBeyond), commas(d.attrOursBeyond), pct1(d.attrOursBeyond, d.attrTotal), commas(t.attrOursBeyond), pct1(t.attrOursBeyond, t.attrTotal))
 	w("| Covered by neither | %s | %s (%s%%) | %s (%s%%) |\n", commas(t.resTotal-t.resOfficial-t.resOursBeyond), commas(d.attrUncov), pct1(d.attrUncov, d.attrTotal), commas(t.attrUncov), pct1(t.attrUncov, t.attrTotal))
 	gaps := t.resTotal - t.resOfficial - t.resOursBeyond
-	w("| Of those, a reason recorded why it cannot be a kind | %s | | |\n", commas(len(m.gaps.noKind)))
-	w("| Of those, still open | %s | | |\n", commas(gaps-len(m.gaps.noKind)))
+	w("| Of those, a reason recorded why it cannot be a kind | %s | | |\n", commas(len(m.gaps.NoKind)))
+	w("| Of those, still open | %s | | |\n", commas(gaps-len(m.gaps.NoKind)))
 	w("| Matched by the Terraform `aws` provider (estimate, [below](#terraform), of the per-path attributes) | | | about %s (%s%%), at least %s (%s%%) |\n\n", commas(r.tfTotal.l2), pct1(r.tfTotal.l2, r.tfTotal.total), commas(r.tfTotal.l1), pct1(r.tfTotal.l1, r.tfTotal.total))
 
 	w("## Files\n\n")
