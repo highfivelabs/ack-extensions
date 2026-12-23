@@ -261,7 +261,12 @@ func TestDataLakeSettings(t *testing.T) {
 			}
 			return nil
 		})
-		update(t, watch, func(o *lfv1.DataLakeSettings) { delete(o.Annotations, "krm.hfl.dev/reconcile-policy") })
+		// ACK's runtime sees an annotation change with the next spec edit;
+		// this one asks for what the account has.
+		update(t, watch, func(o *lfv1.DataLakeSettings) {
+			delete(o.Annotations, "krm.hfl.dev/reconcile-policy")
+			o.Spec.UseOnlyIAMForNewTables = aws.Bool(true)
+		})
 		harness.Eventually(t, 60*time.Second, "the object managed", func() error {
 			if got := get(t, watch); len(got.Finalizers) == 0 {
 				return fmt.Errorf("no finalizer yet")

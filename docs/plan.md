@@ -3572,7 +3572,13 @@ service, `services/lakeformation`.
   there or took on, all it ever removes; `status.unmanaged...` is the rest,
   reported for import. **Unlike `Organization`'s, an emptied list removes
   what the object owns:** an administrator taken off the list must not stay
-  one because they were the last.
+  one because they were the last. An object owns only what it lists while
+  ACK manages it and may write: one that observes, or is read-only, takes on
+  nothing, and a take-over starts with nothing owned. Otherwise an observer
+  that listed another's administrator, and later managed, could remove them.
+  Under `observe`, an emptied list shows as drift.
+- **Each write is logged** with the old and new value of what it changes;
+  nothing else keeps the old one.
 - **Two booleans for two lists.** AWS takes two values for each default
   permission, none and `ALL` to `IAM_ALLOWED_PRINCIPALS`, and an empty list
   is the same as an unset one in ACK's types. `useOnlyIAMForNewDatabases`
@@ -3595,7 +3601,8 @@ service, `services/lakeformation`.
 - **Proven on moto** (`TestDataLakeSettings`), on an account with every
   setting in use: added to and the rest kept, put back after an outside
   change, removed when taken off the list, the last one too, kept on delete,
-  refused without the annotation, and untouched under `observe`. Unit tests
+  refused without the annotation, untouched under `observe`, and another's
+  administrator kept when an observer that listed them starts to manage. Unit tests
   also check that the comparison differs exactly when a write would change
   something.
 - **Not covered:** `IdpSettings`, newer than this SDK version; AWS keeps it
