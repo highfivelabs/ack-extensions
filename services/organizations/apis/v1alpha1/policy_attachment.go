@@ -35,6 +35,10 @@ type PolicyAttachmentStatus struct {
 	ACKResourceMetadata *ackv1alpha1.ResourceMetadata `json:"ackResourceMetadata"`
 	// +kubebuilder:validation:Optional
 	Conditions []*ackv1alpha1.Condition `json:"conditions"`
+	// +kubebuilder:validation:Optional
+	AttachedPolicyID *string `json:"attachedPolicyID,omitempty"`
+	// +kubebuilder:validation:Optional
+	AttachedTargetID *string `json:"attachedTargetID,omitempty"`
 }
 
 // +kubebuilder:object:root=true

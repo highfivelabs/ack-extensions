@@ -2022,8 +2022,16 @@ controller (section 6.23).
 `DeleteSchedule`.
 
 - **Reference:** `groupRef` names our `ScheduleGroup`; without a group,
-  the schedule is in `default`.
-- **Immutable:** the name and the group.
+  the schedule is in `default`. A `groupRef` that does not resolve is never
+  sent to AWS, which would take the request to mean `default`.
+- **Immutable:** the name and the group. A `groupRef` that comes to mean
+  another group is refused (`ACK.Terminal`) while the schedule is still in the
+  old one, or when the new one has a schedule of that name.
+- **Delete** removes the schedule in the recorded ARN, whatever `groupRef`
+  means by then (`own`, `hooks.go`). With a `groupRef` and no ARN it is an
+  error and nothing is deleted. So is an ARN in `default` when the spec
+  names another group: before HFL-1835 a read could record that of someone
+  else's schedule, and it looks the same as a group given to the spec later.
 - **Update** puts the whole schedule (`UpdateSchedule` replaces it).
 - **Server defaults are no drift:** the group, the time zone (UTC), the
   state (`ENABLED`), the action after completion and the target's retry
@@ -2121,6 +2129,20 @@ the scheme registration.
   The target's other policies (`FullAWSAccess` on the root, policies from
   other objects, the console) are left alone. CloudFormation's
   `Policy.TargetIds` is the exclusive form and is not built.
+- **Delete detaches what this object attached** (`own`, `hooks.go`):
+  `status.attachedPolicyID` and `status.attachedTargetID`, recorded by the
+  create and by each read of an attachment it manages or adopts, whatever its
+  references mean by then. ACK's runtime ignores a reference that does not
+  resolve when it deletes, and the generated read takes the first target
+  listed when it has none to match. With nothing recorded (made by an earlier
+  version and not synced since, or never synced), only IDs given in the spec
+  are used, and a `targetRef` that means the target in the status' ARN;
+  otherwise it is an error and nothing is detached. A read
+  without both IDs is always an error. (HFL-1835)
+- **A reference that comes to mean another policy or target** is refused
+  (`ACK.Terminal`) while the old attachment is there, or when the new one
+  already is: its delete would later remove an attachment it never made. When
+  neither is there (an OU made again), the policy is attached to the new one.
 - **Immutable:** the policy and the target. **Read:** `ListTargetsForPolicy`,
   every page (Organizations returns at most 20). **Not found:**
   `PolicyNotFoundException`. **Delete** treats `PolicyNotAttachedException`
@@ -2161,6 +2183,9 @@ idempotent deregister, `hooks.go`), the alias of ACK's `Account`
   (`organizations.services.k8s.aws`, its `status.accountID`), through a
   type alias, as `PolicyAttachment`'s `targetRef` does for ACK's OU. The
   SDK's own `Account` shape is ignored so the alias does not clash.
+- **Delete deregisters the account this object registered**
+  (`status.registeredAccountID`), and an `accountRef` that comes to mean
+  another account is refused, both as for `PolicyAttachment` (6.26).
 - **Immutable:** the account and the service principal. **Delete** treats
   `AccountNotRegisteredException` and a gone account as done.
   **Terminal:** `InvalidInputException` (an unknown principal),

@@ -367,7 +367,36 @@ func TestSchedule(t *testing.T) {
 		})
 	})
 
-	t.Run("delete deletes the schedule", func(t *testing.T) {
+	t.Run("with its ScheduleGroup gone, delete deletes the schedule and not the default group's", func(t *testing.T) {
+		if _, err := cloud.CreateSchedule(ctx, &scheduler.CreateScheduleInput{
+			Name: aws.String("nightly-export"), ScheduleExpression: aws.String("rate(1 hour)"),
+			FlexibleTimeWindow: &schedtypes.FlexibleTimeWindow{Mode: schedtypes.FlexibleTimeWindowModeOff},
+			Target:             &schedtypes.Target{Arn: aws.String(queue), RoleArn: aws.String(role)},
+		}); err != nil {
+			t.Fatal(err)
+		}
+		cleanupLog(t, "schedule nightly-export in the default group", func() error {
+			_, err := cloud.DeleteSchedule(ctx, &scheduler.DeleteScheduleInput{Name: aws.String("nightly-export"), GroupName: aws.String("default")})
+			return err
+		})
+		// Kept in the cloud: deleting a group there deletes its schedules.
+		if err := env.Client.Get(ctx, client.ObjectKeyFromObject(group), group); err != nil {
+			t.Fatal(err)
+		}
+		kept := group.DeepCopy()
+		kept.Annotations = map[string]string{ackv1alpha1.AnnotationDeletionPolicy: string(ackv1alpha1.DeletionPolicyRetain)}
+		if err := env.Client.Patch(ctx, kept, client.MergeFrom(group)); err != nil {
+			t.Fatal(err)
+		}
+		if err := env.Client.Delete(ctx, group); err != nil {
+			t.Fatal(err)
+		}
+		harness.Eventually(t, 60*time.Second, "group gone from Kubernetes", func() error {
+			if err := env.Client.Get(ctx, client.ObjectKeyFromObject(group), &schedv1.ScheduleGroup{}); err == nil {
+				return fmt.Errorf("object still present")
+			}
+			return nil
+		})
 		if err := env.Client.Delete(ctx, nightly); err != nil {
 			t.Fatal(err)
 		}
@@ -376,6 +405,9 @@ func TestSchedule(t *testing.T) {
 		var nf *schedtypes.ResourceNotFoundException
 		if !errors.As(err, &nf) {
 			t.Fatalf("schedule still there, or another error: %v", err)
+		}
+		if _, err := cloudSchedule("default", "nightly-export"); err != nil {
+			t.Fatalf("the default group's schedule: %v", err)
 		}
 	})
 }

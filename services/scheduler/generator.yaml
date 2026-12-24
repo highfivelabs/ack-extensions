@@ -32,6 +32,10 @@ resources:
     hooks:
       delta_pre_compare:
         code: customSetDefaults(a, b)
+      sdk_read_one_pre_build_request:
+        template_path: hooks/schedule/sdk_read_one_pre_build_request.go.tpl
+      sdk_create_pre_build_request:
+        code: forgetARN(desired.ko)
     tags:
       ignore: true
   ScheduleGroup:
