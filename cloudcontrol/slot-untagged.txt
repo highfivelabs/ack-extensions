@@ -14,6 +14,7 @@ AWS::ApiGateway::BasePathMappingV2
 AWS::ApiGateway::DocumentationPart
 AWS::ApiGateway::DocumentationVersion
 AWS::ApiGateway::GatewayResponse
+AWS::ApiGateway::Model
 AWS::ApiGateway::RequestValidator
 AWS::ApiGateway::UsagePlanKey
 AWS::ApiGatewayV2::ApiGatewayManagedOverrides
@@ -62,10 +63,12 @@ AWS::Bedrock::DataSource
 AWS::Bedrock::EnforcedGuardrailConfiguration
 AWS::Bedrock::FlowAlias
 AWS::Bedrock::GuardrailVersion
+AWS::Bedrock::KnowledgeBase
 AWS::Bedrock::KnowledgeBasePolicy
 AWS::Bedrock::Prompt
 AWS::Bedrock::PromptVersion
 AWS::Bedrock::ResourcePolicy
+AWS::BedrockAgentCore::GatewayRule
 AWS::BedrockAgentCore::PaymentConnector
 AWS::BedrockAgentCore::ResourcePolicy
 AWS::CertificateManager::Account
@@ -200,6 +203,7 @@ AWS::ECR::SigningConfiguration
 AWS::ECS::GatewayClusterAssociations
 AWS::ECS::PrimaryTaskSet
 AWS::EKS::CertificateAuthority
+AWS::EMR::InstanceFleetConfig
 AWS::EMR::Step
 AWS::EMR::StudioSessionMapping
 AWS::ElasticBeanstalk::Application
@@ -356,6 +360,7 @@ AWS::Omics::Workflow
 AWS::Omics::WorkflowVersion
 AWS::OpenSearch::DataSource
 AWS::OpenSearchServerless::CollectionIndex
+AWS::OpenSearchServerless::SecurityConfig
 AWS::OpenSearchServerless::VpcEndpoint
 AWS::PCAConnectorAD::Connector
 AWS::PCAConnectorAD::DirectoryRegistration
@@ -382,6 +387,9 @@ AWS::RAM::PermissionAssociation
 AWS::RAM::PrincipalAssociation
 AWS::RAM::ResourceAssociation
 AWS::RAM::SourceAssociation
+AWS::Redshift::EndpointAccess
+AWS::Redshift::EndpointAuthorization
+AWS::Redshift::ScheduledAction
 AWS::RefactorSpaces::Application
 AWS::RefactorSpaces::Route
 AWS::RefactorSpaces::Service

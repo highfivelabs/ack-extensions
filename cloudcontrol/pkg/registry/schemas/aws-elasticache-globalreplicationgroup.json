@@ -1,0 +1,216 @@
+{
+  "additionalProperties": false,
+  "definitions": {
+    "GlobalReplicationGroupMember": {
+      "additionalProperties": false,
+      "properties": {
+        "ReplicationGroupId": {
+          "type": "string"
+        },
+        "ReplicationGroupRegion": {
+          "type": "string"
+        },
+        "Role": {
+          "enum": [
+            "PRIMARY",
+            "SECONDARY"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RegionalConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "ReplicationGroupId": {
+          "type": "string"
+        },
+        "ReplicationGroupRegion": {
+          "type": "string"
+        },
+        "ReshardingConfigurations": {
+          "items": {
+            "$ref": "#/definitions/ReshardingConfiguration"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "type": "object"
+    },
+    "ReshardingConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "NodeGroupId": {
+          "type": "string"
+        },
+        "PreferredAvailabilityZones": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!aws:)[a-zA-Z0-9 _\\.\\/=+:\\-@]*$",
+          "type": "string"
+        },
+        "Value": {
+          "maxLength": 256,
+          "minLength": 0,
+          "pattern": "^[a-zA-Z0-9 _\\.\\/=+:\\-@]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key"
+      ],
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "elasticache:CreateGlobalReplicationGroup",
+        "elasticache:DescribeGlobalReplicationGroups",
+        "elasticache:AddTagsToResource",
+        "elasticache:ListTagsForResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "elasticache:DeleteGlobalReplicationGroup",
+        "elasticache:DisassociateGlobalReplicationGroup",
+        "elasticache:DescribeGlobalReplicationGroups"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "elasticache:DescribeGlobalReplicationGroups"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "elasticache:DescribeGlobalReplicationGroups",
+        "elasticache:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "elasticache:ModifyGlobalReplicationGroup",
+        "elasticache:FailoverGlobalReplicationGroup",
+        "elasticache:DescribeGlobalReplicationGroups",
+        "elasticache:IncreaseNodeGroupsInGlobalReplicationGroup",
+        "elasticache:DecreaseNodeGroupsInGlobalReplicationGroup",
+        "elasticache:DisassociateGlobalReplicationGroup",
+        "elasticache:RebalanceSlotsInGlobalReplicationGroup",
+        "elasticache:AddTagsToResource",
+        "elasticache:RemoveTagsFromResource",
+        "elasticache:ListTagsForResource"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/GlobalReplicationGroupId"
+  ],
+  "properties": {
+    "Arn": {
+      "type": "string"
+    },
+    "AutomaticFailoverEnabled": {
+      "type": "boolean"
+    },
+    "CacheNodeType": {
+      "type": "string"
+    },
+    "CacheParameterGroupName": {
+      "type": "string"
+    },
+    "Engine": {
+      "type": "string"
+    },
+    "EngineVersion": {
+      "type": "string"
+    },
+    "GlobalNodeGroupCount": {
+      "type": "integer"
+    },
+    "GlobalReplicationGroupDescription": {
+      "type": "string"
+    },
+    "GlobalReplicationGroupId": {
+      "pattern": "^[a-zA-Z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*$",
+      "type": "string"
+    },
+    "GlobalReplicationGroupIdSuffix": {
+      "type": "string"
+    },
+    "Members": {
+      "items": {
+        "$ref": "#/definitions/GlobalReplicationGroupMember"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "RegionalConfigurations": {
+      "items": {
+        "$ref": "#/definitions/RegionalConfiguration"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Status": {
+      "type": "string"
+    },
+    "Tags": {
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "maxItems": 50,
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/GlobalReplicationGroupId",
+    "/properties/Status",
+    "/properties/Arn"
+  ],
+  "required": [
+    "Members"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-elasticache",
+  "tagging": {
+    "cloudFormationSystemTags": false,
+    "permissions": [
+      "elasticache:AddTagsToResource",
+      "elasticache:RemoveTagsFromResource",
+      "elasticache:ListTagsForResource"
+    ],
+    "tagOnCreate": true,
+    "tagProperty": "/properties/Tags",
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "AWS::ElastiCache::GlobalReplicationGroup",
+  "writeOnlyProperties": [
+    "/properties/GlobalReplicationGroupIdSuffix",
+    "/properties/AutomaticFailoverEnabled",
+    "/properties/CacheNodeType",
+    "/properties/CacheParameterGroupName",
+    "/properties/EngineVersion",
+    "/properties/GlobalNodeGroupCount",
+    "/properties/RegionalConfigurations"
+  ]
+}

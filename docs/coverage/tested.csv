@@ -21,6 +21,7 @@ Cloud Control,apigateway,DocumentationVersion,schema fake only,never,unproven on
 Cloud Control,apigateway,DomainName,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has apigateway); on the schema fake only,aws_api_gateway_domain_name,yes,0
 Cloud Control,apigateway,DomainNameAccessAssociation,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has apigateway); on the schema fake only,aws_api_gateway_domain_name_access_association,yes,1
 Cloud Control,apigateway,GatewayResponse,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has apigateway); on the schema fake only,aws_api_gateway_gateway_response aws_api_gateway_integration_response aws_api_gateway_method_response,yes,0
+Cloud Control,apigateway,Model,schema fake only,never,unproven on moto: no moto proof yet; on the schema fake only,aws_api_gateway_model,yes,0
 Cloud Control,apigateway,RequestValidator,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has apigateway); on the schema fake only,aws_api_gateway_request_validator,yes,0
 Cloud Control,apigateway,UsagePlan,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has apigateway); on the schema fake only,aws_api_gateway_usage_plan,yes,0
 Cloud Control,apigateway,UsagePlanKey,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has apigateway); on the schema fake only,aws_api_gateway_usage_plan_key,yes,1
@@ -89,6 +90,7 @@ Cloud Control,appsync,Type,schema fake only,never,unproven on moto: no moto back
 Cloud Control,apptest,TestCase,schema fake only,never,unproven on moto: moto 5.2.5 has no apptest; on the schema fake only,,none,0
 Cloud Control,aps,AnomalyDetector,schema fake only,never,unproven on moto: moto 5.2.5 has no aps; on the schema fake only,,none,0
 Cloud Control,aps,ResourcePolicy,schema fake only,never,unproven on moto: moto 5.2.5 has no aps; on the schema fake only,,none,0
+Cloud Control,aps,Scraper,schema fake only,never,unproven on moto: moto 5.2.5 has no aps; on the schema fake only,aws_prometheus_scraper,yes,0
 Cloud Control,arczonalshift,AutoshiftObserverNotificationStatus,schema fake only,never,unproven on moto: moto 5.2.5 has no arczonalshift; on the schema fake only,,none,0
 Cloud Control,arczonalshift,ZonalAutoshiftConfiguration,schema fake only,never,unproven on moto: moto 5.2.5 has no arczonalshift; on the schema fake only,,none,0
 Cloud Control,athena,CapacityReservation,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has athena); on the schema fake only,,none,0
@@ -139,6 +141,7 @@ Cloud Control,bedrock,FlowAlias,schema fake only,never,unproven on moto: no moto
 Cloud Control,bedrock,Guardrail,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,aws_bedrock_guardrail,yes,0
 Cloud Control,bedrock,GuardrailVersion,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,aws_bedrock_guardrail_version,yes,0
 Cloud Control,bedrock,IntelligentPromptRouter,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,,none,0
+Cloud Control,bedrock,KnowledgeBase,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,aws_bedrockagent_knowledge_base,yes,0
 Cloud Control,bedrock,KnowledgeBasePolicy,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,,none,0
 Cloud Control,bedrock,Prompt,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,aws_bedrockagent_prompt,yes,0
 Cloud Control,bedrock,PromptVersion,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has bedrock); on the schema fake only,,none,0
@@ -150,6 +153,7 @@ Cloud Control,bedrockagentcore,ConfigurationBundle,schema fake only,never,unprov
 Cloud Control,bedrockagentcore,ConsentPortal,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has bedrockagentcore); on the schema fake only,,none,0
 Cloud Control,bedrockagentcore,Dataset,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has bedrockagentcore); on the schema fake only,,none,0
 Cloud Control,bedrockagentcore,Evaluator,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has bedrockagentcore); on the schema fake only,aws_bedrockagentcore_evaluator,yes,0
+Cloud Control,bedrockagentcore,GatewayRule,schema fake only,never,unproven on moto: no moto proof yet; on the schema fake only,aws_bedrockagentcore_gateway_rule,yes,0
 Cloud Control,bedrockagentcore,OAuth2CredentialProvider,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has bedrockagentcore); on the schema fake only,aws_bedrockagentcore_oauth2_credential_provider,yes,0
 Cloud Control,bedrockagentcore,OnlineEvaluationConfig,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has bedrockagentcore); on the schema fake only,aws_bedrockagentcore_online_evaluation_config,yes,0
 Cloud Control,bedrockagentcore,PaymentConnector,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has bedrockagentcore); on the schema fake only,,none,0
@@ -537,6 +541,7 @@ ACK,efs,FileSystem,moto,never,,aws_efs_file_system,yes,
 ACK,efs,MountTarget,moto,never,,aws_efs_mount_target,yes,
 Cloud Control,eks,CertificateAuthority,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has eks); on the schema fake only,,none,0
 ACK,elasticache,CacheCluster,moto,never,,aws_elasticache_cluster,yes,
+Cloud Control,elasticache,GlobalReplicationGroup,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has elasticache); on the schema fake only,aws_elasticache_global_replication_group,yes,0
 ACK,elasticache,ReplicationGroup,moto,never,,aws_elasticache_replication_group,yes,
 Cloud Control,elasticbeanstalk,Application,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has elasticbeanstalk); on the schema fake only,aws_elastic_beanstalk_application,yes,0
 Cloud Control,elasticbeanstalk,ApplicationVersion,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has elasticbeanstalk); on the schema fake only,aws_elastic_beanstalk_application_version,yes,0
@@ -547,6 +552,7 @@ Cloud Control,elasticloadbalancingv2,TrustStore,schema fake only,never,unproven 
 Cloud Control,elasticloadbalancingv2,TrustStoreRevocation,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has elbv2); on the schema fake only,,none,0
 Cloud Control,elementalinference,Dictionary,schema fake only,never,unproven on moto: moto 5.2.5 has no elementalinference; on the schema fake only,,none,0
 Cloud Control,elementalinference,Feed,schema fake only,never,unproven on moto: moto 5.2.5 has no elementalinference; on the schema fake only,,none,0
+Cloud Control,emr,InstanceFleetConfig,schema fake only,never,unproven on moto: no moto proof yet; on the schema fake only,aws_emr_instance_fleet,no,0
 Cloud Control,emr,Step,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has emr); on the schema fake only,,none,0
 Cloud Control,emr,Studio,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has emr); on the schema fake only,aws_emr_studio,no,0
 Cloud Control,emr,StudioSessionMapping,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has emr); on the schema fake only,aws_emr_studio_session_mapping,no,0
@@ -702,6 +708,7 @@ Cloud Control,iot,JobTemplate,schema fake only,never,unproven on moto: no moto b
 Cloud Control,iot,Logging,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has iot); on the schema fake only,aws_iot_logging_options,yes,0
 Cloud Control,iot,MitigationAction,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has iot); on the schema fake only,,none,0
 Cloud Control,iot,OTAUpdate,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has iot); on the schema fake only,,none,0
+Cloud Control,iot,Policy,schema fake only,never,unproven on moto: no moto proof yet; on the schema fake only,aws_iot_policy,yes,0
 Cloud Control,iot,PolicyPrincipalAttachment,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has iot); on the schema fake only,,none,0
 Cloud Control,iot,ProvisioningTemplate,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has iot); on the schema fake only,aws_iot_provisioning_template,yes,2
 Cloud Control,iot,ResourceSpecificLogging,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has iot); on the schema fake only,,none,0
@@ -780,6 +787,7 @@ Cloud Control,kendra,Thesaurus,schema fake only,never,unproven on moto: moto 5.2
 Cloud Control,kendraranking,ExecutionPlan,schema fake only,never,unproven on moto: moto 5.2.5 has no kendraranking; on the schema fake only,,none,0
 Cloud Control,kinesis,Channel,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has kinesis); on the schema fake only,,none,0
 Cloud Control,kinesis,ResourcePolicy,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has kinesis); on the schema fake only,,none,0
+Cloud Control,kinesis,StreamConsumer,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has kinesis); on the schema fake only,aws_kinesis_stream_consumer,yes,0
 Cloud Control,kinesisanalyticsv2,Application,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has kinesisanalyticsv2); on the schema fake only,aws_kinesisanalyticsv2_application,yes,0
 Cloud Control,kinesisvideo,SignalingChannel,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has kinesisvideo); on the schema fake only,,none,0
 Cloud Control,kinesisvideo,Stream,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has kinesisvideo); on the schema fake only,aws_kinesis_video_stream,yes,1
@@ -985,6 +993,7 @@ Cloud Control,omics,Workflow,schema fake only,never,unproven on moto: moto 5.2.5
 Cloud Control,omics,WorkflowVersion,schema fake only,never,unproven on moto: moto 5.2.5 has no omics; on the schema fake only,,none,0
 Cloud Control,opensearch,DataSource,schema fake only,never,unproven on moto: moto 5.2.5 has no opensearch; on the schema fake only,,none,0
 Cloud Control,opensearchserverless,CollectionIndex,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has opensearchserverless); on the schema fake only,,none,0
+Cloud Control,opensearchserverless,SecurityConfig,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has opensearchserverless); on the schema fake only,aws_opensearchserverless_security_config,yes,1
 Cloud Control,opensearchserverless,VpcEndpoint,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has opensearchserverless); on the schema fake only,aws_opensearchserverless_vpc_endpoint,yes,0
 Cloud Control,opensearchservice,Application,schema fake only,never,unproven on moto: moto 5.2.5 has no opensearch CreateApplication; on the schema fake only,,none,0
 ACK,organizations,AccountPlacement,moto,"pending: organization-level identity (plan 7.5); the sandbox account is a member, not the management account","organization-level identity (plan 7.5); the sandbox account is a member, not the management account",aws_organizations_account,yes,
@@ -1065,7 +1074,22 @@ Cloud Control,rds,Deployment,schema fake only,never,unproven on moto: no moto ba
 Cloud Control,rds,EventSubscription,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has rds); on the schema fake only,aws_db_event_subscription,yes,0
 Cloud Control,rds,Integration,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has rds); on the schema fake only,,none,0
 ACK,rds,OptionGroup,moto,"PASS, `ackx-11161114-80b7` (2026-11-16), on `oracle-se2` 19's `STATSPACK` and `NATIVE_NETWORK_ENCRYPTION`, which need no setting, port or security group (MySQL's MEMCACHED needs a port and a security group, so real RDS refused the whole change in `ackx-11160415-8b7c`)",,aws_db_option_group,yes,
+ACK,redshift,Cluster,moto,never,,aws_redshift_cluster,yes,
+ACK,redshift,ClusterParameterGroup,moto,never,,aws_redshift_parameter_group,yes,
+ACK,redshift,ClusterSubnetGroup,moto,never,,aws_redshift_subnet_group,yes,
+Cloud Control,redshift,EndpointAccess,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,aws_redshift_endpoint_access,yes,0
+Cloud Control,redshift,EndpointAuthorization,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,aws_redshift_endpoint_authorization,no,0
+Cloud Control,redshift,EventSubscription,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,aws_redshift_event_subscription,yes,0
+Cloud Control,redshift,Integration,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,,none,0
+Cloud Control,redshift,QEV2IdcApplication,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,,none,0
+Cloud Control,redshift,RedshiftIdcApplication,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,,none,0
+Cloud Control,redshift,ScheduledAction,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,aws_redshift_scheduled_action,yes,0
+Cloud Control,redshift,Snapshot,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,,none,0
+Cloud Control,redshift,SnapshotCopyGrant,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,aws_redshift_snapshot_copy_grant,yes,1
+Cloud Control,redshift,SnapshotSchedule,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,aws_redshift_snapshot_schedule aws_redshift_snapshot_schedule_association,yes,0
+Cloud Control,redshift,UsageLimit,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has redshift); on the schema fake only,aws_redshift_usage_limit,yes,1
 Cloud Control,redshiftserverless,Namespace,schema fake only,never,unproven on moto: moto 5.2.5 has no redshiftserverless; on the schema fake only,aws_redshiftserverless_namespace,yes,0
+Cloud Control,redshiftserverless,Snapshot,schema fake only,never,unproven on moto: no moto proof yet; on the schema fake only,aws_redshiftserverless_snapshot,yes,0
 Cloud Control,redshiftserverless,Workgroup,schema fake only,never,unproven on moto: moto 5.2.5 has no redshiftserverless; on the schema fake only,aws_redshiftserverless_workgroup,yes,0
 Cloud Control,refactorspaces,Application,schema fake only,never,unproven on moto: moto 5.2.5 has no refactorspaces; on the schema fake only,,none,0
 Cloud Control,refactorspaces,Environment,schema fake only,never,unproven on moto: moto 5.2.5 has no refactorspaces; on the schema fake only,,none,0
@@ -1281,6 +1305,7 @@ Cloud Control,smsvoice,RegistrationAttachment,schema fake only,never,unproven on
 Cloud Control,smsvoice,ResourcePolicy,schema fake only,never,unproven on moto: moto 5.2.5 has no smsvoice; on the schema fake only,,none,0
 Cloud Control,smsvoice,SenderId,schema fake only,never,unproven on moto: moto 5.2.5 has no smsvoice; on the schema fake only,,none,0
 Cloud Control,smsvoice,VerifiedDestinationNumber,schema fake only,never,unproven on moto: moto 5.2.5 has no smsvoice; on the schema fake only,,none,0
+Cloud Control,ssm,Association,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has ssm); on the schema fake only,aws_ssm_association,yes,2
 Cloud Control,ssm,CloudConnector,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has ssm); on the schema fake only,,none,0
 Cloud Control,ssm,MaintenanceWindow,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has ssm); on the schema fake only,aws_ssm_maintenance_window,yes,0
 Cloud Control,ssm,MaintenanceWindowTarget,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has ssm); on the schema fake only,aws_ssm_maintenance_window_target,yes,1

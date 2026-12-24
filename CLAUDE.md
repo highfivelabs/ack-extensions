@@ -177,22 +177,34 @@ The essentials, in case you can't read it:
   in place by this repository's own checks.
 - A PR carries a walkthrough record, `walkthroughs/<ISSUE>-<slug>.json`,
   committed by its author before the PR is marked ready (no model runs in
-  CI; HFL-1239), when it has an open question for a person (its record has
-  questions, the `preview` label, or a `questions/` file) or changes
-  security (IAM, secrets, auth, a deploy or apply path, or a workflow that
-  gains secrets, a write permission, an environment or a deploy step).
-  Other changes need none, whatever their size (decided by Brandon,
-  2026-12-18, HFL-1404). Routine dependency and toolchain version bumps
-  need none either (decided by Brandon, 2026-12-18, HFL-1414). Such a PR gets a walkthrough page
-  when it is marked ready. The record holds no internal URLs. A PR that changes a UI carries `screens` in its record: before and after screenshots and a recording of any interaction (factory `hack/walkthrough/screens.mjs`, HFL-1401). A PR that contradicts a recorded decision is a blocking
-  finding and goes back to draft. Findings become Linear items the same
-  day. The page link goes on the Linear issue, never in the PR, and
-  neither holds internal URLs. Details: workspace `docs/walkthroughs.md`.
+  CI; HFL-1239), only when it has an open decision for a person: questions
+  with options in the record, a `questions/` or `asks/` file in the diff, or
+  the `preview` label (decided by Brandon, 2026-12-22, HFL-1630; supersedes
+  HFL-1404's security trigger as a reason on its own). A PR with no open
+  decision needs no record and gets no walkthrough page: the `walkthrough`
+  status passes with `not needed: no open decision`, and the PR lists its
+  choices in a short **Decisions made** section in its description instead.
+  When a PR gets a walkthrough page, split questions into **MVP** (`section:
+  "mvp"`, needed for an MVP journey; default for old records) and **Details**
+  (`section: "details"`, deeper design questions; unanswered details can be
+  marked set aside and filed to Linear rather than blocking merge, HFL-1632),
+  the record holds no internal URLs, and
+  if it changes a UI it carries `screens`: before and after screenshots and a
+  recording of any interaction (factory `hack/walkthrough/screens.mjs`,
+  HFL-1401). A PR that contradicts a recorded decision is a blocking finding
+  and goes back to draft. Findings become Linear items the same day. The page
+  link goes on the Linear issue, never in the PR, and neither holds internal
+  URLs. Details: workspace `docs/walkthroughs.md`.
 - Size issues 0, 1, 2, 3, 5 or 8 by PRs, files and decisions needed from a
   person, not hours (HFL-1328). Bigger work is a parent issue that is split;
   its points are the sum of its children. No 13 or 21. At close, record
   elapsed time, agent effort, time waiting on people and one reason for any
   gap. Points measure scope, not time. Anchors: workspace `docs/estimating.md`.
+- Give every issue a size, a project and a milestone when you create or claim
+  it (HFL-1736). An issue in the product's MVP project is in the MVP: add work
+  it turns out to need the same day, and leave taking issues out to a person.
+  Report measured progress, never a duration estimate or a forecast date.
+  Details: workspace `docs/coord-and-linear.md`.
 - Push back with evidence, and pressure-test ideas; don't defer (HFL-1172,
   HFL-1338). Agreement comes from evidence, never from who said it. Don't
   just agree: when there is an empirical case or a strong reason against a
@@ -229,14 +241,21 @@ The essentials, in case you can't read it:
   can explain every line, writes the summary and is the only author: strip
   agent co-author lines and session links. Details: workspace
   `docs/upstream.md`.
+- Put merge order on the first line (HFL-1594). When a PR must merge before
+  or after another, start its body with `Merge before:` or `Merge after:`
+  and the PR reference, above the summary and outside any fold. A PR
+  targeting a non-default branch starts with `Merge after:` naming the PR
+  whose head is that branch. `bin/pr-guard` checks stacked PRs on create and
+  ready, and `bin/merge-list` shows the order beside each PR.
 - Say why it matters (HFL-1508). Every issue and PR states why and its impact
   radius (who or what is affected, seen or hypothetical); a PR body starts
-  with a two-line summary a person can read cold. Our own repositories keep
+  with a two-line summary a person can read cold, immediately below the
+  merge-order line when present. Our own repositories keep
   AI co-author lines and agent-written descriptions.
 - The PR title and body become the squash commit (HFL-1552). Title: the
   issue key, then an imperative summary that stands alone in a log ("HFL-142:
   Split Policy logic from PolicyBinding", never "Fix bug" or "Phase 1"). Body:
-  the summary first, then the problem, why this approach and its
+  the summary, then the problem, why this approach and its
   shortcomings; it never use internal links, and a generated change says what generated it and
   how to regenerate. Re-read both against the final diff before marking ready
   (the title and summary are checked by plugin hook `bin/pr-guard`).

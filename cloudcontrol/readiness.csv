@@ -34,7 +34,7 @@ AWS::ApiGateway::DomainNameAccessAssociation,apigateway,DomainNameAccessAssociat
 AWS::ApiGateway::DomainNameV2,apigateway,DomainNameV2,other,FULLY_MUTABLE,,,ok,1,0,0,0,0,true
 AWS::ApiGateway::GatewayResponse,apigateway,GatewayResponse,other,FULLY_MUTABLE,,GatewayResponse (Cloud Control),ok,0,0,0,0,0,true
 AWS::ApiGateway::Method,apigateway,Method,other,FULLY_MUTABLE,Method,,ok,2,0,0,0,1,false
-AWS::ApiGateway::Model,apigateway,Model,other,FULLY_MUTABLE,,,ok,1,0,0,0,0,true
+AWS::ApiGateway::Model,apigateway,Model,other,FULLY_MUTABLE,,Model (Cloud Control),ok,1,0,0,0,0,true
 AWS::ApiGateway::RequestValidator,apigateway,RequestValidator,other,FULLY_MUTABLE,,RequestValidator (Cloud Control),ok,0,0,0,0,0,true
 AWS::ApiGateway::Resource,apigateway,Resource,other,FULLY_MUTABLE,Resource,,ok,0,0,0,0,0,true
 AWS::ApiGateway::RestApi,apigateway,RestApi,other,FULLY_MUTABLE,RestAPI,,ok,3,0,2,6,1,true
@@ -126,7 +126,7 @@ AWS::AppTest::TestCase,apptest,TestCase,other,FULLY_MUTABLE,,TestCase (Cloud Con
 AWS::APS::AnomalyDetector,aps,AnomalyDetector,application,FULLY_MUTABLE,,AnomalyDetector (Cloud Control),ok,0,0,0,0,0,true
 AWS::APS::ResourcePolicy,aps,ResourcePolicy,application,FULLY_MUTABLE,,ResourcePolicy (Cloud Control),ok,0,0,0,0,0,true
 AWS::APS::RuleGroupsNamespace,aps,RuleGroupsNamespace,application,FULLY_MUTABLE,RuleGroupsNamespace,,ok,0,0,0,0,0,true
-AWS::APS::Scraper,aps,Scraper,application,FULLY_MUTABLE,,,ok,0,0,0,0,2,true
+AWS::APS::Scraper,aps,Scraper,application,FULLY_MUTABLE,,Scraper (Cloud Control),ok,0,0,0,0,2,true
 AWS::APS::Workspace,aps,Workspace,application,FULLY_MUTABLE,Workspace,,ok,0,0,0,0,2,true
 AWS::ARCRegionSwitch::Plan,arcregionswitch,Plan,other,FULLY_MUTABLE,,,ok,8,0,0,0,1,true
 AWS::ARCZonalShift::AutoshiftObserverNotificationStatus,arczonalshift,AutoshiftObserverNotificationStatus,other,IMMUTABLE,,AutoshiftObserverNotificationStatus (Cloud Control),ok,0,0,0,0,0,true
@@ -191,7 +191,7 @@ AWS::Bedrock::FlowVersion,bedrock,FlowVersion,other,FULLY_MUTABLE,,,ok,1,0,0,0,1
 AWS::Bedrock::Guardrail,bedrock,Guardrail,other,FULLY_MUTABLE,,Guardrail (Cloud Control),ok,0,0,0,0,2,true
 AWS::Bedrock::GuardrailVersion,bedrock,GuardrailVersion,other,IMMUTABLE,,GuardrailVersion (Cloud Control),ok,0,0,1,1,2,false
 AWS::Bedrock::IntelligentPromptRouter,bedrock,IntelligentPromptRouter,other,FULLY_MUTABLE,,IntelligentPromptRouter (Cloud Control),ok,0,0,0,0,0,true
-AWS::Bedrock::KnowledgeBase,bedrock,KnowledgeBase,other,FULLY_MUTABLE,,,ok,0,0,0,0,3,true
+AWS::Bedrock::KnowledgeBase,bedrock,KnowledgeBase,other,FULLY_MUTABLE,,KnowledgeBase (Cloud Control),ok,0,0,0,0,3,true
 AWS::Bedrock::KnowledgeBasePolicy,bedrock,KnowledgeBasePolicy,other,FULLY_MUTABLE,,KnowledgeBasePolicy (Cloud Control),ok,0,0,0,0,0,false
 AWS::Bedrock::Prompt,bedrock,Prompt,other,FULLY_MUTABLE,,Prompt (Cloud Control),ok,0,0,0,1,1,true
 AWS::Bedrock::PromptVersion,bedrock,PromptVersion,other,IMMUTABLE,,PromptVersion (Cloud Control),ok,0,0,0,0,1,true
@@ -209,7 +209,7 @@ AWS::BedrockAgentCore::Dataset,bedrockagentcore,Dataset,other,FULLY_MUTABLE,,Dat
 AWS::BedrockAgentCore::Evaluator,bedrockagentcore,Evaluator,other,FULLY_MUTABLE,,Evaluator (Cloud Control),ok,0,0,0,0,1,true
 AWS::BedrockAgentCore::Gateway,bedrockagentcore,Gateway,other,FULLY_MUTABLE,Gateway,,ok,1,0,0,1,3,true
 AWS::BedrockAgentCore::GatewayRateLimit,bedrockagentcore,GatewayRateLimit,other,FULLY_MUTABLE,GatewayRateLimit,,ok,0,0,0,0,0,true
-AWS::BedrockAgentCore::GatewayRule,bedrockagentcore,GatewayRule,other,FULLY_MUTABLE,,,ok,3,0,0,0,0,true
+AWS::BedrockAgentCore::GatewayRule,bedrockagentcore,GatewayRule,other,FULLY_MUTABLE,,GatewayRule (Cloud Control),ok,3,0,0,0,0,true
 AWS::BedrockAgentCore::GatewayTarget,bedrockagentcore,GatewayTarget,other,FULLY_MUTABLE,GatewayTarget,,ok,6,0,0,1,2,true
 AWS::BedrockAgentCore::Harness,bedrockagentcore,Harness,other,FULLY_MUTABLE,Harness,,ok,0,0,0,0,2,true
 AWS::BedrockAgentCore::HarnessEndpoint,bedrockagentcore,HarnessEndpoint,other,FULLY_MUTABLE,HarnessEndpoint,,ok,0,0,1,1,0,true
@@ -723,7 +723,7 @@ AWS::EKS::IdentityProviderConfig,eks,IdentityProviderConfig,platform-foundation,
 AWS::EKS::Nodegroup,eks,Nodegroup,platform-foundation,FULLY_MUTABLE,Nodegroup,,ok,0,0,0,1,2,true
 AWS::EKS::PodIdentityAssociation,eks,PodIdentityAssociation,platform-foundation,FULLY_MUTABLE,PodIdentityAssociation,,ok,0,0,0,0,1,true
 AWS::ElastiCache::CacheCluster,elasticache,CacheCluster,application,FULLY_MUTABLE,CacheCluster,CacheCluster,ok,0,0,2,4,1,true
-AWS::ElastiCache::GlobalReplicationGroup,elasticache,GlobalReplicationGroup,application,FULLY_MUTABLE,,,ok,0,0,4,7,0,true
+AWS::ElastiCache::GlobalReplicationGroup,elasticache,GlobalReplicationGroup,application,FULLY_MUTABLE,,GlobalReplicationGroup (Cloud Control),ok,0,0,4,7,0,true
 AWS::ElastiCache::ParameterGroup,elasticache,ParameterGroup,application,FULLY_MUTABLE,CacheParameterGroup,,ok,0,0,0,0,2,true
 AWS::ElastiCache::ReplicationGroup,elasticache,ReplicationGroup,application,FULLY_MUTABLE,ReplicationGroup,ReplicationGroup,ok,0,0,9,15,3,true
 AWS::ElastiCache::SecurityGroup,elasticache,SecurityGroup,application,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
@@ -750,7 +750,7 @@ AWS::Elasticsearch::Domain,elasticsearch,Domain,other,NON_PROVISIONABLE,Elastics
 AWS::ElementalInference::Dictionary,elementalinference,Dictionary,other,FULLY_MUTABLE,,Dictionary (Cloud Control),ok,0,0,1,1,0,true
 AWS::ElementalInference::Feed,elementalinference,Feed,other,FULLY_MUTABLE,,Feed (Cloud Control),ok,0,0,0,0,1,true
 AWS::EMR::Cluster,emr,Cluster,other,FULLY_MUTABLE,,,ok,8,1,5,8,3,true
-AWS::EMR::InstanceFleetConfig,emr,InstanceFleetConfig,other,FULLY_MUTABLE,,,ok,1,0,0,1,0,true
+AWS::EMR::InstanceFleetConfig,emr,InstanceFleetConfig,other,FULLY_MUTABLE,,InstanceFleetConfig (Cloud Control),ok,1,0,0,1,0,true
 AWS::EMR::InstanceGroupConfig,emr,InstanceGroupConfig,other,FULLY_MUTABLE,,,ok,1,0,0,1,0,true
 AWS::EMR::SecurityConfiguration,emr,SecurityConfiguration,other,IMMUTABLE,SecurityConfiguration,,ok,1,1,0,0,0,true
 AWS::EMR::Step,emr,Step,other,IMMUTABLE,,Step (Cloud Control),ok,0,0,0,0,0,true
@@ -952,7 +952,7 @@ AWS::IoT::JobTemplate,iot,JobTemplate,other,IMMUTABLE,,JobTemplate (Cloud Contro
 AWS::IoT::Logging,iot,Logging,other,FULLY_MUTABLE,,Logging (Cloud Control),ok,0,0,0,0,1,true
 AWS::IoT::MitigationAction,iot,MitigationAction,other,FULLY_MUTABLE,,MitigationAction (Cloud Control),ok,0,0,0,0,1,true
 AWS::IoT::OTAUpdate,iot,OTAUpdate,other,FULLY_MUTABLE,,OTAUpdate (Cloud Control),ok,0,0,1,4,1,true
-AWS::IoT::Policy,iot,Policy,other,FULLY_MUTABLE,,,ok,1,0,0,0,1,true
+AWS::IoT::Policy,iot,Policy,other,FULLY_MUTABLE,,Policy (Cloud Control),ok,1,0,0,0,1,true
 AWS::IoT::PolicyPrincipalAttachment,iot,PolicyPrincipalAttachment,other,IMMUTABLE,,PolicyPrincipalAttachment (Cloud Control),ok,0,0,0,0,0,true
 AWS::IoT::ProvisioningTemplate,iot,ProvisioningTemplate,other,FULLY_MUTABLE,,ProvisioningTemplate (Cloud Control),ok,0,0,0,0,2,true
 AWS::IoT::ResourceSpecificLogging,iot,ResourceSpecificLogging,other,FULLY_MUTABLE,,ResourceSpecificLogging (Cloud Control),ok,0,0,0,0,0,true
@@ -1037,7 +1037,7 @@ AWS::KendraRanking::ExecutionPlan,kendraranking,ExecutionPlan,other,FULLY_MUTABL
 AWS::Kinesis::Channel,kinesis,Channel,other,FULLY_MUTABLE,,Channel (Cloud Control),ok,0,0,0,0,1,true
 AWS::Kinesis::ResourcePolicy,kinesis,ResourcePolicy,other,FULLY_MUTABLE,,ResourcePolicy (Cloud Control),ok,0,0,0,0,0,false
 AWS::Kinesis::Stream,kinesis,Stream,other,FULLY_MUTABLE,Stream,,ok,0,0,0,1,0,true
-AWS::Kinesis::StreamConsumer,kinesis,StreamConsumer,other,IMMUTABLE,,,ok,0,0,0,0,0,true
+AWS::Kinesis::StreamConsumer,kinesis,StreamConsumer,other,IMMUTABLE,,StreamConsumer (Cloud Control),ok,0,0,0,0,0,true
 AWS::KinesisAnalytics::Application,kinesisanalytics,Application,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
 AWS::KinesisAnalytics::ApplicationOutput,kinesisanalytics,ApplicationOutput,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
 AWS::KinesisAnalytics::ApplicationReferenceDataSource,kinesisanalytics,ApplicationReferenceDataSource,other,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
@@ -1301,7 +1301,7 @@ AWS::OpenSearchServerless::CollectionGroup,opensearchserverless,CollectionGroup,
 AWS::OpenSearchServerless::CollectionIndex,opensearchserverless,CollectionIndex,other,FULLY_MUTABLE,,CollectionIndex (Cloud Control),ok,0,0,0,0,0,false
 AWS::OpenSearchServerless::Index,opensearchserverless,Index,other,FULLY_MUTABLE,,,ok,1,0,1,2,0,true
 AWS::OpenSearchServerless::LifecyclePolicy,opensearchserverless,LifecyclePolicy,other,FULLY_MUTABLE,LifecyclePolicy,,ok,0,0,0,0,0,true
-AWS::OpenSearchServerless::SecurityConfig,opensearchserverless,SecurityConfig,other,FULLY_MUTABLE,,,ok,0,0,1,1,0,true
+AWS::OpenSearchServerless::SecurityConfig,opensearchserverless,SecurityConfig,other,FULLY_MUTABLE,,SecurityConfig (Cloud Control),ok,0,0,1,1,0,true
 AWS::OpenSearchServerless::SecurityPolicy,opensearchserverless,SecurityPolicy,other,FULLY_MUTABLE,SecurityPolicy,,ok,0,0,0,0,1,true
 AWS::OpenSearchServerless::VpcEndpoint,opensearchserverless,VpcEndpoint,other,FULLY_MUTABLE,,VpcEndpoint (Cloud Control),ok,0,0,0,0,0,true
 AWS::OpenSearchService::Application,opensearchservice,Application,application,FULLY_MUTABLE,,Application (Cloud Control),ok,2,0,1,1,1,true
@@ -1431,24 +1431,24 @@ AWS::RDS::EventSubscription,rds,EventSubscription,application,FULLY_MUTABLE,,Eve
 AWS::RDS::GlobalCluster,rds,GlobalCluster,application,FULLY_MUTABLE,GlobalCluster,,ok,0,0,0,0,0,true
 AWS::RDS::Integration,rds,Integration,application,FULLY_MUTABLE,,Integration (Cloud Control),ok,0,0,0,0,1,true
 AWS::RDS::OptionGroup,rds,OptionGroup,application,FULLY_MUTABLE,,OptionGroup,ok,0,0,0,0,1,true
-AWS::Redshift::Cluster,redshift,Cluster,application,FULLY_MUTABLE,,,ok,0,0,2,6,4,true
-AWS::Redshift::ClusterParameterGroup,redshift,ClusterParameterGroup,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
+AWS::Redshift::Cluster,redshift,Cluster,application,FULLY_MUTABLE,,Cluster,ok,0,0,2,6,4,true
+AWS::Redshift::ClusterParameterGroup,redshift,ClusterParameterGroup,application,FULLY_MUTABLE,,ClusterParameterGroup,ok,0,0,0,0,0,true
 AWS::Redshift::ClusterSecurityGroup,redshift,ClusterSecurityGroup,application,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
 AWS::Redshift::ClusterSecurityGroupIngress,redshift,ClusterSecurityGroupIngress,application,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::Redshift::ClusterSubnetGroup,redshift,ClusterSubnetGroup,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
-AWS::Redshift::EndpointAccess,redshift,EndpointAccess,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
-AWS::Redshift::EndpointAuthorization,redshift,EndpointAuthorization,application,FULLY_MUTABLE,,,ok,0,0,0,1,0,true
-AWS::Redshift::EventSubscription,redshift,EventSubscription,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
-AWS::Redshift::Integration,redshift,Integration,application,FULLY_MUTABLE,,,ok,0,0,0,0,1,true
-AWS::Redshift::QEV2IdcApplication,redshift,QEV2IdcApplication,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
-AWS::Redshift::RedshiftIdcApplication,redshift,RedshiftIdcApplication,application,FULLY_MUTABLE,,,ok,0,0,0,2,0,true
-AWS::Redshift::ScheduledAction,redshift,ScheduledAction,application,FULLY_MUTABLE,,,ok,0,0,0,0,1,true
-AWS::Redshift::Snapshot,redshift,Snapshot,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
-AWS::Redshift::SnapshotCopyGrant,redshift,SnapshotCopyGrant,application,FULLY_MUTABLE,,,ok,0,0,1,1,0,true
-AWS::Redshift::SnapshotSchedule,redshift,SnapshotSchedule,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
-AWS::Redshift::UsageLimit,redshift,UsageLimit,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,true
+AWS::Redshift::ClusterSubnetGroup,redshift,ClusterSubnetGroup,application,FULLY_MUTABLE,,ClusterSubnetGroup,ok,0,0,0,0,0,true
+AWS::Redshift::EndpointAccess,redshift,EndpointAccess,application,FULLY_MUTABLE,,EndpointAccess (Cloud Control),ok,0,0,0,0,0,true
+AWS::Redshift::EndpointAuthorization,redshift,EndpointAuthorization,application,FULLY_MUTABLE,,EndpointAuthorization (Cloud Control),ok,0,0,0,1,0,true
+AWS::Redshift::EventSubscription,redshift,EventSubscription,application,FULLY_MUTABLE,,EventSubscription (Cloud Control),ok,0,0,0,0,0,true
+AWS::Redshift::Integration,redshift,Integration,application,FULLY_MUTABLE,,Integration (Cloud Control),ok,0,0,0,0,1,true
+AWS::Redshift::QEV2IdcApplication,redshift,QEV2IdcApplication,application,FULLY_MUTABLE,,QEV2IdcApplication (Cloud Control),ok,0,0,0,0,0,true
+AWS::Redshift::RedshiftIdcApplication,redshift,RedshiftIdcApplication,application,FULLY_MUTABLE,,RedshiftIdcApplication (Cloud Control),ok,0,0,0,2,0,true
+AWS::Redshift::ScheduledAction,redshift,ScheduledAction,application,FULLY_MUTABLE,,ScheduledAction (Cloud Control),ok,0,0,0,0,1,true
+AWS::Redshift::Snapshot,redshift,Snapshot,application,FULLY_MUTABLE,,Snapshot (Cloud Control),ok,0,0,0,0,0,true
+AWS::Redshift::SnapshotCopyGrant,redshift,SnapshotCopyGrant,application,FULLY_MUTABLE,,SnapshotCopyGrant (Cloud Control),ok,0,0,1,1,0,true
+AWS::Redshift::SnapshotSchedule,redshift,SnapshotSchedule,application,FULLY_MUTABLE,,SnapshotSchedule (Cloud Control),ok,0,0,0,0,0,true
+AWS::Redshift::UsageLimit,redshift,UsageLimit,application,FULLY_MUTABLE,,UsageLimit (Cloud Control),ok,0,0,0,0,0,true
 AWS::RedshiftServerless::Namespace,redshiftserverless,Namespace,other,FULLY_MUTABLE,,Namespace (Cloud Control),ok,0,0,3,5,4,true
-AWS::RedshiftServerless::Snapshot,redshiftserverless,Snapshot,other,FULLY_MUTABLE,,,ok,0,2,0,0,0,true
+AWS::RedshiftServerless::Snapshot,redshiftserverless,Snapshot,other,FULLY_MUTABLE,,Snapshot (Cloud Control),ok,0,2,0,0,0,true
 AWS::RedshiftServerless::Workgroup,redshiftserverless,Workgroup,other,FULLY_MUTABLE,,Workgroup (Cloud Control),ok,0,0,4,7,0,true
 AWS::RefactorSpaces::Application,refactorspaces,Application,other,IMMUTABLE,,Application (Cloud Control),ok,0,0,0,1,1,true
 AWS::RefactorSpaces::Environment,refactorspaces,Environment,other,FULLY_MUTABLE,,Environment (Cloud Control),ok,0,0,3,3,1,true
@@ -1720,7 +1720,7 @@ AWS::SNS::TopicPolicy,sns,TopicPolicy,application,NON_PROVISIONABLE,,,not provis
 AWS::SQS::Queue,sqs,Queue,application,FULLY_MUTABLE,Queue,,ok,2,0,0,0,0,true
 AWS::SQS::QueueInlinePolicy,sqs,QueueInlinePolicy,application,FULLY_MUTABLE,,,ok,0,0,0,0,0,false
 AWS::SQS::QueuePolicy,sqs,QueuePolicy,application,NON_PROVISIONABLE,,,not provisionable,0,0,0,0,0,false
-AWS::SSM::Association,ssm,Association,application,FULLY_MUTABLE,,,ok,0,0,0,1,2,true
+AWS::SSM::Association,ssm,Association,application,FULLY_MUTABLE,,Association (Cloud Control),ok,0,0,0,1,2,true
 AWS::SSM::CloudConnector,ssm,CloudConnector,application,FULLY_MUTABLE,,CloudConnector (Cloud Control),ok,0,0,0,0,1,true
 AWS::SSM::Document,ssm,Document,application,FULLY_MUTABLE,Document,,ok,1,0,1,2,1,true
 AWS::SSM::MaintenanceWindow,ssm,MaintenanceWindow,application,FULLY_MUTABLE,,MaintenanceWindow (Cloud Control),ok,0,0,0,0,0,true

@@ -5,6 +5,13 @@ design and the reasons are in `docs/plan.md`.
 
 ## Unreleased
 
+### Added
+
+- **`LogGroup` `spec.metricFilters`** (`cloudwatchlogs.aws.hfl.dev`). A list
+  is made the group's metric filters exactly: filters not in it are deleted,
+  and `[]` deletes them all. A `LogGroup` without the field leaves the
+  group's filters alone.
+
 ### Fixed
 
 - The ElastiCache manager may read ACK's cache parameter groups, subnet

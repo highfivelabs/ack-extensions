@@ -177,6 +177,15 @@ var Curated = map[string][]string{
 		"s3express:GetBucketPolicy", "s3express:PutBucketPolicy", "s3express:DeleteBucketPolicy",
 		"s3express:ListTagsForResource", "s3express:TagResource", "s3express:UntagResource",
 	},
+	// A cluster's roles are handed to Redshift; a managed admin password is a
+	// Secrets Manager secret Redshift makes as the caller; a customer KMS key
+	// is granted to Redshift; the first cluster makes its service-linked role.
+	"Cluster.redshift": {
+		"iam:PassRole", "iam:CreateServiceLinkedRole", "kms:DescribeKey", "kms:CreateGrant", "kms:GenerateDataKey", "kms:Decrypt",
+		"secretsmanager:CreateSecret", "secretsmanager:TagResource", "secretsmanager:DescribeSecret",
+		"secretsmanager:UpdateSecret", "secretsmanager:RotateSecret", "secretsmanager:DeleteSecret",
+		"secretsmanager:GetRandomPassword",
+	},
 	// ReplicateKey makes the replica: kms:CreateKey in the replica's region.
 	"ReplicaKey.kms": {"kms:CreateKey"},
 	// The first replication rule makes ECR's service-linked role.

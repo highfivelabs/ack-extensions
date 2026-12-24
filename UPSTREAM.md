@@ -36,8 +36,10 @@ factory's daily watch. Change both together; `task upstream:yaml-check`
 | cloudtrail-controller | `v1.10.0` | `2cffdfa083fc390d5d9ad4ddb3ed468417ecd641` | not a module here: ACK's `Trail` and `EventDataStore` are left to it (the generator ignores every CloudTrail resource), extended by our cloudtrail manager (`docs/extensions.md`; `docs/plan.md` open question 26, answered 2026-11-23), which reads ACK's `Trail` as unstructured; its `Trail` CRD is copied into `hack/ack-crds` for the tests; the CloudTrail SDK client is at its version (`service/cloudtrail` `v1.47.2`, on aws-sdk-go-v2 `v1.41.5` as this repository is) |
 | cloudwatchlogs-controller | `v1.11.0` | `7f4e9382b1affeb5280724bd7c01a5022fe54f72` | not a module here: its `LogGroup` generator entry, hook templates and hand-written code copied into `services/cloudwatchlogs` for our fixed copy, `cloudwatchlogs.aws.hfl.dev` `LogGroup` (with `spec.logGroupClass`) |
 | efs-controller | `v1.9.0` | `4bea998f5732ab6d21d225824e09588c7248cb67` | not a module here: its `FileSystem` and `MountTarget` generator entries, hook templates and hand-written code copied into `services/efs` for our fixed copies, `efs.aws.hfl.dev` `FileSystem` and `MountTarget` (`FileSystemPolicy` is ours, generated from `PutFileSystemPolicy`) |
+| redshift-controller | `main` | `7b7f62e62e54f624b4e111285ea7b077684aeb9a` | not a module here, and no release: its `generator.yaml`, `metadata.yaml`, hook templates and hand-written `Cluster`, `ClusterParameterGroup` and `ClusterSubnetGroup` code copied into `services/redshift` (import paths only), generated from the `v1.47.3` models it was generated from; retires when ACK releases the controller |
 | elasticache-controller | `v1.13.0` | `2c1bbfbc231a32023bed41761760bae7ad088eba` | not a module here: its `CacheCluster` and `ReplicationGroup` generator entries, hook templates and hand-written code copied into `services/elasticache` for our fixed copies, `elasticache.aws.hfl.dev` `CacheCluster` and `ReplicationGroup` |
 | aws-sdk-go-v2 models | `v1.34.0` | tag | the Smithy model the generator reads (`--aws-sdk-go-version`), the version rds-controller `v1.14.2` was generated from |
+| aws-sdk-go-v2 models (redshift) | `v1.47.3` | tag | the Smithy model the generator reads for redshift alone |
 | aws-sdk-go-v2 models (s3) | `v1.41.5` | tag | the Smithy model the generator reads for s3 alone (`hack/generate.sh`, `SDK_VERSION_FOR`): the version s3-controller `v1.15.0` was generated from (its `ack-generate-metadata.yaml`), so our copy of its `Bucket` is generated the same |
 
 The runtime, code generator and controllers move together: ACK releases
@@ -100,6 +102,15 @@ and what changed.
 
 | Our file | Source | Source commit | Change |
 | --- | --- | --- | --- |
+| `services/redshift/generator.yaml` | redshift-controller `generator.yaml` | `7b7f62e62e54f624b4e111285ea7b077684aeb9a` | none |
+| `services/redshift/metadata.yaml` | redshift-controller `metadata.yaml` | `7b7f62e62e54f624b4e111285ea7b077684aeb9a` | none |
+| `services/redshift/templates/hooks/cluster/{sdk_create_post_set_output,sdk_delete_post_build_request,sdk_delete_post_request,sdk_delete_pre_build_request,sdk_read_many_post_set_output,sdk_update_post_build_request,sdk_update_post_set_output}.go.tpl` | redshift-controller `templates/hooks/cluster/` | `7b7f62e62e54f624b4e111285ea7b077684aeb9a` | none |
+| `services/redshift/templates/hooks/cluster_parameter_group/{sdk_create_post_set_output,sdk_read_many_post_set_output}.go.tpl` | redshift-controller `templates/hooks/cluster_parameter_group/` | `7b7f62e62e54f624b4e111285ea7b077684aeb9a` | none |
+| `services/redshift/templates/hooks/cluster_subnet_group/sdk_read_many_post_set_output.go.tpl` | redshift-controller `templates/hooks/cluster_subnet_group/` | `7b7f62e62e54f624b4e111285ea7b077684aeb9a` | none |
+| `services/redshift/pkg/resource/cluster/{hooks,hooks_test}.go` | redshift-controller `pkg/resource/cluster/` | `7b7f62e62e54f624b4e111285ea7b077684aeb9a` | import paths; one condition rewritten for staticcheck; the test's fake manager is a loopback server through `pkg/fakeaws`, and two `errors.Is` |
+| `services/redshift/pkg/resource/cluster_parameter_group/{hooks,hooks_test}.go` | redshift-controller `pkg/resource/cluster_parameter_group/` | `7b7f62e62e54f624b4e111285ea7b077684aeb9a` | import paths |
+| `services/redshift/pkg/resource/cluster_subnet_group/hooks.go` | redshift-controller `pkg/resource/cluster_subnet_group/hooks.go` | `7b7f62e62e54f624b4e111285ea7b077684aeb9a` | import paths |
+| `services/cloudwatchlogs/pkg/resource/log_group/metric_filters.go` | cloudwatchlogs-controller PR #61 `pkg/resource/log_group/hook.go` | `19597c978e9426cd6afeb006426306246a8a2e2b` (PR head) | omitted `metricFilters` leaves the group's filters alone; declared order and AWS's default unit are not a difference |
 | `services/iam/apis/v1alpha1/role_policy_attachment.go` | iam-controller PR #184 `apis/v1alpha1/role_policy_attachment.go` | `78eb350ec61caa74b08e8242380b0545164b5576` (PR head) | none (package path only) |
 | `services/iam/pkg/resource/role_policy_attachment/{delta,descriptor,identifiers,manager,manager_factory,resource,sdk}.go` | iam-controller PR #184 `pkg/resource/role_policy_attachment/` | `78eb350e…` | import path; API group `iam.aws.hfl.dev` |
 | `services/iam/pkg/resource/role_policy_attachment/references.go` | iam-controller PR #184 | `78eb350e…` | import path; API group; `roleRef`/`policyRef` resolve to ACK's own `Role`/`Policy` (`iam.services.k8s.aws`, from ACK's module); RBAC markers to read them |
@@ -256,6 +267,7 @@ Written here: `services/rds/apis/v1alpha1/db_proxy_target.go`,
 
 | PR | Head copied | State (2026-11-08) |
 | --- | --- | --- |
+| aws-controllers-k8s/cloudwatchlogs-controller#61 | `19597c97` | open (read 2026-12-22) |
 | aws-controllers-k8s/iam-controller#184 | `78eb350e` | open, conflicts with base, last updated 2026-07-15; head unchanged |
 | aws-controllers-k8s/kms-controller#112 | `eb4057e4` | open, conflicts with base, not approved, last updated 2026-10-18; a maintainer's review reports its calls act on the primary key |
 | aws-controllers-k8s/rds-controller#257 | `32c3cb23` | open, conflicts with base, last updated 2026-06-19; head unchanged |

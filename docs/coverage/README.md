@@ -14,8 +14,8 @@ This directory measures how much of AWS is covered by Kubernetes kinds: by the c
 | --- | ---: | ---: | ---: |
 | In the CloudFormation schemas (the denominator) | 1,878 | 31,805 | 85,831 |
 | Covered by an official ACK kind | 267 | 5,316 (16.7%) | 6,044 (7.0%) |
-| Covered by ours, beyond official | 1,392 | 18,973 (59.7%) | 20,228 (23.6%) |
-| Covered by neither | 219 | 7,516 (23.6%) | 59,559 (69.4%) |
+| Covered by ours, beyond official | 1,417 | 19,330 (60.8%) | 20,599 (24.0%) |
+| Covered by neither | 194 | 7,159 (22.5%) | 59,188 (69.0%) |
 | Matched by the Terraform `aws` provider (estimate, [below](#terraform), of the per-path attributes) | | | about 55,279 (64.4%), at least 41,864 (48.8%) |
 
 ## Files
@@ -48,8 +48,8 @@ An identity is **official** when an official kind covers it at any of its paths,
 
 | | Resources (official / ours beyond) | Attributes | Official | Ours beyond | Uncovered |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Per path (before) | 1,878 (267 / 1,392) | 85,831 | 7.0% | 23.6% | 69.4% |
-| Distinct (after) | 1,878 (267 / 1,392) | 31,805 | 16.7% | 59.7% | 23.6% |
+| Per path (before) | 1,878 (267 / 1,417) | 85,831 | 7.0% | 24.0% | 69.0% |
+| Distinct (after) | 1,878 (267 / 1,417) | 31,805 | 16.7% | 60.8% | 22.5% |
 
 The services that move most, by attributes (per path, then distinct):
 
@@ -62,9 +62,9 @@ The services that move most, by attributes (per path, then distinct):
 | `sagemaker` | 1,469 → 1,177 | 49.9% → 47.7% | 25.4% → 28.5% | 24.7% → 23.7% |
 | `medialive` | 1,115 → 917 | 0.0% → 0.0% | 12.9% → 15.7% | 87.1% → 84.3% |
 | `batch` | 456 → 288 | 0.0% → 0.0% | 100.0% → 100.0% | 0.0% → 0.0% |
-| `emr` | 375 → 211 | 0.5% → 0.9% | 9.3% → 16.6% | 90.1% → 82.5% |
+| `emr` | 375 → 211 | 0.5% → 0.9% | 18.7% → 33.2% | 80.8% → 65.9% |
 | `pinpoint` | 494 → 335 | 0.0% → 0.0% | 7.5% → 9.3% | 92.5% → 90.7% |
-| `bedrockagentcore` | 833 → 701 | 36.4% → 43.2% | 31.9% → 35.4% | 31.7% → 21.4% |
+| `bedrockagentcore` | 833 → 701 | 36.4% → 43.2% | 37.0% → 40.1% | 26.7% → 16.7% |
 
 Limits of the rule:
 
@@ -99,14 +99,14 @@ Services do not matter equally: `quicksight` alone has more attributes than all 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | platform-foundation | 16 | 241 | 22.8% | 61.0% | 2,301 | 29.2% | 44.6% | ~51.5% (≥43.5%) |
 | security-adjacent | 18 | 112 | 12.5% | 68.8% | 1,595 | 22.3% | 66.8% | ~74.1% (≥72.0%) |
-| application | 33 | 263 | 40.3% | 45.2% | 4,615 | 48.8% | 31.7% | ~50.8% (≥46.4%) |
-| other | 238 | 1,262 | 7.3% | 83.1% | 23,294 | 8.7% | 66.2% | ~65.4% (≥48.5%) |
+| application | 33 | 263 | 40.3% | 51.7% | 4,615 | 48.8% | 35.5% | ~50.8% (≥46.4%) |
+| other | 238 | 1,262 | 7.3% | 83.8% | 23,294 | 8.7% | 67.0% | ~65.4% (≥48.5%) |
 
 | Tier | Services | Resources | ACK | Ours beyond | Attributes | ACK | Ours beyond | Terraform (estimate) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 16 | 241 | 22.8% | 61.0% | 2,301 | 29.2% | 44.6% | ~51.5% (≥43.5%) |
-| 2 | 51 | 375 | 32.0% | 52.3% | 6,210 | 42.0% | 40.7% | ~57.9% (≥54.2%) |
-| 3 | 238 | 1,262 | 7.3% | 83.1% | 23,294 | 8.7% | 66.2% | ~65.4% (≥48.5%) |
+| 2 | 51 | 375 | 32.0% | 56.8% | 6,210 | 42.0% | 43.5% | ~57.9% (≥54.2%) |
+| 3 | 238 | 1,262 | 7.3% | 83.8% | 23,294 | 8.7% | 67.0% | ~65.4% (≥48.5%) |
 
 **The foundation gap report.** [foundation.md](foundation.md) ranks every resource of the platform-foundation and security-adjacent categories as a work queue for the kind agents: ACK coverage, ours, what is missing (whole resources first, then the attributes that matter), whether upstream has it or is building it (ACK controller releases, `generator.yaml` ignore lists, open pull requests and `community` issues, all read-only), how many of the 40 tracked terraform-aws-modules need it, whether moto 5.2.5 implements the API (we can only prove kinds against moto), a size estimate and the proposed kinds. Its numbers are regenerated; its research is `hack/coverage/foundation.yaml`.
 
@@ -130,13 +130,13 @@ Services do not matter equally: `quicksight` alone has more attributes than all 
 
 | Tier | Rule | Official | Ours |
 | --- | --- | ---: | ---: |
-| `exact` | the same path, names compared lower-cased without punctuation, `[]` and `{}` kept (`DBInstanceClass` and `dbInstanceClass`; ACK's `{quantity, items[]}` wrappers count as the list) | 5,185 | 20,344 |
+| `exact` | the same path, names compared lower-cased without punctuation, `[]` and `{}` kept (`DBInstanceClass` and `dbInstanceClass`; ACK's `{quantity, items[]}` wrappers count as the list) | 5,185 | 20,711 |
 | `alias` | a path-prefix rename written by hand in `mappings.yaml` (`ingressRules[]` is `SecurityGroupIngress[]`) | 145 | 25 |
 | `tags-map` | CloudFormation's `Tags[].Key` and `Tags[].Value` against ACK's `tags{}` map | 74 | 2 |
 | `free-form` | the CRD takes a free-form value (`x-kubernetes-preserve-unknown-fields`) above the CloudFormation path, so it covers everything under it | 0 | 0 |
 | `structured` | CloudFormation takes a free-form object where the CRD has a map or declared structure under the same name (WAFv2 `Method` and `{}`, DynamoDB `KeySchema`) | 109 | 0 |
-| `primary-name` | ACK's `name` field against the one writable primary-identifier property (`ClusterName`) | 35 | 3 |
-| `name-suffix` | same parent, the last name of one ends with the other (`description` and `GroupDescription`, `policy` and `KeyPolicy`), unique both ways | 52 | 6 |
+| `primary-name` | ACK's `name` field against the one writable primary-identifier property (`ClusterName`) | 35 | 4 |
+| `name-suffix` | same parent, the last name of one ends with the other (`description` and `GroupDescription`, `policy` and `KeyPolicy`), unique both ways | 52 | 9 |
 | `name-variant` | same path after canonicalizing each name: plurals, `identifier` and `id`, `Ids` and `s`, `enableFoo` and `fooEnabled`, `*Tags`, `tagKey` and `key`; unique both ways | 28 | 2 |
 | `tail-4` | the last four names agree (a wrapper above them was renamed or dropped) and the list depth is the same, unique both ways | 30 | 10 |
 | `tail-3` | the same, last three names | 77 | 62 |
@@ -253,7 +253,7 @@ This repository's own pins (`UPSTREAM.md`) cover only a few of these controllers
 
 ## Known error and caveats
 
-- **Unmapped.** Of the 7,547 spec paths in the 267 official CRDs mapped to a CloudFormation resource, 1,524 matched no CloudFormation property (**unmapped = 1,524**). Some are ACK-only fields (`clientRequestToken`, cross-resource helpers, fields ACK takes from the SDK that CloudFormation lacks); the rest are renames the matcher missed. Ours: 210 of 20,810 spec paths unmapped. Both are listed per resource as `official_unmapped` and `ours_unmapped` in `resources.csv` and per attribute by `-explain`.
+- **Unmapped.** Of the 7,547 spec paths in the 267 official CRDs mapped to a CloudFormation resource, 1,524 matched no CloudFormation property (**unmapped = 1,524**). Some are ACK-only fields (`clientRequestToken`, cross-resource helpers, fields ACK takes from the SDK that CloudFormation lacks); the rest are renames the matcher missed. Ours: 228 of 21,199 spec paths unmapped. Both are listed per resource as `official_unmapped` and `ours_unmapped` in `resources.csv` and per attribute by `-explain`.
 - **Upper bound on the understatement.** Where ACK covers a property under a name the matcher cannot pair, official coverage is under-counted. A resource's misses cannot exceed the smaller of its unmatched CloudFormation attributes and its unmapped spec paths; summed over every official kind that is **499 attributes (0.6% of the denominator, 8.3% of what is counted as official)**. The real figure is far lower, because most unmapped paths have no CloudFormation counterpart: the spot checks below found about 2% of covered attributes missed.
 - **No false credit from the denominator's shape.** An attribute is a leaf, so a resource with a very deep schema weighs more than a flat one. The largest services by attributes are `quicksight` (51,640, 60.2% of the total), `lex` (2,018, 2.4% of the total), `ec2` (1,495, 1.7% of the total), `sagemaker` (1,469, 1.7% of the total), `medialive` (1,115, 1.3% of the total). Percentages by *resource* are in `services.csv` too (`resources_official / resources_total`). A resource with ACK coverage of one field of a hundred still counts as one official resource.
 - **CloudFormation is not the API.** The denominator is CloudFormation's view of each service. Operations CloudFormation does not model (jobs, executions, one-shot actions, data-plane calls) are not in it, and neither is anything an ACK kind covers that CloudFormation lacks; that is why some kinds are outside it (below). A service ACK covers that CloudFormation has no resource for is not penalised, but it is not credited either.

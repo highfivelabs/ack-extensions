@@ -30,11 +30,36 @@ func (s *Schema) Satisfies(p *Prop, desired, observed any) bool {
 	return s.satisfies(p, desired, observed, 0)
 }
 
+// asDocuments parses the side that is a string holding a JSON object or
+// array, when the other side is one.
+func asDocuments(a, b any) (any, any) {
+	parse := func(v, other any) any {
+		text, ok := v.(string)
+		if !ok {
+			return v
+		}
+		switch other.(type) {
+		case map[string]any, []any:
+		default:
+			return v
+		}
+		var out any
+		if json.Unmarshal([]byte(text), &out) != nil {
+			return v
+		}
+		return out
+	}
+	return parse(a, b), parse(b, a)
+}
+
 func (s *Schema) satisfies(p *Prop, desired, observed any, depth int) bool {
 	if depth > 64 {
 		return reflect.DeepEqual(desired, observed)
 	}
 	p, _ = s.Resolve(p)
+	// A node typed object or string (a policy document) may be written in
+	// one form and read back in the other.
+	desired, observed = asDocuments(desired, observed)
 	switch d := desired.(type) {
 	case map[string]any:
 		o, ok := observed.(map[string]any)

@@ -183,6 +183,11 @@ func (rm *resourceManager) customUpdateLogGroup(
 			return &resource{ko}, err
 		}
 	}
+	if delta.DifferentAt("Spec.MetricFilters") {
+		if err := rm.updateMetricFilters(ctx, desired, latest); err != nil {
+			return &resource{ko}, err
+		}
+	}
 
 	if desired.ko.Spec.RetentionDays != nil {
 		ko.Status.RetentionInDays = desired.ko.Spec.RetentionDays

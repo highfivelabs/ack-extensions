@@ -1,0 +1,60 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlRedshiftEventSubscription",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftEventSubscriptionCreate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:CreateEventSubscription",
+        "redshift:CreateTags",
+        "redshift:DescribeEventSubscriptions",
+        "redshift:DescribeTags"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftEventSubscriptionRead",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DescribeEventSubscriptions",
+        "redshift:DescribeTags"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftEventSubscriptionUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:CreateTags",
+        "redshift:DeleteTags",
+        "redshift:DescribeEventSubscriptions",
+        "redshift:DescribeTags",
+        "redshift:ModifyEventSubscription"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftEventSubscriptionDelete",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:DeleteEventSubscription",
+        "redshift:DeleteTags",
+        "redshift:DescribeEventSubscriptions",
+        "redshift:DescribeTags"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

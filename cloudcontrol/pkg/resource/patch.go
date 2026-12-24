@@ -128,8 +128,9 @@ func mergeOver(s *cfn.Schema, readOnly cfn.PointerSet, ptr string, p *cfn.Prop, 
 		return desired
 	}
 	out := map[string]any{}
+	other := s.OtherAlternatives(p, d)
 	for k, v := range o {
-		if !readOnly.Covers(ptr + "/" + k) {
+		if !other[k] && !readOnly.Covers(ptr+"/"+k) {
 			out[k] = v
 		}
 	}

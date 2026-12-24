@@ -1139,13 +1139,10 @@ became, by the list's rank on that day:
   Formation `Permissions` and `DataLakeSettings` (81, 85) and MediaLive
   `Channel` (82): ACK-generated candidates for a later round (no ACK
   controller for either service).
-- **A CRD that is not clean** (ranks 68, 69, 71, 73, 75, 76, 78, 92 and 93:
-  `BedrockAgentCore::GatewayRule`, `CloudFormation::Stack`,
-  `RedshiftServerless::Snapshot`, `IoT::Policy`,
-  `Lex::Bot`, `ApiGateway::Model`, `EMR::Cluster`,
-  `EMR::InstanceFleetConfig`): preserve-unknown nodes or skipped CEL rules
-  in `cloudcontrol/readiness.csv`, which the batch tool refuses; a gap of
-  the generator, not of the type.
+- **A CRD that is not clean** (of ranks 68 to 93, still unserved:
+  `CloudFormation::Stack`, `Lex::Bot`, `EMR::Cluster`): preserve-unknown
+  nodes or skipped CEL rules in `cloudcontrol/readiness.csv`, which the
+  batch tool refuses; a gap of the generator, not of the type.
 
 Built before this ranking:
 
@@ -3392,6 +3389,79 @@ needs a CloudFormation transform, which Cloud Control does not apply (not
 tried): name an existing function in `rotationLambdaARN`. Give `secretId` as
 the ARN: if the handler reads a name back as an ARN, the create-only
 difference is terminal (not checked).
+
+### 6.51d Five types with free-form nodes (HFL-1580)
+
+IoT `Policy`, API Gateway `Model`, Redshift Serverless `Snapshot`, EMR
+`InstanceFleetConfig` and Bedrock AgentCore `GatewayRule`, added by hand to
+`cloudcontrol/types.yaml` (2026-12-22): the batch tool refuses their
+preserve-unknown nodes or skipped rules, which Cloud Control itself checks.
+Schema fake only; live runs are owed. `CloudFormation::Stack` stays out: a
+kind that runs any template is a security call for the builder.
+
+### 6.51a Types that waited on ACK pull requests, through Cloud Control (HFL-1556)
+
+SSM `Association`, APS `Scraper`, Bedrock `KnowledgeBase`, ElastiCache
+`GlobalReplicationGroup`, Kinesis `StreamConsumer` and OpenSearch
+Serverless `SecurityConfig` are served as Cloud Control kinds (2026-12-22),
+in place of the ACK-generated route the ranking above names. Each retires
+when ACK ships its kind. Schema fake only. Cassandra `Type` stays out: AWS
+lower-cases its create-only field types (`propertyTransform`), which the
+generic reconciler does not apply.
+
+**Redshift stopped waiting on upstream, 2026-12-22** (HFL-1548; section
+3). redshift-controller has no release; its `main` (`7b7f62e`) has
+`Cluster`, `ClusterParameterGroup` and `ClusterSubnetGroup` and ignores
+every other resource. The eleven types it ignores that Cloud Control can
+provision are served as Cloud Control kinds
+(`redshift.cloudcontrol.aws.hfl.dev`: `EndpointAccess`,
+`EndpointAuthorization`, `EventSubscription`, `Integration`,
+`QEV2IdcApplication`, `RedshiftIdcApplication`, `ScheduledAction`,
+`Snapshot`, `SnapshotCopyGrant`, `SnapshotSchedule`, `UsageLimit`), on the
+schema fake only; each retires when ACK ships it. The three on upstream's
+`main` are to be ACK-generated here from that code.
+
+### 6.51 `redshift.aws.hfl.dev` `Cluster`, `ClusterSubnetGroup`, `ClusterParameterGroup`
+
+redshift-controller has no release. Read 2026-12-22: `main` (`7b7f62e`)
+has these three and ignores every other resource, so by section 3 they are
+served here from that code (HFL-1548), and retire when ACK releases it.
+
+- **Copied** (`UPSTREAM.md`): `generator.yaml`, `metadata.yaml`, the hook
+  templates and the hand-written `hooks*.go`, import paths only. Generated
+  by our generator at its pin (`v0.67.0`; upstream's is `v0.69.0`) from the
+  same models (`v1.47.3`): the generated `sdk`, `delta`, `manager`,
+  `references`, `resource` and `tags` files equal upstream's but for import
+  paths and API group.
+- **Proven on moto** (`TestRedshift`): the groups and a single-node cluster
+  made with references between them, then deleted. Upstream's unit tests
+  pass on our generated code.
+- **Not proven:** every modify (moto has no `ModifyClusterSubnetGroup`,
+  `ModifyClusterParameterGroup` or `ModifyClusterIamRoles`), the managed
+  master password, final snapshots and any live run.
+- **Where the manager runs:** an `ACKContext` naming `redshift` runs it.
+  Beside ACK it runs next to an ACK redshift-controller, which has no
+  release to install yet.
+
+Two behaviours to know (both as upstream): a `Cluster` is not deleted
+until it carries `redshift.services.k8s.aws/skip-final-snapshot` or
+`final-snapshot-identifier`, and a changed `masterUserPassword` Secret or
+reference is not sent to AWS.
+
+### 6.52 `cloudwatchlogs.aws.hfl.dev` `LogGroup` `spec.metricFilters`
+
+The metric filter gap (section 5, rank 9; open question 1), filled on our
+copy of `LogGroup` from cloudwatchlogs-controller pull request #61 (open,
+head `19597c9`, read 2026-12-22), by section 3's rule.
+
+- **Differs from the pull request:** there, an omitted list deletes every
+  filter the group has. Here it leaves them alone, so an existing object
+  does not delete filters made elsewhere when the field arrives.
+- **Proven on moto** (`TestLogGroupMetricFilters`): filters put and
+  deleted; a group with no list keeps an outside filter. A change in place
+  is unit-tested only: moto 5.2.5's `PutMetricFilter` adds a second filter
+  of the same name, where AWS replaces it.
+- **Not proven:** a live run; dimensions and default values against AWS.
 
 ## 7. The operator: ACK's identity, beside ACK's controller
 

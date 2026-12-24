@@ -24,7 +24,8 @@ type LogGroupSpec struct {
 	KMSKeyID  *string                                  `json:"kmsKeyID,omitempty"`
 	KMSKeyRef *ackv1alpha1.AWSResourceReferenceWrapper `json:"kmsKeyRef,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="Value is immutable once set"
-	LogGroupClass *string `json:"logGroupClass,omitempty"`
+	LogGroupClass *string                 `json:"logGroupClass,omitempty"`
+	MetricFilters []*PutMetricFilterInput `json:"metricFilters,omitempty"`
 	// +kubebuilder:validation:Required
 	Name                *string                       `json:"name"`
 	RetentionDays       *int64                        `json:"retentionDays,omitempty"`

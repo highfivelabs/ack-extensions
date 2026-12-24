@@ -198,6 +198,7 @@ rules:
   - domainnameaccessassociations
   - domainnames
   - gatewayresponses
+  - models
   - requestvalidators
   - usageplankeys
   - usageplans
@@ -221,6 +222,7 @@ rules:
   - domainnameaccessassociations/status
   - domainnames/status
   - gatewayresponses/status
+  - models/status
   - requestvalidators/status
   - usageplankeys/status
   - usageplans/status
@@ -555,6 +557,7 @@ rules:
   resources:
   - anomalydetectors
   - resourcepolicies
+  - scrapers
   verbs:
   - create
   - delete
@@ -568,6 +571,7 @@ rules:
   resources:
   - anomalydetectors/status
   - resourcepolicies/status
+  - scrapers/status
   verbs:
   - get
   - patch
@@ -889,6 +893,7 @@ rules:
   - guardrailversions
   - intelligentpromptrouters
   - knowledgebasepolicies
+  - knowledgebases
   - prompts
   - promptversions
   - resourcepolicies
@@ -919,6 +924,7 @@ rules:
   - guardrailversions/status
   - intelligentpromptrouters/status
   - knowledgebasepolicies/status
+  - knowledgebases/status
   - prompts/status
   - promptversions/status
   - resourcepolicies/status
@@ -936,6 +942,7 @@ rules:
   - consentportals
   - datasets
   - evaluators
+  - gatewayrules
   - oauth2credentialproviders
   - onlineevaluationconfigs
   - paymentconnectors
@@ -958,6 +965,7 @@ rules:
   - consentportals/status
   - datasets/status
   - evaluators/status
+  - gatewayrules/status
   - oauth2credentialproviders/status
   - onlineevaluationconfigs/status
   - paymentconnectors/status
@@ -2777,6 +2785,26 @@ rules:
   - patch
   - update
 - apiGroups:
+  - elasticache.cloudcontrol.aws.hfl.dev
+  resources:
+  - globalreplicationgroups
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - elasticache.cloudcontrol.aws.hfl.dev
+  resources:
+  - globalreplicationgroups/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
   - elasticbeanstalk.cloudcontrol.aws.hfl.dev
   resources:
   - applications
@@ -2869,6 +2897,7 @@ rules:
 - apiGroups:
   - emr.cloudcontrol.aws.hfl.dev
   resources:
+  - instancefleetconfigs
   - steps
   - studios
   - studiosessionmappings
@@ -2884,6 +2913,7 @@ rules:
 - apiGroups:
   - emr.cloudcontrol.aws.hfl.dev
   resources:
+  - instancefleetconfigs/status
   - steps/status
   - studios/status
   - studiosessionmappings/status
@@ -3688,6 +3718,7 @@ rules:
   - loggings
   - mitigationactions
   - otaupdates
+  - policies
   - policyprincipalattachments
   - provisioningtemplates
   - resourcespecificloggings
@@ -3731,6 +3762,7 @@ rules:
   - loggings/status
   - mitigationactions/status
   - otaupdates/status
+  - policies/status
   - policyprincipalattachments/status
   - provisioningtemplates/status
   - resourcespecificloggings/status
@@ -4093,6 +4125,7 @@ rules:
   resources:
   - channels
   - resourcepolicies
+  - streamconsumers
   verbs:
   - create
   - delete
@@ -4106,6 +4139,7 @@ rules:
   resources:
   - channels/status
   - resourcepolicies/status
+  - streamconsumers/status
   verbs:
   - get
   - patch
@@ -5236,6 +5270,7 @@ rules:
   - opensearchserverless.cloudcontrol.aws.hfl.dev
   resources:
   - collectionindexes
+  - securityconfigs
   - vpcendpoints
   verbs:
   - create
@@ -5249,6 +5284,7 @@ rules:
   - opensearchserverless.cloudcontrol.aws.hfl.dev
   resources:
   - collectionindexes/status
+  - securityconfigs/status
   - vpcendpoints/status
   verbs:
   - get
@@ -5759,9 +5795,50 @@ rules:
   - patch
   - update
 - apiGroups:
+  - redshift.cloudcontrol.aws.hfl.dev
+  resources:
+  - endpointaccesses
+  - endpointauthorizations
+  - eventsubscriptions
+  - integrations
+  - qev2idcapplications
+  - redshiftidcapplications
+  - scheduledactions
+  - snapshotcopygrants
+  - snapshots
+  - snapshotschedules
+  - usagelimits
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - redshift.cloudcontrol.aws.hfl.dev
+  resources:
+  - endpointaccesses/status
+  - endpointauthorizations/status
+  - eventsubscriptions/status
+  - integrations/status
+  - qev2idcapplications/status
+  - redshiftidcapplications/status
+  - scheduledactions/status
+  - snapshotcopygrants/status
+  - snapshots/status
+  - snapshotschedules/status
+  - usagelimits/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
   - redshiftserverless.cloudcontrol.aws.hfl.dev
   resources:
   - namespaces
+  - snapshots
   - workgroups
   verbs:
   - create
@@ -5775,6 +5852,7 @@ rules:
   - redshiftserverless.cloudcontrol.aws.hfl.dev
   resources:
   - namespaces/status
+  - snapshots/status
   - workgroups/status
   verbs:
   - get
@@ -6907,6 +6985,7 @@ rules:
 - apiGroups:
   - ssm.cloudcontrol.aws.hfl.dev
   resources:
+  - associations
   - cloudconnectors
   - maintenancewindows
   - maintenancewindowtargets
@@ -6925,6 +7004,7 @@ rules:
 - apiGroups:
   - ssm.cloudcontrol.aws.hfl.dev
   resources:
+  - associations/status
   - cloudconnectors/status
   - maintenancewindows/status
   - maintenancewindowtargets/status

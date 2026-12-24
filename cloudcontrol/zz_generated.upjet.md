@@ -6,19 +6,19 @@
 
 | | Count |
 | --- | ---: |
-| Cloud Control kinds served | 1373 |
-| with an Upjet resource | 505 |
-| of those, not tested by Upjet's maintainers | 83 |
+| Cloud Control kinds served | 1395 |
+| with an Upjet resource | 523 |
+| of those, not tested by Upjet's maintainers | 85 |
 | kinds with a reference field, before (the overlay alone) | 11 |
-| kinds with a reference field, after (with Upjet's) | 178 |
+| kinds with a reference field, after (with Upjet's) | 183 |
 | reference fields, before | 21 |
-| reference fields, after | 235 |
-| Upjet references applied | 214 |
+| reference fields, after | 240 |
+| Upjet references applied | 219 |
 | Upjet references the overlay already had | 14 |
 | Upjet references that disagree (listed, not applied) | 6 |
-| Upjet references not applied (reason in the CSV) | 448 |
-| example checks | fixture 189, not-expressible 397 |
-| id checks | agrees 314, differs 92, listed 132 |
+| Upjet references not applied (reason in the CSV) | 480 |
+| example checks | fixture 194, not-expressible 410 |
+| id checks | agrees 325, differs 95, listed 137 |
 | late-init checks | agrees 8, n/a 14 |
 | secret checks | listed 1, n/a 2 |
 
@@ -240,6 +240,11 @@
 | `AWS::NetworkManager::TransitGatewayRegistration` | `TransitGatewayArn` | `transitGatewayRef` | `TransitGateway.ec2.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:61414` | `apis/cluster/networkmanager/v1beta1/zz_transitgatewayregistration_types.go:50` |
 | `AWS::NetworkManager::VpcAttachment` | `CoreNetworkId` | `coreNetworkRef` | `CoreNetwork.networkmanager.cloudcontrol.aws.hfl.dev` | `status.coreNetworkId` | `hack/upjet/provider-upjet-aws.json:61501` | `config/cluster/networkmanager/config.go:30` |
 | `AWS::NetworkManager::VpcAttachment` | `VpcArn` | `vpcRef` | `VPC.ec2.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:61516` | `apis/cluster/networkmanager/v1beta2/zz_vpcattachment_types.go:221` |
+| `AWS::ApiGateway::Model` | `RestApiId` | `restApiRef` | `RestAPI.apigateway.services.k8s.aws` | `status.id` | `hack/upjet/provider-upjet-aws.json:3338` | `apis/cluster/apigateway/v1beta1/zz_model_types.go:92` |
+| `AWS::Bedrock::KnowledgeBase` | `RoleArn` | `roleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:14138` | `config/cluster/bedrockagent/config.go:191` |
+| `AWS::Redshift::EventSubscription` | `SnsTopicArn` | `snsTopicRef` | `Topic.sns.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:66379` | `apis/cluster/redshift/v1beta1/zz_eventsubscription_types.go:133` |
+| `AWS::Redshift::ScheduledAction` | `IamRole` | `iamRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:66480` | `apis/cluster/redshift/v1beta2/zz_scheduledaction_types.go:196` |
+| `AWS::Redshift::SnapshotCopyGrant` | `KmsKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:66601` | `apis/cluster/redshift/v1beta1/zz_snapshotcopygrant_types.go:69` |
 
 ## Disagreements
 
@@ -258,15 +263,15 @@ The overlay is kept; each is a gap to settle by hand.
 
 | Reason | References |
 | --- | ---: |
-| nested field | 208 |
-| no top-level property of that name in the CloudFormation schema | 95 |
-| not a string property | 39 |
-| the reference copies a field other than the target's ARN or ID | 33 |
+| nested field | 228 |
+| no top-level property of that name in the CloudFormation schema | 97 |
+| not a string property | 41 |
+| the reference copies a field other than the target's ARN or ID | 36 |
 | our Cloud Control target's identifier does not fit the property | 29 |
+| the target is not served here | 11 |
 | our Cloud Control target has a compound identifier | 10 |
+| ACK's kind serves the target; its ID path is not in `referenceTargets` | 8 |
 | the property is read-only | 8 |
-| ACK's kind serves the target; its ID path is not in `referenceTargets` | 7 |
-| the target is not served here | 7 |
 | our Cloud Control target has no Arn property | 4 |
 | the property takes an ARN; Upjet's reference copies the target's ID | 4 |
 | our ACK-generated CustomerGateway | 1 |
@@ -382,6 +387,9 @@ Upjet's external name against the type's primary identifier. `differs` is not a 
 | `AWS::VpcLattice::AuthPolicy` | provider | Upjet: assigned by AWS; ours written by the user (ResourceIdentifier) |
 | `AWS::VpcLattice::ResourcePolicy` | provider | Upjet: assigned by AWS; ours written by the user (ResourceArn) |
 | `AWS::XRay::SamplingRule` | parameter | Upjet: a name the user writes (rule_name); ours assigned by AWS (RuleARN): adoption takes the AWS-assigned identifier |
+| `AWS::IoT::Policy` | name | Upjet: a name the user writes; ours assigned by AWS (Id): adoption takes the AWS-assigned identifier |
+| `AWS::ApiGateway::Model` | provider | Upjet: assigned by AWS; ours written by the user (RestApiId|Name) |
+| `AWS::Redshift::SnapshotSchedule` | parameter | Upjet: a name the user writes (identifier); ours assigned by AWS (Arn): adoption takes the AWS-assigned identifier |
 
 ## Late-init ignores
 
@@ -1006,3 +1014,21 @@ Each hand-written example of a served type: a fixture when the kind can express 
 | `AWS::NetworkManager::VpcAttachment` | `examples/networkmanager/cluster/v1beta2/vpcattachment.yaml` | not-expressible | subnet_arns (by reference): SubnetArns is not a string |
 | `AWS::Budgets::Budget` | `examples/budgets/cluster/v1beta1/budget.yaml` | not-expressible | budget_type: no top-level property of that name |
 | `AWS::Budgets::Budget` | `examples/budgets/cluster/v1beta2/budget.yaml` | not-expressible | budget_type: no top-level property of that name |
+| `AWS::IoT::Policy` | `examples/iot/cluster/v1beta1/policy.yaml` | not-expressible | policy: no top-level property of that name |
+| `AWS::RedshiftServerless::Snapshot` | `examples/redshiftserverless/cluster/v1beta1/snapshot.yaml` | not-expressible | required SnapshotName is not in the example |
+| `AWS::BedrockAgentCore::GatewayRule` | `examples/bedrockagentcore/cluster/v1beta1/gatewayrule.yaml` | not-expressible | action: no top-level property of that name |
+| `AWS::APS::Scraper` | `examples/amp/cluster/v1beta1/scraper.yaml` | not-expressible | destination.amp: no such property |
+| `AWS::Bedrock::KnowledgeBase` | `examples/bedrockagent/cluster/v1beta1/knowledgebase.yaml` | not-expressible | storage_configuration.s3_vectors_configuration.index_arn (by reference): no top-level property of that name |
+| `AWS::ElastiCache::GlobalReplicationGroup` | `examples/elasticache/cluster/v1beta1/globalreplicationgroup.yaml` | not-expressible | primary_replication_group_id (by reference): no top-level property of that name |
+| `AWS::Kinesis::StreamConsumer` | `examples/kinesis/cluster/v1beta1/streamconsumer.yaml` | not-expressible | name: no top-level property of that name |
+| `AWS::OpenSearchServerless::SecurityConfig` | `examples/opensearchserverless/cluster/v1beta1/securityconfig.yaml` | fixture | runs on the schema fake in TestUpjetExamples |
+| `AWS::SSM::Association` | `examples/ssm/cluster/v1beta1/association.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: name |
+| `AWS::SSM::Association` | `examples/ssm/cluster/v1beta2/association.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: name |
+| `AWS::Redshift::EndpointAccess` | `examples/redshift/cluster/v1beta1/endpointaccess.yaml` | not-expressible | required EndpointName is not in the example |
+| `AWS::Redshift::EventSubscription` | `examples/redshift/cluster/v1beta1/eventsubscription.yaml` | not-expressible | required SubscriptionName is not in the example |
+| `AWS::Redshift::ScheduledAction` | `examples/redshift/cluster/v1beta1/scheduledaction.yaml` | not-expressible | required ScheduledActionName is not in the example |
+| `AWS::Redshift::ScheduledAction` | `examples/redshift/cluster/v1beta2/scheduledaction.yaml` | not-expressible | required ScheduledActionName is not in the example |
+| `AWS::Redshift::SnapshotCopyGrant` | `examples/redshift/cluster/v1beta1/snapshotcopygrant.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: kmsKeyId |
+| `AWS::Redshift::SnapshotSchedule` | `examples/redshift/cluster/v1beta1/snapshotschedule.yaml` | not-expressible | definitions: no top-level property of that name |
+| `AWS::Redshift::SnapshotSchedule` | `examples/redshift/cluster/v1beta1/snapshotscheduleassociation.yaml` | not-expressible | cluster_identifier (by reference): no top-level property of that name |
+| `AWS::Redshift::UsageLimit` | `examples/redshift/cluster/v1beta1/usagelimit.yaml` | fixture | runs on the schema fake in TestUpjetExamples; stood in for references: clusterIdentifier |
