@@ -1,0 +1,138 @@
+# Generator configuration for ack-extensions's Lake Formation kinds
+# (lakeformation.aws.hfl.dev). There is no ACK controller for the service.
+#
+# DataLakeSettings, an account's Lake Formation settings in one Region
+# (Terraform's aws_lakeformation_data_lake_settings), is generated from
+# PutDataLakeSettings (the create and the update) and GetDataLakeSettings
+# (the read), mapped below as PublicAccessBlock's operations are. It is an
+# account singleton (docs/handoff.md):
+#
+# - PutDataLakeSettings replaces every setting, and one left out of the call
+#   is emptied, so hooks.go reads the settings and changes only what the
+#   object sets. The request's DataLakeSettings is ignored here and its
+#   members are custom fields: a list in the generated spec cannot say
+#   whether it is empty or not set.
+# - The five lists are additive (decision A3, 2026-11-10), as Organization's
+#   two are: for each, owned<List> is what this object put there or took on
+#   by listing it, the only entries it ever removes; unmanaged<List> is what
+#   is in AWS and not listed, kept and reported for import.
+# - The two default permissions have two legal values each (nothing, or ALL
+#   to IAM_ALLOWED_PRINCIPALS), so each is a boolean, named after the
+#   console's setting.
+# - There is no delete: Lake Formation has no call for it, and the settings
+#   before are not known. Deleting the object leaves them
+#   (config/admission/retain-only.yaml).
+# - The catalog is the manager's own account's, so it is not a spec field.
+#
+# The other resources the generator finds are served through Cloud Control.
+operations:
+  PutDataLakeSettings:
+    operation_type:
+      - Create
+      - Update
+    resource_name: DataLakeSettings
+  GetDataLakeSettings:
+    operation_type: ReadOne
+    resource_name: DataLakeSettings
+    # Nothing to find until the object has put the settings (hooks.go).
+    custom_check_required_fields_missing_method: notMade
+ignore:
+  field_paths:
+    - PutDataLakeSettingsInput.CatalogId
+    - PutDataLakeSettingsInput.DataLakeSettings
+    - GetDataLakeSettingsInput.CatalogId
+    - GetDataLakeSettingsOutput.DataLakeSettings
+  resource_names:
+    - DataCellsFilter
+    - LFTag
+    - LFTagExpression
+    - LakeFormationIdentityCenterConfiguration
+    - LakeFormationOptIn
+resources:
+  DataLakeSettings:
+    tags:
+      ignore: true
+    is_arn_primary_key: true
+    print:
+      add_age_column: true
+      add_synced_column: true
+    update_operation:
+      custom_method_name: customUpdate
+    fields:
+      DataLakeAdmins:
+        type: "[]*string"
+        compare:
+          is_ignored: true
+      ReadOnlyAdmins:
+        type: "[]*string"
+        compare:
+          is_ignored: true
+      ExternalDataFilteringAllowList:
+        type: "[]*string"
+        compare:
+          is_ignored: true
+      TrustedResourceOwners:
+        type: "[]*string"
+        compare:
+          is_ignored: true
+      AuthorizedSessionTagValueList:
+        type: "[]*string"
+        compare:
+          is_ignored: true
+      AllowExternalDataFiltering:
+        type: bool
+        compare:
+          is_ignored: true
+      AllowFullTableExternalDataAccess:
+        type: bool
+        compare:
+          is_ignored: true
+      UseOnlyIAMForNewDatabases:
+        type: bool
+        compare:
+          is_ignored: true
+      UseOnlyIAMForNewTables:
+        type: bool
+        compare:
+          is_ignored: true
+      Parameters:
+        type: "map[string]*string"
+        compare:
+          is_ignored: true
+      OwnedDataLakeAdmins:
+        is_read_only: true
+        type: "[]*string"
+      UnmanagedDataLakeAdmins:
+        is_read_only: true
+        type: "[]*string"
+      OwnedReadOnlyAdmins:
+        is_read_only: true
+        type: "[]*string"
+      UnmanagedReadOnlyAdmins:
+        is_read_only: true
+        type: "[]*string"
+      OwnedExternalDataFilteringAllowList:
+        is_read_only: true
+        type: "[]*string"
+      UnmanagedExternalDataFilteringAllowList:
+        is_read_only: true
+        type: "[]*string"
+      OwnedTrustedResourceOwners:
+        is_read_only: true
+        type: "[]*string"
+      UnmanagedTrustedResourceOwners:
+        is_read_only: true
+        type: "[]*string"
+      OwnedAuthorizedSessionTagValueList:
+        is_read_only: true
+        type: "[]*string"
+      UnmanagedAuthorizedSessionTagValueList:
+        is_read_only: true
+        type: "[]*string"
+    hooks:
+      delta_pre_compare:
+        code: customPreCompare(delta, a, b)
+      sdk_create_pre_build_request:
+        template_path: hooks/data_lake_settings/sdk_create_pre_build_request.go.tpl
+      sdk_read_one_post_set_output:
+        template_path: hooks/data_lake_settings/sdk_read_one_post_set_output.go.tpl

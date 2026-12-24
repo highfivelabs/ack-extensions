@@ -1,0 +1,52 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlDevOpsAgentTrigger",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DevOpsAgentTriggerCreate",
+      "Effect": "Allow",
+      "Action": [
+        "aidevops:CreateTrigger",
+        "aidevops:GetTrigger"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DevOpsAgentTriggerRead",
+      "Effect": "Allow",
+      "Action": [
+        "aidevops:GetTrigger"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DevOpsAgentTriggerUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "aidevops:GetTrigger",
+        "aidevops:UpdateTrigger"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DevOpsAgentTriggerDelete",
+      "Effect": "Allow",
+      "Action": [
+        "aidevops:DeleteTrigger",
+        "aidevops:GetTrigger"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

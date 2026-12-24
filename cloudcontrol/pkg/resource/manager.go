@@ -29,6 +29,7 @@ import (
 	cctypes "github.com/aws/aws-sdk-go-v2/service/cloudcontrol/types"
 	"github.com/go-logr/logr"
 	corev1 "k8s.io/api/core/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/cfn"
@@ -225,15 +226,13 @@ func (m *manager) observe(latest *resource, desired *resource, id string, props 
 // identifierFromSpec is the identifier when every primary-identifier
 // property is writable and set (a name the user chose), else "".
 func (m *manager) identifierFromSpec(r *resource) string {
-	names, _ := cfn.Names(m.s.Properties)
 	readOnly := m.s.Sets().ReadOnly
-	spec := r.spec()
 	var parts []string
 	for _, p := range m.s.PrimaryIdentifierNames() {
-		if readOnly.Has(cfn.Pointer(p)) {
+		if readOnly.Covers(cfn.Pointer(p)) {
 			return ""
 		}
-		v, ok := spec[names.ToField[p]].(string)
+		v, ok, _ := unstructured.NestedString(r.spec(), m.s.FieldPath(strings.Split(p, "/"))...)
 		if !ok || v == "" {
 			return ""
 		}
@@ -295,10 +294,25 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 					return latest, ackerr.NotFound
 				}
 				if ev.Operation == cctypes.OperationCreate {
-					latest.setIdentifier("")
+					if m.t.EndsItself {
+						// One with an identifier was started, and ended (a
+						// bootstrap action failed): made again on each retry,
+						// it would start and bill again. The next read reports
+						// it as ended, or finds it.
+						if id := aws.ToString(ev.Identifier); id != "" {
+							latest.setIdentifier(id)
+						}
+					} else {
+						latest.setIdentifier("")
+					}
 				}
 				return m.onError(latest, handlerError(ev))
 			default:
+				// The event that ends a failed create may leave out the
+				// identifier an earlier one gave.
+				if id := aws.ToString(ev.Identifier); m.t.EndsItself && ev.Operation == cctypes.OperationCreate && id != "" {
+					latest.setIdentifier(id)
+				}
 				return latest, inProgress(ev)
 			}
 		}
@@ -323,6 +337,11 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 			policy, _ := ackrt.GetAdoptionPolicy(r)
 			if !r.IsBeingDeleted() && (ackrt.IsAdopted(r) || (tryingAdoption && policy == ackrt.AdoptionPolicy_Adopt)) {
 				return latest, m.adoptedResourceMissing(latest, id)
+			}
+			// Only one this object made: a name in the spec is not that, nor
+			// is one adopt-or-create looked for and did not find.
+			if m.t.EndsItself && !r.IsBeingDeleted() && !tryingAdoption && latest.identifier() != "" {
+				return latest, m.resourceEnded(latest, id)
 			}
 			return latest, ackerr.NotFound
 		}
@@ -367,6 +386,9 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 			latest.setSpec(spec)
 		}
 	}
+	if err := m.checkHiddenFixed(r, latest); err != nil {
+		return m.onError(latest, err)
+	}
 	return m.onSuccess(latest)
 }
 
@@ -389,6 +411,7 @@ func (m *manager) Create(ctx context.Context, res acktypes.AWSResource) (acktype
 	ev := o.ProgressEvent
 	out.setRequest(toRequest(ev))
 	out.setDigest(digest)
+	out.setFixedDigest(m.hiddenFixedDigest(r))
 	out.setIdentifier(aws.ToString(ev.Identifier))
 	out.setMetadata(m.account, m.region, "")
 	switch ev.OperationStatus {
@@ -416,9 +439,18 @@ func (m *manager) Update(ctx context.Context, desiredRes, latestRes acktypes.AWS
 		return m.onError(out, err)
 	}
 	observed := m.s.ToCFN(m.s.Root(), cfn.Normalise(withoutReferences(m.t, latest.spec()))).(map[string]any)
+	keepScaledSizes(m.s.TypeName, model, observed)
 	ops, err := Patch(m.s, model, observed, digest != latest.digest())
 	if err != nil {
 		return m.onError(out, err)
+	}
+	// An object made here keeps its adoption policy but is never marked
+	// adopted. Refused before the digest is stored: nothing was sent.
+	adopted := ackrt.IsAdopted(desired) || ackrt.NeedAdoption(desired) && !(&descriptor{t: m.t}).IsManaged(desired)
+	if len(ops) > 0 && adopted {
+		if err := undeclaredOnceAdopted(m.t.TypeName, model); err != nil {
+			return m.onError(out, err)
+		}
 	}
 	out.setDigest(digest)
 	if len(ops) == 0 {

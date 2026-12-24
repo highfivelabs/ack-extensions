@@ -1,0 +1,8 @@
+service:
+  full_name: "Elastic Load Balancing"
+  short_name: "ELB"
+  link: "https://aws.amazon.com/elasticloadbalancing/application-load-balancer/"
+  documentation: "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/Welcome.html"
+api_versions:
+  - api_version: v1alpha1
+    status: available

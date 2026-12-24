@@ -1,0 +1,332 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: certificates.acm.services.k8s.aws
+spec:
+  group: acm.services.k8s.aws
+  names:
+    kind: Certificate
+    listKind: CertificateList
+    plural: certificates
+    singular: certificate
+  scope: Namespaced
+  versions:
+  - name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        properties:
+          apiVersion:
+            type: string
+          kind:
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              certificate:
+                properties:
+                  key:
+                    type: string
+                  name:
+                    type: string
+                  namespace:
+                    type: string
+                required:
+                - key
+                type: object
+                x-kubernetes-map-type: atomic
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              certificateARN:
+                type: string
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              certificateAuthorityARN:
+                type: string
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              certificateAuthorityRef:
+                properties:
+                  from:
+                    properties:
+                      name:
+                        type: string
+                      namespace:
+                        type: string
+                    type: object
+                type: object
+              certificateChain:
+                properties:
+                  key:
+                    type: string
+                  name:
+                    type: string
+                  namespace:
+                    type: string
+                required:
+                - key
+                type: object
+                x-kubernetes-map-type: atomic
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              domainName:
+                type: string
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              domainValidationOptions:
+                items:
+                  properties:
+                    domainName:
+                      type: string
+                    validationDomain:
+                      type: string
+                  type: object
+                type: array
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              exportTo:
+                properties:
+                  key:
+                    type: string
+                  name:
+                    type: string
+                  namespace:
+                    type: string
+                required:
+                - key
+                type: object
+                x-kubernetes-map-type: atomic
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              keyAlgorithm:
+                type: string
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              managedBy:
+                type: string
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              options:
+                properties:
+                  certificateTransparencyLoggingPreference:
+                    type: string
+                  export:
+                    type: string
+                type: object
+              privateKey:
+                properties:
+                  key:
+                    type: string
+                  name:
+                    type: string
+                  namespace:
+                    type: string
+                required:
+                - key
+                type: object
+                x-kubernetes-map-type: atomic
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              subjectAlternativeNames:
+                items:
+                  type: string
+                type: array
+                x-kubernetes-validations:
+                - message: Value is immutable once set
+                  rule: self == oldSelf
+              tags:
+                items:
+                  properties:
+                    key:
+                      type: string
+                    value:
+                      type: string
+                  type: object
+                type: array
+            type: object
+          status:
+            properties:
+              ackResourceMetadata:
+                properties:
+                  arn:
+                    type: string
+                  ownerAccountID:
+                    type: string
+                  partition:
+                    type: string
+                  region:
+                    type: string
+                required:
+                - ownerAccountID
+                - region
+                type: object
+              conditions:
+                items:
+                  properties:
+                    lastTransitionTime:
+                      format: date-time
+                      type: string
+                    message:
+                      type: string
+                    reason:
+                      type: string
+                    status:
+                      type: string
+                    type:
+                      type: string
+                  required:
+                  - status
+                  - type
+                  type: object
+                type: array
+              createdAt:
+                format: date-time
+                type: string
+              domainValidations:
+                items:
+                  properties:
+                    domainName:
+                      type: string
+                    httpRedirect:
+                      properties:
+                        redirectFrom:
+                          type: string
+                        redirectTo:
+                          type: string
+                      type: object
+                    resourceRecord:
+                      properties:
+                        name:
+                          type: string
+                        type_:
+                          type: string
+                        value:
+                          type: string
+                      type: object
+                    validationDomain:
+                      type: string
+                    validationEmails:
+                      items:
+                        type: string
+                      type: array
+                    validationMethod:
+                      type: string
+                    validationStatus:
+                      type: string
+                  type: object
+                type: array
+              extendedKeyUsages:
+                items:
+                  properties:
+                    name:
+                      type: string
+                    oid:
+                      type: string
+                  type: object
+                type: array
+              failureReason:
+                type: string
+              importedAt:
+                format: date-time
+                type: string
+              inUseBy:
+                items:
+                  type: string
+                type: array
+              issuedAt:
+                format: date-time
+                type: string
+              issuer:
+                type: string
+              keyUsages:
+                items:
+                  properties:
+                    name:
+                      type: string
+                  type: object
+                type: array
+              notAfter:
+                format: date-time
+                type: string
+              notBefore:
+                format: date-time
+                type: string
+              renewalEligibility:
+                type: string
+              renewalSummary:
+                properties:
+                  domainValidationOptions:
+                    items:
+                      properties:
+                        domainName:
+                          type: string
+                        httpRedirect:
+                          properties:
+                            redirectFrom:
+                              type: string
+                            redirectTo:
+                              type: string
+                          type: object
+                        resourceRecord:
+                          properties:
+                            name:
+                              type: string
+                            type_:
+                              type: string
+                            value:
+                              type: string
+                          type: object
+                        validationDomain:
+                          type: string
+                        validationEmails:
+                          items:
+                            type: string
+                          type: array
+                        validationMethod:
+                          type: string
+                        validationStatus:
+                          type: string
+                      type: object
+                    type: array
+                  renewalStatus:
+                    type: string
+                  renewalStatusReason:
+                    type: string
+                  updatedAt:
+                    format: date-time
+                    type: string
+                type: object
+              revocationReason:
+                type: string
+              revokedAt:
+                format: date-time
+                type: string
+              serial:
+                type: string
+              signatureAlgorithm:
+                type: string
+              status:
+                type: string
+              subject:
+                type: string
+              type_:
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

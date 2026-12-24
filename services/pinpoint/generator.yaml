@@ -1,0 +1,793 @@
+# Generator configuration for ack-extensions's Pinpoint kinds
+# (pinpoint.aws.hfl.dev): an app, its channels, its event stream and message
+# templates. There is no ACK controller for the service.
+#
+# Amazon Pinpoint's campaigns, segments and journeys ended on 2026-10-30.
+# Its apps, channels and templates are still served through the same API: push
+# to every account (as AWS End User Messaging Push), SMS, voice and email
+# only to those that used them before 2025-05-20.
+#
+# - A channel is one per platform and app, made and changed by the same
+#   call, Update<Platform>Channel, which replaces what is there. The read
+#   needs only the app, so an object finds a channel that already exists and
+#   is refused unless it adopts it.
+# - Every credential is a SecretKeyReference, never read back. AWS returns
+#   GCM's and Baidu's API key in Credential, which is ignored below so that
+#   it never reaches status.
+# - The generator fills only the wrapped request, so the hooks below name the
+#   app, or the template, in the call.
+# - An app's and a template's tags are read with ListTagsForResource. The
+#   read of the thing itself has a field for them, but one left empty there
+#   would clear the tags the object declares.
+operations:
+  CreateApp:
+    operation_type:
+      - Create
+    resource_name: App
+    input_wrapper_field_path: CreateApplicationRequest
+    output_wrapper_field_path: ApplicationResponse
+  GetApp:
+    operation_type:
+      - ReadOne
+    resource_name: App
+    output_wrapper_field_path: ApplicationResponse
+  UpdateAdmChannel:
+    operation_type:
+      - Create
+      - Update
+    resource_name: ADMChannel
+    input_wrapper_field_path: ADMChannelRequest
+    output_wrapper_field_path: ADMChannelResponse
+  GetAdmChannel:
+    operation_type:
+      - ReadOne
+    resource_name: ADMChannel
+    output_wrapper_field_path: ADMChannelResponse
+  DeleteAdmChannel:
+    operation_type:
+      - Delete
+    resource_name: ADMChannel
+  UpdateApnsChannel:
+    operation_type:
+      - Create
+      - Update
+    resource_name: APNSChannel
+    input_wrapper_field_path: APNSChannelRequest
+    output_wrapper_field_path: APNSChannelResponse
+  GetApnsChannel:
+    operation_type:
+      - ReadOne
+    resource_name: APNSChannel
+    output_wrapper_field_path: APNSChannelResponse
+  DeleteApnsChannel:
+    operation_type:
+      - Delete
+    resource_name: APNSChannel
+  UpdateApnsSandboxChannel:
+    operation_type:
+      - Create
+      - Update
+    resource_name: APNSSandboxChannel
+    input_wrapper_field_path: APNSSandboxChannelRequest
+    output_wrapper_field_path: APNSSandboxChannelResponse
+  GetApnsSandboxChannel:
+    operation_type:
+      - ReadOne
+    resource_name: APNSSandboxChannel
+    output_wrapper_field_path: APNSSandboxChannelResponse
+  DeleteApnsSandboxChannel:
+    operation_type:
+      - Delete
+    resource_name: APNSSandboxChannel
+  UpdateApnsVoipChannel:
+    operation_type:
+      - Create
+      - Update
+    resource_name: APNSVoipChannel
+    input_wrapper_field_path: APNSVoipChannelRequest
+    output_wrapper_field_path: APNSVoipChannelResponse
+  GetApnsVoipChannel:
+    operation_type:
+      - ReadOne
+    resource_name: APNSVoipChannel
+    output_wrapper_field_path: APNSVoipChannelResponse
+  DeleteApnsVoipChannel:
+    operation_type:
+      - Delete
+    resource_name: APNSVoipChannel
+  UpdateApnsVoipSandboxChannel:
+    operation_type:
+      - Create
+      - Update
+    resource_name: APNSVoipSandboxChannel
+    input_wrapper_field_path: APNSVoipSandboxChannelRequest
+    output_wrapper_field_path: APNSVoipSandboxChannelResponse
+  GetApnsVoipSandboxChannel:
+    operation_type:
+      - ReadOne
+    resource_name: APNSVoipSandboxChannel
+    output_wrapper_field_path: APNSVoipSandboxChannelResponse
+  DeleteApnsVoipSandboxChannel:
+    operation_type:
+      - Delete
+    resource_name: APNSVoipSandboxChannel
+  UpdateBaiduChannel:
+    operation_type:
+      - Create
+      - Update
+    resource_name: BaiduChannel
+    input_wrapper_field_path: BaiduChannelRequest
+    output_wrapper_field_path: BaiduChannelResponse
+  GetBaiduChannel:
+    operation_type:
+      - ReadOne
+    resource_name: BaiduChannel
+    output_wrapper_field_path: BaiduChannelResponse
+  DeleteBaiduChannel:
+    operation_type:
+      - Delete
+    resource_name: BaiduChannel
+  UpdateGcmChannel:
+    operation_type:
+      - Create
+      - Update
+    resource_name: GCMChannel
+    input_wrapper_field_path: GCMChannelRequest
+    output_wrapper_field_path: GCMChannelResponse
+  GetGcmChannel:
+    operation_type:
+      - ReadOne
+    resource_name: GCMChannel
+    output_wrapper_field_path: GCMChannelResponse
+  DeleteGcmChannel:
+    operation_type:
+      - Delete
+    resource_name: GCMChannel
+  UpdateEmailChannel:
+    operation_type:
+      - Create
+      - Update
+    resource_name: EmailChannel
+    input_wrapper_field_path: EmailChannelRequest
+    output_wrapper_field_path: EmailChannelResponse
+  GetEmailChannel:
+    operation_type:
+      - ReadOne
+    resource_name: EmailChannel
+    output_wrapper_field_path: EmailChannelResponse
+  DeleteEmailChannel:
+    operation_type:
+      - Delete
+    resource_name: EmailChannel
+  UpdateSmsChannel:
+    operation_type:
+      - Create
+      - Update
+    resource_name: SMSChannel
+    input_wrapper_field_path: SMSChannelRequest
+    output_wrapper_field_path: SMSChannelResponse
+  GetSmsChannel:
+    operation_type:
+      - ReadOne
+    resource_name: SMSChannel
+    output_wrapper_field_path: SMSChannelResponse
+  DeleteSmsChannel:
+    operation_type:
+      - Delete
+    resource_name: SMSChannel
+  UpdateVoiceChannel:
+    operation_type:
+      - Create
+      - Update
+    resource_name: VoiceChannel
+    input_wrapper_field_path: VoiceChannelRequest
+    output_wrapper_field_path: VoiceChannelResponse
+  GetVoiceChannel:
+    operation_type:
+      - ReadOne
+    resource_name: VoiceChannel
+    output_wrapper_field_path: VoiceChannelResponse
+  DeleteVoiceChannel:
+    operation_type:
+      - Delete
+    resource_name: VoiceChannel
+  PutEventStream:
+    operation_type:
+      - Create
+      - Update
+    resource_name: EventStream
+    input_wrapper_field_path: WriteEventStream
+    output_wrapper_field_path: EventStream
+  GetEventStream:
+    operation_type:
+      - ReadOne
+    resource_name: EventStream
+    output_wrapper_field_path: EventStream
+  CreateEmailTemplate:
+    operation_type:
+      - Create
+    resource_name: EmailTemplate
+    input_wrapper_field_path: EmailTemplateRequest
+    output_wrapper_field_path: CreateTemplateMessageBody
+  GetEmailTemplate:
+    operation_type:
+      - ReadOne
+    resource_name: EmailTemplate
+    output_wrapper_field_path: EmailTemplateResponse
+  UpdateEmailTemplate:
+    operation_type:
+      - Update
+    resource_name: EmailTemplate
+    input_wrapper_field_path: EmailTemplateRequest
+  DeleteEmailTemplate:
+    operation_type:
+      - Delete
+    resource_name: EmailTemplate
+  CreatePushTemplate:
+    operation_type:
+      - Create
+    resource_name: PushTemplate
+    input_wrapper_field_path: PushNotificationTemplateRequest
+    output_wrapper_field_path: CreateTemplateMessageBody
+  GetPushTemplate:
+    operation_type:
+      - ReadOne
+    resource_name: PushTemplate
+    output_wrapper_field_path: PushNotificationTemplateResponse
+  UpdatePushTemplate:
+    operation_type:
+      - Update
+    resource_name: PushTemplate
+    input_wrapper_field_path: PushNotificationTemplateRequest
+  DeletePushTemplate:
+    operation_type:
+      - Delete
+    resource_name: PushTemplate
+  CreateSmsTemplate:
+    operation_type:
+      - Create
+    resource_name: SMSTemplate
+    input_wrapper_field_path: SMSTemplateRequest
+    output_wrapper_field_path: CreateTemplateMessageBody
+  GetSmsTemplate:
+    operation_type:
+      - ReadOne
+    resource_name: SMSTemplate
+    output_wrapper_field_path: SMSTemplateResponse
+  UpdateSmsTemplate:
+    operation_type:
+      - Update
+    resource_name: SMSTemplate
+    input_wrapper_field_path: SMSTemplateRequest
+  DeleteSmsTemplate:
+    operation_type:
+      - Delete
+    resource_name: SMSTemplate
+ignore:
+  field_paths:
+    - GCMChannelResponse.Credential
+    - BaiduChannelResponse.Credential
+    - ADMChannelResponse.Id
+    - ADMChannelResponse.IsArchived
+    - APNSChannelResponse.Id
+    - APNSChannelResponse.IsArchived
+    - APNSSandboxChannelResponse.Id
+    - APNSSandboxChannelResponse.IsArchived
+    - APNSVoipChannelResponse.Id
+    - APNSVoipChannelResponse.IsArchived
+    - APNSVoipSandboxChannelResponse.Id
+    - APNSVoipSandboxChannelResponse.IsArchived
+    - BaiduChannelResponse.Id
+    - BaiduChannelResponse.IsArchived
+    - GCMChannelResponse.Id
+    - GCMChannelResponse.IsArchived
+    - EmailChannelResponse.Id
+    - EmailChannelResponse.IsArchived
+    - SMSChannelResponse.Id
+    - SMSChannelResponse.IsArchived
+    - VoiceChannelResponse.Id
+    - VoiceChannelResponse.IsArchived
+    # Only for Pinpoint's recommendation models, which ended with it.
+    - EmailTemplateRequest.RecommenderId
+    - PushNotificationTemplateRequest.RecommenderId
+    - SMSTemplateRequest.RecommenderId
+    - CreateTemplateMessageBody.Message
+    - CreateTemplateMessageBody.RequestID
+  resource_names:
+    - Campaign
+    - ExportJob
+    - ImportJob
+    - InAppTemplate
+    - Journey
+    - RecommenderConfiguration
+    - Segment
+    - VoiceTemplate
+resources:
+  App:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    renames:
+      operations:
+        GetApp:
+          input_fields:
+            ApplicationId: Id
+        DeleteApp:
+          input_fields:
+            ApplicationId: Id
+    update_operation:
+      custom_method_name: customUpdate
+    hooks:
+      sdk_create_post_set_output:
+        code: ko.Spec.Tags = desired.ko.Spec.Tags
+      sdk_read_one_post_set_output:
+        template_path: hooks/sdk_read_one_post_set_output.go.tpl
+    fields:
+      Id:
+        is_primary_key: true
+      Name:
+        is_immutable: true
+  ADMChannel:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    tags:
+      ignore: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+      sdk_update_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+    fields:
+      ApplicationId:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: UpdateAdmChannel
+          path: ApplicationId
+        references:
+          resource: App
+          path: Status.ID
+      ClientId:
+        is_secret: true
+      ClientSecret:
+        is_secret: true
+      Enabled:
+        late_initialize: {}
+  APNSChannel:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    tags:
+      ignore: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+      sdk_update_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+    fields:
+      ApplicationId:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: UpdateApnsChannel
+          path: ApplicationId
+        references:
+          resource: App
+          path: Status.ID
+      Certificate:
+        is_secret: true
+      PrivateKey:
+        is_secret: true
+      TokenKey:
+        is_secret: true
+      Enabled:
+        late_initialize: {}
+      # AWS need not give one back.
+      DefaultAuthenticationMethod:
+        late_initialize:
+          skip_incomplete_check: {}
+  APNSSandboxChannel:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    tags:
+      ignore: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+      sdk_update_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+    fields:
+      ApplicationId:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: UpdateApnsSandboxChannel
+          path: ApplicationId
+        references:
+          resource: App
+          path: Status.ID
+      Certificate:
+        is_secret: true
+      PrivateKey:
+        is_secret: true
+      TokenKey:
+        is_secret: true
+      Enabled:
+        late_initialize: {}
+      # AWS need not give one back.
+      DefaultAuthenticationMethod:
+        late_initialize:
+          skip_incomplete_check: {}
+  APNSVoipChannel:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    tags:
+      ignore: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+      sdk_update_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+    fields:
+      ApplicationId:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: UpdateApnsVoipChannel
+          path: ApplicationId
+        references:
+          resource: App
+          path: Status.ID
+      Certificate:
+        is_secret: true
+      PrivateKey:
+        is_secret: true
+      TokenKey:
+        is_secret: true
+      Enabled:
+        late_initialize: {}
+      # AWS need not give one back.
+      DefaultAuthenticationMethod:
+        late_initialize:
+          skip_incomplete_check: {}
+  APNSVoipSandboxChannel:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    tags:
+      ignore: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+      sdk_update_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+    fields:
+      ApplicationId:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: UpdateApnsVoipSandboxChannel
+          path: ApplicationId
+        references:
+          resource: App
+          path: Status.ID
+      Certificate:
+        is_secret: true
+      PrivateKey:
+        is_secret: true
+      TokenKey:
+        is_secret: true
+      Enabled:
+        late_initialize: {}
+      # AWS need not give one back.
+      DefaultAuthenticationMethod:
+        late_initialize:
+          skip_incomplete_check: {}
+  BaiduChannel:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    tags:
+      ignore: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+      sdk_update_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+    fields:
+      ApplicationId:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: UpdateBaiduChannel
+          path: ApplicationId
+        references:
+          resource: App
+          path: Status.ID
+      ApiKey:
+        is_secret: true
+      SecretKey:
+        is_secret: true
+      Enabled:
+        late_initialize: {}
+  GCMChannel:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    tags:
+      ignore: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+      sdk_update_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+    fields:
+      ApplicationId:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: UpdateGcmChannel
+          path: ApplicationId
+        references:
+          resource: App
+          path: Status.ID
+      ApiKey:
+        is_secret: true
+      ServiceJson:
+        is_secret: true
+      Enabled:
+        late_initialize: {}
+      # AWS need not give one back.
+      DefaultAuthenticationMethod:
+        late_initialize:
+          skip_incomplete_check: {}
+  EmailChannel:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    tags:
+      ignore: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+      sdk_update_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+    fields:
+      ApplicationId:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: UpdateEmailChannel
+          path: ApplicationId
+        references:
+          resource: App
+          path: Status.ID
+      Enabled:
+        late_initialize: {}
+      RoleArn:
+        references:
+          service_name: iam
+          resource: Role
+          path: Status.ACKResourceMetadata.ARN
+      OrchestrationSendingRoleArn:
+        references:
+          service_name: iam
+          resource: Role
+          path: Status.ACKResourceMetadata.ARN
+  SMSChannel:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    tags:
+      ignore: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+      sdk_update_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+    fields:
+      ApplicationId:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: UpdateSmsChannel
+          path: ApplicationId
+        references:
+          resource: App
+          path: Status.ID
+      Enabled:
+        late_initialize: {}
+  VoiceChannel:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    tags:
+      ignore: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+      sdk_update_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+    fields:
+      ApplicationId:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: UpdateVoiceChannel
+          path: ApplicationId
+        references:
+          resource: App
+          path: Status.ID
+      Enabled:
+        late_initialize: {}
+  EventStream:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    tags:
+      ignore: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+      sdk_update_post_build_request:
+        code: input.ApplicationId = desired.ko.Spec.ApplicationID
+    fields:
+      ApplicationId:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: PutEventStream
+          path: ApplicationId
+        references:
+          resource: App
+          path: Status.ID
+      RoleArn:
+        references:
+          service_name: iam
+          resource: Role
+          path: Status.ACKResourceMetadata.ARN
+  EmailTemplate:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.TemplateName = desired.ko.Spec.TemplateName
+      sdk_update_post_build_request:
+        code: input.TemplateName = desired.ko.Spec.TemplateName
+      sdk_read_one_post_set_output:
+        template_path: hooks/sdk_read_one_post_set_output.go.tpl
+      sdk_update_pre_build_request:
+        template_path: hooks/sdk_update_pre_build_request.go.tpl
+    fields:
+      TemplateName:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: CreateEmailTemplate
+          path: TemplateName
+  PushTemplate:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.TemplateName = desired.ko.Spec.TemplateName
+      sdk_update_post_build_request:
+        code: input.TemplateName = desired.ko.Spec.TemplateName
+      sdk_read_one_post_set_output:
+        template_path: hooks/sdk_read_one_post_set_output.go.tpl
+      sdk_update_pre_build_request:
+        template_path: hooks/sdk_update_pre_build_request.go.tpl
+    fields:
+      TemplateName:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: CreatePushTemplate
+          path: TemplateName
+      ADM:
+        go_tag: json:"adm,omitempty"
+      APNS:
+        go_tag: json:"apns,omitempty"
+      GCM:
+        go_tag: json:"gcm,omitempty"
+      Default:
+        go_tag: json:"default,omitempty"
+  SMSTemplate:
+    exceptions:
+      errors:
+        404:
+          code: NotFoundException
+    print:
+      add_age_column: true
+      add_synced_column: true
+    hooks:
+      sdk_create_post_build_request:
+        code: input.TemplateName = desired.ko.Spec.TemplateName
+      sdk_update_post_build_request:
+        code: input.TemplateName = desired.ko.Spec.TemplateName
+      sdk_read_one_post_set_output:
+        template_path: hooks/sdk_read_one_post_set_output.go.tpl
+      sdk_update_pre_build_request:
+        template_path: hooks/sdk_update_pre_build_request.go.tpl
+    fields:
+      TemplateName:
+        is_primary_key: true
+        is_required: true
+        is_immutable: true
+        from:
+          operation: CreateSmsTemplate
+          path: TemplateName

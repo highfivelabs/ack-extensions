@@ -115,7 +115,7 @@ baseline with the current AWS archive.
 | --- | --- | --- |
 | `properties` | `spec`, lower camel case (`SamlMetadataDocument` to `samlMetadataDocument`, `S3Logs` to `s3Logs`) | a name clash fails generation; none in the 1,766 types |
 | `readOnlyProperties` (top level) | `status.<field>` | nested read-only inside a writable object: dropped from spec, reported |
-| `createOnlyProperties` | CEL on the field: `self == oldSelf`; on its parent: `has(self.f) == has(oldSelf.f)` | the API server refuses the edit; paths inside arrays have no rule (a transition rule there needs a keyed list) and are refused by the reconciler instead |
+| `createOnlyProperties` | CEL on the field: `self == oldSelf`; on its parent: `has(self.f) == has(oldSelf.f)` | the API server refuses the edit; paths inside arrays have no rule (a transition rule there needs a keyed list) and are refused by the reconciler instead; a free-form value has none either: the reconciler refuses it too, by a digest where AWS never returns the value (section 3, "Edits AWS would not show") |
 | `writeOnlyProperties` a type opts in (`secrets` in `types.yaml`: write-only strings only) | a Secret reference (`{name, namespace, key}`, ACK's `SecretKeyReference`) | resolved by ACK's runtime, which refuses a Secret in another namespace unless `--enable-cross-namespace` (the operator never sets it, and the manager's rights end at its namespace anyway); a digest in `status.cloudControl.writeOnlyDigest` notices a changed Secret, since Cloud Control never returns the value |
 | every other `writeOnlyProperties` | a plain field, never compared (the digest notices a change) | opt-in per field, decision 4: many are not secrets (an IPAM pool's netmask, a GuardDuty member's email, a SAML provider's key ID to remove). The generator refuses an opted-in pointer that is not a write-only string reachable through objects, and the report lists the remaining candidates |
 | a property the overlay gives a reference (`references` in `types.yaml`: a top-level, writable string) | a reference field beside it, ACK's `AWSResourceReferenceWrapper` (`vpcRef: {from: {name, namespace}}` beside `vpcId`); CEL asks for one of the two when the property is required and refuses both; a create-only property's reference is create-only too | resolved by the reconciler, as ACK's generated `references.go` does: the named object (ACK's kind or ours, read as unstructured, so no Go module of ACK's is needed) must be synced and not terminal, and its `path` (`status.vpcID`) is copied into the property; a reference whose object lists one of its `refuseWhenSet` fields is refused with `ACK.Terminal` instead (section 12, item 4); the object keeps only the reference, Cloud Control never sees it, and the manager's ClusterRole gets `get` on the kind. Another namespace needs `--enable-cross-namespace` (never set by the operator). Section 12, item 4 |
@@ -160,7 +160,11 @@ reconciler does the rest. Nothing in it names a type.
   awscc's "every optional attribute is also computed" (which loses drift on
   omitted values *and* on values it once set) and does not fight server
   defaults. Unordered arrays are multisets; scalars a handler returns as
-  strings ("5", "true") equal the number. A drift found on a resync is put
+  strings ("5", "true") equal the number. A value AWS rewrote as the
+  schema's `propertyTransform` says (a name lower-cased, an ARN cut to its
+  ID, a key ID made an ARN) equals the declared one; the forms read are in
+  `cloudcontrol/pkg/cfn/transform.go`, and the generation report lists the
+  properties whose form is not. A drift found on a resync is put
   back with an update.
 - **Update.** An RFC 6902 patch of the top-level properties the spec sets
   that differ: never a read-only property; a create-only difference is an
@@ -200,6 +204,7 @@ reconciler does the rest. Nothing in it names a type.
 - **Adoption.** ACK's `adoption-policy: adopt` (or `adopt-or-create`) with
   `adoption-fields` naming the primary identifier by field
   (`{"transitGatewayRouteTableId": "tgw-rtb-..."}`) or `{"identifier": ...}`;
+  a part inside an object is named by its path (`schedule.scheduleId`);
   adoption fills spec from AWS. A type whose primary identifier is a name
   the user writes is read by that name, as ACK's generated kinds do.
   On an object with `adoption-policy: adopt` that lists no tags, the
@@ -216,6 +221,36 @@ reconciler does the rest. Nothing in it names a type.
   reads. It can update readiness again if that identifier reappears.
   The [ACK replacements](cloudcontrol-replacements.md#adoption-ownership)
   check for an ACK owner across namespaces before and after adoption.
+- **A resource that ends by itself.** What is gone is made again, except for
+  a type marked `endsItself: true` in `cloudcontrol/types.yaml` (default
+  false). An EMR cluster stops after its last step, or when idle, and
+  making it again would start, and bill, a new one each time. The object
+  then has `ACK.ResourceSynced=False` with reason `ResourceEnded`, keeps the
+  identifier, and starts nothing, whoever ended the resource. The same holds
+  for one that ended while its create was running (a bootstrap action
+  failed): the message gives the create's error. Delete the
+  object and create it again for a new one (`TestEndsItself`,
+  `TestEndedClusterIsNotStartedAgain`).
+- **Edits AWS would not show.** A free-form property that is create-only and
+  never returned (an EMR cluster's `additionalInfo`, a backup access point's
+  policy) has no CEL rule and nothing to compare, so an edit would be
+  ignored with the object still synced. The generator lists such properties
+  (`HiddenFixed`), `status.cloudControl.createOnlyDigest` keeps a digest of
+  them as the resource was made, and an edit is `ACK.Terminal`, naming the
+  field, until it is put back. An adopted resource takes the declared value
+  as its own: AWS cannot say what it was made with
+  (`TestEditOfAHiddenFixedValueIsRefused`,
+  `TestAccessPointPolicyEditIsRefused`).
+- **A secret inside a create-only object** (an EMR cluster's Kerberos
+  passwords). AWS never returns it and no update may send it, so it is left
+  out of the comparison, and out of the error for a real difference beside
+  it: a condition is read by people who may not read the Secret
+  (`TestSecretInsideACreateOnlyObject`).
+- **Sizes an autoscaler sets.** An EMR instance group must give its size, so
+  the object cannot leave it to the server. Under a managed scaling policy,
+  or the group's own automatic scaling policy, the size is the one to start
+  with, also when only AWS has the policy: AWS's later size is not drift, and an update of something else keeps
+  it (`scaledSizes`, `TestScaledSizesAreTheAutoscalers`).
 - **Client tokens.** Every request carries a token derived from the object,
   the operation and the input: a request retried because its status could
   not be written is not made twice. The last finished request's token

@@ -1,0 +1,109 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: ack-extensions-pinpoint-manager
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - configmaps
+  - secrets
+  verbs:
+  - get
+  - list
+  - patch
+  - watch
+- apiGroups:
+  - ""
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+- apiGroups:
+  - ""
+  resources:
+  - namespaces
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - iam.services.k8s.aws
+  resources:
+  - roles
+  - roles/status
+  verbs:
+  - get
+  - list
+- apiGroups:
+  - pinpoint.aws.hfl.dev
+  resources:
+  - admchannels
+  - apnschannels
+  - apnssandboxchannels
+  - apnsvoipchannels
+  - apnsvoipsandboxchannels
+  - apps
+  - baiduchannels
+  - emailchannels
+  - emailtemplates
+  - eventstreams
+  - gcmchannels
+  - pushtemplates
+  - smschannels
+  - smstemplates
+  - voicechannels
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - pinpoint.aws.hfl.dev
+  resources:
+  - admchannels/status
+  - apnschannels/status
+  - apnssandboxchannels/status
+  - apnsvoipchannels/status
+  - apnsvoipsandboxchannels/status
+  - apps/status
+  - baiduchannels/status
+  - emailchannels/status
+  - emailtemplates/status
+  - eventstreams/status
+  - gcmchannels/status
+  - pushtemplates/status
+  - smschannels/status
+  - smstemplates/status
+  - voicechannels/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - services.k8s.aws
+  resources:
+  - fieldexports
+  - iamroleselectors
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - services.k8s.aws
+  resources:
+  - fieldexports/status
+  - iamroleselectors/status
+  verbs:
+  - get
+  - patch
+  - update

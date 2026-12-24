@@ -11,11 +11,14 @@ resources:
   - ecr-manager-role.yaml
   - efs-manager-role.yaml
   - elasticache-manager-role.yaml
+  - elbv2-manager-role.yaml
   - eventbridge-manager-role.yaml
   - iam-manager-role.yaml
   - kms-manager-role.yaml
+  - lakeformation-manager-role.yaml
   - lambda-manager-role.yaml
   - organizations-manager-role.yaml
+  - pinpoint-manager-role.yaml
   - rds-manager-role.yaml
   - redshift-manager-role.yaml
   - s3-manager-role.yaml

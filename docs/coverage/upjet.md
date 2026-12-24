@@ -6,16 +6,16 @@
 
 | | Before | After |
 | --- | ---: | ---: |
-| Cloud Control kinds with a reference field | 11 | 183 |
-| Upjet references applied (reference fields) | 0 | 219 |
+| Cloud Control kinds with a reference field | 11 | 184 |
+| Upjet references applied (reference fields) | 0 | 221 |
 | Upjet references that agree with the overlay's | | 14 |
 | Upjet hand examples running on the fake (`TestUpjetExamples`) | 0 | 194 |
-| Upjet hand examples the kind cannot express (listed) | | 410 |
-| ID format checks (agree / differ / other) | 0 | 325 / 95 / 137 |
+| Upjet hand examples the kind cannot express (listed) | | 413 |
+| ID format checks (agree / differ / other) | 0 | 326 / 96 / 138 |
 | Late-init checks | 0 | 22 |
 | Secret checks (exposed / listed / not top-level) | 0 | 0 / 1 / 2 |
 | Disagreements found (listed, not applied) | 0 | 6 |
-| Upjet resources on served Cloud Control types that Upjet does not test | | 87 |
+| Upjet resources on served Cloud Control types that Upjet does not test | | 88 |
 
 ## Tested where (HFL-701)
 
@@ -23,11 +23,11 @@
 
 | Fake | Kinds |
 | --- | ---: |
-| moto | 76 |
+| moto | 93 |
 | none | 2 |
-| schema fake only | 1355 |
+| schema fake only | 1393 |
 
-Upjet's flag on the same kinds: tested 474, not tested 85, no Upjet resource 874.
+Upjet's flag on the same kinds: tested 480, not tested 95, no Upjet resource 913.
 
 ## Our ACK-generated kinds: Upjet's references against `generator.yaml`
 
@@ -125,7 +125,7 @@ A reference Upjet gives one of our ACK-generated kinds, to a target served here,
 
 ## Gaps Upjet has a resource for (ranked)
 
-API resources with an Upjet resource and no kind here, ACK's or ours: 80. Ranked by tier (a resource `foundation.yaml` marks covered inline, as a field of another kind, last), then whether Cloud Control could serve it (provisionable, CRD accepted), Upjet's tested flag, a hand example, and references to kinds served here. All are in [upjet-gaps.csv](upjet-gaps.csv). The join inherits the catalog mapping's precision (a name and attribute match): check the Terraform name before starting one. The first 30:
+API resources with an Upjet resource and no kind here, ACK's or ours: 64. Ranked by tier (a resource `foundation.yaml` marks covered inline, as a field of another kind, last), then whether Cloud Control could serve it (provisionable, CRD accepted), Upjet's tested flag, a hand example, and references to kinds served here. All are in [upjet-gaps.csv](upjet-gaps.csv). The join inherits the catalog mapping's precision (a name and attribute match): check the Terraform name before starting one. The first 30:
 
 | Rank | Resource | Tier | Upjet | Tested | References (to served) | Hand examples | Cloud Control |
 | ---: | --- | ---: | --- | --- | ---: | ---: | --- |

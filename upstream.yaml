@@ -73,7 +73,12 @@ pins:
   - name: elbv2-controller
     repo: aws-controllers-k8s/elbv2-controller
     version: v1.9.0
-    use: Go module (API types WebACLAssociation's resourceRef and Permission's targetGroupRef reference)
+    use: Go module (API types WebACLAssociation's resourceRef, Permission's targetGroupRef and ListenerCertificate's listenerRef reference); the ELBv2 SDK client at its version
+  - name: acm-controller
+    repo: aws-controllers-k8s/acm-controller
+    version: v1.11.0
+    commit: ae641dedff0e907474959e627ebef688c16564dc
+    use: not a module; the fields of Certificate that ListenerCertificate's certificateRef reads are mirrored (services/elbv2/pkg/ackmirrors), and its CRD is copied into hack/ack-crds for the tests
   - name: lambda-controller
     repo: aws-controllers-k8s/lambda-controller
     version: v1.19.0
@@ -133,6 +138,10 @@ pins:
     branch: main
     commit: 7b7f62e62e54f624b4e111285ea7b077684aeb9a
     use: not a module; unreleased. Its generator.yaml, metadata.yaml, hook templates and hand-written Cluster, ClusterParameterGroup and ClusterSubnetGroup code copied into services/redshift
+  - name: aws-sdk-go-v2 models (elbv2)
+    repo: aws/aws-sdk-go-v2
+    version: v1.32.6
+    use: the Smithy model the generator reads for elbv2, the version elbv2-controller was generated from
   - name: aws-sdk-go-v2 models (redshift)
     repo: aws/aws-sdk-go-v2
     version: v1.47.3
@@ -301,6 +310,8 @@ copied:
         - pkg/resource/cluster_subnet_group/hooks.go
   - here: [hack/ack-crds/s3.services.k8s.aws_buckets.yaml]
     from: {pin: s3-controller, paths: [config/crd/bases/s3.services.k8s.aws_buckets.yaml]}
+  - here: [hack/ack-crds/acm.services.k8s.aws_certificates.yaml]
+    from: {pin: acm-controller, paths: [config/crd/bases/acm.services.k8s.aws_certificates.yaml]}
   - here: [hack/ack-crds/cloudtrail.services.k8s.aws_trails.yaml]
     from: {pin: cloudtrail-controller, paths: [config/crd/bases/cloudtrail.services.k8s.aws_trails.yaml]}
   - here: [services/s3/generator.yaml]

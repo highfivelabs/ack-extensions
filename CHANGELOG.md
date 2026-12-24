@@ -7,6 +7,34 @@ design and the reasons are in `docs/plan.md`.
 
 ### Added
 
+- **Pinpoint's push kinds** (`pinpoint.aws.hfl.dev`): `App`, seven push
+  channels (`GCMChannel`, `ADMChannel`, `BaiduChannel` and four for Apple),
+  `EventStream` and `PushTemplate`. Credentials come from Secrets. A new
+  service: enable it in an `ACKContext` as `pinpoint`.
+- **Pinpoint's SMS, voice and email kinds**: `SMSChannel`, `VoiceChannel`,
+  `EmailChannel`, `SMSTemplate` and `EmailTemplate`. AWS sends through these
+  channels only for accounts that used them before 2025-05-20.
+- **`Type`** (`cassandra.cloudcontrol.aws.hfl.dev`), **`CloudVmCluster`**
+  (`odb`) and **`MailManagerIngressPoint`** (`ses`).
+- **`Bot`** (`lex.cloudcontrol.aws.hfl.dev`), **`UserProfile`**
+  (`datazone`), **`SourceEndpoint`** and **`DestinationEndpoint`**
+  (`mediaconnect`), and **`RefreshSchedule`** (`quicksight`).
+- **`Cluster`** (`emr.cloudcontrol.aws.hfl.dev`). An EMR cluster. One that
+  ended, after its last step or when idle, is reported and never started
+  again; delete the object and create it again for a new one.
+- **`BackupAccessPoint`** (`backup.cloudcontrol.aws.hfl.dev`). An edit to its
+  access policy, which AWS fixes when it is made and never returns, is
+  refused rather than ignored.
+- **`DataLakeSettings`** (`lakeformation.aws.hfl.dev`). An account's Lake
+  Formation settings in one Region: its administrators, who may filter
+  data outside, and whether new databases and tables are left to IAM. What
+  the object leaves out keeps its value, and another's administrator is
+  reported, never removed. Runs for an environment whose `ACKContext` names
+  `lakeformation`.
+- **`ListenerCertificate`** (`elbv2.aws.hfl.dev`). One extra (SNI)
+  certificate on a load balancer listener. It never adds or removes the
+  listener's default certificate. The operator runs its manager beside
+  ACK's elbv2-controller.
 - **`LogGroup` `spec.metricFilters`** (`cloudwatchlogs.aws.hfl.dev`). A list
   is made the group's metric filters exactly: filters not in it are deleted,
   and `[]` deletes them all. A `LogGroup` without the field leaves the
@@ -14,6 +42,12 @@ design and the reasons are in `docs/plan.md`.
 
 ### Fixed
 
+- **The version-slot guard now covers `LogGroup` and `ReplicaKey`.** It was
+  documented to, but could not read their tags. A manager in one slot now
+  refuses one that carries another slot's tag.
+- **A value AWS rewrites is no longer taken for a change** on 42 Cloud
+  Control kinds: a Neptune cluster named `MyCluster`, kept by AWS as
+  `mycluster`, turned terminal once made. On upgrade such an object syncs.
 - The ElastiCache manager may read ACK's cache parameter groups, subnet
   groups, snapshots and user groups, so `cacheSubnetGroupRef` and the other
   references to them resolve.

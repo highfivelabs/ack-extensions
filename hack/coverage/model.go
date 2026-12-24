@@ -5,6 +5,7 @@ package main
 
 import (
 	"fmt"
+	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/excluded"
 	"os"
 	"path/filepath"
 	"sort"
@@ -50,6 +51,7 @@ type model struct {
 	terraform         []tfRow // the catalog's Terraform estimate, aws rows
 	cfnReadOnly       int
 	cfnCut            int
+	gaps              excluded.Reasons // why a resource neither side serves has no kind
 }
 
 func build(c config) (*model, error) {
@@ -212,6 +214,9 @@ func build(c config) (*model, error) {
 		cv := &cov{Kind: crd.Kind, Svc: strings.TrimSuffix(crd.Group, ccGroupSuffix), CRD: crd, Resource: key,
 			CloudControl: true, Unproven: crd.Annotations[ccUnprovenAnnotation]}
 		m.addMatch(cv, nil, m.ours, m.howOurs, &m.unmappedOurs)
+	}
+	if err := m.loadGaps(c.root); err != nil {
+		return nil, err
 	}
 	return m, nil
 }

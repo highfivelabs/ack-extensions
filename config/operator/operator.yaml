@@ -57,16 +57,22 @@ spec:
               value: ko://github.com/highfivelabs/ack-extensions/services/efs/cmd/controller
             - name: MANAGER_IMAGE_ELASTICACHE
               value: ko://github.com/highfivelabs/ack-extensions/services/elasticache/cmd/controller
+            - name: MANAGER_IMAGE_ELBV2
+              value: ko://github.com/highfivelabs/ack-extensions/services/elbv2/cmd/controller
             - name: MANAGER_IMAGE_EVENTBRIDGE
               value: ko://github.com/highfivelabs/ack-extensions/services/eventbridge/cmd/controller
             - name: MANAGER_IMAGE_IAM
               value: ko://github.com/highfivelabs/ack-extensions/services/iam/cmd/controller
             - name: MANAGER_IMAGE_KMS
               value: ko://github.com/highfivelabs/ack-extensions/services/kms/cmd/controller
+            - name: MANAGER_IMAGE_LAKEFORMATION
+              value: ko://github.com/highfivelabs/ack-extensions/services/lakeformation/cmd/controller
             - name: MANAGER_IMAGE_LAMBDA
               value: ko://github.com/highfivelabs/ack-extensions/services/lambda/cmd/controller
             - name: MANAGER_IMAGE_ORGANIZATIONS
               value: ko://github.com/highfivelabs/ack-extensions/services/organizations/cmd/controller
+            - name: MANAGER_IMAGE_PINPOINT
+              value: ko://github.com/highfivelabs/ack-extensions/services/pinpoint/cmd/controller
             - name: MANAGER_IMAGE_RDS
               value: ko://github.com/highfivelabs/ack-extensions/services/rds/cmd/controller
             - name: MANAGER_IMAGE_REDSHIFT

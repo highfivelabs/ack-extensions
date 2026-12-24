@@ -4,10 +4,16 @@
 package resource
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"strings"
 	"testing"
+
+	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
+	"github.com/go-logr/logr"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/registry"
 )
@@ -141,5 +147,114 @@ func TestToken(t *testing.T) {
 	// the same request.
 	if token(r, "update", []byte("p")) != token(r, "update", []byte("p")) {
 		t.Errorf("a retry of the same request got a new token")
+	}
+}
+
+// Every write-only property of a bot goes with an edit to anything else:
+// its update handler may delete a locale the desired state lacks.
+func TestBotUpdateKeepsItsLocales(t *testing.T) {
+	s := registry.ByTypeName("AWS::Lex::Bot").Schema()
+	desired := map[string]any{"Description": "new"}
+	for _, ptr := range s.WriteOnlyProperties {
+		desired[strings.TrimPrefix(ptr, "/properties/")] = "declared"
+	}
+	ops, err := Patch(s, desired, map[string]any{"Description": "old"}, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(ops) != 1+len(s.WriteOnlyProperties) {
+		t.Errorf("%d operations, want the description and the %d write-only properties: %v", len(ops), len(s.WriteOnlyProperties), ops)
+	}
+	// Nothing to change, nothing to send.
+	if ops, err = Patch(s, desired, map[string]any{"Description": "new"}, false); err != nil || len(ops) != 0 {
+		t.Errorf("unchanged: %v, %v", ops, err)
+	}
+}
+
+// AWS rewrites some values as the type's schema says. A create-only one it
+// rewrote was refused as a change, which left the object terminal once made;
+// another was sent again on every resync.
+func TestRewrittenValuesAreNoChange(t *testing.T) {
+	const vmc = "arn:aws:odb:us-east-1:111111111111:"
+	for _, c := range []struct {
+		typ           string
+		declared, aws map[string]any
+		terminal      bool
+	}{
+		{typ: "AWS::Neptune::DBCluster", declared: map[string]any{"DBClusterIdentifier": "MyCluster"}, aws: map[string]any{"DBClusterIdentifier": "mycluster"}},
+		{typ: "AWS::Neptune::DBCluster", declared: map[string]any{"DBClusterIdentifier": "MyCluster"}, aws: map[string]any{"DBClusterIdentifier": "other"}, terminal: true},
+		{typ: "AWS::Cassandra::Type",
+			declared: map[string]any{"Fields": []any{map[string]any{"FieldName": "a", "FieldType": "TEXT"}}},
+			aws:      map[string]any{"Fields": []any{map[string]any{"FieldName": "a", "FieldType": "text"}}}},
+		{typ: "AWS::Cassandra::Type",
+			declared: map[string]any{"Fields": []any{map[string]any{"FieldName": "a", "FieldType": "TEXT"}}},
+			aws:      map[string]any{"Fields": []any{map[string]any{"FieldName": "a", "FieldType": "int"}}}, terminal: true},
+		{typ: "AWS::ODB::CloudVmCluster",
+			declared: map[string]any{"OdbNetworkId": vmc + "odb-network/n-1", "CloudExadataInfrastructureId": vmc + "cloud-exadata-infrastructure/e-1"},
+			aws:      map[string]any{"OdbNetworkId": "n-1", "CloudExadataInfrastructureId": "e-1"}},
+		{typ: "AWS::EC2::IPAMPool", declared: map[string]any{"AddressFamily": "IPv4"}, aws: map[string]any{"AddressFamily": "ipv4"}},
+	} {
+		ops, err := Patch(registry.ByTypeName(c.typ).Schema(), c.declared, c.aws, false)
+		if (err != nil) != c.terminal || len(ops) != 0 {
+			t.Errorf("%s: declared %v, AWS %v: operations %v, error %v", c.typ, c.declared, c.aws, ops, err)
+		}
+	}
+}
+
+// A bot taken on without its locales is not updated: AWS does not return
+// them, and the update could remove them. One made without any, or taken on
+// with them, is.
+func TestAdoptedBotNeedsItsLocales(t *testing.T) {
+	ty := registry.ByTypeName("AWS::Lex::Bot")
+	bot := func(description string, locales bool, annotations map[string]string) *resource {
+		spec := map[string]any{"name": "b", "description": description}
+		if locales {
+			spec["botLocales"] = []any{map[string]any{"localeId": "en_US", "nluConfidenceThreshold": 0.4}}
+		}
+		r := &resource{t: ty, u: &unstructured.Unstructured{Object: map[string]any{"spec": spec}}}
+		r.u.SetAnnotations(annotations)
+		r.setIdentifier("BOT1")
+		return r
+	}
+	adopted := map[string]string{ackv1alpha1.AnnotationAdopted: "true"}
+	adopting := map[string]string{ackv1alpha1.AnnotationAdoptionPolicy: "adopt"}
+	madeHere := bot("new", false, adopting)
+	(&descriptor{t: ty}).MarkManaged(madeHere)
+	writeOnly := bot("old", false, adopted)
+	writeOnly.u.Object["spec"].(map[string]any)["autoBuildBotLocales"] = true
+	for name, c := range map[string]struct {
+		desired *resource
+		sent    int
+	}{
+		"made here, policy kept":                  {madeHere, 1},
+		"adopted, only a write-only value edited": {writeOnly, 0},
+		"adopted without them":                    {bot("new", false, adopted), 0},
+		"adopting without them":                   {bot("new", false, adopting), 0},
+		"adopted with them":                       {bot("new", true, adopted), 2},
+		"made without them":                       {bot("new", false, nil), 1},
+		"adopted, nothing to do":                  {bot("old", false, adopted), 0},
+	} {
+		api := &patches{}
+		m := &manager{t: ty, s: ty.Schema(), log: logr.Discard(), api: api}
+		latest := bot("old", false, nil)
+		latest.setDigest("before")
+		if name == "adopted, nothing to do" {
+			latest.setDigest(emptyWriteOnlyDigest)
+		}
+		out, err := m.Update(context.Background(), c.desired, latest, nil)
+		if len(api.ops) != c.sent {
+			t.Errorf("%s: %d operations, want %d: %v", name, len(api.ops), c.sent, api.ops)
+		}
+		refused := c.sent == 0 && name != "adopted, nothing to do"
+		if (err != nil) != refused {
+			t.Errorf("%s: error %v", name, err)
+		}
+		if refused && !strings.Contains(fmt.Sprint(out.(*resource).u.Object["status"]), "spec.botLocales or spec.botFileS3Location") {
+			t.Errorf("%s: the status does not say what to declare", name)
+		}
+		// A refused edit is not recorded as sent, so the next pass refuses too.
+		if refused && out.(*resource).digest() != "before" {
+			t.Errorf("%s: the digest of values never sent is stored", name)
+		}
 	}
 }

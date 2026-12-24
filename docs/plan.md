@@ -1045,7 +1045,8 @@ is now a Cloud Control kind: batch 17 added the last three, MSK
 with its reason, not provisionable (WAF and WAF Regional Classic, the
 EC2-Classic security groups of RDS, ElastiCache and Redshift, CloudFront
 `StreamingDistribution`, CloudWatch `AnomalyDetector`, ELB
-`ListenerCertificate`, SNS `TopicPolicy`, SQS `QueuePolicy`), or waits:
+`ListenerCertificate` and Lake Formation `DataLakeSettings` (built
+2026-12-23 without Cloud Control, sections 6.53 and 6.54), SNS `TopicPolicy`, SQS `QueuePolicy`), or waits:
 
 - **Fields of ACK's kinds** (Secrets Manager `Secret`'s
   `GenerateSecretString`, WAFv2's newer rule statements, Network
@@ -1136,11 +1137,17 @@ became, by the list's rank on that day:
   QLDB, MediaStore, Pinpoint and the Glue development endpoint (83, 84,
   86 to 91, 94 to 104): no kind.
 - **Not provisionable through Cloud Control and not deprecated:** Lake
-  Formation `Permissions` and `DataLakeSettings` (81, 85) and MediaLive
-  `Channel` (82): ACK-generated candidates for a later round (no ACK
-  controller for either service).
+  Formation `Permissions` (81) and MediaLive `Channel` (82). `Permissions`
+  is the older form of `PrincipalPermissions`, which is served and has every
+  setting of it, so it is recorded as no kind of its own (2026-12-23).
+  `Channel` is an ACK-generated candidate for a later round (no ACK
+  controller for the service). Lake Formation `DataLakeSettings` (85) is
+  built (section 6.54), and so are Pinpoint's app, push channels, event
+  stream and push template, then its SMS, voice and email kinds (section
+  6.55). Its `ApplicationSettings` stays an open gap.
 - **A CRD that is not clean** (of ranks 68 to 93, still unserved:
-  `CloudFormation::Stack`, `Lex::Bot`, `EMR::Cluster`): preserve-unknown
+  `CloudFormation::Stack`; `EMR::Cluster` and `Lex::Bot` are built, sections
+  6.51f and 6.51g): preserve-unknown
   nodes or skipped CEL rules in `cloudcontrol/readiness.csv`, which the
   batch tool refuses; a gap of the generator, not of the type.
 
@@ -3399,15 +3406,118 @@ preserve-unknown nodes or skipped rules, which Cloud Control itself checks.
 Schema fake only; live runs are owed. `CloudFormation::Stack` stays out: a
 kind that runs any template is a security call for the builder.
 
+### 6.51e The rest of the types the batch tool skips (HFL-1659)
+
+Twenty-eight types added by hand to `cloudcontrol/types.yaml` (2026-12-23) for the
+same reason as 6.51d: a free-form JSON node, or a rule CEL cannot state.
+Schema fake only; live runs are owed, and several need a paid service
+(FSx, EMR). A resource policy's document is an open JSON object, as in
+ACK's own kinds. Two more stay out, with the reason in
+`cloudcontrol/excluded.yaml`: Amplify UI Builder `Component` and IoT
+TwinMaker `Entity`. OpenSearch Serverless `Index`:
+a change to only `refreshInterval` or `knnAlgoParamEfSearch` is not sent,
+as AWS never returns either (docs/cloudcontrol.md, write-only values inside
+a property AWS returns); change another setting with it.
+
+### 6.51f `AWS::EMR::Cluster` and `AWS::Backup::BackupAccessPoint` (HFL-1582)
+
+Added by hand to `cloudcontrol/types.yaml` (2026-12-23), after the changes
+to the reconciler they needed first (docs/cloudcontrol.md, section 3):
+
+- **A cluster that ended is not started again** (`endsItself`). A cluster
+  stops after its last step, or when idle. Making again what is gone, as for
+  every other kind, would start and bill a new one each time.
+- **An edit to a create-only value AWS never returns is refused**
+  (`additionalInfo`, `accessPointPolicy`). It would have been ignored with
+  the object still synced: an account taken off an access policy would have
+  kept its access.
+- **A secret inside a create-only object is not compared or named.** The
+  first review found that any edit to a cluster with Kerberos attributes was
+  refused, with the passwords in the condition's message.
+- **A size an autoscaler sets is not drift.** Each resync would have resized
+  a running cluster.
+
+Known limits:
+
+- `steps` and `bootstrapActions` are read when the cluster is made; `Step`
+  and `InstanceFleetConfig` or `InstanceGroupConfig` are kinds of their own
+  for later ones.
+- The three Kerberos passwords are Secret references, read when the cluster
+  is made; a Secret changed later changes nothing.
+- AWS refuses to delete a cluster with `instances.terminationProtected`; the
+  object waits until it is turned off.
+- An `instanceCount` edited while an autoscaler sizes the group is not sent.
+- Declare task groups in one place: the cluster's `taskInstanceGroups`, or
+  `InstanceGroupConfig` objects with that field left out. With both, the
+  cluster sees the other's group as drift.
+- Under managed scaling, declare them on the cluster: an
+  `InstanceGroupConfig` cannot see the cluster's policy, and would set its
+  own size back. Under its own automatic scaling policy it does not.
+
+**IAM:** the cluster's create passes roles (`iam:PassRole`) and may make
+EMR's service-linked role; the generated policy lists both as sensitive.
+**Not proven:** AWS itself. Schema fake only; a live run needs a paid cluster
+and is owed. What Cloud Control returns for a resized group is from the
+schema, not seen.
+
+### 6.51g Types our fake could not make, and `AWS::Lex::Bot` (HFL-1582)
+
+Five types added to `cloudcontrol/types.yaml` (2026-12-23). Schema fake only;
+live runs are owed.
+
+- **DataZone `UserProfile`, MediaConnect `SourceEndpoint` and
+  `DestinationEndpoint`.** The kinds were right and the fake was wrong: it
+  filled a status object that is one of several shapes with a string.
+- **QuickSight `RefreshSchedule`.** Its identifier has a part inside an
+  object (`schedule.scheduleId`), which the schema does not mark required
+  and the fake's example left out. Give it: AWS needs it. The reconciler now
+  reads such a part from the spec and from `adoption-fields`
+  (`TestNestedIdentifier`), which S3 `StorageLens` gains too.
+- **Lex `Bot`.** All its 57 free-form nodes are one leaf: a slot value's
+  nested values, which are the same shape again. Everything else is checked.
+  Its CRD is 242 KB as stored, the largest here, against the API server's
+  1.5 MB limit. AWS never returns `botLocales` (the intents and slots), so a
+  change made to them outside is not seen; an edit is sent. Its write-only
+  properties go with every update: the update handler may delete locales,
+  so one without them could empty the bot. For the same reason an adopted
+  bot is not updated until its object declares `botLocales` or
+  `botFileS3Location` (`TestAdoptedBotNeedsItsLocales`). Not seen on AWS.
+
+SageMaker `Device` had the same gap as `RefreshSchedule`, but AWS ended
+SageMaker Edge Manager on 2024-04-26 and its API no longer works: no kind
+(`noKind`). `DeviceFleet`, served since batch 15, is of the same service.
+
+### 6.51h Values AWS rewrites, and three types (HFL-1582)
+
+A schema's `propertyTransform` says how AWS rewrites a value it is given.
+The comparison did not read it (2026-12-23), so a Neptune cluster declared
+as `MyCluster`, which AWS keeps as `mycluster`, was refused as a create-only
+change once made, and a rewritten value that can change was sent again on
+every resync. Of 118 such values on the kinds served, 86 are now read
+(`cloudcontrol/pkg/cfn/transform.go`): 42 kinds served before gain it, on a
+create-only value for 30 of them. The other 32 are in forms not read, such
+as a subnet's CIDR block; the generation report lists them by type. Each
+only widens what counts as the declared value, and the declared one is what
+is sent.
+
+It unblocked two types, and Secret references inside a write-only object a
+third. Schema fake only; live runs are owed:
+
+- **Keyspaces `Type`** (`AWS::Cassandra::Type`): AWS lower-cases its field
+  types, which are create-only.
+- **ODB `CloudVmCluster`**: AWS cuts two create-only ARNs to IDs.
+- **SES `MailManagerIngressPoint`**: `ingressPointConfiguration.smtpPassword`
+  is a Secret reference. The object around it is write-only, so it is sent
+  whole when it or the Secret changes.
+
 ### 6.51a Types that waited on ACK pull requests, through Cloud Control (HFL-1556)
 
 SSM `Association`, APS `Scraper`, Bedrock `KnowledgeBase`, ElastiCache
 `GlobalReplicationGroup`, Kinesis `StreamConsumer` and OpenSearch
 Serverless `SecurityConfig` are served as Cloud Control kinds (2026-12-22),
 in place of the ACK-generated route the ranking above names. Each retires
-when ACK ships its kind. Schema fake only. Cassandra `Type` stays out: AWS
-lower-cases its create-only field types (`propertyTransform`), which the
-generic reconciler does not apply.
+when ACK ships its kind. Schema fake only. Cassandra `Type`, left out here, is
+built in section 6.51h.
 
 **Redshift stopped waiting on upstream, 2026-12-22** (HFL-1548; section
 3). redshift-controller has no release; its `main` (`7b7f62e`) has
@@ -3462,6 +3572,173 @@ head `19597c9`, read 2026-12-22), by section 3's rule.
   is unit-tested only: moto 5.2.5's `PutMetricFilter` adds a second filter
   of the same name, where AWS replaces it.
 - **Not proven:** a live run; dimensions and default values against AWS.
+
+### 6.53 `elbv2.aws.hfl.dev` `ListenerCertificate`
+
+Built 2026-12-23 (HFL-1582). One extra (SNI) certificate on an ELBv2
+listener. ACK's elbv2-controller (`v1.9.0`, and `main` `846e2f5`) has
+`LoadBalancer`, `Listener`, `Rule` and `TargetGroup`, no
+`ListenerCertificate`, and no open pull request for one. ACK's `Listener`
+manages only the default certificate, so the two do not fight. A new
+service, `services/elbv2`.
+
+- **Generated** from `AddListenerCertificates` (create) and
+  `RemoveListenerCertificates` (delete), mapped in `generator.yaml`. Small
+  hooks put the one certificate in each call's list, and take
+  `ListenerNotFound` on delete as done. The read is hand-written
+  (`hooks.go`), about one file; the rest is the generator's.
+- **Read:** every page of `DescribeListenerCertificates`. Present only
+  when the certificate is listed with `IsDefault` false. A listener that
+  is gone reads as not found.
+- **The default certificate** is a terminal error, also when AWS lists it
+  as an extra one too. An object naming it is never made or removed; being
+  deleted, it is released with no call.
+- **References:** `listenerRef` (ACK's `Listener`) and `certificateRef`
+  (ACK's ACM `Certificate`), both by `status.ackResourceMetadata.arn`.
+  acm-controller is not a Go module here: `pkg/ackmirrors` has the fields a
+  reference reads, as ElastiCache's does for SNS. ACK's `Certificate` is synced before
+  it is issued (section 5); the add is then retried until ELB takes it.
+- **Immutable:** all four fields (CRD rules). There is no update. The
+  generator's rule covers the ARNs only; `hack/generate.sh` adds the rules
+  for the references, because a changed one would add the new certificate
+  and leave the old one served. To move to a new certificate, make a second
+  object, then delete the first.
+- **What was attached:** `status.attachedListenerARN` and
+  `status.attachedCertificateARN`. A delete removes that pair, whatever the
+  references mean by then. ACK's runtime deletes also when a reference does
+  not resolve, as when the `Certificate` is deleted first (ACM refuses that
+  while a listener uses it, so it stops being synced); without the record,
+  the object went and the certificate stayed. When a referenced object is
+  replaced under the same name, the object is in a terminal error while the
+  attached certificate is still there, and follows the reference once it is
+  gone.
+- **Adoption:** `adoption-fields` `listenerARN` and `certificateARN`.
+- **Where the manager runs:** beside ACK's elbv2-controller, or through an
+  `ACKContext` naming `elbv2`. ACK's own elbv2-controller is not run per
+  environment (section 7.7).
+- **IAM:** `elasticloadbalancing:AddListenerCertificates`,
+  `DescribeListenerCertificates` and `RemoveListenerCertificates`.
+  **RBAC:** `get`, `list` on ACK's `Listener` and `Certificate`.
+- **Proven on moto** (`TestListenerCertificate`): add by ARN and by
+  references, put back after an outside removal, changed references
+  refused, the default refused and left in place, retain, adoption, delete,
+  and delete after the listener or the referenced `Certificate` is gone.
+  Unit tests cover the pages, the default, create, delete and a replaced
+  reference. The certificates are IAM server certificates, which a listener
+  takes as it does ACM's.
+- **moto 5.2.5 differs:** `DescribeListenerCertificates` ignores
+  `PageSize` and never pages; adding a certificate twice lists it twice;
+  `RemoveListenerCertificates` removes the default certificate, which AWS
+  refuses.
+- **Not proven:** a live run; paging against AWS; AWS Emulator. The test
+  skips a live run, and its file (`_fakeonly_test.go`) is left out of the
+  live-test role, until its network and load balancer carry the run's mark
+  and the sweeper knows them.
+
+### 6.54 `lakeformation.aws.hfl.dev` `DataLakeSettings`
+
+Built 2026-12-23 (HFL-1582). An account's Lake Formation settings in one
+Region (`aws_lakeformation_data_lake_settings`). ACK has no Lake Formation
+controller to extend, and Cloud Control does not provision the type. A new
+service, `services/lakeformation`.
+
+- **Generated** from `PutDataLakeSettings` (create and update) and
+  `GetDataLakeSettings` (read). The settings are custom fields and their
+  handling is hand-written (`hooks.go`). The SDK client is
+  `service/lakeformation` `v1.58.0`, the one on this repository's core
+  version.
+- **Read, change, write.** `PutDataLakeSettings` replaces every setting, and
+  empties one left out of the call: an object naming one administrator would
+  drop the others and take new databases and tables away from IAM. So each
+  write starts from the settings as they are, and what the object leaves out
+  keeps its value. Nothing is written when nothing differs. The generated
+  create, which would send the object's fields alone, never runs.
+- **Five additive lists** (decision A3, 2026-11-10, as `Organization`'s,
+  section 6.28): `dataLakeAdmins`, `readOnlyAdmins`,
+  `externalDataFilteringAllowList`, `trustedResourceOwners` and
+  `authorizedSessionTagValueList`. `status.owned...` is what the object put
+  there or took on, all it ever removes; `status.unmanaged...` is the rest,
+  reported for import. **Unlike `Organization`'s, an emptied list removes
+  what the object owns:** an administrator taken off the list must not stay
+  one because they were the last. An object owns only what it lists while
+  ACK manages it and may write: one that observes, or is read-only, takes on
+  nothing, and a take-over starts with nothing owned. Otherwise an observer
+  that listed another's administrator, and later managed, could remove them.
+  Under `observe`, an emptied list shows as drift.
+- **Each write is logged** with the old and new value of what it changes;
+  nothing else keeps the old one.
+- **Two booleans for two lists.** AWS takes two values for each default
+  permission, none and `ALL` to `IAM_ALLOWED_PRINCIPALS`, and an empty list
+  is the same as an unset one in ACK's types. `useOnlyIAMForNewDatabases`
+  and `useOnlyIAMForNewTables` say it, after the console's settings.
+- **`parameters`** changes the keys it lists. A key, or a boolean, taken out
+  of the spec keeps its last value.
+- **Never deleted.** Lake Formation has no call for it. The object needs
+  ACK's `deletion-policy: retain` (`config/admission/retain-only.yaml`), and
+  deleting it leaves the settings, its administrators with them: empty the
+  lists first to remove those.
+- **An unknown principal** is an error the controller tries again, not a
+  terminal one: a role made beside the settings takes a moment to be known.
+- **Where the manager runs:** only for an environment whose `ACKContext`
+  names `lakeformation`, as that environment's role. ACK has no controller
+  to run it beside, and beside another service's it would give that
+  controller's role the data lake (`Beside`, `pkg/operator`).
+- **IAM:** `lakeformation:GetDataLakeSettings` and `PutDataLakeSettings`.
+  The put can make anyone an administrator of the data lake, so
+  `pkg/ackiam` lists it as sensitive. **RBAC:** the kind's own.
+- **Proven on moto** (`TestDataLakeSettings`), on an account with every
+  setting in use: added to and the rest kept, put back after an outside
+  change, removed when taken off the list, the last one too, kept on delete,
+  refused without the annotation, untouched under `observe`, and another's
+  administrator kept when an observer that listed them starts to manage. Unit tests
+  also check that the comparison differs exactly when a write would change
+  something.
+- **Not covered:** `IdpSettings`, newer than this SDK version; AWS keeps it
+  when a call leaves it out. Another account's catalog. References to ACK's
+  `Role`: administrators are ARNs.
+- **Known limit:** Lake Formation has no version to write against, so a
+  change someone else makes between the read and the write, two calls apart,
+  is lost.
+- **Not proven:** AWS itself, and never by a live run (`docs/live-runs.md`);
+  AWS Emulator.
+
+### 6.55 `pinpoint.aws.hfl.dev`: an app, its channels, event stream and templates
+
+Built 2026-12-23 (HFL-1582), ten kinds: `App`, `GCMChannel`, `ADMChannel`,
+`BaiduChannel`, `APNSChannel`, `APNSSandboxChannel`, `APNSVoipChannel`,
+`APNSVoipSandboxChannel`, `EventStream` and `PushTemplate`. ACK has no
+Pinpoint controller, and Cloud Control does not provision the types. A new
+service, `services/pinpoint`; the SDK client is `service/pinpoint`
+`v1.48.12`, the one on this repository's core version.
+
+Pinpoint's campaigns, segments and journeys ended on 2026-10-30. Its apps,
+push channels and push templates go on, as AWS End User Messaging Push,
+through the same API.
+
+- **A channel's write replaces it**, so every edit sends the whole channel,
+  credentials included. One that is there already is refused unless adopted:
+  the read needs only the app.
+- **Credentials are Secret references.** AWS returns GCM's and Baidu's API
+  key in plain text as `Credential`; the generator is told to leave it out,
+  so it is not in the CRD. A new value in the same Secret key is not seen:
+  point the object at another key, or change another field. AWS does not
+  return `teamID`, `bundleID` or `tokenKeyID` either, so a change made to
+  them outside is not seen.
+- **Tags are read with their own call.** The app's read has a field for
+  them, but left empty (as moto leaves it) it would clear the tags the
+  object declares.
+- **SMS, voice and email** came next, the same day: `SMSChannel`,
+  `VoiceChannel`, `EmailChannel`, `SMSTemplate` and `EmailTemplate`. AWS
+  sends through these channels only for accounts that used them before
+  2025-05-20; for a new account the kinds to use are End User Messaging's
+  (`smsvoice.cloudcontrol.aws.hfl.dev`) and SES's.
+- **Not covered:** `ApplicationSettings` (limits and quiet times of
+  campaigns, which have ended), and `VoiceTemplate`, which CloudFormation has
+  no type for, so the coverage does not count it.
+- **Proof:** `TestPinpoint`: the app and the event stream on moto, the
+  channels and the templates on a fake in the test, as moto has none. No live
+  run: the push channels need real credentials from Google, Apple, Amazon and
+  Baidu, and SMS, voice and email an account that used them before 2025-05-20.
 
 ## 7. The operator: ACK's identity, beside ACK's controller
 
@@ -5360,7 +5637,8 @@ patches. Left:
     **Built** (2026-11-23): `s3.aws.hfl.dev` `Object`, section 6.49.
 
 28. **The "not foundation" exclusions against the Upjet ranking**
-    (2026-11-28, HFL-699). `cloudcontrol/excluded.yaml` keeps nine types
+    (2026-11-28, HFL-699; the last paragraph 2026-12-23).
+    `cloudcontrol/excluded.yaml` keeps nine types
     out of the Cloud Control route as not what a chart creates for a
     platform foundation: EC2 `SpotFleet`, `EC2Fleet`, `CarrierGateway`
     (Wavelength) and `Host` (billed while allocated), Direct Connect's
@@ -5383,6 +5661,15 @@ patches. Left:
     keep `Host` and the Outposts types excluded (dedicated hardware,
     billed or set up with AWS outside a chart). Not changed until the
     builder answers.
+
+    The same rule keeps out more types with a clean CRD, each one line in
+    `types.yaml` too: EC2 `FpgaImage`, `IPv4Pool`,
+    `SqlHaStandbyDetectedInstance` and `CapacityReservationFleet`, Direct
+    Connect `Connection`, `Lag` and `ResiliencyGroup`, the other Outposts
+    types, and IAM Identity Center `Instance` (an account's own). The goal
+    is now a kind for everything that can be declared (HFL-1582), and these
+    are most of the gaps left. Recommended: serve them all, `Host` and
+    Outposts included. A kind costs nothing until an object is made.
 29. **Should this install refuse create-only changes on ACK's own kinds?**
     (2026-12-12, BND-502.) ACK's CRDs come from ACK's charts and its
     controllers from upstream's images, so the patches under `patches/` change

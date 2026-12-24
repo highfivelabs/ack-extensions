@@ -1,0 +1,59 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlEMRInstanceGroupConfig",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EMRInstanceGroupConfigCreate",
+      "Effect": "Allow",
+      "Action": [
+        "elasticmapreduce:AddInstanceGroups",
+        "elasticmapreduce:DescribeCluster",
+        "elasticmapreduce:ListInstanceGroups"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EMRInstanceGroupConfigRead",
+      "Effect": "Allow",
+      "Action": [
+        "elasticmapreduce:ListClusters",
+        "elasticmapreduce:ListInstanceGroups"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EMRInstanceGroupConfigUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "elasticmapreduce:DescribeCluster",
+        "elasticmapreduce:ListInstanceGroups",
+        "elasticmapreduce:ModifyInstanceGroups",
+        "elasticmapreduce:PutAutoScalingPolicy",
+        "elasticmapreduce:RemoveAutoScalingPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EMRInstanceGroupConfigDelete",
+      "Effect": "Allow",
+      "Action": [
+        "elasticmapreduce:DescribeCluster",
+        "elasticmapreduce:ListInstanceGroups",
+        "elasticmapreduce:ModifyInstanceGroups",
+        "elasticmapreduce:RemoveAutoScalingPolicy"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

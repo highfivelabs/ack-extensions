@@ -150,13 +150,17 @@ var TaggedKinds = map[string]bool{
 	"ReplicationGroup.elasticache.aws.hfl.dev":   true,
 	"Policy.organizations.aws.hfl.dev":           true,
 	"OptionGroup.rds.aws.hfl.dev":                true,
+	"App.pinpoint.aws.hfl.dev":                   true,
+	"EmailTemplate.pinpoint.aws.hfl.dev":         true,
+	"SMSTemplate.pinpoint.aws.hfl.dev":           true,
+	"PushTemplate.pinpoint.aws.hfl.dev":          true,
 	"ScheduleGroup.scheduler.aws.hfl.dev":        true,
 	"OpenIDConnectProvider.iam.aws.hfl.dev":      true,
 	"Object.s3.aws.hfl.dev":                      true,
 }
 
 // GeneratedTags is the TagsFunc of the ACK-generated managers: spec.tags,
-// a list of {key, value}, for the kinds in TaggedKinds.
+// a list of {key, value} or a map, for the kinds in TaggedKinds.
 func GeneratedTags(gk schema.GroupKind, observed acktypes.AWSResource) (map[string]string, bool) {
 	if !TaggedKinds[gk.Kind+"."+gk.Group] {
 		return nil, false
@@ -169,14 +173,25 @@ func GeneratedTags(gk schema.GroupKind, observed acktypes.AWSResource) (map[stri
 	return KeyValueTags(spec["tags"]), true
 }
 
-// KeyValueTags reads a list of {key, value} objects into a map.
+// KeyValueTags reads tags as an object has them, a list of {key, value}
+// objects ({tagKey, tagValue} in KMS) or a map, into a map.
 func KeyValueTags(v any) map[string]string {
 	out := map[string]string{}
+	if m, ok := v.(map[string]any); ok {
+		for k, val := range m {
+			out[k], _ = val.(string)
+		}
+		return out
+	}
 	l, _ := v.([]any)
 	for _, x := range l {
 		m, _ := x.(map[string]any)
 		k, _ := m["key"].(string)
 		val, _ := m["value"].(string)
+		if k == "" {
+			k, _ = m["tagKey"].(string)
+			val, _ = m["tagValue"].(string)
+		}
 		if k != "" {
 			out[k] = val
 		}
@@ -335,14 +350,34 @@ func (g *guard) ensureLabel(ctx context.Context, declared acktypes.AWSResource) 
 	}
 }
 
+// TagReader is a manager that can read a resource's tags from AWS without
+// the checks its ReadOne makes of an object that is not being deleted.
+// Those (an edit refused, a Secret that is gone) would keep an object that
+// is being deleted from ever going.
+type TagReader interface {
+	// ReadTags returns res with AWS's tags in it, or ackerr.NotFound. Any
+	// other error leaves the resource as it is: nothing is deleted while
+	// the slot holding it is not known.
+	ReadTags(ctx context.Context, res acktypes.AWSResource) (acktypes.AWSResource, error)
+}
+
 // fresh is the resource as AWS has it, for the check: observed itself,
 // except for an object being deleted, which is read again as if it were
 // not. A manager may leave AWS's values out of the read of an object
 // being deleted (Cloud Control's keeps the declared spec), and the
-// declared tags are not the lease.
+// declared tags are not the lease. A kind the guard has no tags for is not
+// read again: there is nothing to check, and a kind may answer an object
+// that is not being deleted with an error of its own. A TagReader reads
+// the tags alone, for the same reason.
 func (m *manager) fresh(ctx context.Context, observed acktypes.AWSResource) (acktypes.AWSResource, error) {
 	if observed.MetaObject().GetDeletionTimestamp() == nil {
 		return observed, nil
+	}
+	if _, guarded := m.g.tags(m.g.gk, observed); !guarded {
+		return observed, nil
+	}
+	if t, ok := m.AWSResourceManager.(TagReader); ok {
+		return t.ReadTags(ctx, observed)
 	}
 	probe := observed.DeepCopy()
 	probe.MetaObject().SetDeletionTimestamp(nil)

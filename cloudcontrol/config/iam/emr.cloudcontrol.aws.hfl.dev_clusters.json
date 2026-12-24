@@ -1,0 +1,85 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlEMRCluster",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EMRClusterCreate",
+      "Effect": "Allow",
+      "Action": [
+        "elasticmapreduce:AddTags",
+        "elasticmapreduce:DescribeCluster",
+        "elasticmapreduce:ListInstanceFleets",
+        "elasticmapreduce:ListInstanceGroups",
+        "elasticmapreduce:RunJobFlow",
+        "iam:CreateServiceLinkedRole",
+        "iam:PassRole",
+        "kms:Decrypt",
+        "kms:GenerateDataKey"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EMRClusterRead",
+      "Effect": "Allow",
+      "Action": [
+        "elasticmapreduce:DescribeCluster",
+        "elasticmapreduce:GetAutoTerminationPolicy",
+        "elasticmapreduce:GetManagedScalingPolicy",
+        "elasticmapreduce:ListBootstrapActions",
+        "elasticmapreduce:ListInstanceFleets",
+        "elasticmapreduce:ListInstanceGroups",
+        "elasticmapreduce:ListSteps",
+        "iam:PassRole"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EMRClusterUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "elasticmapreduce:AddTags",
+        "elasticmapreduce:DescribeCluster",
+        "elasticmapreduce:GetAutoTerminationPolicy",
+        "elasticmapreduce:GetManagedScalingPolicy",
+        "elasticmapreduce:ListInstanceFleets",
+        "elasticmapreduce:ListInstanceGroups",
+        "elasticmapreduce:ModifyCluster",
+        "elasticmapreduce:ModifyInstanceFleet",
+        "elasticmapreduce:ModifyInstanceGroups",
+        "elasticmapreduce:PutAutoScalingPolicy",
+        "elasticmapreduce:PutAutoTerminationPolicy",
+        "elasticmapreduce:PutManagedScalingPolicy",
+        "elasticmapreduce:RemoveAutoScalingPolicy",
+        "elasticmapreduce:RemoveAutoTerminationPolicy",
+        "elasticmapreduce:RemoveManagedScalingPolicy",
+        "elasticmapreduce:RemoveTags",
+        "elasticmapreduce:SetTerminationProtection",
+        "elasticmapreduce:SetUnhealthyNodeReplacement",
+        "elasticmapreduce:SetVisibleToAllUsers",
+        "iam:PassRole"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EMRClusterDelete",
+      "Effect": "Allow",
+      "Action": [
+        "elasticmapreduce:DescribeCluster",
+        "elasticmapreduce:TerminateJobFlows",
+        "iam:PassRole"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

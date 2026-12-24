@@ -72,6 +72,11 @@ Strict beside-ACK managers hold these calls and record a
 `IAMRoleSelector` mappings apply to the generated managers. The
 annotation-driven controllers use the environment or opted-in base role.
 
+A missing resource is not this shape. A listener's extra certificates are
+their own AWS resource, so they are a kind of ours,
+`elbv2.aws.hfl.dev` `ListenerCertificate` (`docs/plan.md` section 6.53),
+and ACK's `Listener` keeps the default certificate alone.
+
 ## How it is built
 
 - `pkg/extend`: a registry. A service's hand-written code registers an

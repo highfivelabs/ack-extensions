@@ -46,7 +46,9 @@ var prefixes = map[string]string{
 	"applicationautoscaling": "application-autoscaling",
 	"cloudwatchlogs":         "logs",
 	"efs":                    "elasticfilesystem",
+	"elbv2":                  "elasticloadbalancing",
 	"eventbridge":            "events",
+	"pinpoint":               "mobiletargeting",
 	"s3control":              "s3",
 }
 
@@ -158,6 +160,10 @@ func Prefix(service string) string {
 var Curated = map[string][]string{
 	// AddRoleToDBInstance and AddRoleToDBCluster hand the role to RDS.
 	"DBRoleAssociation.rds": {"iam:PassRole"},
+	// The role Pinpoint writes the events with.
+	"EventStream.pinpoint": {"iam:PassRole"},
+	// The roles it sends email with.
+	"EmailChannel.pinpoint": {"iam:PassRole"},
 	// A schedule's target role is handed to EventBridge Scheduler.
 	"Schedule.scheduler": {"iam:PassRole"},
 	// A connection's credentials are kept in a Secrets Manager secret that
@@ -202,7 +208,7 @@ var Curated = map[string][]string{
 
 // sensitive are actions that reach beyond the resource, listed in the
 // report as cloudcontrol/pkg/iamgen lists its own.
-var sensitive = []string{"iam:PassRole", "iam:CreateServiceLinkedRole", "iam:CreateAccessKey", "iam:CreateLoginProfile", "iam:UpdateLoginProfile", "iam:Put", "iam:Attach", "kms:CreateGrant", "kms:PutKeyPolicy", "kms:Decrypt", "secretsmanager:", "sts:AssumeRole", "organizations:"}
+var sensitive = []string{"iam:PassRole", "iam:CreateServiceLinkedRole", "iam:CreateAccessKey", "iam:CreateLoginProfile", "iam:UpdateLoginProfile", "iam:Put", "iam:Attach", "kms:CreateGrant", "kms:PutKeyPolicy", "kms:Decrypt", "lakeformation:PutDataLakeSettings", "secretsmanager:", "sts:AssumeRole", "organizations:"}
 
 // Kind is one kind's permissions.
 type Kind struct {

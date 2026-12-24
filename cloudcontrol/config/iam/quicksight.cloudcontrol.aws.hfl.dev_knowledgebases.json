@@ -1,0 +1,65 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlQuickSightKnowledgeBase",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QuickSightKnowledgeBaseCreate",
+      "Effect": "Allow",
+      "Action": [
+        "quicksight:CreateKnowledgeBase",
+        "quicksight:DescribeDataSource",
+        "quicksight:DescribeKnowledgeBase",
+        "quicksight:DescribeKnowledgeBasePermissions",
+        "quicksight:ListTagsForResource",
+        "quicksight:PassDataSource",
+        "quicksight:TagResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QuickSightKnowledgeBaseRead",
+      "Effect": "Allow",
+      "Action": [
+        "quicksight:DescribeKnowledgeBase",
+        "quicksight:DescribeKnowledgeBasePermissions",
+        "quicksight:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QuickSightKnowledgeBaseUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "quicksight:DescribeKnowledgeBase",
+        "quicksight:DescribeKnowledgeBasePermissions",
+        "quicksight:ListTagsForResource",
+        "quicksight:PassDataSource",
+        "quicksight:TagResource",
+        "quicksight:UntagResource",
+        "quicksight:UpdateKnowledgeBase",
+        "quicksight:UpdateKnowledgeBasePermissions"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QuickSightKnowledgeBaseDelete",
+      "Effect": "Allow",
+      "Action": [
+        "quicksight:DeleteKnowledgeBase",
+        "quicksight:DescribeKnowledgeBase"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

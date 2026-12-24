@@ -67,6 +67,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::ACMPCA::Permission` | `Permission.acmpca.cloudcontrol.aws.hfl.dev` | 4 | 0 | 12 | 0 | 0 | 0 |
 | `AWS::AuditManager::Assessment` | `Assessment.auditmanager.cloudcontrol.aws.hfl.dev` | 10 | 3 | 4 | 0 | 0 | 18 |
 | `AWS::AuditManager::AssessmentFramework` | `AssessmentFramework.auditmanager.cloudcontrol.aws.hfl.dev` | 5 | 7 | 0 | 0 | 0 | 10 |
+| `AWS::Cassandra::Type` | `Type.cassandra.cloudcontrol.aws.hfl.dev` | 3 | 5 | 6 | 0 | 0 | 0 |
 | `AWS::CertificateManager::Account` | `Account.certificatemanager.cloudcontrol.aws.hfl.dev` | 1 | 1 | 0 | 0 | 0 | 0 |
 | `AWS::Detective::Graph` | `Graph.detective.cloudcontrol.aws.hfl.dev` | 2 | 1 | 0 | 0 | 0 | 0 |
 | `AWS::Detective::MemberInvitation` | `MemberInvitation.detective.cloudcontrol.aws.hfl.dev` | 5 | 0 | 4 | 0 | 0 | 3 |
@@ -406,6 +407,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::B2BI::Partnership` | `Partnership.b2bi.cloudcontrol.aws.hfl.dev` | 7 | 5 | 6 | 0 | 0 | 18 |
 | `AWS::B2BI::Profile` | `Profile.b2bi.cloudcontrol.aws.hfl.dev` | 6 | 5 | 2 | 0 | 0 | 3 |
 | `AWS::B2BI::Transformer` | `Transformer.b2bi.cloudcontrol.aws.hfl.dev` | 11 | 4 | 0 | 0 | 0 | 8 |
+| `AWS::Backup::BackupAccessPoint` | `BackupAccessPoint.backup.cloudcontrol.aws.hfl.dev` | 5 | 8 | 6 | 0 | 0 | 5 |
 | `AWS::Backup::Framework` | `Framework.backup.cloudcontrol.aws.hfl.dev` | 4 | 4 | 2 | 0 | 0 | 1 |
 | `AWS::Backup::LegalHold` | `LegalHold.backup.cloudcontrol.aws.hfl.dev` | 4 | 4 | 6 | 0 | 0 | 0 |
 | `AWS::Backup::ReportPlan` | `ReportPlan.backup.cloudcontrol.aws.hfl.dev` | 5 | 1 | 2 | 0 | 0 | 2 |
@@ -642,6 +644,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::DataZone::ProjectMembership` | `ProjectMembership.datazone.cloudcontrol.aws.hfl.dev` | 4 | 2 | 6 | 0 | 0 | 3 |
 | `AWS::DataZone::ProjectProfile` | `ProjectProfile.datazone.cloudcontrol.aws.hfl.dev` | 10 | 7 | 4 | 0 | 0 | 14 |
 | `AWS::DataZone::SubscriptionTarget` | `SubscriptionTarget.datazone.cloudcontrol.aws.hfl.dev` | 9 | 8 | 6 | 0 | 0 | 9 |
+| `AWS::DataZone::UserProfile` | `UserProfile.datazone.cloudcontrol.aws.hfl.dev` | 5 | 4 | 6 | 0 | 0 | 4 |
 | `AWS::DAX::Cluster` | `Cluster.dax.cloudcontrol.aws.hfl.dev` | 15 | 3 | 18 | 0 | 0 | 0 |
 | `AWS::DAX::ParameterGroup` | `ParameterGroup.dax.cloudcontrol.aws.hfl.dev` | 3 | 0 | 4 | 0 | 0 | 0 |
 | `AWS::DAX::SubnetGroup` | `SubnetGroup.dax.cloudcontrol.aws.hfl.dev` | 3 | 0 | 2 | 0 | 0 | 0 |
@@ -886,6 +889,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::LakeFormation::Tag` | `Tag.lakeformation.cloudcontrol.aws.hfl.dev` | 3 | 0 | 4 | 0 | 0 | 2 |
 | `AWS::LakeFormation::TagAssociation` | `TagAssociation.lakeformation.cloudcontrol.aws.hfl.dev` | 2 | 2 | 4 | 0 | 0 | 0 |
 | `AWS::LaunchWizard::Deployment` | `Deployment.launchwizard.cloudcontrol.aws.hfl.dev` | 5 | 6 | 6 | 0 | 0 | 6 |
+| `AWS::Lex::Bot` | `Bot.lex.cloudcontrol.aws.hfl.dev` | 15 | 2 | 2 | 0 | 57 | 226 |
 | `AWS::Lex::BotAlias` | `BotAlias.lex.cloudcontrol.aws.hfl.dev` | 8 | 3 | 2 | 0 | 0 | 6 |
 | `AWS::Lex::BotVersion` | `BotVersion.lex.cloudcontrol.aws.hfl.dev` | 3 | 1 | 2 | 0 | 0 | 3 |
 | `AWS::Lex::ResourcePolicy` | `ResourcePolicy.lex.cloudcontrol.aws.hfl.dev` | 2 | 2 | 2 | 0 | 0 | 1 |
@@ -929,6 +933,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::MediaConnect::Bridge` | `Bridge.mediaconnect.cloudcontrol.aws.hfl.dev` | 7 | 2 | 0 | 0 | 0 | 0 |
 | `AWS::MediaConnect::BridgeOutput` | `BridgeOutput.mediaconnect.cloudcontrol.aws.hfl.dev` | 3 | 0 | 4 | 0 | 0 | 0 |
 | `AWS::MediaConnect::BridgeSource` | `BridgeSource.mediaconnect.cloudcontrol.aws.hfl.dev` | 4 | 0 | 4 | 0 | 0 | 0 |
+| `AWS::MediaConnect::DestinationEndpoint` | `DestinationEndpoint.mediaconnect.cloudcontrol.aws.hfl.dev` | 4 | 12 | 6 | 0 | 0 | 6 |
 | `AWS::MediaConnect::Flow` | `Flow.mediaconnect.cloudcontrol.aws.hfl.dev` | 12 | 4 | 6 | 0 | 0 | 8 |
 | `AWS::MediaConnect::FlowEntitlement` | `FlowEntitlement.mediaconnect.cloudcontrol.aws.hfl.dev` | 8 | 1 | 6 | 0 | 0 | 3 |
 | `AWS::MediaConnect::FlowMediaStream` | `FlowMediaStream.mediaconnect.cloudcontrol.aws.hfl.dev` | 9 | 2 | 6 | 0 | 0 | 1 |
@@ -939,6 +944,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::MediaConnect::RouterInput` | `RouterInput.mediaconnect.cloudcontrol.aws.hfl.dev` | 11 | 11 | 10 | 0 | 0 | 23 |
 | `AWS::MediaConnect::RouterNetworkInterface` | `RouterNetworkInterface.mediaconnect.cloudcontrol.aws.hfl.dev` | 4 | 8 | 2 | 0 | 0 | 3 |
 | `AWS::MediaConnect::RouterOutput` | `RouterOutput.mediaconnect.cloudcontrol.aws.hfl.dev` | 10 | 10 | 6 | 0 | 0 | 15 |
+| `AWS::MediaConnect::SourceEndpoint` | `SourceEndpoint.mediaconnect.cloudcontrol.aws.hfl.dev` | 4 | 12 | 6 | 0 | 0 | 6 |
 | `AWS::MediaConvert::CertificateAssociation` | `CertificateAssociation.mediaconvert.cloudcontrol.aws.hfl.dev` | 1 | 0 | 2 | 0 | 0 | 1 |
 | `AWS::MediaConvert::JobTemplate` | `JobTemplate.mediaconvert.cloudcontrol.aws.hfl.dev` | 10 | 1 | 2 | 0 | 0 | 1 |
 | `AWS::MediaConvert::Preset` | `Preset.mediaconvert.cloudcontrol.aws.hfl.dev` | 5 | 1 | 2 | 0 | 0 | 0 |
@@ -1018,6 +1024,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::ObservabilityAdmin::TelemetryPipelines` | `TelemetryPipelines.observabilityadmin.cloudcontrol.aws.hfl.dev` | 3 | 5 | 2 | 0 | 0 | 4 |
 | `AWS::ObservabilityAdmin::TelemetryRule` | `TelemetryRule.observabilityadmin.cloudcontrol.aws.hfl.dev` | 3 | 2 | 4 | 0 | 0 | 4 |
 | `AWS::ODB::CloudAutonomousVmCluster` | `CloudAutonomousVmCluster.odb.cloudcontrol.aws.hfl.dev` | 17 | 28 | 30 | 0 | 0 | 1 |
+| `AWS::ODB::CloudVmCluster` | `CloudVmCluster.odb.cloudcontrol.aws.hfl.dev` | 22 | 15 | 38 | 0 | 0 | 3 |
 | `AWS::ODB::CloudExadataInfrastructure` | `CloudExadataInfrastructure.odb.cloudcontrol.aws.hfl.dev` | 11 | 21 | 18 | 0 | 0 | 4 |
 | `AWS::ODB::OdbNetwork` | `OdbNetwork.odb.cloudcontrol.aws.hfl.dev` | 17 | 7 | 12 | 0 | 0 | 1 |
 | `AWS::ODB::OdbPeeringConnection` | `OdbPeeringConnection.odb.cloudcontrol.aws.hfl.dev` | 6 | 5 | 6 | 0 | 0 | 3 |
@@ -1087,6 +1094,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::QuickSight::Group` | `Group.quicksight.cloudcontrol.aws.hfl.dev` | 3 | 2 | 4 | 0 | 0 | 2 |
 | `AWS::QuickSight::LimitsProfile` | `LimitsProfile.quicksight.cloudcontrol.aws.hfl.dev` | 4 | 4 | 2 | 0 | 0 | 2 |
 | `AWS::QuickSight::OAuthClientApplication` | `OAuthClientApplication.quicksight.cloudcontrol.aws.hfl.dev` | 11 | 3 | 4 | 0 | 0 | 2 |
+| `AWS::QuickSight::RefreshSchedule` | `RefreshSchedule.quicksight.cloudcontrol.aws.hfl.dev` | 3 | 1 | 6 | 0 | 0 | 1 |
 | `AWS::QuickSight::Space` | `Space.quicksight.cloudcontrol.aws.hfl.dev` | 7 | 4 | 4 | 0 | 0 | 2 |
 | `AWS::QuickSight::Theme` | `Theme.quicksight.cloudcontrol.aws.hfl.dev` | 8 | 5 | 4 | 0 | 0 | 57 |
 | `AWS::QuickSight::Topic` | `Topic.quicksight.cloudcontrol.aws.hfl.dev` | 10 | 1 | 8 | 0 | 0 | 2 |
@@ -1222,6 +1230,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::SES::MailManagerAddonSubscription` | `MailManagerAddonSubscription.ses.cloudcontrol.aws.hfl.dev` | 2 | 2 | 2 | 0 | 0 | 1 |
 | `AWS::SES::MailManagerAddressList` | `MailManagerAddressList.ses.cloudcontrol.aws.hfl.dev` | 2 | 2 | 2 | 0 | 0 | 2 |
 | `AWS::SES::MailManagerArchive` | `MailManagerArchive.ses.cloudcontrol.aws.hfl.dev` | 4 | 3 | 2 | 0 | 0 | 2 |
+| `AWS::SES::MailManagerIngressPoint` | `MailManagerIngressPoint.ses.cloudcontrol.aws.hfl.dev` | 9 | 4 | 4 | 1 | 1 | 6 |
 | `AWS::SES::MailManagerRelay` | `MailManagerRelay.ses.cloudcontrol.aws.hfl.dev` | 5 | 2 | 0 | 0 | 0 | 4 |
 | `AWS::SES::MailManagerRuleSet` | `MailManagerRuleSet.ses.cloudcontrol.aws.hfl.dev` | 3 | 2 | 0 | 0 | 0 | 42 |
 | `AWS::SES::MailManagerTrafficPolicy` | `MailManagerTrafficPolicy.ses.cloudcontrol.aws.hfl.dev` | 5 | 2 | 0 | 0 | 0 | 7 |
@@ -1401,6 +1410,35 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::Redshift::SnapshotCopyGrant` | `SnapshotCopyGrant.redshift.cloudcontrol.aws.hfl.dev` | 3 | 1 | 7 | 0 | 0 | 1 |
 | `AWS::Redshift::SnapshotSchedule` | `SnapshotSchedule.redshift.cloudcontrol.aws.hfl.dev` | 4 | 2 | 4 | 0 | 0 | 0 |
 | `AWS::Redshift::UsageLimit` | `UsageLimit.redshift.cloudcontrol.aws.hfl.dev` | 7 | 2 | 8 | 0 | 0 | 1 |
+| `AWS::AmplifyUIBuilder::Form` | `Form.amplifyuibuilder.cloudcontrol.aws.hfl.dev` | 12 | 1 | 4 | 0 | 2 | 0 |
+| `AWS::AmplifyUIBuilder::Theme` | `Theme.amplifyuibuilder.cloudcontrol.aws.hfl.dev` | 6 | 3 | 4 | 0 | 2 | 0 |
+| `AWS::ApiGateway::DomainNameV2` | `DomainNameV2.apigateway.cloudcontrol.aws.hfl.dev` | 8 | 2 | 6 | 0 | 1 | 0 |
+| `AWS::ARCRegionSwitch::Plan` | `Plan.arcregionswitch.cloudcontrol.aws.hfl.dev` | 13 | 6 | 8 | 0 | 8 | 52 |
+| `AWS::BCM::Dashboard` | `Dashboard.bcm.cloudcontrol.aws.hfl.dev` | 4 | 4 | 0 | 0 | 11 | 9 |
+| `AWS::Bedrock::Flow` | `Flow.bedrock.cloudcontrol.aws.hfl.dev` | 10 | 7 | 3 | 0 | 2 | 35 |
+| `AWS::Bedrock::FlowVersion` | `FlowVersion.bedrock.cloudcontrol.aws.hfl.dev` | 2 | 8 | 4 | 0 | 1 | 32 |
+| `AWS::Connect::EvaluationForm` | `EvaluationForm.connect.cloudcontrol.aws.hfl.dev` | 12 | 1 | 0 | 0 | 1 | 17 |
+| `AWS::DevOpsAgent::Trigger` | `Trigger.devopsagent.cloudcontrol.aws.hfl.dev` | 5 | 4 | 6 | 0 | 0 | 0 |
+| `AWS::EMR::Cluster` | `Cluster.emr.cloudcontrol.aws.hfl.dev` | 29 | 2 | 44 | 3 | 8 | 0 |
+| `AWS::EMR::InstanceGroupConfig` | `InstanceGroupConfig.emr.cloudcontrol.aws.hfl.dev` | 11 | 1 | 18 | 0 | 1 | 0 |
+| `AWS::EMRContainers::Endpoint` | `Endpoint.emrcontainers.cloudcontrol.aws.hfl.dev` | 8 | 10 | 14 | 0 | 1 | 2 |
+| `AWS::EMRContainers::JobTemplate` | `JobTemplate.emrcontainers.cloudcontrol.aws.hfl.dev` | 3 | 4 | 6 | 0 | 1 | 18 |
+| `AWS::FSx::S3AccessPointAttachment` | `S3AccessPointAttachment.fsx.cloudcontrol.aws.hfl.dev` | 5 | 1 | 10 | 0 | 1 | 6 |
+| `AWS::IoTFleetWise::DecoderManifest` | `DecoderManifest.iotfleetwise.cloudcontrol.aws.hfl.dev` | 8 | 3 | 4 | 0 | 9 | 4 |
+| `AWS::IoTSiteWise::ComputationModel` | `ComputationModel.iotsitewise.cloudcontrol.aws.hfl.dev` | 5 | 2 | 0 | 0 | 1 | 10 |
+| `AWS::IoTTwinMaker::ComponentType` | `ComponentType.iottwinmaker.cloudcontrol.aws.hfl.dev` | 10 | 6 | 4 | 0 | 5 | 20 |
+| `AWS::MediaPackageV2::ChannelPolicy` | `ChannelPolicy.mediapackagev2.cloudcontrol.aws.hfl.dev` | 3 | 0 | 4 | 0 | 1 | 2 |
+| `AWS::MediaPackageV2::OriginEndpointPolicy` | `OriginEndpointPolicy.mediapackagev2.cloudcontrol.aws.hfl.dev` | 5 | 0 | 6 | 0 | 1 | 3 |
+| `AWS::MediaTailor::ChannelPolicy` | `ChannelPolicy.mediatailor.cloudcontrol.aws.hfl.dev` | 2 | 0 | 2 | 0 | 1 | 0 |
+| `AWS::MPA::ApprovalTeam` | `ApprovalTeam.mpa.cloudcontrol.aws.hfl.dev` | 6 | 9 | 4 | 0 | 0 | 0 |
+| `AWS::OpenSearchServerless::Index` | `Index.opensearchserverless.cloudcontrol.aws.hfl.dev` | 4 | 1 | 6 | 0 | 1 | 1 |
+| `AWS::QBusiness::DataAccessor` | `DataAccessor.qbusiness.cloudcontrol.aws.hfl.dev` | 6 | 5 | 4 | 0 | 3 | 16 |
+| `AWS::QBusiness::DataSource` | `DataSource.qbusiness.cloudcontrol.aws.hfl.dev` | 11 | 6 | 4 | 0 | 1 | 20 |
+| `AWS::QuickSight::Flow` | `Flow.quicksight.cloudcontrol.aws.hfl.dev` | 5 | 6 | 2 | 0 | 1 | 4 |
+| `AWS::QuickSight::KnowledgeBase` | `KnowledgeBase.quicksight.cloudcontrol.aws.hfl.dev` | 12 | 8 | 8 | 0 | 1 | 6 |
+| `AWS::S3Express::BucketPolicy` | `BucketPolicy.s3express.cloudcontrol.aws.hfl.dev` | 2 | 0 | 2 | 0 | 1 | 0 |
+| `AWS::SageMaker::ModelCard` | `ModelCard.sagemaker.cloudcontrol.aws.hfl.dev` | 7 | 5 | 4 | 0 | 1 | 12 |
+| `AWS::SSMQuickSetup::ConfigurationManager` | `ConfigurationManager.ssmquicksetup.cloudcontrol.aws.hfl.dev` | 4 | 4 | 0 | 0 | 0 | 4 |
 
 ## `AWS::EC2::VPC`
 
@@ -1422,6 +1460,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: `/properties/EnableLniAtDeviceIndex`, `/properties/Ipv4IpamPoolId`, `/properties/Ipv4NetmaskLength`, `/properties/Ipv6IpamPoolId`, `/properties/Ipv6NetmaskLength`
 - Of those, write-only strings that could be opted in if they are secrets: `/properties/Ipv4IpamPoolId`, `/properties/Ipv6IpamPoolId`
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/CidrBlock`, `/properties/Ipv6CidrBlock`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (14): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:AssociateSubnetCidrBlock`, `ec2:CreateSubnet`, `ec2:CreateTags`, `ec2:DeleteSubnet`, `ec2:DeleteTags`, `ec2:DescribeNetworkAcls`, `ec2:DescribeSubnets`, `ec2:DisassociateSubnetCidrBlock`, `ec2:ModifySubnetAttribute`
@@ -1435,6 +1474,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: `/properties/SecurityGroupIngress/*/SourceSecurityGroupName`
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/SecurityGroupEgress/*/FromPort`, `/properties/SecurityGroupEgress/*/IpProtocol`, `/properties/SecurityGroupEgress/*/ToPort`, `/properties/SecurityGroupIngress/*/FromPort`, `/properties/SecurityGroupIngress/*/IpProtocol`, `/properties/SecurityGroupIngress/*/ToPort`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (17): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:AuthorizeSecurityGroupEgress`, `ec2:AuthorizeSecurityGroupIngress`, `ec2:CreateSecurityGroup`, `ec2:CreateTags`, `ec2:DeleteSecurityGroup`, `ec2:DeleteTags`, `ec2:DescribeInstances`, `ec2:DescribeSecurityGroups`, `ec2:RevokeSecurityGroupEgress`, `ec2:RevokeSecurityGroupIngress`, `ec2:UpdateSecurityGroupRuleDescriptionsEgress`, `ec2:UpdateSecurityGroupRuleDescriptionsIngress`
@@ -1783,6 +1823,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: `/properties/Source/CustomPolicyDetails/PolicyText`
 - Of those, write-only strings that could be opted in if they are secrets: `/properties/Source/CustomPolicyDetails/PolicyText`
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/Scope/ComplianceResourceTypes`, `/properties/Source`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/InputParameters (several types string|object)`
 - Read-only properties nested in writable objects (dropped): `/properties/Compliance/Type`
 - IAM actions (9): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `config:DeleteConfigRule`, `config:DescribeComplianceByConfigRule`, `config:DescribeConfigRules`, `config:PutConfigRule`
@@ -2152,6 +2193,18 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - IAM actions (11): `auditmanager:CreateAssessmentFramework`, `auditmanager:DeleteAssessmentFramework`, `auditmanager:GetAssessmentFramework`, `auditmanager:TagResource`, `auditmanager:UntagResource`, `auditmanager:UpdateAssessmentFramework`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`
 - Sensitive IAM actions: none
 - Left out (list handler only): `auditmanager:ListAssessmentFrameworks`
+
+## `AWS::Cassandra::Type`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (8): `cassandra:Create`, `cassandra:Drop`, `cassandra:Select`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
 
 ## `AWS::CertificateManager::Account`
 
@@ -3411,6 +3464,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/FromPort`, `/properties/IpProtocol`, `/properties/ToPort`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (9): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:AuthorizeSecurityGroupEgress`, `ec2:DescribeSecurityGroupRules`, `ec2:RevokeSecurityGroupEgress`, `ec2:UpdateSecurityGroupRuleDescriptionsEgress`
@@ -3424,6 +3478,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/FromPort`, `/properties/IpProtocol`, `/properties/ToPort`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (10): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:AuthorizeSecurityGroupIngress`, `ec2:DescribeSecurityGroupRules`, `ec2:DescribeSecurityGroups`, `ec2:RevokeSecurityGroupIngress`, `ec2:UpdateSecurityGroupRuleDescriptionsIngress`
@@ -3673,6 +3728,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/PolicyRule/DestinationPortRange`, `/properties/PolicyRule/SourcePortRange`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (9): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:CreateTransitGatewayPolicyTableEntry`, `ec2:DeleteTransitGatewayPolicyTableEntry`, `ec2:GetTransitGatewayPolicyTableEntries`, `ec2:ModifyTransitGatewayPolicyTableEntry`
@@ -4682,6 +4738,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/Principal`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (8): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `lambda:AddLayerVersionPermission`, `lambda:GetLayerVersionPolicy`, `lambda:RemoveLayerVersionPermission`
@@ -4866,6 +4923,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/KmsKeyId`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (14): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `kms:CreateGrant`, `kms:DescribeKey`, `rds:AddTagsToResource`, `rds:CreateIntegration`, `rds:DeleteIntegration`, `rds:DescribeIntegrations`, `rds:ModifyIntegration`, `rds:RemoveTagsFromResource`, `redshift:CreateInboundIntegration`
@@ -6282,6 +6340,18 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - IAM actions (22): `b2bi:CreateTransformer`, `b2bi:DeleteTransformer`, `b2bi:GetTransformer`, `b2bi:ListTagsForResource`, `b2bi:TagResource`, `b2bi:UntagResource`, `b2bi:UpdateTransformer`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `logs:CreateLogDelivery`, `logs:CreateLogGroup`, `logs:CreateLogStream`, `logs:DeleteLogDelivery`, `logs:DescribeLogGroups`, `logs:DescribeLogStreams`, `logs:DescribeResourcePolicies`, `logs:ListLogDeliveries`, `logs:PutLogEvents`, `logs:PutResourcePolicy`
 - Sensitive IAM actions: none
 - Left out (list handler only): `b2bi:ListTransformers`
+
+## `AWS::Backup::BackupAccessPoint`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/AccessPointPolicy`, `/properties/AccessPointInTime`
+- Of those, write-only strings that could be opted in if they are secrets: `/properties/AccessPointInTime`
+- Create-only paths without a CEL rule: `/properties/AccessPointPolicy (free-form value)`
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (15): `backup:CreateBackupAccessPoint`, `backup:DeleteBackupAccessPoint`, `backup:DescribeBackupAccessPoint`, `backup:ListTags`, `backup:TagResource`, `backup:UntagResource`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `s3:CreateAccessPoint`, `s3:DeleteAccessPoint`, `s3:GetAccessPoint`, `s3:PutAccessPointPolicy`
+- Sensitive IAM actions: none
+- Left out (list handler only): `backup:ListBackupAccessPoints`
 
 ## `AWS::Backup::Framework`
 
@@ -9141,6 +9211,18 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Sensitive IAM actions: `iam:PassRole`
 - Left out (list handler only): `datazone:ListSubscriptionTargets`
 
+## `AWS::DataZone::UserProfile`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/DomainIdentifier`, `/properties/UserIdentifier`, `/properties/UserType`, `/properties/SessionName`
+- Of those, write-only strings that could be opted in if they are secrets: `/properties/DomainIdentifier`, `/properties/SessionName`, `/properties/UserIdentifier`, `/properties/UserType`
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (16): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `datazone:CreateUserProfile`, `datazone:DeleteUserProfile`, `datazone:GetDomain`, `datazone:GetUserProfile`, `datazone:UpdateUserProfile`, `iam:GetRole`, `iam:GetUser`, `sso:AssociateProfile`, `sso:DisassociateProfile`, `sso:GetProfile`, `sso:ListProfiles`
+- Sensitive IAM actions: none
+- Left out (list handler only): `datazone:SearchUserProfiles`
+
 ## `AWS::DAX::Cluster`
 
 - Secret references (opted in, `secrets` in types.yaml): none
@@ -10148,6 +10230,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: `/properties/ApplyCapacity`
 - Of those, write-only strings that could be opted in if they are secrets: `/properties/ApplyCapacity`
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/AnywhereConfiguration/Cost`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): `/properties/Locations/*/PlayerGatewayStatus`
 - IAM actions (25): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `gamelift:CreateFleet`, `gamelift:CreateFleetLocations`, `gamelift:DeleteFleet`, `gamelift:DeleteFleetLocations`, `gamelift:DeleteScalingPolicy`, `gamelift:DescribeFleetAttributes`, `gamelift:DescribeFleetCapacity`, `gamelift:DescribeFleetLocationAttributes`, `gamelift:DescribeFleetLocationCapacity`, `gamelift:DescribeFleetPortSettings`, `gamelift:DescribeRuntimeConfiguration`, `gamelift:DescribeScalingPolicies`, `gamelift:ListTagsForResource`, `gamelift:PutScalingPolicy`, `gamelift:TagResource`, `gamelift:UntagResource`, `gamelift:UpdateFleetAttributes`, `gamelift:UpdateFleetCapacity`, `gamelift:UpdateFleetPortSettings`, `gamelift:UpdateRuntimeConfiguration`
@@ -10721,6 +10804,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: `/properties/DockerfileTemplateData`, `/properties/DockerfileTemplateUri`, `/properties/ImageOsVersionOverride`, `/properties/PlatformOverride`
 - Of those, write-only strings that could be opted in if they are secrets: `/properties/DockerfileTemplateData`, `/properties/DockerfileTemplateUri`, `/properties/ImageOsVersionOverride`, `/properties/PlatformOverride`
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/Version`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (26): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:DescribeImages`, `ecr:DescribeRepositories`, `iam:CreateServiceLinkedRole`, `iam:GetRole`, `imagebuilder:CreateContainerRecipe`, `imagebuilder:DeleteContainerRecipe`, `imagebuilder:GetComponent`, `imagebuilder:GetContainerRecipe`, `imagebuilder:GetImage`, `imagebuilder:TagResource`, `imagebuilder:UntagResource`, `kms:Decrypt`, `kms:Encrypt`, `kms:GenerateDataKey`, `kms:GenerateDataKeyPair`, `kms:GenerateDataKeyPairWithoutPlaintext`, `kms:GenerateDataKeyWithoutPlaintext`, `kms:ReEncryptFrom`, `kms:ReEncryptTo`, `s3:GetObject`, `s3:ListBucket`
@@ -10771,6 +10855,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/Version`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (15): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:DescribeImages`, `iam:CreateServiceLinkedRole`, `iam:GetRole`, `imagebuilder:CreateImageRecipe`, `imagebuilder:DeleteImageRecipe`, `imagebuilder:GetComponent`, `imagebuilder:GetImage`, `imagebuilder:GetImageRecipe`, `imagebuilder:TagResource`, `imagebuilder:UntagResource`
@@ -11995,6 +12080,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: `/properties/RunConfiguration`, `/properties/ApplicationConfiguration/EnvironmentProperties`, `/properties/ApplicationConfiguration/ApplicationCodeConfiguration/CodeContent/ZipFileContent`
 - Of those, write-only strings that could be opted in if they are secrets: `/properties/ApplicationConfiguration/ApplicationCodeConfiguration/CodeContent/ZipFileContent`
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/ApplicationConfiguration/ApplicationEncryptionConfiguration/KeyId`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (23): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iam:PassRole`, `kinesisanalytics:AddApplicationVpcConfiguration`, `kinesisanalytics:CreateApplication`, `kinesisanalytics:CreateSystemSnapshot`, `kinesisanalytics:DeleteApplication`, `kinesisanalytics:DeleteApplicationVpcConfiguration`, `kinesisanalytics:DescribeApplication`, `kinesisanalytics:ListTagsForResource`, `kinesisanalytics:RestoreFromSnapshot`, `kinesisanalytics:TagResource`, `kinesisanalytics:UntagResource`, `kinesisanalytics:UpdateApplication`, `kinesisanalytics:UpdateApplicationMaintenanceConfiguration`, `kms:CreateGrant`, `kms:Decrypt`, `kms:DescribeKey`, `kms:GenerateDataKey`, `kms:GenerateDataKeyWithoutPlaintext`
@@ -12044,6 +12130,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: `/properties/Catalog`
 - Of those, write-only strings that could be opted in if they are secrets: `/properties/Catalog`
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/Permissions`, `/properties/PermissionsWithGrantOption`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (10): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `glue:GetDatabase`, `glue:GetTable`, `lakeformation:GrantPermissions`, `lakeformation:ListPermissions`, `lakeformation:RevokePermissions`
@@ -12098,6 +12185,18 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - IAM actions (53): `cloudformation:CreateResource`, `cloudformation:CreateStack`, `cloudformation:DeleteResource`, `cloudformation:DeleteStack`, `cloudformation:DescribeStackEvents`, `cloudformation:DescribeStackResource`, `cloudformation:DescribeStackResources`, `cloudformation:DescribeStacks`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:TagResource`, `cloudformation:UpdateResource`, `ec2:DescribeInstances`, `launchwizard:CreateDeployment`, `launchwizard:DeleteDeployment`, `launchwizard:GetDeployment`, `launchwizard:ListDeploymentEvents`, `launchwizard:ListTagsForResource`, `launchwizard:TagResource`, `launchwizard:UntagResource`, `resource-groups:CreateGroup`, `resource-groups:DeleteGroup`, `s3:CreateBucket`, `s3:GetObject`, `s3:PutObject`, `secretsmanager:CreateSecret`, `secretsmanager:DeleteSecret`, `secretsmanager:DescribeSecret`, `secretsmanager:PutSecretValue`, `secretsmanager:TagResource`, `secretsmanager:UpdateSecret`, `sns:CreateTopic`, `sns:DeleteTopic`, `sns:ListSubscriptions`, `sns:ListSubscriptionsByTopic`, `sns:ListTopics`, `sns:Publish`, `sns:Subscribe`, `sns:Unsubscribe`, `sqs:AddPermission`, `sqs:CreateQueue`, `sqs:DeleteQueue`, `sqs:GetQueueAttributes`, `sqs:GetQueueUrl`, `sqs:ListQueueTags`, `sqs:ListQueues`, `sqs:SetQueueAttributes`, `sqs:TagQueue`, `ssm:AddTagsToResource`, `ssm:DeleteParameter`, `ssm:DescribeParameters`, `ssm:GetParameter`, `ssm:PutParameter`
 - Sensitive IAM actions: none
 - Left out (list handler only): `launchwizard:ListDeployments`
+
+## `AWS::Lex::Bot`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/BotLocales`, `/properties/BotFileS3Location`, `/properties/AutoBuildBotLocales`, `/properties/TestBotAliasTags`, `/properties/Replication`, `/properties/TestBotAliasSettings`, `/properties/BotMembers`
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/BotLocales/*/Intents/*/FulfillmentCodeHook/PostFulfillmentStatusSpecification/FailureConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/FulfillmentCodeHook/PostFulfillmentStatusSpecification/FailureConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/FulfillmentCodeHook/PostFulfillmentStatusSpecification/FailureNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/FulfillmentCodeHook/PostFulfillmentStatusSpecification/SuccessConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/FulfillmentCodeHook/PostFulfillmentStatusSpecification/SuccessConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/FulfillmentCodeHook/PostFulfillmentStatusSpecification/SuccessNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/FulfillmentCodeHook/PostFulfillmentStatusSpecification/TimeoutConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/FulfillmentCodeHook/PostFulfillmentStatusSpecification/TimeoutConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/FulfillmentCodeHook/PostFulfillmentStatusSpecification/TimeoutNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/InitialResponseSetting/CodeHook/PostCodeHookSpecification/FailureConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/InitialResponseSetting/CodeHook/PostCodeHookSpecification/FailureConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/InitialResponseSetting/CodeHook/PostCodeHookSpecification/FailureNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/InitialResponseSetting/CodeHook/PostCodeHookSpecification/SuccessConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/InitialResponseSetting/CodeHook/PostCodeHookSpecification/SuccessConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/InitialResponseSetting/CodeHook/PostCodeHookSpecification/SuccessNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/InitialResponseSetting/CodeHook/PostCodeHookSpecification/TimeoutConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/InitialResponseSetting/CodeHook/PostCodeHookSpecification/TimeoutConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/InitialResponseSetting/CodeHook/PostCodeHookSpecification/TimeoutNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/InitialResponseSetting/Conditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/InitialResponseSetting/Conditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/InitialResponseSetting/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentClosingSetting/Conditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentClosingSetting/Conditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentClosingSetting/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/CodeHook/PostCodeHookSpecification/FailureConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/CodeHook/PostCodeHookSpecification/FailureConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/CodeHook/PostCodeHookSpecification/FailureNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/CodeHook/PostCodeHookSpecification/SuccessConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/CodeHook/PostCodeHookSpecification/SuccessConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/CodeHook/PostCodeHookSpecification/SuccessNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/CodeHook/PostCodeHookSpecification/TimeoutConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/CodeHook/PostCodeHookSpecification/TimeoutConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/CodeHook/PostCodeHookSpecification/TimeoutNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/ConfirmationConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/ConfirmationConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/ConfirmationNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/DeclinationConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/DeclinationConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/DeclinationNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/FailureConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/FailureConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/IntentConfirmationSetting/FailureNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/CaptureConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/CaptureConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/CaptureNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/CodeHook/PostCodeHookSpecification/FailureConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/CodeHook/PostCodeHookSpecification/FailureConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/CodeHook/PostCodeHookSpecification/FailureNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/CodeHook/PostCodeHookSpecification/SuccessConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/CodeHook/PostCodeHookSpecification/SuccessConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/CodeHook/PostCodeHookSpecification/SuccessNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/CodeHook/PostCodeHookSpecification/TimeoutConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/CodeHook/PostCodeHookSpecification/TimeoutConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/CodeHook/PostCodeHookSpecification/TimeoutNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/FailureConditional/ConditionalBranches/*/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/FailureConditional/DefaultBranch/NextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`, `/properties/BotLocales/*/Intents/*/Slots/*/ValueElicitationSetting/SlotCaptureSetting/FailureNextStep/Intent/Slots/*/SlotValueOverride/Values/* (recursive definition SlotValueOverride)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (68): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `cloudwatch:PutMetricData`, `iam:CreateServiceLinkedRole`, `iam:GetRole`, `iam:PassRole`, `kms:Decrypt`, `kms:GenerateDataKey`, `lex:BatchDeleteCustomVocabularyItem`, `lex:BuildBotLocale`, `lex:CreateBot`, `lex:CreateBotAlias`, `lex:CreateBotLocale`, `lex:CreateBotReplica`, `lex:CreateCustomVocabulary`, `lex:CreateIntent`, `lex:CreateSlot`, `lex:CreateSlotType`, `lex:CreateUploadUrl`, `lex:DeleteBot`, `lex:DeleteBotAlias`, `lex:DeleteBotChannel`, `lex:DeleteBotLocale`, `lex:DeleteBotReplica`, `lex:DeleteBotVersion`, `lex:DeleteCustomVocabulary`, `lex:DeleteExport`, `lex:DeleteImport`, `lex:DeleteIntent`, `lex:DeleteResourcePolicy`, `lex:DeleteResourcePolicyStatement`, `lex:DeleteSession`, `lex:DeleteSlot`, `lex:DeleteSlotType`, `lex:DeleteTestSet`, `lex:DeleteUtterances`, `lex:DescribeBot`, `lex:DescribeBotAlias`, `lex:DescribeBotLocale`, `lex:DescribeBotReplica`, `lex:DescribeImport`, `lex:GetBotAlias`, `lex:ListBotAliases`, `lex:ListBotLocales`, `lex:ListBots`, `lex:ListCustomVocabularies`, `lex:ListIntents`, `lex:ListSlotTypes`, `lex:ListSlots`, `lex:ListTagsForResource`, `lex:StartImport`, `lex:TagResource`, `lex:UntagResource`, `lex:UpdateBot`, `lex:UpdateBotAlias`, `lex:UpdateBotLocale`, `lex:UpdateCustomVocabulary`, `lex:UpdateIntent`, `lex:UpdateSlot`, `lex:UpdateSlotType`, `logs:CreateLogGroup`, `logs:CreateLogStream`, `logs:PutLogEvents`, `s3:GetObject`, `s3:PutObject`
+- Sensitive IAM actions: `iam:CreateServiceLinkedRole`, `iam:PassRole`, `kms:Decrypt`
+- Left out (list handler only): `lex:ListBotReplicas`
 
 ## `AWS::Lex::BotAlias`
 
@@ -12618,6 +12717,18 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Sensitive IAM actions: none
 - Left out (list handler only): none
 
+## `AWS::MediaConnect::DestinationEndpoint`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (19): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:CreateNetworkInterface`, `ec2:CreateTags`, `iam:CreateServiceLinkedRole`, `iam:PassRole`, `mediaconnect:AssociateDestination`, `mediaconnect:DeregisterDestinationEndpoint`, `mediaconnect:DisassociateDestination`, `mediaconnect:GetDestinationEndpoint`, `mediaconnect:ListDestinationEndpoints`, `mediaconnect:ListTagsForResource`, `mediaconnect:RegisterDestinationEndpoint`, `mediaconnect:TagResource`, `mediaconnect:UntagResource`, `mediaconnect:UpdateDestinationEndpoint`
+- Sensitive IAM actions: `iam:CreateServiceLinkedRole`, `iam:PassRole`
+- Left out (list handler only): none
+
 ## `AWS::MediaConnect::Flow`
 
 - Secret references (opted in, `secrets` in types.yaml): none
@@ -12708,6 +12819,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/MaintenanceConfiguration/PreferredDayTime/Time`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (23): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:CreateNetworkInterface`, `ec2:CreateTags`, `iam:PassRole`, `mediaconnect:AssociateDestination`, `mediaconnect:AssociateRouterNetworkInterface`, `mediaconnect:CreateRouterInput`, `mediaconnect:DeleteRouterInput`, `mediaconnect:DeregisterDestinationEndpoint`, `mediaconnect:DisassociateDestination`, `mediaconnect:GetRouterInput`, `mediaconnect:ListRouterInputs`, `mediaconnect:ListTagsForResource`, `mediaconnect:RegisterDestinationEndpoint`, `mediaconnect:TagResource`, `mediaconnect:UntagResource`, `mediaconnect:UpdateFlowOutput`, `mediaconnect:UpdateRouterInput`, `medialive:UpdateChannel`
@@ -12732,10 +12844,23 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/MaintenanceConfiguration/PreferredDayTime/Time`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (23): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:CreateNetworkInterface`, `ec2:CreateTags`, `iam:PassRole`, `mediaconnect:AssociateRouterNetworkInterface`, `mediaconnect:AssociateSource`, `mediaconnect:CreateRouterOutput`, `mediaconnect:DeleteRouterOutput`, `mediaconnect:DeregisterSourceEndpoint`, `mediaconnect:DisassociateSource`, `mediaconnect:GetRouterOutput`, `mediaconnect:ListRouterOutputs`, `mediaconnect:ListTagsForResource`, `mediaconnect:RegisterSourceEndpoint`, `mediaconnect:TagResource`, `mediaconnect:UntagResource`, `mediaconnect:UpdateFlowSource`, `mediaconnect:UpdateRouterOutput`, `medialive:UpdateInput`
 - Sensitive IAM actions: `iam:PassRole`
+- Left out (list handler only): none
+
+## `AWS::MediaConnect::SourceEndpoint`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (18): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:CreateNetworkInterface`, `ec2:CreateTags`, `iam:CreateServiceLinkedRole`, `mediaconnect:AssociateSource`, `mediaconnect:DeregisterSourceEndpoint`, `mediaconnect:DisassociateSource`, `mediaconnect:GetSourceEndpoint`, `mediaconnect:ListSourceEndpoints`, `mediaconnect:ListTagsForResource`, `mediaconnect:RegisterSourceEndpoint`, `mediaconnect:TagResource`, `mediaconnect:UntagResource`, `mediaconnect:UpdateSourceEndpoint`
+- Sensitive IAM actions: `iam:CreateServiceLinkedRole`
 - Left out (list handler only): none
 
 ## `AWS::MediaConvert::CertificateAssociation`
@@ -13690,6 +13815,18 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Sensitive IAM actions: `iam:CreateServiceLinkedRole`, `iam:PassRole`
 - Left out (list handler only): none
 
+## `AWS::ODB::CloudVmCluster`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/ScanListenerPortTcp`
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: `/properties/DbNodes/*/DbServerId (inside an array)`
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): `/properties/DbNodes/*/BackupIpId`, `/properties/DbNodes/*/BackupVnic2Id`, `/properties/DbNodes/*/CpuCoreCount`, `/properties/DbNodes/*/DbNodeArn`, `/properties/DbNodes/*/DbNodeId`, `/properties/DbNodes/*/DbNodeStorageSizeInGBs`, `/properties/DbNodes/*/DbSystemId`, `/properties/DbNodes/*/HostIpId`, `/properties/DbNodes/*/Hostname`, `/properties/DbNodes/*/MemorySizeInGBs`, `/properties/DbNodes/*/Ocid`, `/properties/DbNodes/*/Status`, `/properties/DbNodes/*/Vnic2Id`, `/properties/DbNodes/*/VnicId`, `/properties/IamRoles/*/Status`
+- IAM actions (22): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:DescribeAvailabilityZones`, `iam:CreateServiceLinkedRole`, `iam:PassRole`, `odb:AssociateIamRoleToResource`, `odb:CreateCloudVmCluster`, `odb:CreateDbNode`, `odb:DeleteCloudVmCluster`, `odb:DeleteDbNode`, `odb:DisassociateIamRoleFromResource`, `odb:GetCloudVmCluster`, `odb:GetDbNode`, `odb:ListCloudVmClusters`, `odb:ListDbNodes`, `odb:ListTagsForResource`, `odb:TagResource`, `odb:UntagResource`, `sts:GetCallerIdentity`
+- Sensitive IAM actions: `iam:CreateServiceLinkedRole`, `iam:PassRole`
+- Left out (list handler only): none
+
 ## `AWS::ODB::CloudExadataInfrastructure`
 
 - Secret references (opted in, `secrets` in types.yaml): none
@@ -14521,6 +14658,18 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Sensitive IAM actions: none
 - Left out (list handler only): `quicksight:ListOAuthClientApplications`
 
+## `AWS::QuickSight::RefreshSchedule`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (9): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `quicksight:CreateRefreshSchedule`, `quicksight:DeleteRefreshSchedule`, `quicksight:DescribeRefreshSchedule`, `quicksight:UpdateRefreshSchedule`
+- Sensitive IAM actions: none
+- Left out (list handler only): `quicksight:ListRefreshSchedules`
+
 ## `AWS::QuickSight::Space`
 
 - Secret references (opted in, `secrets` in types.yaml): none
@@ -14840,6 +14989,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/Group`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (11): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iam:PassRole`, `resource-groups:CancelTagSyncTask`, `resource-groups:CreateGroup`, `resource-groups:DeleteGroup`, `resource-groups:GetTagSyncTask`, `resource-groups:StartTagSyncTask`
@@ -16152,6 +16302,18 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - IAM actions (16): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iam:CreateServiceLinkedRole`, `kms:Decrypt`, `kms:DescribeKey`, `kms:GenerateDataKey`, `ses:CreateArchive`, `ses:DeleteArchive`, `ses:GetArchive`, `ses:ListTagsForResource`, `ses:TagResource`, `ses:UntagResource`, `ses:UpdateArchive`
 - Sensitive IAM actions: `iam:CreateServiceLinkedRole`, `kms:Decrypt`
 - Left out (list handler only): `ses:ListArchives`
+
+## `AWS::SES::MailManagerIngressPoint`
+
+- Secret references (opted in, `secrets` in types.yaml): `/properties/IngressPointConfiguration/SmtpPassword`
+- Write-only kept as plain fields: `/properties/IngressPointConfiguration`
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/NetworkConfiguration/PublicNetworkConfiguration/IpType (no type)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (14): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:DescribeVpcEndpoints`, `iam:CreateServiceLinkedRole`, `ses:CreateIngressPoint`, `ses:DeleteIngressPoint`, `ses:GetIngressPoint`, `ses:ListTagsForResource`, `ses:TagResource`, `ses:UntagResource`, `ses:UpdateIngressPoint`
+- Sensitive IAM actions: `iam:CreateServiceLinkedRole`
+- Left out (list handler only): `ses:ListIngressPoints`
 
 ## `AWS::SES::MailManagerRelay`
 
@@ -18233,6 +18395,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/KmsKeyId`
 - Nodes made `x-kubernetes-preserve-unknown-fields`: none
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (17): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `kms:CreateGrant`, `kms:DescribeKey`, `redshift-serverless:ListNamespaces`, `redshift:CreateInboundIntegration`, `redshift:CreateIntegration`, `redshift:CreateTags`, `redshift:DeleteIntegration`, `redshift:DeleteTags`, `redshift:DescribeClusters`, `redshift:DescribeIntegrations`, `redshift:DescribeTags`, `redshift:ModifyIntegration`
@@ -18323,4 +18486,354 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 - Read-only properties nested in writable objects (dropped): none
 - IAM actions (11): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `redshift:CreateTags`, `redshift:CreateUsageLimit`, `redshift:DeleteTags`, `redshift:DeleteUsageLimit`, `redshift:DescribeUsageLimits`, `redshift:ModifyUsageLimit`
 - Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::AmplifyUIBuilder::Form`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Fields/*/InputType/ValueMappings/Values/*/DisplayValue/Concat/* (recursive definition FormInputValueProperty)`, `/properties/Fields/*/InputType/ValueMappings/Values/*/Value/Concat/* (recursive definition FormInputValueProperty)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (12): `amplify:GetApp`, `amplifyuibuilder:CreateForm`, `amplifyuibuilder:DeleteForm`, `amplifyuibuilder:GetForm`, `amplifyuibuilder:TagResource`, `amplifyuibuilder:UntagResource`, `amplifyuibuilder:UpdateForm`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`
+- Sensitive IAM actions: none
+- Left out (list handler only): `amplifyuibuilder:ListForms`
+
+## `AWS::AmplifyUIBuilder::Theme`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Overrides/*/Value/Children/* (recursive definition ThemeValues)`, `/properties/Values/*/Value/Children/* (recursive definition ThemeValues)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (12): `amplify:GetApp`, `amplifyuibuilder:CreateTheme`, `amplifyuibuilder:DeleteTheme`, `amplifyuibuilder:GetTheme`, `amplifyuibuilder:TagResource`, `amplifyuibuilder:UntagResource`, `amplifyuibuilder:UpdateTheme`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`
+- Sensitive IAM actions: none
+- Left out (list handler only): `amplifyuibuilder:ListThemes`
+
+## `AWS::ApiGateway::DomainNameV2`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Policy (several types object|string)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (11): `apigateway:DELETE`, `apigateway:GET`, `apigateway:PATCH`, `apigateway:POST`, `apigateway:PUT`, `apigateway:UpdateDomainNamePolicy`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::ARCRegionSwitch::Plan`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Workflows/*/Steps/*/ExecutionBlockConfiguration/CustomActionLambdaConfig/Ungraceful/Behavior (no type)`, `/properties/Workflows/*/Steps/*/ExecutionBlockConfiguration/DocumentDbConfig/Behavior (no type)`, `/properties/Workflows/*/Steps/*/ExecutionBlockConfiguration/Ec2AsgCapacityIncreaseConfig/CapacityMonitoringApproach (no type)`, `/properties/Workflows/*/Steps/*/ExecutionBlockConfiguration/EcsCapacityIncreaseConfig/CapacityMonitoringApproach (no type)`, `/properties/Workflows/*/Steps/*/ExecutionBlockConfiguration/EksResourceScalingConfig/CapacityMonitoringApproach (no type)`, `/properties/Workflows/*/Steps/*/ExecutionBlockConfiguration/GlobalAuroraConfig/Behavior (no type)`, `/properties/Workflows/*/Steps/*/ExecutionBlockConfiguration/NeptuneGlobalDatabaseConfig/Behavior (no type)`, `/properties/Workflows/*/Steps/*/ExecutionBlockConfiguration/ParallelConfig/Steps/* (recursive definition Step)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (14): `arc-region-switch:CreatePlan`, `arc-region-switch:DeletePlan`, `arc-region-switch:GetPlan`, `arc-region-switch:ListRoute53HealthChecks`, `arc-region-switch:ListTagsForResource`, `arc-region-switch:TagResource`, `arc-region-switch:UntagResource`, `arc-region-switch:UpdatePlan`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iam:PassRole`
+- Sensitive IAM actions: `iam:PassRole`
+- Left out (list handler only): `arc-region-switch:ListPlans`
+
+## `AWS::BCM::Dashboard`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Widgets/*/Configs/*/QueryParameters/CostAndUsage/Filter/And/* (recursive definition CostAndUsageExpression)`, `/properties/Widgets/*/Configs/*/QueryParameters/CostAndUsage/Filter/Not (recursive definition CostAndUsageExpression)`, `/properties/Widgets/*/Configs/*/QueryParameters/CostAndUsage/Filter/Or/* (recursive definition CostAndUsageExpression)`, `/properties/Widgets/*/Configs/*/QueryParameters/ReservationCoverage/Filter/And/* (recursive definition Expression)`, `/properties/Widgets/*/Configs/*/QueryParameters/ReservationCoverage/Filter/Not (recursive definition Expression)`, `/properties/Widgets/*/Configs/*/QueryParameters/ReservationUtilization/Filter/And/* (recursive definition Expression)`, `/properties/Widgets/*/Configs/*/QueryParameters/ReservationUtilization/Filter/Not (recursive definition Expression)`, `/properties/Widgets/*/Configs/*/QueryParameters/SavingsPlansCoverage/Filter/And/* (recursive definition Expression)`, `/properties/Widgets/*/Configs/*/QueryParameters/SavingsPlansCoverage/Filter/Not (recursive definition Expression)`, `/properties/Widgets/*/Configs/*/QueryParameters/SavingsPlansUtilization/Filter/And/* (recursive definition Expression)`, `/properties/Widgets/*/Configs/*/QueryParameters/SavingsPlansUtilization/Filter/Not (recursive definition Expression)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (17): `bcm-dashboards:CreateDashboard`, `bcm-dashboards:DeleteDashboard`, `bcm-dashboards:GetDashboard`, `bcm-dashboards:ListTagsForResource`, `bcm-dashboards:TagResource`, `bcm-dashboards:UntagResource`, `bcm-dashboards:UpdateDashboard`, `ce:GetCostAndUsage`, `ce:GetReservationCoverage`, `ce:GetReservationUtilization`, `ce:GetSavingsPlansCoverage`, `ce:GetSavingsPlansUtilization`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`
+- Sensitive IAM actions: none
+- Left out (list handler only): `bcm-dashboards:ListDashboards`
+
+## `AWS::Bedrock::Flow`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `customerEncryptionKeyRef`, `executionRoleRef`
+- Write-only kept as plain fields: `/properties/DefinitionString`, `/properties/DefinitionS3Location`, `/properties/DefinitionSubstitutions`
+- Of those, write-only strings that could be opted in if they are secrets: `/properties/DefinitionString`
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Definition/Nodes/*/Configuration/Loop/Definition (recursive definition FlowDefinition)`, `/properties/DefinitionSubstitutions/* (oneOf/anyOf without a type)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (23): `bedrock:CreateFlow`, `bedrock:CreateGuardrail`, `bedrock:CreateGuardrailVersion`, `bedrock:DeleteFlow`, `bedrock:DeleteGuardrail`, `bedrock:GetFlow`, `bedrock:GetGuardrail`, `bedrock:ListTagsForResource`, `bedrock:PrepareFlow`, `bedrock:TagResource`, `bedrock:UntagResource`, `bedrock:UpdateFlow`, `bedrock:UpdateGuardrail`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iam:PassRole`, `kms:Decrypt`, `kms:GenerateDataKey`, `s3:GetObject`, `s3:GetObjectVersion`
+- Sensitive IAM actions: `iam:PassRole`, `kms:Decrypt`
+- Left out (list handler only): `bedrock:ListFlows`, `bedrock:ListGuardrails`
+
+## `AWS::Bedrock::FlowVersion`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Definition/Nodes/*/Configuration/Loop/Definition (recursive definition FlowDefinition)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (15): `bedrock:CreateFlowVersion`, `bedrock:CreateGuardrail`, `bedrock:CreateGuardrailVersion`, `bedrock:DeleteFlowVersion`, `bedrock:DeleteGuardrail`, `bedrock:GetFlowVersion`, `bedrock:GetGuardrail`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `kms:Decrypt`, `kms:GenerateDataKey`, `noservice:NoAction`
+- Sensitive IAM actions: `kms:Decrypt`
+- Left out (list handler only): `bedrock:ListFlowVersions`, `bedrock:ListGuardrails`
+
+## `AWS::Connect::EvaluationForm`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Items/*/Section/Items/*/Section (recursive definition EvaluationFormSection)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (14): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `connect:ActivateEvaluationForm`, `connect:CreateEvaluationForm`, `connect:DeactivateEvaluationForm`, `connect:DeleteEvaluationForm`, `connect:DescribeEvaluationForm`, `connect:ListEvaluationFormVersions`, `connect:TagResource`, `connect:UntagResource`, `connect:UpdateEvaluationForm`
+- Sensitive IAM actions: none
+- Left out (list handler only): `connect:ListEvaluationForms`
+
+## `AWS::DevOpsAgent::Trigger`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: `/properties/Action (free-form value)`
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (9): `aidevops:CreateTrigger`, `aidevops:DeleteTrigger`, `aidevops:GetTrigger`, `aidevops:UpdateTrigger`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`
+- Sensitive IAM actions: none
+- Left out (list handler only): `aidevops:ListTriggers`
+
+## `AWS::EMR::Cluster`
+
+- Secret references (opted in, `secrets` in types.yaml): `/properties/KerberosAttributes/ADDomainJoinPassword`, `/properties/KerberosAttributes/CrossRealmTrustPrincipalPassword`, `/properties/KerberosAttributes/KdcAdminPassword`
+- Write-only kept as plain fields: `/properties/AdditionalInfo`, `/properties/LogEncryptionKmsKeyId`, `/properties/KerberosAttributes/ADDomainJoinUser`, `/properties/Steps`, `/properties/BootstrapActions`
+- Of those, write-only strings that could be opted in if they are secrets: `/properties/KerberosAttributes/ADDomainJoinUser`, `/properties/LogEncryptionKmsKeyId`
+- Create-only paths without a CEL rule: `/properties/AdditionalInfo (free-form value)`
+- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: `/properties/Instances/CoreInstanceGroup/AutoScalingPolicy/Rules/*/Trigger/CloudWatchAlarmDefinition/Dimensions/*/Value`, `/properties/Instances/TaskInstanceGroups/*/AutoScalingPolicy/Rules/*/Trigger/CloudWatchAlarmDefinition/Dimensions/*/Value`
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/AdditionalInfo (several types object|string)`, `/properties/Configurations/*/Configurations/* (recursive definition EMRConfiguration)`, `/properties/Instances/CoreInstanceFleet/InstanceTypeConfigs/*/Configurations/*/Configurations/* (recursive definition EMRConfiguration)`, `/properties/Instances/CoreInstanceGroup/Configurations/*/Configurations/* (recursive definition EMRConfiguration)`, `/properties/Instances/MasterInstanceFleet/InstanceTypeConfigs/*/Configurations/*/Configurations/* (recursive definition EMRConfiguration)`, `/properties/Instances/MasterInstanceGroup/Configurations/*/Configurations/* (recursive definition EMRConfiguration)`, `/properties/Instances/TaskInstanceFleets/*/InstanceTypeConfigs/*/Configurations/*/Configurations/* (recursive definition EMRConfiguration)`, `/properties/Instances/TaskInstanceGroups/*/Configurations/*/Configurations/* (recursive definition EMRConfiguration)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (32): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `elasticmapreduce:AddTags`, `elasticmapreduce:DescribeCluster`, `elasticmapreduce:GetAutoTerminationPolicy`, `elasticmapreduce:GetManagedScalingPolicy`, `elasticmapreduce:ListBootstrapActions`, `elasticmapreduce:ListInstanceFleets`, `elasticmapreduce:ListInstanceGroups`, `elasticmapreduce:ListSteps`, `elasticmapreduce:ModifyCluster`, `elasticmapreduce:ModifyInstanceFleet`, `elasticmapreduce:ModifyInstanceGroups`, `elasticmapreduce:PutAutoScalingPolicy`, `elasticmapreduce:PutAutoTerminationPolicy`, `elasticmapreduce:PutManagedScalingPolicy`, `elasticmapreduce:RemoveAutoScalingPolicy`, `elasticmapreduce:RemoveAutoTerminationPolicy`, `elasticmapreduce:RemoveManagedScalingPolicy`, `elasticmapreduce:RemoveTags`, `elasticmapreduce:RunJobFlow`, `elasticmapreduce:SetTerminationProtection`, `elasticmapreduce:SetUnhealthyNodeReplacement`, `elasticmapreduce:SetVisibleToAllUsers`, `elasticmapreduce:TerminateJobFlows`, `iam:CreateServiceLinkedRole`, `iam:PassRole`, `kms:Decrypt`, `kms:GenerateDataKey`
+- Sensitive IAM actions: `iam:CreateServiceLinkedRole`, `iam:PassRole`, `kms:Decrypt`
+- Left out (list handler only): `elasticmapreduce:ListClusters`
+
+## `AWS::EMR::InstanceGroupConfig`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/EbsConfiguration/EbsBlockDeviceConfigs/*/VolumesPerInstance`
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Configurations/*/Configurations/* (recursive definition AppConfiguration)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (12): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `elasticmapreduce:AddInstanceGroups`, `elasticmapreduce:DescribeCluster`, `elasticmapreduce:ListClusters`, `elasticmapreduce:ListInstanceGroups`, `elasticmapreduce:ModifyInstanceGroups`, `elasticmapreduce:PutAutoScalingPolicy`, `elasticmapreduce:RemoveAutoScalingPolicy`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::EMRContainers::Endpoint`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/SessionIdleTimeoutInMinutes`
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/ConfigurationOverrides/ApplicationConfiguration/*/Configurations/* (recursive definition EMREKSConfiguration)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (21): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `ec2:AuthorizeSecurityGroupEgress`, `ec2:AuthorizeSecurityGroupIngress`, `ec2:CreateSecurityGroup`, `ec2:DeleteNetworkInterface`, `ec2:DeleteSecurityGroup`, `ec2:DescribeNetworkInterfaces`, `ec2:DescribeSecurityGroup`, `ec2:RevokeSecurityGroupEgress`, `ec2:RevokeSecurityGroupIngress`, `emr-containers:CreateManagedEndpoint`, `emr-containers:DeleteManagedEndpoint`, `emr-containers:DescribeManagedEndpoint`, `emr-containers:ListTagsForResource`, `emr-containers:TagResource`, `emr-containers:UntagResource`, `iam:PassRole`
+- Sensitive IAM actions: `iam:PassRole`
+- Left out (list handler only): `emr-containers:ListManagedEndpoints`
+
+## `AWS::EMRContainers::JobTemplate`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/JobTemplateData/ConfigurationOverrides/ApplicationConfiguration/*/Configurations/* (recursive definition Configuration)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (10): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `emr-containers:CreateJobTemplate`, `emr-containers:DeleteJobTemplate`, `emr-containers:DescribeJobTemplate`, `emr-containers:ListTagsForResource`, `emr-containers:TagResource`
+- Sensitive IAM actions: none
+- Left out (list handler only): `emr-containers:ListJobTemplates`
+
+## `AWS::FSx::S3AccessPointAttachment`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/S3AccessPoint/Policy`
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/S3AccessPoint/Policy (several types object|string)`
+- Read-only properties nested in writable objects (dropped): `/properties/S3AccessPoint/Alias`, `/properties/S3AccessPoint/ResourceARN`
+- IAM actions (12): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `fsx:CreateAndAttachS3AccessPoint`, `fsx:DescribeS3AccessPointAttachments`, `fsx:DetachAndDeleteS3AccessPoint`, `s3:CreateAccessPoint`, `s3:DeleteAccessPoint`, `s3:GetAccessPoint`, `s3:PutAccessPointPolicy`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::IoTFleetWise::DecoderManifest`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/DefaultForUnmappedSignals`
+- Of those, write-only strings that could be opted in if they are secrets: `/properties/DefaultForUnmappedSignals`
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/NetworkInterfaces/*/ObdInterface/HasTransmissionEcu (several types boolean|string)`, `/properties/NetworkInterfaces/*/ObdInterface/UseExtendedIds (several types boolean|string)`, `/properties/SignalDecoders/*/CanSignal/Factor (several types number|string)`, `/properties/SignalDecoders/*/CanSignal/IsBigEndian (several types boolean|string)`, `/properties/SignalDecoders/*/CanSignal/IsSigned (several types boolean|string)`, `/properties/SignalDecoders/*/CanSignal/Offset (several types number|string)`, `/properties/SignalDecoders/*/ObdSignal/IsSigned (several types boolean|string)`, `/properties/SignalDecoders/*/ObdSignal/Offset (several types number|string)`, `/properties/SignalDecoders/*/ObdSignal/Scaling (several types number|string)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (14): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iotfleetwise:CreateDecoderManifest`, `iotfleetwise:DeleteDecoderManifest`, `iotfleetwise:GetDecoderManifest`, `iotfleetwise:ListDecoderManifestNetworkInterfaces`, `iotfleetwise:ListDecoderManifestSignals`, `iotfleetwise:ListTagsForResource`, `iotfleetwise:TagResource`, `iotfleetwise:UntagResource`, `iotfleetwise:UpdateDecoderManifest`
+- Sensitive IAM actions: none
+- Left out (list handler only): `iotfleetwise:ListDecoderManifests`
+
+## `AWS::IoTSiteWise::ComputationModel`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/ComputationModelDataBinding/*/List/* (recursive definition ComputationModelDataBindingValue)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (12): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iotsitewise:CreateComputationModel`, `iotsitewise:DeleteComputationModel`, `iotsitewise:DescribeComputationModel`, `iotsitewise:ListTagsForResource`, `iotsitewise:TagResource`, `iotsitewise:UntagResource`, `iotsitewise:UpdateComputationModel`
+- Sensitive IAM actions: none
+- Left out (list handler only): `iotsitewise:ListComputationModels`
+
+## `AWS::IoTTwinMaker::ComponentType`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/PropertyDefinitions/*/DataType/AllowedValues/*/ListValue/* (recursive definition DataValue)`, `/properties/PropertyDefinitions/*/DataType/AllowedValues/*/MapValue/* (recursive definition DataValue)`, `/properties/PropertyDefinitions/*/DataType/NestedType (recursive definition DataType)`, `/properties/PropertyDefinitions/*/DefaultValue/ListValue/* (recursive definition DataValue)`, `/properties/PropertyDefinitions/*/DefaultValue/MapValue/* (recursive definition DataValue)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (13): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iottwinmaker:CreateComponentType`, `iottwinmaker:DeleteComponentType`, `iottwinmaker:GetComponentType`, `iottwinmaker:GetWorkspace`, `iottwinmaker:ListTagsForResource`, `iottwinmaker:TagResource`, `iottwinmaker:UntagResource`, `iottwinmaker:UpdateComponentType`
+- Sensitive IAM actions: none
+- Left out (list handler only): `iottwinmaker:ListComponentTypes`
+
+## `AWS::MediaPackageV2::ChannelPolicy`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Policy (several types object|string)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (8): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `mediapackagev2:DeleteChannelPolicy`, `mediapackagev2:GetChannelPolicy`, `mediapackagev2:PutChannelPolicy`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::MediaPackageV2::OriginEndpointPolicy`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Policy (several types object|string)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (9): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iam:PassRole`, `mediapackagev2:DeleteOriginEndpointPolicy`, `mediapackagev2:GetOriginEndpointPolicy`, `mediapackagev2:PutOriginEndpointPolicy`
+- Sensitive IAM actions: `iam:PassRole`
+- Left out (list handler only): none
+
+## `AWS::MediaTailor::ChannelPolicy`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Policy (several types object|string)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (8): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `mediatailor:DeleteChannelPolicy`, `mediatailor:GetChannelPolicy`, `mediatailor:PutChannelPolicy`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::MPA::ApprovalTeam`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: `/properties/Policies/*/PolicyArn (inside an array)`
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): `/properties/Approvers/*/ApproverId`, `/properties/Approvers/*/PrimaryIdentityStatus`, `/properties/Approvers/*/ResponseTime`
+- IAM actions (13): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `mpa:CreateApprovalTeam`, `mpa:DeleteInactiveApprovalTeamVersion`, `mpa:GetApprovalTeam`, `mpa:ListTagsForResource`, `mpa:StartActiveApprovalTeamDeletion`, `mpa:TagResource`, `mpa:UntagResource`, `mpa:UpdateApprovalTeam`
+- Sensitive IAM actions: none
+- Left out (list handler only): `mpa:ListApprovalTeams`
+
+## `AWS::OpenSearchServerless::Index`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/Settings/Index/RefreshInterval`, `/properties/Settings/Index/KnnAlgoParamEfSearch`
+- Of those, write-only strings that could be opted in if they are secrets: `/properties/Settings/Index/RefreshInterval`
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Mappings/Properties/*/Properties/* (recursive definition PropertyMapping)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (6): `aoss:APIAccessAll`, `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`
+- Sensitive IAM actions: none
+- Left out (list handler only): none
+
+## `AWS::QBusiness::DataAccessor`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/ActionConfigurations/*/FilterConfiguration/DocumentAttributeFilter/AndAllFilters/* (recursive definition AttributeFilter)`, `/properties/ActionConfigurations/*/FilterConfiguration/DocumentAttributeFilter/NotFilter (recursive definition AttributeFilter)`, `/properties/ActionConfigurations/*/FilterConfiguration/DocumentAttributeFilter/OrAllFilters/* (recursive definition AttributeFilter)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (20): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `qbusiness:CreateDataAccessor`, `qbusiness:CreateDataAccessorWithTti`, `qbusiness:DeleteDataAccessor`, `qbusiness:GetDataAccessor`, `qbusiness:ListTagsForResource`, `qbusiness:TagResource`, `qbusiness:UntagResource`, `qbusiness:UpdateDataAccessor`, `sso:CreateApplication`, `sso:DeleteApplication`, `sso:DescribeTrustedTokenIssuer`, `sso:PutApplicationAccessScope`, `sso:PutApplicationAuthenticationMethod`, `sso:PutApplicationGrant`, `sso:UpdateApplication`
+- Sensitive IAM actions: none
+- Left out (list handler only): `qbusiness:ListDataAccessors`
+
+## `AWS::QBusiness::DataSource`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Configuration (no type)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (13): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `iam:PassRole`, `qbusiness:CreateDataSource`, `qbusiness:DeleteDataSource`, `qbusiness:GetDataSource`, `qbusiness:ListTagsForResource`, `qbusiness:TagResource`, `qbusiness:UntagResource`, `qbusiness:UpdateDataSource`
+- Sensitive IAM actions: `iam:PassRole`
+- Left out (list handler only): `qbusiness:ListDataSources`
+
+## `AWS::QuickSight::Flow`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: `/properties/Permissions`
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/FlowDefinition (no type)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (11): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `quicksight:CreateFlow`, `quicksight:DeleteFlow`, `quicksight:DescribeFlow`, `quicksight:GetFlowPermissions`, `quicksight:UpdateFlow`, `quicksight:UpdateFlowPermissions`
+- Sensitive IAM actions: none
+- Left out (list handler only): `quicksight:ListFlows`
+
+## `AWS::QuickSight::KnowledgeBase`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/KnowledgeBaseConfiguration/TemplateConfiguration/Template (no type)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (16): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `quicksight:CreateKnowledgeBase`, `quicksight:DeleteKnowledgeBase`, `quicksight:DescribeDataSource`, `quicksight:DescribeKnowledgeBase`, `quicksight:DescribeKnowledgeBasePermissions`, `quicksight:ListTagsForResource`, `quicksight:PassDataSource`, `quicksight:TagResource`, `quicksight:UntagResource`, `quicksight:UpdateKnowledgeBase`, `quicksight:UpdateKnowledgeBasePermissions`
+- Sensitive IAM actions: none
+- Left out (list handler only): `quicksight:ListKnowledgeBases`
+
+## `AWS::S3Express::BucketPolicy`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/PolicyDocument (several types object|string)`
+- Read-only properties nested in writable objects (dropped): none
+- IAM actions (8): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `s3express:DeleteBucketPolicy`, `s3express:GetBucketPolicy`, `s3express:PutBucketPolicy`
+- Sensitive IAM actions: none
+- Left out (list handler only): `s3express:ListAllMyDirectoryBuckets`
+
+## `AWS::SageMaker::ModelCard`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: none
+- Nodes made `x-kubernetes-preserve-unknown-fields`: `/properties/Content/EvaluationDetails/*/MetricGroups/*/MetricData/*/Value (oneOf/anyOf without a type)`
+- Read-only properties nested in writable objects (dropped): `/properties/CreatedBy/DomainId`, `/properties/CreatedBy/UserProfileArn`, `/properties/CreatedBy/UserProfileName`, `/properties/LastModifiedBy/DomainId`, `/properties/LastModifiedBy/UserProfileArn`, `/properties/LastModifiedBy/UserProfileName`
+- IAM actions (20): `cloudformation:CreateResource`, `cloudformation:DeleteResource`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:UpdateResource`, `kms:CreateGrant`, `kms:Decrypt`, `kms:DescribeKey`, `kms:GenerateDataKey`, `kms:RetireGrant`, `sagemaker:AddTags`, `sagemaker:CreateModelCard`, `sagemaker:DeleteModelCard`, `sagemaker:DeleteTags`, `sagemaker:DescribeModel`, `sagemaker:DescribeModelCard`, `sagemaker:DescribeModelPackage`, `sagemaker:DescribeModelPackageGroup`, `sagemaker:ListTags`, `sagemaker:UpdateModelCard`
+- Sensitive IAM actions: `kms:CreateGrant`, `kms:Decrypt`
+- Left out (list handler only): `sagemaker:ListModelCardVersions`, `sagemaker:ListModelCards`
+
+## `AWS::SSMQuickSetup::ConfigurationManager`
+
+- Secret references (opted in, `secrets` in types.yaml): none
+- Write-only kept as plain fields: none
+- Of those, write-only strings that could be opted in if they are secrets: none
+- Create-only paths without a CEL rule: `/properties/ConfigurationDefinitions/*/Type (inside an array)`, `/properties/ConfigurationDefinitions/*/TypeVersion (inside an array)`
+- Nodes made `x-kubernetes-preserve-unknown-fields`: none
+- Read-only properties nested in writable objects (dropped): `/properties/ConfigurationDefinitions/*/id`
+- IAM actions (48): `cloudformation:CreateResource`, `cloudformation:CreateStack`, `cloudformation:CreateStackInstances`, `cloudformation:CreateStackSet`, `cloudformation:DeleteResource`, `cloudformation:DeleteStack`, `cloudformation:DeleteStackInstances`, `cloudformation:DeleteStackSet`, `cloudformation:Describe*`, `cloudformation:GetResource`, `cloudformation:GetResourceRequestStatus`, `cloudformation:GetTemplate`, `cloudformation:List*`, `cloudformation:RollbackStack`, `cloudformation:StopStackSetOperation`, `cloudformation:TagResource`, `cloudformation:UntagResource`, `cloudformation:UpdateResource`, `cloudformation:UpdateStack`, `cloudformation:UpdateStackSet`, `iam:CreateServiceLinkedRole`, `iam:GetRole`, `iam:ListRoles`, `iam:PassRole`, `organizations:DeregisterDelegatedAdministrator`, `organizations:Describe*`, `organizations:EnableAWSServiceAccess`, `organizations:List*`, `organizations:RegisterDelegatedAdministrator`, `ssm-quicksetup:CreateConfigurationManager`, `ssm-quicksetup:DeleteConfigurationManager`, `ssm-quicksetup:GetConfigurationManager`, `ssm-quicksetup:ListConfigurationManagers`, `ssm-quicksetup:TagResource`, `ssm-quicksetup:UntagResource`, `ssm-quicksetup:UpdateConfigurationDefinition`, `ssm-quicksetup:UpdateConfigurationManager`, `ssm:CreateAssociation`, `ssm:CreateResourceDataSync`, `ssm:DeleteAssociation`, `ssm:Describe*`, `ssm:DescribeDocument`, `ssm:Get*`, `ssm:GetDocument`, `ssm:List*`, `ssm:StartAssociationsOnce`, `ssm:StartAutomationExecution`, `ssm:UpdateResourceDataSync`
+- Sensitive IAM actions: `iam:CreateServiceLinkedRole`, `iam:PassRole`
 - Left out (list handler only): none

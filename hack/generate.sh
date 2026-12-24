@@ -38,13 +38,15 @@ SDK_VERSION_FOR() {
     ec2) echo "v1.41.5" ;;         # includes VolumeInitializationRate on LaunchTemplate EBS block devices
     efs) echo "v1.41.5" ;;         # efs-controller v1.9.0's aws-sdk-go-v2 version
     elasticache) echo "v1.41.5" ;; # matches go.mod aws-sdk-go-v2
+    elbv2) echo "v1.32.6" ;;       # elbv2-controller v1.9.0's ack-generate-metadata.yaml
+    pinpoint) echo "v1.48.0" ;;    # matches go.mod aws-sdk-go-v2
     redshift) echo "v1.47.3" ;;    # redshift-controller main 7b7f62e's ack-generate-metadata.yaml
     s3) echo "v1.41.5" ;;          # s3-controller v1.15.0's ack-generate-metadata.yaml
     *) echo "${SDK_VERSION}" ;;
   esac
 }
 GROUP_SUFFIX="aws.hfl.dev"
-SERVICES=(applicationautoscaling autoscaling cloudtrail cloudwatchlogs ec2 ecr efs elasticache eventbridge iam kms lambda organizations rds redshift s3 s3control scheduler wafv2)
+SERVICES=(applicationautoscaling autoscaling cloudtrail cloudwatchlogs ec2 ecr efs elasticache elbv2 eventbridge iam kms lakeformation lambda organizations pinpoint rds redshift s3 s3control scheduler wafv2)
 GEN="${ROOT}/bin/ack-generate"
 CONTROLLER_GEN="${ROOT}/bin/controller-gen"
 GOIMPORTS="${ROOT}/bin/goimports"
@@ -93,6 +95,11 @@ for svc in "${SERVICES[@]}"; do
       perl -pi -e 's#r\.ko\.Spec\.Tags = fromACKTags\([^)]+\)#$&\n\tpreserveTagPropagateAtLaunch(existingTags, r.ko.Spec.Tags)#g; s#a\.ko\.Spec\.Tags = fromACKTags\([^)]+\)#$&\n\tpreserveTagPropagateAtLaunch(existingDesiredTags, a.ko.Spec.Tags)#g' "${mgr_file}"
     fi
   fi
+  # certificateRef reads a mirror of ACK's Certificate, not acm-controller.
+  if [[ "${svc}" == "elbv2" ]]; then
+    perl -pi -e 's#"github\.com/aws-controllers-k8s/acm-controller/apis/v1alpha1"#"github.com/highfivelabs/ack-extensions/services/elbv2/pkg/ackmirrors"#g' \
+      "${out}/cmd/controller/main.go" "${out}/pkg/resource/listener_certificate/references.go"
+  fi
   if [[ "${svc}" == "elasticache" ]]; then
     for ref_file in "${out}/cmd/controller/main.go" "${out}/pkg/resource/cache_cluster/references.go" "${out}/pkg/resource/replication_group/references.go"; do
       if [[ -f "${ref_file}" ]]; then
@@ -121,6 +128,18 @@ done
 { grep -rl --include='*.go' "${HEADER}" services/*/apis || true; } | while IFS= read -r f; do
   perl -i -ne '$p ||= /^package /; print unless $p && m{^\s*//(?!\s*\+|go:)}' "${f}"
 done
+
+# is_immutable covers an ARN field and not the reference beside it. On a
+# ListenerCertificate a changed reference would add the new certificate and
+# leave the old one served, so a reference cannot change either, and none of
+# the four fields can be taken away (which a swap of an ARN and a reference
+# is). Setting one that was unset stays possible: adoption writes the ARNs.
+perl -0777 -i -pe '
+  my $m = "// +kubebuilder:validation:XValidation:rule=";
+  my $fields = join "", map { "$m\"!has(oldSelf.$_) || has(self.$_)\",message=\"$_ is immutable once set\"\n" } qw(certificateARN certificateRef listenerARN listenerRef);
+  s{^(type ListenerCertificateSpec struct)}{$fields$1}m or die "no ListenerCertificateSpec";
+  (s{^([ \t]*(?:Certificate|Listener)Ref )}{$m"self == oldSelf",message="Value is immutable once set"\n$1}gm) == 2 or die "not two references";
+' services/elbv2/apis/v1alpha1/listener_certificate.go
 
 # 4. controller-gen over every service at once.
 apis=()

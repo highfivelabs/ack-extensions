@@ -1,0 +1,60 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlQBusinessDataSource",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QBusinessDataSourceCreate",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole",
+        "qbusiness:CreateDataSource",
+        "qbusiness:GetDataSource",
+        "qbusiness:ListTagsForResource",
+        "qbusiness:TagResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QBusinessDataSourceRead",
+      "Effect": "Allow",
+      "Action": [
+        "qbusiness:GetDataSource",
+        "qbusiness:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QBusinessDataSourceUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole",
+        "qbusiness:GetDataSource",
+        "qbusiness:ListTagsForResource",
+        "qbusiness:TagResource",
+        "qbusiness:UntagResource",
+        "qbusiness:UpdateDataSource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QBusinessDataSourceDelete",
+      "Effect": "Allow",
+      "Action": [
+        "qbusiness:DeleteDataSource",
+        "qbusiness:GetDataSource"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

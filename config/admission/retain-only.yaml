@@ -3,7 +3,8 @@
 #
 # Retain-only kinds: AWS things that are not deleted from Kubernetes (an
 # organization; an account's place in it, since an account always has a
-# parent; Control Tower's landing zone; later, an account's closure,
+# parent; Control Tower's landing zone; an account's Lake Formation
+# settings, which have no delete; later, an account's closure,
 # root-level settings). Their controllers have no delete call (the
 # generator ignores it; a Cloud Control type is marked neverDelete in
 # cloudcontrol/types.yaml), so deleting the object only stops managing the
@@ -35,6 +36,10 @@ spec:
         apiVersions: ["*"]
         operations: [CREATE, UPDATE]
         resources: [landingzones]
+      - apiGroups: [lakeformation.aws.hfl.dev]
+        apiVersions: ["*"]
+        operations: [CREATE, UPDATE]
+        resources: [datalakesettings]
   matchConditions:
     - name: not-being-deleted
       expression: "!has(object.metadata.deletionTimestamp)"

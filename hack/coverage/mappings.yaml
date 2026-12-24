@@ -198,6 +198,19 @@ attributes:
 
 # The same for our kinds.
 oursAttributes:
+  # The one certificate of the Certificates list.
+  elbv2/ListenerCertificate:
+    certificateARN: Certificates[].CertificateArn
+  # Lists of principals are lists of their identifiers here. A default
+  # permission's two legal values are a boolean, matched to its permissions
+  # alone. CloudFormation's MutationType is not in the API: our lists always
+  # append.
+  lakeformation/DataLakeSettings:
+    dataLakeAdmins[]: Admins[].DataLakePrincipalIdentifier
+    readOnlyAdmins[]: ReadOnlyAdmins[].DataLakePrincipalIdentifier
+    externalDataFilteringAllowList[]: ExternalDataFilteringAllowList[].DataLakePrincipalIdentifier
+    useOnlyIAMForNewDatabases: CreateDatabaseDefaultPermissions[].Permissions[]
+    useOnlyIAMForNewTables: CreateTableDefaultPermissions[].Permissions[]
   applicationautoscaling/ScheduledAction:
     scheduledActionName: ScheduledActions[].ScheduledActionName
     schedule: ScheduledActions[].Schedule

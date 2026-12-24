@@ -79,6 +79,10 @@ func classify(err error) error {
 	if errors.As(err, &co) {
 		return ackerr.NewTerminalError(err)
 	}
+	var hf *HiddenFixedChange
+	if errors.As(err, &hf) {
+		return ackerr.NewTerminalError(err)
+	}
 	if terminalAPICodes[apiCode(err)] {
 		return ackerr.NewTerminalError(err)
 	}

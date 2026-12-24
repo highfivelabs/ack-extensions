@@ -1,0 +1,363 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/InstanceRole",
+    "/properties/JobFlowId",
+    "/properties/Name",
+    "/properties/InstanceType",
+    "/properties/CustomAmiId",
+    "/properties/Configurations",
+    "/properties/EbsConfiguration",
+    "/properties/Market",
+    "/properties/BidPrice"
+  ],
+  "definitions": {
+    "AppConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "Classification": {
+          "type": "string"
+        },
+        "ConfigurationProperties": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^.*$": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "Configurations": {
+          "items": {
+            "$ref": "#/definitions/AppConfiguration"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "AutoScalingPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "Constraints": {
+          "$ref": "#/definitions/ScalingConstraints"
+        },
+        "Rules": {
+          "items": {
+            "$ref": "#/definitions/ScalingRule"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "Constraints",
+        "Rules"
+      ],
+      "type": "object"
+    },
+    "CloudWatchAlarmDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "ComparisonOperator": {
+          "type": "string"
+        },
+        "Dimensions": {
+          "items": {
+            "$ref": "#/definitions/MetricDimension"
+          },
+          "type": "array"
+        },
+        "EvaluationPeriods": {
+          "type": "integer"
+        },
+        "MetricName": {
+          "type": "string"
+        },
+        "Namespace": {
+          "type": "string"
+        },
+        "Period": {
+          "type": "integer"
+        },
+        "Statistic": {
+          "type": "string"
+        },
+        "Threshold": {
+          "type": "number"
+        },
+        "Unit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "MetricName",
+        "ComparisonOperator",
+        "Period",
+        "Threshold"
+      ],
+      "type": "object"
+    },
+    "EbsBlockDeviceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "VolumeSpecification": {
+          "$ref": "#/definitions/VolumeSpecification"
+        },
+        "VolumesPerInstance": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "VolumeSpecification"
+      ],
+      "type": "object"
+    },
+    "EbsConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "EbsBlockDeviceConfigs": {
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/EbsBlockDeviceConfig"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "EbsOptimized": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "MetricDimension": {
+      "additionalProperties": false,
+      "properties": {
+        "Key": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Value",
+        "Key"
+      ],
+      "type": "object"
+    },
+    "ScalingAction": {
+      "additionalProperties": false,
+      "properties": {
+        "Market": {
+          "type": "string"
+        },
+        "SimpleScalingPolicyConfiguration": {
+          "$ref": "#/definitions/SimpleScalingPolicyConfiguration"
+        }
+      },
+      "required": [
+        "SimpleScalingPolicyConfiguration"
+      ],
+      "type": "object"
+    },
+    "ScalingConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "MaxCapacity": {
+          "type": "integer"
+        },
+        "MinCapacity": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "MinCapacity",
+        "MaxCapacity"
+      ],
+      "type": "object"
+    },
+    "ScalingRule": {
+      "additionalProperties": false,
+      "properties": {
+        "Action": {
+          "$ref": "#/definitions/ScalingAction"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Trigger": {
+          "$ref": "#/definitions/ScalingTrigger"
+        }
+      },
+      "required": [
+        "Action",
+        "Trigger",
+        "Name"
+      ],
+      "type": "object"
+    },
+    "ScalingTrigger": {
+      "additionalProperties": false,
+      "properties": {
+        "CloudWatchAlarmDefinition": {
+          "$ref": "#/definitions/CloudWatchAlarmDefinition"
+        }
+      },
+      "required": [
+        "CloudWatchAlarmDefinition"
+      ],
+      "type": "object"
+    },
+    "SimpleScalingPolicyConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "AdjustmentType": {
+          "type": "string"
+        },
+        "CoolDown": {
+          "type": "integer"
+        },
+        "ScalingAdjustment": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ScalingAdjustment"
+      ],
+      "type": "object"
+    },
+    "VolumeSpecification": {
+      "additionalProperties": false,
+      "properties": {
+        "Iops": {
+          "type": "integer"
+        },
+        "SizeInGB": {
+          "type": "integer"
+        },
+        "Throughput": {
+          "type": "integer"
+        },
+        "VolumeType": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "SizeInGB",
+        "VolumeType"
+      ],
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "elasticmapreduce:AddInstanceGroups",
+        "elasticmapreduce:ListInstanceGroups",
+        "elasticmapreduce:DescribeCluster"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "elasticmapreduce:ModifyInstanceGroups",
+        "elasticmapreduce:RemoveAutoScalingPolicy",
+        "elasticmapreduce:ListInstanceGroups",
+        "elasticmapreduce:DescribeCluster"
+      ]
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "JobFlowId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "JobFlowId"
+        ]
+      },
+      "permissions": [
+        "elasticmapreduce:ListInstanceGroups"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "elasticmapreduce:ListInstanceGroups",
+        "elasticmapreduce:ListClusters"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "elasticmapreduce:ModifyInstanceGroups",
+        "elasticmapreduce:PutAutoScalingPolicy",
+        "elasticmapreduce:RemoveAutoScalingPolicy",
+        "elasticmapreduce:ListInstanceGroups",
+        "elasticmapreduce:DescribeCluster"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/InstanceGroupId",
+    "/properties/JobFlowId"
+  ],
+  "properties": {
+    "AutoScalingPolicy": {
+      "$ref": "#/definitions/AutoScalingPolicy"
+    },
+    "BidPrice": {
+      "type": "string"
+    },
+    "Configurations": {
+      "items": {
+        "$ref": "#/definitions/AppConfiguration"
+      },
+      "type": "array"
+    },
+    "CustomAmiId": {
+      "type": "string"
+    },
+    "EbsConfiguration": {
+      "$ref": "#/definitions/EbsConfiguration"
+    },
+    "InstanceCount": {
+      "type": "integer"
+    },
+    "InstanceGroupId": {
+      "type": "string"
+    },
+    "InstanceRole": {
+      "type": "string"
+    },
+    "InstanceType": {
+      "type": "string"
+    },
+    "JobFlowId": {
+      "type": "string"
+    },
+    "Market": {
+      "type": "string"
+    },
+    "Name": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/InstanceGroupId"
+  ],
+  "required": [
+    "JobFlowId",
+    "InstanceCount",
+    "InstanceRole",
+    "InstanceType"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::EMR::InstanceGroupConfig",
+  "writeOnlyProperties": [
+    "/properties/EbsConfiguration/EbsBlockDeviceConfigs/*/VolumesPerInstance"
+  ]
+}

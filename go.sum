@@ -62,6 +62,8 @@ github.com/aws/aws-sdk-go-v2/service/efs v1.36.0 h1:CBIaco3q/vm88poxRNG0Z20+pr/9
 github.com/aws/aws-sdk-go-v2/service/efs v1.36.0/go.mod h1:XT6hcgC1HV33EBGPWdXnbgyeqND4k43qX3argLyEZM8=
 github.com/aws/aws-sdk-go-v2/service/elasticache v1.52.0 h1:inluxH5ArTlQNGrFxP7RN5o5DEfP8bRbkPC/408Esgs=
 github.com/aws/aws-sdk-go-v2/service/elasticache v1.52.0/go.mod h1:DxywiXnEB21757xcql9xCqgt8vyTxSB7tVEIOdfKIY8=
+github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2 v1.43.8 h1:ukbsLI1BgjYPVdhDXsIYMR+yhiEBjjE5jY6G2hCQs28=
+github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2 v1.43.8/go.mod h1:7eYWJcAR97y5ZlEtGF6Ux3HXRPBfXLDHZm6d7bXNQNI=
 github.com/aws/aws-sdk-go-v2/service/eventbridge v1.36.7 h1:dehxsLIJcAVA+ouxmvV0Y1/febIq/K6azmQhXkvfGUU=
 github.com/aws/aws-sdk-go-v2/service/eventbridge v1.36.7/go.mod h1:KLlPA0b4sm0qoh6vwrJrwtfjCAh04lr1rtCXHpHBweA=
 github.com/aws/aws-sdk-go-v2/service/guardduty v1.52.6 h1:7JD3Eb9xLiZKOg+pVZqP25Kjv7LunXMcbtGO6BqIkpM=
@@ -82,12 +84,16 @@ github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.19.21 h1:ZlvrNcHSFFWUR
 github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.19.21/go.mod h1:cv3TNhVrssKR0O/xxLJVRfd2oazSnZnkUeTf6ctUwfQ=
 github.com/aws/aws-sdk-go-v2/service/kms v1.37.14 h1:IvhYu4W4wKMqN6DqtuVD7obkFflgTv1wmnZMjlSeDAA=
 github.com/aws/aws-sdk-go-v2/service/kms v1.37.14/go.mod h1:yqUt1GZH4uf7HUNT2Kd7qk6P+Vi5z+C5+NjNSNRO1L4=
+github.com/aws/aws-sdk-go-v2/service/lakeformation v1.58.0 h1:3eggSHnymdEyXlI7FvWBTnNtB+icbx0wynG37pPLsGA=
+github.com/aws/aws-sdk-go-v2/service/lakeformation v1.58.0/go.mod h1:Bf6uHN804FAJ+yUro0QW65wEVJ68eKBIsSzY1SD5oDw=
 github.com/aws/aws-sdk-go-v2/service/lambda v1.88.5 h1:HWN7xwaV7Zwrn3Jlauio4u4aTMFgRzG2fblHWQeir/k=
 github.com/aws/aws-sdk-go-v2/service/lambda v1.88.5/go.mod h1:6HBXRyFFqOw+ALkJ6YGHfrr20/YXYv6X9pcZErXRvCA=
 github.com/aws/aws-sdk-go-v2/service/macie2 v1.60.5 h1:fH+ie9ysIh49Y20+mfW5dejr8B3oO/GHNrEu5EbO6N8=
 github.com/aws/aws-sdk-go-v2/service/macie2 v1.60.5/go.mod h1:mo7LB/Kd48W3oJLKCN9SfMbii8zilvVEFFXEUnl7t5A=
 github.com/aws/aws-sdk-go-v2/service/organizations v1.37.4 h1:tnZdzF6NRpkixgjgpI4jZQWbS0SADjybU1oWxMH47iE=
 github.com/aws/aws-sdk-go-v2/service/organizations v1.37.4/go.mod h1:+cn2w8QsHagJJeNGw6GnC+PtffLpF0cEMPoEX2noWWU=
+github.com/aws/aws-sdk-go-v2/service/pinpoint v1.48.12 h1:3GdTL6DaKga9R8Ct9THkb4ANPY3f1d5aOA6EfVAE/Nc=
+github.com/aws/aws-sdk-go-v2/service/pinpoint v1.48.12/go.mod h1:Jot2eB+UsVOErw3SY14NuspOZGpNuwbrNpudoc72z9o=
 github.com/aws/aws-sdk-go-v2/service/rds v1.93.8 h1:arPMUy5db44S/YN1AIPIDHGkD6zd1Ov00JWY+Z2YDL4=
 github.com/aws/aws-sdk-go-v2/service/rds v1.93.8/go.mod h1:y3BbL7G7qwMzJsSV1LH90Y/n91PukXPy3TqGg1VVESE=
 github.com/aws/aws-sdk-go-v2/service/redshift v1.71.6 h1:zs2Y6cncJortrymZejl7ojEYgemrkckWpO9MvoPkXcs=

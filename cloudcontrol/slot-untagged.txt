@@ -3,11 +3,14 @@
 # UPDATE_SLOT_UNTAGGED=1 go test ./cloudcontrol/pkg/resource -run TestSlotUntaggedList
 AWS::ACMPCA::Permission
 AWS::APS::ResourcePolicy
+AWS::ARCRegionSwitch::Plan
 AWS::ARCZonalShift::AutoshiftObserverNotificationStatus
 AWS::ARCZonalShift::ZonalAutoshiftConfiguration
 AWS::AccessAnalyzer::ArchiveRule
 AWS::AccountAccess::Entitlement
 AWS::Amplify::Domain
+AWS::AmplifyUIBuilder::Form
+AWS::AmplifyUIBuilder::Theme
 AWS::ApiGateway::Account
 AWS::ApiGateway::BasePathMapping
 AWS::ApiGateway::BasePathMappingV2
@@ -61,7 +64,9 @@ AWS::Batch::ServiceEnvironment
 AWS::Bedrock::AgentAlias
 AWS::Bedrock::DataSource
 AWS::Bedrock::EnforcedGuardrailConfiguration
+AWS::Bedrock::Flow
 AWS::Bedrock::FlowAlias
+AWS::Bedrock::FlowVersion
 AWS::Bedrock::GuardrailVersion
 AWS::Bedrock::KnowledgeBase
 AWS::Bedrock::KnowledgeBasePolicy
@@ -71,6 +76,7 @@ AWS::Bedrock::ResourcePolicy
 AWS::BedrockAgentCore::GatewayRule
 AWS::BedrockAgentCore::PaymentConnector
 AWS::BedrockAgentCore::ResourcePolicy
+AWS::Cassandra::Type
 AWS::CertificateManager::Account
 AWS::CloudFormation::GeneratedTemplate
 AWS::CloudFormation::GuardHook
@@ -150,6 +156,7 @@ AWS::DataZone::Project
 AWS::DataZone::ProjectMembership
 AWS::DataZone::ProjectProfile
 AWS::DataZone::SubscriptionTarget
+AWS::DataZone::UserProfile
 AWS::Deadline::Limit
 AWS::Deadline::MeteredProduct
 AWS::Deadline::QueueEnvironment
@@ -160,6 +167,7 @@ AWS::Detective::MemberInvitation
 AWS::Detective::OrganizationAdmin
 AWS::DevOpsAgent::Asset
 AWS::DevOpsAgent::Association
+AWS::DevOpsAgent::Trigger
 AWS::DevOpsGuru::LogAnomalyDetectionIntegration
 AWS::DevOpsGuru::NotificationChannel
 AWS::DevOpsGuru::ResourceCollection
@@ -204,6 +212,7 @@ AWS::ECS::GatewayClusterAssociations
 AWS::ECS::PrimaryTaskSet
 AWS::EKS::CertificateAuthority
 AWS::EMR::InstanceFleetConfig
+AWS::EMR::InstanceGroupConfig
 AWS::EMR::Step
 AWS::EMR::StudioSessionMapping
 AWS::ElasticBeanstalk::Application
@@ -222,6 +231,7 @@ AWS::Evidently::Project
 AWS::FIS::ExperimentTemplate
 AWS::FIS::TargetAccountConfiguration
 AWS::FMS::NotificationChannel
+AWS::FSx::S3AccessPointAttachment
 AWS::Forecast::Dataset
 AWS::Forecast::DatasetGroup
 AWS::FraudDetector::Detector
@@ -280,6 +290,7 @@ AWS::IoTAnalytics::Dataset
 AWS::IoTAnalytics::Datastore
 AWS::IoTAnalytics::Pipeline
 AWS::IoTSiteWise::AccessPolicy
+AWS::IoTTwinMaker::ComponentType
 AWS::IoTTwinMaker::Scene
 AWS::IoTTwinMaker::SyncJob
 AWS::IoTTwinMaker::Workspace
@@ -332,6 +343,9 @@ AWS::MediaLive::Input
 AWS::MediaLive::InputSecurityGroup
 AWS::MediaLive::Multiplexprogram
 AWS::MediaLive::SignalMap
+AWS::MediaPackageV2::ChannelPolicy
+AWS::MediaPackageV2::OriginEndpointPolicy
+AWS::MediaTailor::ChannelPolicy
 AWS::MediaTailor::Program
 AWS::NeptuneGraph::PrivateGraphEndpoint
 AWS::NetworkFirewall::LoggingConfiguration
@@ -360,6 +374,7 @@ AWS::Omics::Workflow
 AWS::Omics::WorkflowVersion
 AWS::OpenSearch::DataSource
 AWS::OpenSearchServerless::CollectionIndex
+AWS::OpenSearchServerless::Index
 AWS::OpenSearchServerless::SecurityConfig
 AWS::OpenSearchServerless::VpcEndpoint
 AWS::PCAConnectorAD::Connector
@@ -381,8 +396,10 @@ AWS::PricingPlanManager::Subscription
 AWS::QBusiness::Permission
 AWS::QuickSight::ApprovalPolicy
 AWS::QuickSight::Assignment
+AWS::QuickSight::Flow
 AWS::QuickSight::Group
 AWS::QuickSight::LimitsProfile
+AWS::QuickSight::RefreshSchedule
 AWS::RAM::PermissionAssociation
 AWS::RAM::PrincipalAssociation
 AWS::RAM::ResourceAssociation
@@ -423,6 +440,7 @@ AWS::Route53Resolver::ResolverConfig
 AWS::Route53Resolver::ResolverDNSSECConfig
 AWS::S3::MultiRegionAccessPoint
 AWS::S3::MultiRegionAccessPointPolicy
+AWS::S3Express::BucketPolicy
 AWS::S3Files::FileSystemPolicy
 AWS::S3ObjectLambda::AccessPoint
 AWS::S3ObjectLambda::AccessPointPolicy
@@ -446,6 +464,7 @@ AWS::SSM::ServiceSetting
 AWS::SSMContacts::ContactChannel
 AWS::SSMContacts::Plan
 AWS::SSMGuiConnect::Preferences
+AWS::SSMQuickSetup::ConfigurationManager
 AWS::SSMQuickSetup::LifecycleAutomation
 AWS::SSO::ApplicationAssignment
 AWS::SSO::Assignment

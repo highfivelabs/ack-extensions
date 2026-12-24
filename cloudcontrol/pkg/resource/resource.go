@@ -115,6 +115,19 @@ func (r *resource) setDigest(d string) {
 	r.cc()["writeOnlyDigest"] = d
 }
 
+// fixedDigest is the digest of the type's HiddenFixed values as the
+// resource was made, or as they were when the object took it on.
+func (r *resource) fixedDigest() string {
+	s, _, _ := unstructured.NestedString(r.u.Object, "status", "cloudControl", "createOnlyDigest")
+	return s
+}
+
+func (r *resource) setFixedDigest(d string) {
+	if d != "" {
+		r.cc()["createOnlyDigest"] = d
+	}
+}
+
 // request is status.cloudControl.request.
 type request struct {
 	Token     string `json:"token,omitempty"`
@@ -255,30 +268,30 @@ func (r *resource) DeepCopy() acktypes.AWSResource {
 // PopulateResourceFromAnnotation reads ACK's adoption-fields annotation:
 // either {"identifier": "<Cloud Control identifier>"} or the primary
 // identifier's properties by field name ({"transitGatewayRouteTableId":
-// "tgw-rtb-..."}); writable ones are also set in spec.
+// "tgw-rtb-..."}; one inside an object by its path, "schedule.scheduleId");
+// writable ones are also set in spec.
 func (r *resource) PopulateResourceFromAnnotation(fields map[string]string) error {
 	if id := fields["identifier"]; id != "" {
 		r.setIdentifier(id)
 		return nil
 	}
 	s := r.schema()
-	names, err := cfn.Names(s.Properties)
-	if err != nil {
-		return err
-	}
-	readOnly := cfn.NewPointerSet(s.ReadOnlyProperties)
+	readOnly := s.Sets().ReadOnly
 	var parts, wanted []string
 	spec := r.spec()
 	for _, p := range s.PrimaryIdentifierNames() {
-		f := names.ToField[p]
+		path := s.FieldPath(strings.Split(p, "/"))
+		f := strings.Join(path, ".")
 		wanted = append(wanted, f)
 		v, ok := fields[f]
 		if !ok || v == "" {
 			return fmt.Errorf("adoption-fields needs %q (the primary identifier: %s) or \"identifier\"", f, strings.Join(wanted, ", "))
 		}
 		parts = append(parts, v)
-		if !readOnly.Has(cfn.Pointer(p)) {
-			spec[f] = v
+		if !readOnly.Covers(cfn.Pointer(p)) {
+			if err := unstructured.SetNestedField(spec, v, path...); err != nil {
+				return fmt.Errorf("adoption-fields %q: %w", f, err)
+			}
 		}
 	}
 	r.setSpec(spec)

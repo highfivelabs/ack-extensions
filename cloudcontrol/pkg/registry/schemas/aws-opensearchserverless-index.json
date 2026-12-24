@@ -1,0 +1,272 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/IndexName",
+    "/properties/CollectionEndpoint",
+    "/properties/Settings/Analysis"
+  ],
+  "definitions": {
+    "IndexSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "Analysis": {
+          "additionalProperties": false,
+          "properties": {
+            "Analyzer": {
+              "additionalProperties": false,
+              "patternProperties": {
+                "^[A-Za-z0-9_.-]{1,64}$": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "CharFilter": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "Filter": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "Tokenizer": {
+                      "type": "string"
+                    },
+                    "Type": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "Index": {
+          "additionalProperties": false,
+          "properties": {
+            "Knn": {
+              "type": "boolean"
+            },
+            "KnnAlgoParamEfSearch": {
+              "type": "integer"
+            },
+            "RefreshInterval": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "PropertyMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "Analyzer": {
+          "type": "string"
+        },
+        "CompressionLevel": {
+          "enum": [
+            "16x",
+            "32x",
+            "8x",
+            "4x",
+            "2x",
+            "1x"
+          ],
+          "type": "string"
+        },
+        "DataType": {
+          "enum": [
+            "float",
+            "byte"
+          ],
+          "type": "string"
+        },
+        "Dimension": {
+          "type": "integer"
+        },
+        "Index": {
+          "type": "boolean"
+        },
+        "Method": {
+          "additionalProperties": false,
+          "properties": {
+            "Engine": {
+              "enum": [
+                "nmslib",
+                "faiss",
+                "lucene"
+              ],
+              "type": "string"
+            },
+            "Name": {
+              "enum": [
+                "hnsw",
+                "ivf"
+              ],
+              "type": "string"
+            },
+            "Parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "EfConstruction": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "M": {
+                  "maximum": 100,
+                  "minimum": 2,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "SpaceType": {
+              "enum": [
+                "l2",
+                "l1",
+                "linf",
+                "cosinesimil",
+                "innerproduct",
+                "hamming"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "Name"
+          ],
+          "type": "object"
+        },
+        "Properties": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[A-Za-z0-9_.-]{1,64}$": {
+              "$ref": "#/definitions/PropertyMapping"
+            }
+          },
+          "type": "object"
+        },
+        "SpaceType": {
+          "enum": [
+            "l2",
+            "l1",
+            "linf",
+            "cosinesimil",
+            "innerproduct",
+            "hamming"
+          ],
+          "type": "string"
+        },
+        "Type": {
+          "enum": [
+            "text",
+            "knn_vector",
+            "keyword",
+            "integer"
+          ],
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Type"
+      ],
+      "type": "object"
+    }
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "aoss:APIAccessAll"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "aoss:APIAccessAll"
+      ]
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "CollectionEndpoint": {
+            "$ref": "resource-schema.json#/properties/CollectionEndpoint"
+          }
+        },
+        "required": [
+          "CollectionEndpoint"
+        ]
+      },
+      "permissions": [
+        "aoss:APIAccessAll"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "aoss:APIAccessAll"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "aoss:APIAccessAll"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/IndexName",
+    "/properties/CollectionEndpoint"
+  ],
+  "properties": {
+    "CollectionEndpoint": {
+      "type": "string"
+    },
+    "IndexName": {
+      "pattern": "^(?![_-])[a-z][a-z0-9_-]*$",
+      "type": "string"
+    },
+    "Mappings": {
+      "additionalProperties": false,
+      "properties": {
+        "Properties": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[A-Za-z0-9_.-]{1,64}$": {
+              "$ref": "#/definitions/PropertyMapping"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "Settings": {
+      "$ref": "#/definitions/IndexSettings"
+    },
+    "Uuid": {
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Uuid"
+  ],
+  "required": [
+    "CollectionEndpoint",
+    "IndexName"
+  ],
+  "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-opensearchserverless",
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "AWS::OpenSearchServerless::Index",
+  "writeOnlyProperties": [
+    "/properties/Settings/Index/RefreshInterval",
+    "/properties/Settings/Index/KnnAlgoParamEfSearch"
+  ]
+}

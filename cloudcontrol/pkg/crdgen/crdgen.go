@@ -85,19 +85,21 @@ type Options struct {
 
 // Report is what the generation could not map exactly.
 type Report struct {
-	TypeName        string
-	SpecFields      int
-	StatusFields    int
-	CELRules        int
-	SecretRefs      []string // write-only strings opted in to Secret references
-	References      []string // reference fields added by the overlay
-	PlainWriteOnly  []string // write-only properties kept as plain fields
-	SecretCandidate []string // plain write-only strings that could be opted in
-	CELSkipped      []string // create-only paths no CEL rule can reach
-	Lossy           []string // nodes made x-kubernetes-preserve-unknown-fields
-	NestedReadOnly  []string // read-only properties inside writable objects, dropped
-	DroppedPatterns int
-	Recursions      int
+	TypeName         string
+	SpecFields       int
+	StatusFields     int
+	CELRules         int
+	SecretRefs       []string // write-only strings opted in to Secret references
+	References       []string // reference fields added by the overlay
+	PlainWriteOnly   []string // write-only properties kept as plain fields
+	SecretCandidate  []string // plain write-only strings that could be opted in
+	CELSkipped       []string // create-only paths no CEL rule can reach
+	HiddenFixed      []string // of those, whole free-form properties AWS never returns
+	UnreadTransforms []string // properties AWS rewrites in a way the comparison does not know
+	Lossy            []string // nodes made x-kubernetes-preserve-unknown-fields
+	NestedReadOnly   []string // read-only properties inside writable objects, dropped
+	DroppedPatterns  int
+	Recursions       int
 }
 
 type gen struct {
@@ -111,7 +113,7 @@ type gen struct {
 
 // Generate makes the CRD.
 func Generate(s *cfn.Schema, o Options) (*apiextv1.CustomResourceDefinition, *Report, error) {
-	g := &gen{s: s, sets: s.Sets(), secrets: map[string]bool{}, rep: &Report{TypeName: s.TypeName}, addCreateOnly: o.AddCreateOnly}
+	g := &gen{s: s, sets: s.Sets(), secrets: map[string]bool{}, rep: &Report{TypeName: s.TypeName, UnreadTransforms: s.UnreadTransforms()}, addCreateOnly: o.AddCreateOnly}
 	paths, err := s.SecretPaths(o.Secrets)
 	if err != nil {
 		return nil, nil, err
@@ -154,7 +156,7 @@ func Generate(s *cfn.Schema, o Options) (*apiextv1.CustomResourceDefinition, *Re
 	}
 	g.references(&spec, o.References)
 
-	status := statusSchema()
+	status := statusSchema(len(g.rep.HiddenFixed) > 0)
 	for _, name := range sortedKeys(s.Properties) {
 		ptr := cfn.Pointer(name)
 		if !g.sets.ReadOnly.Has(ptr) {

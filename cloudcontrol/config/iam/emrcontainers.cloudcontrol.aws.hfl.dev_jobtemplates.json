@@ -1,0 +1,47 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlEMRContainersJobTemplate",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EMRContainersJobTemplateCreate",
+      "Effect": "Allow",
+      "Action": [
+        "emr-containers:CreateJobTemplate",
+        "emr-containers:DescribeJobTemplate",
+        "emr-containers:ListTagsForResource",
+        "emr-containers:TagResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EMRContainersJobTemplateRead",
+      "Effect": "Allow",
+      "Action": [
+        "emr-containers:DescribeJobTemplate",
+        "emr-containers:ListTagsForResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EMRContainersJobTemplateDelete",
+      "Effect": "Allow",
+      "Action": [
+        "emr-containers:DeleteJobTemplate",
+        "emr-containers:DescribeJobTemplate",
+        "emr-containers:ListTagsForResource"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

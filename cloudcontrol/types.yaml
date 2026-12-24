@@ -33,6 +33,12 @@
 #             false (docs/cloudcontrol.md, section 3). Such a type also
 #             joins config/admission/retain-only.yaml, is left out of the
 #             live-test role and is never swept.
+#   endsItself  true for a resource that can end without anyone deleting it,
+#             and costs money when made again (an EMR cluster that stops when
+#             idle). One the object made that is gone is reported
+#             (ACK.ResourceSynced False, reason ResourceEnded) and never made
+#             again; the object is deleted and created for a new one. Default
+#             false: what is gone is made again;
 #   replacesACK the ACK kind (Kind.group) this kind takes over, for a type
 #             where ACK reports synced while AWS keeps the old value
 #             (docs/cloudcontrol-replacements.md). The install switch: its CRD
@@ -355,6 +361,8 @@ types:
     unproven: "moto 5.2.5 has no auditmanager; on the schema fake only"
   - typeName: AWS::AuditManager::AssessmentFramework
     unproven: "moto 5.2.5 has no auditmanager; on the schema fake only"
+  - typeName: AWS::Cassandra::Type
+    unproven: "no moto proof yet; on the schema fake only"
   - typeName: AWS::CertificateManager::Account
     unproven: "no moto backend yet (moto 5.2.5 has acm); on the schema fake only"
   - typeName: AWS::Detective::Graph
@@ -1187,6 +1195,10 @@ types:
     unproven: "moto 5.2.5 has no b2bi; on the schema fake only"
   - typeName: AWS::B2BI::Transformer
     unproven: "moto 5.2.5 has no b2bi; on the schema fake only"
+  # Its accessPointPolicy is free-form, create-only and never returned: the
+  # reconciler refuses an edit to it (docs/cloudcontrol.md, section 3).
+  - typeName: AWS::Backup::BackupAccessPoint
+    unproven: "no moto backend yet (moto 5.2.5 has backup); on the schema fake only"
   - typeName: AWS::Backup::Framework
     unproven: "no moto backend yet (moto 5.2.5 has backup); on the schema fake only"
   - typeName: AWS::Backup::LegalHold
@@ -1658,6 +1670,8 @@ types:
   - typeName: AWS::DataZone::ProjectProfile
     unproven: "moto 5.2.5 has no datazone; on the schema fake only"
   - typeName: AWS::DataZone::SubscriptionTarget
+    unproven: "moto 5.2.5 has no datazone; on the schema fake only"
+  - typeName: AWS::DataZone::UserProfile
     unproven: "moto 5.2.5 has no datazone; on the schema fake only"
   - typeName: AWS::DAX::Cluster
     unproven: "no moto backend yet (moto 5.2.5 has dax); on the schema fake only"
@@ -2147,6 +2161,10 @@ types:
     unproven: "no moto backend yet (moto 5.2.5 has lakeformation); on the schema fake only"
   - typeName: AWS::LaunchWizard::Deployment
     unproven: "moto 5.2.5 has no launchwizard; on the schema fake only"
+  # Its free-form nodes are one leaf 57 times over: a slot value's nested
+  # values, the same shape again, which a CRD cannot describe.
+  - typeName: AWS::Lex::Bot
+    unproven: "moto 5.2.5 has no lex; on the schema fake only"
   - typeName: AWS::Lex::BotAlias
     unproven: "moto 5.2.5 has no lex; on the schema fake only"
   - typeName: AWS::Lex::BotVersion
@@ -2233,6 +2251,8 @@ types:
     unproven: "no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only"
   - typeName: AWS::MediaConnect::BridgeSource
     unproven: "no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only"
+  - typeName: AWS::MediaConnect::DestinationEndpoint
+    unproven: "no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only"
   - typeName: AWS::MediaConnect::Flow
     unproven: "no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only"
   - typeName: AWS::MediaConnect::FlowEntitlement
@@ -2252,6 +2272,8 @@ types:
   - typeName: AWS::MediaConnect::RouterNetworkInterface
     unproven: "no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only"
   - typeName: AWS::MediaConnect::RouterOutput
+    unproven: "no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only"
+  - typeName: AWS::MediaConnect::SourceEndpoint
     unproven: "no moto backend yet (moto 5.2.5 has mediaconnect); on the schema fake only"
   - typeName: AWS::MediaConvert::CertificateAssociation
     unproven: "moto 5.2.5 has no mediaconvert; on the schema fake only"
@@ -2411,6 +2433,8 @@ types:
     unproven: "moto 5.2.5 has no observabilityadmin; on the schema fake only"
   - typeName: AWS::ODB::CloudAutonomousVmCluster
     unproven: "moto 5.2.5 has no odb; on the schema fake only"
+  - typeName: AWS::ODB::CloudVmCluster
+    unproven: "moto 5.2.5 has no odb; on the schema fake only"
   - typeName: AWS::ODB::CloudExadataInfrastructure
     unproven: "moto 5.2.5 has no odb; on the schema fake only"
   - typeName: AWS::ODB::OdbNetwork
@@ -2548,6 +2572,8 @@ types:
   - typeName: AWS::QuickSight::LimitsProfile
     unproven: "no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only"
   - typeName: AWS::QuickSight::OAuthClientApplication
+    unproven: "no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only"
+  - typeName: AWS::QuickSight::RefreshSchedule
     unproven: "no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only"
   - typeName: AWS::QuickSight::Space
     unproven: "no moto backend yet (moto 5.2.5 has quicksight); on the schema fake only"
@@ -2819,6 +2845,10 @@ types:
     unproven: "no moto backend yet (moto 5.2.5 has ses); on the schema fake only"
   - typeName: AWS::SES::MailManagerArchive
     unproven: "no moto backend yet (moto 5.2.5 has ses); on the schema fake only"
+  # The password is inside a write-only object, which is sent whole.
+  - typeName: AWS::SES::MailManagerIngressPoint
+    unproven: "no moto backend yet (moto 5.2.5 has ses); on the schema fake only"
+    secrets: [/properties/IngressPointConfiguration/SmtpPassword]
   - typeName: AWS::SES::MailManagerRelay
     unproven: "no moto backend yet (moto 5.2.5 has ses); on the schema fake only"
   - typeName: AWS::SES::MailManagerRuleSet
@@ -3191,3 +3221,70 @@ types:
     unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
   - typeName: AWS::Redshift::UsageLimit
     unproven: "no moto backend yet (moto 5.2.5 has redshift); on the schema fake only"
+  # By hand (2026-12-23, HFL-1659): the rest of the provisionable types
+  # hack/cloudcontrol-batch skips as not clean. Each has a free-form JSON node
+  # or a rule CEL cannot state; Cloud Control validates both itself.
+  - typeName: AWS::AmplifyUIBuilder::Form
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::AmplifyUIBuilder::Theme
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::ApiGateway::DomainNameV2
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::ARCRegionSwitch::Plan
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::BCM::Dashboard
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::Bedrock::Flow
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::Bedrock::FlowVersion
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::Connect::EvaluationForm
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::DevOpsAgent::Trigger
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::EMR::Cluster
+    unproven: "no moto proof yet; on the schema fake only"
+    # It stops after its last step, or when idle (autoTerminationPolicy).
+    endsItself: true
+    secrets:
+      - /properties/KerberosAttributes/KdcAdminPassword
+      - /properties/KerberosAttributes/CrossRealmTrustPrincipalPassword
+      - /properties/KerberosAttributes/ADDomainJoinPassword
+  - typeName: AWS::EMR::InstanceGroupConfig
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::EMRContainers::Endpoint
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::EMRContainers::JobTemplate
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::FSx::S3AccessPointAttachment
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::IoTFleetWise::DecoderManifest
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::IoTSiteWise::ComputationModel
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::IoTTwinMaker::ComponentType
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::MediaPackageV2::ChannelPolicy
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::MediaPackageV2::OriginEndpointPolicy
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::MediaTailor::ChannelPolicy
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::MPA::ApprovalTeam
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::OpenSearchServerless::Index
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::QBusiness::DataAccessor
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::QBusiness::DataSource
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::QuickSight::Flow
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::QuickSight::KnowledgeBase
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::S3Express::BucketPolicy
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::SageMaker::ModelCard
+    unproven: "no moto proof yet; on the schema fake only"
+  - typeName: AWS::SSMQuickSetup::ConfigurationManager
+    unproven: "no moto proof yet; on the schema fake only"

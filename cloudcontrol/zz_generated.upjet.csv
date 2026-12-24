@@ -222,6 +222,7 @@ AWS::AuditManager::Assessment,Assessment.auditmanager.cloudcontrol.aws.hfl.dev,e
 AWS::AuditManager::Assessment,Assessment.auditmanager.cloudcontrol.aws.hfl.dev,id,provider,agrees,both assigned by AWS; ours assigned by AWS (AssessmentId),hack/upjet/provider-upjet-aws.json:8882,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalnamenottested.go:523
 AWS::AuditManager::AssessmentFramework,AssessmentFramework.auditmanager.cloudcontrol.aws.hfl.dev,entry,aws_auditmanager_framework,not-tested,/,hack/upjet/provider-upjet-aws.json:8901,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalnamenottested.go:532
 AWS::AuditManager::AssessmentFramework,AssessmentFramework.auditmanager.cloudcontrol.aws.hfl.dev,id,provider,agrees,both assigned by AWS; ours assigned by AWS (Arn),hack/upjet/provider-upjet-aws.json:8901,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalnamenottested.go:532
+AWS::Cassandra::Type,Type.cassandra.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::CertificateManager::Account,Account.certificatemanager.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::Detective::Graph,Graph.detective.cloudcontrol.aws.hfl.dev,entry,aws_detective_graph,tested,detective.aws.upbound.io/Graph,hack/upjet/provider-upjet-aws.json:24194,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:1074
 AWS::Detective::Graph,Graph.detective.cloudcontrol.aws.hfl.dev,id,provider,agrees,both assigned by AWS; ours assigned by AWS (Arn),hack/upjet/provider-upjet-aws.json:24194,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:1074
@@ -1172,6 +1173,7 @@ AWS::B2BI::Capability,Capability.b2bi.cloudcontrol.aws.hfl.dev,entry,,none,no Up
 AWS::B2BI::Partnership,Partnership.b2bi.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::B2BI::Profile,Profile.b2bi.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::B2BI::Transformer,Transformer.b2bi.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::Backup::BackupAccessPoint,BackupAccessPoint.backup.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::Backup::Framework,Framework.backup.cloudcontrol.aws.hfl.dev,entry,aws_backup_framework,tested,backup.aws.upbound.io/Framework,hack/upjet/provider-upjet-aws.json:10079,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:708
 AWS::Backup::Framework,Framework.backup.cloudcontrol.aws.hfl.dev,id,provider,agrees,both assigned by AWS; ours assigned by AWS (FrameworkArn),hack/upjet/provider-upjet-aws.json:10079,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:708
 AWS::Backup::Framework,Framework.backup.cloudcontrol.aws.hfl.dev,example,examples/backup/cluster/v1beta1/framework.yaml,not-expressible,control: no top-level property of that name,hack/upjet/provider-upjet-aws.json:10114,crossplane-contrib/provider-upjet-aws@v2.10.0 examples/backup/cluster/v1beta1/framework.yaml
@@ -1677,6 +1679,7 @@ AWS::DataZone::Project,Project.datazone.cloudcontrol.aws.hfl.dev,entry,,none,no 
 AWS::DataZone::ProjectMembership,ProjectMembership.datazone.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::DataZone::ProjectProfile,ProjectProfile.datazone.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::DataZone::SubscriptionTarget,SubscriptionTarget.datazone.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::DataZone::UserProfile,UserProfile.datazone.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::DAX::Cluster,Cluster.dax.cloudcontrol.aws.hfl.dev,entry,aws_dax_cluster,tested,dax.aws.upbound.io/Cluster,hack/upjet/provider-upjet-aws.json:23962,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:1056
 AWS::DAX::Cluster,Cluster.dax.cloudcontrol.aws.hfl.dev,reference,iam_role_arn -> IAMRoleARN,applied,iamRoleRef: Role.iam.services.k8s.aws status.ackResourceMetadata.arn,hack/upjet/provider-upjet-aws.json:23976,crossplane-contrib/provider-upjet-aws@v2.10.0 apis/cluster/dax/v1beta2/zz_cluster_types.go:211
 AWS::DAX::Cluster,Cluster.dax.cloudcontrol.aws.hfl.dev,reference,security_group_ids -> SecurityGroupIds,skipped,"not a string property (a list of IDs, or an object)",hack/upjet/provider-upjet-aws.json:23984,crossplane-contrib/provider-upjet-aws@v2.10.0 apis/cluster/dax/v1beta2/zz_cluster_types.go:270
@@ -2252,6 +2255,10 @@ AWS::LakeFormation::Tag,Tag.lakeformation.cloudcontrol.aws.hfl.dev,entry,aws_lak
 AWS::LakeFormation::Tag,Tag.lakeformation.cloudcontrol.aws.hfl.dev,id,template,listed,Upjet: template {{ .external_name }}:{{ .parameters.key }}}; ours written by the user (TagKey),hack/upjet/provider-upjet-aws.json:52497,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalnamenottested.go:625
 AWS::LakeFormation::TagAssociation,TagAssociation.lakeformation.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::LaunchWizard::Deployment,Deployment.launchwizard.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::Lex::Bot,Bot.lex.cloudcontrol.aws.hfl.dev,entry,aws_lex_bot,tested,lexmodels.aws.upbound.io/Bot,hack/upjet/provider-upjet-aws.json:53673,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:2030
+AWS::Lex::Bot,Bot.lex.cloudcontrol.aws.hfl.dev,id,name,differs,Upjet: a name the user writes; ours assigned by AWS (Id): adoption takes the AWS-assigned identifier,hack/upjet/provider-upjet-aws.json:53673,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:2030
+AWS::Lex::Bot,Bot.lex.cloudcontrol.aws.hfl.dev,example,examples/lexmodels/cluster/v1beta1/bot.yaml,not-expressible,abort_statement: no top-level property of that name,hack/upjet/provider-upjet-aws.json:53713,crossplane-contrib/provider-upjet-aws@v2.10.0 examples/lexmodels/cluster/v1beta1/bot.yaml
+AWS::Lex::Bot,Bot.lex.cloudcontrol.aws.hfl.dev,example,examples/lexmodels/cluster/v1beta2/bot.yaml,not-expressible,abort_statement: no top-level property of that name,hack/upjet/provider-upjet-aws.json:53777,crossplane-contrib/provider-upjet-aws@v2.10.0 examples/lexmodels/cluster/v1beta2/bot.yaml
 AWS::Lex::BotAlias,BotAlias.lex.cloudcontrol.aws.hfl.dev,entry,aws_lex_bot_alias,tested,lexmodels.aws.upbound.io/BotAlias,hack/upjet/provider-upjet-aws.json:53847,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:2032
 AWS::Lex::BotAlias,BotAlias.lex.cloudcontrol.aws.hfl.dev,id,custom,listed,Upjet: custom; ours assigned by AWS (BotAliasId|BotId),hack/upjet/provider-upjet-aws.json:53847,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:2032
 AWS::Lex::BotAlias,BotAlias.lex.cloudcontrol.aws.hfl.dev,example,examples/lexmodels/cluster/v1beta1/botalias.yaml,not-expressible,bot_name: no top-level property of that name,hack/upjet/provider-upjet-aws.json:53872,crossplane-contrib/provider-upjet-aws@v2.10.0 examples/lexmodels/cluster/v1beta1/botalias.yaml
@@ -2344,6 +2351,7 @@ AWS::ManagedBlockchain::Accessor,Accessor.managedblockchain.cloudcontrol.aws.hfl
 AWS::MediaConnect::Bridge,Bridge.mediaconnect.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::MediaConnect::BridgeOutput,BridgeOutput.mediaconnect.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::MediaConnect::BridgeSource,BridgeSource.mediaconnect.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::MediaConnect::DestinationEndpoint,DestinationEndpoint.mediaconnect.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::MediaConnect::Flow,Flow.mediaconnect.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::MediaConnect::FlowEntitlement,FlowEntitlement.mediaconnect.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::MediaConnect::FlowMediaStream,FlowMediaStream.mediaconnect.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
@@ -2354,6 +2362,7 @@ AWS::MediaConnect::Gateway,Gateway.mediaconnect.cloudcontrol.aws.hfl.dev,entry,,
 AWS::MediaConnect::RouterInput,RouterInput.mediaconnect.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::MediaConnect::RouterNetworkInterface,RouterNetworkInterface.mediaconnect.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::MediaConnect::RouterOutput,RouterOutput.mediaconnect.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::MediaConnect::SourceEndpoint,SourceEndpoint.mediaconnect.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::MediaConvert::CertificateAssociation,CertificateAssociation.mediaconvert.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::MediaConvert::JobTemplate,JobTemplate.mediaconvert.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::MediaConvert::Preset,Preset.mediaconvert.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
@@ -2497,6 +2506,7 @@ AWS::ObservabilityAdmin::TelemetryEnrichment,TelemetryEnrichment.observabilityad
 AWS::ObservabilityAdmin::TelemetryPipelines,TelemetryPipelines.observabilityadmin.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::ObservabilityAdmin::TelemetryRule,TelemetryRule.observabilityadmin.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::ODB::CloudAutonomousVmCluster,CloudAutonomousVmCluster.odb.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::ODB::CloudVmCluster,CloudVmCluster.odb.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::ODB::CloudExadataInfrastructure,CloudExadataInfrastructure.odb.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::ODB::OdbNetwork,OdbNetwork.odb.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::ODB::OdbPeeringConnection,OdbPeeringConnection.odb.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
@@ -2588,6 +2598,7 @@ AWS::QuickSight::Group,Group.quicksight.cloudcontrol.aws.hfl.dev,id,custom,liste
 AWS::QuickSight::Group,Group.quicksight.cloudcontrol.aws.hfl.dev,example,examples/quicksight/cluster/v1beta1/group.yaml,not-expressible,aws_account_id: no top-level property of that name,hack/upjet/provider-upjet-aws.json:63419,crossplane-contrib/provider-upjet-aws@v2.10.0 examples/quicksight/cluster/v1beta1/group.yaml
 AWS::QuickSight::LimitsProfile,LimitsProfile.quicksight.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::QuickSight::OAuthClientApplication,OAuthClientApplication.quicksight.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::QuickSight::RefreshSchedule,RefreshSchedule.quicksight.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::QuickSight::Space,Space.quicksight.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::QuickSight::Theme,Theme.quicksight.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::QuickSight::Topic,Topic.quicksight.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
@@ -2874,6 +2885,7 @@ AWS::SES::MailManagerAddonInstance,MailManagerAddonInstance.ses.cloudcontrol.aws
 AWS::SES::MailManagerAddonSubscription,MailManagerAddonSubscription.ses.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::SES::MailManagerAddressList,MailManagerAddressList.ses.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::SES::MailManagerArchive,MailManagerArchive.ses.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::SES::MailManagerIngressPoint,MailManagerIngressPoint.ses.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::SES::MailManagerRelay,MailManagerRelay.ses.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::SES::MailManagerRuleSet,MailManagerRuleSet.ses.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
 AWS::SES::MailManagerTrafficPolicy,MailManagerTrafficPolicy.ses.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
@@ -3333,3 +3345,42 @@ AWS::Redshift::UsageLimit,UsageLimit.redshift.cloudcontrol.aws.hfl.dev,entry,aws
 AWS::Redshift::UsageLimit,UsageLimit.redshift.cloudcontrol.aws.hfl.dev,reference,cluster_identifier -> ClusterIdentifier,skipped,the target aws_redshift_cluster is not served here,hack/upjet/provider-upjet-aws.json:66787,crossplane-contrib/provider-upjet-aws@v2.10.0 apis/cluster/redshift/v1beta1/zz_usagelimit_types.go:104
 AWS::Redshift::UsageLimit,UsageLimit.redshift.cloudcontrol.aws.hfl.dev,id,provider,agrees,both assigned by AWS; ours assigned by AWS (Arn),hack/upjet/provider-upjet-aws.json:66774,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:2412
 AWS::Redshift::UsageLimit,UsageLimit.redshift.cloudcontrol.aws.hfl.dev,example,examples/redshift/cluster/v1beta1/usagelimit.yaml,fixture,runs on the schema fake in TestUpjetExamples; stood in for references: clusterIdentifier,hack/upjet/provider-upjet-aws.json:66812,crossplane-contrib/provider-upjet-aws@v2.10.0 examples/redshift/cluster/v1beta1/usagelimit.yaml
+AWS::AmplifyUIBuilder::Form,Form.amplifyuibuilder.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::AmplifyUIBuilder::Theme,Theme.amplifyuibuilder.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::ApiGateway::DomainNameV2,DomainNameV2.apigateway.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::ARCRegionSwitch::Plan,Plan.arcregionswitch.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::BCM::Dashboard,Dashboard.bcm.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::Bedrock::Flow,Flow.bedrock.cloudcontrol.aws.hfl.dev,entry,aws_bedrockagent_flow,tested,bedrockagent.aws.upbound.io/Flow,hack/upjet/provider-upjet-aws.json:13551,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:100
+AWS::Bedrock::Flow,Flow.bedrock.cloudcontrol.aws.hfl.dev,reference,customer_encryption_key_arn -> CustomerEncryptionKeyArn,applied,customerEncryptionKeyRef: Key.kms.services.k8s.aws status.ackResourceMetadata.arn,hack/upjet/provider-upjet-aws.json:13566,crossplane-contrib/provider-upjet-aws@v2.10.0 config/cluster/bedrockagent/config.go:115
+AWS::Bedrock::Flow,Flow.bedrock.cloudcontrol.aws.hfl.dev,reference,definition.node.configuration.knowledge_base.knowledge_base_id,skipped,nested field: references here are top-level properties only,hack/upjet/provider-upjet-aws.json:13574,crossplane-contrib/provider-upjet-aws@v2.10.0 config/cluster/bedrockagent/config.go:119
+AWS::Bedrock::Flow,Flow.bedrock.cloudcontrol.aws.hfl.dev,reference,definition.node.configuration.lambda_function.lambda_arn,skipped,nested field: references here are top-level properties only,hack/upjet/provider-upjet-aws.json:13581,crossplane-contrib/provider-upjet-aws@v2.10.0 config/cluster/bedrockagent/config.go:122
+AWS::Bedrock::Flow,Flow.bedrock.cloudcontrol.aws.hfl.dev,reference,definition.node.configuration.prompt.source_configuration.resource.prompt_arn,skipped,nested field: references here are top-level properties only,hack/upjet/provider-upjet-aws.json:13589,crossplane-contrib/provider-upjet-aws@v2.10.0 config/cluster/bedrockagent/config.go:126
+AWS::Bedrock::Flow,Flow.bedrock.cloudcontrol.aws.hfl.dev,reference,definition.node.configuration.retrieval.service_configuration.s3.bucket_name,skipped,nested field: references here are top-level properties only,hack/upjet/provider-upjet-aws.json:13597,crossplane-contrib/provider-upjet-aws@v2.10.0 config/cluster/bedrockagent/config.go:130
+AWS::Bedrock::Flow,Flow.bedrock.cloudcontrol.aws.hfl.dev,reference,definition.node.configuration.storage.service_configuration.s3.bucket_name,skipped,nested field: references here are top-level properties only,hack/upjet/provider-upjet-aws.json:13604,crossplane-contrib/provider-upjet-aws@v2.10.0 config/cluster/bedrockagent/config.go:133
+AWS::Bedrock::Flow,Flow.bedrock.cloudcontrol.aws.hfl.dev,reference,execution_role_arn -> ExecutionRoleArn,applied,executionRoleRef: Role.iam.services.k8s.aws status.ackResourceMetadata.arn,hack/upjet/provider-upjet-aws.json:13611,crossplane-contrib/provider-upjet-aws@v2.10.0 config/cluster/bedrockagent/config.go:136
+AWS::Bedrock::Flow,Flow.bedrock.cloudcontrol.aws.hfl.dev,id,custom,listed,Upjet: custom; ours assigned by AWS (Arn),hack/upjet/provider-upjet-aws.json:13551,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalname.go:100
+AWS::Bedrock::Flow,Flow.bedrock.cloudcontrol.aws.hfl.dev,example,examples/bedrockagent/cluster/v1beta1/flow.yaml,not-expressible,definition.connection: no such property,hack/upjet/provider-upjet-aws.json:13634,crossplane-contrib/provider-upjet-aws@v2.10.0 examples/bedrockagent/cluster/v1beta1/flow.yaml
+AWS::Bedrock::FlowVersion,FlowVersion.bedrock.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::Connect::EvaluationForm,EvaluationForm.connect.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::DevOpsAgent::Trigger,Trigger.devopsagent.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::EMR::Cluster,Cluster.emr.cloudcontrol.aws.hfl.dev,entry,aws_emr_cluster,not-tested,/,hack/upjet/provider-upjet-aws.json:40343,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalnamenottested.go:261
+AWS::EMR::Cluster,Cluster.emr.cloudcontrol.aws.hfl.dev,id,provider,agrees,both assigned by AWS; ours assigned by AWS (Id),hack/upjet/provider-upjet-aws.json:40343,crossplane-contrib/provider-upjet-aws@v2.10.0 config/externalnamenottested.go:261
+AWS::EMR::InstanceGroupConfig,InstanceGroupConfig.emr.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::EMRContainers::Endpoint,Endpoint.emrcontainers.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::EMRContainers::JobTemplate,JobTemplate.emrcontainers.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::FSx::S3AccessPointAttachment,S3AccessPointAttachment.fsx.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::IoTFleetWise::DecoderManifest,DecoderManifest.iotfleetwise.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::IoTSiteWise::ComputationModel,ComputationModel.iotsitewise.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::IoTTwinMaker::ComponentType,ComponentType.iottwinmaker.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::MediaPackageV2::ChannelPolicy,ChannelPolicy.mediapackagev2.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::MediaPackageV2::OriginEndpointPolicy,OriginEndpointPolicy.mediapackagev2.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::MediaTailor::ChannelPolicy,ChannelPolicy.mediatailor.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::MPA::ApprovalTeam,ApprovalTeam.mpa.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::OpenSearchServerless::Index,Index.opensearchserverless.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::QBusiness::DataAccessor,DataAccessor.qbusiness.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::QBusiness::DataSource,DataSource.qbusiness.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::QuickSight::Flow,Flow.quicksight.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::QuickSight::KnowledgeBase,KnowledgeBase.quicksight.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::S3Express::BucketPolicy,BucketPolicy.s3express.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::SageMaker::ModelCard,ModelCard.sagemaker.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,
+AWS::SSMQuickSetup::ConfigurationManager,ConfigurationManager.ssmquicksetup.cloudcontrol.aws.hfl.dev,entry,,none,no Upjet resource maps to this type,,

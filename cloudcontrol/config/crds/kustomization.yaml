@@ -56,6 +56,7 @@ resources:
   - acmpca.cloudcontrol.aws.hfl.dev_permissions.yaml
   - auditmanager.cloudcontrol.aws.hfl.dev_assessments.yaml
   - auditmanager.cloudcontrol.aws.hfl.dev_assessmentframeworks.yaml
+  - cassandra.cloudcontrol.aws.hfl.dev_types.yaml
   - certificatemanager.cloudcontrol.aws.hfl.dev_accounts.yaml
   - detective.cloudcontrol.aws.hfl.dev_graphs.yaml
   - detective.cloudcontrol.aws.hfl.dev_memberinvitations.yaml
@@ -395,6 +396,7 @@ resources:
   - b2bi.cloudcontrol.aws.hfl.dev_partnerships.yaml
   - b2bi.cloudcontrol.aws.hfl.dev_profiles.yaml
   - b2bi.cloudcontrol.aws.hfl.dev_transformers.yaml
+  - backup.cloudcontrol.aws.hfl.dev_backupaccesspoints.yaml
   - backup.cloudcontrol.aws.hfl.dev_frameworks.yaml
   - backup.cloudcontrol.aws.hfl.dev_legalholds.yaml
   - backup.cloudcontrol.aws.hfl.dev_reportplans.yaml
@@ -631,6 +633,7 @@ resources:
   - datazone.cloudcontrol.aws.hfl.dev_projectmemberships.yaml
   - datazone.cloudcontrol.aws.hfl.dev_projectprofiles.yaml
   - datazone.cloudcontrol.aws.hfl.dev_subscriptiontargets.yaml
+  - datazone.cloudcontrol.aws.hfl.dev_userprofiles.yaml
   - dax.cloudcontrol.aws.hfl.dev_clusters.yaml
   - dax.cloudcontrol.aws.hfl.dev_parametergroups.yaml
   - dax.cloudcontrol.aws.hfl.dev_subnetgroups.yaml
@@ -875,6 +878,7 @@ resources:
   - lakeformation.cloudcontrol.aws.hfl.dev_tags.yaml
   - lakeformation.cloudcontrol.aws.hfl.dev_tagassociations.yaml
   - launchwizard.cloudcontrol.aws.hfl.dev_deployments.yaml
+  - lex.cloudcontrol.aws.hfl.dev_bots.yaml
   - lex.cloudcontrol.aws.hfl.dev_botaliases.yaml
   - lex.cloudcontrol.aws.hfl.dev_botversions.yaml
   - lex.cloudcontrol.aws.hfl.dev_resourcepolicies.yaml
@@ -918,6 +922,7 @@ resources:
   - mediaconnect.cloudcontrol.aws.hfl.dev_bridges.yaml
   - mediaconnect.cloudcontrol.aws.hfl.dev_bridgeoutputs.yaml
   - mediaconnect.cloudcontrol.aws.hfl.dev_bridgesources.yaml
+  - mediaconnect.cloudcontrol.aws.hfl.dev_destinationendpoints.yaml
   - mediaconnect.cloudcontrol.aws.hfl.dev_flows.yaml
   - mediaconnect.cloudcontrol.aws.hfl.dev_flowentitlements.yaml
   - mediaconnect.cloudcontrol.aws.hfl.dev_flowmediastreams.yaml
@@ -928,6 +933,7 @@ resources:
   - mediaconnect.cloudcontrol.aws.hfl.dev_routerinputs.yaml
   - mediaconnect.cloudcontrol.aws.hfl.dev_routernetworkinterfaces.yaml
   - mediaconnect.cloudcontrol.aws.hfl.dev_routeroutputs.yaml
+  - mediaconnect.cloudcontrol.aws.hfl.dev_sourceendpoints.yaml
   - mediaconvert.cloudcontrol.aws.hfl.dev_certificateassociations.yaml
   - mediaconvert.cloudcontrol.aws.hfl.dev_jobtemplates.yaml
   - mediaconvert.cloudcontrol.aws.hfl.dev_presets.yaml
@@ -1007,6 +1013,7 @@ resources:
   - observabilityadmin.cloudcontrol.aws.hfl.dev_telemetrypipelineses.yaml
   - observabilityadmin.cloudcontrol.aws.hfl.dev_telemetryrules.yaml
   - odb.cloudcontrol.aws.hfl.dev_cloudautonomousvmclusters.yaml
+  - odb.cloudcontrol.aws.hfl.dev_cloudvmclusters.yaml
   - odb.cloudcontrol.aws.hfl.dev_cloudexadatainfrastructures.yaml
   - odb.cloudcontrol.aws.hfl.dev_odbnetworks.yaml
   - odb.cloudcontrol.aws.hfl.dev_odbpeeringconnections.yaml
@@ -1076,6 +1083,7 @@ resources:
   - quicksight.cloudcontrol.aws.hfl.dev_groups.yaml
   - quicksight.cloudcontrol.aws.hfl.dev_limitsprofiles.yaml
   - quicksight.cloudcontrol.aws.hfl.dev_oauthclientapplications.yaml
+  - quicksight.cloudcontrol.aws.hfl.dev_refreshschedules.yaml
   - quicksight.cloudcontrol.aws.hfl.dev_spaces.yaml
   - quicksight.cloudcontrol.aws.hfl.dev_themes.yaml
   - quicksight.cloudcontrol.aws.hfl.dev_topics.yaml
@@ -1211,6 +1219,7 @@ resources:
   - ses.cloudcontrol.aws.hfl.dev_mailmanageraddonsubscriptions.yaml
   - ses.cloudcontrol.aws.hfl.dev_mailmanageraddresslists.yaml
   - ses.cloudcontrol.aws.hfl.dev_mailmanagerarchives.yaml
+  - ses.cloudcontrol.aws.hfl.dev_mailmanageringresspoints.yaml
   - ses.cloudcontrol.aws.hfl.dev_mailmanagerrelays.yaml
   - ses.cloudcontrol.aws.hfl.dev_mailmanagerrulesets.yaml
   - ses.cloudcontrol.aws.hfl.dev_mailmanagertrafficpolicies.yaml
@@ -1390,3 +1399,32 @@ resources:
   - redshift.cloudcontrol.aws.hfl.dev_snapshotcopygrants.yaml
   - redshift.cloudcontrol.aws.hfl.dev_snapshotschedules.yaml
   - redshift.cloudcontrol.aws.hfl.dev_usagelimits.yaml
+  - amplifyuibuilder.cloudcontrol.aws.hfl.dev_forms.yaml
+  - amplifyuibuilder.cloudcontrol.aws.hfl.dev_themes.yaml
+  - apigateway.cloudcontrol.aws.hfl.dev_domainnamev2s.yaml
+  - arcregionswitch.cloudcontrol.aws.hfl.dev_plans.yaml
+  - bcm.cloudcontrol.aws.hfl.dev_dashboards.yaml
+  - bedrock.cloudcontrol.aws.hfl.dev_flows.yaml
+  - bedrock.cloudcontrol.aws.hfl.dev_flowversions.yaml
+  - connect.cloudcontrol.aws.hfl.dev_evaluationforms.yaml
+  - devopsagent.cloudcontrol.aws.hfl.dev_triggers.yaml
+  - emr.cloudcontrol.aws.hfl.dev_clusters.yaml
+  - emr.cloudcontrol.aws.hfl.dev_instancegroupconfigs.yaml
+  - emrcontainers.cloudcontrol.aws.hfl.dev_endpoints.yaml
+  - emrcontainers.cloudcontrol.aws.hfl.dev_jobtemplates.yaml
+  - fsx.cloudcontrol.aws.hfl.dev_s3accesspointattachments.yaml
+  - iotfleetwise.cloudcontrol.aws.hfl.dev_decodermanifests.yaml
+  - iotsitewise.cloudcontrol.aws.hfl.dev_computationmodels.yaml
+  - iottwinmaker.cloudcontrol.aws.hfl.dev_componenttypes.yaml
+  - mediapackagev2.cloudcontrol.aws.hfl.dev_channelpolicies.yaml
+  - mediapackagev2.cloudcontrol.aws.hfl.dev_originendpointpolicies.yaml
+  - mediatailor.cloudcontrol.aws.hfl.dev_channelpolicies.yaml
+  - mpa.cloudcontrol.aws.hfl.dev_approvalteams.yaml
+  - opensearchserverless.cloudcontrol.aws.hfl.dev_indexes.yaml
+  - qbusiness.cloudcontrol.aws.hfl.dev_dataaccessors.yaml
+  - qbusiness.cloudcontrol.aws.hfl.dev_datasources.yaml
+  - quicksight.cloudcontrol.aws.hfl.dev_flows.yaml
+  - quicksight.cloudcontrol.aws.hfl.dev_knowledgebases.yaml
+  - s3express.cloudcontrol.aws.hfl.dev_bucketpolicies.yaml
+  - sagemaker.cloudcontrol.aws.hfl.dev_modelcards.yaml
+  - ssmquicksetup.cloudcontrol.aws.hfl.dev_configurationmanagers.yaml

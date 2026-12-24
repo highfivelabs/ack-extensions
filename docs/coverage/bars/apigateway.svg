@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="33" viewBox="0 0 300 33" role="img" aria-label="apigateway: official 35.6%, ours beyond official 31.5%, uncovered 32.9% of 222 attributes; lower bar: Terraform aws provider (estimate): 54.3% of 232 attributes, at least 53.4%">
-<title>apigateway: official 35.6%, ours beyond official 31.5%, uncovered 32.9% of 222 attributes; lower bar: Terraform aws provider (estimate): 54.3% of 232 attributes, at least 53.4%</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="33" viewBox="0 0 300 33" role="img" aria-label="apigateway: official 35.6%, ours beyond official 36.0%, uncovered 28.4% of 222 attributes; lower bar: Terraform aws provider (estimate): 54.3% of 232 attributes, at least 53.4%">
+<title>apigateway: official 35.6%, ours beyond official 36.0%, uncovered 28.4% of 222 attributes; lower bar: Terraform aws provider (estimate): 54.3% of 232 attributes, at least 53.4%</title>
 <rect x="0" y="0" width="300" height="22" rx="3" fill="#d0d7de"/>
 <rect x="0" y="0" width="106.7" height="22" fill="#2f81f7"/>
 <text x="53.3" y="12" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle" dominant-baseline="central">35.6%</text>
-<rect x="106.7" y="0" width="94.6" height="22" fill="#2da44e"/>
-<text x="154" y="12" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle" dominant-baseline="central">31.5%</text>
-<rect x="201.3" y="0" width="98.7" height="22" fill="#d0d7de"/>
-<text x="250.6" y="12" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">32.9%</text>
+<rect x="106.7" y="0" width="108.1" height="22" fill="#2da44e"/>
+<text x="160.7" y="12" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle" dominant-baseline="central">36.0%</text>
+<rect x="214.8" y="0" width="85.2" height="22" fill="#d0d7de"/>
+<text x="257.4" y="12" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">28.4%</text>
 <rect x="0.5" y="0.5" width="299" height="21" rx="3" fill="none" stroke="#8c959f"/>
 <rect x="0" y="25" width="300" height="8" rx="3" fill="#d0d7de"/>
 <rect x="0" y="25" width="162.9" height="8" fill="#7b42bc"/>

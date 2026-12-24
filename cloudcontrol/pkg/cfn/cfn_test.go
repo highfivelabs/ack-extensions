@@ -131,6 +131,19 @@ func TestSatisfies(t *testing.T) {
 	if !s.Satisfies(p, 5.0, "5") {
 		t.Errorf("5 and \"5\" should be equal for an integer")
 	}
+	// A scalar that may also be a string, written one way and returned the other.
+	for _, c := range []struct {
+		types cfn.TypeList
+		a, b  any
+	}{{cfn.TypeList{"number", "string"}, "0.1", 0.1}, {cfn.TypeList{"string", "boolean"}, true, "true"}} {
+		p := &cfn.Prop{Type: c.types}
+		if !s.Satisfies(p, c.a, c.b) || !s.Satisfies(p, c.b, c.a) {
+			t.Errorf("%v and %v should be equal for %v", c.a, c.b, c.types)
+		}
+	}
+	if s.Satisfies(&cfn.Prop{Type: cfn.TypeList{"number", "string"}}, "0.1", 0.2) {
+		t.Errorf("different numbers should not satisfy")
+	}
 	// A free-form document is compared whole.
 	free := &cfn.Prop{Type: cfn.TypeList{"object"}}
 	if s.Satisfies(free, map[string]any{"a": 1.0}, map[string]any{"a": 1.0, "b": 2.0}) {

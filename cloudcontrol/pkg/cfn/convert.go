@@ -103,13 +103,20 @@ func Normalise(v any) any {
 }
 
 // scalar coerces a string to the schema's scalar type, since some
-// handlers return numbers and booleans as strings.
+// handlers return numbers and booleans as strings. A property that may be
+// either (["number", "string"]) is compared as the one that isn't a string.
 func scalar(p *Prop, v any) any {
 	s, ok := v.(string)
 	if !ok || p == nil {
 		return v
 	}
-	switch p.Type.Single() {
+	typ := p.Type.Single()
+	if len(p.Type) == 2 && p.Type[0] == "string" {
+		typ = p.Type[1]
+	} else if len(p.Type) == 2 && p.Type[1] == "string" {
+		typ = p.Type[0]
+	}
+	switch typ {
 	case "integer", "number":
 		if f, err := strconv.ParseFloat(s, 64); err == nil {
 			return f

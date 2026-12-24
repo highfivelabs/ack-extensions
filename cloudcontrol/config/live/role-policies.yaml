@@ -262,6 +262,9 @@ policies:
       - '*'
       sid: ServiceElasticfilesystem
     - actions:
+      - elasticloadbalancing:AddListenerCertificates
+      - elasticloadbalancing:DescribeListenerCertificates
+      - elasticloadbalancing:RemoveListenerCertificates
       - elasticloadbalancing:SetWebAcl
       effect: Allow
       resources:
@@ -461,6 +464,9 @@ policies:
       resources:
       - '*'
       sid: ServiceRedshift
+  part-3:
+    description: ack-extensions live tests, part 3
+    statements:
     - actions:
       - route53:CreateHostedZone
       - route53:DeleteHostedZone
@@ -469,9 +475,6 @@ policies:
       resources:
       - '*'
       sid: ServiceRoute53
-  part-3:
-    description: ack-extensions live tests, part 3
-    statements:
     - actions:
       - route53resolver:ListResolverDnssecConfigs
       effect: Allow

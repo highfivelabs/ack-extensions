@@ -10,8 +10,10 @@ This directory measures how much of AWS is covered by Kubernetes kinds: by the c
 | --- | ---: | ---: | ---: |
 | In the CloudFormation schemas (the denominator) | 1,878 | 31,805 | 85,831 |
 | Covered by an official ACK kind | 267 | 5,316 (16.7%) | 6,044 (7.0%) |
-| Covered by ours, beyond official | 1,417 | 19,330 (60.8%) | 20,599 (24.0%) |
-| Covered by neither | 194 | 7,159 (22.5%) | 59,188 (69.0%) |
+| Covered by ours, beyond official | 1,472 | 20,767 (65.3%) | 24,045 (28.0%) |
+| Covered by neither | 139 | 5,722 (18.0%) | 55,742 (64.9%) |
+| Of those, a reason recorded why it cannot be a kind | 97 | | |
+| Of those, still open | 42 | | |
 | Matched by the Terraform `aws` provider (estimate, [below](#terraform), of the per-path attributes) | | | about 55,279 (64.4%), at least 41,864 (48.8%) |
 
 ## Files
@@ -30,7 +32,7 @@ This directory measures how much of AWS is covered by Kubernetes kinds: by the c
 | [inputs/terraform/terraform.csv](inputs/terraform/terraform.csv), [inputs/terraform/terraform-resources.csv](inputs/terraform/terraform-resources.csv) | service, and resource | the Terraform estimate, **pinned input** copied from the krm-packages repository (see Terraform); its columns are in krm-packages' `docs/terraform/README.md` |
 | [sources.yaml](sources.yaml) | | every pinned input: the schema zip, each ACK controller's release and commit, and the krm-packages commit of the Terraform estimate |
 
-In `attributes.csv`, `covered_by` is `official` (an official ACK kind covers it and ours does not), `ours` (ours covers it and official does not), `both`, or `none`; `official_path` and `ours_path` are the CRD `spec` path that covers it (`;`-separated, with the kind in front when several kinds of that side cover the resource). In `services.csv` and `resources.csv`, `attributes_official` counts `official` and `both`, `attributes_ours_beyond` counts `ours` only, and the three percentages are of `attributes_total` (so each row adds to 100.0, give or take rounding). `resources_official` counts resources with an official kind; `resources_ours_beyond` counts resources with a kind of ours and none official. `notes` carries `official_unmapped=N` and `ours_unmapped=N` (spec paths of the CRDs that matched no CloudFormation property), the kind of ours that is a property of a larger resource, and `outside-denominator`. The headline percentages are the distinct ones (`pct_distinct_*`, of `attributes_distinct_total`; see Distinct attributes); the per-path columns before them are kept.
+In `attributes.csv`, `covered_by` is `official` (an official ACK kind covers it and ours does not), `ours` (ours covers it and official does not), `both`, or `none`; `official_path` and `ours_path` are the CRD `spec` path that covers it (`;`-separated, with the kind in front when several kinds of that side cover the resource). In `services.csv` and `resources.csv`, `attributes_official` counts `official` and `both`, `attributes_ours_beyond` counts `ours` only, and the three percentages are of `attributes_total` (so each row adds to 100.0, give or take rounding). `resources_official` counts resources with an official kind; `resources_ours_beyond` counts resources with a kind of ours and none official. `notes` carries `official_unmapped=N` and `ours_unmapped=N` (spec paths of the CRDs that matched no CloudFormation property), the kind of ours that is a property of a larger resource, `outside-denominator`, and for a resource nothing covers `no kind: <reason>` or `not yet: <reason>` (see Resources with no kind). The headline percentages are the distinct ones (`pct_distinct_*`, of `attributes_distinct_total`; see Distinct attributes); the per-path columns before them are kept.
 
 ## Distinct attributes
 
@@ -44,22 +46,22 @@ An identity is **official** when an official kind covers it at any of its paths,
 
 | | Resources (official / ours beyond) | Attributes | Official | Ours beyond | Uncovered |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Per path (before) | 1,878 (267 / 1,417) | 85,831 | 7.0% | 24.0% | 69.0% |
-| Distinct (after) | 1,878 (267 / 1,417) | 31,805 | 16.7% | 60.8% | 22.5% |
+| Per path (before) | 1,878 (267 / 1,472) | 85,831 | 7.0% | 28.0% | 64.9% |
+| Distinct (after) | 1,878 (267 / 1,472) | 31,805 | 16.7% | 65.3% | 18.0% |
 
 The services that move most, by attributes (per path, then distinct):
 
 | Service | Attributes | Official | Ours beyond | Uncovered |
 | --- | --- | --- | --- | --- |
-| `quicksight` | 51,640 → 2,943 | 0.8% → 11.7% | 1.6% → 28.0% | 97.6% → 60.3% |
-| `lex` | 2,018 → 292 | 0.0% → 0.0% | 1.2% → 8.2% | 98.8% → 91.8% |
+| `quicksight` | 51,640 → 2,943 | 0.8% → 11.7% | 1.7% → 29.2% | 97.5% → 59.2% |
+| `lex` | 2,018 → 292 | 0.0% → 0.0% | 100.0% → 100.0% | 0.0% → 0.0% |
 | `wafv2` | 657 → 250 | 82.6% → 72.8% | 2.9% → 7.6% | 14.5% → 19.6% |
-| `amplifyuibuilder` | 569 → 252 | 0.0% → 0.0% | 0.0% → 0.0% | 100.0% → 100.0% |
-| `sagemaker` | 1,469 → 1,177 | 49.9% → 47.7% | 25.4% → 28.5% | 24.7% → 23.7% |
+| `amplifyuibuilder` | 569 → 252 | 0.0% → 0.0% | 15.5% → 34.9% | 84.5% → 65.1% |
+| `sagemaker` | 1,469 → 1,177 | 49.9% → 47.7% | 30.3% → 34.7% | 19.8% → 17.6% |
 | `medialive` | 1,115 → 917 | 0.0% → 0.0% | 12.9% → 15.7% | 87.1% → 84.3% |
 | `batch` | 456 → 288 | 0.0% → 0.0% | 100.0% → 100.0% | 0.0% → 0.0% |
-| `emr` | 375 → 211 | 0.5% → 0.9% | 18.7% → 33.2% | 80.8% → 65.9% |
-| `pinpoint` | 494 → 335 | 0.0% → 0.0% | 7.5% → 9.3% | 92.5% → 90.7% |
+| `emr` | 375 → 211 | 0.5% → 0.9% | 99.5% → 99.1% | 0.0% → 0.0% |
+| `pinpoint` | 494 → 335 | 0.0% → 0.0% | 31.4% → 44.5% | 68.6% → 55.5% |
 | `bedrockagentcore` | 833 → 701 | 36.4% → 43.2% | 37.0% → 40.1% | 26.7% → 16.7% |
 
 Limits of the rule:
@@ -95,14 +97,14 @@ Services do not matter equally: `quicksight` alone has more attributes than all 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | platform-foundation | 16 | 241 | 22.8% | 61.0% | 2,301 | 29.2% | 44.6% | ~51.5% (≥43.5%) |
 | security-adjacent | 18 | 112 | 12.5% | 68.8% | 1,595 | 22.3% | 66.8% | ~74.1% (≥72.0%) |
-| application | 33 | 263 | 40.3% | 51.7% | 4,615 | 48.8% | 35.5% | ~50.8% (≥46.4%) |
-| other | 238 | 1,262 | 7.3% | 83.8% | 23,294 | 8.7% | 67.0% | ~65.4% (≥48.5%) |
+| application | 33 | 263 | 40.3% | 52.1% | 4,615 | 48.8% | 35.5% | ~50.8% (≥46.4%) |
+| other | 238 | 1,262 | 7.3% | 88.0% | 23,294 | 8.7% | 73.1% | ~65.4% (≥48.5%) |
 
 | Tier | Services | Resources | ACK | Ours beyond | Attributes | ACK | Ours beyond | Terraform (estimate) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 16 | 241 | 22.8% | 61.0% | 2,301 | 29.2% | 44.6% | ~51.5% (≥43.5%) |
-| 2 | 51 | 375 | 32.0% | 56.8% | 6,210 | 42.0% | 43.5% | ~57.9% (≥54.2%) |
-| 3 | 238 | 1,262 | 7.3% | 83.8% | 23,294 | 8.7% | 67.0% | ~65.4% (≥48.5%) |
+| 2 | 51 | 375 | 32.0% | 57.1% | 6,210 | 42.0% | 43.5% | ~57.9% (≥54.2%) |
+| 3 | 238 | 1,262 | 7.3% | 88.0% | 23,294 | 8.7% | 73.1% | ~65.4% (≥48.5%) |
 
 **The foundation gap report.** [foundation.md](foundation.md) ranks every resource of the platform-foundation and security-adjacent categories as a work queue for the kind agents: ACK coverage, ours, what is missing (whole resources first, then the attributes that matter), whether upstream has it or is building it (ACK controller releases, `generator.yaml` ignore lists, open pull requests and `community` issues, all read-only), how many of the 40 tracked terraform-aws-modules need it, whether moto 5.2.5 implements the API (we can only prove kinds against moto), a size estimate and the proposed kinds. Its numbers are regenerated; its research is `hack/coverage/foundation.yaml`.
 
@@ -126,18 +128,18 @@ Services do not matter equally: `quicksight` alone has more attributes than all 
 
 | Tier | Rule | Official | Ours |
 | --- | --- | ---: | ---: |
-| `exact` | the same path, names compared lower-cased without punctuation, `[]` and `{}` kept (`DBInstanceClass` and `dbInstanceClass`; ACK's `{quantity, items[]}` wrappers count as the list) | 5,185 | 20,711 |
-| `alias` | a path-prefix rename written by hand in `mappings.yaml` (`ingressRules[]` is `SecurityGroupIngress[]`) | 145 | 25 |
+| `exact` | the same path, names compared lower-cased without punctuation, `[]` and `{}` kept (`DBInstanceClass` and `dbInstanceClass`; ACK's `{quantity, items[]}` wrappers count as the list) | 5,185 | 24,088 |
+| `alias` | a path-prefix rename written by hand in `mappings.yaml` (`ingressRules[]` is `SecurityGroupIngress[]`) | 145 | 31 |
 | `tags-map` | CloudFormation's `Tags[].Key` and `Tags[].Value` against ACK's `tags{}` map | 74 | 2 |
 | `free-form` | the CRD takes a free-form value (`x-kubernetes-preserve-unknown-fields`) above the CloudFormation path, so it covers everything under it | 0 | 0 |
-| `structured` | CloudFormation takes a free-form object where the CRD has a map or declared structure under the same name (WAFv2 `Method` and `{}`, DynamoDB `KeySchema`) | 109 | 0 |
+| `structured` | CloudFormation takes a free-form object where the CRD has a map or declared structure under the same name (WAFv2 `Method` and `{}`, DynamoDB `KeySchema`) | 109 | 5 |
 | `primary-name` | ACK's `name` field against the one writable primary-identifier property (`ClusterName`) | 35 | 4 |
 | `name-suffix` | same parent, the last name of one ends with the other (`description` and `GroupDescription`, `policy` and `KeyPolicy`), unique both ways | 52 | 9 |
 | `name-variant` | same path after canonicalizing each name: plurals, `identifier` and `id`, `Ids` and `s`, `enableFoo` and `fooEnabled`, `*Tags`, `tagKey` and `key`; unique both ways | 28 | 2 |
-| `tail-4` | the last four names agree (a wrapper above them was renamed or dropped) and the list depth is the same, unique both ways | 30 | 10 |
-| `tail-3` | the same, last three names | 77 | 62 |
-| `tail-2` | the same, last two names | 192 | 84 |
-| `leaf-name` | the same last name, type class and list depth, unique both ways among what is left | 117 | 62 |
+| `tail-4` | the last four names agree (a wrapper above them was renamed or dropped) and the list depth is the same, unique both ways | 30 | 56 |
+| `tail-3` | the same, last three names | 77 | 67 |
+| `tail-2` | the same, last two names | 192 | 90 |
+| `leaf-name` | the same last name, type class and list depth, unique both ways among what is left | 117 | 63 |
 
 The tiers run in this order in the code: exact and alias, tags-map, free-form, structured, primary-name, name-suffix, name-variant, tail-4, tail-3, tail-2, leaf-name. The first two are by design exact; the rest are heuristics, and `leaf-name` is the loosest.
 
@@ -249,7 +251,7 @@ This repository's own pins (`UPSTREAM.md`) cover only a few of these controllers
 
 ## Known error and caveats
 
-- **Unmapped.** Of the 7,547 spec paths in the 267 official CRDs mapped to a CloudFormation resource, 1,524 matched no CloudFormation property (**unmapped = 1,524**). Some are ACK-only fields (`clientRequestToken`, cross-resource helpers, fields ACK takes from the SDK that CloudFormation lacks); the rest are renames the matcher missed. Ours: 228 of 21,199 spec paths unmapped. Both are listed per resource as `official_unmapped` and `ours_unmapped` in `resources.csv` and per attribute by `-explain`.
+- **Unmapped.** Of the 7,547 spec paths in the 267 official CRDs mapped to a CloudFormation resource, 1,524 matched no CloudFormation property (**unmapped = 1,524**). Some are ACK-only fields (`clientRequestToken`, cross-resource helpers, fields ACK takes from the SDK that CloudFormation lacks); the rest are renames the matcher missed. Ours: 240 of 24,657 spec paths unmapped. Both are listed per resource as `official_unmapped` and `ours_unmapped` in `resources.csv` and per attribute by `-explain`.
 - **Upper bound on the understatement.** Where ACK covers a property under a name the matcher cannot pair, official coverage is under-counted. A resource's misses cannot exceed the smaller of its unmatched CloudFormation attributes and its unmapped spec paths; summed over every official kind that is **499 attributes (0.6% of the denominator, 8.3% of what is counted as official)**. The real figure is far lower, because most unmapped paths have no CloudFormation counterpart: the spot checks below found about 2% of covered attributes missed.
 - **No false credit from the denominator's shape.** An attribute is a leaf, so a resource with a very deep schema weighs more than a flat one. The largest services by attributes are `quicksight` (51,640, 60.2% of the total), `lex` (2,018, 2.4% of the total), `ec2` (1,495, 1.7% of the total), `sagemaker` (1,469, 1.7% of the total), `medialive` (1,115, 1.3% of the total). Percentages by *resource* are in `services.csv` too (`resources_official / resources_total`). A resource with ACK coverage of one field of a hundred still counts as one official resource.
 - **CloudFormation is not the API.** The denominator is CloudFormation's view of each service. Operations CloudFormation does not model (jobs, executions, one-shot actions, data-plane calls) are not in it, and neither is anything an ACK kind covers that CloudFormation lacks; that is why some kinds are outside it (below). A service ACK covers that CloudFormation has no resource for is not penalised, but it is not credited either.
@@ -267,6 +269,50 @@ Kinds with no CloudFormation resource get a row in `resources.csv` with `notes=o
 - **Ours (15):** `autoscaling/TrafficSourceAttachment`, `ec2/DefaultNetworkACL`, `ec2/DefaultRouteTable`, `ec2/DefaultSecurityGroup`, `ec2/DefaultVPC`, `ec2/ResourceTag`, `efs/FileSystemPolicy`, `iam/AccountAlias`, `iam/AccountPasswordPolicy`, `iam/OpenIDConnectProvider`, `iam/SSHPublicKey`, `organizations/DelegatedAdministrator`, `organizations/PolicyAttachment`, `s3/Object`, `s3control/PublicAccessBlock`.
 
 **Services missing from the CloudFormation schemas.** `lambdamicrovms`. The plan was to fall back to the Create* input shapes in botocore or aws-sdk-go-v2's `api-models` for such a service; that fallback is not built, because only 1 service (a few kinds, all brand new) needs it. Its kinds are listed above as outside the denominator rather than being measured against a model, so they are neither credited nor penalised.
+
+## Resources with no kind
+
+Every one of these still counts as uncovered in every total: a reason explains a gap, it never closes one. The reasons are in [`cloudcontrol/excluded.yaml`](../../cloudcontrol/excluded.yaml), and the generator refuses one for a resource that has a kind.
+
+**Cannot be a kind of its own (97):**
+
+- AWS has shut the service down: nothing can be created in it (AWS General Reference, services in full shutdown, read 2026-12-23): `appmesh/GatewayRoute`, `appmesh/Mesh`, `appmesh/Route`, `appmesh/VirtualGateway`, `appmesh/VirtualNode`, `appmesh/VirtualRouter`, `appmesh/VirtualService`, `codestar/GitHubRepository`, `greengrass/ConnectorDefinition`, `greengrass/ConnectorDefinitionVersion`, `greengrass/CoreDefinition`, `greengrass/CoreDefinitionVersion`, `greengrass/DeviceDefinition`, `greengrass/DeviceDefinitionVersion`, `greengrass/FunctionDefinition`, `greengrass/FunctionDefinitionVersion`, `greengrass/Group`, `greengrass/GroupVersion`, `greengrass/LoggerDefinition`, `greengrass/LoggerDefinitionVersion`, `greengrass/ResourceDefinition`, `greengrass/ResourceDefinitionVersion`, `greengrass/SubscriptionDefinition`, `greengrass/SubscriptionDefinitionVersion`, `inspector/AssessmentTarget`, `inspector/AssessmentTemplate`, `inspector/ResourceGroup`, `iotthingsgraph/FlowTemplate`, `kinesisanalytics/Application`, `kinesisanalytics/ApplicationOutput`, `kinesisanalytics/ApplicationReferenceDataSource`, `mediastore/Container`, `qldb/Ledger`, `waf/ByteMatchSet`, `waf/IPSet`, `waf/Rule`, `waf/SizeConstraintSet`, `waf/SqlInjectionMatchSet`, `waf/WebACL`, `waf/XssMatchSet`, `wafregional/ByteMatchSet`, `wafregional/GeoMatchSet`, `wafregional/IPSet`, `wafregional/RateBasedRule`, `wafregional/RegexPatternSet`, `wafregional/Rule`, `wafregional/SizeConstraintSet`, `wafregional/SqlInjectionMatchSet`, `wafregional/WebACL`, `wafregional/WebACLAssociation`, `wafregional/XssMatchSet`.
+- a construct of a CloudFormation template, with no AWS API that creates it on its own: `cloudformation/CustomResource`, `cloudformation/Macro`, `cloudformation/WaitCondition`, `cloudformation/WaitConditionHandle`.
+- a part of Amazon Pinpoint that ended on 2026-10-30 (segments, campaigns and journeys), the channels and templates still work and stay open gaps: `pinpoint/Campaign`, `pinpoint/Segment`.
+- a part of Kinesis Data Analytics for SQL, which AWS has shut down (Managed Service for Apache Flink applications do not have it): `kinesisanalyticsv2/ApplicationOutput`, `kinesisanalyticsv2/ApplicationReferenceDataSource`.
+- a part of SageMaker Edge Manager, which AWS ended on 2024-04-26: its API no longer works: `sagemaker/Device`.
+- an RTMP distribution, which CloudFront ended on 2020-12-31: `cloudfront/StreamingDistribution`.
+- declared through another kind: ACK's Broker has configuration: `amazonmq/ConfigurationAssociation`.
+- declared through another kind: ACK's Bucket has policy: `s3/BucketPolicy`.
+- declared through another kind: ACK's Cluster has capacityProviders and defaultCapacityProviderStrategy: `ecs/ClusterCapacityProviderAssociations`.
+- declared through another kind: ACK's DHCPOptions has vpc: `ec2/VPCDHCPOptionsAssociation`.
+- declared through another kind: ACK's EventBus has policy: `events/EventBusPolicy`.
+- declared through another kind: ACK's Function has functionEventInvokeConfig: `lambda/EventInvokeConfig`.
+- declared through another kind: ACK's Group has inlinePolicies: `iam/GroupPolicy`.
+- declared through another kind: ACK's InternetGateway and our VPNGateway each have vpc: `ec2/VPCGatewayAttachment`.
+- declared through another kind: ACK's NetworkACL has associations: `ec2/SubnetNetworkAclAssociation`.
+- declared through another kind: ACK's NetworkACL has entries: `ec2/NetworkAclEntry`.
+- declared through another kind: ACK's Queue has policy: `sqs/QueueInlinePolicy`, `sqs/QueuePolicy`.
+- declared through another kind: ACK's RecordSet, one for each record: `route53/RecordSetGroup`.
+- declared through another kind: ACK's Role has inlinePolicies: `iam/RolePolicy`.
+- declared through another kind: ACK's Role, User and Group each have inlinePolicies: `iam/Policy`.
+- declared through another kind: ACK's RouteTable has routes: `ec2/Route`.
+- declared through another kind: ACK's Subnet has its CIDR blocks: `ec2/SubnetCidrBlock`.
+- declared through another kind: ACK's Subnet has routeTables: `ec2/SubnetRouteTableAssociation`.
+- declared through another kind: ACK's TableBucket has policy: `s3tables/TableBucketPolicy`.
+- declared through another kind: ACK's Topic has policy: `sns/TopicInlinePolicy`, `sns/TopicPolicy`.
+- declared through another kind: ACK's User has inlinePolicies: `iam/UserPolicy`.
+- declared through another kind: ACK's VPC has cidrBlocks: `ec2/VPCCidrBlock`.
+- declared through another kind: ACK's VPCEndpointServiceConfiguration has allowedPrincipals: `ec2/VPCEndpointServicePermissions`.
+- declared through another kind: our LogGroup has metricFilters: `logs/MetricFilter`.
+- declared through another kind: our Permission is a statement of it: `lambda/ResourcePolicy`.
+- declared through another kind: our UserGroupMembership has a user's groups: `iam/UserToGroupAddition`.
+- declared through another kind: our VPNConnection has staticRoutes: `ec2/VPNConnectionRoute`.
+- declared through another kind: the older form of our PrincipalPermissions, which has every setting of it: `lakeformation/Permissions`.
+- declared through another kind: the older name of ACK's TransitGatewayVPCAttachment: `ec2/TransitGatewayAttachment`.
+- rules for EC2-Classic, which AWS retired on 2022-08-15, in a VPC the EC2 SecurityGroup does this: `elasticache/SecurityGroup`, `elasticache/SecurityGroupIngress`, `rds/DBSecurityGroup`, `rds/DBSecurityGroupIngress`, `redshift/ClusterSecurityGroup`, `redshift/ClusterSecurityGroupIngress`.
+
+**Open (42).** Each could be a kind; `resources.csv` has what it waits on (`not yet:`) where that is known: `amplifyuibuilder/Component`, `appsync/GraphQLSchema`, `autoscaling/LaunchConfiguration`, `cloudformation/Stack`, `cloudwatch/AnomalyDetector`, `directconnect/Connection`, `directconnect/Lag`, `directconnect/PrivateVirtualInterface`, `directconnect/PublicVirtualInterface`, `directconnect/ResiliencyGroup`, `directconnect/TransitVirtualInterface`, `ec2/CapacityReservationFleet`, `ec2/CarrierGateway`, `ec2/EC2Fleet`, `ec2/FpgaImage`, `ec2/Host`, `ec2/IPv4Pool`, `ec2/LocalGatewayRoute`, `ec2/LocalGatewayRouteTable`, `ec2/LocalGatewayRouteTableVirtualInterfaceGroupAssociation`, `ec2/LocalGatewayRouteTableVPCAssociation`, `ec2/LocalGatewayVirtualInterface`, `ec2/LocalGatewayVirtualInterfaceGroup`, `ec2/SpotFleet`, `ec2/SqlHaStandbyDetectedInstance`, `frauddetector/List`, `fsx/DataRepositoryAssociation`, `glue/DevEndpoint`, `iottwinmaker/Entity`, `kinesisanalyticsv2/ApplicationCloudWatchLoggingOption`, `managedblockchain/Member`, `managedblockchain/Node`, `medialive/Channel`, `pinpoint/ApplicationSettings`, `pinpointemail/ConfigurationSet`, `pinpointemail/ConfigurationSetEventDestination`, `pinpointemail/DedicatedIpPool`, `pinpointemail/Identity`, `quicksight/Template`, `route53resolver/OutpostResolver`, `sagemaker/ExperimentTrialComponent`, `sso/Instance`.
 
 ## Spot checks
 
@@ -344,6 +390,6 @@ hack/coverage/run.sh -explain s3/Bucket
 task coverage                      # the first; `task coverage:check` is the second
 ```
 
-The generator is Go (`hack/coverage/`, run from the root module; `go test ./hack/coverage` has its unit tests). Regeneration reads only the committed zip, the committed Terraform estimate (`inputs/terraform/`), `sources.yaml`, `priority.csv`, `hack/coverage/foundation.yaml`, `hack/coverage/module-usage.csv`, `hack/coverage/mappings.yaml` and `config/crds/bases/`, plus the pinned ACK CRDs, which it downloads from `raw.githubusercontent.com` at the pinned commits into the git-ignored `.cache/coverage/`. Outputs carry no timestamps; the only dates are the pins' own. `--update-pins` needs the `gh` CLI (read-only calls) and changes the committed zip; review the diff of `sources.yaml` before committing it.
+The generator is Go (`hack/coverage/`, run from the root module; `go test ./hack/coverage` has its unit tests). Regeneration reads only the committed zip, the committed Terraform estimate (`inputs/terraform/`), `sources.yaml`, `priority.csv`, `hack/coverage/foundation.yaml`, `hack/coverage/module-usage.csv`, `hack/coverage/mappings.yaml`, `cloudcontrol/excluded.yaml` and `config/crds/bases/`, plus the pinned ACK CRDs, which it downloads from `raw.githubusercontent.com` at the pinned commits into the git-ignored `.cache/coverage/`. Outputs carry no timestamps; the only dates are the pins' own. `--update-pins` needs the `gh` CLI (read-only calls) and changes the committed zip; review the diff of `sources.yaml` before committing it.
 
 To teach the matcher a rename, add a line to `attributes:` (an official kind) or `oursAttributes:` in `mappings.yaml`, a CRD path prefix on the left and the CloudFormation path prefix on the right, then regenerate and read `-explain` for that resource.

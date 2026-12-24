@@ -72,6 +72,9 @@ type typeEntry struct {
 	// NeverDelete keeps the resource when its object is deleted
 	// (cloudcontrol/types.yaml).
 	NeverDelete bool `json:"neverDelete"`
+	// EndsItself is for a resource that can end without anyone deleting it
+	// (cloudcontrol/types.yaml).
+	EndsItself bool `json:"endsItself"`
 	// ReplacesACK names the ACK kind (Kind.group) this one takes over
 	// (cloudcontrol/types.yaml); such a kind is installed only on request.
 	ReplacesACK string `json:"replacesACK"`
@@ -294,6 +297,7 @@ type generated struct {
 	Secrets                             []string
 	Unproven                            string
 	NeverDelete                         bool
+	EndsItself                          bool
 	ReplacesACK                         string
 	Live                                bool
 	References                          []cfn.Reference
@@ -390,7 +394,7 @@ func generate(root string, files map[string][]byte, cfg config) error {
 		if err := writeFile(filepath.Join(out, "config/iam", base+".json"), append(pj, '\n')); err != nil {
 			return err
 		}
-		gens = append(gens, generated{TypeName: t.TypeName, Group: group, Kind: kind, Plural: crd.Spec.Names.Plural, File: file, Secrets: t.Secrets, Unproven: t.Unproven, NeverDelete: t.NeverDelete, ReplacesACK: t.ReplacesACK, Live: live[t.TypeName], References: refs, Upjet: ut, Report: rep, IAM: pol})
+		gens = append(gens, generated{TypeName: t.TypeName, Group: group, Kind: kind, Plural: crd.Spec.Names.Plural, File: file, Secrets: t.Secrets, Unproven: t.Unproven, NeverDelete: t.NeverDelete, EndsItself: t.EndsItself, ReplacesACK: t.ReplacesACK, Live: live[t.TypeName], References: refs, Upjet: ut, Report: rep, IAM: pol})
 	}
 	if err := writeRBAC(out, gens); err != nil {
 		return err
@@ -562,6 +566,12 @@ func writeRegistry(out string, cfg config, gens []generated) error {
 		if g.NeverDelete {
 			secrets += ", NeverDelete: true"
 		}
+		if g.EndsItself {
+			secrets += ", EndsItself: true"
+		}
+		if len(g.Report.HiddenFixed) > 0 {
+			secrets += fmt.Sprintf(", HiddenFixed: %#v", g.Report.HiddenFixed)
+		}
 		if g.ReplacesACK != "" {
 			secrets += fmt.Sprintf(", ReplacesACK: %q", g.ReplacesACK)
 		}
@@ -619,6 +629,9 @@ func writeReport(out string, gens []generated) error {
 		fmt.Fprintf(&b, "- Write-only kept as plain fields: %s\n", list(r.PlainWriteOnly))
 		fmt.Fprintf(&b, "- Of those, write-only strings that could be opted in if they are secrets: %s\n", list(r.SecretCandidate))
 		fmt.Fprintf(&b, "- Create-only paths without a CEL rule: %s\n", list(r.CELSkipped))
+		if len(r.UnreadTransforms) > 0 {
+			fmt.Fprintf(&b, "- Values AWS rewrites in a way the comparison does not know (`propertyTransform`), so a rewritten one is drift: %s\n", list(r.UnreadTransforms))
+		}
 		fmt.Fprintf(&b, "- Nodes made `x-kubernetes-preserve-unknown-fields`: %s\n", list(r.Lossy))
 		fmt.Fprintf(&b, "- Read-only properties nested in writable objects (dropped): %s\n", list(r.NestedReadOnly))
 		fmt.Fprintf(&b, "- IAM actions (%d): %s\n", len(g.IAM.Actions), list(g.IAM.Actions))

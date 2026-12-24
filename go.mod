@@ -28,15 +28,18 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/ecs v1.78.0
 	github.com/aws/aws-sdk-go-v2/service/efs v1.36.0
 	github.com/aws/aws-sdk-go-v2/service/elasticache v1.52.0
+	github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2 v1.43.8
 	github.com/aws/aws-sdk-go-v2/service/eventbridge v1.36.7
 	github.com/aws/aws-sdk-go-v2/service/guardduty v1.52.6
 	github.com/aws/aws-sdk-go-v2/service/iam v1.38.8
 	github.com/aws/aws-sdk-go-v2/service/identitystore v1.36.5
 	github.com/aws/aws-sdk-go-v2/service/inspector2 v1.62.5
 	github.com/aws/aws-sdk-go-v2/service/kms v1.37.14
+	github.com/aws/aws-sdk-go-v2/service/lakeformation v1.58.0
 	github.com/aws/aws-sdk-go-v2/service/lambda v1.88.5
 	github.com/aws/aws-sdk-go-v2/service/macie2 v1.60.5
 	github.com/aws/aws-sdk-go-v2/service/organizations v1.37.4
+	github.com/aws/aws-sdk-go-v2/service/pinpoint v1.48.12
 	github.com/aws/aws-sdk-go-v2/service/rds v1.93.8
 	github.com/aws/aws-sdk-go-v2/service/redshift v1.71.6
 	github.com/aws/aws-sdk-go-v2/service/route53 v1.48.3

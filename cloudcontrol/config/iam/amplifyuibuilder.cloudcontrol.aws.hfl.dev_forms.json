@@ -1,0 +1,59 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudControlAmplifyUIBuilderForm",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateResource",
+        "cloudformation:DeleteResource",
+        "cloudformation:GetResource",
+        "cloudformation:GetResourceRequestStatus",
+        "cloudformation:UpdateResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AmplifyUIBuilderFormCreate",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:GetApp",
+        "amplifyuibuilder:CreateForm",
+        "amplifyuibuilder:GetForm",
+        "amplifyuibuilder:TagResource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AmplifyUIBuilderFormRead",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:GetApp",
+        "amplifyuibuilder:GetForm"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AmplifyUIBuilderFormUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:GetApp",
+        "amplifyuibuilder:GetForm",
+        "amplifyuibuilder:TagResource",
+        "amplifyuibuilder:UntagResource",
+        "amplifyuibuilder:UpdateForm"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AmplifyUIBuilderFormDelete",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:GetApp",
+        "amplifyuibuilder:DeleteForm",
+        "amplifyuibuilder:UntagResource"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
