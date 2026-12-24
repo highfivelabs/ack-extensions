@@ -354,9 +354,14 @@ func (g *guard) ensureLabel(ctx context.Context, declared acktypes.AWSResource) 
 // except for an object being deleted, which is read again as if it were
 // not. A manager may leave AWS's values out of the read of an object
 // being deleted (Cloud Control's keeps the declared spec), and the
-// declared tags are not the lease.
+// declared tags are not the lease. A kind the guard has no tags for is not
+// read again: there is nothing to check, and a kind may answer an object
+// that is not being deleted with an error of its own.
 func (m *manager) fresh(ctx context.Context, observed acktypes.AWSResource) (acktypes.AWSResource, error) {
 	if observed.MetaObject().GetDeletionTimestamp() == nil {
+		return observed, nil
+	}
+	if _, guarded := m.g.tags(m.g.gk, observed); !guarded {
 		return observed, nil
 	}
 	probe := observed.DeepCopy()
