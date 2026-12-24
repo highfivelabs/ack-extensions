@@ -18,8 +18,10 @@ import (
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
+	ackrt "github.com/aws-controllers-k8s/runtime/pkg/runtime"
 	ackrtlog "github.com/aws-controllers-k8s/runtime/pkg/runtime/log"
 	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/aws-sdk-go-v2/aws/arn"
 	svcsdk "github.com/aws/aws-sdk-go-v2/service/s3"
 	svcsdktypes "github.com/aws/aws-sdk-go-v2/service/s3/types"
 	smithy "github.com/aws/smithy-go"
@@ -117,7 +119,14 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
 	if rm.requiredFieldsMissingFromReadOneInput(r) {
+		if recorded := recordedARN(r.ko); recorded != "" {
+			// NotFound would end a delete with the object still in S3.
+			return nil, fmt.Errorf("the bucket of %s is not known", recorded)
+		}
 		return nil, ackerr.NotFound
+	}
+	if err := sameBucket(r.ko); err != nil {
+		return nil, err
 	}
 	bucket, key := r.ko.Spec.BucketName, r.ko.Spec.Key
 	head, err := rm.sdkapi.HeadObject(ctx, &svcsdk.HeadObjectInput{Bucket: bucket, Key: key})
@@ -130,7 +139,13 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 	}
 	ko := r.ko.DeepCopy()
 	rm.setStatusDefaults(ko)
-	rm.setARN(ko)
+	if containsFinalizer(ko, FinalizerString) || ackrt.NeedAdoption(r) {
+		rm.setARN(ko)
+	} else {
+		// Another's object, only read or refused by the runtime: a
+		// delete acts on the recorded ARN, so it must not name this one.
+		ko.Status.ACKResourceMetadata.ARN = nil
+	}
 	if r.IsBeingDeleted() {
 		// DeleteObject needs the bucket and key. The HEAD confirmed they
 		// exist, even if this role cannot download the body's bytes.
@@ -207,6 +222,47 @@ func (rm *resourceManager) setARN(ko *svcapitypes.Object) {
 	ko.Status.ACKResourceMetadata.ARN = &arn
 }
 
+func recordedARN(ko *svcapitypes.Object) string {
+	if ko.Status.ACKResourceMetadata == nil || ko.Status.ACKResourceMetadata.ARN == nil {
+		return ""
+	}
+	return string(*ko.Status.ACKResourceMetadata.ARN)
+}
+
+// recordedBucket is the bucket in the ARN setARN recorded. The key, which
+// cannot change, says where the bucket ends: a bucket given as an access
+// point's ARN has slashes of its own.
+func recordedBucket(ko *svcapitypes.Object) (*string, error) {
+	recorded := recordedARN(ko)
+	a, err := arn.Parse(recorded)
+	if err != nil {
+		return nil, fmt.Errorf("status.ackResourceMetadata.arn %q: %w", recorded, err)
+	}
+	bucket, ok := strings.CutSuffix(a.Resource, "/"+aws.ToString(ko.Spec.Key))
+	if a.Service != "s3" || !ok || bucket == "" {
+		return nil, fmt.Errorf("status.ackResourceMetadata.arn %q is not the ARN of an S3 object with the key %q", recorded, aws.ToString(ko.Spec.Key))
+	}
+	return &bucket, nil
+}
+
+// sameBucket refuses a managed Object whose bucket is no longer the one
+// recorded, since bucketRef can come to name another. Going on would take
+// over an object this one never put, delete it later, and leave its own.
+func sameBucket(ko *svcapitypes.Object) error {
+	if recordedARN(ko) == "" || !containsFinalizer(ko, FinalizerString) {
+		return nil
+	}
+	bucket, err := recordedBucket(ko)
+	if err != nil {
+		return err
+	}
+	if *bucket != aws.ToString(ko.Spec.BucketName) {
+		return ackerr.NewTerminalError(fmt.Errorf("the object is in bucket %s, not %s: an Object's bucket cannot change; delete it and create another",
+			*bucket, aws.ToString(ko.Spec.BucketName)))
+	}
+	return nil
+}
+
 // tagging is the tags as PutObject's Tagging header takes them.
 func tagging(tags []*svcapitypes.Tag) *string {
 	if len(tags) == 0 {
@@ -279,7 +335,15 @@ func (rm *resourceManager) sdkCreate(ctx context.Context, desired *resource) (cr
 	if rm.requiredFieldsMissingFromReadOneInput(desired) {
 		return nil, ackerr.NewTerminalError(fmt.Errorf("spec.bucketName (or bucketRef) and spec.key are required"))
 	}
-	return rm.put(ctx, desired, "CREATE")
+	if created, err = rm.put(ctx, desired, "CREATE"); err != nil {
+		// Nothing is known to have been put, so an ARN from an earlier
+		// read is not this object's to delete.
+		ko := desired.ko.DeepCopy()
+		rm.setStatusDefaults(ko)
+		ko.Status.ACKResourceMetadata.ARN = nil
+		return &resource{ko}, err
+	}
+	return created, nil
 }
 
 // sdkUpdate puts the object again for any change but its tags, which

@@ -51,7 +51,9 @@ func (rm *resourceManager) ClearResolvedReferences(res acktypes.AWSResource) ack
 }
 
 // ResolveReferences fills spec.bucketName from bucketRef and
-// spec.contentBase64 from contentFrom.
+// spec.contentBase64 from contentFrom. For an Object being deleted, the
+// bucket is the one its last put or read recorded, and the content is not
+// needed.
 func (rm *resourceManager) ResolveReferences(
 	ctx context.Context,
 	apiReader client.Reader,
@@ -59,6 +61,14 @@ func (rm *resourceManager) ResolveReferences(
 ) (acktypes.AWSResource, bool, error) {
 	ko := rm.concreteResource(res).ko.DeepCopy()
 	has := ko.Spec.BucketRef != nil || ko.Spec.ContentFrom != nil
+	if ko.GetDeletionTimestamp() != nil && recordedARN(ko) != "" {
+		// Delete what was put, wherever bucketRef leads by now: its Bucket
+		// may be gone, not synced or another one. The runtime ignores this
+		// error, and sdkFind then refuses to read without a bucket.
+		bucket, err := recordedBucket(ko)
+		ko.Spec.BucketName = bucket
+		return &resource{ko}, has, err
+	}
 	if ko.Spec.BucketRef != nil && ko.Spec.BucketRef.From != nil {
 		name, err := resolveBucket(ctx, apiReader, ko.Namespace, ko.Spec.BucketRef.From)
 		if err != nil {
