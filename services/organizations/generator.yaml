@@ -163,7 +163,23 @@ resources:
         references:
           resource: OrganizationalUnit
           path: Status.ID
+      # What this object attached, so that a delete detaches exactly that
+      # when a reference no longer resolves or means another (hooks.go).
+      AttachedPolicyID:
+        type: string
+        is_read_only: true
+      AttachedTargetID:
+        type: string
+        is_read_only: true
     hooks:
+      sdk_read_many_pre_build_request:
+        template_path: hooks/policy_attachment/sdk_read_many_pre_build_request.go.tpl
+      sdk_read_many_post_set_output:
+        code: recordOwn(ko)
+      sdk_create_pre_build_request:
+        code: forgetAttached(desired.ko)
+      sdk_create_post_set_output:
+        code: setAttached(ko)
       sdk_read_many_post_request:
         template_path: hooks/policy_attachment/sdk_read_many_post_request.go.tpl
       sdk_delete_post_request:
@@ -193,7 +209,21 @@ resources:
           path: Status.AccountID
       ServicePrincipal:
         is_immutable: true
+      # The account this object registered, so that a delete deregisters
+      # exactly that when accountRef no longer resolves or means another
+      # (hooks.go).
+      RegisteredAccountID:
+        type: string
+        is_read_only: true
     hooks:
+      sdk_read_many_pre_build_request:
+        template_path: hooks/delegated_administrator/sdk_read_many_pre_build_request.go.tpl
+      sdk_read_many_post_set_output:
+        code: recordOwn(ko)
+      sdk_create_pre_build_request:
+        code: desired.ko.Status.RegisteredAccountID = nil
+      sdk_create_post_set_output:
+        code: ko.Status.RegisteredAccountID = ko.Spec.AccountID
       sdk_read_many_post_request:
         template_path: hooks/delegated_administrator/sdk_read_many_post_request.go.tpl
       sdk_delete_post_request:

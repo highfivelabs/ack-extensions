@@ -42,6 +42,29 @@ design and the reasons are in `docs/plan.md`.
 
 ### Fixed
 
+- **Deleting an Organizations `PolicyAttachment` or `DelegatedAdministrator`,
+  or a `Schedule`, never removes someone else's.** With its reference
+  (`targetRef`, `accountRef`, `groupRef`) not resolved at that moment, because
+  the object it names was gone or not synced, the delete detached the first
+  target AWS listed for the policy, deregistered the first administrator
+  listed for the service, or deleted the schedule of the same name in the
+  `default` group. It left its own behind and reported nothing. Deleting a
+  namespace was enough to cause it. A reference that had come to name another
+  object moved the delete there too. A delete now removes what the object
+  itself made, from its status, or nothing.
+  - `PolicyAttachment` has two new status fields, `attachedPolicyID` and
+    `attachedTargetID`, and `DelegatedAdministrator` has
+    `registeredAccountID`. Update the CRDs with the managers. The first sync
+    after that fills them in.
+  - An object already being deleted before that first sync, or whose reference
+    does not resolve by then, keeps its finalizer and removes nothing. Put the
+    ID in the spec in place of the reference to finish the delete.
+  - An object whose reference comes to name another policy, target, account or
+    group is refused with `ACK.Terminal` while what it made is still there, or
+    when the new one exists already. If neither exists, it is made anew, as
+    before.
+  - `adopt` of a `PolicyAttachment` needs `spec.targetID`. It took the
+    policy's first target.
 - **An ElastiCache `ReplicationGroup` can be deleted when its auth token's
   Secret is gone**, with a version slot or without. It kept its finalizer,
   and the replication group kept running. Deleting a namespace, which

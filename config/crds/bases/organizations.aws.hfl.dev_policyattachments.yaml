@@ -118,6 +118,10 @@ spec:
                 - ownerAccountID
                 - region
                 type: object
+              attachedPolicyID:
+                type: string
+              attachedTargetID:
+                type: string
               conditions:
                 items:
                   description: |-

@@ -558,12 +558,24 @@ func TestOrganizationsPolicyAttachment(t *testing.T) {
 		}
 	})
 
-	t.Run("delete detaches the policy", func(t *testing.T) {
+	t.Run("with ACK's OU gone, delete detaches the policy from it and from nothing else", func(t *testing.T) {
+		// The root, attached by someone else, comes first in the policy's
+		// targets: the controller attaches the OU again after it.
+		if _, err := cloud.AttachPolicy(ctx, &organizations.AttachPolicyInput{PolicyId: aws.String(policyID), TargetId: aws.String(root)}); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := cloud.DetachPolicy(ctx, &organizations.DetachPolicyInput{PolicyId: aws.String(policyID), TargetId: aws.String(ouID)}); err != nil {
+			t.Fatal(err)
+		}
+		targetsAre(t, policyID, strings.Join(sortedIDs(ouID, root), ","))
+		if err := env.Client.Delete(ctx, ackOU); err != nil {
+			t.Fatal(err)
+		}
 		if err := env.Client.Delete(ctx, toOU); err != nil {
 			t.Fatal(err)
 		}
 		gone(t, toOU)
-		targetsAre(t, policyID, "")
+		targetsAre(t, policyID, root)
 	})
 }
 
@@ -793,12 +805,24 @@ func TestOrganizationsDelegatedAdministrator(t *testing.T) {
 		}
 	})
 
-	t.Run("delete deregisters the account", func(t *testing.T) {
+	t.Run("with ACK's Account gone, delete deregisters it and no other", func(t *testing.T) {
+		// The other account, registered by someone else, comes first in the
+		// list: the controller registers its own again after it.
+		if _, err := cloud.RegisterDelegatedAdministrator(ctx, &organizations.RegisterDelegatedAdministratorInput{AccountId: aws.String(audit), ServicePrincipal: aws.String(guardduty)}); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := cloud.DeregisterDelegatedAdministrator(ctx, &organizations.DeregisterDelegatedAdministratorInput{AccountId: aws.String(security), ServicePrincipal: aws.String(guardduty)}); err != nil {
+			t.Fatal(err)
+		}
+		delegatedAre(t, strings.Join(sortedIDs(security, audit), ","))
+		if err := env.Client.Delete(ctx, ackAccount); err != nil {
+			t.Fatal(err)
+		}
 		if err := env.Client.Delete(ctx, byRef); err != nil {
 			t.Fatal(err)
 		}
 		gone(t, byRef)
-		delegatedAre(t, "")
+		delegatedAre(t, audit)
 	})
 }
 
