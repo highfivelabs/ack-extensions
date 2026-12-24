@@ -195,14 +195,8 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 		}
 	}
 
-	tags, err := rm.sdkapi.GetObjectTagging(ctx, &svcsdk.GetObjectTaggingInput{Bucket: bucket, Key: key})
-	rm.metrics.RecordAPICall("READ_ONE", "GetObjectTagging", err)
-	if err != nil {
+	if ko.Spec.Tags, err = rm.readTags(ctx, r.ko); err != nil {
 		return nil, err
-	}
-	ko.Spec.Tags = nil
-	for _, t := range tags.TagSet {
-		ko.Spec.Tags = append(ko.Spec.Tags, &svcapitypes.Tag{Key: t.Key, Value: t.Value})
 	}
 	return &resource{ko}, nil
 }
