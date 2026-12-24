@@ -348,19 +348,34 @@ func (g *guard) ensureLabel(ctx context.Context, declared acktypes.AWSResource) 
 	}
 }
 
+// TagReader is a manager that can read a resource's tags from AWS without
+// the checks its ReadOne makes of an object that is not being deleted.
+// Those (an edit refused, a Secret that is gone) would keep an object that
+// is being deleted from ever going.
+type TagReader interface {
+	// ReadTags returns res with AWS's tags in it, or ackerr.NotFound. Any
+	// other error leaves the resource as it is: nothing is deleted while
+	// the slot holding it is not known.
+	ReadTags(ctx context.Context, res acktypes.AWSResource) (acktypes.AWSResource, error)
+}
+
 // fresh is the resource as AWS has it, for the check: observed itself,
 // except for an object being deleted, which is read again as if it were
 // not. A manager may leave AWS's values out of the read of an object
 // being deleted (Cloud Control's keeps the declared spec), and the
 // declared tags are not the lease. A kind the guard has no tags for is not
 // read again: there is nothing to check, and a kind may answer an object
-// that is not being deleted with an error of its own.
+// that is not being deleted with an error of its own. A TagReader reads
+// the tags alone, for the same reason.
 func (m *manager) fresh(ctx context.Context, observed acktypes.AWSResource) (acktypes.AWSResource, error) {
 	if observed.MetaObject().GetDeletionTimestamp() == nil {
 		return observed, nil
 	}
 	if _, guarded := m.g.tags(m.g.gk, observed); !guarded {
 		return observed, nil
+	}
+	if t, ok := m.AWSResourceManager.(TagReader); ok {
+		return t.ReadTags(ctx, observed)
 	}
 	probe := observed.DeepCopy()
 	probe.MetaObject().SetDeletionTimestamp(nil)
