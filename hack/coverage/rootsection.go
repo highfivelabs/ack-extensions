@@ -26,6 +26,7 @@ func rootSection(r *results) string {
 	fmt.Fprintf(&b, "![Total coverage. Attributes: official %s%%, ours beyond official %s%%, uncovered %s%%. Resources: official %s%%, ours beyond official %s%%, uncovered %s%%.](docs/coverage/bars/_total.svg)\n\n",
 		pct1(t.attrOfficial, t.attrTotal), pct1(t.attrOursBeyond, t.attrTotal), pct1(t.attrUncov, t.attrTotal),
 		pct1(t.resOfficial, t.resTotal), pct1(t.resOursBeyond, t.resTotal), pct1(t.resTotal-t.resOfficial-t.resOursBeyond, t.resTotal))
+	b.WriteString("[Coverage over time and pull request deltas](docs/coverage/reporting.md).\n\n")
 	big := svcs[0]
 	for _, s := range svcs {
 		if s.attrTotal > big.attrTotal {
