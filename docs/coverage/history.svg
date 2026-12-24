@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 344" role="img" aria-labelledby="title desc">
+<title id="title">ACK coverage over time</title>
+<desc id="desc">Coverage as a percentage of the API at each main revision, for resources and distinct writable attributes.</desc>
+<rect width="760" height="344" rx="8" fill="#fff"/>
+<g font-family="system-ui, sans-serif" font-size="13" fill="#182230">
+<text x="24" y="27" font-size="17" font-weight="bold">Coverage over time</text>
+<text x="24" y="51" fill="#254fb0">Official ACK</text>
+<text x="132" y="51" fill="#087763">Official plus extensions</text>
+<text x="66" y="71" font-weight="bold">Resources</text>
+<text x="736" y="71" text-anchor="end">1,739 covered (+82 since first revision)</text>
+<text x="56" y="164" text-anchor="end">0%</text>
+<path d="M66 160H736" stroke="#d7dce3"/>
+<text x="56" y="144" text-anchor="end">25%</text>
+<path d="M66 140H736" stroke="#d7dce3"/>
+<text x="56" y="124" text-anchor="end">50%</text>
+<path d="M66 120H736" stroke="#d7dce3"/>
+<text x="56" y="104" text-anchor="end">75%</text>
+<path d="M66 100H736" stroke="#d7dce3"/>
+<text x="56" y="84" text-anchor="end">100%</text>
+<path d="M66 80H736" stroke="#d7dce3"/>
+<polyline points="66.00,148.63 99.50,148.63 133.00,148.63 166.50,148.63 200.00,148.63 233.50,148.63 267.00,148.63 300.50,148.63 334.00,148.63 367.50,148.63 401.00,148.63 434.50,148.63 468.00,148.63 501.50,148.63 535.00,148.63 568.50,148.63 602.00,148.63 635.50,148.63 669.00,148.63 702.50,148.63 736.00,148.63" fill="none" stroke="#254fb0" stroke-width="2"/>
+<circle cx="736.00" cy="148.63" r="3" fill="#254fb0"/>
+<polyline points="66.00,89.41 99.50,89.41 133.00,89.37 166.50,89.37 200.00,89.37 233.50,89.37 267.00,89.33 300.50,89.33 334.00,89.33 367.50,89.33 401.00,89.12 434.50,88.86 468.00,88.86 501.50,88.26 535.00,88.26 568.50,88.26 602.00,88.26 635.50,88.26 669.00,88.26 702.50,85.92 736.00,85.92" fill="none" stroke="#087763" stroke-width="2"/>
+<circle cx="736.00" cy="85.92" r="3" fill="#087763"/>
+<text x="66" y="193" font-weight="bold">Distinct writable attributes</text>
+<text x="736" y="193" text-anchor="end">26,083 covered (+1,858 since first revision)</text>
+<text x="56" y="286" text-anchor="end">0%</text>
+<path d="M66 282H736" stroke="#d7dce3"/>
+<text x="56" y="266" text-anchor="end">25%</text>
+<path d="M66 262H736" stroke="#d7dce3"/>
+<text x="56" y="246" text-anchor="end">50%</text>
+<path d="M66 242H736" stroke="#d7dce3"/>
+<text x="56" y="226" text-anchor="end">75%</text>
+<path d="M66 222H736" stroke="#d7dce3"/>
+<text x="56" y="206" text-anchor="end">100%</text>
+<path d="M66 202H736" stroke="#d7dce3"/>
+<polyline points="66.00,268.63 99.50,268.63 133.00,268.63 166.50,268.63 200.00,268.63 233.50,268.63 267.00,268.63 300.50,268.63 334.00,268.63 367.50,268.63 401.00,268.63 434.50,268.63 468.00,268.63 501.50,268.63 535.00,268.63 568.50,268.63 602.00,268.63 635.50,268.63 669.00,268.63 702.50,268.63 736.00,268.63" fill="none" stroke="#254fb0" stroke-width="2"/>
+<circle cx="736.00" cy="268.63" r="3" fill="#254fb0"/>
+<polyline points="66.00,221.07 99.50,221.07 133.00,220.96 166.50,220.96 200.00,220.96 233.50,220.96 267.00,220.91 300.50,220.91 334.00,220.91 367.50,220.91 401.00,220.70 434.50,220.31 468.00,220.31 501.50,220.01 535.00,220.01 568.50,220.01 602.00,220.01 635.50,220.01 669.00,220.01 702.50,216.39 736.00,216.39" fill="none" stroke="#087763" stroke-width="2"/>
+<circle cx="736.00" cy="216.39" r="3" fill="#087763"/>
+<text x="66" y="308">2026-12-22</text>
+<text x="736" y="308" text-anchor="end">2026-12-24</text>
+<text x="400" y="329" text-anchor="middle">Main revisions in merge order</text>
+</g></svg>
