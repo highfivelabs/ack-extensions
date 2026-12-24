@@ -61,11 +61,11 @@ func (m *manager) ReadTags(ctx context.Context, res acktypes.AWSResource) (ackty
 		return m.onError(latest, err)
 	}
 	if out.ResourceDescription == nil || out.ResourceDescription.Properties == nil {
-		return m.onError(latest, errors.New("Cloud Control returned no properties, so the slot holding the resource is not known"))
+		return m.onError(latest, errors.New("no properties in Cloud Control's answer, so the slot holding the resource is not known"))
 	}
 	var props map[string]any
 	if err := json.Unmarshal([]byte(*out.ResourceDescription.Properties), &props); err != nil {
-		return m.onError(latest, fmt.Errorf("Cloud Control returned properties that are not JSON: %w", err))
+		return m.onError(latest, fmt.Errorf("properties in Cloud Control's answer are not JSON: %w", err))
 	}
 	m.observe(latest, r, id, props)
 	return latest, nil

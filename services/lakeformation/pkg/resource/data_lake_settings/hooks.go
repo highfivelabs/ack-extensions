@@ -54,7 +54,7 @@ func (rm *resourceManager) notMade(r *resource) bool {
 // remove another's entry once it does manage.
 func (rm *resourceManager) takesOn(r *resource) bool {
 	return (&resourceDescriptor{}).IsManaged(r) && reconcilepolicy.Policy(r) == reconcilepolicy.Manage &&
-		!(rm.cfg.FeatureGates.IsEnabled(ackfeaturegate.ReadOnlyResources) && ackrt.IsReadOnly(r))
+		(!rm.cfg.FeatureGates.IsEnabled(ackfeaturegate.ReadOnlyResources) || !ackrt.IsReadOnly(r))
 }
 
 // setARN names the settings. Lake Formation has no ARN for them, so this is
@@ -128,7 +128,7 @@ func (rm *resourceManager) put(ctx context.Context, ko *svcapitypes.DataLakeSett
 	}
 	if resp.DataLakeSettings == nil {
 		// Writing without them would empty what the object does not set.
-		return errors.New("Lake Formation returned no settings to change")
+		return errors.New("no settings to change in Lake Formation's answer")
 	}
 	settings, changes := apply(ko, *resp.DataLakeSettings)
 	if len(changes) == 0 {

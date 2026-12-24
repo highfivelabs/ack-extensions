@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -23,7 +24,6 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/pinpoint"
 	corev1 "k8s.io/api/core/v1"
-	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -220,10 +220,11 @@ func TestPinpoint(t *testing.T) {
 			t.Fatal(err)
 		}
 		harness.Eventually(t, 60*time.Second, o.GetName()+" gone", func() error {
-			if err := env.Client.Get(ctx, client.ObjectKeyFromObject(o), o); !apierrors.IsNotFound(err) {
-				return fmt.Errorf("still there: %v", err)
+			err := env.Client.Get(ctx, client.ObjectKeyFromObject(o), o)
+			if err == nil {
+				return errors.New("still there")
 			}
-			return nil
+			return client.IgnoreNotFound(err)
 		})
 	}
 

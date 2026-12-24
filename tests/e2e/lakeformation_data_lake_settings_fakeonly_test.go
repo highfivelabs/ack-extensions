@@ -5,6 +5,7 @@ package e2e
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"reflect"
 	"sort"
@@ -165,8 +166,11 @@ func TestDataLakeSettings(t *testing.T) {
 	t.Run("an object that does not say it is retained is refused", func(t *testing.T) {
 		harness.Eventually(t, 60*time.Second, "the retain-only policy's refusal", func() error {
 			err := env.Client.Create(ctx, object("bare", nil, "platform"), client.DryRunAll)
-			if err == nil || !strings.Contains(err.Error(), "deletion-policy: retain") {
-				return fmt.Errorf("got %v", err)
+			if err == nil {
+				return errors.New("it was accepted")
+			}
+			if !strings.Contains(err.Error(), "deletion-policy: retain") {
+				return fmt.Errorf("refused for another reason: %w", err)
 			}
 			return nil
 		})

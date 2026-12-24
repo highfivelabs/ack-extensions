@@ -156,7 +156,7 @@ func TestFindNotFound(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			rm := standInManager(t, s)
-			if _, err := rm.sdkFind(context.Background(), object(alsoExtraARN)); err != ackerr.NotFound {
+			if _, err := rm.sdkFind(context.Background(), object(alsoExtraARN)); !errors.Is(err, ackerr.NotFound) {
 				t.Fatalf("got %v, want NotFound", err)
 			}
 		})
@@ -177,7 +177,7 @@ func TestTheDefaultCertificateIsNeverOurs(t *testing.T) {
 			s := &standIn{pages: pages}
 			rm := standInManager(t, s)
 			got, err := rm.ReadOne(context.Background(), object(defaultARN))
-			if err != ackerr.Terminal {
+			if !errors.Is(err, ackerr.Terminal) {
 				t.Fatalf("got %v, want a terminal error", err)
 			}
 			var message string
@@ -192,7 +192,7 @@ func TestTheDefaultCertificateIsNeverOurs(t *testing.T) {
 			deleted := object(defaultARN)
 			now := metav1.Now()
 			deleted.ko.DeletionTimestamp = &now
-			if _, err := rm.sdkFind(context.Background(), deleted); err != ackerr.NotFound {
+			if _, err := rm.sdkFind(context.Background(), deleted); !errors.Is(err, ackerr.NotFound) {
 				t.Fatalf("being deleted: got %v, want NotFound", err)
 			}
 			for _, c := range s.calls {
@@ -321,7 +321,7 @@ func TestDeleteOfWhatWasNeverAttached(t *testing.T) {
 	r := unresolved()
 	r.ko.Status.AttachedListenerARN, r.ko.Status.AttachedCertificateARN = nil, nil
 	s := &standIn{pages: twoPages()}
-	if _, err := standInManager(t, s).sdkFind(context.Background(), r); err != ackerr.NotFound || len(s.calls) != 0 {
+	if _, err := standInManager(t, s).sdkFind(context.Background(), r); !errors.Is(err, ackerr.NotFound) || len(s.calls) != 0 {
 		t.Fatalf("got %v after calls %+v, want NotFound and no call", err, s.calls)
 	}
 }
@@ -336,7 +336,7 @@ func TestAReplacedReference(t *testing.T) {
 	if !errors.As(err, &terminal) || !strings.Contains(err.Error(), "delete this object") {
 		t.Fatalf("still attached: %v, want a terminal error", err)
 	}
-	if _, err := standInManager(t, &standIn{pages: [][]listed{{{defaultARN, true}}}}).sdkFind(context.Background(), r); err != ackerr.NotFound {
+	if _, err := standInManager(t, &standIn{pages: [][]listed{{{defaultARN, true}}}}).sdkFind(context.Background(), r); !errors.Is(err, ackerr.NotFound) {
 		t.Fatalf("no longer attached: %v, want NotFound, so that it is made", err)
 	}
 }

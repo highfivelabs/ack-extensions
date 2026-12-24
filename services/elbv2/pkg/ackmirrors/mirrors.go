@@ -31,7 +31,7 @@ type CertificateStatus struct {
 // DeepCopyObject implements runtime.Object.
 func (in *Certificate) DeepCopyObject() runtime.Object {
 	out := *in
-	out.ObjectMeta = *in.ObjectMeta.DeepCopy()
+	in.DeepCopyInto(&out.ObjectMeta)
 	return &out
 }
 

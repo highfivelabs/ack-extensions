@@ -11,6 +11,7 @@ import (
 	"crypto/x509"
 	"crypto/x509/pkix"
 	"encoding/pem"
+	"errors"
 	"fmt"
 	"math/big"
 	"strings"
@@ -25,7 +26,6 @@ import (
 	elbv2types "github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2/types"
 	"github.com/aws/aws-sdk-go-v2/service/iam"
 	corev1 "k8s.io/api/core/v1"
-	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -179,10 +179,10 @@ func TestListenerCertificate(t *testing.T) {
 		}
 		harness.Eventually(t, 60*time.Second, o.GetName()+" gone", func() error {
 			err := env.Client.Get(ctx, client.ObjectKeyFromObject(o), &elbv2v1.ListenerCertificate{})
-			if !apierrors.IsNotFound(err) {
-				return fmt.Errorf("still there: %v", err)
+			if err == nil {
+				return errors.New("still there")
 			}
-			return nil
+			return client.IgnoreNotFound(err)
 		})
 	}
 	// touch makes the controller reconcile o now.
