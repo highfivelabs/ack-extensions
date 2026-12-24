@@ -135,8 +135,7 @@ func TestDeleteInASlot(t *testing.T) {
 		t.Run("reading the tags answers "+c.code, func(t *testing.T) {
 			api := &heldObject{holder: "blue", tagError: c.code, tagStatus: c.status}
 			_, err := deleteInBlue(t, api, svcapitypes.ObjectSpec{Content: aws.String("hello")})
-			// The runtime compares with ==.
-			if err == nil || (err == ackerr.NotFound) != c.gone || api.deletes != 0 {
+			if err == nil || errors.Is(err, ackerr.NotFound) != c.gone || api.deletes != 0 {
 				t.Errorf("error %v, %d deletes; want nothing deleted, and NotFound: %v", err, api.deletes, c.gone)
 			}
 		})
@@ -145,7 +144,7 @@ func TestDeleteInASlot(t *testing.T) {
 
 // An object that names no bucket or key is not in S3.
 func TestReadTagsNeedsABucketAndKey(t *testing.T) {
-	if _, err := (&resourceManager{}).ReadTags(context.Background(), &resource{&svcapitypes.Object{}}); err != ackerr.NotFound {
+	if _, err := (&resourceManager{}).ReadTags(context.Background(), &resource{&svcapitypes.Object{}}); !errors.Is(err, ackerr.NotFound) {
 		t.Fatalf("error %v, want NotFound", err)
 	}
 }
