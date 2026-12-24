@@ -78,6 +78,8 @@ func (rm *resourceManager) own(ctx context.Context, r *resource) (*resource, err
 		return &resource{ko}, nil
 	case group == "":
 		return nil, errors.New("the group of this schedule is not known, so nothing is read or deleted: give spec.groupName in place of groupRef")
+	case !recorded && r.IsBeingDeleted() && ko.Spec.GroupRef != nil:
+		return nil, fmt.Errorf("groupRef means %s, and the status does not say that this object made a schedule there, so nothing is deleted: give spec.groupName in place of groupRef", group)
 	case !recorded:
 		return r, nil
 	}
@@ -91,7 +93,7 @@ func (rm *resourceManager) own(ctx context.Context, r *resource) (*resource, err
 	if is, err := rm.exists(ctx, group, ko.Spec.Name); err != nil {
 		return nil, err
 	} else if is {
-		return nil, ackerr.NewTerminalError(fmt.Errorf("the group is now %s, which has a schedule %s already, and not this object's: delete this object and make another", group, aws.ToString(ko.Spec.Name)))
+		return nil, ackerr.NewTerminalError(fmt.Errorf("the group is now %s, which has a schedule %s already, and nothing records that this object made it: delete this object, which leaves that schedule, and make another", group, aws.ToString(ko.Spec.Name)))
 	}
 	return nil, ackerr.NotFound
 }

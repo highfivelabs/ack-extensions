@@ -2028,7 +2028,7 @@ controller (section 6.23).
   another group is refused (`ACK.Terminal`) while the schedule is still in the
   old one, or when the new one has a schedule of that name.
 - **Delete** removes the schedule in the recorded ARN, whatever `groupRef`
-  means by then (`own`, `hooks.go`). With no ARN and no group, it is an
+  means by then (`own`, `hooks.go`). With a `groupRef` and no ARN it is an
   error and nothing is deleted. So is an ARN in `default` that `groupRef` does
   not mean: before HFL-1835 a read could record that of someone else's
   schedule.
@@ -2134,9 +2134,10 @@ the scheme registration.
   create and by each read of an attachment it manages or adopts, whatever its
   references mean by then. ACK's runtime ignores a reference that does not
   resolve when it deletes, and the generated read takes the first target
-  listed when it has none to match. With nothing recorded, an ID given in the
-  spec or a reference that resolves is used, unless the ARN in the status is
-  another target's; otherwise it is an error and nothing is detached. A read
+  listed when it has none to match. With nothing recorded (made by an earlier
+  version and not synced since, or never synced), only IDs given in the spec
+  are used, and a `targetRef` that means the target in the status' ARN;
+  otherwise it is an error and nothing is detached. A read
   without both IDs is always an error. (HFL-1835)
 - **A reference that comes to mean another policy or target** is refused
   (`ACK.Terminal`) while the old attachment is there, or when the new one

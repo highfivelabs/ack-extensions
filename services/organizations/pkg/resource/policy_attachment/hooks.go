@@ -73,9 +73,12 @@ func (rm *resourceManager) own(ctx context.Context, r *resource) (*resource, err
 		return &resource{ko}, nil
 	case policy == "" || target == "":
 		return nil, errors.New("which policy this object attached, or to which target, is not known, so nothing is read or detached: give spec.policyID and spec.targetID in place of the references")
+	case r.IsBeingDeleted() && ko.Spec.PolicyRef != nil:
+		// Made before the status recorded these, or never synced: nothing
+		// says that the policy policyRef means now is the one attached.
+		return nil, errors.New("the status does not say which policy this object attached, so nothing is detached: give spec.policyID in place of policyRef, and spec.targetID in place of targetRef")
 	case r.IsBeingDeleted() && ko.Spec.TargetRef != nil && !arnNames(ko, target):
-		// Made before the status recorded the target.
-		return nil, fmt.Errorf("targetRef means %s, and the status names another target, so nothing is detached: give spec.targetID in place of targetRef", target)
+		return nil, fmt.Errorf("targetRef means %s, and the status does not name that target, so nothing is detached: give spec.targetID in place of targetRef", target)
 	case !recorded || (oldPolicy == policy && oldTarget == target):
 		return r, nil
 	}
@@ -89,16 +92,15 @@ func (rm *resourceManager) own(ctx context.Context, r *resource) (*resource, err
 	if is, err := rm.isAttached(ctx, policy, target); err != nil {
 		return nil, err
 	} else if is {
-		return nil, ackerr.NewTerminalError(fmt.Errorf("a reference now means policy %s on target %s, which is attached already, and not by this object: delete this object and make another", policy, target))
+		return nil, ackerr.NewTerminalError(fmt.Errorf("a reference now means policy %s on target %s, which is attached already, and nothing records that this object did it: delete this object, which leaves that attached, and make another", policy, target))
 	}
 	return nil, ackerr.NotFound
 }
 
-// arnNames reports whether the ARN in the status, a target's, is id's, or
-// there is none.
+// arnNames reports whether the ARN in the status, a target's, is id's.
 func arnNames(ko *svcapitypes.PolicyAttachment, id string) bool {
 	m := ko.Status.ACKResourceMetadata
-	return m == nil || m.ARN == nil || strings.HasSuffix(string(*m.ARN), "/"+id)
+	return m != nil && m.ARN != nil && strings.HasSuffix(string(*m.ARN), "/"+id)
 }
 
 func (rm *resourceManager) isAttached(ctx context.Context, policy, target string) (bool, error) {

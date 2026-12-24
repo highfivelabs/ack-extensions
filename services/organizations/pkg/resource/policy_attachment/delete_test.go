@@ -206,6 +206,7 @@ func TestDeleteWithNothingRecorded(t *testing.T) {
 		return &ackv1alpha1.ResourceMetadata{ARN: &a}
 	}
 	both := []client.Object{policy("p-mine", "True"), ou("ou-mine", "True")}
+	policyGiven := &svcapitypes.PolicyAttachmentSpec{PolicyID: aws.String("p-mine"), TargetRef: ref("ou")}
 	for _, c := range []struct {
 		name string
 		meta *ackv1alpha1.ResourceMetadata
@@ -213,11 +214,13 @@ func TestDeleteWithNothingRecorded(t *testing.T) {
 		objs []client.Object
 		want []string // nil: refused, nothing detached
 	}{
-		{name: "the references resolve", meta: arn("ou-mine"), objs: both, want: []string{"p-mine ou-mine"}},
+		{name: "the policy is given and the ARN confirms the target", meta: arn("ou-mine"), spec: policyGiven, objs: both, want: []string{"p-mine ou-mine"}},
+		{name: "nothing confirms the policy", meta: arn("ou-mine"), objs: both},
+		{name: "nothing confirms the target", spec: policyGiven, objs: both},
 		{name: "the target is gone", meta: arn("ou-mine"), objs: both[:1]},
 		{name: "the policy is gone", meta: arn("ou-mine"), objs: both[1:]},
 		{name: "no ARN either, and the target is gone", objs: both[:1]},
-		{name: "the target is not the one in the ARN", meta: arn("ou-other"), objs: both},
+		{name: "the target is not the one in the ARN", meta: arn("ou-other"), spec: policyGiven, objs: both},
 		{name: "the IDs are given", meta: arn("ou-other"), spec: &svcapitypes.PolicyAttachmentSpec{PolicyID: aws.String("p-mine"), TargetID: aws.String("ou-mine")}, want: []string{"p-mine ou-mine"}},
 	} {
 		t.Run(c.name, func(t *testing.T) {

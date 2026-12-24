@@ -183,6 +183,7 @@ func TestDeleteWithNothingRecorded(t *testing.T) {
 		{name: "the reference resolves", arn: arn("mine"), objs: []client.Object{account("mine", "True")}, want: []string{"mine"}},
 		{name: "the account is gone", arn: arn("mine")},
 		{name: "no ARN either, and the account is gone"},
+		{name: "no ARN either, and the reference resolves", objs: []client.Object{account("mine", "True")}},
 		{name: "the account is not the one in the ARN", arn: arn("other"), objs: []client.Object{account("mine", "True")}},
 		{name: "the ID is given", arn: arn("other"), explicit: "mine", want: []string{"mine"}},
 	} {

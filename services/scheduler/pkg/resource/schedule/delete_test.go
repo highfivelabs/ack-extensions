@@ -143,8 +143,9 @@ func TestDeleteRemovesOnlyItsOwn(t *testing.T) {
 		{name: "groupName is given and is another", recorded: "mine/nightly", change: in("another"), want: "mine/nightly"},
 		{name: "the group was taken out of the spec", recorded: "mine/nightly", change: in(""), want: "mine/nightly"},
 		{name: "in the default group", recorded: "default/nightly", change: in(""), want: "default/nightly"},
-		{name: "nothing recorded, the group resolves", objs: []client.Object{mine}, want: "mine/nightly"},
+		{name: "nothing recorded, the group resolves", objs: []client.Object{mine}},
 		{name: "nothing recorded, the group is gone"},
+		{name: "nothing recorded, the group is given", change: in("mine"), want: "mine/nightly"},
 		{name: "nothing recorded, the default group", change: in(""), want: "default/nightly"},
 		// Until now, a read with an unresolved groupRef recorded the
 		// default group's schedule of the same name.

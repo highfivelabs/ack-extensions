@@ -56,8 +56,8 @@ func (rm *resourceManager) own(ctx context.Context, r *resource) (*resource, err
 	case account == "":
 		return nil, errors.New("which account this object registered is not known, so nothing is read or deregistered: give spec.accountID in place of accountRef")
 	case r.IsBeingDeleted() && ko.Spec.AccountRef != nil && !arnNames(ko, account):
-		// Made before the status recorded the account.
-		return nil, fmt.Errorf("accountRef means %s, and the status names another account, so nothing is deregistered: give spec.accountID in place of accountRef", account)
+		// Made before the status recorded the account, or never synced.
+		return nil, fmt.Errorf("accountRef means %s, and the status does not name that account, so nothing is deregistered: give spec.accountID in place of accountRef", account)
 	case !recorded || old == account:
 		return r, nil
 	}
@@ -81,16 +81,15 @@ func (rm *resourceManager) own(ctx context.Context, r *resource) (*resource, err
 		return nil, ackerr.NewTerminalError(fmt.Errorf("accountRef now means account %s, and this object registered account %s: delete this object, which deregisters that, and make another", account, old))
 	}
 	if registered(account) {
-		return nil, ackerr.NewTerminalError(fmt.Errorf("accountRef now means account %s, which is registered already, and not by this object: delete this object and make another", account))
+		return nil, ackerr.NewTerminalError(fmt.Errorf("accountRef now means account %s, which is registered already, and nothing records that this object did it: delete this object, which leaves that registered, and make another", account))
 	}
 	return nil, ackerr.NotFound
 }
 
-// arnNames reports whether the ARN in the status, an account's, is id's, or
-// there is none.
+// arnNames reports whether the ARN in the status, an account's, is id's.
 func arnNames(ko *svcapitypes.DelegatedAdministrator, id string) bool {
 	m := ko.Status.ACKResourceMetadata
-	return m == nil || m.ARN == nil || strings.HasSuffix(string(*m.ARN), "/"+id)
+	return m != nil && m.ARN != nil && strings.HasSuffix(string(*m.ARN), "/"+id)
 }
 
 // readAllAdministrators reads the rest of ListDelegatedAdministrators'

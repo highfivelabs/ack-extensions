@@ -56,9 +56,11 @@ design and the reasons are in `docs/plan.md`.
     `attachedTargetID`, and `DelegatedAdministrator` has
     `registeredAccountID`. Update the CRDs with the managers. The first sync
     after that fills them in.
-  - An object already being deleted before that first sync, or whose reference
-    does not resolve by then, keeps its finalizer and removes nothing. Put the
-    ID in the spec in place of the reference to finish the delete.
+  - An object deleted before its status says what it made keeps its finalizer
+    and removes nothing if it has a reference. That is a `PolicyAttachment`
+    with a `policyRef` deleted before that first sync, and any of the three
+    whose create never finished. Put the ID in the spec in place of the
+    reference to finish the delete.
   - An object whose reference comes to name another policy, target, account or
     group is refused with `ACK.Terminal` while what it made is still there, or
     when the new one exists already. If neither exists, it is made anew, as
