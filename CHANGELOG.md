@@ -42,6 +42,10 @@ design and the reasons are in `docs/plan.md`.
 
 ### Fixed
 
+- **An ElastiCache `ReplicationGroup` can be deleted when its auth token's
+  Secret is gone**, with a version slot or without. It kept its finalizer,
+  and the replication group kept running. Deleting a namespace, which
+  removes both in no fixed order, was enough to cause it.
 - **An S3 `Object` can be deleted under a version slot** when the ConfigMap
   or Secret behind its content is gone, or S3 refuses the download (no
   `kms:Decrypt`, or an archived object). It kept its finalizer, and the

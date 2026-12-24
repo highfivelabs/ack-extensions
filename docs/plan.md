@@ -3231,7 +3231,9 @@ upstream PR #237; open PRs #244, #209 do not cover these.)
   `finalSnapshotIdentifier` on delete; `syncAuthTokenForCompare` and
   `AnnotationLastAuthTokenSHA256` detect Secret data changes even when the
   `SecretKeyReference` is unchanged; `provideEvents` treats `NotImplemented`
-  / 501 from `DescribeEvents` on moto 5.2.5 as empty events.
+  / 501 from `DescribeEvents` on moto 5.2.5 as empty events. The Secret is
+  not read for an object being deleted, so one that is already gone does not
+  keep the replication group (HFL-1823, `TestDeleteWithoutTheAuthTokenSecret`).
 - `CacheCluster` (`elasticache.aws.hfl.dev/v1alpha1`): generated with
   `finalSnapshotIdentifier` wired into `DeleteCacheCluster`.
 - Proven in unit tests (`TestSyncAuthTokenForCompare`,
