@@ -95,9 +95,9 @@ lease, a tag on the AWS resource.
     object stays until it is given `deletion-policy: retain`. For a
     delete, the Cloud Control kinds and the S3 `Object` read AWS's tags
     without the checks an ordinary read makes (`slot.TagReader`), so a
-    ConfigMap or Secret that is already gone, or a refused download of the
-    S3 object, does not hold it up. When the tags cannot be read, nothing
-    is deleted.
+    ConfigMap or Secret that is already gone, or an S3 object that cannot
+    be downloaded (no `kms:Decrypt`, or archived), does not hold it up.
+    When the tags cannot be read, nothing is deleted.
 - **The takeover annotation**, `hfl.dev/slot-takeover: <old slot>`, is
   ours (not ACK's): the explicit hand-over that lets the new slot write a
   resource the old one holds. It is needed only during a move and may be
@@ -118,7 +118,9 @@ kind only when the kind has tags and its read returns them.
   `ClusterParameterGroup`, `ClusterSubnetGroup` (redshift),
   `App`, `PushTemplate`,
   `EmailTemplate`, `SMSTemplate` (pinpoint)); `TestTaggedKinds` keeps the
-  list equal to the generated reads. The other 50 are unguarded: most have
+  list equal to the generated reads. `CacheCluster` and
+  `ReplicationGroup` read their tags only in some states, so the guard can
+  miss another slot's (HFL-1825). The other 50 are unguarded: most have
   no tags in AWS (for example attachments, associations, permissions, account settings:
   `RolePolicyAttachment`, `UserGroupMembership`, `LoginProfile`,
   `SSHPublicKey`, `AccessKey`, `AccountAlias`, `AccountPasswordPolicy`,

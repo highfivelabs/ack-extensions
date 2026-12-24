@@ -43,8 +43,10 @@ design and the reasons are in `docs/plan.md`.
 ### Fixed
 
 - **An S3 `Object` can be deleted under a version slot** when the ConfigMap
-  or Secret behind its content is gone, or the manager may not download it.
-  It kept its finalizer, and the object stayed in S3.
+  or Secret behind its content is gone, or S3 refuses the download (no
+  `kms:Decrypt`, or an archived object). It kept its finalizer, and the
+  object stayed in S3. The manager still needs `s3:GetObject`, which S3
+  asks for to read an object's headers.
 - **The version-slot guard now covers `LogGroup` and `ReplicaKey`.** It was
   documented to, but could not read their tags. A manager in one slot now
   refuses one that carries another slot's tag.
