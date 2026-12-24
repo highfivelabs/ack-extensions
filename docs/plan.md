@@ -2029,9 +2029,9 @@ controller (section 6.23).
   old one, or when the new one has a schedule of that name.
 - **Delete** removes the schedule in the recorded ARN, whatever `groupRef`
   means by then (`own`, `hooks.go`). With a `groupRef` and no ARN it is an
-  error and nothing is deleted. So is an ARN in `default` that `groupRef` does
-  not mean: before HFL-1835 a read could record that of someone else's
-  schedule.
+  error and nothing is deleted. So is an ARN in `default` when the spec
+  names another group: before HFL-1835 a read could record that of someone
+  else's schedule, and it looks the same as a group given to the spec later.
 - **Update** puts the whole schedule (`UpdateSchedule` replaces it).
 - **Server defaults are no drift:** the group, the time zone (UTC), the
   state (`ENABLED`), the action after completion and the target's retry

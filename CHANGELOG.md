@@ -60,7 +60,9 @@ design and the reasons are in `docs/plan.md`.
     and removes nothing if it has a reference. That is a `PolicyAttachment`
     with a `policyRef` deleted before that first sync, and any of the three
     whose create never finished. Put the ID in the spec in place of the
-    reference to finish the delete.
+    reference to finish the delete. A `Schedule` whose status names the
+    `default` group and whose spec names another is refused too, and the
+    error in the manager's log says how to finish each case.
   - An object whose reference comes to name another policy, target, account or
     group is refused with `ACK.Terminal` while what it made is still there, or
     when the new one exists already. If neither exists, it is made anew, as

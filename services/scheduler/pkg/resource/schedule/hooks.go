@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strings"
 
+	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/aws/arn"
@@ -68,10 +69,12 @@ func (rm *resourceManager) own(ctx context.Context, r *resource) (*resource, err
 	case recorded && old == group:
 		return r, nil
 	case recorded && r.IsBeingDeleted():
-		if old == defaultGroup && ko.Spec.GroupRef != nil {
+		if old == defaultGroup {
 			// An earlier version recorded this of someone else's schedule
-			// when groupRef did not resolve.
-			return nil, errors.New("the status names a schedule in the default group, which groupRef does not mean, so nothing is deleted: give spec.groupName in place of groupRef")
+			// when groupRef did not resolve. The status and the spec look the
+			// same when this object made its schedule in the default group
+			// and the spec was given a group later.
+			return nil, errors.New("the status names a schedule in the default group, and the spec another group, so which one this object made is not known and nothing is deleted: if it is the one in the default group, take groupRef and groupName out of the spec; if not, delete the other in AWS and give this object the annotation " + ackv1alpha1.AnnotationDeletionPolicy + ": retain")
 		}
 		ko = ko.DeepCopy()
 		ko.Spec.GroupName = &old
@@ -87,6 +90,8 @@ func (rm *resourceManager) own(ctx context.Context, r *resource) (*resource, err
 	// one is gone, and one that is there already is not this object's.
 	if is, err := rm.exists(ctx, old, ko.Spec.Name); err != nil {
 		return nil, err
+	} else if is && old == defaultGroup {
+		return nil, ackerr.NewTerminalError(fmt.Errorf("the group is now %s, and this object made its schedule in the default group: take groupRef and groupName out of the spec, and to move the schedule, then delete this object and make another", group))
 	} else if is {
 		return nil, ackerr.NewTerminalError(fmt.Errorf("the group is now %s, and this object made its schedule in group %s: delete this object, which deletes that, and make another", group, old))
 	}

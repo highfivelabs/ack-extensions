@@ -151,6 +151,9 @@ func TestDeleteRemovesOnlyItsOwn(t *testing.T) {
 		// default group's schedule of the same name.
 		{name: "default recorded, the group is gone", recorded: "default/nightly"},
 		{name: "default recorded, the group is another", recorded: "default/nightly", objs: []client.Object{mine}},
+		// Nor is it known which of the two this object made once a person
+		// gives the group: it may have been made in the default one.
+		{name: "default recorded, another group is given", recorded: "default/nightly", change: in("mine")},
 		{name: "default recorded, and it is the group", recorded: "default/nightly", objs: []client.Object{group("default", "True")}, want: "default/nightly"},
 		{name: "the ARN names another schedule, the group is gone", recorded: "mine/other"},
 	} {
