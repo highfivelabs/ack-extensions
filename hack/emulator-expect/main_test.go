@@ -13,6 +13,14 @@ expected:
   - test: TestB
     missing: Demo DoThing (501)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1
+`
+
+// motoOnlyFixture also lists TestA as moto only.
+const motoOnlyFixture = expectFixture + `motoOnly:
+  - test: TestA
+    reason: its double is moto's
+    issue: HFL-2
 `
 
 const listFixture = `TestA
@@ -32,10 +40,12 @@ const (
 	runB  = `{"Action":"run","Package":"p","Test":"TestB"}`
 	failB = `{"Action":"fail","Package":"p","Test":"TestB","Elapsed":1}`
 	passB = `{"Action":"pass","Package":"p","Test":"TestB","Elapsed":1}`
+	skipB = `{"Action":"skip","Package":"p","Test":"TestB","Elapsed":0}`
 	// A subtest's failure is its parent's, not a test of its own.
 	failBsub = `{"Action":"fail","Package":"p","Test":"TestB/step","Elapsed":1}`
 	runC     = `{"Action":"run","Package":"p","Test":"TestC"}`
 	passC    = `{"Action":"pass","Package":"p","Test":"TestC","Elapsed":1}`
+	skipC    = `{"Action":"skip","Package":"p","Test":"TestC","Elapsed":0}`
 	failPkg  = `{"Action":"fail","Package":"p","Elapsed":3}`
 	passPkg  = `{"Action":"pass","Package":"p","Elapsed":3}`
 )
@@ -67,6 +77,64 @@ func TestCheck(t *testing.T) {
 			name: "another test skips",
 			json: events(runA, skipA, runB, failB, runC, passC, failPkg),
 			want: []string{"TestA skipped"},
+		},
+		{
+			name:   "a moto-only test skips",
+			expect: motoOnlyFixture,
+			json:   events(runA, skipA, runB, failB, runC, passC, failPkg),
+		},
+		{
+			name:   "a moto-only test passes",
+			expect: motoOnlyFixture,
+			json:   events(runA, passA, runB, failB, runC, passC, failPkg),
+			want:   []string{"TestA runs on the emulator now (pass"},
+		},
+		{
+			name:   "a moto-only test fails",
+			expect: motoOnlyFixture,
+			json:   events(runA, failA, runB, failB, runC, passC, failPkg),
+			want:   []string{"TestA runs on the emulator now (fail"},
+		},
+		{
+			name:   "a moto-only test did not finish",
+			expect: motoOnlyFixture,
+			json:   events(runA, runB, failB, runC, passC, failPkg),
+			want:   []string{"TestA did not finish"},
+		},
+		{
+			name:   "another test skips beside a moto-only one",
+			expect: motoOnlyFixture,
+			json:   events(runA, skipA, runB, failB, runC, skipC, failPkg),
+			want:   []string{"TestC skipped"},
+		},
+		{
+			name: "an expected failure skips",
+			json: events(runA, passA, runB, skipB, runC, passC, passPkg),
+			want: []string{"TestB skipped"},
+		},
+		{
+			name:   "a moto-only test does not exist",
+			expect: motoOnlyFixture + "  - test: TestGone\n    reason: x\n    issue: HFL-2\n",
+			json:   events(runA, skipA, runB, failB, runC, passC, failPkg),
+			want:   []string{"TestGone is not a test"},
+		},
+		{
+			name:   "a moto-only test without its reason or issue",
+			expect: expectFixture + "motoOnly:\n  - test: TestA\n",
+			json:   events(runA, skipA, runB, failB, runC, passC, failPkg),
+			want:   []string{"TestA: no reason", `TestA: issue ""`},
+		},
+		{
+			name:   "a test in both lists",
+			expect: motoOnlyFixture + "  - test: TestB\n    reason: x\n    issue: HFL-2\n",
+			json:   events(runA, skipA, runB, skipB, runC, passC, failPkg),
+			want:   []string{"TestB is listed twice"},
+		},
+		{
+			name:   "an expected failure without its issue",
+			expect: "release: 1.0.338\nexpected:\n  - test: TestB\n    missing: Demo DoThing\n    doc: docs/aws-emulator.md#x\n",
+			json:   events(runA, passA, runB, failB, runC, passC, failPkg),
+			want:   []string{`TestB: issue ""`},
 		},
 		{
 			name: "a test did not run (a panic or the binary's timeout)",

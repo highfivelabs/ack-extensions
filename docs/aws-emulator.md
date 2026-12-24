@@ -379,6 +379,11 @@ is kept under this heading so the expected-failures list's links hold:
 
 `TestDefaultRouteTable` and `TestDefaultVPC` pass on the emulator.
 
+`TestKeyPair`, added 2026-12-23 (BND-511), is kept here for the same reason.
+EC2 `DeleteTags` refuses a key pair with `InvalidID: The ID
+'key-00000000000000080' is not valid`, though the emulator gave out that ID.
+moto takes it. Not checked on AWS: `KeyPair` has had no live run.
+
 ## On kind and in Docker
 
 Added 2026-12-15 (HFL-1318). AWS Emulator is the first fake of the
@@ -507,8 +512,9 @@ there changed.
 | --- | --- |
 | Run | `task test:aws-emulator:ack` (`hack/ci/emulator-ack.sh`): every test in `tests/e2e` with `ACK_TEST_BACKEND=aws-emulator`, `go test -json` |
 | Pin | **1.0.338**, `hack/aws-emulator.sh`'s default (the Debian package, signature checked) |
-| Expected failures | [`tests/e2e/aws-emulator-expected-failures.yaml`](../tests/e2e/aws-emulator-expected-failures.yaml): the 14 tests of "The 14 failures" above, each naming the operation the emulator lacks and linking here, on the emulator only |
-| Judged by | `hack/emulator-expect` (its own unit tests in `task check`). The run fails when a test not on the list fails, skips or does not finish (a panic, the binary's timeout); when a test on the list **passes** (the emulator gained the operation: take it off the list, so the list stays honest); when a listed test does not exist; or when the installed emulator is not the list's release. go test's exit status is not the result: the expected failures make it fail |
+| Expected failures | [`tests/e2e/aws-emulator-expected-failures.yaml`](../tests/e2e/aws-emulator-expected-failures.yaml): the tests under "The 14 failures" above, with those added since, each naming the operation the emulator lacks and linking here, on the emulator only |
+| Moto only | the same file's `motoOnly`: tests that skip themselves on the emulator because they start a moto of their own (`harness.Moto`). Each entry, in either list, gives its reason and the issue whose work would take it off |
+| Judged by | `hack/emulator-expect` (its own unit tests in `task check`). The run fails when a test on neither list fails, skips or does not finish (a panic, the binary's timeout); when a moto-only test runs, whether it passes or fails; when a test on the list **passes** (the emulator gained the operation: take it off the list, so the list stays honest); when a listed test does not exist or has no reason or issue; or when the installed emulator is not the list's release. go test's exit status is not the result: the expected failures make it fail |
 | When | the plan's `emulator=true` (`hack/ci/select.sh`): mode full, or a group with ACK kinds or their tests (a service, `e2e:F`); not docs only, not `cloudcontrol` or `coverage` alone |
 | Where | the merge gate (`task ci`, `hack/ci/gate.sh`: a skippable step after `operator-e2e`, so a preempted VM resumes past it) and `hfl-ci.yml`'s `emulator` job, which the required `ci` status needs |
 | Telemetry | off (`EMULATOR_TELEMETRY=off`, `--telemetry off`, the dead proxy) |
