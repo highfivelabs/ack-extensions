@@ -181,6 +181,59 @@ func TestAnotherBucketIsRefused(t *testing.T) {
 	}
 }
 
+// The recorded ARN is what a delete acts on, so it names only an object
+// this one manages, adopts or was told to read.
+func TestARNNamesOnlyItsOwnObject(t *testing.T) {
+	const other = "arn:aws:s3:::another/a/b:c"
+	ctx := context.Background()
+	recordedAfterRead := func(t *testing.T, change func(*svcapitypes.Object)) string {
+		t.Helper()
+		ko := objectIn("site", "")
+		ko.Spec.BucketRef, ko.Spec.BucketName = nil, aws.String("another")
+		change(ko)
+		got, err := managerFor(t, &buckets{}, "").ReadOne(ctx, &resource{ko})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return recordedARN(got.(*resource).ko)
+	}
+	annotated := func(key, value string) func(*svcapitypes.Object) {
+		return func(ko *svcapitypes.Object) { ko.Finalizers, ko.Annotations = nil, map[string]string{key: value} }
+	}
+	for name, c := range map[string]struct {
+		change func(*svcapitypes.Object)
+		want   string
+	}{
+		"managed":   {func(*svcapitypes.Object) {}, other},
+		"adopting":  {annotated(ackv1alpha1.AnnotationAdoptionPolicy, "adopt-or-create"), other},
+		"read-only": {annotated(ackv1alpha1.AnnotationReadOnly, "true"), other},
+		"another's": {func(ko *svcapitypes.Object) { ko.Finalizers = nil }, ""},
+		"another's, recorded before": {func(ko *svcapitypes.Object) {
+			ko.Finalizers = nil
+			ko.Status = objectIn("site", other).Status
+		}, ""},
+	} {
+		t.Run(name, func(t *testing.T) {
+			if got := recordedAfterRead(t, c.change); got != c.want {
+				t.Errorf("recorded %q, want %q", got, c.want)
+			}
+		})
+	}
+
+	t.Run("a create that fails drops the ARN of an earlier read", func(t *testing.T) {
+		ko := objectIn("site", other)
+		ko.Spec.BucketName = aws.String("site-123")
+		ko.Spec.Content, ko.Spec.ContentBase64 = nil, aws.String("not base64!")
+		got, err := managerFor(t, &buckets{}, "").Create(ctx, &resource{ko})
+		if err == nil {
+			t.Fatal("created")
+		}
+		if arn := recordedARN(got.(*resource).ko); arn != "" {
+			t.Errorf("recorded %q, want none", arn)
+		}
+	})
+}
+
 func TestRecordedBucket(t *testing.T) {
 	rm := &resourceManager{awsPartition: "aws"}
 	for _, bucket := range []string{"site-123", "arn:aws:s3:us-west-2:123456789012:accesspoint/site"} {

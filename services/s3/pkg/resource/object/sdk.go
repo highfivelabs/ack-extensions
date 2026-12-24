@@ -18,6 +18,7 @@ import (
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
+	ackrt "github.com/aws-controllers-k8s/runtime/pkg/runtime"
 	ackrtlog "github.com/aws-controllers-k8s/runtime/pkg/runtime/log"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/aws/arn"
@@ -138,7 +139,13 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 	}
 	ko := r.ko.DeepCopy()
 	rm.setStatusDefaults(ko)
-	rm.setARN(ko)
+	if containsFinalizer(ko, FinalizerString) || ackrt.NeedAdoption(r) || ackrt.IsReadOnly(r) {
+		rm.setARN(ko)
+	} else {
+		// Another's object, which the runtime refuses to take over: a
+		// delete acts on the recorded ARN, so it must not name this one.
+		ko.Status.ACKResourceMetadata.ARN = nil
+	}
 	if r.IsBeingDeleted() {
 		// DeleteObject needs the bucket and key. The HEAD confirmed they
 		// exist, even if this role cannot download the body's bytes.
@@ -328,7 +335,15 @@ func (rm *resourceManager) sdkCreate(ctx context.Context, desired *resource) (cr
 	if rm.requiredFieldsMissingFromReadOneInput(desired) {
 		return nil, ackerr.NewTerminalError(fmt.Errorf("spec.bucketName (or bucketRef) and spec.key are required"))
 	}
-	return rm.put(ctx, desired, "CREATE")
+	if created, err = rm.put(ctx, desired, "CREATE"); err != nil {
+		// Nothing is known to have been put, so an ARN from an earlier
+		// read is not this object's to delete.
+		ko := desired.ko.DeepCopy()
+		rm.setStatusDefaults(ko)
+		ko.Status.ACKResourceMetadata.ARN = nil
+		return &resource{ko}, err
+	}
+	return created, nil
 }
 
 // sdkUpdate puts the object again for any change but its tags, which
