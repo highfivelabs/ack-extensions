@@ -74,7 +74,9 @@ lease, a tag on the AWS resource.
 - **The lease**: the AWS tag `hfl.dev/slot=<slot>`. The manager adds it to
   ACK's default tags (`--resource-tags`), so it is written wherever ACK
   writes its default tags: on create, and on the first update after an
-  adoption. The object is labelled `hfl.dev/slot=<slot>` when the manager
+  adoption. An S3 `Object` gets none of ACK's default tags (S3 allows an
+  object ten), so it is held by a slot only when its own `spec.tags` has
+  `hfl.dev/slot`. The object is labelled `hfl.dev/slot=<slot>` when the manager
   creates or updates the resource.
 - **The check**: after every read, and again before every update and
   delete, the manager reads `hfl.dev/slot` from the observed resource.
@@ -90,7 +92,12 @@ lease, a tag on the AWS resource.
     (`slot.RetryAfter`): ACK does not resync a terminal object or
     reconcile on an annotation change, and the ways out of a refusal are
     annotation changes. A refused delete keeps the finalizer, so the
-    object stays until it is given `deletion-policy: retain`.
+    object stays until it is given `deletion-policy: retain`. For a
+    delete, the Cloud Control kinds and the S3 `Object` read AWS's tags
+    without the checks an ordinary read makes (`slot.TagReader`), so a
+    ConfigMap or Secret that is already gone, or a refused download of the
+    S3 object, does not hold it up. When the tags cannot be read, nothing
+    is deleted.
 - **The takeover annotation**, `hfl.dev/slot-takeover: <old slot>`, is
   ours (not ACK's): the explicit hand-over that lets the new slot write a
   resource the old one holds. It is needed only during a move and may be
