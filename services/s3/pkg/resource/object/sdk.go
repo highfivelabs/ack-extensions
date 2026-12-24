@@ -139,10 +139,10 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 	}
 	ko := r.ko.DeepCopy()
 	rm.setStatusDefaults(ko)
-	if containsFinalizer(ko, FinalizerString) || ackrt.NeedAdoption(r) || ackrt.IsReadOnly(r) {
+	if containsFinalizer(ko, FinalizerString) || ackrt.NeedAdoption(r) {
 		rm.setARN(ko)
 	} else {
-		// Another's object, which the runtime refuses to take over: a
+		// Another's object, only read or refused by the runtime: a
 		// delete acts on the recorded ARN, so it must not name this one.
 		ko.Status.ACKResourceMetadata.ARN = nil
 	}

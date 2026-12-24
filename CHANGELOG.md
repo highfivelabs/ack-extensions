@@ -53,7 +53,8 @@ design and the reasons are in `docs/plan.md`.
   `Object` made to name another bucket (by `bucketRef`, or a `Bucket` made
   again under the same name) is now refused with `ACK.Terminal`. It used to
   leave its S3 object in the first bucket, and its delete could remove an
-  object it never put.
+  object it never put. A `read-only` `Object` no longer has an ARN in its
+  status, since a delete acts on that ARN.
 - **An S3 `Object` can be deleted under a version slot** when the ConfigMap
   or Secret behind its content is gone, or S3 refuses the download (no
   `kms:Decrypt`, or an archived object). It kept its finalizer, and the

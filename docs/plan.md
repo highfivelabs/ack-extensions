@@ -3330,8 +3330,8 @@ the name.
   Terraform's default); `retain` keeps the object. The bucket comes from
   the ARN in the status, so the delete does not need ACK's `Bucket`. When
   that ARN cannot be read, the delete stops with an error. The ARN is
-  recorded only for an object this one manages, adopts or is told to
-  read, never for another's that it was refused.
+  recorded only for an object this one manages or adopts, never for one
+  it only reads (`read-only`) or was refused.
 
 **Proven on moto** (`TestS3Object`): inline content with headers,
 metadata and tags in ACK's `Bucket` by `bucketRef` (the reference not

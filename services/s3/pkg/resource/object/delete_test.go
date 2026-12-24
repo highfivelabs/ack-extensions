@@ -182,7 +182,7 @@ func TestAnotherBucketIsRefused(t *testing.T) {
 }
 
 // The recorded ARN is what a delete acts on, so it names only an object
-// this one manages, adopts or was told to read.
+// this one manages or adopts.
 func TestARNNamesOnlyItsOwnObject(t *testing.T) {
 	const other = "arn:aws:s3:::another/a/b:c"
 	ctx := context.Background()
@@ -206,7 +206,7 @@ func TestARNNamesOnlyItsOwnObject(t *testing.T) {
 	}{
 		"managed":   {func(*svcapitypes.Object) {}, other},
 		"adopting":  {annotated(ackv1alpha1.AnnotationAdoptionPolicy, "adopt-or-create"), other},
-		"read-only": {annotated(ackv1alpha1.AnnotationReadOnly, "true"), other},
+		"read-only": {annotated(ackv1alpha1.AnnotationReadOnly, "true"), ""},
 		"another's": {func(ko *svcapitypes.Object) { ko.Finalizers = nil }, ""},
 		"another's, recorded before": {func(ko *svcapitypes.Object) {
 			ko.Finalizers = nil
