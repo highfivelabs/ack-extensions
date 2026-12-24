@@ -9,10 +9,12 @@
 //
 // -list is `go test -list` of the run's tests, -json the run's `go test
 // -json` output, -version the installed emulator's release. The run
-// passes only when every listed test ran and finished, each expected
-// failure failed, and every other test passed; the list itself must name
-// tests that exist, each with its missing operation and a link to
-// docs/aws-emulator.md, for the release installed. go test's own exit
+// passes only when every test ran and finished, each expected failure
+// failed, each moto-only test skipped, and every other test passed; the
+// list itself must name tests that exist, each with its reason (an expected
+// failure's is the missing operation and a link to docs/aws-emulator.md)
+// and the issue whose work takes it off the list, for the release
+// installed. So an entry that no longer holds fails the run. go test's exit
 // status is not read: the expected failures make it fail.
 package main
 
@@ -35,7 +37,14 @@ type Expectations struct {
 		Test    string `json:"test"`
 		Missing string `json:"missing"`
 		Doc     string `json:"doc"`
+		Issue   string `json:"issue"`
 	} `json:"expected"`
+	// MotoOnly are the tests that skip themselves on the emulator.
+	MotoOnly []struct {
+		Test   string `json:"test"`
+		Reason string `json:"reason"`
+		Issue  string `json:"issue"`
+	} `json:"motoOnly"`
 }
 
 type event struct {
@@ -61,7 +70,10 @@ func output(events string) map[string][]string {
 	return out
 }
 
-var testName = regexp.MustCompile(`^Test[A-Za-z0-9_]*$`)
+var (
+	testName = regexp.MustCompile(`^Test[A-Za-z0-9_]*$`)
+	issueKey = regexp.MustCompile(`^[A-Z]+-[0-9]+$`)
+)
 
 // check returns the run's problems; none means it passed, and passed
 // counts the tests that passed. err is for input it cannot read at all.
@@ -116,7 +128,29 @@ func judgeTests(expectYAML []byte, list, events, version string) (problems []str
 		if !strings.HasPrefix(e.Doc, "docs/aws-emulator.md") {
 			add("%s: doc %q does not link docs/aws-emulator.md", e.Test, e.Doc)
 		}
+		if !issueKey.MatchString(e.Issue) {
+			add("%s: issue %q is not the key of the issue that takes it off the list", e.Test, e.Issue)
+		}
 		xfail[e.Test] = e.Missing + " "
+	}
+	motoOnly := map[string]bool{}
+	for _, e := range exp.MotoOnly {
+		switch {
+		case e.Test == "":
+			add("a moto-only test without a name")
+			continue
+		case motoOnly[e.Test] || xfail[e.Test] != "":
+			add("%s is listed twice", e.Test)
+		case !tests[e.Test]:
+			add("%s is not a test in this run: take it off the list", e.Test)
+		}
+		if strings.TrimSpace(e.Reason) == "" {
+			add("%s: no reason why it runs on moto only", e.Test)
+		}
+		if !issueKey.MatchString(e.Issue) {
+			add("%s: issue %q is not the key of the issue that takes it off the list", e.Test, e.Issue)
+		}
+		motoOnly[e.Test] = true
 	}
 
 	// The last word on each top-level test; subtests are their parent's.
@@ -154,6 +188,12 @@ func judgeTests(expectYAML []byte, list, events, version string) (problems []str
 		case r == "":
 			add("%s did not finish (a panic, the binary's timeout or a build failure)", name)
 			show = append(show, name)
+		case motoOnly[name] && r != "skip":
+			add("%s runs on the emulator now (%s; listed as moto only): take it off the list", name, r)
+			if r == "fail" {
+				show = append(show, name)
+			}
+		case motoOnly[name]:
 		case r == "skip":
 			add("%s skipped", name)
 		case expected && r == "pass":
@@ -195,7 +235,7 @@ func main() {
 	}
 	var exp Expectations
 	_ = yaml.Unmarshal([]byte(e), &exp)
-	fmt.Printf("emulator-expect: AWS Emulator %s: %d passed, %d expected to fail (%s)\n", *version, passed, len(exp.Expected), *expect)
+	fmt.Printf("emulator-expect: AWS Emulator %s: %d passed, %d expected to fail, %d moto only (%s)\n", *version, passed, len(exp.Expected), len(exp.MotoOnly), *expect)
 	if len(problems) > 0 {
 		out := output(j)
 		for _, name := range show {
@@ -210,5 +250,5 @@ func main() {
 		}
 		os.Exit(1)
 	}
-	fmt.Println("emulator-expect: ok: every expected failure failed, every other test passed")
+	fmt.Println("emulator-expect: ok: every expected failure failed, every moto-only test skipped, every other test passed")
 }
