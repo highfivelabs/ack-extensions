@@ -23,10 +23,11 @@ import (
 type fakeSecretReconciler struct {
 	acktypes.Reconciler
 	secretValue string
+	err         error
 }
 
 func (f *fakeSecretReconciler) SecretValueFromReference(_ context.Context, _ *ackv1alpha1.SecretKeyReference) (string, error) {
-	return f.secretValue, nil
+	return f.secretValue, f.err
 }
 
 func sha256Of(s string) string {

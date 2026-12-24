@@ -110,7 +110,11 @@ func TestElastiCacheReplicationGroupAndCacheCluster(t *testing.T) {
 		return nil
 	})
 
-	// Delete ReplicationGroup (with finalSnapshotIdentifier).
+	// Delete ReplicationGroup (with finalSnapshotIdentifier), its auth token's
+	// Secret gone first, as when their namespace is deleted.
+	if err := env.Client.Delete(ctx, &curSecret); err != nil {
+		t.Fatal(err)
+	}
 	var curRG ecv1.ReplicationGroup
 	if err := env.Client.Get(ctx, client.ObjectKeyFromObject(rg), &curRG); err != nil {
 		t.Fatal(err)

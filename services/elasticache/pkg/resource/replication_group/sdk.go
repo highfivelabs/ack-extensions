@@ -514,8 +514,11 @@ func (rm *resourceManager) sdkFind(
 		}
 		ko.Spec.Tags = tags
 	}
-	if err := rm.syncAuthTokenForCompare(ctx, r, &resource{ko}); err != nil {
-		return nil, err
+	// A delete needs no auth token, and its Secret may already be gone.
+	if !r.IsBeingDeleted() {
+		if err := rm.syncAuthTokenForCompare(ctx, r, &resource{ko}); err != nil {
+			return nil, err
+		}
 	}
 
 	return &resource{ko}, nil

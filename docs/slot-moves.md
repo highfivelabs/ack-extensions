@@ -93,11 +93,12 @@ lease, a tag on the AWS resource.
     reconcile on an annotation change, and the ways out of a refusal are
     annotation changes. A refused delete keeps the finalizer, so the
     object stays until it is given `deletion-policy: retain`. For a
-    delete, the Cloud Control kinds and the S3 `Object` read AWS's tags
-    without the checks an ordinary read makes (`slot.TagReader`), so a
-    ConfigMap or Secret that is already gone, or an S3 object that cannot
-    be downloaded (no `kms:Decrypt`, or archived), does not hold it up.
-    When the tags cannot be read, nothing is deleted.
+    delete, the Cloud Control kinds, the S3 `Object` and the ElastiCache
+    `ReplicationGroup` read AWS's tags without the checks an ordinary read
+    makes (`slot.TagReader`), so a ConfigMap or Secret that is already
+    gone, or an S3 object that cannot be downloaded (no `kms:Decrypt`, or
+    archived), does not hold it up. When the tags cannot be read, nothing
+    is deleted.
 - **The takeover annotation**, `hfl.dev/slot-takeover: <old slot>`, is
   ours (not ACK's): the explicit hand-over that lets the new slot write a
   resource the old one holds. It is needed only during a move and may be
