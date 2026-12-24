@@ -7,12 +7,17 @@
 # contributions"). On the emulator only: every one of them passes on moto,
 # the test of record (task check).
 #
+# motoOnly are the tests that skip themselves on the emulator, because they
+# start a moto of their own (harness.Moto). Each entry of either list gives
+# its reason and the issue whose work would take it off.
+#
 # task test:aws-emulator:ack (hack/ci/emulator-ack.sh, checked by
 # hack/emulator-expect) fails when
-#   - a test listed here passes (the emulator gained the operation: take
-#     the test off this list),
+#   - an expected failure passes (the emulator gained the operation), or a
+#     moto-only test runs, whether it passes or fails: take the test off
+#     its list,
 #   - any other test fails, skips or does not run,
-#   - a test listed here does not exist, or
+#   - a test listed here does not exist, or has no reason or issue, or
 #   - the installed emulator is not this release.
 # Moving the pin (hack/aws-emulator.sh) means rereading this list.
 release: 1.0.338
@@ -20,54 +25,83 @@ expected:
   - test: TestAutoScalingGroup
     missing: Auto Scaling CreateOrUpdateTags (501, a scaffold)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestScalingPolicy
     missing: Auto Scaling DeletePolicy (a scaffold; the object is never deleted)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestScheduledAction
     missing: Auto Scaling DescribeScheduledActions (501)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestResourceTag
     missing: EC2 DescribeTags (501)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestVPNConnection
     missing: EC2 CreateVpnConnection (a stub)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestConnection
     missing: EventBridge CreateConnection's managed Secrets Manager secret (GetSecretValue on its SecretArn is ResourceNotFoundException)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestAccountPasswordPolicy
     missing: IAM DeleteAccountPasswordPolicy (GetAccountPasswordPolicy still answers a policy after it)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestSSHPublicKey
     missing: IAM UpdateSSHPublicKey (a scaffold)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestIAMVirtualMFADevice
     missing: IAM DeleteVirtualMFADevice (a scaffold)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestReplicaKey
     missing: KMS PutKeyPolicy on a replica key in a second Region (one Region per emulator; the policy never reads back)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestOrganizationsOrganization
     missing: Organizations ListAWSServiceAccessForOrganization (a scaffold); EnablePolicyType and DisablePolicyType refuse valid input
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestOrganizationsPolicy
     missing: Organizations CreatePolicy (no policy made)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestOrganizationsPolicyAttachment
     missing: Organizations CreatePolicy (no policy made)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestOrganizationsDelegatedAdministrator
     missing: Organizations CreateAccount (a scaffold)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestOrganizationsAccountPlacement
     missing: Organizations CreateAccount (a scaffold)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestDefaultNetworkACL
     missing: EC2 CreateTags on a network ACL (InvalidNetworkAclID.NotFound for the default ACL DescribeNetworkAcls returned)
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestEFSFileSystemAndMountTarget
     missing: EFS FileSystem lifecycle/policy and DescribeMountTargetSecurityGroups
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
   - test: TestElastiCacheReplicationGroupAndCacheCluster
     missing: ElastiCache CreateReplicationGroup stays creating and DeleteReplicationGroup is missing
     doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
+  - test: TestKeyPair
+    missing: EC2 DeleteTags on a key pair (InvalidID for the ID the emulator itself gave it)
+    doc: docs/aws-emulator.md#the-14-failures-candidate-upstream-contributions
+    issue: HFL-1324
+motoOnly:
+  - test: TestSingletonsReadOnANewObject
+    reason: it starts a moto of its own (harness.Moto), whose account alias and password policy no other test sees
+    issue: HFL-1325
+  - test: TestSingletonsObserveLifted
+    reason: the same cases as TestSingletonsReadOnANewObject, also on a moto of its own
+    issue: HFL-1325
