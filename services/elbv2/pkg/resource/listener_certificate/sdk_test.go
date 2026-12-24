@@ -16,14 +16,20 @@ import (
 	"testing"
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
+	ackcfg "github.com/aws-controllers-k8s/runtime/pkg/config"
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
 	ackmetrics "github.com/aws-controllers-k8s/runtime/pkg/metrics"
+	acktypes "github.com/aws-controllers-k8s/runtime/pkg/types"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	svcsdk "github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2"
+	"github.com/go-logr/logr"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/client-go/tools/record"
+	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/highfivelabs/ack-extensions/pkg/fakeaws"
+	"github.com/highfivelabs/ack-extensions/pkg/slot"
 	svcapitypes "github.com/highfivelabs/ack-extensions/services/elbv2/apis/v1alpha1"
 )
 
@@ -250,6 +256,55 @@ func TestDeleteRemovesWhatWasAttached(t *testing.T) {
 				t.Fatal(err)
 			}
 			if _, err := rm.sdkDelete(context.Background(), observed); err != nil {
+				t.Fatal(err)
+			}
+			want := call{action: "RemoveListenerCertificates", listener: listenerARN, certificate: extraARN}
+			if got := s.calls[len(s.calls)-1]; got != want {
+				t.Fatalf("last call %+v, want %+v", got, want)
+			}
+		})
+	}
+}
+
+// oneManager is a manager factory that always gives rm.
+type oneManager struct {
+	acktypes.AWSResourceManagerFactory
+	rm *resourceManager
+}
+
+func (f oneManager) ManagerFor(
+	ackcfg.Config, aws.Config, logr.Logger, *ackmetrics.Metrics, acktypes.Reconciler,
+	ackv1alpha1.AWSAccountID, ackv1alpha1.AWSRegion, ackv1alpha1.AWSResourceName,
+) (acktypes.AWSResourceManager, error) {
+	return f.rm, nil
+}
+
+// slotManager is what slot.Wrap needs of a controller manager.
+type slotManager struct{}
+
+func (slotManager) GetEventRecorderFor(string) record.EventRecorder { return record.NewFakeRecorder(1) }
+func (slotManager) GetClient() client.Client                        { return nil }
+
+// The same through the version-slot guard, which has a read of its own
+// before a delete.
+func TestDeleteInASlotRemovesWhatWasAttached(t *testing.T) {
+	changed := unresolved()
+	changed.ko.Spec.ListenerARN, changed.ko.Spec.CertificateARN = aws.String(listenerARN), aws.String(otherARN)
+	for name, r := range map[string]*resource{"unresolved": unresolved(), "resolved to another certificate": changed} {
+		t.Run(name, func(t *testing.T) {
+			s := &standIn{pages: twoPages()}
+			inner := standInManager(t, s)
+			f := oneManager{newResourceManagerFactory(), inner}
+			wrapped := slot.Wrap([]acktypes.AWSResourceManagerFactory{f}, "blue", slotManager{}, slot.GeneratedTags)
+			rm, err := wrapped[0].ManagerFor(ackcfg.Config{}, inner.clientcfg, logr.Discard(), nil, nil, "", region, "")
+			if err != nil {
+				t.Fatal(err)
+			}
+			observed, err := rm.ReadOne(context.Background(), r)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := rm.Delete(context.Background(), observed); err != nil {
 				t.Fatal(err)
 			}
 			want := call{action: "RemoveListenerCertificates", listener: listenerARN, certificate: extraARN}
