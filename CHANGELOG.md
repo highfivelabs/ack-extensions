@@ -46,6 +46,14 @@ design and the reasons are in `docs/plan.md`.
   Secret is gone**, with a version slot or without. It kept its finalizer,
   and the replication group kept running. Deleting a namespace, which
   removes both in no fixed order, was enough to cause it.
+- **An S3 `Object` is deleted from S3 even when its `bucketRef` cannot be
+  resolved**: the `Bucket` object is gone, not synced or in a terminal
+  state. The Kubernetes object went and the S3 object stayed, with nothing
+  said. The delete now takes the bucket from the ARN in the status. An
+  `Object` made to name another bucket (by `bucketRef`, or a `Bucket` made
+  again under the same name) is now refused with `ACK.Terminal`. It used to
+  leave its S3 object in the first bucket, and its delete could remove an
+  object it never put.
 - **An S3 `Object` can be deleted under a version slot** when the ConfigMap
   or Secret behind its content is gone, or S3 refuses the download (no
   `kms:Decrypt`, or an archived object). It kept its finalizer, and the

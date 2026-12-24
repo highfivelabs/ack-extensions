@@ -319,6 +319,28 @@ func TestS3Object(t *testing.T) {
 			t.Fatalf("retained object: %q (%v)", b, err)
 		}
 	})
+	t.Run("an object is deleted once ACK's Bucket is gone", func(t *testing.T) {
+		if err := env.Client.Delete(ctx, ackBucket); err != nil {
+			t.Fatal(err)
+		}
+		o := &s3v1.Object{}
+		if err := env.Client.Get(ctx, client.ObjectKey{Namespace: "default", Name: "index"}, o); err != nil {
+			t.Fatal(err)
+		}
+		if err := env.Client.Delete(ctx, o); err != nil {
+			t.Fatal(err)
+		}
+		harness.Eventually(t, 60*time.Second, "index gone from Kubernetes", func() error {
+			if err := env.Client.Get(ctx, client.ObjectKeyFromObject(o), o); err == nil {
+				return fmt.Errorf("still there")
+			}
+			return nil
+		})
+		if _, _, err := get("index.html"); err == nil {
+			t.Fatal("index.html left in S3")
+		}
+	})
+
 	t.Run("adopting matching content preserves the S3 version", func(t *testing.T) {
 		if _, err := api.PutBucketVersioning(ctx, &s3.PutBucketVersioningInput{
 			Bucket:                  aws.String(bucket),

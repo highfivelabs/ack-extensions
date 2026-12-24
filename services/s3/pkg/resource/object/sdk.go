@@ -20,6 +20,7 @@ import (
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
 	ackrtlog "github.com/aws-controllers-k8s/runtime/pkg/runtime/log"
 	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/aws-sdk-go-v2/aws/arn"
 	svcsdk "github.com/aws/aws-sdk-go-v2/service/s3"
 	svcsdktypes "github.com/aws/aws-sdk-go-v2/service/s3/types"
 	smithy "github.com/aws/smithy-go"
@@ -117,7 +118,14 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 	exit := rlog.Trace("rm.sdkFind")
 	defer func() { exit(err) }()
 	if rm.requiredFieldsMissingFromReadOneInput(r) {
+		if recorded := recordedARN(r.ko); recorded != "" {
+			// NotFound would end a delete with the object still in S3.
+			return nil, fmt.Errorf("the bucket of %s is not known", recorded)
+		}
 		return nil, ackerr.NotFound
+	}
+	if err := sameBucket(r.ko); err != nil {
+		return nil, err
 	}
 	bucket, key := r.ko.Spec.BucketName, r.ko.Spec.Key
 	head, err := rm.sdkapi.HeadObject(ctx, &svcsdk.HeadObjectInput{Bucket: bucket, Key: key})
@@ -205,6 +213,47 @@ func (rm *resourceManager) sdkFind(ctx context.Context, r *resource) (latest *re
 func (rm *resourceManager) setARN(ko *svcapitypes.Object) {
 	arn := ackv1alpha1.AWSResourceName(rm.ARNFromName(aws.ToString(ko.Spec.BucketName) + "/" + aws.ToString(ko.Spec.Key)))
 	ko.Status.ACKResourceMetadata.ARN = &arn
+}
+
+func recordedARN(ko *svcapitypes.Object) string {
+	if ko.Status.ACKResourceMetadata == nil || ko.Status.ACKResourceMetadata.ARN == nil {
+		return ""
+	}
+	return string(*ko.Status.ACKResourceMetadata.ARN)
+}
+
+// recordedBucket is the bucket in the ARN setARN recorded. The key, which
+// cannot change, says where the bucket ends: a bucket given as an access
+// point's ARN has slashes of its own.
+func recordedBucket(ko *svcapitypes.Object) (*string, error) {
+	recorded := recordedARN(ko)
+	a, err := arn.Parse(recorded)
+	if err != nil {
+		return nil, fmt.Errorf("status.ackResourceMetadata.arn %q: %w", recorded, err)
+	}
+	bucket, ok := strings.CutSuffix(a.Resource, "/"+aws.ToString(ko.Spec.Key))
+	if a.Service != "s3" || !ok || bucket == "" {
+		return nil, fmt.Errorf("status.ackResourceMetadata.arn %q is not the ARN of an S3 object with the key %q", recorded, aws.ToString(ko.Spec.Key))
+	}
+	return &bucket, nil
+}
+
+// sameBucket refuses a managed Object whose bucket is no longer the one
+// recorded, since bucketRef can come to name another. Going on would take
+// over an object this one never put, delete it later, and leave its own.
+func sameBucket(ko *svcapitypes.Object) error {
+	if recordedARN(ko) == "" || !containsFinalizer(ko, FinalizerString) {
+		return nil
+	}
+	bucket, err := recordedBucket(ko)
+	if err != nil {
+		return err
+	}
+	if *bucket != aws.ToString(ko.Spec.BucketName) {
+		return ackerr.NewTerminalError(fmt.Errorf("the object is in bucket %s, not %s: an Object's bucket cannot change; delete it and create another",
+			*bucket, aws.ToString(ko.Spec.BucketName)))
+	}
+	return nil
 }
 
 // tagging is the tags as PutObject's Tagging header takes them.

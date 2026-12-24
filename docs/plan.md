@@ -3320,12 +3320,16 @@ the name.
   (`s3.services.k8s.aws`), read as unstructured once synced (s3-controller
   is not a module here); its `spec.name`. Our fixed `Bucket`
   (`s3.aws.hfl.dev`) is reached by `bucketName`. The bucket and the key
-  are immutable. The recommendation's `kmsKeyRef` is not built: the key
+  are immutable: once the status has the object's ARN, a `bucketRef` that
+  comes to name another bucket is refused with `ACK.Terminal`.
+  The recommendation's `kmsKeyRef` is not built: the key
   is `kmsKeyID` (an ID, alias or ARN); a reference to ACK's KMS `Key`
   from the s3 manager is a later addition.
 - **Delete:** `DeleteObject`, the current version only (in a bucket with
   versioning S3 keeps a delete marker and the older versions, as
-  Terraform's default); `retain` keeps the object.
+  Terraform's default); `retain` keeps the object. The bucket comes from
+  the ARN in the status, so the delete does not need ACK's `Bucket`. When
+  that ARN cannot be read, the delete stops with an error.
 
 **Proven on moto** (`TestS3Object`): inline content with headers,
 metadata and tags in ACK's `Bucket` by `bucketRef` (the reference not
@@ -3334,7 +3338,8 @@ written back); nothing put again on a resync (the object's
 change alone not (the ETag unchanged); an object put outside Kubernetes
 put back; `contentFrom` a ConfigMap put again when only the ConfigMap's
 value changes; binary content from a Secret; the CRD refusing two
-contents and a changed key; delete, and `retain`. Unit tests: the body,
+contents and a changed key; delete, `retain`, and delete once ACK's
+`Bucket` is gone. Unit tests: the body,
 the tags header, the comparisons, and the resolution of `bucketRef` and
 `contentFrom` (`sdk_test.go`). **Not proven:** real S3 (live run
 pending): SSE-KMS (S3 then returns an ETag that is not the content's MD5,
