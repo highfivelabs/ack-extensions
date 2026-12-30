@@ -7,7 +7,7 @@
 #
 #   1. ack-generate apis, then controller, from services/<svc>/generator.yaml,
 #      services/<svc>/metadata.yaml and services/<svc>/templates (hook
-#      templates), with --api-group-suffix aws.hfl.dev (patch 0001);
+#      templates), with --api-group-suffix aws.hfl.dev;
 #   2. rewrite the generated imports of ACK's own controller module,
 #      github.com/aws-controllers-k8s/<svc>-controller/, to ours,
 #      github.com/highfivelabs/ack-extensions/services/<svc>/ (ACK's templates
@@ -34,14 +34,14 @@ SDK_VERSION="v1.34.0"         # UPSTREAM.md, "aws-sdk-go-v2 models"
 SDK_VERSION_FOR() {
   case "$1" in
     autoscaling) echo "v1.41.5" ;; # autoscaling-controller v1.5.0's aws-sdk-go-v2 version
-    cloudwatchlogs) echo "v1.41.5" ;; # cloudwatchlogs-controller v1.11.0's aws-sdk-go-v2 version
+    cloudwatchlogs) echo "v1.41.5" ;; # has every field our LogGroup copy reads
     ec2) echo "v1.41.5" ;;         # includes VolumeInitializationRate on LaunchTemplate EBS block devices
     efs) echo "v1.41.5" ;;         # efs-controller v1.9.0's aws-sdk-go-v2 version
     elasticache) echo "v1.41.5" ;; # matches go.mod aws-sdk-go-v2
-    elbv2) echo "v1.32.6" ;;       # elbv2-controller v1.9.0's ack-generate-metadata.yaml
+    elbv2) echo "v1.32.6" ;;       # elbv2-controller v1.9.0's; our kinds need no newer field
     pinpoint) echo "v1.48.0" ;;    # matches go.mod aws-sdk-go-v2
     redshift) echo "v1.47.3" ;;    # redshift-controller main 7b7f62e's ack-generate-metadata.yaml
-    s3) echo "v1.41.5" ;;          # s3-controller v1.15.0's ack-generate-metadata.yaml
+    s3) echo "v1.41.5" ;;          # s3-controller v1.17.0's ack-generate-metadata.yaml
     *) echo "${SDK_VERSION}" ;;
   esac
 }

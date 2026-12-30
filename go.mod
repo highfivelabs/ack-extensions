@@ -6,14 +6,14 @@ toolchain go1.27.5
 
 require (
 	github.com/aws-controllers-k8s/ec2-controller v1.23.1
-	github.com/aws-controllers-k8s/elbv2-controller v1.9.0
+	github.com/aws-controllers-k8s/elbv2-controller v1.13.0
 	github.com/aws-controllers-k8s/iam-controller v1.11.3
-	github.com/aws-controllers-k8s/kms-controller v1.7.0
-	github.com/aws-controllers-k8s/lambda-controller v1.19.0
-	github.com/aws-controllers-k8s/organizations-controller v1.7.0
-	github.com/aws-controllers-k8s/rds-controller v1.14.2
-	github.com/aws-controllers-k8s/runtime v0.67.0
-	github.com/aws-controllers-k8s/wafv2-controller v1.8.1
+	github.com/aws-controllers-k8s/kms-controller v1.9.0
+	github.com/aws-controllers-k8s/lambda-controller v1.21.0
+	github.com/aws-controllers-k8s/organizations-controller v1.9.0
+	github.com/aws-controllers-k8s/rds-controller v1.16.1
+	github.com/aws-controllers-k8s/runtime v0.69.1-0.20261228202239-6bc16442bb27
+	github.com/aws-controllers-k8s/wafv2-controller v1.11.0
 	github.com/aws/aws-sdk-go-v2 v1.48.0
 	github.com/aws/aws-sdk-go-v2/config v1.28.6
 	github.com/aws/aws-sdk-go-v2/credentials v1.17.47
@@ -28,7 +28,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/ecs v1.78.0
 	github.com/aws/aws-sdk-go-v2/service/efs v1.36.0
 	github.com/aws/aws-sdk-go-v2/service/elasticache v1.52.0
-	github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2 v1.43.8
+	github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2 v1.51.0
 	github.com/aws/aws-sdk-go-v2/service/eventbridge v1.36.7
 	github.com/aws/aws-sdk-go-v2/service/guardduty v1.52.6
 	github.com/aws/aws-sdk-go-v2/service/iam v1.38.8

@@ -1,5 +1,5 @@
 diff --git a/config/crd/bases/ecr.services.k8s.aws_repositories.yaml b/config/crd/bases/ecr.services.k8s.aws_repositories.yaml
-index 34a1388989b2..6e0091a3d185 100644
+index b9641d961e13..dacfc6d27eaf 100644
 --- a/config/crd/bases/ecr.services.k8s.aws_repositories.yaml
 +++ b/config/crd/bases/ecr.services.k8s.aws_repositories.yaml
 @@ -59,6 +59,9 @@ spec:
@@ -43,7 +43,7 @@ index 1215e4bf1411..e149295dc43c 100644
            skip_incomplete_check: {}
        EncryptionConfiguration.KMSKey:
 diff --git a/helm/crds/ecr.services.k8s.aws_repositories.yaml b/helm/crds/ecr.services.k8s.aws_repositories.yaml
-index 34a1388989b2..6e0091a3d185 100644
+index b9641d961e13..dacfc6d27eaf 100644
 --- a/helm/crds/ecr.services.k8s.aws_repositories.yaml
 +++ b/helm/crds/ecr.services.k8s.aws_repositories.yaml
 @@ -59,6 +59,9 @@ spec:

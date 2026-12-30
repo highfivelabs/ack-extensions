@@ -15,7 +15,7 @@
 //
 // Modified by High Five Labs for ack-extensions: the tag calls (getTags,
 // syncTags and the conversions) are copied from
-// aws-controllers-k8s/eventbridge-controller v1.9.2 (fd084a0b),
+// aws-controllers-k8s/eventbridge-controller v1.11.0 (dbc5041b),
 // pkg/resource/event_bus/hooks.go. Changes: package; Organizations' client
 // and its ResourceId field names, and ListTagsForResource's paging; the
 // policy summary hooks (setFromPolicy) are written here.

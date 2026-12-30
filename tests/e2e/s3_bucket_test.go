@@ -24,7 +24,7 @@ import (
 	"github.com/highfivelabs/ack-extensions/services/s3/pkg/extend/bucket"
 )
 
-// s3.aws.hfl.dev Bucket: ACK s3-controller v1.15.0's Bucket, copied and
+// s3.aws.hfl.dev Bucket: ACK s3-controller v1.17.0's Bucket, copied and
 // fixed (docs/plan.md section 6.38). s3-controller panics reading a
 // bucket whose GetBucketEncryption answers
 // ServerSideEncryptionConfigurationNotFoundError, which moto 5.2.5 does

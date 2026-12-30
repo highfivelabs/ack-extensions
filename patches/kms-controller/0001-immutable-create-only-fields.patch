@@ -1,5 +1,5 @@
 diff --git a/config/crd/bases/kms.services.k8s.aws_aliases.yaml b/config/crd/bases/kms.services.k8s.aws_aliases.yaml
-index e54c67d001ac..51d2acbdef46 100644
+index 5e665c6d8ac5..9acacdf5b0b6 100644
 --- a/config/crd/bases/kms.services.k8s.aws_aliases.yaml
 +++ b/config/crd/bases/kms.services.k8s.aws_aliases.yaml
 @@ -54,6 +54,9 @@ spec:
@@ -25,7 +25,7 @@ index 9a34ddaacba1..1f397c7d1a44 100644
        TargetKeyId:
          is_required: true
 diff --git a/helm/crds/kms.services.k8s.aws_aliases.yaml b/helm/crds/kms.services.k8s.aws_aliases.yaml
-index e54c67d001ac..51d2acbdef46 100644
+index 5e665c6d8ac5..9acacdf5b0b6 100644
 --- a/helm/crds/kms.services.k8s.aws_aliases.yaml
 +++ b/helm/crds/kms.services.k8s.aws_aliases.yaml
 @@ -54,6 +54,9 @@ spec:

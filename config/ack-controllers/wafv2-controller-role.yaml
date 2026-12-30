@@ -1,4 +1,4 @@
-# Copied from aws-controllers-k8s/wafv2-controller v1.8.1 (d910e96f94d5b860cffc5dde648e87bafe94689c)
+# Copied from aws-controllers-k8s/wafv2-controller v1.11.0 (86d2847a6cf3f281f0dd8330153237b935067936)
 # config/rbac/cluster-role-controller.yaml. Modified by High Five Labs for
 # ack-extensions: renamed ack-wafv2-controller -> ack-extensions-ack-wafv2-controller
 # (hack/ack-controllers.sh). SPDX-License-Identifier: Apache-2.0

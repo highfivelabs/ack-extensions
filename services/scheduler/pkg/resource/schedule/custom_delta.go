@@ -14,8 +14,8 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // Modified by High Five Labs for ack-extensions: copied from
-// aws-controllers-k8s/applicationautoscaling-controller v1.9.0
-// (009baef3), pkg/resource/scalable_target/custom_delta.go. Changes:
+// aws-controllers-k8s/applicationautoscaling-controller v1.11.0
+// (6bdf5954), pkg/resource/scalable_target/custom_delta.go. Changes:
 // package; the fields are a schedule's server defaults instead of
 // ScalableTarget's SuspendedState.
 

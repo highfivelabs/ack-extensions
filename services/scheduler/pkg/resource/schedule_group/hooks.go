@@ -14,7 +14,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // Modified by High Five Labs for ack-extensions: copied from
-// aws-controllers-k8s/eventbridge-controller v1.9.2 (fd084a0b),
+// aws-controllers-k8s/eventbridge-controller v1.11.0 (dbc5041b),
 // pkg/resource/event_bus/hooks.go. Changes: package; the Scheduler client
 // and its ResourceArn field names; the resource policy (PutPermission,
 // RemovePermission) dropped, since a schedule group has none.
