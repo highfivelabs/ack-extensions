@@ -211,7 +211,8 @@ func (rm *resourceManager) addRetentionToSpec(
 }
 
 // customPreCompare ensures that default values of types are initialised and
-// server side defaults are excluded from the delta.
+// server side defaults are excluded from the delta. Subscription filters are
+// compared by name, treating an unset distribution as the default.
 func customPreCompare(
 	delta *ackcompare.Delta,
 	a *resource,
@@ -225,6 +226,11 @@ func customPreCompare(
 	if b.ko.Spec.RetentionDays == nil {
 		b.ko.Spec.RetentionDays = &retention
 	}
+
+	toAdd, toRemove := compareSubscriptionFilters(a.ko.Spec.SubscriptionFilters, b.ko.Spec.SubscriptionFilters)
+	if len(toAdd) > 0 || len(toRemove) > 0 {
+		delta.Add("Spec.SubscriptionFilters", a.ko.Spec.SubscriptionFilters, b.ko.Spec.SubscriptionFilters)
+	}
 }
 
 func compareSubscriptionFilters(
@@ -233,7 +239,7 @@ func compareSubscriptionFilters(
 	for _, subscriptionFilters := range desired {
 		found := false
 		for _, subscriptionFilters2 := range observed {
-			if *subscriptionFilters.FilterName == *subscriptionFilters2.FilterName {
+			if aws.ToString(subscriptionFilters.FilterName) == aws.ToString(subscriptionFilters2.FilterName) {
 				// if the filter was modified then we need to update it. We do not flag the
 				// subscription filter as found, so that we allow the controller to update it.
 				if !equalSubscriptionFilters(*subscriptionFilters, *subscriptionFilters2) {
@@ -250,7 +256,7 @@ func compareSubscriptionFilters(
 	for _, subscriptionFilters := range observed {
 		found := false
 		for _, subscriptionFilters2 := range desired {
-			if *subscriptionFilters.FilterName == *subscriptionFilters2.FilterName {
+			if aws.ToString(subscriptionFilters.FilterName) == aws.ToString(subscriptionFilters2.FilterName) {
 				found = true
 				break
 			}
@@ -279,11 +285,14 @@ func equalSubscriptionFilters(a, b svcapitypes.PutSubscriptionFilterInput) bool 
 	if !equalStrings(a.RoleARN, b.RoleARN) {
 		return false
 	}
-	if a.Distribution == nil {
-		return *b.Distribution == defaultDistribution
-	} else {
-		return *a.Distribution == *b.Distribution
+	return distributionOrDefault(a.Distribution) == distributionOrDefault(b.Distribution)
+}
+
+func distributionOrDefault(distribution *string) string {
+	if distribution == nil || *distribution == "" {
+		return defaultDistribution
 	}
+	return *distribution
 }
 
 func (rm *resourceManager) getSubscriptionFilters(ctx context.Context, name *string) ([]*svcapitypes.PutSubscriptionFilterInput, error) {

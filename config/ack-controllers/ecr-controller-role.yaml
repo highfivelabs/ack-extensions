@@ -1,4 +1,4 @@
-# Copied from aws-controllers-k8s/ecr-controller v1.11.1 (72590cedeb2a4a92d086175762a97aa2ed2bc979)
+# Copied from aws-controllers-k8s/ecr-controller v1.13.0 (1eef7265b253512b8921c6661a0e0f24921f1579)
 # config/rbac/cluster-role-controller.yaml. Modified by High Five Labs for
 # ack-extensions: renamed ack-ecr-controller -> ack-extensions-ack-ecr-controller
 # (hack/ack-controllers.sh). SPDX-License-Identifier: Apache-2.0

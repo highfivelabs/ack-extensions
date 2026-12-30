@@ -1,5 +1,5 @@
 diff --git a/config/crd/bases/s3control.services.k8s.aws_accesspoints.yaml b/config/crd/bases/s3control.services.k8s.aws_accesspoints.yaml
-index 9d3203dfed9b..4d2b9b1553d2 100644
+index 9f376b04b88f..aba5219a9bd8 100644
 --- a/config/crd/bases/s3control.services.k8s.aws_accesspoints.yaml
 +++ b/config/crd/bases/s3control.services.k8s.aws_accesspoints.yaml
 @@ -63,6 +63,9 @@ spec:
@@ -62,7 +62,7 @@ index 54b726daa6b8..0bf56784f353 100644
        # for a general purpose bucket it holds the bucket NAME, and for an S3 on
        # Outposts bucket it holds an ARN of the form
 diff --git a/helm/crds/s3control.services.k8s.aws_accesspoints.yaml b/helm/crds/s3control.services.k8s.aws_accesspoints.yaml
-index 9d3203dfed9b..4d2b9b1553d2 100644
+index 9f376b04b88f..aba5219a9bd8 100644
 --- a/helm/crds/s3control.services.k8s.aws_accesspoints.yaml
 +++ b/helm/crds/s3control.services.k8s.aws_accesspoints.yaml
 @@ -63,6 +63,9 @@ spec:

@@ -1,4 +1,4 @@
-# Copied from aws-controllers-k8s/rds-controller v1.14.2 (ca4f0d529241be52349f6b38478be0cb4b9acb53)
+# Copied from aws-controllers-k8s/rds-controller v1.16.1 (8f70d6d2d9ca630dbaa59d48857dc70494f94cfd)
 # config/rbac/cluster-role-controller.yaml. Modified by High Five Labs for
 # ack-extensions: renamed ack-rds-controller -> ack-extensions-ack-rds-controller
 # (hack/ack-controllers.sh). SPDX-License-Identifier: Apache-2.0

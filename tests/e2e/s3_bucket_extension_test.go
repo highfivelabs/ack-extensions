@@ -37,7 +37,7 @@ import (
 // does it: the Bucket carries ACK's finalizer and the status ACK writes
 // once it has made the bucket (status.ackResourceMetadata), and on delete
 // the test calls DeleteBucket until it succeeds and then removes ACK's
-// finalizer. ACK's CRD is the copy in hack/ack-crds (s3-controller v1.15.0,
+// finalizer. ACK's CRD is the copy in hack/ack-crds (s3-controller v1.17.0,
 // UPSTREAM.md).
 func TestBucketExtension(t *testing.T) {
 	env, _ := harness.StartControllers(t, "s3", nil, harness.Controller{Args: []string{"--aws-endpoint-use-path-style=true"}})

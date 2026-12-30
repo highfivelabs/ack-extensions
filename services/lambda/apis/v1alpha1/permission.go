@@ -12,7 +12,7 @@ import (
 // policy (AddPermission): it lets a service or account invoke the
 // function, as S3 notifications, an ALB target group, EventBridge rules
 // and SNS subscriptions need. The fields after functionName and qualifier
-// are those of ACK's own AddPermissionInput (lambda-controller v1.19.0,
+// are those of ACK's own AddPermissionInput (lambda-controller v1.21.0,
 // Alias.spec.permissions). Lambda cannot change a statement, so every
 // field is immutable.
 //

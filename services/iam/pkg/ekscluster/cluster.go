@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Package ekscluster is ACK's eks Cluster (eks.services.k8s.aws/v1alpha1,
-// eks-controller v1.26.0, apis/v1alpha1/cluster.go), reduced to what
+// eks-controller v1.29.2, apis/v1alpha1/cluster.go), reduced to what
 // iam.aws.hfl.dev OpenIDConnectProvider.spec.urlRef reads.
 package ekscluster
 

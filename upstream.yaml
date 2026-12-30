@@ -17,24 +17,28 @@ schema: 1
 pins:
   - name: code-generator
     repo: aws-controllers-k8s/code-generator
-    version: v0.67.0
-    commit: 5a7bcc2cc51b71344ec1f64d235e158731970bea
+    branch: main
+    commit: 21ccba28254c7dd50e46c6bdc5d141dac1833505
+    commit_date: "2026-12-29"
+    nearest_release: v0.69.0
     patches: patches/code-generator
     use: third_party/code-generator, patched, built as bin/ack-generate (hack/upstream.sh)
   - name: runtime
     repo: aws-controllers-k8s/runtime
-    version: v0.67.0
-    commit: 6655c7437e711aa149dbaf7956b2540ee93dc4b2
+    branch: main
+    commit: 6bc16442bb27f314357f990ce95bd05a8d7c9e35
+    commit_date: "2026-12-28"
+    nearest_release: v0.69.0
     use: Go module
   - name: rds-controller
     repo: aws-controllers-k8s/rds-controller
-    version: v1.14.2
-    commit: ca4f0d529241be52349f6b38478be0cb4b9acb53
+    version: v1.16.1
+    commit: 8f70d6d2d9ca630dbaa59d48857dc70494f94cfd
     use: Go module (API types our kinds reference)
   - name: applicationautoscaling-controller
     repo: aws-controllers-k8s/applicationautoscaling-controller
-    version: v1.9.0
-    commit: 009baef3a28e7d8a49a61c520eb6c537c674d52b
+    version: v1.11.0
+    commit: 6bdf5954a7e12ccebab6f969252b0171c9159edb
     use: copied from; the SDK client at its version
   - name: autoscaling-controller
     repo: aws-controllers-k8s/autoscaling-controller
@@ -43,8 +47,8 @@ pins:
     use: the SDK client at its version
   - name: kms-controller
     repo: aws-controllers-k8s/kms-controller
-    version: v1.7.0
-    commit: 57250fba83d58aeb84a3ec2770cf3e9b45708895
+    version: v1.9.0
+    commit: efed63f2e9df1e45ba4d5c6550302a8a49355871
     use: Go module (API types ReplicaKey references)
   - name: ec2-controller
     repo: aws-controllers-k8s/ec2-controller
@@ -53,36 +57,36 @@ pins:
     use: Go module (API types our references name); copied from (pkg/tags, hooks); the SDK client at its version; its controller runs ACK's side of TestAdoptFromACK
   - name: ecr-controller
     repo: aws-controllers-k8s/ecr-controller
-    version: v1.11.1
-    commit: 72590cedeb2a4a92d086175762a97aa2ed2bc979
+    version: v1.13.0
+    commit: 1eef7265b253512b8921c6661a0e0f24921f1579
     use: ACK's ECR kinds are left to it; the SDK client at its version
   - name: eventbridge-controller
     repo: aws-controllers-k8s/eventbridge-controller
-    version: v1.9.2
-    commit: fd084a0bb4d9025f294516d6319b88293be1de8d
+    version: v1.11.0
+    commit: dbc5041b6786e63a57aff41903e42f0552782ea3
     use: copied from (event_bus hooks); the SDK client at its version
   - name: secretsmanager-controller
     repo: aws-controllers-k8s/secretsmanager-controller
-    version: v1.8.2
+    version: v1.10.0
     use: the SDK client the end-to-end tests use, at its version
   - name: wafv2-controller
     repo: aws-controllers-k8s/wafv2-controller
-    version: v1.8.1
-    commit: d910e96f94d5b860cffc5dde648e87bafe94689c
+    version: v1.11.0
+    commit: 86d2847a6cf3f281f0dd8330153237b935067936
     use: Go module (API types WebACLAssociation references)
   - name: elbv2-controller
     repo: aws-controllers-k8s/elbv2-controller
-    version: v1.9.0
+    version: v1.13.0
     use: Go module (API types WebACLAssociation's resourceRef, Permission's targetGroupRef and ListenerCertificate's listenerRef reference); the ELBv2 SDK client at its version
   - name: acm-controller
     repo: aws-controllers-k8s/acm-controller
-    version: v1.11.0
-    commit: ae641dedff0e907474959e627ebef688c16564dc
+    version: v1.13.0
+    commit: 0c29bcc8d1572279f243e73182ff4bb9602f2545
     use: not a module; the fields of Certificate that ListenerCertificate's certificateRef reads are mirrored (services/elbv2/pkg/ackmirrors), and its CRD is copied into hack/ack-crds for the tests
   - name: lambda-controller
     repo: aws-controllers-k8s/lambda-controller
-    version: v1.19.0
-    commit: 86905357482d01538cb00ab28d59c6af5c46e6f4
+    version: v1.21.0
+    commit: 63469e1a27aab5f777266dca0c09c9eb72a31d32
     use: Go module (API types Permission references)
   - name: iam-controller
     repo: aws-controllers-k8s/iam-controller
@@ -91,33 +95,35 @@ pins:
     use: Go module (API types of Role and Policy); its OpenIDConnectProvider generator entry, hook template and hand-written code copied for our fixed copy (iam.aws.hfl.dev OpenIDConnectProvider)
   - name: eks-controller
     repo: aws-controllers-k8s/eks-controller
-    version: v1.26.0
-    commit: 2549d1be1a9f1841aaf3a4303a0d5696ea941473
-    use: not a module (needs a newer aws-sdk-go-v2); its Cluster CRD copied for the tests; OpenIDConnectProvider's urlRef reads a Cluster through a mirror of the fields it needs
+    version: v1.29.2
+    commit: 2043d8863cdda163947ced956862d58e7c76f4fc
+    use: not a module; its Cluster CRD copied for the tests; OpenIDConnectProvider's urlRef reads a Cluster through a mirror of the fields it needs
   - name: organizations-controller
     repo: aws-controllers-k8s/organizations-controller
-    version: v1.7.0
-    commit: 5824700fd7
+    version: v1.9.0
+    commit: 976397a46f4556b02540a907a01246641e68f91b
     use: Go module (API types of Account and OrganizationalUnit, which AccountPlacement, DelegatedAdministrator and PolicyAttachment reference); ACK's Account and OrganizationalUnit are left to it; the SDK client at its version
   - name: s3control-controller
     repo: aws-controllers-k8s/s3control-controller
-    version: v1.9.0
-    commit: 2ee9ccbfaaaa36ad2105143502a902e03906bfd8
+    version: v1.11.0
+    commit: feda378c2ab7f7908342fd11eab1e9c305495e2a
     use: ACK's AccessPoint is left to it; the SDK client at its version
   - name: s3-controller
     repo: aws-controllers-k8s/s3-controller
-    version: v1.15.0
-    commit: 874152a6dbff23e60fcbaf8eda1a074121207ee0
+    version: v1.17.0
+    commit: 49e61c17d360fb4948797edc9f20197c87328f8a
     use: not a module; ACK's Bucket is left to it, extended by our s3 manager; its Bucket CRD copied for the tests; its generator.yaml, hook templates and hand-written Bucket code copied for our fixed copy (s3.aws.hfl.dev Bucket); the SDK client at its version
   - name: cloudtrail-controller
     repo: aws-controllers-k8s/cloudtrail-controller
-    version: v1.10.0
-    commit: 2cffdfa083fc390d5d9ad4ddb3ed468417ecd641
+    version: v1.11.0
+    commit: a1747b71d6db7b92d185846b3a05e432b849a15b
     use: not a module; ACK's Trail and EventDataStore are left to it, extended by our cloudtrail manager; its Trail CRD copied for the tests; the SDK client at its version
   - name: cloudwatchlogs-controller
     repo: aws-controllers-k8s/cloudwatchlogs-controller
-    version: v1.11.0
-    commit: 7f4e9382b1affeb5280724bd7c01a5022fe54f72
+    branch: main
+    commit: dd0d654e18e2416c8f087625a3a2d1142e825006
+    commit_date: "2026-12-28"
+    nearest_release: v1.12.0
     use: not a module; its LogGroup generator entry, hook templates and hand-written code copied for our fixed copy (cloudwatchlogs.aws.hfl.dev LogGroup with logGroupClass)
   - name: efs-controller
     repo: aws-controllers-k8s/efs-controller
@@ -141,7 +147,7 @@ pins:
   - name: aws-sdk-go-v2 models (elbv2)
     repo: aws/aws-sdk-go-v2
     version: v1.32.6
-    use: the Smithy model the generator reads for elbv2, the version elbv2-controller was generated from
+    use: the Smithy model the generator reads for elbv2, elbv2-controller v1.9.0's, kept while our elbv2 kinds use no newer field
   - name: aws-sdk-go-v2 models (redshift)
     repo: aws/aws-sdk-go-v2
     version: v1.47.3
@@ -149,7 +155,7 @@ pins:
   - name: aws-sdk-go-v2 models (s3)
     repo: aws/aws-sdk-go-v2
     version: v1.41.5
-    use: the Smithy models the generator reads for s3 alone, s3-controller v1.15.0's, so our copy of its Bucket is generated the same
+    use: the Smithy models the generator reads for s3 alone, s3-controller v1.17.0's, so our copy of its Bucket is generated the same
 
 pull_requests:
   - ref: aws-controllers-k8s/cloudwatchlogs-controller#61
@@ -187,22 +193,10 @@ pull_requests:
     read_on: "2026-11-09"
     role: copied
     for: ReplicationConfiguration
-  - ref: aws-controllers-k8s/code-generator#762
-    head: 1dd3ca96ee18c6af9f73d0edca75f66cf45005d9
-    read_on: "2026-11-10"
-    role: watched
-    for: "offered by us: patch 0001 (--api-group-suffix), plus the same flag for release"
-  - ref: aws-controllers-k8s/code-generator#763
-    head: 8c009dd85d7f33ca22e9f983a87584ca1aad7eff
-    read_on: "2026-11-10"
-    role: watched
-    for: "offered by us: patch 0002 (CreateVolume off the shame list), with a test"
 
 patches:
   - {file: patches/applicationautoscaling-controller/0001-immutable-create-only-fields.patch, pin: applicationautoscaling-controller, what: "marks the spec fields CloudFormation lists as create-only `is_immutable` (generator.yaml, and the CRD rule it emits), generated by `hack/ack-immutable.sh` (`docs/immutable-create-only.md`); not applied to anything this repository builds or installs", upstream_candidate: "yes: upstream text prepared, not yet offered (BND-502)"}
   - {file: patches/autoscaling-controller/0001-immutable-create-only-fields.patch, pin: autoscaling-controller, what: "marks the spec fields CloudFormation lists as create-only `is_immutable` (generator.yaml, and the CRD rule it emits), generated by `hack/ack-immutable.sh` (`docs/immutable-create-only.md`); not applied to anything this repository builds or installs", upstream_candidate: "yes: upstream text prepared, not yet offered (BND-502)"}
-  - {file: patches/code-generator/0001-api-group-suffix-flag.patch, pin: code-generator, what: "adds `--api-group-suffix` to `ack-generate apis` and `controller`, so kinds generate into `<service>.aws.hfl.dev`; the generator already supports a suffix internally (its Crossplane path uses one) but its ACK commands always pass the default", upstream_candidate: "offered as aws-controllers-k8s/code-generator#762 (2026-11-10), which also passes the flag to `release`"}
-  - {file: patches/code-generator/0002-sdk-v2-createvolume-output-shape.patch, pin: code-generator, what: "takes EC2's `CreateVolume` off the generator's \"shame list\" of operations whose output keeps the v1 SDK's shape name: in aws-sdk-go-v2 the output is `CreateVolumeOutput`, and with the list entry the generator writes `*ec2.Volume`, which v2 does not have, so a generated `Volume` does not compile", upstream_candidate: "offered as aws-controllers-k8s/code-generator#763 (2026-11-10), with an assertion in `TestEC2_Volume`; the other EC2 entries (`CreateSnapshot`, `AttachVolume`, `DetachVolume`) are probably the same case and were left alone"}
   - {file: patches/code-generator/0003-slot-guard.patch, pin: code-generator, what: "the version-slot guard (`docs/slot-moves.md`): the `main.go` template binds `--slot`, adds the slot tag to ACK's default tags and wraps the resource manager factories with `pkg/slot`; the `registry.go` template adds the RBAC marker for core events (the guard's `SlotMismatch` events)", upstream_candidate: "no: ours alone (it imports `pkg/slot`, an ack-extensions package)"}
   - {file: patches/code-generator/0004-extend-ack-kinds.patch, pin: code-generator, what: "the `main.go` template calls `pkg/extend`'s `Setup` once ACK's service controller is bound to the manager, so a service's hand-written code can add controllers that extend ACK's own kinds (`docs/extensions.md`)", upstream_candidate: "no: ours alone (it imports `pkg/extend`)"}
   - {file: patches/code-generator/0005-reconcile-policy.patch, pin: code-generator, what: "the `main.go` template wraps the slot-guarded resource manager factories with `pkg/reconcilepolicy`, so every generated manager honours `krm.hfl.dev/reconcile-policy` (`pause`: no AWS call; `observe`: reads and reports drift, never writes; `docs/reconcile-policy.md`)", upstream_candidate: "no: ours alone (it imports `pkg/reconcilepolicy`)"}

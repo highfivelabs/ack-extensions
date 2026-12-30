@@ -17,7 +17,7 @@
 // aws-controllers-k8s/kms-controller pull request #112 (head eb4057e4),
 // apis/v1alpha1/replica_key.go. Changes: the generator's header is replaced
 // by this note (the kind is written by hand here); the field documentation
-// is shortened; Tag and KeyMetadata are ACK kms-controller v1.7.0's own
+// is shortened; Tag and KeyMetadata are ACK kms-controller v1.9.0's own
 // types, as the pull request's are; keyID and keyRef are exactly one, and
 // keyID is immutable; a short name and print columns as our other kinds
 // have.

@@ -125,6 +125,16 @@ func (rm *resourceManager) sdkFind(
 		} else {
 			ko.Spec.LogGroupClass = nil
 		}
+		if elem.LogGroupName != nil {
+			if ko.Spec.Name != nil {
+				if *elem.LogGroupName != *ko.Spec.Name {
+					continue
+				}
+			}
+			ko.Spec.Name = elem.LogGroupName
+		} else {
+			ko.Spec.Name = nil
+		}
 		if elem.MetricFilterCount != nil {
 			metricFilterCountCopy := int64(*elem.MetricFilterCount)
 			ko.Status.MetricFilterCount = &metricFilterCountCopy

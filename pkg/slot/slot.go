@@ -298,9 +298,7 @@ func (g *guard) refuse(holder string, objs ...acktypes.AWSResource) error {
 	msg := fmt.Sprintf("cloud resource is held by slot %s; this controller is slot %s", holder, g.slot)
 	reason := Reason
 	for _, o := range objs {
-		if cm, ok := o.(acktypes.ConditionManager); ok {
-			ackcondition.SetTerminal(cm, corev1.ConditionTrue, &msg, &reason)
-		}
+		ackcondition.SetTerminal(o, corev1.ConditionTrue, &msg, &reason)
 	}
 	if g.rec != nil && len(objs) > 0 {
 		g.rec.Event(objs[0].RuntimeObject(), corev1.EventTypeWarning, Reason, msg)

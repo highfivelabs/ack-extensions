@@ -126,15 +126,15 @@ for one controller, for each of our services:
 `task check` fails if it changes anything committed. Generation is
 deterministic: two runs give identical trees.
 
-**One patch to the generator**, `patches/code-generator/0001`, adds
-`--api-group-suffix`. The generator already supports another group
-suffix internally (its Crossplane mode passes one), but its ACK commands
-always use `services.k8s.aws`. The patch should go upstream.
+**The group suffix.** Our kinds are generated with the generator's
+`--api-group-suffix` flag, which began as our patch 0001 and is upstream
+(code-generator#762, merged 2026-12-22). The patches left to the
+generator are listed in `UPSTREAM.md`.
 
 **What is not forked.** ACK's runtime and the controllers whose kinds we
 reference come in as Go modules at released versions, unchanged. Only the
 generator is fetched as source (it is a tool, not linked), at the pin,
-with the patch.
+with the patches.
 
 ## 3. Keeping in step with ACK
 
@@ -162,6 +162,8 @@ So:
   procedure below still applies, with `main` commits in place of release
   tags). A controller whose `main` will not build with the others stays
   at its last good commit, recorded in `UPSTREAM.md` with the reason.
+  As built, a controller whose released image the operator runs stays on
+  releases, since its `main` has no image (section 7.7).
 - **Our latest build is ACK `main` + our fixes + our extensions.** What
   ACK's `main` has and no release has yet ships in our build; our fixes
   ship as `patches/` and fixed copies (below); our kinds ship as ours.
@@ -205,22 +207,25 @@ So:
 - `UPSTREAM.md` holds the pins (code generator, runtime, the referenced
   controllers, the SDK model tag) and a table of every copied file with
   its source commit and change. Each copied file says so in its header.
-- **Moving the pin.** ACK releases the runtime and generator together
-  (`v0.67.0` both), and controllers follow within days. A move takes all
-  of them to one ACK release:
-  1. Update `UPSTREAM.md`'s generator commit and `go.mod`'s runtime and
-     controller versions.
-  2. Run `task upstream generate`, then `task check`.
+- **Moving the pin.** Each source moves on its own, at least weekly: the
+  generator and runtime to `main`, a controller this repository only
+  copies from to `main`, and a controller whose released image the
+  operator runs to its newest release. A source that conflicts with our
+  copy, or widens a manager's permissions, is held and listed with its
+  reason in `UPSTREAM.md`.
+  1. Update `upstream.yaml`, `UPSTREAM.md` and `go.mod`'s runtime and
+     controller versions; re-copy or merge the copied files that changed.
+  2. Run `task upstream generate`, `hack/ack-controllers.sh`,
+     `task ack:immutable`, `task upstream:yaml-render`, then `task check`.
 
-  elbv2-controller is a direct Go module at `v1.9.0` (since 2026-11-16,
+  elbv2-controller is a direct Go module (since 2026-11-16,
   for `WebACLAssociation`'s `resourceRef` and `Permission`'s
   `targetGroupRef`; `UPSTREAM.md`), kept by the builder's answer
   (2026-11-17, item ACKELBV2: "ACKELBV2: as recommended (Yes: it was
   already in the dependency graph indirectly (v1.7.0); importing it
   directly gives the reference code real types and CRDs. The catalog pins
   v1.10.0, which needs a newer ACK runtime; move to it with the next
-  runtime pin bump.)"). The next runtime pin move takes it to the
-  catalog's `v1.10.0`.
+  runtime pin bump.)"). It moved past `v1.10.0` on 2026-12-30.
 
   Keep the AWS SDK modules at the versions ACK's controllers use, so
   shared dependencies are the ones ACK tests with. Adding the EC2 client
@@ -1650,11 +1655,11 @@ request adds it. `aws-controllers-k8s/ebs-controller` is an empty
 scaffold for the EBS direct API (snapshot blocks), not for volumes.
 
 **Generated** from `CreateVolume`, `DescribeVolumes` and `DeleteVolume`.
-It needs patch 0002 to the generator: `CreateVolume` was on the
+It needed a change to the generator: `CreateVolume` was on the
 generator's list of operations whose output keeps the v1 SDK's shape
 name, so the generated code called for `*ec2.Volume`, which SDK v2 does
-not have (`UPSTREAM.md`, Patches). With the patch, only `services/ec2`
-regenerates differently.
+not have. That change was our patch 0002 and is upstream
+(code-generator#763).
 
 - **Update:** `ModifyVolume` changes the size, type, IOPS, throughput and
   multi-attach; the tags are synced as for the gateways. Tags go on
