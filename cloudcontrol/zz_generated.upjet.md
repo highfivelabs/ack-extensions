@@ -9,13 +9,13 @@
 | Cloud Control kinds served | 1433 |
 | with an Upjet resource | 529 |
 | of those, not tested by Upjet's maintainers | 85 |
-| kinds with a reference field, before (the overlay alone) | 11 |
+| kinds with a reference field, before (the overlay alone) | 12 |
 | kinds with a reference field, after (with Upjet's) | 186 |
-| reference fields, before | 21 |
+| reference fields, before | 22 |
 | reference fields, after | 245 |
-| Upjet references applied | 224 |
+| Upjet references applied | 223 |
 | Upjet references the overlay already had | 14 |
-| Upjet references that disagree (listed, not applied) | 6 |
+| Upjet references that disagree (listed, not applied) | 7 |
 | Upjet references not applied (reason in the CSV) | 490 |
 | example checks | fixture 194, not-expressible 419 |
 | id checks | agrees 326, differs 96, listed 141 |
@@ -95,7 +95,6 @@
 | `AWS::Logs::LogStream` | `LogGroupName` | `logGroupRef` | `LogGroup.cloudwatchlogs.services.k8s.aws` | `spec.name` | `hack/upjet/provider-upjet-aws.json:55958` | `apis/cluster/cloudwatchlogs/v1beta1/zz_stream_types.go:57` |
 | `AWS::MSK::BatchScramSecret` | `ClusterArn` | `clusterRef` | `Cluster.kafka.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:57955` | `apis/cluster/kafka/v1beta1/zz_scramsecretassociation_types.go:70` |
 | `AWS::MSK::ClusterPolicy` | `ClusterArn` | `clusterRef` | `Cluster.kafka.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:58718` | `apis/cluster/kafka/v1beta1/zz_clusterpolicy_types.go:47` |
-| `AWS::RDS::Integration` | `KMSKeyId` | `kmsKeyRef` | `Key.kms.services.k8s.aws` | `status.keyID` | `hack/upjet/provider-upjet-aws.json:66220` | `apis/cluster/rds/v1beta1/zz_integration_types.go:132` |
 | `AWS::RDS::Integration` | `SourceArn` | `sourceRef` | `DBCluster.rds.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:66227` | `apis/cluster/rds/v1beta1/zz_integration_types.go:151` |
 | `AWS::SSM::MaintenanceWindowTarget` | `WindowId` | `windowRef` | `MaintenanceWindow.ssm.cloudcontrol.aws.hfl.dev` | `status.windowId` | `hack/upjet/provider-upjet-aws.json:78329` | `apis/cluster/ssm/v1beta1/zz_maintenancewindowtarget_types.go:109` |
 | `AWS::SSM::MaintenanceWindowTask` | `ServiceRoleArn` | `serviceRoleRef` | `Role.iam.services.k8s.aws` | `status.ackResourceMetadata.arn` | `hack/upjet/provider-upjet-aws.json:78422` | `apis/cluster/ssm/v1beta2/zz_maintenancewindowtask_types.go:266` |
@@ -263,6 +262,7 @@ The overlay is kept; each is a gap to settle by hand.
 | `AWS::EC2::RouteTable` | `vpc_id` | types.yaml names VPC.ec2.cloudcontrol.aws.hfl.dev status.vpcId; Upjet's gives VPC.ec2.services.k8s.aws status.vpcID (types.yaml kept) | `hack/upjet/provider-upjet-aws.json:30689` |
 | `AWS::EC2::NatGateway` | `subnet_id` | types.yaml names Subnet.ec2.cloudcontrol.aws.hfl.dev status.subnetId; Upjet's gives Subnet.ec2.services.k8s.aws status.subnetID (types.yaml kept) | `hack/upjet/provider-upjet-aws.json:29539` |
 | `AWS::EC2::NatGateway` | `vpc_id` | types.yaml names VPC.ec2.cloudcontrol.aws.hfl.dev status.vpcId; Upjet's gives VPC.ec2.services.k8s.aws status.vpcID (types.yaml kept) | `hack/upjet/provider-upjet-aws.json:29546` |
+| `AWS::RDS::Integration` | `kms_key_id` | types.yaml names Key.kms.services.k8s.aws status.ackResourceMetadata.arn; Upjet's gives Key.kms.services.k8s.aws status.keyID (types.yaml kept) | `hack/upjet/provider-upjet-aws.json:66220` |
 
 ## Upjet references not applied, by reason
 

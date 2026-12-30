@@ -77,7 +77,7 @@ spec:
                     it cannot change after the resource is made'
                   rule: self == oldSelf
               kmsKeyRef:
-                description: 'A reference to a Key (kms.services.k8s.aws) whose status.keyID
+                description: 'A reference to a Key (kms.services.k8s.aws) whose status.ackResourceMetadata.arn
                   fills kmsKeyId: its Kubernetes name, and namespace when another
                   (cross-namespace references need the manager''s --enable-cross-namespace).
                   The value is read once that object is synced. Give this or kmsKeyId,

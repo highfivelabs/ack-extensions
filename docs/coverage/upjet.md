@@ -6,16 +6,16 @@
 
 | | Before | After |
 | --- | ---: | ---: |
-| Cloud Control kinds with a reference field | 11 | 184 |
-| Upjet references applied (reference fields) | 0 | 221 |
+| Cloud Control kinds with a reference field | 12 | 186 |
+| Upjet references applied (reference fields) | 0 | 223 |
 | Upjet references that agree with the overlay's | | 14 |
 | Upjet hand examples running on the fake (`TestUpjetExamples`) | 0 | 194 |
-| Upjet hand examples the kind cannot express (listed) | | 413 |
-| ID format checks (agree / differ / other) | 0 | 326 / 96 / 138 |
-| Late-init checks | 0 | 22 |
+| Upjet hand examples the kind cannot express (listed) | | 419 |
+| ID format checks (agree / differ / other) | 0 | 326 / 96 / 141 |
+| Late-init checks | 0 | 30 |
 | Secret checks (exposed / listed / not top-level) | 0 | 0 / 1 / 2 |
-| Disagreements found (listed, not applied) | 0 | 6 |
-| Upjet resources on served Cloud Control types that Upjet does not test | | 88 |
+| Disagreements found (listed, not applied) | 0 | 7 |
+| Upjet resources on served Cloud Control types that Upjet does not test | | 87 |
 
 ## Tested where (HFL-701)
 
