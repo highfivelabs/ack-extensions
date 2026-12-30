@@ -30,6 +30,16 @@ design and the reasons are in `docs/plan.md`.
   v1.17.0, s3control v1.11.0 and wafv2 v1.11.0. Their permissions and IAM
   recommendations are unchanged.
 
+### Fixed
+
+- **A `LogGroup` is no longer taken for another whose name starts with its
+  own** (`cloudwatchlogs.aws.hfl.dev`). With `app-prod` in the account, a
+  `LogGroup` named `app` was reported as existing, with the other group's
+  settings, and was never created.
+- **A `LogGroup`'s subscription filters are compared by name.** Listing them in
+  another order, or leaving `distribution` unset where AWS holds the default,
+  is no longer a change.
+
 ### Added
 
 - **Pinpoint's push kinds** (`pinpoint.aws.hfl.dev`): `App`, seven push

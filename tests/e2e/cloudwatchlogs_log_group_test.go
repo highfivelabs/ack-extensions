@@ -163,4 +163,60 @@ func TestCloudWatchLogsLogGroup(t *testing.T) {
 	if err != nil || len(out.LogGroups) == 0 {
 		t.Fatalf("retained log group missing after CR delete: len=%d err=%v", len(out.LogGroups), err)
 	}
+
+	// DescribeLogGroups filters by name prefix: a log group whose name only
+	// starts with this one's is not this one.
+	shortName, longName := "/ackx/prefix", "/ackx/prefix-prod"
+	if _, err := cloud.CreateLogGroup(ctx, &cloudwatchlogs.CreateLogGroupInput{LogGroupName: aws.String(longName)}); err != nil {
+		t.Fatal(err)
+	}
+	cleanupLog(t, "log group "+longName, func() error {
+		_, err := cloud.DeleteLogGroup(ctx, &cloudwatchlogs.DeleteLogGroupInput{LogGroupName: aws.String(longName)})
+		return err
+	})
+	short := &cwv1.LogGroup{
+		ObjectMeta: metav1.ObjectMeta{Name: "prefix-logs", Namespace: "default"},
+		Spec:       cwv1.LogGroupSpec{Name: aws.String(shortName)},
+	}
+	if err := env.Client.Create(ctx, short); err != nil {
+		t.Fatal(err)
+	}
+	cleanupLog(t, "log group "+shortName, func() error {
+		_, err := cloud.DeleteLogGroup(ctx, &cloudwatchlogs.DeleteLogGroupInput{LogGroupName: aws.String(shortName)})
+		return err
+	})
+	names := func() (map[string]bool, error) {
+		out, err := cloud.DescribeLogGroups(ctx, &cloudwatchlogs.DescribeLogGroupsInput{LogGroupNamePrefix: aws.String(shortName)})
+		if err != nil {
+			return nil, err
+		}
+		found := map[string]bool{}
+		for _, g := range out.LogGroups {
+			found[aws.ToString(g.LogGroupName)] = true
+		}
+		return found, nil
+	}
+	harness.Eventually(t, 60*time.Second, "log group beside a longer name created", func() error {
+		found, err := names()
+		if err != nil {
+			return err
+		}
+		if !found[shortName] {
+			return fmt.Errorf("log group %s was not created: AWS has %v", shortName, found)
+		}
+		return nil
+	})
+	if err := env.Client.Delete(ctx, short); err != nil {
+		t.Fatal(err)
+	}
+	harness.Eventually(t, 60*time.Second, "only the named log group deleted", func() error {
+		found, err := names()
+		if err != nil {
+			return err
+		}
+		if found[shortName] || !found[longName] {
+			return fmt.Errorf("want only %s left, AWS has %v", longName, found)
+		}
+		return nil
+	})
 }
