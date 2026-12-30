@@ -290,7 +290,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::RDS::DBProxyEndpoint` | `DBProxyEndpoint.rds.cloudcontrol.aws.hfl.dev` | 7 | 4 | 8 | 0 | 0 | 5 |
 | `AWS::RDS::DBShardGroup` | `DBShardGroup.rds.cloudcontrol.aws.hfl.dev` | 7 | 2 | 6 | 0 | 0 | 0 |
 | `AWS::RDS::Deployment` | `Deployment.rds.cloudcontrol.aws.hfl.dev` | 12 | 7 | 22 | 0 | 0 | 11 |
-| `AWS::RDS::Integration` | `Integration.rds.cloudcontrol.aws.hfl.dev` | 8 | 2 | 8 | 0 | 0 | 1 |
+| `AWS::RDS::Integration` | `Integration.rds.cloudcontrol.aws.hfl.dev` | 8 | 2 | 15 | 0 | 0 | 1 |
 | `AWS::S3::AccessGrant` | `AccessGrant.s3.cloudcontrol.aws.hfl.dev` | 7 | 3 | 4 | 0 | 0 | 0 |
 | `AWS::S3::AccessGrantsInstance` | `AccessGrantsInstance.s3.cloudcontrol.aws.hfl.dev` | 2 | 2 | 2 | 0 | 0 | 0 |
 | `AWS::S3::AccessGrantsLocation` | `AccessGrantsLocation.s3.cloudcontrol.aws.hfl.dev` | 3 | 2 | 2 | 0 | 0 | 0 |
@@ -434,7 +434,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 | `AWS::Bedrock::Blueprint` | `Blueprint.bedrock.cloudcontrol.aws.hfl.dev` | 6 | 4 | 4 | 0 | 0 | 4 |
 | `AWS::Bedrock::DataAutomationLibrary` | `DataAutomationLibrary.bedrock.cloudcontrol.aws.hfl.dev` | 4 | 4 | 4 | 0 | 0 | 6 |
 | `AWS::Bedrock::DataAutomationProject` | `DataAutomationProject.bedrock.cloudcontrol.aws.hfl.dev` | 9 | 5 | 4 | 0 | 0 | 6 |
-| `AWS::Bedrock::DataSource` | `DataSource.bedrock.cloudcontrol.aws.hfl.dev` | 7 | 5 | 8 | 0 | 0 | 18 |
+| `AWS::Bedrock::DataSource` | `DataSource.bedrock.cloudcontrol.aws.hfl.dev` | 7 | 5 | 12 | 0 | 0 | 18 |
 | `AWS::Bedrock::EnforcedGuardrailConfiguration` | `EnforcedGuardrailConfiguration.bedrock.cloudcontrol.aws.hfl.dev` | 4 | 8 | 0 | 0 | 0 | 7 |
 | `AWS::Bedrock::FlowAlias` | `FlowAlias.bedrock.cloudcontrol.aws.hfl.dev` | 6 | 5 | 2 | 0 | 0 | 7 |
 | `AWS::Bedrock::Guardrail` | `Guardrail.bedrock.cloudcontrol.aws.hfl.dev` | 13 | 8 | 1 | 0 | 0 | 10 |
@@ -4920,6 +4920,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::RDS::Integration`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `kmsKeyRef`, `sourceRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
@@ -6670,6 +6671,7 @@ What `hack/cloudcontrol-gen` made of each type in `cloudcontrol/types.yaml`, and
 ## `AWS::Bedrock::DataSource`
 
 - Secret references (opted in, `secrets` in types.yaml): none
+- Reference fields (the overlay, `references` in types.yaml, and the Upjet facts, `zz_generated.upjet.md`): `knowledgeBaseRef`
 - Write-only kept as plain fields: none
 - Of those, write-only strings that could be opted in if they are secrets: none
 - Create-only paths without a CEL rule: none
