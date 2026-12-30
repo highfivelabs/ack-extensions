@@ -17,7 +17,7 @@ import (
 // and section 8, item 15): S3 answers GetBucketEncryption with
 // ServerSideEncryptionConfigurationNotFoundError for a bucket with no
 // default encryption, the SDK returns a nil output with it, and
-// s3-controller v1.15.0 dereferenced that output (a nil pointer panic on
+// s3-controller v1.17.0 dereferenced that output (a nil pointer panic on
 // every read). The read now ends with no encryption in the spec.
 func Test_addPutFieldsToSpec_EncryptionNotFound(t *testing.T) {
 	rm := &resourceManager{

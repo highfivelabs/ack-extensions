@@ -14,7 +14,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // Modified by High Five Labs for ack-extensions: copied from
-// aws-controllers-k8s/s3-controller v1.15.0 (e6796332),
+// aws-controllers-k8s/s3-controller v1.17.0 (49e61c17),
 // pkg/resource/bucket/acl_custom_test.go (UPSTREAM.md). Changes: the import path of
 // the service's own packages (ours, s3.aws.hfl.dev).
 

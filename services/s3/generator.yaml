@@ -2,7 +2,7 @@
 #
 # Bucket: a copy of ACK's own Bucket, fixed (docs/plan.md section 6.38, and
 # section 3, "Fixed copies of ACK's kinds"). Below the line is
-# s3-controller v1.15.0's generator.yaml (e6796332), unchanged but for
+# s3-controller v1.17.0's generator.yaml (49e61c17), unchanged but for
 # `Object` in ignore.shape_names (our hand-written Object kind,
 # docs/plan.md open question 27; S3's Object shape is no field of Bucket);
 # its hook
@@ -10,7 +10,7 @@
 # code into pkg/resource/bucket (UPSTREAM.md). The one fix is in
 # pkg/resource/bucket/hook.go: customFindBucket's read of
 # GetBucketEncryption (section 8, item 15). The models are aws-sdk-go-v2
-# v1.41.5's, the release s3-controller v1.15.0 was generated from
+# v1.41.5's, the release s3-controller v1.17.0 was generated from
 # (hack/generate.sh, SDK_VERSION_FOR).
 #
 # The manager also runs beside ACK's s3-controller to extend ACK's own
@@ -18,7 +18,7 @@
 # is emptied when it is deleted, by a controller written by hand
 # (services/s3/pkg/extend/bucket) and registered in
 # cmd/controller/handwritten.go; it acts on our Bucket too.
-# ---- s3-controller v1.15.0 generator.yaml ----
+# ---- s3-controller v1.17.0 generator.yaml ----
 empty_shapes:
   - EventBridgeConfiguration
 ignore:
