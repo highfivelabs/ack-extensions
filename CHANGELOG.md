@@ -5,6 +5,31 @@ design and the reasons are in `docs/plan.md`.
 
 ## Unreleased
 
+### Changed
+
+- **The managers are built on ACK runtime `main`** (`UPSTREAM.md` names the
+  commit). Update the CRDs with the managers: conditions gain
+  `observedGeneration`.
+  - **A namespace's `services.k8s.aws/endpoint-url` annotation must be an
+    absolute `https://` URL.** With any other value, such as an `http://` one,
+    the managers built here make no AWS call for the namespace's objects, not
+    even a delete: each keeps its finalizer and reports `ACK.Recoverable` until
+    the annotation is fixed or removed. A manager run with
+    `--allow-unsafe-aws-endpoint-urls` still accepts `http://`. ACK calls this
+    a breaking change.
+  - An object whose `IAMRoleSelector` is deleted after it was reconciled with
+    it reports a terminal condition. It no longer falls back to the manager's
+    own role.
+  - A region or account that no longer matches the object's is reported in its
+    conditions, as is an adopted or read-only object AWS does not have, and a
+    `FieldExport` into a namespace that is not allowed.
+  - A delete that fails leaves the object's spec as it was, and status is
+    written right after a create.
+- **ACK's own controllers move** to applicationautoscaling v1.11.0, ecr
+  v1.13.0, eventbridge v1.11.0, kms v1.9.0, lambda v1.21.0, rds v1.16.1, s3
+  v1.17.0, s3control v1.11.0 and wafv2 v1.11.0. Their permissions and IAM
+  recommendations are unchanged.
+
 ### Added
 
 - **Pinpoint's push kinds** (`pinpoint.aws.hfl.dev`): `App`, seven push

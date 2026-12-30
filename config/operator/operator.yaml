@@ -90,29 +90,29 @@ spec:
             # UPSTREAM.md pins; written by hack/ack-controllers.sh.
             # BEGIN ACK_IMAGE
             - name: ACK_IMAGE_APPLICATIONAUTOSCALING
-              value: public.ecr.aws/aws-controllers-k8s/applicationautoscaling-controller:1.9.0@sha256:a28929777b8f4b4a100635fd36ef7408cc0510194911adf22b5cf3528b32f066
+              value: public.ecr.aws/aws-controllers-k8s/applicationautoscaling-controller:1.11.0@sha256:78f62acf2f6de84ea38f78186ccf7cd8d853d5517dc15eee03f474e6fb714f99
             - name: ACK_IMAGE_AUTOSCALING
               value: public.ecr.aws/aws-controllers-k8s/autoscaling-controller:1.5.0@sha256:aaf1c9511a4d1f865b511d032b276d5b8bd3038ade5b549aced8ac1d85cbbbb0
             - name: ACK_IMAGE_EC2
               value: public.ecr.aws/aws-controllers-k8s/ec2-controller:1.23.1@sha256:ca17558a29301a40dad4246d3a8ff88068459a714c43e7298489385ce3e2c91c
             - name: ACK_IMAGE_ECR
-              value: public.ecr.aws/aws-controllers-k8s/ecr-controller:1.11.1@sha256:2a3eaf75bd91ddc323e749c7770caa9f9b7167d09ab4ce2aa16e470d17d55895
+              value: public.ecr.aws/aws-controllers-k8s/ecr-controller:1.13.0@sha256:0feac210cee7873d6dc8e55f32749299ee27192a60ce55643a86d67122bace33
             - name: ACK_IMAGE_EVENTBRIDGE
-              value: public.ecr.aws/aws-controllers-k8s/eventbridge-controller:1.9.2@sha256:868e6fd5e54bc915f0e68f511198aeb290789b110ab9b791a570fbc6a704cc80
+              value: public.ecr.aws/aws-controllers-k8s/eventbridge-controller:1.11.0@sha256:18c80539fe7fcc9cff7d0a08b6ebb5ddf146111ea6e35dbd903d31e547285ef5
             - name: ACK_IMAGE_IAM
               value: public.ecr.aws/aws-controllers-k8s/iam-controller:1.11.3@sha256:57a9fc7190b370a8543e64153f0081b5e9ae0ca72f3bc8edb136c95808ae5537
             - name: ACK_IMAGE_KMS
-              value: public.ecr.aws/aws-controllers-k8s/kms-controller:1.7.0@sha256:756ec82cb46ee619aa59ef0fb1e1c1894322ac416215e05945d2d96a2ffbcd2c
+              value: public.ecr.aws/aws-controllers-k8s/kms-controller:1.9.0@sha256:fb47b3e5f45f924ba86b5558d4f990c2f79a6f336b74c54295544a918972f7a3
             - name: ACK_IMAGE_LAMBDA
-              value: public.ecr.aws/aws-controllers-k8s/lambda-controller:1.19.0@sha256:f8dc057d6a84f4af15e46bcd1d430152b0a865453cfa8b0e7e04d1debe193404
+              value: public.ecr.aws/aws-controllers-k8s/lambda-controller:1.21.0@sha256:d6e2080be4be5e32a11eb81a4bbc331255f28d010f426384764e0d4c45c6f8eb
             - name: ACK_IMAGE_RDS
-              value: public.ecr.aws/aws-controllers-k8s/rds-controller:1.14.2@sha256:d28c83ea3b7cb941d82b97a5a7ff87501dc9185773e84f2c3327eb4d61aea789
+              value: public.ecr.aws/aws-controllers-k8s/rds-controller:1.16.1@sha256:e622d3f4df866a819ebf4eb43ae4abebc4f58d9087c5635d705ace4af183c73a
             - name: ACK_IMAGE_S3
-              value: public.ecr.aws/aws-controllers-k8s/s3-controller:1.15.0@sha256:53a9689c01e36a96f1806e5d046003495e393a4524604d4278aad48f72e22055
+              value: public.ecr.aws/aws-controllers-k8s/s3-controller:1.17.0@sha256:620212efaa8a4efc5f847e7e2f69b967f498f4c5f78d77e0b27c8ab4c36ddaba
             - name: ACK_IMAGE_S3CONTROL
-              value: public.ecr.aws/aws-controllers-k8s/s3control-controller:1.9.0@sha256:43b7912704b20fb01bbf404985ad453b5bd8c04c36bd4782c3c94a740539c52d
+              value: public.ecr.aws/aws-controllers-k8s/s3control-controller:1.11.0@sha256:d9b3ed6b30d9f1d00b47cf87f249212e92d167ea1df6328ecccbfa07135ec136
             - name: ACK_IMAGE_WAFV2
-              value: public.ecr.aws/aws-controllers-k8s/wafv2-controller:1.8.1@sha256:aa5223bf1ec67edcca6a5c4d98f39f33623831ad31b437eea01bc600104423e4
+              value: public.ecr.aws/aws-controllers-k8s/wafv2-controller:1.11.0@sha256:32204a03912f894397c96c2cf0882bf95f88eaf1cff7701f787cd33cb2bd080a
             # END ACK_IMAGE
           securityContext:
             allowPrivilegeEscalation: false

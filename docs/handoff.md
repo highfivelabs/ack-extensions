@@ -308,7 +308,8 @@ git makes has no sign-off: amend it.
   `SSHPublicKey` shape and our kind): `ignore.shape_names` in the
   service's `generator.yaml`.
 - **The generator's list of operations that keep v1 SDK names**
-  (patch 0002) breaks v2 output types for the ones on it; `CreateSnapshot`,
+  (`pkg/api/list_of_shame.go`) breaks v2 output types for the ones on it:
+  `CreateVolume` is off it since code-generator#763; `CreateSnapshot`,
   `AttachVolume`, `DetachVolume` are the same case.
 - **A moto lookup that does not take what AWS does** (KMS by ARN, a second
   rule, a shallow copy of a replica): see `docs/plan.md` §4.4 and the kind's

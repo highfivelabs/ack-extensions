@@ -77,7 +77,7 @@ func Sync(
 	// (github.com/aws-controllers-k8s/runtime/pkg/compare): keys only in from
 	// are returned in removed; keys only in to, and keys whose value differs,
 	// are returned in added only, never in removed (upsert semantics, added
-	// in runtime v0.58.0 via aws-controllers-k8s/runtime#227; go.mod pins v0.67.0).
+	// in runtime v0.58.0 via aws-controllers-k8s/runtime#227).
 	// The middle unchanged result is not needed. CreateTags overwrites existing
 	// values, so a changed value never needs a DeleteTags call.
 	added, _, removed := ackcompare.GetTagsDifference(from, to)

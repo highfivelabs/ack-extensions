@@ -1,4 +1,4 @@
-# Copied from aws-controllers-k8s/eventbridge-controller v1.9.2 (fd084a0bb4d9025f294516d6319b88293be1de8d)
+# Copied from aws-controllers-k8s/eventbridge-controller v1.11.0 (dbc5041b6786e63a57aff41903e42f0552782ea3)
 # config/rbac/cluster-role-controller.yaml. Modified by High Five Labs for
 # ack-extensions: renamed ack-eventbridge-controller -> ack-extensions-ack-eventbridge-controller
 # (hack/ack-controllers.sh). SPDX-License-Identifier: Apache-2.0

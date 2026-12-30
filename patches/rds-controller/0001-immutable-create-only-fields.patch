@@ -1,5 +1,5 @@
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbclusterendpoints.yaml b/config/crd/bases/rds.services.k8s.aws_dbclusterendpoints.yaml
-index a3b70f2681b6..06e3957f9dac 100644
+index c7bec32988a9..b16949943c05 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbclusterendpoints.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbclusterendpoints.yaml
 @@ -60,11 +60,17 @@ spec:
@@ -21,7 +21,7 @@ index a3b70f2681b6..06e3957f9dac 100644
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbclusterparametergroups.yaml b/config/crd/bases/rds.services.k8s.aws_dbclusterparametergroups.yaml
-index 88cf8a5b4e39..669c22692baf 100644
+index 79b36ceee608..d50926385d98 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbclusterparametergroups.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbclusterparametergroups.yaml
 @@ -49,6 +49,9 @@ spec:
@@ -55,7 +55,7 @@ index 88cf8a5b4e39..669c22692baf 100644
                  additionalProperties:
                    type: string
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbclusters.yaml b/config/crd/bases/rds.services.k8s.aws_dbclusters.yaml
-index 9a7fd87ebfcd..bae991f6f496 100644
+index 7d3debb4d489..d93d44b41dc0 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbclusters.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbclusters.yaml
 @@ -153,6 +153,9 @@ spec:
@@ -178,7 +178,7 @@ index 9a7fd87ebfcd..bae991f6f496 100644
                  description: |-
                    A list of EC2 VPC security groups to associate with this DB cluster.
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbinstances.yaml b/config/crd/bases/rds.services.k8s.aws_dbinstances.yaml
-index e420bed6f444..ecaf64a7fb62 100644
+index ec2b27e2d060..fd6803d563bd 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbinstances.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbinstances.yaml
 @@ -216,6 +216,9 @@ spec:
@@ -281,7 +281,7 @@ index e420bed6f444..ecaf64a7fb62 100644
                storageThroughput:
                  description: |-
                    The storage throughput value for the DB instance.
-@@ -1544,6 +1574,9 @@ spec:
+@@ -1547,6 +1577,9 @@ spec:
                    only by RDS for Db2 (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-time-zone)
                    and RDS for SQL Server (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html#SQLServer.Concepts.General.TimeZone).
                  type: string
@@ -292,7 +292,7 @@ index e420bed6f444..ecaf64a7fb62 100644
                  description: |-
                    Specifies whether the DB instance class of the DB instance uses its default
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbparametergroups.yaml b/config/crd/bases/rds.services.k8s.aws_dbparametergroups.yaml
-index 3bde690464fa..9aebda318a05 100644
+index 67fd38579959..640520745b43 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbparametergroups.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbparametergroups.yaml
 @@ -48,6 +48,9 @@ spec:
@@ -326,7 +326,7 @@ index 3bde690464fa..9aebda318a05 100644
                  additionalProperties:
                    type: string
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbproxies.yaml b/config/crd/bases/rds.services.k8s.aws_dbproxies.yaml
-index 2b7ac3c2b90b..b2682bece9bc 100644
+index b703766f1fcf..c4a018e38e9d 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbproxies.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbproxies.yaml
 @@ -84,6 +84,9 @@ spec:
@@ -360,7 +360,7 @@ index 2b7ac3c2b90b..b2682bece9bc 100644
                  items:
                    description: "AWSResourceReferenceWrapper provides a wrapper around
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbsnapshots.yaml b/config/crd/bases/rds.services.k8s.aws_dbsnapshots.yaml
-index 060caa0fdc61..e542fe9d9438 100644
+index 53472dd977af..6d96773dde81 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbsnapshots.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbsnapshots.yaml
 @@ -52,6 +52,9 @@ spec:
@@ -384,7 +384,7 @@ index 060caa0fdc61..e542fe9d9438 100644
                  items:
                    description: |-
 diff --git a/config/crd/bases/rds.services.k8s.aws_dbsubnetgroups.yaml b/config/crd/bases/rds.services.k8s.aws_dbsubnetgroups.yaml
-index 7b132184ab23..384a28dc57bc 100644
+index 27994e7c7b69..b5463a1b2e19 100644
 --- a/config/crd/bases/rds.services.k8s.aws_dbsubnetgroups.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_dbsubnetgroups.yaml
 @@ -63,6 +63,9 @@ spec:
@@ -398,7 +398,7 @@ index 7b132184ab23..384a28dc57bc 100644
                  description: The EC2 Subnet IDs for the DB subnet group.
                  items:
 diff --git a/config/crd/bases/rds.services.k8s.aws_globalclusters.yaml b/config/crd/bases/rds.services.k8s.aws_globalclusters.yaml
-index ff97a4723f9f..8d69f4b6e106 100644
+index 161896007026..3d05144b388a 100644
 --- a/config/crd/bases/rds.services.k8s.aws_globalclusters.yaml
 +++ b/config/crd/bases/rds.services.k8s.aws_globalclusters.yaml
 @@ -70,6 +70,9 @@ spec:
@@ -442,7 +442,7 @@ index ff97a4723f9f..8d69f4b6e106 100644
                  description: Tags to assign to the global cluster.
                  items:
 diff --git a/generator.yaml b/generator.yaml
-index 10331fbcb445..09193c202033 100644
+index 21944432b4f5..ddf7564bb86f 100644
 --- a/generator.yaml
 +++ b/generator.yaml
 @@ -193,6 +193,12 @@ resources:
@@ -492,7 +492,7 @@ index 10331fbcb445..09193c202033 100644
          late_initialize:
            skip_incomplete_check: {}
        DeletionProtection:
-@@ -342,6 +353,7 @@ resources:
+@@ -344,6 +355,7 @@ resources:
          late_initialize:
            skip_incomplete_check: {}
        StorageEncrypted:
@@ -500,7 +500,7 @@ index 10331fbcb445..09193c202033 100644
          late_initialize:
            skip_incomplete_check: {}
        # Omitted by DescribeDBClusters for the default "aurora" storage type;
-@@ -392,6 +404,10 @@ resources:
+@@ -394,6 +406,10 @@ resources:
        sdk_create_post_set_output:
          template_path: hooks/db_cluster_parameter_group/sdk_create_post_set_output.go.tpl
      fields:
@@ -511,7 +511,7 @@ index 10331fbcb445..09193c202033 100644
        Name:
          is_primary_key: true
        Parameters:
-@@ -444,6 +460,14 @@ resources:
+@@ -446,6 +462,14 @@ resources:
      update_operation:
        omit_unchanged_fields: true
      fields:
@@ -526,7 +526,7 @@ index 10331fbcb445..09193c202033 100644
        AvailabilityZone:
          late_initialize:
            skip_incomplete_check: {}
-@@ -486,6 +510,7 @@ resources:
+@@ -488,6 +512,7 @@ resources:
            service_name: ec2
            path: Status.ID
        BackupTarget:
@@ -534,7 +534,7 @@ index 10331fbcb445..09193c202033 100644
          late_initialize:
            skip_incomplete_check: {}
        NetworkType:
-@@ -520,6 +545,7 @@ resources:
+@@ -522,6 +547,7 @@ resources:
          compare:
            is_ignored: true
        MasterUsername:
@@ -542,7 +542,7 @@ index 10331fbcb445..09193c202033 100644
          late_initialize:
            skip_incomplete_check: {}
          compare:
-@@ -570,6 +596,7 @@ resources:
+@@ -573,6 +599,7 @@ resources:
          late_initialize:
            skip_incomplete_check: {}
        StorageEncrypted:
@@ -550,7 +550,7 @@ index 10331fbcb445..09193c202033 100644
          late_initialize:
            skip_incomplete_check: {}
        StorageThroughput:
-@@ -631,6 +658,7 @@ resources:
+@@ -638,6 +665,7 @@ resources:
            operation: CreateDBInstanceReadReplica
            path: ReplicaMode
        SourceRegion:
@@ -558,7 +558,7 @@ index 10331fbcb445..09193c202033 100644
          from:
            operation: CreateDBInstanceReadReplica
            path: SourceRegion
-@@ -670,6 +698,10 @@ resources:
+@@ -677,6 +705,10 @@ resources:
        sdk_update_pre_build_request:
          template_path: hooks/global_cluster/sdk_update_pre_build_request.go.tpl
      fields:
@@ -566,10 +566,10 @@ index 10331fbcb445..09193c202033 100644
 +        is_immutable: true
 +      Engine:
 +        is_immutable: true
-       GlobalClusterIdentifier:
-         is_primary_key: true
-       SourceDBClusterIdentifier:
-@@ -708,6 +740,10 @@ resources:
+       DeletionProtection:
+         compare:
+           pre_delete_include: true
+@@ -718,6 +750,10 @@ resources:
        sdk_create_post_set_output:
          template_path: hooks/db_parameter_group/sdk_create_post_set_output.go.tpl
      fields:
@@ -580,7 +580,7 @@ index 10331fbcb445..09193c202033 100644
        Name:
          is_primary_key: true
        ParameterOverrides:
-@@ -777,7 +813,10 @@ resources:
+@@ -787,7 +823,10 @@ resources:
        terminal_codes:
          - InvalidSubnet
      fields:
@@ -591,7 +591,7 @@ index 10331fbcb445..09193c202033 100644
          is_primary_key: true
        RoleARN:
          references:
-@@ -790,6 +829,7 @@ resources:
+@@ -800,6 +839,7 @@ resources:
            service_name: ec2
            path: Status.ID
        VpcSubnetIds:
@@ -600,7 +600,7 @@ index 10331fbcb445..09193c202033 100644
            resource: Subnet
            service_name: ec2
 diff --git a/helm/crds/rds.services.k8s.aws_dbclusterendpoints.yaml b/helm/crds/rds.services.k8s.aws_dbclusterendpoints.yaml
-index 3a14c07fa136..6932aa19afbd 100644
+index e4e360e9dced..6404819ab5ae 100644
 --- a/helm/crds/rds.services.k8s.aws_dbclusterendpoints.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbclusterendpoints.yaml
 @@ -60,11 +60,17 @@ spec:
@@ -622,7 +622,7 @@ index 3a14c07fa136..6932aa19afbd 100644
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
 diff --git a/helm/crds/rds.services.k8s.aws_dbclusterparametergroups.yaml b/helm/crds/rds.services.k8s.aws_dbclusterparametergroups.yaml
-index 88cf8a5b4e39..669c22692baf 100644
+index 79b36ceee608..d50926385d98 100644
 --- a/helm/crds/rds.services.k8s.aws_dbclusterparametergroups.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbclusterparametergroups.yaml
 @@ -49,6 +49,9 @@ spec:
@@ -656,7 +656,7 @@ index 88cf8a5b4e39..669c22692baf 100644
                  additionalProperties:
                    type: string
 diff --git a/helm/crds/rds.services.k8s.aws_dbclusters.yaml b/helm/crds/rds.services.k8s.aws_dbclusters.yaml
-index 9a7fd87ebfcd..bae991f6f496 100644
+index 7d3debb4d489..d93d44b41dc0 100644
 --- a/helm/crds/rds.services.k8s.aws_dbclusters.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbclusters.yaml
 @@ -153,6 +153,9 @@ spec:
@@ -779,7 +779,7 @@ index 9a7fd87ebfcd..bae991f6f496 100644
                  description: |-
                    A list of EC2 VPC security groups to associate with this DB cluster.
 diff --git a/helm/crds/rds.services.k8s.aws_dbinstances.yaml b/helm/crds/rds.services.k8s.aws_dbinstances.yaml
-index 3497a01797ce..403799759de8 100644
+index 68d02d7dc945..60788a5b5d27 100644
 --- a/helm/crds/rds.services.k8s.aws_dbinstances.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbinstances.yaml
 @@ -216,6 +216,9 @@ spec:
@@ -882,7 +882,7 @@ index 3497a01797ce..403799759de8 100644
                storageThroughput:
                  description: |-
                    The storage throughput value for the DB instance.
-@@ -1544,6 +1574,9 @@ spec:
+@@ -1547,6 +1577,9 @@ spec:
                    only by RDS for Db2 (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-time-zone)
                    and RDS for SQL Server (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html#SQLServer.Concepts.General.TimeZone).
                  type: string
@@ -893,7 +893,7 @@ index 3497a01797ce..403799759de8 100644
                  description: |-
                    Specifies whether the DB instance class of the DB instance uses its default
 diff --git a/helm/crds/rds.services.k8s.aws_dbparametergroups.yaml b/helm/crds/rds.services.k8s.aws_dbparametergroups.yaml
-index 3bde690464fa..9aebda318a05 100644
+index 67fd38579959..640520745b43 100644
 --- a/helm/crds/rds.services.k8s.aws_dbparametergroups.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbparametergroups.yaml
 @@ -48,6 +48,9 @@ spec:
@@ -927,7 +927,7 @@ index 3bde690464fa..9aebda318a05 100644
                  additionalProperties:
                    type: string
 diff --git a/helm/crds/rds.services.k8s.aws_dbproxies.yaml b/helm/crds/rds.services.k8s.aws_dbproxies.yaml
-index 2b7ac3c2b90b..b2682bece9bc 100644
+index b703766f1fcf..c4a018e38e9d 100644
 --- a/helm/crds/rds.services.k8s.aws_dbproxies.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbproxies.yaml
 @@ -84,6 +84,9 @@ spec:
@@ -961,7 +961,7 @@ index 2b7ac3c2b90b..b2682bece9bc 100644
                  items:
                    description: "AWSResourceReferenceWrapper provides a wrapper around
 diff --git a/helm/crds/rds.services.k8s.aws_dbsnapshots.yaml b/helm/crds/rds.services.k8s.aws_dbsnapshots.yaml
-index 7730b9aef143..cfc91322a7fb 100644
+index 663ac2441f03..e8068ba1679d 100644
 --- a/helm/crds/rds.services.k8s.aws_dbsnapshots.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbsnapshots.yaml
 @@ -52,6 +52,9 @@ spec:
@@ -985,7 +985,7 @@ index 7730b9aef143..cfc91322a7fb 100644
                  items:
                    description: |-
 diff --git a/helm/crds/rds.services.k8s.aws_dbsubnetgroups.yaml b/helm/crds/rds.services.k8s.aws_dbsubnetgroups.yaml
-index 7b132184ab23..384a28dc57bc 100644
+index 27994e7c7b69..b5463a1b2e19 100644
 --- a/helm/crds/rds.services.k8s.aws_dbsubnetgroups.yaml
 +++ b/helm/crds/rds.services.k8s.aws_dbsubnetgroups.yaml
 @@ -63,6 +63,9 @@ spec:
@@ -999,7 +999,7 @@ index 7b132184ab23..384a28dc57bc 100644
                  description: The EC2 Subnet IDs for the DB subnet group.
                  items:
 diff --git a/helm/crds/rds.services.k8s.aws_globalclusters.yaml b/helm/crds/rds.services.k8s.aws_globalclusters.yaml
-index ff97a4723f9f..8d69f4b6e106 100644
+index 161896007026..3d05144b388a 100644
 --- a/helm/crds/rds.services.k8s.aws_globalclusters.yaml
 +++ b/helm/crds/rds.services.k8s.aws_globalclusters.yaml
 @@ -70,6 +70,9 @@ spec:

@@ -1,4 +1,4 @@
-# Copied from aws-controllers-k8s/s3-controller v1.15.0 (874152a6dbff23e60fcbaf8eda1a074121207ee0)
+# Copied from aws-controllers-k8s/s3-controller v1.17.0 (49e61c17d360fb4948797edc9f20197c87328f8a)
 # config/rbac/cluster-role-controller.yaml. Modified by High Five Labs for
 # ack-extensions: renamed ack-s3-controller -> ack-extensions-ack-s3-controller
 # (hack/ack-controllers.sh). SPDX-License-Identifier: Apache-2.0

@@ -1,4 +1,4 @@
-# Copied from aws-controllers-k8s/kms-controller v1.7.0 (57250fba83d58aeb84a3ec2770cf3e9b45708895)
+# Copied from aws-controllers-k8s/kms-controller v1.9.0 (efed63f2e9df1e45ba4d5c6550302a8a49355871)
 # config/rbac/cluster-role-controller.yaml. Modified by High Five Labs for
 # ack-extensions: renamed ack-kms-controller -> ack-extensions-ack-kms-controller
 # (hack/ack-controllers.sh). SPDX-License-Identifier: Apache-2.0

@@ -1,4 +1,4 @@
-# Copied from aws-controllers-k8s/applicationautoscaling-controller v1.9.0 (009baef3a28e7d8a49a61c520eb6c537c674d52b)
+# Copied from aws-controllers-k8s/applicationautoscaling-controller v1.11.0 (6bdf5954a7e12ccebab6f969252b0171c9159edb)
 # config/rbac/cluster-role-controller.yaml. Modified by High Five Labs for
 # ack-extensions: renamed ack-applicationautoscaling-controller -> ack-extensions-ack-applicationautoscaling-controller
 # (hack/ack-controllers.sh). SPDX-License-Identifier: Apache-2.0

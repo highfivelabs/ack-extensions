@@ -1,5 +1,5 @@
 diff --git a/config/crd/bases/eks.services.k8s.aws_accessentries.yaml b/config/crd/bases/eks.services.k8s.aws_accessentries.yaml
-index bfd0076fe381..489009ba815e 100644
+index 8401fd42b705..39fc40643bba 100644
 --- a/config/crd/bases/eks.services.k8s.aws_accessentries.yaml
 +++ b/config/crd/bases/eks.services.k8s.aws_accessentries.yaml
 @@ -87,6 +87,9 @@ spec:
@@ -33,7 +33,7 @@ index bfd0076fe381..489009ba815e 100644
                  description: |-
                    The username to authenticate to Kubernetes with. We recommend not specifying
 diff --git a/config/crd/bases/eks.services.k8s.aws_addons.yaml b/config/crd/bases/eks.services.k8s.aws_addons.yaml
-index 1f68bea1baa7..e4eed5137100 100644
+index d8f89d21799e..ef684c6f1342 100644
 --- a/config/crd/bases/eks.services.k8s.aws_addons.yaml
 +++ b/config/crd/bases/eks.services.k8s.aws_addons.yaml
 @@ -83,6 +83,9 @@ spec:
@@ -57,7 +57,7 @@ index 1f68bea1baa7..e4eed5137100 100644
                  description: |-
                    An array of EKS Pod Identity associations to be created. Each association
 diff --git a/config/crd/bases/eks.services.k8s.aws_capabilities.yaml b/config/crd/bases/eks.services.k8s.aws_capabilities.yaml
-index 2a0ac8a50466..fb5fd5ac728a 100644
+index a848933b6200..de162642540d 100644
 --- a/config/crd/bases/eks.services.k8s.aws_capabilities.yaml
 +++ b/config/crd/bases/eks.services.k8s.aws_capabilities.yaml
 @@ -106,8 +106,14 @@ spec:
@@ -76,7 +76,7 @@ index 2a0ac8a50466..fb5fd5ac728a 100644
                          description: |-
                            Configuration for network access to the Argo CD capability's managed API
 diff --git a/config/crd/bases/eks.services.k8s.aws_clusters.yaml b/config/crd/bases/eks.services.k8s.aws_clusters.yaml
-index 70eb741b45ad..2c1e98becaa2 100644
+index 799882af050b..c989acb8b099 100644
 --- a/config/crd/bases/eks.services.k8s.aws_clusters.yaml
 +++ b/config/crd/bases/eks.services.k8s.aws_clusters.yaml
 @@ -70,6 +70,9 @@ spec:
@@ -125,7 +125,7 @@ index 70eb741b45ad..2c1e98becaa2 100644
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
 diff --git a/config/crd/bases/eks.services.k8s.aws_fargateprofiles.yaml b/config/crd/bases/eks.services.k8s.aws_fargateprofiles.yaml
-index 1f512bdcf39a..426899fe1f33 100644
+index b493541d8933..73da5215f7f0 100644
 --- a/config/crd/bases/eks.services.k8s.aws_fargateprofiles.yaml
 +++ b/config/crd/bases/eks.services.k8s.aws_fargateprofiles.yaml
 @@ -67,6 +67,9 @@ spec:
@@ -169,7 +169,7 @@ index 1f512bdcf39a..426899fe1f33 100644
                  additionalProperties:
                    type: string
 diff --git a/config/crd/bases/eks.services.k8s.aws_nodegroups.yaml b/config/crd/bases/eks.services.k8s.aws_nodegroups.yaml
-index 140239259011..9e9e6eae60a1 100644
+index d69e9026754d..2773d1578390 100644
 --- a/config/crd/bases/eks.services.k8s.aws_nodegroups.yaml
 +++ b/config/crd/bases/eks.services.k8s.aws_nodegroups.yaml
 @@ -91,6 +91,9 @@ spec:
@@ -183,7 +183,7 @@ index 140239259011..9e9e6eae60a1 100644
                  description: |-
                    A unique, case-sensitive identifier that you provide to ensurethe idempotency
 diff --git a/config/crd/bases/eks.services.k8s.aws_podidentityassociations.yaml b/config/crd/bases/eks.services.k8s.aws_podidentityassociations.yaml
-index 0d813ed054df..655f81333da7 100644
+index 0c5acb629c82..555324592620 100644
 --- a/config/crd/bases/eks.services.k8s.aws_podidentityassociations.yaml
 +++ b/config/crd/bases/eks.services.k8s.aws_podidentityassociations.yaml
 @@ -78,6 +78,9 @@ spec:
@@ -217,7 +217,7 @@ index 0d813ed054df..655f81333da7 100644
                  additionalProperties:
                    type: string
 diff --git a/generator.yaml b/generator.yaml
-index 74fc57de5af1..0950bbe10d34 100644
+index f90791bca60f..bb14bbe69cfa 100644
 --- a/generator.yaml
 +++ b/generator.yaml
 @@ -27,7 +27,10 @@ resources:
@@ -293,7 +293,7 @@ index 74fc57de5af1..0950bbe10d34 100644
        DesiredSize:
          is_read_only: true
          type: int
-@@ -544,7 +561,12 @@ resources:
+@@ -546,7 +563,12 @@ resources:
        sdk_create_post_set_output:
          template_path: hooks/pod_identity_association/sdk_create_post_set_output.go.tpl
      fields:
@@ -306,7 +306,7 @@ index 74fc57de5af1..0950bbe10d34 100644
          references:
            resource: Cluster
            path: Spec.Name
-@@ -590,7 +612,10 @@ resources:
+@@ -607,7 +629,10 @@ resources:
          priority: 1
    AccessEntry:
      fields:
@@ -317,7 +317,7 @@ index 74fc57de5af1..0950bbe10d34 100644
          references:
            resource: Cluster
            path: Spec.Name
-@@ -603,6 +628,7 @@ resources:
+@@ -620,6 +645,7 @@ resources:
        AccessPolicies.AccessScope.Type:
          go_tag: json:"type,omitempty"
        Type:
@@ -325,7 +325,7 @@ index 74fc57de5af1..0950bbe10d34 100644
          go_tag: json:"type,omitempty"
      hooks:
        delta_pre_compare:
-@@ -673,6 +699,10 @@ resources:
+@@ -690,6 +716,10 @@ resources:
            input_fields:
              CapabilityName: Name
      fields:
@@ -337,7 +337,7 @@ index 74fc57de5af1..0950bbe10d34 100644
          go_tag: json:"type,omitempty"
        Configuration:
 diff --git a/helm/crds/eks.services.k8s.aws_accessentries.yaml b/helm/crds/eks.services.k8s.aws_accessentries.yaml
-index bfd0076fe381..489009ba815e 100644
+index 8401fd42b705..39fc40643bba 100644
 --- a/helm/crds/eks.services.k8s.aws_accessentries.yaml
 +++ b/helm/crds/eks.services.k8s.aws_accessentries.yaml
 @@ -87,6 +87,9 @@ spec:
@@ -371,7 +371,7 @@ index bfd0076fe381..489009ba815e 100644
                  description: |-
                    The username to authenticate to Kubernetes with. We recommend not specifying
 diff --git a/helm/crds/eks.services.k8s.aws_addons.yaml b/helm/crds/eks.services.k8s.aws_addons.yaml
-index 1f68bea1baa7..e4eed5137100 100644
+index d8f89d21799e..ef684c6f1342 100644
 --- a/helm/crds/eks.services.k8s.aws_addons.yaml
 +++ b/helm/crds/eks.services.k8s.aws_addons.yaml
 @@ -83,6 +83,9 @@ spec:
@@ -395,7 +395,7 @@ index 1f68bea1baa7..e4eed5137100 100644
                  description: |-
                    An array of EKS Pod Identity associations to be created. Each association
 diff --git a/helm/crds/eks.services.k8s.aws_capabilities.yaml b/helm/crds/eks.services.k8s.aws_capabilities.yaml
-index 2a0ac8a50466..fb5fd5ac728a 100644
+index a848933b6200..de162642540d 100644
 --- a/helm/crds/eks.services.k8s.aws_capabilities.yaml
 +++ b/helm/crds/eks.services.k8s.aws_capabilities.yaml
 @@ -106,8 +106,14 @@ spec:
@@ -414,7 +414,7 @@ index 2a0ac8a50466..fb5fd5ac728a 100644
                          description: |-
                            Configuration for network access to the Argo CD capability's managed API
 diff --git a/helm/crds/eks.services.k8s.aws_clusters.yaml b/helm/crds/eks.services.k8s.aws_clusters.yaml
-index 30607d101b50..a2eea891155a 100644
+index 2c6fc2c7832a..1cbc1e3e9fd4 100644
 --- a/helm/crds/eks.services.k8s.aws_clusters.yaml
 +++ b/helm/crds/eks.services.k8s.aws_clusters.yaml
 @@ -70,6 +70,9 @@ spec:
@@ -463,7 +463,7 @@ index 30607d101b50..a2eea891155a 100644
                  description: "AWSResourceReferenceWrapper provides a wrapper around
                    *AWSResourceReference\ntype to provide more user friendly syntax
 diff --git a/helm/crds/eks.services.k8s.aws_fargateprofiles.yaml b/helm/crds/eks.services.k8s.aws_fargateprofiles.yaml
-index 1f512bdcf39a..426899fe1f33 100644
+index b493541d8933..73da5215f7f0 100644
 --- a/helm/crds/eks.services.k8s.aws_fargateprofiles.yaml
 +++ b/helm/crds/eks.services.k8s.aws_fargateprofiles.yaml
 @@ -67,6 +67,9 @@ spec:
@@ -507,7 +507,7 @@ index 1f512bdcf39a..426899fe1f33 100644
                  additionalProperties:
                    type: string
 diff --git a/helm/crds/eks.services.k8s.aws_nodegroups.yaml b/helm/crds/eks.services.k8s.aws_nodegroups.yaml
-index 140239259011..9e9e6eae60a1 100644
+index d69e9026754d..2773d1578390 100644
 --- a/helm/crds/eks.services.k8s.aws_nodegroups.yaml
 +++ b/helm/crds/eks.services.k8s.aws_nodegroups.yaml
 @@ -91,6 +91,9 @@ spec:
@@ -521,7 +521,7 @@ index 140239259011..9e9e6eae60a1 100644
                  description: |-
                    A unique, case-sensitive identifier that you provide to ensurethe idempotency
 diff --git a/helm/crds/eks.services.k8s.aws_podidentityassociations.yaml b/helm/crds/eks.services.k8s.aws_podidentityassociations.yaml
-index 0d813ed054df..655f81333da7 100644
+index 0c5acb629c82..555324592620 100644
 --- a/helm/crds/eks.services.k8s.aws_podidentityassociations.yaml
 +++ b/helm/crds/eks.services.k8s.aws_podidentityassociations.yaml
 @@ -78,6 +78,9 @@ spec:
