@@ -2,20 +2,20 @@
 
 # Upjet facts: what they turned into
 
-[`hack/upjet/provider-upjet-aws.json`](../../hack/upjet/provider-upjet-aws.json) is factory's fold of crossplane-contrib/provider-upjet-aws v2.10.0 onto our API resources (HFL-697): references, ID formats, late-init ignores, secrets, the maintainers' tested flag and examples, as data. Nothing runs a Crossplane provider. 859 of our 1144 API resources have an Upjet resource; 285 of ours have none (`noUpjet`). This page counts what the repository's generators and tests now take from it; the details are [`cloudcontrol/zz_generated.upjet.md`](../../cloudcontrol/zz_generated.upjet.md).
+[`hack/upjet/provider-upjet-aws.json`](../../hack/upjet/provider-upjet-aws.json) is factory's fold of crossplane-contrib/provider-upjet-aws v2.11.0 onto our API resources (HFL-697): references, ID formats, late-init ignores, secrets, the maintainers' tested flag and examples, as data. Nothing runs a Crossplane provider. 862 of our 1144 API resources have an Upjet resource; 282 of ours have none (`noUpjet`). This page counts what the repository's generators and tests now take from it; the details are [`cloudcontrol/zz_generated.upjet.md`](../../cloudcontrol/zz_generated.upjet.md).
 
 | | Before | After |
 | --- | ---: | ---: |
-| Cloud Control kinds with a reference field | 11 | 184 |
-| Upjet references applied (reference fields) | 0 | 221 |
+| Cloud Control kinds with a reference field | 12 | 186 |
+| Upjet references applied (reference fields) | 0 | 223 |
 | Upjet references that agree with the overlay's | | 14 |
 | Upjet hand examples running on the fake (`TestUpjetExamples`) | 0 | 194 |
-| Upjet hand examples the kind cannot express (listed) | | 413 |
-| ID format checks (agree / differ / other) | 0 | 326 / 96 / 138 |
-| Late-init checks | 0 | 22 |
+| Upjet hand examples the kind cannot express (listed) | | 419 |
+| ID format checks (agree / differ / other) | 0 | 326 / 96 / 141 |
+| Late-init checks | 0 | 30 |
 | Secret checks (exposed / listed / not top-level) | 0 | 0 / 1 / 2 |
-| Disagreements found (listed, not applied) | 0 | 6 |
-| Upjet resources on served Cloud Control types that Upjet does not test | | 88 |
+| Disagreements found (listed, not applied) | 0 | 7 |
+| Upjet resources on served Cloud Control types that Upjet does not test | | 87 |
 
 ## Tested where (HFL-701)
 
@@ -27,7 +27,7 @@
 | none | 2 |
 | schema fake only | 1393 |
 
-Upjet's flag on the same kinds: tested 480, not tested 95, no Upjet resource 913.
+Upjet's flag on the same kinds: tested 484, not tested 94, no Upjet resource 910.
 
 ## Our ACK-generated kinds: Upjet's references against `generator.yaml`
 
@@ -75,9 +75,12 @@ A reference Upjet gives one of our ACK-generated kinds, to a target served here,
 | `elasticache/CacheCluster` | `replication_group_id` | aws_elasticache_replication_group (ReplicationGroup) | has |
 | `elasticache/CacheCluster` | `security_group_ids` | aws_security_group (SecurityGroup) | has |
 | `elasticache/CacheCluster` | `subnet_group_name` | aws_elasticache_subnet_group (CacheSubnetGroup) | has |
+| `elasticache/ReplicationGroup` | `global_replication_group_id` | aws_elasticache_global_replication_group (GlobalReplicationGroup (Cloud Control)) | missing |
 | `elasticache/ReplicationGroup` | `kms_key_id` | aws_kms_key (Key) | has |
 | `elasticache/ReplicationGroup` | `security_group_ids` | aws_security_group (SecurityGroup) | has |
 | `elasticache/ReplicationGroup` | `subnet_group_name` | aws_elasticache_subnet_group (CacheSubnetGroup) | has |
+| `elasticloadbalancingv2/ListenerCertificate` | `certificate_arn` | aws_acm_certificate (Certificate) | missing |
+| `elasticloadbalancingv2/ListenerCertificate` | `listener_arn` | aws_lb_listener (Listener) | missing |
 | `eventbridge/APIDestination` | `connection_arn` | aws_cloudwatch_event_connection (Connection) | missing |
 | `eventbridge/Connection` | `kms_key_identifier` | aws_kms_key (Key) | missing |
 | `iam/AccessKey` | `user` | aws_iam_user (LoginProfile, User, UserGroupMembership) | missing |
@@ -85,8 +88,10 @@ A reference Upjet gives one of our ACK-generated kinds, to a target served here,
 | `iam/SSHPublicKey` | `username` | aws_iam_user (LoginProfile, User, UserGroupMembership) | missing |
 | `kms/ReplicaKey` | `primary_key_arn` | aws_kms_external_key (Key) | missing |
 | `kms/ReplicaKey` | `primary_key_arn` | aws_kms_key (Key) | missing |
+| `lakeformation/DataLakeSettings` | `admins` | aws_iam_user (LoginProfile, User, UserGroupMembership) | missing |
 | `lambda/Permission` | `function_name` | aws_lambda_function (Function) | missing |
 | `lambda/Permission` | `qualifier` | aws_lambda_alias (Alias) | missing |
+| `pinpoint/SMSChannel` | `application_id` | aws_pinpoint_app (App) | has |
 | `rds/DBRoleAssociation` | `cluster_identifier` | aws_rds_cluster (DBCluster, DBRoleAssociation) | missing |
 | `rds/DBRoleAssociation` | `db_cluster_parameter_group_name` | aws_rds_cluster_parameter_group (DBClusterParameterGroup) | missing |
 | `rds/DBRoleAssociation` | `db_instance_parameter_group_name` | aws_db_parameter_group (DBParameterGroup) | missing |
@@ -115,13 +120,18 @@ A reference Upjet gives one of our ACK-generated kinds, to a target served here,
 | `rds/DBRoleAssociation` | `security_group_names` | aws_security_group (SecurityGroup) | missing |
 | `rds/DBRoleAssociation` | `vpc_security_group_ids` | aws_security_group (SecurityGroup) | missing |
 | `rds/DBRoleAssociation` | `vpc_security_group_ids` | aws_security_group (SecurityGroup) | missing |
+| `redshift/Cluster` | `default_iam_role_arn` | aws_iam_role (Role, RolePolicyAttachment) | has |
+| `redshift/Cluster` | `iam_roles` | aws_iam_role (Role, RolePolicyAttachment) | has |
+| `redshift/Cluster` | `kms_key_id` | aws_kms_key (Key) | has |
+| `redshift/Cluster` | `vpc_security_group_ids` | aws_security_group (SecurityGroup) | has |
+| `redshift/ClusterSubnetGroup` | `subnet_ids` | aws_subnet (Subnet) | has |
 | `scheduler/Schedule` | `kms_key_arn` | aws_kms_key (Key) | missing |
 | `scheduler/Schedule` | `target.arn` | aws_sqs_queue (Queue) | missing |
 | `scheduler/Schedule` | `target.role_arn` | aws_iam_role (Role, RolePolicyAttachment) | missing |
 | `wafv2/WebACLAssociation` | `resource_arn` | aws_api_gateway_stage (Stage) | has |
 | `wafv2/WebACLAssociation` | `web_acl_arn` | aws_wafv2_web_acl (WebACL) | has |
 
-66 of 85 have no reference here.
+70 of 95 have no reference here.
 
 ## Gaps Upjet has a resource for (ranked)
 

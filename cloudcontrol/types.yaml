@@ -916,6 +916,14 @@ types:
     unproven: "no moto backend yet (moto 5.2.5 has rds); on the schema fake only"
   - typeName: AWS::RDS::Integration
     unproven: "no moto backend yet (moto 5.2.5 has rds); on the schema fake only"
+    # AWS reports the KMS key back as its ARN and the key cannot be changed,
+    # so the reference reads the ARN, not the key ID the Upjet facts name: a
+    # key ID would differ from what AWS returns on every later read.
+    references:
+      - property: /properties/KMSKeyId
+        group: kms.services.k8s.aws
+        kind: Key
+        path: status.ackResourceMetadata.arn
   - typeName: AWS::S3::AccessGrant
     unproven: "no moto backend yet (moto 5.2.5 has s3); on the schema fake only"
   - typeName: AWS::S3::AccessGrantsInstance

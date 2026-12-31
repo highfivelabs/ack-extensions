@@ -6,8 +6,8 @@
       "kind": "VPC",
       "plural": "vpcs",
       "example": "ec2/v1beta1/vpc-ipampool",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/vpc-ipampool.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:33702",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/vpc-ipampool.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:33868",
       "referencesStoodIn": [
         "ipv4IpamPoolId"
       ],
@@ -22,8 +22,8 @@
       "kind": "VPC",
       "plural": "vpcs",
       "example": "ec2/v1beta1/vpc",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/vpc.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:33728",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/vpc.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:33894",
       "spec": {
         "cidrBlock": "172.16.0.0/16"
       }
@@ -34,8 +34,8 @@
       "kind": "VPC",
       "plural": "vpcs",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/neptune/cluster/v1beta1/subnet-group.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:33744",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/neptune/cluster/v1beta1/subnet-group.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:33910",
       "spec": {
         "cidrBlock": "172.16.0.0/16"
       }
@@ -46,8 +46,8 @@
       "kind": "Subnet",
       "plural": "subnets",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/subnet.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:31624",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/subnet.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:31790",
       "referencesStoodIn": [
         "vpcId"
       ],
@@ -63,8 +63,8 @@
       "kind": "Subnet",
       "plural": "subnets",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/unified/cluster/v1beta1/example.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:31644",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/unified/cluster/v1beta1/example.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:31810",
       "referencesStoodIn": [
         "vpcId"
       ],
@@ -80,8 +80,8 @@
       "kind": "NatGateway",
       "plural": "natgateways",
       "example": "ec2/v1beta1/natgateway",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/natgateway.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:29439",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/natgateway.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:29569",
       "manualIntervention": "This resource exceeds limit of 8 NAT gateways.",
       "referencesStoodIn": [
         "subnetId"
@@ -97,8 +97,8 @@
       "kind": "TransitGatewayRouteTable",
       "plural": "transitgatewayroutetables",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/transitgatewayroutetable.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:33186",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/transitgatewayroutetable.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:33352",
       "referencesStoodIn": [
         "transitGatewayId"
       ],
@@ -112,8 +112,8 @@
       "kind": "Detector",
       "plural": "detectors",
       "example": "guardduty/v1beta1/detector",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/guardduty/cluster/v1beta1/detector.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:45183",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/guardduty/cluster/v1beta1/detector.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:45439",
       "spec": {
         "dataSources": {
           "s3Logs": {
@@ -129,8 +129,8 @@
       "kind": "Detector",
       "plural": "detectors",
       "example": "guardduty/v1beta2/detector",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/guardduty/cluster/v1beta2/detector.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:45208",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/guardduty/cluster/v1beta2/detector.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:45464",
       "spec": {
         "dataSources": {
           "s3Logs": {
@@ -146,8 +146,8 @@
       "kind": "TransitGatewayRoute",
       "plural": "transitgatewayroutes",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/transitgatewayroute.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:33118",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/transitgatewayroute.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:33284",
       "referencesStoodIn": [
         "transitGatewayAttachmentId",
         "transitGatewayRouteTableId"
@@ -164,8 +164,8 @@
       "kind": "TransitGatewayRouteTableAssociation",
       "plural": "transitgatewayroutetableassociations",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/transitgatewayroutetableassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:33356",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/transitgatewayroutetableassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:33522",
       "manualIntervention": "For testing this resource, firstly disassociate the default association.",
       "referencesStoodIn": [
         "transitGatewayAttachmentId",
@@ -182,8 +182,8 @@
       "kind": "TransitGatewayRouteTablePropagation",
       "plural": "transitgatewayroutetablepropagations",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/transitgatewayroutetablepropagation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:33531",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/transitgatewayroutetablepropagation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:33697",
       "manualIntervention": "For testing this resource, firstly delete the default propagation.",
       "referencesStoodIn": [
         "transitGatewayAttachmentId",
@@ -200,8 +200,8 @@
       "kind": "TransitGatewayPeeringAttachment",
       "plural": "transitgatewaypeeringattachments",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/transitgatewaypeeringattachment.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:32773",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/transitgatewaypeeringattachment.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:32939",
       "manualIntervention": "Requires references to replaced manually.",
       "spec": {
         "peerAccountId": "${aws_ec2_transit_gateway.peer.owner_id}",
@@ -216,8 +216,8 @@
       "kind": "DNSSEC",
       "plural": "dnssecs",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/route53/cluster/v1beta1/hostedzonednssec.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:68482",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/route53/cluster/v1beta1/hostedzonednssec.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:69232",
       "manualIntervention": "This resource is not stable due to https://github.com/crossplane/upjet/issues/80.",
       "referencesStoodIn": [
         "hostedZoneId"
@@ -232,8 +232,8 @@
       "kind": "ResolverConfig",
       "plural": "resolverconfigs",
       "example": "route53/v1beta1/resolverconfig",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/route53/cluster/v1beta1/resolverconfig.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:67956",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/route53/cluster/v1beta1/resolverconfig.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:68706",
       "referencesStoodIn": [
         "resourceId"
       ],
@@ -248,8 +248,8 @@
       "kind": "ConfigurationRecorder",
       "plural": "configurationrecorders",
       "example": "configservice/v1beta1/configurationrecorder",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/configservice/cluster/v1beta1/configurationrecorder.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:21288",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/configservice/cluster/v1beta1/configurationrecorder.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:21335",
       "referencesStoodIn": [
         "roleARN"
       ],
@@ -263,8 +263,8 @@
       "kind": "ConfigurationRecorder",
       "plural": "configurationrecorders",
       "example": "configservice/v1beta2/configurationrecorder",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/configservice/cluster/v1beta2/configurationrecorder.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:21305",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/configservice/cluster/v1beta2/configurationrecorder.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:21352",
       "referencesStoodIn": [
         "roleARN"
       ],
@@ -278,8 +278,8 @@
       "kind": "DeliveryChannel",
       "plural": "deliverychannels",
       "example": "configservice/v1beta1/deliverychannel",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/configservice/cluster/v1beta1/deliverychannel.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:21440",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/configservice/cluster/v1beta1/deliverychannel.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:21487",
       "spec": {
         "s3BucketName": "test-channel-bucket"
       }
@@ -290,8 +290,8 @@
       "kind": "DeliveryChannel",
       "plural": "deliverychannels",
       "example": "configservice/v1beta2/deliverychannel",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/configservice/cluster/v1beta2/deliverychannel.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:21463",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/configservice/cluster/v1beta2/deliverychannel.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:21510",
       "spec": {
         "s3BucketName": "test-channel-bucket"
       }
@@ -302,8 +302,8 @@
       "kind": "ConfigRule",
       "plural": "configrules",
       "example": "configservice/v1beta1/configrule",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/configservice/cluster/v1beta1/configrule.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:21092",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/configservice/cluster/v1beta1/configrule.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:21139",
       "spec": {
         "source": {
           "owner": "AWS",
@@ -317,8 +317,8 @@
       "kind": "ConfigRule",
       "plural": "configrules",
       "example": "configservice/v1beta2/configrule",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/configservice/cluster/v1beta2/configrule.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:21116",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/configservice/cluster/v1beta2/configrule.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:21163",
       "spec": {
         "source": {
           "owner": "AWS",
@@ -332,8 +332,8 @@
       "kind": "Standard",
       "plural": "standards",
       "example": "securityhub/v1beta1/standardssubscription",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/securityhub/cluster/v1beta1/standardssubscription.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:74445",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/securityhub/cluster/v1beta1/standardssubscription.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:75195",
       "spec": {
         "standardsArn": "arn:aws:securityhub:::ruleset/cis-aws-foundations-benchmark/v/1.2.0"
       }
@@ -344,7 +344,7 @@
       "kind": "Permission",
       "plural": "permissions",
       "example": "acmpca/v1beta1/permission",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/acmpca/cluster/v1beta1/permission.yaml",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/acmpca/cluster/v1beta1/permission.yaml",
       "slice": "hack/upjet/provider-upjet-aws.json:514",
       "manualIntervention": "Creation of CertificateAuthority resource costs over $100, so it is not suitable for continuous testing.",
       "referencesStoodIn": [
@@ -366,8 +366,8 @@
       "kind": "CustomDataIdentifier",
       "plural": "customdataidentifiers",
       "example": "macie2/v1beta1/customdataidentifier",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/macie2/cluster/v1beta1/customdataidentifier.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:55817",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/macie2/cluster/v1beta1/customdataidentifier.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:56359",
       "spec": {
         "description": "DESCRIPTION",
         "ignoreWords": [
@@ -387,8 +387,8 @@
       "kind": "Member",
       "plural": "members",
       "example": "macie2/v1beta1/member",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/macie2/cluster/v1beta1/member.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:56005",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/macie2/cluster/v1beta1/member.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:56547",
       "spec": {
         "accountId": "243569053065",
         "email": "devops+opt01@upbound.io"
@@ -400,8 +400,8 @@
       "kind": "Insight",
       "plural": "insights",
       "example": "securityhub/v1beta1/insight",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/securityhub/cluster/v1beta1/insight.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:74276",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/securityhub/cluster/v1beta1/insight.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:75026",
       "spec": {
         "filters": {
           "awsAccountId": [
@@ -425,8 +425,8 @@
       "kind": "Insight",
       "plural": "insights",
       "example": "securityhub/v1beta2/insight",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/securityhub/cluster/v1beta2/insight.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:74309",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/securityhub/cluster/v1beta2/insight.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:75059",
       "spec": {
         "filters": {
           "awsAccountId": [
@@ -450,8 +450,8 @@
       "kind": "ProductSubscription",
       "plural": "productsubscriptions",
       "example": "securityhub/v1beta1/productsubscription",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/securityhub/cluster/v1beta1/productsubscription.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:74395",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/securityhub/cluster/v1beta1/productsubscription.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:75145",
       "spec": {
         "productArn": "arn:aws:securityhub:${data.aws_region}:733251395267:product/alertlogic/althreatmanagement"
       }
@@ -462,8 +462,8 @@
       "kind": "LoggingConfiguration",
       "plural": "loggingconfigurations",
       "example": "wafv2/v1beta1/webaclloggingconfiguration",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/wafv2/cluster/v1beta1/webaclloggingconfiguration.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:81951",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/wafv2/cluster/v1beta1/webaclloggingconfiguration.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:82717",
       "referencesStoodIn": [
         "resourceArn"
       ],
@@ -487,8 +487,8 @@
       "kind": "ServerCertificate",
       "plural": "servercertificates",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/iam/cluster/v1beta1/servercertificate.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:46361",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/iam/cluster/v1beta1/servercertificate.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:46617",
       "manualIntervention": "This resource requires a valid certificate and private key.",
       "spec": {
         "certificateBody": "-----BEGIN CERTIFICATE-----\n[......] # cert contents\n-----END CERTIFICATE-----\n"
@@ -500,8 +500,8 @@
       "kind": "PrincipalAssociation",
       "plural": "principalassociations",
       "example": "ram/v1beta1/principalassociation",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ram/cluster/v1beta1/principalassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:63514",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ram/cluster/v1beta1/principalassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:64097",
       "referencesStoodIn": [
         "resourceShareArn"
       ],
@@ -516,8 +516,8 @@
       "kind": "ResourceAssociation",
       "plural": "resourceassociations",
       "example": "ram/v1beta1/resourceassociation",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ram/cluster/v1beta1/resourceassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:63588",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ram/cluster/v1beta1/resourceassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:64171",
       "manualIntervention": "This resource requires to enable resource sharing within your organization and adding an resourceArn",
       "referencesStoodIn": [
         "resourceShareArn"
@@ -533,8 +533,8 @@
       "kind": "TrafficPolicy",
       "plural": "trafficpolicies",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/route53/cluster/v1beta1/trafficpolicy.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:68862",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/route53/cluster/v1beta1/trafficpolicy.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:69612",
       "spec": {
         "comment": "example comment",
         "document": "{\n  \"AWSPolicyFormatVersion\": \"2015-10-01\",\n  \"RecordType\": \"A\",\n  \"Endpoints\": {\n    \"endpoint-start-NkPh\": {\n      \"Type\": \"value\",\n      \"Value\": \"10.0.0.2\"\n    }\n  },\n  \"StartEndpoint\": \"endpoint-start-NkPh\"\n}\n",
@@ -547,8 +547,8 @@
       "kind": "TrafficPolicyInstance",
       "plural": "trafficpolicyinstances",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/route53/cluster/v1beta1/trafficpolicyinstance.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:68930",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/route53/cluster/v1beta1/trafficpolicyinstance.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:69680",
       "referencesStoodIn": [
         "hostedZoneId",
         "trafficPolicyId"
@@ -567,8 +567,8 @@
       "kind": "Profile",
       "plural": "profiles",
       "example": "route53profiles/v1beta1/profile",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/route53profiles/cluster/v1beta1/profile.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:67066",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/route53profiles/cluster/v1beta1/profile.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:67816",
       "spec": {
         "name": "example"
       }
@@ -579,8 +579,8 @@
       "kind": "ProfileAssociation",
       "plural": "profileassociations",
       "example": "route53profiles/v1beta1/association",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/route53profiles/cluster/v1beta1/association.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:67145",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/route53profiles/cluster/v1beta1/association.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:67895",
       "referencesStoodIn": [
         "profileId",
         "resourceId"
@@ -597,8 +597,8 @@
       "kind": "ProfileResourceAssociation",
       "plural": "profileresourceassociations",
       "example": "route53profiles/v1beta1/resourceassociation",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/route53profiles/cluster/v1beta1/resourceassociation-zone.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:67232",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/route53profiles/cluster/v1beta1/resourceassociation-zone.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:67982",
       "manualIntervention": "resourceArn does not support reference fields due to multiple\nvalid referenceable kinds. Needs to be manually set to the private hosted zone\nARN, via compositions or manually.\n",
       "referencesStoodIn": [
         "profileId"
@@ -615,8 +615,8 @@
       "kind": "ProfileResourceAssociation",
       "plural": "profileresourceassociations",
       "example": "route53profiles/v1beta1/resourceassociation",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/route53profiles/cluster/v1beta1/resourceassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:67256",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/route53profiles/cluster/v1beta1/resourceassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:68006",
       "referencesStoodIn": [
         "profileId"
       ],
@@ -633,8 +633,8 @@
       "kind": "EIPAssociation",
       "plural": "eipassociations",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/eipassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:27565",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/eipassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:27692",
       "referencesStoodIn": [
         "allocationId",
         "instanceId"
@@ -650,8 +650,8 @@
       "kind": "IPAM",
       "plural": "ipams",
       "example": "ec2/v1beta1/vpcipam",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/vpcipam.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:28080",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/vpcipam.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:28210",
       "spec": {
         "description": "My IPAM",
         "operatingRegions": [
@@ -667,8 +667,8 @@
       "kind": "IPAMPool",
       "plural": "ipampools",
       "example": "ec2/v1beta1/vpcipampool",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/vpcipampool.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:28169",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/vpcipampool.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:28299",
       "referencesStoodIn": [
         "ipamScopeId"
       ],
@@ -684,8 +684,8 @@
       "kind": "IPAMPoolCidr",
       "plural": "ipampoolcidrs",
       "example": "ec2/v1beta1/vpcipampoolcidr",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/vpcipampoolcidr.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:28252",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/vpcipampoolcidr.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:28382",
       "referencesStoodIn": [
         "ipamPoolId"
       ],
@@ -700,8 +700,8 @@
       "kind": "IPAMPoolCidr",
       "plural": "ipampoolcidrs",
       "example": "ec2/v1beta2/vpcipampoolcidr",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta2/vpcipampoolcidr.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:28273",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta2/vpcipampoolcidr.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:28403",
       "referencesStoodIn": [
         "ipamPoolId"
       ],
@@ -716,8 +716,8 @@
       "kind": "IPAMScope",
       "plural": "ipamscopes",
       "example": "ec2/v1beta1/vpcipamscope",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/vpcipamscope.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:28347",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/vpcipamscope.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:28477",
       "referencesStoodIn": [
         "ipamId"
       ],
@@ -732,8 +732,8 @@
       "kind": "NetworkInsightsAnalysis",
       "plural": "networkinsightsanalysises",
       "example": "ec2/v1beta1/networkinsightsanalysis",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/networkinsightsanalysis.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:29746",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/networkinsightsanalysis.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:29876",
       "referencesStoodIn": [
         "networkInsightsPathId"
       ],
@@ -747,8 +747,8 @@
       "kind": "NetworkInsightsPath",
       "plural": "networkinsightspaths",
       "example": "ec2/v1beta1/networkinsightspath",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/networkinsightspath.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:29826",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/networkinsightspath.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:29956",
       "referencesStoodIn": [
         "destination",
         "source"
@@ -765,8 +765,8 @@
       "kind": "PlacementGroup",
       "plural": "placementgroups",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/placementgroup.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:30134",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/placementgroup.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:30264",
       "spec": {
         "strategy": "cluster"
       }
@@ -777,8 +777,8 @@
       "kind": "Snapshot",
       "plural": "snapshots",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/ebssnapshot.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:31374",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/ebssnapshot.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:31540",
       "referencesStoodIn": [
         "volumeId"
       ],
@@ -792,8 +792,8 @@
       "kind": "TrafficMirrorFilter",
       "plural": "trafficmirrorfilters",
       "example": "ec2/v1beta1/trafficmirrorfilter",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/trafficmirrorfilter.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:31976",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/trafficmirrorfilter.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:32142",
       "spec": {
         "description": "traffic mirror filter - terraform example",
         "networkServices": [
@@ -807,8 +807,8 @@
       "kind": "TrafficMirrorFilterRule",
       "plural": "trafficmirrorfilterrules",
       "example": "ec2/v1beta1/trafficmirrorfilterrule",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/trafficmirrorfilterrule.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:32047",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/trafficmirrorfilterrule.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:32213",
       "referencesStoodIn": [
         "trafficMirrorFilterId"
       ],
@@ -828,8 +828,8 @@
       "kind": "TrafficMirrorFilterRule",
       "plural": "trafficmirrorfilterrules",
       "example": "ec2/v1beta2/trafficmirrorfilterrule",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta2/trafficmirrorfilterrule.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:32076",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta2/trafficmirrorfilterrule.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:32242",
       "referencesStoodIn": [
         "trafficMirrorFilterId"
       ],
@@ -849,8 +849,8 @@
       "kind": "TransitGatewayMulticastDomainAssociation",
       "plural": "transitgatewaymulticastdomainassociations",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/transitgatewaymulticastdomainassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:32526",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/transitgatewaymulticastdomainassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:32692",
       "manualIntervention": "This resource requires manual intervention.",
       "referencesStoodIn": [
         "subnetId",
@@ -869,8 +869,8 @@
       "kind": "TransitGatewayMulticastGroupMember",
       "plural": "transitgatewaymulticastgroupmembers",
       "example": "ec2/v1beta1/transitgatewaymulticastgroupmember",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/transitgatewaymulticastgroupmember.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:32609",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/transitgatewaymulticastgroupmember.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:32775",
       "referencesStoodIn": [
         "networkInterfaceId",
         "transitGatewayMulticastDomainId"
@@ -887,8 +887,8 @@
       "kind": "TransitGatewayMulticastGroupSource",
       "plural": "transitgatewaymulticastgroupsources",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/transitgatewaymulticastgroupsource.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:32688",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/transitgatewaymulticastgroupsource.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:32854",
       "manualIntervention": "This resource requires manual intervention.",
       "referencesStoodIn": [
         "networkInterfaceId",
@@ -906,8 +906,8 @@
       "kind": "TransitGatewayPolicyTable",
       "plural": "transitgatewaypolicytables",
       "example": "ec2/v1beta1/transitgatewaypolicytable",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ec2/cluster/v1beta1/transitgatewaypolicytable.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:32921",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ec2/cluster/v1beta1/transitgatewaypolicytable.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:33087",
       "referencesStoodIn": [
         "transitGatewayId"
       ],
@@ -921,8 +921,8 @@
       "kind": "VerifiedAccessGroup",
       "plural": "verifiedaccessgroups",
       "example": "verifiedaccess/v1beta1/group",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/verifiedaccess/cluster/v1beta1/group.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:34862",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/verifiedaccess/cluster/v1beta1/group.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:35028",
       "referencesStoodIn": [
         "verifiedAccessInstanceId"
       ],
@@ -936,8 +936,8 @@
       "kind": "VerifiedAccessInstance",
       "plural": "verifiedaccessinstances",
       "example": "verifiedaccess/v1beta1/instance",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/verifiedaccess/cluster/v1beta1/instance.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:34921",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/verifiedaccess/cluster/v1beta1/instance.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:35087",
       "spec": {
         "description": "example"
       }
@@ -948,8 +948,8 @@
       "kind": "VerifiedAccessTrustProvider",
       "plural": "verifiedaccesstrustproviders",
       "example": "verifiedaccess/v1beta1/trustprovider",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/verifiedaccess/cluster/v1beta1/trustprovider.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:34973",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/verifiedaccess/cluster/v1beta1/trustprovider.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:35139",
       "spec": {
         "oidcOptions": {
           "authorizationEndpoint": "https://us-west-1xxxxxxxxx.auth.us-west-1.amazoncognito.com/oauth2/authorize",
@@ -970,8 +970,8 @@
       "kind": "QueryDefinition",
       "plural": "querydefinitions",
       "example": "cloudwatchlogs/v1beta1/definition",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/cloudwatchlogs/cluster/v1beta1/definition.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:55612",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/cloudwatchlogs/cluster/v1beta1/definition.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:56154",
       "spec": {
         "logGroupNames": [
           "/aws/logGroup1",
@@ -987,8 +987,8 @@
       "kind": "LifecycleHook",
       "plural": "lifecyclehooks",
       "example": "autoscaling/v1beta1/lifecyclehook",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/autoscaling/cluster/v1beta1/lifecyclehook.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:9481",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/autoscaling/cluster/v1beta1/lifecyclehook.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:9487",
       "manualIntervention": "This resource depends on AutoscalingGroup with manual intervention.",
       "referencesStoodIn": [
         "autoScalingGroupName"
@@ -1007,8 +1007,8 @@
       "kind": "DeploymentConfig",
       "plural": "deploymentconfigs",
       "example": "deploy/v1beta1/deploymentconfig",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/deploy/cluster/v1beta1/deploymentconfig.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:18639",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/deploy/cluster/v1beta1/deploymentconfig.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:18683",
       "spec": {
         "minimumHealthyHosts": {
           "type": "HOST_COUNT",
@@ -1022,8 +1022,8 @@
       "kind": "DeploymentConfig",
       "plural": "deploymentconfigs",
       "example": "deploy/v1beta2/deploymentconfig",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/deploy/cluster/v1beta2/deploymentconfig.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:18659",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/deploy/cluster/v1beta2/deploymentconfig.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:18703",
       "spec": {
         "minimumHealthyHosts": {
           "type": "HOST_COUNT",
@@ -1037,8 +1037,8 @@
       "kind": "TrustStore",
       "plural": "truststores",
       "example": "elbv2/v1beta1/lbtruststore",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/elbv2/cluster/v1beta1/lbtruststore.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:39807",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/elbv2/cluster/v1beta1/lbtruststore.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:39987",
       "spec": {
         "caCertificatesBundleS3Bucket": "uptest-test-lbtrusttore",
         "caCertificatesBundleS3Key": "certificates/ca_certificate.pem",
@@ -1051,8 +1051,8 @@
       "kind": "Discoverer",
       "plural": "discoverers",
       "example": "schemas/v1beta1/discoverer",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/schemas/cluster/v1beta1/discoverer.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:40501",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/schemas/cluster/v1beta1/discoverer.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:40687",
       "referencesStoodIn": [
         "sourceArn"
       ],
@@ -1066,8 +1066,8 @@
       "kind": "BatchScramSecret",
       "plural": "batchscramsecrets",
       "example": "kafka/v1beta1/scramsecretassociation",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/kafka/cluster/v1beta1/scramsecretassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:57449",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/kafka/cluster/v1beta1/scramsecretassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:57991",
       "referencesStoodIn": [
         "clusterArn"
       ],
@@ -1081,8 +1081,8 @@
       "kind": "ClusterSnapshot",
       "plural": "clustersnapshots",
       "example": "rds/v1beta1/clustersnapshot",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/rds/cluster/v1beta1/clustersnapshot.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:63718",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/rds/cluster/v1beta1/clustersnapshot.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:64301",
       "referencesStoodIn": [
         "dbClusterIdentifier"
       ],
@@ -1092,13 +1092,32 @@
       }
     },
     {
+      "typeName": "AWS::RDS::Integration",
+      "group": "rds.cloudcontrol.aws.hfl.dev",
+      "kind": "Integration",
+      "plural": "integrations",
+      "example": "rds/v1beta1/integration",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/rds/cluster/v1beta1/integration.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:66263",
+      "referencesStoodIn": [
+        "sourceArn",
+        "targetArn"
+      ],
+      "spec": {
+        "dataFilter": "include: mydb.*.*",
+        "integrationName": "example",
+        "sourceArn": "upjet-ref-source-arn",
+        "targetArn": "upjet-ref-target-arn"
+      }
+    },
+    {
       "typeName": "AWS::SSM::MaintenanceWindowTarget",
       "group": "ssm.cloudcontrol.aws.hfl.dev",
       "kind": "MaintenanceWindowTarget",
       "plural": "maintenancewindowtargets",
       "example": "ssm/v1beta1/maintenancewindowtarget",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ssm/cluster/v1beta1/maintenancewindowtarget.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:77594",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ssm/cluster/v1beta1/maintenancewindowtarget.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:78360",
       "referencesStoodIn": [
         "windowId"
       ],
@@ -1123,8 +1142,8 @@
       "kind": "ServiceSetting",
       "plural": "servicesettings",
       "example": "ssm/v1beta1/servicesetting",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ssm/cluster/v1beta1/servicesetting.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:78121",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ssm/cluster/v1beta1/servicesetting.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:78887",
       "spec": {
         "settingId": "arn:aws:ssm:us-west-1:${data.aws_account_id}:servicesetting/ssm/parameter-store/high-throughput-enabled",
         "settingValue": "true"
@@ -1136,8 +1155,8 @@
       "kind": "WorkerConfiguration",
       "plural": "workerconfigurations",
       "example": "kafkaconnect/v1beta1/workerconfiguration",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/kafkaconnect/cluster/v1beta1/workerconfiguration.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:50010",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/kafkaconnect/cluster/v1beta1/workerconfiguration.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:50269",
       "spec": {
         "name": "example",
         "propertiesFileContent": "key.converter=org.apache.kafka.connect.storage.StringConverter\nvalue.converter=org.apache.kafka.connect.storage.StringConverter\n"
@@ -1149,7 +1168,7 @@
       "kind": "Configuration",
       "plural": "configurations",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/mq/cluster/v1beta1/configuration.yaml",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/mq/cluster/v1beta1/configuration.yaml",
       "slice": "hack/upjet/provider-upjet-aws.json:848",
       "spec": {
         "data": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?\u003e\n\u003cbroker xmlns=\"http://activemq.apache.org/schema/core\"\u003e\n  \u003cplugins\u003e\n    \u003cforcePersistencyModeBrokerPlugin persistenceFlag=\"true\"/\u003e\n    \u003cstatisticsBrokerPlugin/\u003e\n    \u003ctimeStampingBrokerPlugin ttlCeiling=\"86400000\" zeroExpirationOverride=\"86400000\"/\u003e\n  \u003c/plugins\u003e\n\u003c/broker\u003e\n",
@@ -1165,7 +1184,7 @@
       "kind": "Webhook",
       "plural": "webhooks",
       "example": "amplify/v1beta1/webhook",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/amplify/cluster/v1beta1/webhook.yaml",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/amplify/cluster/v1beta1/webhook.yaml",
       "slice": "hack/upjet/provider-upjet-aws.json:1153",
       "referencesStoodIn": [
         "appId",
@@ -1183,7 +1202,7 @@
       "kind": "ClientCertificate",
       "plural": "clientcertificates",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/apigateway/cluster/v1beta1/clientcertificate.yaml",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/apigateway/cluster/v1beta1/clientcertificate.yaml",
       "slice": "hack/upjet/provider-upjet-aws.json:2616",
       "spec": {
         "description": "My client certificate"
@@ -1195,7 +1214,7 @@
       "kind": "DomainNameAccessAssociation",
       "plural": "domainnameaccessassociations",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/apigateway/cluster/v1beta1/domainnameaccessassociation.yaml",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/apigateway/cluster/v1beta1/domainnameaccessassociation.yaml",
       "slice": "hack/upjet/provider-upjet-aws.json:2948",
       "manualIntervention": "Requires a PRIVATE API Gateway DomainName (with a valid ACM certificate) and a VPC endpoint for execute-api.",
       "spec": {
@@ -1210,8 +1229,8 @@
       "kind": "UsagePlanKey",
       "plural": "usageplankeys",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/apigateway/cluster/v1beta1/stage.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:3888",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/apigateway/cluster/v1beta1/stage.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:3891",
       "referencesStoodIn": [
         "keyId",
         "usagePlanId"
@@ -1228,8 +1247,8 @@
       "kind": "Application",
       "plural": "applications",
       "example": "appconfig/v1beta1/application",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/appconfig/cluster/v1beta1/application.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:4037",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/appconfig/cluster/v1beta1/application.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:4040",
       "spec": {
         "description": "Example AppConfig Application",
         "name": "example-application-tf"
@@ -1241,8 +1260,8 @@
       "kind": "ConfigurationProfile",
       "plural": "configurationprofiles",
       "example": "appconfig/v1beta1/configurationprofile",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/appconfig/cluster/v1beta1/configurationprofile.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:4115",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/appconfig/cluster/v1beta1/configurationprofile.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:4118",
       "referencesStoodIn": [
         "applicationId"
       ],
@@ -1259,8 +1278,8 @@
       "kind": "Deployment",
       "plural": "deployments",
       "example": "appconfig/v1beta1/deployment",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/appconfig/cluster/v1beta1/deployment.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:4243",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/appconfig/cluster/v1beta1/deployment.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:4246",
       "manualIntervention": "Requires configuration version to replaced manually.",
       "referencesStoodIn": [
         "applicationId",
@@ -1283,8 +1302,8 @@
       "kind": "DeploymentStrategy",
       "plural": "deploymentstrategies",
       "example": "appconfig/v1beta1/deploymentstrategy",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/appconfig/cluster/v1beta1/deploymentstrategy.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:4336",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/appconfig/cluster/v1beta1/deploymentstrategy.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:4339",
       "spec": {
         "deploymentDurationInMinutes": 3,
         "description": "Example Deployment Strategy",
@@ -1301,8 +1320,8 @@
       "kind": "AutoScalingConfiguration",
       "plural": "autoscalingconfigurations",
       "example": "apprunner/v1beta1/autoscalingconfigurationversion",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/apprunner/cluster/v1beta1/autoscalingconfigurationversion.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:6363",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/apprunner/cluster/v1beta1/autoscalingconfigurationversion.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:6366",
       "spec": {
         "autoScalingConfigurationName": "example",
         "maxConcurrency": 50,
@@ -1316,8 +1335,8 @@
       "kind": "ObservabilityConfiguration",
       "plural": "observabilityconfigurations",
       "example": "apprunner/v1beta1/observabilityconfiguration",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/apprunner/cluster/v1beta1/observabilityconfiguration.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:6422",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/apprunner/cluster/v1beta1/observabilityconfiguration.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:6425",
       "spec": {
         "observabilityConfigurationName": "example",
         "traceConfiguration": {
@@ -1331,8 +1350,8 @@
       "kind": "ObservabilityConfiguration",
       "plural": "observabilityconfigurations",
       "example": "apprunner/v1beta2/observabilityconfiguration",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/apprunner/cluster/v1beta2/observabilityconfiguration.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:6446",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/apprunner/cluster/v1beta2/observabilityconfiguration.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:6449",
       "spec": {
         "observabilityConfigurationName": "example",
         "traceConfiguration": {
@@ -1346,8 +1365,8 @@
       "kind": "Service",
       "plural": "services",
       "example": "apprunner/v1beta1/service",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/apprunner/cluster/v1beta1/service.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:6549",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/apprunner/cluster/v1beta1/service.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:6552",
       "spec": {
         "serviceName": "example",
         "sourceConfiguration": {
@@ -1368,8 +1387,8 @@
       "kind": "Service",
       "plural": "services",
       "example": "apprunner/v1beta2/service",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/apprunner/cluster/v1beta2/service.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:6589",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/apprunner/cluster/v1beta2/service.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:6592",
       "spec": {
         "serviceName": "example",
         "sourceConfiguration": {
@@ -1390,8 +1409,8 @@
       "kind": "Stack",
       "plural": "stacks",
       "example": "appstream/v1beta1/stack",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/appstream/cluster/v1beta1/stack.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:7213",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/appstream/cluster/v1beta1/stack.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:7216",
       "spec": {
         "applicationSettings": {
           "enabled": true,
@@ -1433,8 +1452,8 @@
       "kind": "Stack",
       "plural": "stacks",
       "example": "appstream/v1beta2/stack",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/appstream/cluster/v1beta2/stack.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:7275",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/appstream/cluster/v1beta2/stack.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:7278",
       "spec": {
         "applicationSettings": {
           "enabled": true,
@@ -1476,8 +1495,8 @@
       "kind": "StackFleetAssociation",
       "plural": "stackfleetassociations",
       "example": "appstream/v1beta1/fleetstackassociation",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/appstream/cluster/v1beta1/fleetstackassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:7394",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/appstream/cluster/v1beta1/fleetstackassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:7397",
       "referencesStoodIn": [
         "fleetName",
         "stackName"
@@ -1493,8 +1512,8 @@
       "kind": "StackUserAssociation",
       "plural": "stackuserassociations",
       "example": "appstream/v1beta1/userstackassociation",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/appstream/cluster/v1beta1/userstackassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:7493",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/appstream/cluster/v1beta1/userstackassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:7496",
       "referencesStoodIn": [
         "authenticationType",
         "stackName",
@@ -1512,8 +1531,8 @@
       "kind": "ApiCache",
       "plural": "apicaches",
       "example": "appsync/v1beta1/apicache",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/appsync/cluster/v1beta1/apicache.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:7625",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/appsync/cluster/v1beta1/apicache.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:7628",
       "referencesStoodIn": [
         "apiId"
       ],
@@ -1530,8 +1549,8 @@
       "kind": "ApiKey",
       "plural": "apikeys",
       "example": "appsync/v1beta1/apikey",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/appsync/cluster/v1beta1/apikey.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:7703",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/appsync/cluster/v1beta1/apikey.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:7706",
       "referencesStoodIn": [
         "apiId"
       ],
@@ -1545,8 +1564,8 @@
       "kind": "GraphQLApi",
       "plural": "graphqlapis",
       "example": "appsync/v1beta1/graphqlapi",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/appsync/cluster/v1beta1/graphqlapi.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:8078",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/appsync/cluster/v1beta1/graphqlapi.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:8081",
       "spec": {
         "authenticationType": "API_KEY",
         "name": "example"
@@ -1558,8 +1577,8 @@
       "kind": "GraphQLApi",
       "plural": "graphqlapis",
       "example": "appsync/v1beta2/graphqlapi",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/appsync/cluster/v1beta2/graphqlapi.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:8093",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/appsync/cluster/v1beta2/graphqlapi.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:8096",
       "spec": {
         "authenticationType": "API_KEY",
         "name": "example"
@@ -1571,8 +1590,8 @@
       "kind": "SchedulingPolicy",
       "plural": "schedulingpolicies",
       "example": "batch/v1beta1/schedulingpolicy",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/batch/cluster/v1beta1/schedulingpolicy.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:10794",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/batch/cluster/v1beta1/schedulingpolicy.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:10800",
       "spec": {
         "fairsharePolicy": {
           "computeReservation": 1,
@@ -1596,8 +1615,8 @@
       "kind": "SchedulingPolicy",
       "plural": "schedulingpolicies",
       "example": "batch/v1beta2/schedulingpolicy",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/batch/cluster/v1beta2/schedulingpolicy.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:10831",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/batch/cluster/v1beta2/schedulingpolicy.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:10837",
       "spec": {
         "fairsharePolicy": {
           "computeReservation": 1,
@@ -1621,8 +1640,8 @@
       "kind": "ResourcePolicy",
       "plural": "resourcepolicies",
       "example": "bedrockagentcore/v1beta1/resourcepolicy",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/bedrockagentcore/cluster/v1beta1/resourcepolicy.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:12925",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/bedrockagentcore/cluster/v1beta1/resourcepolicy.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:12948",
       "manualIntervention": "requires a Gateway or AgentRuntime resourceArn. Both has provider-assigned identifiers. resourceArn does not support Reference/Selector fields, due to multiple types.\n",
       "spec": {
         "policy": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"AllowInvokeFromVPC\",\n      \"Effect\": \"Allow\",\n      \"Principal\": \"*\",\n      \"Action\": [\"bedrock-agentcore:InvokeAgentRuntime\"],\n      \"Resource\": \"arn:aws:bedrock-agentcore:us-west-2:${data.aws_account_id}:runtime/example_agent_runtime-qaaXoEF5i2\",\n      \"Condition\": {\n        \"StringEquals\": {\"aws:SourceVpc\": \"vpc-1a2b3c4d\"}\n      }\n    }\n  ]\n}\n",
@@ -1635,8 +1654,8 @@
       "kind": "EnvironmentEC2",
       "plural": "environmentec2s",
       "example": "cloud9/v1beta1/environmentec2",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/cloud9/cluster/v1beta1/environmentec2.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:15250",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/cloud9/cluster/v1beta1/environmentec2.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:15294",
       "spec": {
         "imageId": "amazonlinux-2023-x86_64",
         "instanceType": "t2.micro",
@@ -1649,8 +1668,8 @@
       "kind": "Project",
       "plural": "projects",
       "example": "codebuild/v1beta1/project",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/codebuild/cluster/v1beta1/project.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:18300",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/codebuild/cluster/v1beta1/project.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:18344",
       "referencesStoodIn": [
         "serviceRole"
       ],
@@ -1677,8 +1696,8 @@
       "kind": "UserPoolUser",
       "plural": "userpoolusers",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/cognitoidp/cluster/v1beta1/user.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:20859",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/cognitoidp/cluster/v1beta1/user.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:20906",
       "referencesStoodIn": [
         "userPoolId"
       ],
@@ -1692,8 +1711,8 @@
       "kind": "UserPoolUserToGroupAttachment",
       "plural": "userpoolusertogroupattachments",
       "example": "cognitoidp/v1beta1/useringroup",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/cognitoidp/cluster/v1beta1/useringroup.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:20948",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/cognitoidp/cluster/v1beta1/useringroup.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:20995",
       "referencesStoodIn": [
         "groupName",
         "userPoolId",
@@ -1711,8 +1730,8 @@
       "kind": "PhoneNumber",
       "plural": "phonenumbers",
       "example": "connect/v1beta1/phonenumber",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/connect/cluster/v1beta1/phonenumber.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:22390",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/connect/cluster/v1beta1/phonenumber.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:22437",
       "referencesStoodIn": [
         "targetArn"
       ],
@@ -1728,8 +1747,8 @@
       "kind": "DataSet",
       "plural": "datasets",
       "example": "dataexchange/v1beta1/dataset",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/dataexchange/cluster/v1beta1/dataset.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:23473",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/dataexchange/cluster/v1beta1/dataset.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:23520",
       "spec": {
         "assetType": "S3_SNAPSHOT",
         "description": "example",
@@ -1742,8 +1761,8 @@
       "kind": "Pipeline",
       "plural": "pipelines",
       "example": "datapipeline/v1beta1/pipeline",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/datapipeline/cluster/v1beta1/pipeline.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:23523",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/datapipeline/cluster/v1beta1/pipeline.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:23570",
       "spec": {
         "name": "tf-pipeline-default"
       }
@@ -1754,8 +1773,8 @@
       "kind": "Task",
       "plural": "tasks",
       "example": "datasync/v1beta1/task",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/datasync/cluster/v1beta1/task.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:23901",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/datasync/cluster/v1beta1/task.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:23948",
       "referencesStoodIn": [
         "cloudWatchLogGroupArn",
         "destinationLocationArn",
@@ -1782,8 +1801,8 @@
       "kind": "Cluster",
       "plural": "clusters",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/dax/cluster/v1beta1/cluster.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:24009",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/dax/cluster/v1beta1/cluster.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:24056",
       "referencesStoodIn": [
         "iamRoleARN"
       ],
@@ -1799,8 +1818,8 @@
       "kind": "Cluster",
       "plural": "clusters",
       "example": "dax/v1beta2/cluster",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/dax/cluster/v1beta2/cluster.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:24030",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/dax/cluster/v1beta2/cluster.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:24077",
       "referencesStoodIn": [
         "iamRoleARN"
       ],
@@ -1811,25 +1830,13 @@
       }
     },
     {
-      "typeName": "AWS::DevOpsAgent::AgentSpace",
-      "group": "devopsagent.cloudcontrol.aws.hfl.dev",
-      "kind": "AgentSpace",
-      "plural": "agentspaces",
-      "example": "devopsagent/v1beta1/agentspace",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/devopsagent/cluster/v1beta1/agentspace.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:24358",
-      "spec": {
-        "name": "my-agent-space"
-      }
-    },
-    {
       "typeName": "AWS::DocDB::EventSubscription",
       "group": "docdb.cloudcontrol.aws.hfl.dev",
       "kind": "EventSubscription",
       "plural": "eventsubscriptions",
       "example": "docdb/v1beta1/eventsubscription",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/docdb/cluster/v1beta1/eventsubscription.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:26121",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/docdb/cluster/v1beta1/eventsubscription.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:26213",
       "referencesStoodIn": [
         "snsTopicArn"
       ],
@@ -1849,8 +1856,8 @@
       "kind": "GlobalCluster",
       "plural": "globalclusters",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/docdb/cluster/v1beta1/globalcluster.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:26333",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/docdb/cluster/v1beta1/globalcluster.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:26425",
       "spec": {
         "engine": "docdb",
         "engineVersion": "4.0.0",
@@ -1863,8 +1870,8 @@
       "kind": "Project",
       "plural": "projects",
       "example": "evidently/v1beta1/project",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/evidently/cluster/v1beta1/project.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:41218",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/evidently/cluster/v1beta1/project.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:41404",
       "spec": {
         "description": "Example Description",
         "name": "evidentlyproject"
@@ -1876,8 +1883,8 @@
       "kind": "Project",
       "plural": "projects",
       "example": "evidently/v1beta2/project",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/evidently/cluster/v1beta2/project.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:41237",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/evidently/cluster/v1beta2/project.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:41423",
       "spec": {
         "description": "Example Description",
         "name": "evidentlyproject"
@@ -1889,8 +1896,8 @@
       "kind": "Backup",
       "plural": "backups",
       "example": "fsx/v1beta1/backup",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/fsx/cluster/v1beta1/backup.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:41597",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/fsx/cluster/v1beta1/backup.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:41783",
       "referencesStoodIn": [
         "fileSystemId"
       ],
@@ -1904,8 +1911,8 @@
       "kind": "StorageVirtualMachine",
       "plural": "storagevirtualmachines",
       "example": "fsx/v1beta1/ontapstoragevirtualmachine",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/fsx/cluster/v1beta1/ontapstoragevirtualmachine.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:42331",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/fsx/cluster/v1beta1/ontapstoragevirtualmachine.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:42517",
       "referencesStoodIn": [
         "fileSystemId"
       ],
@@ -1920,8 +1927,8 @@
       "kind": "StorageVirtualMachine",
       "plural": "storagevirtualmachines",
       "example": "fsx/v1beta2/ontapstoragevirtualmachine",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/fsx/cluster/v1beta2/ontapstoragevirtualmachine.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:42355",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/fsx/cluster/v1beta2/ontapstoragevirtualmachine.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:42541",
       "referencesStoodIn": [
         "fileSystemId"
       ],
@@ -1936,8 +1943,8 @@
       "kind": "Alias",
       "plural": "aliases",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/gamelift/cluster/v1beta1/alias.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:42514",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/gamelift/cluster/v1beta1/alias.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:42700",
       "spec": {
         "description": "Example Description",
         "name": "example-alias",
@@ -1953,8 +1960,8 @@
       "kind": "Alias",
       "plural": "aliases",
       "example": "gamelift/v1beta2/alias",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/gamelift/cluster/v1beta2/alias.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:42538",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/gamelift/cluster/v1beta2/alias.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:42724",
       "spec": {
         "description": "Example Description",
         "name": "example-alias",
@@ -1970,8 +1977,8 @@
       "kind": "Accelerator",
       "plural": "accelerators",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/globalaccelerator/cluster/v1beta1/accelerator.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:43110",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/globalaccelerator/cluster/v1beta1/accelerator.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:43296",
       "spec": {
         "ipAddressType": "IPV4",
         "name": "sample-accelerator"
@@ -1983,8 +1990,8 @@
       "kind": "Accelerator",
       "plural": "accelerators",
       "example": "globalaccelerator/v1beta2/accelerator",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/globalaccelerator/cluster/v1beta2/accelerator.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:43123",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/globalaccelerator/cluster/v1beta2/accelerator.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:43309",
       "spec": {
         "ipAddressType": "IPV4",
         "name": "sample-accelerator"
@@ -1996,8 +2003,8 @@
       "kind": "Classifier",
       "plural": "classifiers",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/glue/cluster/v1beta1/classifier.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:43314",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/glue/cluster/v1beta1/classifier.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:43500",
       "spec": {
         "csvClassifier": {
           "allowSingleColumn": false,
@@ -2018,8 +2025,8 @@
       "kind": "Classifier",
       "plural": "classifiers",
       "example": "glue/v1beta2/classifier",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/glue/cluster/v1beta2/classifier.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:43345",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/glue/cluster/v1beta2/classifier.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:43531",
       "spec": {
         "csvClassifier": {
           "allowSingleColumn": false,
@@ -2040,8 +2047,8 @@
       "kind": "Trigger",
       "plural": "triggers",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/glue/cluster/v1beta1/trigger.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:44797",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/glue/cluster/v1beta1/trigger.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:45053",
       "spec": {
         "actions": [
           {
@@ -2065,8 +2072,8 @@
       "kind": "Trigger",
       "plural": "triggers",
       "example": "glue/v1beta2/trigger",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/glue/cluster/v1beta2/trigger.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:44831",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/glue/cluster/v1beta2/trigger.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:45087",
       "spec": {
         "actions": [
           {
@@ -2090,8 +2097,8 @@
       "kind": "Workspace",
       "plural": "workspaces",
       "example": "grafana/v1beta1/workspace",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/grafana/cluster/v1beta1/workspace.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:45081",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/grafana/cluster/v1beta1/workspace.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:45337",
       "referencesStoodIn": [
         "roleArn"
       ],
@@ -2110,8 +2117,8 @@
       "kind": "Workspace",
       "plural": "workspaces",
       "example": "grafana/v1beta2/workspace",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/grafana/cluster/v1beta2/workspace.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:45106",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/grafana/cluster/v1beta2/workspace.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:45362",
       "referencesStoodIn": [
         "roleArn"
       ],
@@ -2130,8 +2137,8 @@
       "kind": "Component",
       "plural": "components",
       "example": "imagebuilder/v1beta1/component",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/imagebuilder/cluster/v1beta1/component.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:46877",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/imagebuilder/cluster/v1beta1/component.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:47133",
       "spec": {
         "data": "${yamlencode({\n    phases = [{\n      name = \"build\"\n      steps = [{\n        action = \"ExecuteBash\"\n        inputs = {\n          commands = [\"echo 'hello world'\"]\n        }\n        name      = \"example\"\n        onFailure = \"Continue\"\n      }]\n    }]\n    schemaVersion = 1.0\n  })}",
         "name": "component",
@@ -2145,8 +2152,8 @@
       "kind": "Image",
       "plural": "images",
       "example": "imagebuilder/v1beta1/image",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/imagebuilder/cluster/v1beta1/image.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:47226",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/imagebuilder/cluster/v1beta1/image.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:47482",
       "manualIntervention": "It requires a ImageRecipe with manual intervention",
       "referencesStoodIn": [
         "imageRecipeArn",
@@ -2163,8 +2170,8 @@
       "kind": "Image",
       "plural": "images",
       "example": "imagebuilder/v1beta2/image",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/imagebuilder/cluster/v1beta2/image.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:47249",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/imagebuilder/cluster/v1beta2/image.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:47505",
       "manualIntervention": "It requires a ImageRecipe with manual intervention",
       "referencesStoodIn": [
         "imageRecipeArn",
@@ -2181,8 +2188,8 @@
       "kind": "ImagePipeline",
       "plural": "imagepipelines",
       "example": "imagebuilder/v1beta1/imagepipeline",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/imagebuilder/cluster/v1beta1/imagepipeline.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:47343",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/imagebuilder/cluster/v1beta1/imagepipeline.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:47599",
       "manualIntervention": "It requires a ImageRecipe with manual intervention",
       "referencesStoodIn": [
         "imageRecipeArn",
@@ -2200,8 +2207,8 @@
       "kind": "ImagePipeline",
       "plural": "imagepipelines",
       "example": "imagebuilder/v1beta2/imagepipeline",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/imagebuilder/cluster/v1beta2/imagepipeline.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:47367",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/imagebuilder/cluster/v1beta2/imagepipeline.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:47623",
       "manualIntervention": "It requires a ImageRecipe with manual intervention",
       "referencesStoodIn": [
         "imageRecipeArn",
@@ -2219,8 +2226,8 @@
       "kind": "InfrastructureConfiguration",
       "plural": "infrastructureconfigurations",
       "example": "imagebuilder/v1beta1/infrastructureconfiguration",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/imagebuilder/cluster/v1beta1/infrastructureconfiguration.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:47639",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/imagebuilder/cluster/v1beta1/infrastructureconfiguration.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:47895",
       "referencesStoodIn": [
         "instanceProfileName"
       ],
@@ -2236,8 +2243,8 @@
       "kind": "InfrastructureConfiguration",
       "plural": "infrastructureconfigurations",
       "example": "imagebuilder/v1beta2/infrastructureconfiguration",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/imagebuilder/cluster/v1beta2/infrastructureconfiguration.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:47661",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/imagebuilder/cluster/v1beta2/infrastructureconfiguration.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:47917",
       "referencesStoodIn": [
         "instanceProfileName"
       ],
@@ -2253,8 +2260,8 @@
       "kind": "Authorizer",
       "plural": "authorizers",
       "example": "iot/v1beta1/authorizer",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/iot/cluster/v1beta1/authorizer.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:47946",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/iot/cluster/v1beta1/authorizer.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:48202",
       "referencesStoodIn": [
         "authorizerFunctionArn"
       ],
@@ -2271,8 +2278,8 @@
       "kind": "ProvisioningTemplate",
       "plural": "provisioningtemplates",
       "example": "iot/v1beta1/provisioningtemplate",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/iot/cluster/v1beta1/provisioningtemplate.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:48267",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/iot/cluster/v1beta1/provisioningtemplate.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:48526",
       "referencesStoodIn": [
         "provisioningRoleArn"
       ],
@@ -2288,8 +2295,8 @@
       "kind": "ProvisioningTemplate",
       "plural": "provisioningtemplates",
       "example": "iot/v1beta2/provisioningtemplate",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/iot/cluster/v1beta2/provisioningtemplate.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:48291",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/iot/cluster/v1beta2/provisioningtemplate.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:48550",
       "referencesStoodIn": [
         "provisioningRoleArn"
       ],
@@ -2305,8 +2312,8 @@
       "kind": "Channel",
       "plural": "channels",
       "example": "ivs/v1beta1/channel",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ivs/cluster/v1beta1/channel.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:49059",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ivs/cluster/v1beta1/channel.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:49318",
       "spec": {
         "name": "channel-1"
       }
@@ -2317,8 +2324,8 @@
       "kind": "RecordingConfiguration",
       "plural": "recordingconfigurations",
       "example": "ivs/v1beta1/recordingconfiguration",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ivs/cluster/v1beta1/recordingconfiguration.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:49128",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ivs/cluster/v1beta1/recordingconfiguration.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:49387",
       "spec": {
         "destinationConfiguration": {
           "s3": {
@@ -2334,8 +2341,8 @@
       "kind": "RecordingConfiguration",
       "plural": "recordingconfigurations",
       "example": "ivs/v1beta2/recordingconfiguration",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ivs/cluster/v1beta2/recordingconfiguration.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:49153",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ivs/cluster/v1beta2/recordingconfiguration.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:49412",
       "spec": {
         "destinationConfiguration": {
           "s3": {
@@ -2351,8 +2358,8 @@
       "kind": "DataSource",
       "plural": "datasources",
       "example": "kendra/v1beta1/datasource",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/kendra/cluster/v1beta1/datasource.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:50107",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/kendra/cluster/v1beta1/datasource.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:50366",
       "manualIntervention": "Uptest doesn't pick up successful resource status",
       "referencesStoodIn": [
         "indexId"
@@ -2371,8 +2378,8 @@
       "kind": "DataSource",
       "plural": "datasources",
       "example": "kendra/v1beta2/datasource",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/kendra/cluster/v1beta2/datasource.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:50140",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/kendra/cluster/v1beta2/datasource.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:50399",
       "manualIntervention": "Uptest doesn't pick up successful resource status",
       "referencesStoodIn": [
         "indexId"
@@ -2391,8 +2398,8 @@
       "kind": "Stream",
       "plural": "streams",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/kinesisvideo/cluster/v1beta1/stream.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:51662",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/kinesisvideo/cluster/v1beta1/stream.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:52021",
       "spec": {
         "dataRetentionInHours": 1,
         "mediaType": "video/h264",
@@ -2405,8 +2412,8 @@
       "kind": "LicenseConfiguration",
       "plural": "licenseconfigurations",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/licensemanager/cluster/v1beta1/licenseconfiguration.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:53944",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/licensemanager/cluster/v1beta1/licenseconfiguration.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:54486",
       "spec": {
         "description": "Example",
         "licenseCount": 10,
@@ -2424,8 +2431,8 @@
       "kind": "Domain",
       "plural": "domains",
       "example": "lightsail/v1beta1/domain",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/lightsail/cluster/v1beta1/domain.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:54320",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/lightsail/cluster/v1beta1/domain.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:54862",
       "spec": {
         "domainName": "myDomain.com"
       }
@@ -2436,8 +2443,8 @@
       "kind": "TrackerConsumer",
       "plural": "trackerconsumers",
       "example": "location/v1beta1/trackerassociation",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/location/cluster/v1beta1/trackerassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:54881",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/location/cluster/v1beta1/trackerassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:55423",
       "referencesStoodIn": [
         "consumerArn",
         "trackerName"
@@ -2453,8 +2460,8 @@
       "kind": "Input",
       "plural": "inputs",
       "example": "medialive/v1beta1/input",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/medialive/cluster/v1beta1/input.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:56524",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/medialive/cluster/v1beta1/input.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:57066",
       "manualIntervention": "Input resource requires at least one valid input_security_group id.",
       "spec": {
         "inputSecurityGroups": [
@@ -2470,8 +2477,8 @@
       "kind": "Input",
       "plural": "inputs",
       "example": "medialive/v1beta2/input",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/medialive/cluster/v1beta2/input.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:56551",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/medialive/cluster/v1beta2/input.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:57093",
       "manualIntervention": "Input resource requires at least one valid input_security_group id.",
       "spec": {
         "inputSecurityGroups": [
@@ -2487,8 +2494,8 @@
       "kind": "InputSecurityGroup",
       "plural": "inputsecuritygroups",
       "example": "medialive/v1beta1/inputsecuritygroup",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/medialive/cluster/v1beta1/inputsecuritygroup.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:56622",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/medialive/cluster/v1beta1/inputsecuritygroup.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:57164",
       "spec": {
         "whitelistRules": [
           {
@@ -2503,8 +2510,8 @@
       "kind": "GlobalCluster",
       "plural": "globalclusters",
       "example": "neptune/v1beta1/globalcluster",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/neptune/cluster/v1beta1/globalcluster.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:59708",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/neptune/cluster/v1beta1/globalcluster.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:60250",
       "spec": {
         "engine": "neptune",
         "engineVersion": "1.2.0.0"
@@ -2516,8 +2523,8 @@
       "kind": "Probe",
       "plural": "probes",
       "example": "networkmonitor/v1beta1/probe",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/networkmonitor/cluster/v1beta1/probe.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:61690",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/networkmonitor/cluster/v1beta1/probe.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:62232",
       "referencesStoodIn": [
         "monitorName",
         "sourceArn"
@@ -2537,8 +2544,8 @@
       "kind": "Link",
       "plural": "links",
       "example": "oam/v1beta1/link",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/oam/cluster/v1beta1/link.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:61778",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/oam/cluster/v1beta1/link.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:62320",
       "referencesStoodIn": [
         "sinkIdentifier"
       ],
@@ -2561,8 +2568,8 @@
       "kind": "Sink",
       "plural": "sinks",
       "example": "oam/v1beta1/sink",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/oam/cluster/v1beta1/sink.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:61853",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/oam/cluster/v1beta1/sink.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:62395",
       "spec": {
         "name": "ExampleSink"
       }
@@ -2573,8 +2580,8 @@
       "kind": "Cluster",
       "plural": "clusters",
       "example": "route53recoverycontrolconfig/v1beta1/cluster",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/route53recoverycontrolconfig/cluster/v1beta1/cluster.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:67316",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/route53recoverycontrolconfig/cluster/v1beta1/cluster.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:68066",
       "spec": {
         "name": "georgefitzgerald"
       }
@@ -2585,8 +2592,8 @@
       "kind": "ControlPanel",
       "plural": "controlpanels",
       "example": "route53recoverycontrolconfig/v1beta1/controlpanel",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/route53recoverycontrolconfig/cluster/v1beta1/controlpanel.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:67372",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/route53recoverycontrolconfig/cluster/v1beta1/controlpanel.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:68122",
       "referencesStoodIn": [
         "clusterArn"
       ],
@@ -2601,8 +2608,8 @@
       "kind": "RoutingControl",
       "plural": "routingcontrols",
       "example": "route53recoverycontrolconfig/v1beta1/routingcontrol",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/route53recoverycontrolconfig/cluster/v1beta1/routingcontrol.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:67447",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/route53recoverycontrolconfig/cluster/v1beta1/routingcontrol.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:68197",
       "referencesStoodIn": [
         "clusterArn"
       ],
@@ -2617,8 +2624,8 @@
       "kind": "ReadinessCheck",
       "plural": "readinesschecks",
       "example": "route53recoveryreadiness/v1beta1/readinesscheck",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/route53recoveryreadiness/cluster/v1beta1/readinesscheck.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:67687",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/route53recoveryreadiness/cluster/v1beta1/readinesscheck.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:68437",
       "spec": {
         "resourceSetName": "example"
       }
@@ -2629,8 +2636,8 @@
       "kind": "CodeRepository",
       "plural": "coderepositories",
       "example": "sagemaker/v1beta1/coderepository",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/sagemaker/cluster/v1beta1/coderepository.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:71842",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/sagemaker/cluster/v1beta1/coderepository.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:72592",
       "spec": {
         "gitConfig": {
           "repositoryUrl": "https://github.com/hashicorp/terraform-provider-aws.git"
@@ -2643,8 +2650,8 @@
       "kind": "CodeRepository",
       "plural": "coderepositories",
       "example": "sagemaker/v1beta2/coderepository",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/sagemaker/cluster/v1beta2/coderepository.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:71860",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/sagemaker/cluster/v1beta2/coderepository.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:72610",
       "spec": {
         "gitConfig": {
           "repositoryUrl": "https://github.com/hashicorp/terraform-provider-aws.git"
@@ -2657,8 +2664,8 @@
       "kind": "ImageVersion",
       "plural": "imageversions",
       "example": "sagemaker/v1beta1/imageversion",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/sagemaker/cluster/v1beta1/imageversion.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:72779",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/sagemaker/cluster/v1beta1/imageversion.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:73529",
       "manualIntervention": "It requires an image which can be create/deleted only using AWS CLI",
       "referencesStoodIn": [
         "imageName"
@@ -2674,8 +2681,8 @@
       "kind": "PortfolioProductAssociation",
       "plural": "portfolioproductassociations",
       "example": "servicecatalog/v1beta1/productportfolioassociation",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/servicecatalog/cluster/v1beta1/productportfolioassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:74973",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/servicecatalog/cluster/v1beta1/productportfolioassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:75723",
       "referencesStoodIn": [
         "portfolioId",
         "productId"
@@ -2692,8 +2699,8 @@
       "kind": "TagOption",
       "plural": "tagoptions",
       "example": "servicecatalog/v1beta1/tagoption",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/servicecatalog/cluster/v1beta1/tagoption.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:75283",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/servicecatalog/cluster/v1beta1/tagoption.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:76033",
       "spec": {
         "key": "nyckel",
         "value": "värde"
@@ -2705,8 +2712,8 @@
       "kind": "TagOptionAssociation",
       "plural": "tagoptionassociations",
       "example": "servicecatalog/v1beta1/tagoptionresourceassociation",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/servicecatalog/cluster/v1beta1/tagoptionresourceassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:75351",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/servicecatalog/cluster/v1beta1/tagoptionresourceassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:76101",
       "referencesStoodIn": [
         "resourceId",
         "tagOptionId"
@@ -2722,8 +2729,8 @@
       "kind": "HttpNamespace",
       "plural": "httpnamespaces",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/servicediscovery/cluster/v1beta1/httpnamespace.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:75411",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/servicediscovery/cluster/v1beta1/httpnamespace.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:76161",
       "spec": {
         "description": "example",
         "name": "development"
@@ -2735,8 +2742,8 @@
       "kind": "PrivateDnsNamespace",
       "plural": "privatednsnamespaces",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/servicediscovery/cluster/v1beta1/privatednsnamespace.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:75494",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/servicediscovery/cluster/v1beta1/privatednsnamespace.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:76244",
       "referencesStoodIn": [
         "vpc"
       ],
@@ -2752,8 +2759,8 @@
       "kind": "PublicDnsNamespace",
       "plural": "publicdnsnamespaces",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/servicediscovery/cluster/v1beta1/publicdnsnamespace.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:75550",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/servicediscovery/cluster/v1beta1/publicdnsnamespace.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:76300",
       "spec": {
         "description": "example",
         "name": "upbound.example.com"
@@ -2765,8 +2772,8 @@
       "kind": "ReceiptRuleSet",
       "plural": "receiptrulesets",
       "example": "ses/v1beta1/activereceiptruleset",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ses/cluster/v1beta1/activereceiptruleset.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:76378",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ses/cluster/v1beta1/activereceiptruleset.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:77131",
       "spec": {
         "ruleSetName": "primary-rules"
       }
@@ -2777,8 +2784,8 @@
       "kind": "ReceiptRuleSet",
       "plural": "receiptrulesets",
       "example": "ses/v1beta1/receiptruleset",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ses/cluster/v1beta1/receiptruleset.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:76427",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ses/cluster/v1beta1/receiptruleset.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:77180",
       "spec": {
         "ruleSetName": "primary-rules"
       }
@@ -2789,8 +2796,8 @@
       "kind": "Tenant",
       "plural": "tenants",
       "example": "sesv2/v1beta1/tenant",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/sesv2/cluster/v1beta1/tenant.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:76528",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/sesv2/cluster/v1beta1/tenant.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:77281",
       "spec": {
         "tenantName": "example-tenant"
       }
@@ -2801,8 +2808,8 @@
       "kind": "Protection",
       "plural": "protections",
       "example": "shield/v1beta1/protection",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/shield/cluster/v1beta1/protection.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:76590",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/shield/cluster/v1beta1/protection.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:77343",
       "manualIntervention": "Requires an active AWS Shield Advanced subscription in the account, which has a monthly fee and a one-year commitment.\n",
       "referencesStoodIn": [
         "resourceArn"
@@ -2818,8 +2825,8 @@
       "kind": "SigningProfile",
       "plural": "signingprofiles",
       "example": "",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/signer/cluster/v1beta1/signingprofile.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:76753",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/signer/cluster/v1beta1/signingprofile.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:77506",
       "spec": {
         "platformId": "AWSLambda-SHA384-ECDSA"
       }
@@ -2830,8 +2837,8 @@
       "kind": "SigningProfile",
       "plural": "signingprofiles",
       "example": "signer/v1beta2/signingprofile",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/signer/cluster/v1beta2/signingprofile.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:76766",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/signer/cluster/v1beta2/signingprofile.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:77519",
       "spec": {
         "platformId": "AWSLambda-SHA384-ECDSA"
       }
@@ -2842,8 +2849,8 @@
       "kind": "Table",
       "plural": "tables",
       "example": "timestreamwrite/v1beta1/table",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/timestreamwrite/cluster/v1beta1/table.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:78977",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/timestreamwrite/cluster/v1beta1/table.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:79743",
       "referencesStoodIn": [
         "databaseName"
       ],
@@ -2858,8 +2865,8 @@
       "kind": "Table",
       "plural": "tables",
       "example": "timestreamwrite/v1beta2/table",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/timestreamwrite/cluster/v1beta2/table.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:78996",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/timestreamwrite/cluster/v1beta2/table.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:79762",
       "referencesStoodIn": [
         "databaseName"
       ],
@@ -2874,8 +2881,8 @@
       "kind": "Workflow",
       "plural": "workflows",
       "example": "transfer/v1beta1/workflow",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/transfer/cluster/v1beta1/workflow.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:79610",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/transfer/cluster/v1beta1/workflow.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:80376",
       "manualIntervention": "This resource manual intervention due to Uptest failed without any errors.",
       "spec": {
         "steps": [
@@ -2894,8 +2901,8 @@
       "kind": "Workflow",
       "plural": "workflows",
       "example": "transfer/v1beta2/workflow",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/transfer/cluster/v1beta2/workflow.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:79636",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/transfer/cluster/v1beta2/workflow.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:80402",
       "manualIntervention": "This resource manual intervention due to Uptest failed without any errors.",
       "spec": {
         "steps": [
@@ -2914,8 +2921,8 @@
       "kind": "AccessLogSubscription",
       "plural": "accesslogsubscriptions",
       "example": "vpclattice/v1beta1/accesslogsubscription",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/vpclattice/cluster/v1beta1/accesslogsubscription.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:79719",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/vpclattice/cluster/v1beta1/accesslogsubscription.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:80485",
       "referencesStoodIn": [
         "resourceIdentifier"
       ],
@@ -2930,8 +2937,8 @@
       "kind": "Listener",
       "plural": "listeners",
       "example": "vpclattice/v1beta1/listener",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/vpclattice/cluster/v1beta1/listener.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:79881",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/vpclattice/cluster/v1beta1/listener.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:80647",
       "referencesStoodIn": [
         "serviceIdentifier"
       ],
@@ -2952,8 +2959,8 @@
       "kind": "Service",
       "plural": "services",
       "example": "vpclattice/v1beta1/service",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/vpclattice/cluster/v1beta1/service.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:80405",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/vpclattice/cluster/v1beta1/service.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:81171",
       "spec": {
         "authType": "AWS_IAM",
         "customDomainName": "example.com",
@@ -2966,8 +2973,8 @@
       "kind": "ServiceNetwork",
       "plural": "servicenetworks",
       "example": "vpclattice/v1beta1/servicenetwork",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/vpclattice/cluster/v1beta1/servicenetwork.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:80456",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/vpclattice/cluster/v1beta1/servicenetwork.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:81222",
       "spec": {
         "authType": "AWS_IAM",
         "name": "example"
@@ -2979,8 +2986,8 @@
       "kind": "ServiceNetworkServiceAssociation",
       "plural": "servicenetworkserviceassociations",
       "example": "vpclattice/v1beta1/servicenetworkserviceassociation",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/vpclattice/cluster/v1beta1/servicenetworkserviceassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:80616",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/vpclattice/cluster/v1beta1/servicenetworkserviceassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:81382",
       "referencesStoodIn": [
         "serviceIdentifier",
         "serviceNetworkIdentifier"
@@ -2996,8 +3003,8 @@
       "kind": "Group",
       "plural": "groups",
       "example": "xray/v1beta1/group",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/xray/cluster/v1beta1/group.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:83578",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/xray/cluster/v1beta1/group.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:84344",
       "spec": {
         "filterExpression": "responsetime \u003e 5",
         "groupName": "example",
@@ -3013,8 +3020,8 @@
       "kind": "Group",
       "plural": "groups",
       "example": "xray/v1beta2/group",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/xray/cluster/v1beta2/group.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:83602",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/xray/cluster/v1beta2/group.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:84368",
       "spec": {
         "filterExpression": "responsetime \u003e 5",
         "groupName": "example",
@@ -3030,8 +3037,8 @@
       "kind": "ConnectAttachment",
       "plural": "connectattachments",
       "example": "networkmanager/v1beta1/connectattachment",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/networkmanager/cluster/v1beta1/connectattachment.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:60525",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/networkmanager/cluster/v1beta1/connectattachment.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:61067",
       "referencesStoodIn": [
         "coreNetworkId",
         "edgeLocation",
@@ -3052,8 +3059,8 @@
       "kind": "ConnectAttachment",
       "plural": "connectattachments",
       "example": "networkmanager/v1beta2/connectattachment",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/networkmanager/cluster/v1beta2/connectattachment.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:60556",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/networkmanager/cluster/v1beta2/connectattachment.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:61098",
       "referencesStoodIn": [
         "coreNetworkId",
         "edgeLocation",
@@ -3074,8 +3081,8 @@
       "kind": "CoreNetwork",
       "plural": "corenetworks",
       "example": "networkmanager/v1beta1/corenetwork",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/networkmanager/cluster/v1beta1/corenetwork.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:60635",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/networkmanager/cluster/v1beta1/corenetwork.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:61177",
       "referencesStoodIn": [
         "globalNetworkId"
       ],
@@ -3089,8 +3096,8 @@
       "kind": "CustomerGatewayAssociation",
       "plural": "customergatewayassociations",
       "example": "networkmanager/v1beta1/customergatewayassociation",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/networkmanager/cluster/v1beta1/customergatewayassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:60721",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/networkmanager/cluster/v1beta1/customergatewayassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:61263",
       "referencesStoodIn": [
         "customerGatewayArn",
         "deviceId",
@@ -3108,8 +3115,8 @@
       "kind": "Device",
       "plural": "devices",
       "example": "networkmanager/v1beta1/device",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/networkmanager/cluster/v1beta1/device.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:60896",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/networkmanager/cluster/v1beta1/device.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:61438",
       "referencesStoodIn": [
         "globalNetworkId",
         "siteId"
@@ -3125,8 +3132,8 @@
       "kind": "Device",
       "plural": "devices",
       "example": "networkmanager/v1beta2/device",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/networkmanager/cluster/v1beta2/device.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:60909",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/networkmanager/cluster/v1beta2/device.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:61451",
       "referencesStoodIn": [
         "globalNetworkId",
         "siteId"
@@ -3142,8 +3149,8 @@
       "kind": "GlobalNetwork",
       "plural": "globalnetworks",
       "example": "networkmanager/v1beta1/globalnetwork",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/networkmanager/cluster/v1beta1/globalnetwork.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:60962",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/networkmanager/cluster/v1beta1/globalnetwork.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:61504",
       "spec": {
         "description": "example"
       }
@@ -3154,8 +3161,8 @@
       "kind": "LinkAssociation",
       "plural": "linkassociations",
       "example": "networkmanager/v1beta1/linkassociation",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/networkmanager/cluster/v1beta1/linkassociation.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:61151",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/networkmanager/cluster/v1beta1/linkassociation.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:61693",
       "referencesStoodIn": [
         "deviceId",
         "globalNetworkId",
@@ -3173,8 +3180,8 @@
       "kind": "Site",
       "plural": "sites",
       "example": "networkmanager/v1beta1/site",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/networkmanager/cluster/v1beta1/site.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:61317",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/networkmanager/cluster/v1beta1/site.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:61859",
       "referencesStoodIn": [
         "globalNetworkId"
       ],
@@ -3188,8 +3195,8 @@
       "kind": "Site",
       "plural": "sites",
       "example": "networkmanager/v1beta2/site",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/networkmanager/cluster/v1beta2/site.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:61328",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/networkmanager/cluster/v1beta2/site.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:61870",
       "referencesStoodIn": [
         "globalNetworkId"
       ],
@@ -3203,8 +3210,8 @@
       "kind": "TransitGatewayRegistration",
       "plural": "transitgatewayregistrations",
       "example": "networkmanager/v1beta1/transitgatewayregistration",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/networkmanager/cluster/v1beta1/transitgatewayregistration.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:61438",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/networkmanager/cluster/v1beta1/transitgatewayregistration.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:61980",
       "referencesStoodIn": [
         "globalNetworkId",
         "transitGatewayArn"
@@ -3220,8 +3227,8 @@
       "kind": "SecurityConfig",
       "plural": "securityconfigs",
       "example": "opensearchserverless/v1beta1/securityconfig",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/opensearchserverless/cluster/v1beta1/securityconfig.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:62246",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/opensearchserverless/cluster/v1beta1/securityconfig.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:62791",
       "spec": {
         "samlOptions": {
           "metadata": "\u003c?xml version=\"1.0\"?\u003e\n\u003cmd:EntityDescriptor xmlns:md=\"urn:oasis:names:tc:SAML:2.0:metadata\" validUntil=\"2034-02-11T09:05:03Z\" cacheDuration=\"PT1708074303S\" entityID=\"example-entity\"\u003e\n  \u003cmd:IDPSSODescriptor WantAuthnRequestsSigned=\"false\" protocolSupportEnumeration=\"urn:oasis:names:tc:SAML:2.0:protocol\"\u003e\n    \u003cmd:KeyDescriptor use=\"signing\"\u003e\n      \u003cds:KeyInfo xmlns:ds=\"http://www.w3.org/2000/09/xmldsig#\"\u003e\n        \u003cds:X509Data\u003e\n          \u003cds:X509Certificate\u003eMIIDezCCAmOgAwIBAgIUWxbJ2eoILVDDj7tucPTVl6fxqhIwDQYJKoZIhvcNAQELBQAwNzELMAkGA1UEBhMCVFIxKDAmBgNVBAMMH3Byb3ZpZGVyLWF3cy51cGJvdW5kLXN5c3RlbS5zdmMwHhcNMjQwMjA5MDkwNDQyWhcNMjUwMjA4MDkwNDQyWjA3MQswCQYDVQQGEwJUUjEoMCYGA1UEAwwfcHJvdmlkZXItYXdzLnVwYm91bmQtc3lzdGVtLnN2YzCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANxLbvqITbFJM2vf1XqSJTffymx9oejUe2AAhP7BCLw4Lc46X8c9xvHiU+HQlaIZaRdzffUdiv2OBeDe4ojVrcQDlzaUCdRJTTi8l2PScla4JGFBCIg727fdbhf4tMchXzpPtxJY2JhJPkkB0G1Q/ly/AjXIeTkqnngOL6x+9zYFFDfBhPMSNZoBtuKPPM4rTWQL+k4+r7cDVAY5Mr9DhjhEJM4ZP0GbOmSEaQmDSGe3mFxiMaAnE1laf1Pb1MbfPCJ5fhbs20oTQeznnWr8Jxam5245LN/joilzVs/lePWM8I1+tY4+W1gkfGqhSEJpUDhYPobtcoHoqu/cl1o1YXkCAwEAAaN/MH0wHQYDVR0OBBYEFG3W1JJviPwnGNl1Uwu8NsLsHSp6MB8GA1UdIwQYMBaAFG3W1JJviPwnGNl1Uwu8NsLsHSp6MA8GA1UdEwEB/wQFMAMBAf8wKgYDVR0RBCMwIYIfcHJvdmlkZXItYXdzLnVwYm91bmQtc3lzdGVtLnN2YzANBgkqhkiG9w0BAQsFAAOCAQEAGph/2wqfF3FVh0Esf3Mr1zWRbVL14QmWkd9uzXjePKnQNgH8EdftD1XUk66XthpPMfbuWZJ8wpZwETEkoSPHkm88uHQVpjUq2X/fP7KGx3x7Q3a6sZriBjrM4nEoaL6PaKrJIBOv07ul5V88XE0GYQsXzDw1h38yWJ54sMbx6THTPELn7LMPPIwSMJ2t2KmJTPYbtnmG+Ii7VqVQLha+z0eLpaM7vBsNXGrrZTzVRPIt6JnardzDWdbZoJ0gBVof3XL0cI1jef2XhakN1+JtYPTaXkV4Lwa5i7zS9pIKnzwGPXHFOEftvFcc+Yqluj1+RdYJUsIiiKSHIp6bA80qfA==\u003c/ds:X509Certificate\u003e\n        \u003c/ds:X509Data\u003e\n      \u003c/ds:KeyInfo\u003e\n    \u003c/md:KeyDescriptor\u003e\n    \u003cmd:KeyDescriptor use=\"encryption\"\u003e\n      \u003cds:KeyInfo xmlns:ds=\"http://www.w3.org/2000/09/xmldsig#\"\u003e\n        \u003cds:X509Data\u003e\n          \u003cds:X509Certificate\u003eMIIDezCCAmOgAwIBAgIUWxbJ2eoILVDDj7tucPTVl6fxqhIwDQYJKoZIhvcNAQELBQAwNzELMAkGA1UEBhMCVFIxKDAmBgNVBAMMH3Byb3ZpZGVyLWF3cy51cGJvdW5kLXN5c3RlbS5zdmMwHhcNMjQwMjA5MDkwNDQyWhcNMjUwMjA4MDkwNDQyWjA3MQswCQYDVQQGEwJUUjEoMCYGA1UEAwwfcHJvdmlkZXItYXdzLnVwYm91bmQtc3lzdGVtLnN2YzCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANxLbvqITbFJM2vf1XqSJTffymx9oejUe2AAhP7BCLw4Lc46X8c9xvHiU+HQlaIZaRdzffUdiv2OBeDe4ojVrcQDlzaUCdRJTTi8l2PScla4JGFBCIg727fdbhf4tMchXzpPtxJY2JhJPkkB0G1Q/ly/AjXIeTkqnngOL6x+9zYFFDfBhPMSNZoBtuKPPM4rTWQL+k4+r7cDVAY5Mr9DhjhEJM4ZP0GbOmSEaQmDSGe3mFxiMaAnE1laf1Pb1MbfPCJ5fhbs20oTQeznnWr8Jxam5245LN/joilzVs/lePWM8I1+tY4+W1gkfGqhSEJpUDhYPobtcoHoqu/cl1o1YXkCAwEAAaN/MH0wHQYDVR0OBBYEFG3W1JJviPwnGNl1Uwu8NsLsHSp6MB8GA1UdIwQYMBaAFG3W1JJviPwnGNl1Uwu8NsLsHSp6MA8GA1UdEwEB/wQFMAMBAf8wKgYDVR0RBCMwIYIfcHJvdmlkZXItYXdzLnVwYm91bmQtc3lzdGVtLnN2YzANBgkqhkiG9w0BAQsFAAOCAQEAGph/2wqfF3FVh0Esf3Mr1zWRbVL14QmWkd9uzXjePKnQNgH8EdftD1XUk66XthpPMfbuWZJ8wpZwETEkoSPHkm88uHQVpjUq2X/fP7KGx3x7Q3a6sZriBjrM4nEoaL6PaKrJIBOv07ul5V88XE0GYQsXzDw1h38yWJ54sMbx6THTPELn7LMPPIwSMJ2t2KmJTPYbtnmG+Ii7VqVQLha+z0eLpaM7vBsNXGrrZTzVRPIt6JnardzDWdbZoJ0gBVof3XL0cI1jef2XhakN1+JtYPTaXkV4Lwa5i7zS9pIKnzwGPXHFOEftvFcc+Yqluj1+RdYJUsIiiKSHIp6bA80qfA==\u003c/ds:X509Certificate\u003e\n        \u003c/ds:X509Data\u003e\n      \u003c/ds:KeyInfo\u003e\n    \u003c/md:KeyDescriptor\u003e\n    \u003cmd:NameIDFormat\u003eurn:oasis:names:tc:SAML:1.1:nameid-format:unspecified\u003c/md:NameIDFormat\u003e\n    \u003cmd:SingleSignOnService Binding=\"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\" Location=\"https://example.com\"/\u003e\n  \u003c/md:IDPSSODescriptor\u003e\n\u003c/md:EntityDescriptor\u003e\n"
@@ -3235,8 +3242,8 @@
       "kind": "Association",
       "plural": "associations",
       "example": "ssm/v1beta1/association",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ssm/cluster/v1beta1/association.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:77372",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ssm/cluster/v1beta1/association.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:78128",
       "referencesStoodIn": [
         "name"
       ],
@@ -3258,8 +3265,8 @@
       "kind": "Association",
       "plural": "associations",
       "example": "ssm/v1beta2/association",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/ssm/cluster/v1beta2/association.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:77400",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/ssm/cluster/v1beta2/association.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:78156",
       "referencesStoodIn": [
         "name"
       ],
@@ -3281,8 +3288,8 @@
       "kind": "SnapshotCopyGrant",
       "plural": "snapshotcopygrants",
       "example": "redshift/v1beta1/snapshotcopygrant",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/redshift/cluster/v1beta1/snapshotcopygrant.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:66623",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/redshift/cluster/v1beta1/snapshotcopygrant.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:67351",
       "referencesStoodIn": [
         "kmsKeyId"
       ],
@@ -3297,8 +3304,8 @@
       "kind": "UsageLimit",
       "plural": "usagelimits",
       "example": "redshift/v1beta1/usagelimit",
-      "upstream": "crossplane-contrib/provider-upjet-aws@v2.10.0 examples/redshift/cluster/v1beta1/usagelimit.yaml",
-      "slice": "hack/upjet/provider-upjet-aws.json:66812",
+      "upstream": "crossplane-contrib/provider-upjet-aws@v2.11.0 examples/redshift/cluster/v1beta1/usagelimit.yaml",
+      "slice": "hack/upjet/provider-upjet-aws.json:67557",
       "referencesStoodIn": [
         "clusterIdentifier"
       ],

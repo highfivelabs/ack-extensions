@@ -427,7 +427,7 @@ Cloud Control,deadline,Worker,schema fake only,never,unproven on moto: moto 5.2.
 Cloud Control,detective,Graph,schema fake only,never,unproven on moto: moto 5.2.5 has no detective; on the schema fake only,aws_detective_graph,yes,0
 Cloud Control,detective,MemberInvitation,schema fake only,never,unproven on moto: moto 5.2.5 has no detective; on the schema fake only,aws_detective_member,yes,0
 Cloud Control,detective,OrganizationAdmin,schema fake only,never,unproven on moto: moto 5.2.5 has no detective; on the schema fake only,,none,0
-Cloud Control,devopsagent,AgentSpace,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has devopsagent); on the schema fake only,aws_devopsagent_agent_space,yes,1
+Cloud Control,devopsagent,AgentSpace,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has devopsagent); on the schema fake only,aws_devopsagent_agent_space,yes,0
 Cloud Control,devopsagent,Asset,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has devopsagent); on the schema fake only,aws_devopsagent_asset,yes,0
 Cloud Control,devopsagent,Association,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has devopsagent); on the schema fake only,,none,0
 Cloud Control,devopsagent,PrivateConnection,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has devopsagent); on the schema fake only,,none,0
@@ -642,7 +642,7 @@ Cloud Control,glue,Crawler,schema fake only,never,unproven on moto: no moto back
 Cloud Control,glue,CustomEntityType,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has glue); on the schema fake only,,none,0
 Cloud Control,glue,DataCatalogEncryptionSettings,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has glue); on the schema fake only,aws_glue_data_catalog_encryption_settings,yes,0
 Cloud Control,glue,DataQualityRuleset,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has glue); on the schema fake only,,none,0
-Cloud Control,glue,IdentityCenterConfiguration,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has glue); on the schema fake only,,none,0
+Cloud Control,glue,IdentityCenterConfiguration,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has glue); on the schema fake only,aws_lakeformation_identity_center_configuration,yes,0
 Cloud Control,glue,Integration,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has glue); on the schema fake only,,none,0
 Cloud Control,glue,IntegrationResourceProperty,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has glue); on the schema fake only,,none,0
 Cloud Control,glue,MLTransform,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has glue); on the schema fake only,aws_glue_ml_transform,no,0
@@ -813,11 +813,11 @@ Cloud Control,kinesisanalyticsv2,Application,schema fake only,never,unproven on 
 Cloud Control,kinesisvideo,SignalingChannel,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has kinesisvideo); on the schema fake only,,none,0
 Cloud Control,kinesisvideo,Stream,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has kinesisvideo); on the schema fake only,aws_kinesis_video_stream,yes,1
 ACK,kms,ReplicaKey,moto,"pending: needs a second region, which the organization's service control policy denies (us-east-2 only)","needs a second region, which the organization's service control policy denies (us-east-2 only)",aws_kms_replica_external_key aws_kms_replica_key,yes,
-Cloud Control,lakeformation,DataCellsFilter,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has lakeformation); on the schema fake only,,none,0
+Cloud Control,lakeformation,DataCellsFilter,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has lakeformation); on the schema fake only,aws_lakeformation_data_cells_filter,yes,0
 ACK,lakeformation,DataLakeSettings,moto,"never live: the settings are the whole account's, cannot be deleted, and an administrator a broken run left behind would keep every right over the account's data lake; the live-test role has none of its actions (`neverLive`, `hack/cloudcontrol-gen/liveack.go`)",,aws_lakeformation_data_lake_settings,yes,
 Cloud Control,lakeformation,PrincipalPermissions,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has lakeformation); on the schema fake only,,none,0
 Cloud Control,lakeformation,Resource,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has lakeformation); on the schema fake only,aws_lakeformation_resource,yes,0
-Cloud Control,lakeformation,Tag,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has lakeformation); on the schema fake only,aws_lakeformation_lf_tag,no,0
+Cloud Control,lakeformation,Tag,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has lakeformation); on the schema fake only,aws_lakeformation_lf_tag,yes,0
 Cloud Control,lakeformation,TagAssociation,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has lakeformation); on the schema fake only,,none,0
 Cloud Control,lambda,CapacityProvider,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has awslambda); on the schema fake only,,none,0
 Cloud Control,lambda,LayerVersionPermission,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has awslambda); on the schema fake only,aws_lambda_layer_version_permission,yes,0
@@ -1123,7 +1123,7 @@ ACK,rds,DBProxyTarget,moto,"pending: not run live yet; its fixtures (a DB instan
 Cloud Control,rds,DBShardGroup,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has rds); on the schema fake only,,none,0
 Cloud Control,rds,Deployment,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has rds); on the schema fake only,,none,0
 Cloud Control,rds,EventSubscription,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has rds); on the schema fake only,aws_db_event_subscription,yes,0
-Cloud Control,rds,Integration,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has rds); on the schema fake only,,none,0
+Cloud Control,rds,Integration,schema fake only,never,unproven on moto: no moto backend yet (moto 5.2.5 has rds); on the schema fake only,aws_rds_integration,yes,1
 ACK,rds,OptionGroup,moto,"PASS, `ackx-11161114-80b7` (2026-11-16), on `oracle-se2` 19's `STATSPACK` and `NATIVE_NETWORK_ENCRYPTION`, which need no setting, port or security group (MySQL's MEMCACHED needs a port and a security group, so real RDS refused the whole change in `ackx-11160415-8b7c`)",,aws_db_option_group,yes,
 ACK,redshift,Cluster,moto,never,,aws_redshift_cluster,yes,
 ACK,redshift,ClusterParameterGroup,moto,never,,aws_redshift_parameter_group,yes,

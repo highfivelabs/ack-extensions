@@ -7957,6 +7957,12 @@ rules:
   verbs:
   - get
 - apiGroups:
+  - bedrock.cloudcontrol.aws.hfl.dev
+  resources:
+  - knowledgebases
+  verbs:
+  - get
+- apiGroups:
   - cloudfront.services.k8s.aws
   resources:
   - distributions
@@ -8126,6 +8132,12 @@ rules:
   - ram.services.k8s.aws
   resources:
   - resourceshares
+  verbs:
+  - get
+- apiGroups:
+  - rds.services.k8s.aws
+  resources:
+  - dbclusters
   verbs:
   - get
 - apiGroups:
