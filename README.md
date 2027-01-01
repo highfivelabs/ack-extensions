@@ -533,6 +533,11 @@ This installs our CRDs, each manager's ClusterRole, `ACKContext`, and the
 operator in `ack-extensions-system`. The operator then runs our managers
 two ways.
 
+The managers read the objects of ACK's controllers that our objects refer to
+or could duplicate (`get`, `list` and `watch`) and write none of them, with
+one exception: the S3 manager patches ACK's `Bucket`, to hold a finalizer on
+it while `s3.aws.hfl.dev/force-destroy` is `"true"`.
+
 The install also puts admission policies on ACK's own kinds: a change to a
 field AWS cannot modify (a subnet's `cidrBlock`, a role's `path`) is refused
 with an error naming the field, instead of being accepted and never applied
