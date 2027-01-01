@@ -201,6 +201,10 @@ tasks:
       # The live-only code (docs/live-runs.md) compiled, never run.
       - go vet -tags live ./cloudcontrol/test/live/... ./hack/live/... ./cloudcontrol/test/e2e/ ./tests/e2e/
       - hack/check-spdx.sh
+      # The shipped roles against what the managers read of ACK's objects
+      # (envtest has no RBAC). Here so that every pull request runs it,
+      # whichever service it changes.
+      - go test -count=1 ./pkg/rbac/
 
   # Some packages' tests, as test runs them: what CI runs for a pull request
   # that changes only some services (hack/ci/select.sh).
