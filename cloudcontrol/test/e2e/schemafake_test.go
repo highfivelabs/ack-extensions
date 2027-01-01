@@ -50,19 +50,21 @@ func TestEveryKindOnSchemaFake(t *testing.T) {
 	// only its kinds' CRDs and its own manager: every CRD at once takes the
 	// API server past 9 GB and the run past a 16 GB CI machine (HFL-1954).
 	changes := map[string]*change{}
-	total := 0
+	total, finished := 0, 0
 	for i := range sweepBatches {
 		t.Run(fmt.Sprintf("batch-%d", i+1), func(t *testing.T) {
 			lo, hi := i*len(registry.Types)/sweepBatches, (i+1)*len(registry.Types)/sweepBatches
 			total += sweepKinds(t, lo, hi, changes)
+			finished++ // not reached when the batch stops at a t.Fatal
 		})
 	}
 	if total == 0 {
 		t.Skip("no type runs on the schema fake")
 	}
 	t.Logf("%d kinds on the schema fake", total)
-	// The list of what is not changed stays current.
-	if len(changes) == total {
+	// The list of what is not changed stays current. It covers every kind,
+	// so it is left alone after -run picks one batch or a batch stops early.
+	if finished == sweepBatches && len(changes) == total {
 		list := updateList(changes)
 		path := filepath.Join(repoRoot(t), updateReport)
 		if os.Getenv("ACK_TEST_WRITE") == "1" {

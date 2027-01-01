@@ -160,7 +160,10 @@ tasks:
       # cloudcontrol/test/e2e took 1,582 s of 1,800 (2026-11-13, run
       # 43341609833) and timed out once two more tests landed (#102); on
       # the 16-vCPU gate VM it takes far less. A deadline, not a check:
-      # every test still runs and must pass.
+      # every test still runs and must pass. Now 60m: that package took
+      # 2,338 s on a 4-vCPU, 16 GB VM with every package at once and the
+      # update sweep in batches (2027-01-01, HFL-1954), which nightly.yml
+      # still runs.
       # CMD is set empty in each call of go:test-envtest that means go
       # test: the include runs .CMD instead when it is set, and Task also
       # reads it from the environment, where krm-ci's check step sets
@@ -168,7 +171,7 @@ tasks:
       # check, which ran test again: the GitHub test job looped until its
       # 180-minute limit.
       - task: go:test-envtest
-        vars: {CMD: '', ENVTEST_K8S_VERSION: '{{.ENVTEST_K8S_VERSION}}', TIMEOUT: 45m}
+        vars: {CMD: '', ENVTEST_K8S_VERSION: '{{.ENVTEST_K8S_VERSION}}', TIMEOUT: 60m}
 
   check:
     desc: Generated files current, gofmt, vet, SPDX lines, build, tests.
@@ -205,7 +208,7 @@ tasks:
   # Some packages' tests, as test runs them: what CI runs for a pull request
   # that changes only some services (hack/ci/select.sh).
   "test:pkgs":
-    desc: 'The tests of some packages (envtest, moto): task test:pkgs PKGS="./services/iam/..." [RUN=regexp] [TIMEOUT=45m].'
+    desc: 'The tests of some packages (envtest, moto): task test:pkgs PKGS="./services/iam/..." [RUN=regexp] [TIMEOUT=60m].'
     requires:
       vars: [PKGS]
     cmds:
@@ -216,7 +219,7 @@ tasks:
           CMD: ''
           ENVTEST_K8S_VERSION: '{{.ENVTEST_K8S_VERSION}}'
           PKGS: '{{.PKGS}}{{if .RUN}} -run ''{{.RUN}}''{{end}}'
-          TIMEOUT: '{{.TIMEOUT | default "45m"}}'
+          TIMEOUT: '{{.TIMEOUT | default "60m"}}'
 
   # The version-slot move (docs/slot-moves.md), offline: two managers as
   # two slots against one moto, for ACK-generated kinds (ec2) and a Cloud
