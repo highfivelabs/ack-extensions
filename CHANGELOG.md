@@ -5,6 +5,10 @@ design and the reasons are in `docs/plan.md`.
 
 ## Unreleased
 
+- Live runs on AWS no longer start from GitHub: the `live-aws` workflow is
+  gone, and a person runs `hack/live/matrix.sh` on an offload VM of the
+  live-test identity. No workflow here holds an AWS credential (HFL-1961).
+
 ### Changed
 
 - **The managers are built on ACK runtime `main`** (`UPSTREAM.md` names the

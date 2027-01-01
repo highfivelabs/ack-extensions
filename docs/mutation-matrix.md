@@ -5,8 +5,7 @@ applied, refused, or reported as applied while AWS keeps the old value
 (BND-502). Measured on 2026-12-12 and 13 on kind against moto 5.2.5, with
 ACK's released controllers (ec2 v1.23.1, iam v1.11.3, kms v1.7.0,
 rds v1.14.2, s3 v1.15.0, route53 v1.8.0, eks v1.26.0). No run reached real
-AWS yet: the workflow that makes one is `.github/workflows/live-aws.yml`
-(BND-512; "Live, on real AWS" below). [`immutable-fields.md`](immutable-fields.md)
+AWS yet: `hack/live/matrix.sh run` makes one (BND-512; "Live, on real AWS" below). [`immutable-fields.md`](immutable-fields.md)
 has how ACK decides what is immutable.
 
 ```sh
@@ -103,10 +102,9 @@ field.
 
 ## Live, on real AWS
 
-`.github/workflows/live-aws.yml` runs this matrix with the install's
-policies on the sandbox account (`docs/live-runs.md`, "The mutation matrix
-on real AWS"). The column is filled from the first approved run's
-`summary.md`.
+`hack/live/matrix.sh run` runs this matrix with the install's policies on the
+sandbox account (`docs/live-runs.md`, "The mutation matrix on real AWS"). The
+column is filled from the first run's `summary.md`.
 
 | Kind | Class | Change | moto, with the policies | Real AWS |
 | --- | --- | --- | --- | --- |

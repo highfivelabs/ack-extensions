@@ -15,8 +15,8 @@
 # Refuses unless ACK_EXT_LIVE is exactly that, the account is the
 # sandbox account AWS_SANDBOX_ACCOUNT_ID, the credentials are federated
 # (legacy offload-VM helper credentials.sh; the current live-test role is
-# tf-infra's hfl-ack-live-tests, assumed from GitHub Actions OIDC in the
-# `live` environment on `main`, BND-502 — see docs/live-runs.md) and STS says they are that account's
+# tf-infra's hfl-ack-live-tests, assumed by the live-test service account
+# on an offload VM; see docs/live-runs.md) and STS says they are that account's
 # (cloudcontrol/test/live). TEST is a go test -run pattern (default: every
 # test in cloudcontrol/test/e2e).
 #

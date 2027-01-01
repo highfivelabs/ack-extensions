@@ -12,8 +12,8 @@
 //   - LIVE_ACCOUNT_ID is the sandbox account, AWS_SANDBOX_ACCOUNT_ID
 //     (from the environment, never from the repository; .env.example);
 //   - the credentials are federated (AWS_ROLE_ARN and
-//     AWS_WEB_IDENTITY_TOKEN_FILE, from GitHub Actions OIDC into tf-infra's
-//     hfl-ack-live-tests role in the `live` environment, or the legacy offload-VM helper hack/live/credentials.sh),
+//     AWS_WEB_IDENTITY_TOKEN_FILE, from a Google ID token into tf-infra's
+//     hfl-ack-live-tests role, as hack/live/credentials.sh sets them),
 //     never stored keys or a profile;
 //   - STS says they are that account's.
 package live
