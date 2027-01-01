@@ -13,7 +13,7 @@ moto 5.2.5, ACK's released controllers at the pins in `upstream.yaml`, kind
 v1.37.0. The same runs on release 1.0.1245 (2026-12-15) are noted where they
 differ. Reproduce: `task fake-aws:agreement` (the matrix on both, then the
 table), `FAKE_AWS=moto|aws-emulator task immutable:run`, and
-`.github/workflows/live-aws.yml` with `dry_run` (one job per fake).
+`hack/live/matrix.sh dry-run`, once per `FAKE_AWS`.
 
 ## Summary
 
@@ -104,8 +104,8 @@ emulator's own gaps matter:
   message about gp3's size (`Invalid storage size for engine name mysql and
   storage type gp3`) rather than the decrease.
 
-**With the install's create-only admission policies** (the dry run of
-`live-aws.yml`, on a Linux runner; `hack/live/matrix.sh dry-run`):
+**With the install's create-only admission policies** (`hack/live/matrix.sh
+dry-run` on Linux):
 
 | Kind | Class | Change | moto: admission, outcome | AWS Emulator: admission, outcome | Agree |
 | --- | --- | --- | --- | --- | --- |

@@ -50,8 +50,8 @@ const liveSplitChars = 5900
 // CloudFormation template (docs/live-runs.md); nothing here deploys either.
 //
 // Current live-test identity (BND-502): the tf-infra role hfl-ack-live-tests
-// in hfl-test (us-east-2), assumed from GitHub Actions over OIDC in the
-// `live` environment on `main` with a reviewer's approval (see
+// in hfl-test (us-east-2), assumed by the live-test service account on an
+// offload VM a person starts (see
 // docs/live-runs.md). The earlier offload-VM role
 // ack-extensions-live-tests was an instance of the catalog's
 // google-federated-role chart (its tests/ack-extensions-live-tests.values.yaml),

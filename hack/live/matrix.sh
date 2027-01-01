@@ -4,7 +4,8 @@
 #
 # The mutation matrix (tests/immutable/matrix.sh) on real AWS, with the
 # install's create-only admission policies (docs/live-runs.md, BND-512).
-# .github/workflows/live-aws.yml calls it; nothing in task check does.
+# A person starts a real run, on a VM (docs/live-runs.md); nothing in task
+# check does.
 #
 #   hack/live/matrix.sh run       sweep leftovers, then run the matrix
 #   hack/live/matrix.sh sweep     delete everything under the live marks and
@@ -16,9 +17,10 @@
 #   hack/live/matrix.sh redact    take the account ID out of the output (run
 #                                 and sweep do it; this is for a killed step)
 #
-# A real run needs GitHub Actions in the `live` environment (an OIDC token),
+# A real run needs an offload VM of the live-test identity (`offload run
+# --identity live`; no GitHub workflow runs it, HFL-1961),
 # ACK_EXT_LIVE=create-real-aws-resources, AWS_LIVE_ROLE_ARN and
-# AWS_LIVE_BOUNDARY_ARN. ACK's controllers on kind keep fake keys: they send
+# AWS_LIVE_BOUNDARY_ARN. Follow `run` with `sweep`, whatever it returned. ACK's controllers on kind keep fake keys: they send
 # to hack/live/forward, which alone holds the run's credentials. ONLY=<text>
 # runs the matching cases. Linux only (kind's pods reach the forwarder on the
 # docker network's gateway).
@@ -63,9 +65,9 @@ if [[ "${what}" == redact ]]; then
   account="${BASH_REMATCH[1]}"
   exit 0 # cleanup redacts
 fi
-# A run killed at its step's timeout leaves its cluster and forwarder up,
-# and ACK's controllers would go on making what the sweep deletes.
-if [[ "${what}" == sweep && -n "${GITHUB_ACTIONS:-}" ]]; then
+# A run that was killed leaves its cluster and forwarder up, and ACK's
+# controllers would go on making what the sweep deletes.
+if [[ "${what}" == sweep ]]; then
   kind delete cluster --name ack-matrix >/dev/null 2>&1 || true
   pkill -f 'forward --listen' || true
 fi
@@ -96,16 +98,14 @@ if [[ "${dry}" == 1 ]]; then
 else
   [[ "${ACK_EXT_LIVE:-}" == create-real-aws-resources ]] \
     || { echo "live: a live run creates real AWS resources; set ACK_EXT_LIVE=create-real-aws-resources to mean it" >&2; exit 2; }
-  : "${ACTIONS_ID_TOKEN_REQUEST_URL:?the matrix runs on AWS from GitHub Actions only (docs/live-runs.md)}"
   : "${AWS_LIVE_ROLE_ARN:?}" "${AWS_LIVE_BOUNDARY_ARN:?}"
-  # The live environment's secrets name the sandbox account; the role and
+  # The caller names the sandbox account; the role and
   # the boundary must be tf-infra's, in that one account.
   [[ "${AWS_LIVE_ROLE_ARN}" =~ ^arn:aws:iam::([0-9]{12}):role/hfl-ack-live-tests$ ]] \
     || { echo "live: AWS_LIVE_ROLE_ARN is not the hfl-ack-live-tests role" >&2; exit 2; }
   account="${BASH_REMATCH[1]}"
   [[ "${AWS_LIVE_BOUNDARY_ARN}" == "arn:aws:iam::${account}:policy/hfl-ack-live-boundary" ]] \
     || { echo "live: AWS_LIVE_BOUNDARY_ARN is not the role's account's hfl-ack-live-boundary" >&2; exit 2; }
-  echo "::add-mask::${account}"
   export LIVE_ACCOUNT_ID="${account}" AWS_SANDBOX_ACCOUNT_ID="${account}"
   boundary="${AWS_LIVE_BOUNDARY_ARN}"
   # shellcheck source=hack/live/credentials.sh
@@ -158,8 +158,7 @@ mkdir -p "${out}/controllers"
 tags="[\"services.k8s.aws/controller-version=%CONTROLLER_SERVICE%-%CONTROLLER_VERSION%\",\"services.k8s.aws/namespace=%K8S_NAMESPACE%\",\"hfl.dev/live=ack-extensions\",\"hfl.dev/live-run=${run_id}\"]"
 status=0
 # Nothing below needs the run's credentials, so none of it gets them.
-env -u AWS_ROLE_ARN -u AWS_WEB_IDENTITY_TOKEN_FILE -u ACTIONS_ID_TOKEN_REQUEST_URL -u ACTIONS_ID_TOKEN_REQUEST_TOKEN \
-  -u AWS_LIVE_ROLE_ARN \
+env -u AWS_ROLE_ARN -u AWS_WEB_IDENTITY_TOKEN_FILE -u AWS_LIVE_ROLE_ARN \
   POLICY=1 REGION="${LIVE_REGION}" EXTERNAL_AWS="${gateway}:15001" FAKE_PY_PORT=15000 \
   LOG_LEVEL=info LOGS_DIR="${out}/controllers" RESOURCE_TAGS_JSON="${tags}" SETTLE="${settle}" OUT="${out}/matrix.md" \
   MATRIX_LIVE=1 MATRIX_TARGET="${target}" MATRIX_PREFIX=hfl-live-ack- MATRIX_RUN="${run_id}" MATRIX_DOMAIN="${run_id}.hfl-live.test" \

@@ -49,11 +49,10 @@ the example fits our kind, not what the service does with its values.
 
 - **Where:** the sandbox account `hfl-test` (`$AWS_SANDBOX_ACCOUNT_ID`) in
   `us-east-2` only, as the IAM role `hfl-ack-live-tests` (declared in
-  `tf-infra`), assumed from GitHub Actions over OIDC
-  (`sts:AssumeRoleWithWebIdentity`, no stored keys, no session tags) in the
-  `live` GitHub environment (which deploys from `main` only and requires a
-  reviewer's approval on each run), with `ACK_EXT_LIVE=create-real-aws-resources`.
-  `.github/workflows/live-aws.yml` is the one that does so, for the mutation
+  `tf-infra`), assumed by the live-test service account
+  (`sts:AssumeRoleWithWebIdentity`, no stored keys, no session tags) on an
+  offload VM a person starts, with `ACK_EXT_LIVE=create-real-aws-resources`.
+  No GitHub workflow can. `hack/live/matrix.sh` does so, for the mutation
   matrix (`docs/live-runs.md`). Never from a laptop, never with a laptop AWS
   profile or stored keys.
 - **What:** sampled over time, not every kind on every change, and only

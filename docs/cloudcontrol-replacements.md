@@ -193,7 +193,7 @@ What has to be true first:
 
 1. A live run of the five Cloud Control types agrees with the fake: the
    handlers refuse or apply what the fake did, and an adoption changes only the
-   tags. None has been run, and the `live-aws` workflow
+   tags. None has been run, and the live matrix
    ([`live-runs.md`](live-runs.md)) does not do it: its mutation matrix runs
    ACK's kinds only.
 2. The fields below are covered, or nothing in use needs them.
