@@ -24,6 +24,7 @@ import (
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/cfn"
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/registry"
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/test/fake"
+	"github.com/highfivelabs/ack-extensions/pkg/test/awsemulator"
 )
 
 // TestEveryKindOnSchemaFake runs every kind moto has no backend for (marked
@@ -31,20 +32,67 @@ import (
 // fake (fake.SchemaStore; docs/testing.md): an object made from its CRD
 // alone (every required field, the smallest valid value), synced and ready
 // with its identifier in the status, the model Cloud Control received equal
-// to the spec, no update on resyncs of the unchanged object, and the delete
-// carried through. No per-type code: a type added to types.yaml is in this
+// to the spec, no update on resyncs of the unchanged object, then a second
+// value of each mutable value it can build sent in exactly one update that carries
+// nothing create-only (schemafake_update_test.go; what is left unchanged is
+// in cloudcontrol/zz_generated.update-test.md), and the delete carried
+// through. No per-type code: a type added to types.yaml is in this
 // test at once. It proves our side (the CRD, the mapping, the reconciler),
 // not the service's: the kinds stay unproven on the fake.
 func TestEveryKindOnSchemaFake(t *testing.T) {
-	// This sweep runs a single manager. Starting every informer at once can
-	// delay lease renewal on a busy CI runner, so run without a lease here.
-	e := startWith(t, []string{"--enable-leader-election=false"}, nil)
-	if e.live {
+	if target(t) == "real" {
 		t.Skip("the schema fake is a fake; a live run tests the kinds through their own tests (docs/live-runs.md)")
 	}
-	if e.emulator != nil {
+	if awsemulator.Selected(t) {
 		t.Skip("ACK_TEST_BACKEND=aws-emulator: TestEveryKindOnAWSEmulator runs every kind there (docs/aws-emulator.md)")
 	}
+	// In batches, one after another, each with its own API server holding
+	// only its kinds' CRDs and its own manager: every CRD at once takes the
+	// API server past 9 GB and the run past a 16 GB CI machine (HFL-1954).
+	changes := map[string]*change{}
+	total, finished := 0, 0
+	for i := range sweepBatches {
+		t.Run(fmt.Sprintf("batch-%d", i+1), func(t *testing.T) {
+			lo, hi := i*len(registry.Types)/sweepBatches, (i+1)*len(registry.Types)/sweepBatches
+			total += sweepKinds(t, lo, hi, changes)
+			finished++ // not reached when the batch stops at a t.Fatal
+		})
+	}
+	if total == 0 {
+		t.Skip("no type runs on the schema fake")
+	}
+	t.Logf("%d kinds on the schema fake", total)
+	// The list of what is not changed stays current. It covers every kind,
+	// so it is left alone after -run picks one batch or a batch stops early.
+	if finished == sweepBatches && len(changes) == total {
+		list := updateList(changes)
+		path := filepath.Join(repoRoot(t), updateReport)
+		if os.Getenv("ACK_TEST_WRITE") == "1" {
+			if err := os.WriteFile(path, list, 0o644); err != nil {
+				t.Fatal(err)
+			}
+		} else if have, err := os.ReadFile(path); err != nil || string(have) != string(list) {
+			t.Errorf("%s is stale; regenerate it with ACK_TEST_WRITE=1", updateReport)
+		}
+	}
+}
+
+// sweepBatches is how many batches TestEveryKindOnSchemaFake runs the
+// registry in.
+const sweepBatches = 4
+
+// sweepKinds runs the sweep for registry.Types[lo:hi], records in changes
+// what each kind's update changes, and returns how many of them run on the
+// schema fake.
+func sweepKinds(t *testing.T, lo, hi int, changes map[string]*change) int {
+	var refs []string
+	for _, ty := range registry.Types[lo:hi] {
+		refs = append(refs, ty.Ref())
+	}
+	// This sweep runs a single manager. Starting every informer at once can
+	// delay lease renewal on a busy CI runner, so run without a lease here.
+	// Info, not debug: the test holds the manager's whole log.
+	e := startWith(t, []string{"--enable-leader-election=false", "--log-level", "info"}, nil, refs...)
 	srv, ok := e.cc.(*fake.Server)
 	if !ok {
 		t.Fatalf("the call log is a %T, not the fake", e.cc)
@@ -60,7 +108,8 @@ func TestEveryKindOnSchemaFake(t *testing.T) {
 		bad   bool
 	}
 	var items []*item
-	for i, ty := range registry.Types {
+	for j, ty := range registry.Types[lo:hi] {
+		i := lo + j // names are by place in the whole registry
 		store, ok := srv.Backend(ty.TypeName).(*fake.SchemaStore)
 		if !ok {
 			continue
@@ -83,9 +132,8 @@ func TestEveryKindOnSchemaFake(t *testing.T) {
 		items = append(items, it)
 	}
 	if len(items) == 0 {
-		t.Skip("no type runs on the schema fake")
+		return 0
 	}
-	t.Logf("%d kinds on the schema fake", len(items))
 
 	// Synced and ready, all at once: the manager reconciles them together.
 	pending := func(f func(*item) error) map[*item]error {
@@ -163,7 +211,7 @@ func TestEveryKindOnSchemaFake(t *testing.T) {
 	}
 
 	// Resyncs (every 5 seconds here) of unchanged objects make no update.
-	time.Sleep(12 * time.Second)
+	time.Sleep(20 * time.Second)
 	for _, it := range items {
 		if it.bad {
 			continue
@@ -173,6 +221,102 @@ func TestEveryKindOnSchemaFake(t *testing.T) {
 		}
 	}
 
+	// Every mutable property changes (schemafake_update_test.go).
+	want := map[*item]map[string]any{}
+	before := map[*item]map[string]any{}
+	for _, it := range items {
+		if it.bad {
+			continue
+		}
+		ch, err := planUpdate(e, t, root, it.ty, it.u)
+		if err != nil {
+			t.Errorf("%s: plan the update: %v", it.ty.TypeName, err)
+			it.bad = true
+			continue
+		}
+		changes[it.ty.TypeName] = ch
+		if len(ch.fields) == 0 {
+			continue
+		}
+		for _, s := range ch.secrets {
+			if err := e.c.Create(e.ctx, s); err != nil {
+				t.Fatal(err)
+			}
+		}
+		before[it], _ = it.store.Model(it.id)
+		if err := e.patchSpec(it.u, ch.spec); err != nil {
+			t.Errorf("%s: update: %v", it.ty.TypeName, err)
+			it.bad = true
+			continue
+		}
+		cur := &unstructured.Unstructured{}
+		cur.SetGroupVersionKind(it.u.GroupVersionKind())
+		if err := e.c.Get(e.ctx, client.ObjectKeyFromObject(it.u), cur); err != nil {
+			t.Fatal(err)
+		}
+		spec, _, _ := unstructured.NestedMap(cur.Object, "spec")
+		want[it] = expected(t, it.ty, spec, before[it], ch)
+		// A change the API server pruned, or a size the reconciler keeps,
+		// would land without an update.
+		for prop, v := range want[it] {
+			if reflect.DeepEqual(jsonRound(v), jsonRound(before[it][prop])) {
+				t.Errorf("%s: the second value of %s is the one it has", it.ty.TypeName, prop)
+			}
+		}
+	}
+	// The change reaches the fake.
+	waitAll("updated", 3*time.Minute, func(it *item) error {
+		w, ok := want[it]
+		if !ok {
+			return nil
+		}
+		model, _ := it.store.Model(it.id)
+		if err := landed(it.ty, model, w); err != nil {
+			cur := &unstructured.Unstructured{}
+			cur.SetGroupVersionKind(it.u.GroupVersionKind())
+			if e.c.Get(e.ctx, client.ObjectKeyFromObject(it.u), cur) == nil {
+				_, terminal := condition(cur, ackv1alpha1.ConditionTypeTerminal)
+				_, msg := condition(cur, ackv1alpha1.ConditionTypeResourceSynced)
+				return fmt.Errorf("%w (terminal %q, synced %q)", err, terminal, msg)
+			}
+			return err
+		}
+		return nil
+	})
+	// One update did it, the next resyncs make no other, and it sent nothing
+	// create-only or read-only.
+	time.Sleep(12 * time.Second)
+	updated := 0
+	for _, it := range items {
+		if it.bad || want[it] == nil {
+			continue
+		}
+		cur := &unstructured.Unstructured{}
+		cur.SetGroupVersionKind(it.u.GroupVersionKind())
+		if err := e.c.Get(e.ctx, client.ObjectKeyFromObject(it.u), cur); err != nil {
+			t.Fatal(err)
+		}
+		synced, msg := condition(cur, ackv1alpha1.ConditionTypeResourceSynced)
+		ready, _ := condition(cur, ackv1alpha1.ConditionTypeReady)
+		if synced != "True" || ready != "True" {
+			t.Errorf("%s: after the update: synced=%q ready=%q: %s", it.ty.TypeName, synced, ready, msg)
+		}
+		calls := e.calls("UpdateResource", it.ty.TypeName)
+		if len(calls) != 1 {
+			t.Errorf("%s: %d updates for one change: %v", it.ty.TypeName, len(calls), calls)
+		}
+		for _, c := range calls {
+			sent, err := sentFixed(it.ty, c.Body, before[it])
+			if err != nil {
+				t.Errorf("%s: %v in %s", it.ty.TypeName, err, c.Body)
+			}
+			if len(sent) > 0 {
+				t.Errorf("%s: the update sent %s: %s", it.ty.TypeName, strings.Join(sent, ", "), c.Body)
+			}
+		}
+		updated++
+	}
+	t.Logf("%d kinds updated", updated)
 	// The delete reaches Cloud Control and the object goes.
 	for _, it := range items {
 		if it.bad || it.ty.NeverDelete {
@@ -198,6 +342,7 @@ func TestEveryKindOnSchemaFake(t *testing.T) {
 		}
 		return nil
 	})
+	return len(items)
 }
 
 func js(v any) string { b, _ := json.Marshal(v); return string(b) }

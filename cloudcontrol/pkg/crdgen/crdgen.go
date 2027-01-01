@@ -35,6 +35,7 @@ package crdgen
 
 import (
 	"fmt"
+	"math"
 	"sort"
 	"strings"
 
@@ -346,6 +347,12 @@ func (g *gen) node(p *cfn.Prop, ptr string, stack map[string]bool, inStatus bool
 	case "integer", "number":
 		out.Type = t
 		out.Minimum, out.Maximum = rp.Minimum, rp.Maximum
+		// A maximum of 2^63-1 is 2^63 as a float. An amd64 API server turns
+		// that into the minimum int64 and refuses every value (HFL-1954), and
+		// the int64 type holds the bound anyway.
+		if t == "integer" && out.Maximum != nil && *out.Maximum >= math.MaxInt64 {
+			out.Maximum = nil
+		}
 	case "boolean":
 		out.Type = "boolean"
 	case "array":

@@ -4,6 +4,8 @@
 package crdgen_test
 
 import (
+	"bytes"
+	"encoding/json"
 	"strings"
 	"testing"
 
@@ -218,5 +220,23 @@ func TestCreateOnlyWriteOnlyStaysRefusedForReplacements(t *testing.T) {
 	}
 	if !got["has(self.ipv4NetmaskLength) == has(oldSelf.ipv4NetmaskLength)"] {
 		t.Errorf("a write-only create-only field can be added: %v", got)
+	}
+}
+
+// A maximum of 2^63 overflows int64 on an amd64 API server, which then
+// refuses every value (HFL-1954).
+func TestNoBoundPastInt64(t *testing.T) {
+	for _, ty := range registry.Types {
+		crd, _, err := crdgen.Generate(ty.Schema(), crdgen.Options{Group: ty.Group, Version: ty.Version, Kind: ty.Kind})
+		if err != nil {
+			t.Fatal(err)
+		}
+		b, err := json.Marshal(crd)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if bytes.Contains(b, []byte(`"maximum":9223372036854776000`)) {
+			t.Errorf("%s has a maximum of 2^63", ty.TypeName)
+		}
 	}
 }

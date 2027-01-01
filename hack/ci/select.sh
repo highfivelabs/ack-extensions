@@ -8,6 +8,8 @@
 #   hack/ci/select.sh plan BASE HEAD   the plan for git diff BASE...HEAD
 #   hack/ci/select.sh plan-files       the plan for the paths on stdin
 #   hack/ci/select.sh run GROUP...     check:static, build, the groups' tests
+#   hack/ci/select.sh full             task check, or with KRM_SHARDS above 1
+#                                      this shard's part of it
 #
 # The plan, as GITHUB_OUTPUT lines:
 #   mode=none    docs only: nothing heavy runs
@@ -134,6 +136,55 @@ plan() {
   } >&2
 }
 
+# Shards (krm-ci's test_shards; KRM_SHARD of KRM_SHARDS, HFL-1954). Two
+# packages take most of the time, 40 and 30 minutes on a 4-vCPU runner: a
+# shard runs every KRM_SHARDS-th of each one's tests by name, and of the
+# other packages, so that each test runs on exactly one shard. One package
+# at a time, which also keeps the shard's memory down.
+BIG="$MODULE/cloudcontrol/test/e2e $MODULE/tests/e2e"
+
+sharded() { [[ "${KRM_SHARDS:-1}" != 1 ]]; }
+# The shard the static checks and the build run on: the second, whose share
+# of the big packages is the shortest.
+static_shard() { ! sharded || [[ "${KRM_SHARD:?}" == 2 ]]; }
+
+# nth: this shard's lines of stdin, sorted, every KRM_SHARDS-th one.
+nth() { LC_ALL=C sort | awk -v n="${KRM_SHARDS:-1}" -v i="${KRM_SHARD:-1}" '(NR - 1) % n == i - 1'; }
+
+# test_share REGEXP PATTERN...: this shard's share of the tests of the
+# patterns' packages; in the big packages, of the tests REGEXP names ('.'
+# for all of them).
+test_share() {
+  local only="$1" pkgs p small="" names
+  shift
+  pkgs="$(go list -f '{{if or .TestGoFiles .XTestGoFiles}}{{.ImportPath}}{{end}}' "$@" | sed '/^$/d' | LC_ALL=C sort -u)"
+  for p in $pkgs; do
+    case " $BIG " in *" $p "*) ;; *) small="$small $p" ;; esac
+  done
+  small="$(tr ' ' '\n' <<<"$small" | sed '/^$/d' | nth | xargs)"
+  if [[ -n "$small" ]]; then task test:pkgs PKGS="$small"; fi
+  for p in $BIG; do
+    grep -qxF "$p" <<<"$pkgs" || continue
+    # The list is read whole first: a package that does not build must
+    # fail the shard, not leave it with no tests.
+    names="$(go test -list '^Test' "$p")"
+    names="$(sed -n '/^Test/p' <<<"$names" | { grep -E "$only" || true; } | nth | paste -sd'|' -)"
+    [[ -n "$names" ]] || continue
+    echo "select.sh: shard ${KRM_SHARD} of ${KRM_SHARDS}, $p: $names"
+    task test:pkgs PKGS="$p" RUN="^($names)\$"
+  done
+}
+
+# run_full: task check, or this shard's part of it.
+run_full() {
+  if ! sharded; then task check; return; fi
+  if static_shard; then
+    task check:static
+    task build
+  fi
+  test_share . ./...
+}
+
 run_groups() {
   [[ $# -gt 0 ]] || echo "select.sh run: no groups; running check:static and build only"
   local g units="" tests=""
@@ -143,15 +194,26 @@ run_groups() {
   done
   units="$(echo "$units" | xargs)"
   tests="$(echo "$tests" | tr ' ' '\n' | sed '/^$/d' | sort -u | paste -sd'|' -)"
-  task check:static
-  task build
+  if static_shard; then
+    task check:static
+    task build
+  fi
   if [[ -n "$units" ]]; then
     echo "select.sh: the packages of $*: $units"
-    task test:pkgs PKGS="$units"
+    if sharded; then
+      # shellcheck disable=SC2086  # a list of patterns
+      test_share . $units
+    else
+      task test:pkgs PKGS="$units"
+    fi
   fi
   if [[ -n "$tests" ]]; then
     echo "select.sh: the end-to-end tests of $*: $tests"
-    task test:pkgs PKGS=./tests/e2e RUN="^($tests)\$"
+    if sharded; then
+      test_share "^($tests)\$" ./tests/e2e
+    else
+      task test:pkgs PKGS=./tests/e2e RUN="^($tests)\$"
+    fi
   fi
 }
 
@@ -166,6 +228,7 @@ case "${1:-}" in
     PIN_CHANGED="$PIN_CHANGED" plan <<<"$files" ;;
   plan-files) plan ;;
   run) shift; run_groups "$@" ;;
+  full) run_full ;;
   tests) shift; for g in "$@"; do e2e_tests "$g"; done ;;
-  *) echo "usage: hack/ci/select.sh plan BASE HEAD | plan-files | run GROUP... | tests GROUP..." >&2; exit 2 ;;
+  *) echo "usage: hack/ci/select.sh plan BASE HEAD | plan-files | full | run GROUP... | tests GROUP..." >&2; exit 2 ;;
 esac

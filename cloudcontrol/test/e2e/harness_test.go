@@ -616,15 +616,35 @@ func (e *env) runManager(t *testing.T, ns string, extraArgs, extraEnv []string) 
 		cancel()
 		_ = cmd.Wait()
 		if t.Failed() {
-			t.Logf("manager (%s) output:\n%s", ns, logs.String())
+			t.Logf("manager (%s) output:\n%s", ns, tail(logs.String(), maxDumpBytes))
 			if ns == envNS {
-				for _, c := range e.cc.Calls() {
+				calls := e.cc.Calls()
+				if n := len(calls) - maxDumpCalls; n > 0 {
+					t.Logf("cloud control calls: the first %d are left out", n)
+					calls = calls[n:]
+				}
+				for _, c := range calls {
 					t.Logf("cloud control call: %s %s %s %s", c.Action, c.TypeName, c.Identifier, c.Body)
 				}
 			}
 		}
 	})
 	return logs
+}
+
+// What a failed test prints of the manager's log and of the calls, from the
+// end: the whole of a sweep's is gigabytes, more than the machine holds.
+const (
+	maxDumpBytes = 4 << 20
+	maxDumpCalls = 2000
+)
+
+// tail is the last max bytes of s.
+func tail(s string, max int) string {
+	if len(s) <= max {
+		return s
+	}
+	return "(the start is left out)\n" + s[len(s)-max:]
 }
 
 // kindGuard fails a create of a Cloud Control kind the manager was not

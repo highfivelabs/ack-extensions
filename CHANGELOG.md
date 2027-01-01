@@ -32,6 +32,11 @@ design and the reasons are in `docs/plan.md`.
 
 ### Fixed
 
+- **`AWS::KinesisAnalyticsV2::Application`**: `checkpointInterval` and
+  `minPauseBetweenCheckpoints` could not be set on an amd64 cluster. Their
+  maximum, 2^63, overflowed there and the API server refused every value.
+  Update the CRD.
+
 - **A `LogGroup` is no longer taken for another whose name starts with its
   own** (`cloudwatchlogs.aws.hfl.dev`). With `app-prod` in the account, a
   `LogGroup` named `app` was reported as existing, with the other group's
