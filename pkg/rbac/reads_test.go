@@ -200,7 +200,7 @@ func cloudControlReads() []read {
 	return reads
 }
 
-// roles is every ClusterRole we ship for our own service accounts, by name.
+// roles is every ClusterRole and Role we ship for our own service accounts, by name.
 // config/ack-controllers holds ACK's roles for ACK's own controllers.
 func roles(t *testing.T) map[string]rbacv1.ClusterRole {
 	t.Helper()
@@ -223,8 +223,12 @@ func roles(t *testing.T) map[string]rbacv1.ClusterRole {
 				} else if err != nil {
 					t.Fatalf("%s: %v", file, err)
 				}
-				if r.Kind == "ClusterRole" {
+				// A Role is kept under its own name, so its writes are checked too.
+				switch r.Kind {
+				case "ClusterRole":
 					out[r.Name] = r
+				case "Role":
+					out["Role "+r.Name] = r
 				}
 			}
 		}
@@ -254,7 +258,7 @@ func TestManagersReadEveryACKKindTheyReference(t *testing.T) {
 	for _, r := range reads {
 		resource := plural(r.kind)
 		if !slices.ContainsFunc(shipped[r.role].Rules, func(rule rbacv1.PolicyRule) bool {
-			return slices.Contains(rule.APIGroups, r.group) && slices.Contains(rule.Verbs, r.verb) && slices.Contains(rule.Resources, resource)
+			return len(rule.ResourceNames) == 0 && slices.Contains(rule.APIGroups, r.group) && slices.Contains(rule.Verbs, r.verb) && slices.Contains(rule.Resources, resource)
 		}) {
 			t.Errorf("ClusterRole %s cannot %s %s.%s (%s)", r.role, r.verb, resource, r.group, r.where)
 		}
@@ -274,7 +278,8 @@ func TestRolesNeverWriteACKKinds(t *testing.T) {
 			}) {
 				continue
 			}
-			if slices.Equal(rule.APIGroups, []string{ackCore}) && !slices.ContainsFunc(rule.Resources, func(r string) bool { return !slices.Contains(own, r) }) {
+			manager := strings.HasSuffix(name, "-manager")
+			if manager && !slices.Contains(rule.Verbs, "*") && slices.Equal(rule.APIGroups, []string{ackCore}) && !slices.ContainsFunc(rule.Resources, func(r string) bool { return !slices.Contains(own, r) }) {
 				continue
 			}
 			if slices.Contains(rule.APIGroups, "*") || slices.Contains(rule.Resources, "*") {
