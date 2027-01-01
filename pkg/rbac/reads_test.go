@@ -8,6 +8,7 @@ package rbac_test
 
 import (
 	"bytes"
+	"errors"
 	"go/ast"
 	"go/parser"
 	"go/token"
@@ -218,9 +219,11 @@ func roles(t *testing.T) map[string]rbacv1.ClusterRole {
 			dec := yaml.NewYAMLOrJSONDecoder(bytes.NewReader(data), 4096)
 			for {
 				var r rbacv1.ClusterRole
-				if err := dec.Decode(&r); err == io.EOF {
+				err := dec.Decode(&r)
+				if errors.Is(err, io.EOF) {
 					break
-				} else if err != nil {
+				}
+				if err != nil {
 					t.Fatalf("%s: %v", file, err)
 				}
 				// A Role is kept under its own name, so its writes are checked too.
@@ -288,7 +291,7 @@ func TestRolesNeverWriteACKKinds(t *testing.T) {
 			bucket := name == "ack-extensions-s3-manager" &&
 				slices.Equal(rule.APIGroups, []string{"s3" + ackSuffix}) && slices.Equal(rule.Resources, []string{"buckets"})
 			for _, verb := range rule.Verbs {
-				if verb != "get" && verb != "list" && verb != "watch" && !(bucket && (verb == "patch" || verb == "update")) {
+				if reads := []string{"get", "list", "watch"}; !slices.Contains(reads, verb) && (!bucket || verb != "patch" && verb != "update") {
 					t.Errorf("ClusterRole %s grants %s on %v %v: ACK's kinds are only read", name, verb, rule.APIGroups, rule.Resources)
 				}
 			}
