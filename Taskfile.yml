@@ -401,7 +401,7 @@ tasks:
     cmds:
       - |
         case "{{.MODE}}" in
-          full) "{{.TASK_EXE}}" check ;;
+          full) hack/ci/select.sh full ;;
           groups) hack/ci/select.sh run {{.GROUPS}} ;;
           none) echo "ci:check: docs only, nothing to run" ;;
           *) echo "ci:check: MODE is full, groups or none, not '{{.MODE}}'"; exit 2 ;;

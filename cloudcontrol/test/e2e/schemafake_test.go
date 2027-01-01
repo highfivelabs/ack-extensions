@@ -24,6 +24,7 @@ import (
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/cfn"
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/pkg/registry"
 	"github.com/highfivelabs/ack-extensions/cloudcontrol/test/fake"
+	"github.com/highfivelabs/ack-extensions/pkg/test/awsemulator"
 )
 
 // TestEveryKindOnSchemaFake runs every kind moto has no backend for (marked
@@ -39,15 +40,57 @@ import (
 // test at once. It proves our side (the CRD, the mapping, the reconciler),
 // not the service's: the kinds stay unproven on the fake.
 func TestEveryKindOnSchemaFake(t *testing.T) {
-	// This sweep runs a single manager. Starting every informer at once can
-	// delay lease renewal on a busy CI runner, so run without a lease here.
-	e := startWith(t, []string{"--enable-leader-election=false"}, nil)
-	if e.live {
+	if target(t) == "real" {
 		t.Skip("the schema fake is a fake; a live run tests the kinds through their own tests (docs/live-runs.md)")
 	}
-	if e.emulator != nil {
+	if awsemulator.Selected(t) {
 		t.Skip("ACK_TEST_BACKEND=aws-emulator: TestEveryKindOnAWSEmulator runs every kind there (docs/aws-emulator.md)")
 	}
+	// In batches, one after another, each with its own API server holding
+	// only its kinds' CRDs and its own manager: every CRD at once takes the
+	// API server past 9 GB and the run past a 16 GB CI machine (HFL-1954).
+	changes := map[string]*change{}
+	total := 0
+	for i := range sweepBatches {
+		t.Run(fmt.Sprintf("batch-%d", i+1), func(t *testing.T) {
+			lo, hi := i*len(registry.Types)/sweepBatches, (i+1)*len(registry.Types)/sweepBatches
+			total += sweepKinds(t, lo, hi, changes)
+		})
+	}
+	if total == 0 {
+		t.Skip("no type runs on the schema fake")
+	}
+	t.Logf("%d kinds on the schema fake", total)
+	// The list of what is not changed stays current.
+	if len(changes) == total {
+		list := updateList(changes)
+		path := filepath.Join(repoRoot(t), updateReport)
+		if os.Getenv("ACK_TEST_WRITE") == "1" {
+			if err := os.WriteFile(path, list, 0o644); err != nil {
+				t.Fatal(err)
+			}
+		} else if have, err := os.ReadFile(path); err != nil || string(have) != string(list) {
+			t.Errorf("%s is stale; regenerate it with ACK_TEST_WRITE=1", updateReport)
+		}
+	}
+}
+
+// sweepBatches is how many batches TestEveryKindOnSchemaFake runs the
+// registry in.
+const sweepBatches = 4
+
+// sweepKinds runs the sweep for registry.Types[lo:hi], records in changes
+// what each kind's update changes, and returns how many of them run on the
+// schema fake.
+func sweepKinds(t *testing.T, lo, hi int, changes map[string]*change) int {
+	var refs []string
+	for _, ty := range registry.Types[lo:hi] {
+		refs = append(refs, ty.Ref())
+	}
+	// This sweep runs a single manager. Starting every informer at once can
+	// delay lease renewal on a busy CI runner, so run without a lease here.
+	// Info, not debug: the test holds the manager's whole log.
+	e := startWith(t, []string{"--enable-leader-election=false", "--log-level", "info"}, nil, refs...)
 	srv, ok := e.cc.(*fake.Server)
 	if !ok {
 		t.Fatalf("the call log is a %T, not the fake", e.cc)
@@ -63,7 +106,8 @@ func TestEveryKindOnSchemaFake(t *testing.T) {
 		bad   bool
 	}
 	var items []*item
-	for i, ty := range registry.Types {
+	for j, ty := range registry.Types[lo:hi] {
+		i := lo + j // names are by place in the whole registry
 		store, ok := srv.Backend(ty.TypeName).(*fake.SchemaStore)
 		if !ok {
 			continue
@@ -86,9 +130,8 @@ func TestEveryKindOnSchemaFake(t *testing.T) {
 		items = append(items, it)
 	}
 	if len(items) == 0 {
-		t.Skip("no type runs on the schema fake")
+		return 0
 	}
-	t.Logf("%d kinds on the schema fake", len(items))
 
 	// Synced and ready, all at once: the manager reconciles them together.
 	pending := func(f func(*item) error) map[*item]error {
@@ -177,7 +220,6 @@ func TestEveryKindOnSchemaFake(t *testing.T) {
 	}
 
 	// Every mutable property changes (schemafake_update_test.go).
-	changes := map[string]*change{}
 	want := map[*item]map[string]any{}
 	before := map[*item]map[string]any{}
 	for _, it := range items {
@@ -273,19 +315,6 @@ func TestEveryKindOnSchemaFake(t *testing.T) {
 		updated++
 	}
 	t.Logf("%d kinds updated", updated)
-	// The list of what is not changed stays current.
-	if len(changes) == len(items) {
-		list := updateList(changes)
-		path := filepath.Join(root, updateReport)
-		if os.Getenv("ACK_TEST_WRITE") == "1" {
-			if err := os.WriteFile(path, list, 0o644); err != nil {
-				t.Fatal(err)
-			}
-		} else if have, err := os.ReadFile(path); err != nil || string(have) != string(list) {
-			t.Errorf("%s is stale; regenerate it with ACK_TEST_WRITE=1", updateReport)
-		}
-	}
-
 	// The delete reaches Cloud Control and the object goes.
 	for _, it := range items {
 		if it.bad || it.ty.NeverDelete {
@@ -311,6 +340,7 @@ func TestEveryKindOnSchemaFake(t *testing.T) {
 		}
 		return nil
 	})
+	return len(items)
 }
 
 func js(v any) string { b, _ := json.Marshal(v); return string(b) }

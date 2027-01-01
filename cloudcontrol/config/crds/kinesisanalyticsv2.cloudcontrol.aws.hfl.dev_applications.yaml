@@ -145,7 +145,6 @@ spec:
                       checkpointConfiguration:
                         properties:
                           checkpointInterval:
-                            maximum: 9223372036854776000
                             minimum: 1
                             type: integer
                           checkpointingEnabled:
@@ -156,7 +155,6 @@ spec:
                             - CUSTOM
                             type: string
                           minPauseBetweenCheckpoints:
-                            maximum: 9223372036854776000
                             minimum: 0
                             type: integer
                         required:

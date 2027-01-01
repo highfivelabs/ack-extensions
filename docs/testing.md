@@ -132,7 +132,14 @@ merge base with `origin/main`), and runs on one VM what the plan
 selects: `task tools`, then `task check` (mode full) or
 `hack/ci/select.sh run GROUPS` (mode groups), then `task operator-e2e`
 when the plan says `e2e=true`, then `task test:aws-emulator:ack` when it
-says `emulator=true`. A docs-only change runs nothing. The VM is
+says `emulator=true`. A docs-only change runs nothing. In GitHub CI, mode full is
+`hack/ci/select.sh full`: `task check`, or, when krm-ci runs the job as
+shards (its `test_shards`), this shard's part of it. The two packages that
+take most of the time, `cloudcontrol/test/e2e` and `tests/e2e`, are split by
+test name, the other packages by package, and the second shard also runs
+the static checks and the build. `TestEveryKindOnSchemaFake` runs the kinds
+in batches, each with its own API server: all at once they take it past
+9 GB. The VM is
 16 vCPUs and 64 GB (8 and 32 GB on a quota error, never smaller: `go vet`
 needs the memory). Only the fakes (moto, AWS Emulator): no credentials
 reach a test.
