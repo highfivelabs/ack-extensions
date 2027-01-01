@@ -32,6 +32,22 @@ design and the reasons are in `docs/plan.md`.
 
 ### Fixed
 
+- **A change to a write-only value inside a property AWS returns is sent**
+  (a password in a list of users, say; Cloud Control kinds). Until now it was
+  never sent and the object read synced. **Update the CRDs with the
+  managers**: the old CRDs drop the new status field, and the change is then
+  still not sent.
+  - The upgrade itself sends nothing. Each object records a salted digest of
+    what it declares (`status.cloudControl.nestedWriteOnlyDigest`) as what
+    AWS has, and says so once with an `ACK.Advisory` condition
+    (`WriteOnlyValuesRecorded`). **A change made to one of these values while
+    the managers are being upgraded is missed**: change it again afterwards.
+  - An update that fails after it was accepted is sent again. Before, its
+    write-only values were recorded as sent.
+- **An object added with create-only values is refused** on the object
+  (`ACK.Terminal`), like any other change to a create-only value, and nothing
+  is sent for it. Before, the update carried it for AWS to refuse.
+
 - **`AWS::KinesisAnalyticsV2::Application`**: `checkpointInterval` and
   `minPauseBetweenCheckpoints` could not be set on an amd64 cluster. Their
   maximum, 2^63, overflowed there and the API server refused every value.

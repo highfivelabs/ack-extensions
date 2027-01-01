@@ -6,9 +6,11 @@ package e2e
 import (
 	"encoding/json"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"sort"
 	"strings"
 	"testing"
@@ -317,6 +319,92 @@ func sweepKinds(t *testing.T, lo, hi int, changes map[string]*change) int {
 		updated++
 	}
 	t.Logf("%d kinds updated", updated)
+	// A change to write-only values inside a property AWS returns, and to
+	// nothing else, is sent.
+	nested := map[*item]map[string]any{}
+	counts := map[*item]int{}
+	for _, it := range items {
+		if it.bad || changes[it.ty.TypeName] == nil {
+			continue
+		}
+		patch, props, err := planNested(e, t, root, it.ty, it.u, changes[it.ty.TypeName])
+		if err != nil {
+			t.Errorf("%s: plan the write-only update: %v", it.ty.TypeName, err)
+			continue
+		}
+		if len(props) == 0 {
+			continue
+		}
+		counts[it] = len(e.calls("UpdateResource", it.ty.TypeName))
+		if err := e.patchSpec(it.u, patch); err != nil {
+			t.Errorf("%s: write-only update: %v", it.ty.TypeName, err)
+			continue
+		}
+		cur := &unstructured.Unstructured{}
+		cur.SetGroupVersionKind(it.u.GroupVersionKind())
+		if err := e.c.Get(e.ctx, client.ObjectKeyFromObject(it.u), cur); err != nil {
+			t.Fatal(err)
+		}
+		spec, _, _ := unstructured.NestedMap(cur.Object, "spec")
+		have, _ := it.store.Model(it.id)
+		nested[it] = expected(t, it.ty, spec, have, &change{fields: fieldsOf(it.ty, props), skipped: map[string]string{}})
+	}
+	waitAll("write-only values sent", 3*time.Minute, func(it *item) error {
+		w, ok := nested[it]
+		if !ok {
+			return nil
+		}
+		model, _ := it.store.Model(it.id)
+		return landed(it.ty, model, w)
+	})
+	time.Sleep(12 * time.Second)
+	for it := range nested {
+		if n := len(e.calls("UpdateResource", it.ty.TypeName)) - counts[it]; !it.bad && n != 1 {
+			t.Errorf("%s: %d updates for one write-only change", it.ty.TypeName, n)
+		}
+	}
+	t.Logf("%d kinds had a write-only value changed alone", len(nested))
+	// An object added with a create-only value is reported, and nothing is sent.
+	added := map[*item]bool{}
+	for _, it := range items {
+		if it.bad || changes[it.ty.TypeName] == nil || len(changes[it.ty.TypeName].adds) == 0 {
+			continue
+		}
+		adds := changes[it.ty.TypeName].adds
+		counts[it] = len(e.calls("UpdateResource", it.ty.TypeName))
+		err := e.patchSpec(it.u, adds)
+		for _, f := range slices.Sorted(maps.Keys(adds)) {
+			if err == nil {
+				break
+			}
+			err = e.patchSpec(it.u, map[string]any{f: adds[f]})
+		}
+		if err != nil {
+			t.Errorf("%s: add an object with create-only values: %v", it.ty.TypeName, err)
+			continue
+		}
+		added[it] = true
+	}
+	waitAll("added create-only values refused", time.Minute, func(it *item) error {
+		if !added[it] {
+			return nil
+		}
+		cur := &unstructured.Unstructured{}
+		cur.SetGroupVersionKind(it.u.GroupVersionKind())
+		if err := e.c.Get(e.ctx, client.ObjectKeyFromObject(it.u), cur); err != nil {
+			return err
+		}
+		if s, msg := condition(cur, ackv1alpha1.ConditionTypeTerminal); s != "True" || !strings.Contains(msg, "create-only") {
+			return fmt.Errorf("terminal=%q: %s", s, msg)
+		}
+		return nil
+	})
+	for it := range added {
+		if n := len(e.calls("UpdateResource", it.ty.TypeName)) - counts[it]; n != 0 {
+			t.Errorf("%s: %d update(s) sent for an added create-only value", it.ty.TypeName, n)
+		}
+	}
+	t.Logf("%d kinds had an added create-only value refused", len(added))
 	// The delete reaches Cloud Control and the object goes.
 	for _, it := range items {
 		if it.bad || it.ty.NeverDelete {

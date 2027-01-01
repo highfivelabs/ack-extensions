@@ -18,6 +18,7 @@ import (
 
 	ackv1alpha1 "github.com/aws-controllers-k8s/runtime/apis/core/v1alpha1"
 	ackcompare "github.com/aws-controllers-k8s/runtime/pkg/compare"
+	ackcondition "github.com/aws-controllers-k8s/runtime/pkg/condition"
 	ackcfg "github.com/aws-controllers-k8s/runtime/pkg/config"
 	ackerr "github.com/aws-controllers-k8s/runtime/pkg/errors"
 	ackfeaturegate "github.com/aws-controllers-k8s/runtime/pkg/featuregate"
@@ -179,7 +180,7 @@ func (m *manager) model(ctx context.Context, r *resource) (map[string]any, strin
 // observe fills latest from Cloud Control's model: the writable properties
 // into spec (keeping desired's write-only fields, which Cloud Control never
 // returns), the read-only ones into status, and the identifiers.
-func (m *manager) observe(latest *resource, desired *resource, id string, props map[string]any) {
+func (m *manager) observe(latest *resource, desired *resource, id string, props map[string]any, nestedChanged bool) {
 	sets := m.s.Sets()
 	names, _ := cfn.Names(m.s.Properties)
 	if !latest.IsBeingDeleted() {
@@ -200,7 +201,7 @@ func (m *manager) observe(latest *resource, desired *resource, id string, props 
 				}
 			}
 		}
-		m.keepNestedWriteOnly(spec, dspec, props)
+		m.keepNestedWriteOnly(spec, dspec, props, nestedChanged)
 		// The references are the object's, not Cloud Control's.
 		for _, ref := range m.t.References {
 			if v, ok := dspec[ref.RefField]; ok {
@@ -272,7 +273,9 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 		if err != nil {
 			if apiCode(err) == "RequestTokenNotFoundException" {
 				// Expired (Cloud Control keeps requests for a while); read
-				// the resource instead.
+				// the resource instead. How it ended is not known, so send
+				// its write-only values again.
+				latest.restoreDigests()
 				latest.setRequest(request{})
 			} else {
 				return m.onError(latest, err)
@@ -280,6 +283,14 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 		} else {
 			ev := out.ProgressEvent
 			latest.setRequest(toRequest(ev))
+			switch ev.OperationStatus {
+			case cctypes.OperationStatusFailed, cctypes.OperationStatusCancelComplete:
+				// A failed update sent nothing: put the digests back, so that
+				// its write-only values are sent again.
+				latest.restoreDigests()
+			case cctypes.OperationStatusSuccess:
+				latest.dropPreviousDigests()
+			}
 			switch ev.OperationStatus {
 			case cctypes.OperationStatusSuccess:
 				if ev.Operation == cctypes.OperationDelete {
@@ -356,7 +367,26 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 	if out.ResourceDescription != nil && out.ResourceDescription.Identifier != nil {
 		id = *out.ResourceDescription.Identifier
 	}
-	m.observe(latest, r, id, props)
+	// Cloud Control never returns write-only values, so one inside a property
+	// it does return is found changed by its digest.
+	var nestedInput []byte
+	if !latest.IsBeingDeleted() {
+		nestedInput = m.nestedWriteOnlyInput(r)
+	}
+	// latest's, not r's: a request that just failed has put it back.
+	recorded := nestedInput != nil && m.recorded(latest.nestedDigest())
+	nestedChanged := recorded && !digestMatches(latest.nestedDigest(), nestedInput)
+	m.observe(latest, r, id, props, nestedChanged)
+	if nestedInput != nil && !recorded &&
+		reconcilepolicy.Policy(r) == reconcilepolicy.Manage && !ackrt.IsReadOnly(r) {
+		// An adopted object, or one from before these were tracked: record
+		// what it declares and send nothing.
+		latest.setNestedDigest(m.newDigest(nestedInput))
+		if (&descriptor{t: m.t}).IsManaged(r) && string(nestedInput) != "{}" {
+			message, reason := "the write-only values in spec were recorded as the ones AWS has, and were not sent: a change made to one while the controller was being upgraded must be made again", "WriteOnlyValuesRecorded"
+			ackcondition.SetAdvisory(latest, corev1.ConditionTrue, &message, &reason)
+		}
+	}
 
 	// Cloud Control never returns write-only values, so a changed Secret is
 	// found by its digest; leaving the field out of latest makes the delta
@@ -369,12 +399,12 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 		rd := &descriptor{t: m.t}
 		adopting := m.cfg.FeatureGates.IsEnabled(ackfeaturegate.ResourceAdoption) &&
 			!rd.IsManaged(r) && ackrt.NeedAdoption(r)
-		if r.digest() == "" && (adopting || ackrt.IsAdopted(r)) &&
+		if latest.digest() == "" && (adopting || ackrt.IsAdopted(r)) &&
 			reconcilepolicy.Policy(r) == reconcilepolicy.Manage && !ackrt.IsReadOnly(r) {
 			// AWS cannot verify these values. Take the declared values as
 			// the adoption baseline and send only later changes.
 			latest.setDigest(digest)
-		} else if digest != emptyWriteOnlyDigest && digest != r.digest() {
+		} else if digest != emptyWriteOnlyDigest && digest != latest.digest() {
 			spec := latest.spec()
 			names, _ := cfn.Names(m.s.Properties)
 			for _, ptr := range m.s.WriteOnlyProperties {
@@ -411,6 +441,9 @@ func (m *manager) Create(ctx context.Context, res acktypes.AWSResource) (acktype
 	ev := o.ProgressEvent
 	out.setRequest(toRequest(ev))
 	out.setDigest(digest)
+	if input := m.nestedWriteOnlyInput(r); input != nil {
+		out.setNestedDigest(m.newDigest(input))
+	}
 	out.setFixedDigest(m.hiddenFixedDigest(r))
 	out.setIdentifier(aws.ToString(ev.Identifier))
 	out.setMetadata(m.account, m.region, "")
@@ -453,6 +486,12 @@ func (m *manager) Update(ctx context.Context, desiredRes, latestRes acktypes.AWS
 		}
 	}
 	out.setDigest(digest)
+	// The object's spec before the server's tags are laid over it, as ReadOne
+	// has it.
+	if input := m.nestedWriteOnlyInput(desiredRes.(*resource)); input != nil &&
+		(!m.recorded(latest.nestedDigest()) || !digestMatches(latest.nestedDigest(), input)) {
+		out.setNestedDigest(m.newDigest(input))
+	}
 	if len(ops) == 0 {
 		return m.onSuccess(out)
 	}
@@ -463,6 +502,7 @@ func (m *manager) Update(ctx context.Context, desiredRes, latestRes acktypes.AWS
 	})
 	if err != nil {
 		out.setDigest(latest.digest())
+		out.setNestedDigest(latest.nestedDigest())
 		return m.onError(out, err)
 	}
 	ev := o.ProgressEvent
@@ -472,8 +512,10 @@ func (m *manager) Update(ctx context.Context, desiredRes, latestRes acktypes.AWS
 		return m.onSuccess(out)
 	case cctypes.OperationStatusFailed:
 		out.setDigest(latest.digest())
+		out.setNestedDigest(latest.nestedDigest())
 		return m.onError(out, handlerError(ev))
 	}
+	out.setPreviousDigests(latest.digest(), latest.nestedDigest())
 	return out, inProgress(ev)
 }
 

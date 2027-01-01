@@ -21,9 +21,12 @@ import (
 // it, and a handler that omits or reshapes it must not end the object with a
 // terminal error.
 //
+// changed says the write-only values differ from those last sent: AWS's value
+// is then kept in spec, so that the object's is sent.
+//
 // spec is the observed spec being built, desired the object's, props what
 // GetResource returned.
-func (m *manager) keepNestedWriteOnly(spec, desired, props map[string]any) {
+func (m *manager) keepNestedWriteOnly(spec, desired, props map[string]any, changed bool) {
 	nested := map[string][][]string{}
 	for _, ptr := range m.s.WriteOnlyProperties {
 		parts := strings.Split(strings.TrimPrefix(ptr, "/properties/"), "/")
@@ -44,6 +47,9 @@ func (m *manager) keepNestedWriteOnly(spec, desired, props map[string]any) {
 		}
 		if m.s.Sets().CreateOnly.Has(cfn.Pointer(name)) {
 			spec[f] = v
+			continue
+		}
+		if changed {
 			continue
 		}
 		// A copy, so that stripping it leaves the model's and spec's alone.

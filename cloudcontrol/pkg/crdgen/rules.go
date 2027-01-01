@@ -163,6 +163,15 @@ func commonStatus() apiextv1.JSONSchemaProps {
 						Description: "A digest of the write-only values last sent, which Cloud Control never returns, so a changed Secret is noticed.",
 						Type:        "string",
 					},
+					"nestedWriteOnlyDigest": {
+						Description: "A salted digest of the write-only values last sent inside properties Cloud Control does return, so a changed one is noticed.",
+						Type:        "string",
+					},
+					"previousDigests": {
+						Description: "The two digests as they were before an update still in progress, put back if it fails.",
+						Type:        "object",
+						Properties:  map[string]apiextv1.JSONSchemaProps{"writeOnly": str, "nestedWriteOnly": str},
+					},
 				},
 			},
 		},

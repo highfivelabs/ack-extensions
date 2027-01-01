@@ -169,7 +169,7 @@ func TestReferencesInDeltaAndObserve(t *testing.T) {
 	m, _ := refsManager(t, false)
 	desired := assoc(map[string]any{"groupRef": ref("web"), "groupId": "sg-1", "vpcId": "vpc-1"})
 	latest := assoc(map[string]any{"groupId": "sg-1", "vpcId": "vpc-1"})
-	m.observe(latest, desired, "sg-1|vpc-1", map[string]any{"GroupId": "sg-1", "VpcId": "vpc-1", "State": "associated"})
+	m.observe(latest, desired, "sg-1|vpc-1", map[string]any{"GroupId": "sg-1", "VpcId": "vpc-1", "State": "associated"}, false)
 	if _, ok := latest.spec()["groupRef"]; !ok {
 		t.Errorf("observe dropped groupRef: %v", latest.spec())
 	}

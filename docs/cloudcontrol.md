@@ -168,7 +168,8 @@ reconciler does the rest. Nothing in it names a type.
   back with an update.
 - **Update.** An RFC 6902 patch of the top-level properties the spec sets
   that differ: never a read-only property; a create-only difference is an
-  error (`ACK.Terminal`) rather than an op; an object is replaced with the
+  error (`ACK.Terminal`) rather than an op, and so is a create-only value
+  inside an object or list the resource does not have; an object is replaced with the
   desired keys merged over AWS's value, so a nested server default stays;
   an array is replaced whole, never patched by position (the awscc bugs
   #3259, #3302, #3234); a write-only property is sent when its digest
@@ -177,7 +178,19 @@ reconciler does the rest. Nothing in it names a type.
   in a security group's rules, a password in a list of users): the object's
   value of the whole property stands only while AWS shows everything else it
   asks for; otherwise the object is compared with what AWS returned, and the
-  difference is sent (BND-502; `cloudcontrol/pkg/resource/writeonly.go`).
+  difference is sent (BND-502; `cloudcontrol/pkg/resource/writeonly.go`). A
+  change to a write-only value alone shows in
+  `status.cloudControl.nestedWriteOnlyDigest`: a salted PBKDF2 digest of the
+  properties that declare one, as written in spec (a Secret reference stays a
+  reference; its value is in `writeOnlyDigest`). Whoever can read it can read
+  the object, whose spec has the values anyway. It is not a keyed digest,
+  because a key would need a right to create Secrets. An object with none yet
+  records one and sends nothing, as does one whose digest covers other paths
+  than this build reads (a newer schema). Fields named by
+  `ignore-field-drift` are left out (HFL-1954; `nestedwriteonly.go`). The
+  digests are put back if an accepted update then fails
+  (`status.cloudControl.previousDigests`). Reordering such a list counts as a
+  change and sends it once.
 - **Delete.** `DeleteResource`; in progress, the token is recorded and the
   next pass finishes it; `NotFound` is done. `deletion-policy: retain` is
   ACK's runtime's, unchanged.

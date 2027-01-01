@@ -320,6 +320,20 @@ spec:
                     description: 'Cloud Control''s identifier of the resource: the
                       primary identifier''s values joined with |.'
                     type: string
+                  nestedWriteOnlyDigest:
+                    description: A salted digest of the write-only values last sent
+                      inside properties Cloud Control does return, so a changed one
+                      is noticed.
+                    type: string
+                  previousDigests:
+                    description: The two digests as they were before an update still
+                      in progress, put back if it fails.
+                    properties:
+                      nestedWriteOnly:
+                        type: string
+                      writeOnly:
+                        type: string
+                    type: object
                   request:
                     description: 'The last Cloud Control request: its token, operation,
                       status and, when it failed, the handler''s error code and message.'
