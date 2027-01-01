@@ -178,7 +178,11 @@ reconciler does the rest. Nothing in it names a type.
   in a security group's rules, a password in a list of users): the object's
   value of the whole property stands only while AWS shows everything else it
   asks for; otherwise the object is compared with what AWS returned, and the
-  difference is sent (BND-502; `cloudcontrol/pkg/resource/writeonly.go`). A
+  difference is sent (BND-502; `cloudcontrol/pkg/resource/writeonly.go`).
+  When a write-only property or a Secret value changes, a property AWS returns
+  with a write-only value inside is compared as AWS returned it, without that
+  value: a declared one is sent again, over what AWS set, and a create-only
+  value AWS has is not taken for one to add. A
   change to a write-only value alone shows in
   `status.cloudControl.nestedWriteOnlyDigest`: a salted PBKDF2 digest of the
   properties that declare one, as written in spec (a Secret reference stays a

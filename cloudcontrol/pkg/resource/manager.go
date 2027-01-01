@@ -407,10 +407,20 @@ func (m *manager) ReadOne(ctx context.Context, res acktypes.AWSResource) (acktyp
 		} else if digest != emptyWriteOnlyDigest && digest != latest.digest() {
 			spec := latest.spec()
 			names, _ := cfn.Names(m.s.Properties)
+			sets := m.s.Sets()
 			for _, ptr := range m.s.WriteOnlyProperties {
 				name := strings.Split(strings.TrimPrefix(ptr, "/properties/"), "/")[0]
-				if !m.s.Sets().CreateOnly.Has(cfn.Pointer(name)) {
-					delete(spec, names.ToField[name])
+				if sets.CreateOnly.Has(cfn.Pointer(name)) {
+					continue
+				}
+				f := names.ToField[name]
+				delete(spec, f)
+				// A property AWS returns with a write-only value inside keeps
+				// what AWS returned, without that value: what is declared
+				// still differs, and a create-only value AWS has is not taken
+				// for one to add.
+				if v, ok := props[name]; ok && !sets.WriteOnly.Has(cfn.Pointer(name)) {
+					spec[f] = m.s.FromCFN(m.s.Properties[name], withoutNestedWriteOnly(m.s, name, v))
 				}
 			}
 			latest.setSpec(spec)
