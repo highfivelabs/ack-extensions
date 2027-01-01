@@ -4,6 +4,7 @@
 package e2e
 
 import (
+	"cmp"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -31,7 +32,8 @@ import (
 
 // The update half of TestEveryKindOnSchemaFake: every spec property the
 // schema does not mark create-only or read-only gets a second value, made
-// from the CRD alone, and all of one kind's are applied in one patch. A
+// from the CRD alone, changing every value inside it that can change (a
+// list's first element), and all of one kind's are applied in one patch. A
 // value the API server refuses (a server-side dry run) is left out, with its
 // message. What is left out, and the kinds with nothing to update, are listed
 // in cloudcontrol/zz_generated.update-test.md, which the test holds current.
@@ -45,7 +47,7 @@ type change struct {
 	secrets []client.Object
 	skipped map[string]string // field -> why it is not changed
 	unsent  []string          // nested write-only values left as they are
-	cut     []string          // create-only values left out of an added object
+	inside  []string          // "path | why": values left as they are in a changed property
 }
 
 // updater makes second values for one kind.
@@ -88,7 +90,8 @@ func planUpdate(e *env, t *testing.T, root string, ty *registry.Type, u *unstruc
 	writeOnly := lowerSet(sc.WriteOnlyProperties)
 	for _, ptr := range sc.WriteOnlyProperties {
 		top, rest, inside := strings.Cut(strings.TrimPrefix(ptr, "/properties/"), "/")
-		if inside && rest != "" && !writeOnly.Has(strings.ToLower(cfn.Pointer(top))) {
+		// A create-only one is refused, not left unsent.
+		if inside && rest != "" && !writeOnly.Has(strings.ToLower(cfn.Pointer(top))) && !up.createOnly.Covers(strings.ToLower(ptr)) {
 			nested = append(nested, ptr)
 		}
 	}
@@ -122,43 +125,127 @@ func planUpdate(e *env, t *testing.T, root string, ty *registry.Type, u *unstruc
 		if slices.ContainsFunc(sc.CreateOnlyProperties, func(c string) bool { return strings.HasPrefix(c, cfn.Pointer(prop)+"/") }) {
 			why = "every value inside it that could change is create-only"
 		}
-		for up.variant = 0; up.variant < 3; up.variant++ {
-			up.made = nil
-			v, ok := up.second(&node, spec[field], field, ptr)
-			if !ok {
-				break
-			}
+		// refused is why the CRD would not take a key of an object property.
+		refused := map[string]string{}
+		// try dry-runs v, and takes it into the patch if the CRD does.
+		try := func(v any) (bool, error) {
 			// An object added after the create, or another alternative of
 			// one, would bring create-only values the resource was not made
 			// with, and they would be sent (HFL-1954): it is added without.
 			v, cut := up.withoutNewFixed(v, spec[field], field, ptr)
 			if reflect.DeepEqual(jsonRound(v), jsonRound(spec[field])) {
 				why = "its second value differs only in create-only values"
-				continue
+				return false, nil
 			}
 			patch := maps.Clone(ch.spec)
 			patch[field] = v
 			err := e.patchSpec(u, patch, client.DryRunAll)
 			if err == nil {
 				ch.spec, ch.fields[field] = patch, prop
-				ch.secrets = append(ch.secrets, up.made...)
-				ch.cut = append(ch.cut, cut...)
-				why = ""
-				break
+				return true, nil
 			}
 			if !apierrors.IsInvalid(err) {
-				return nil, fmt.Errorf("spec.%s: %w", field, err)
+				return false, fmt.Errorf("spec.%s: %w", field, err)
 			}
 			why = "the CRD refuses the second value: " + causes(err)
 			if len(cut) > 0 {
-				why = "the CRD requires the create-only " + strings.Join(cut, ", ") + ", which the update would send (HFL-1954)"
+				why = "the CRD refuses it once the create-only " + strings.Join(cut, ", ") + " are left out, so adding it would send them (HFL-1954)"
+			}
+			return false, nil
+		}
+		up.made = nil
+		var taken bool
+		for up.variant = 0; up.variant < 3 && !taken; up.variant++ {
+			v, ok := up.second(&node, spec[field], field, ptr)
+			if !ok {
+				continue
+			}
+			var err error
+			if taken, err = try(v); err != nil {
+				return nil, err
 			}
 		}
-		if why != "" {
-			ch.skipped[field] = why
+		// The CRD refuses every value changed at once (alternatives, rules
+		// between values): take the object's keys one at a time.
+		if !taken && node.Type == "object" && len(node.Properties) > 0 {
+			got, _ := runtime.DeepCopyJSONValue(spec[field]).(map[string]any)
+			if got == nil {
+				got, _ = synth(&node, field).(map[string]any)
+			}
+			for _, k := range slices.Sorted(maps.Keys(node.Properties)) {
+				c := node.Properties[k]
+				for up.variant = 0; up.variant < 3; up.variant++ {
+					v, ok := up.second(&c, got[k], field+"."+k, ptr+"/"+strings.ToLower(k))
+					if !ok {
+						continue
+					}
+					next := maps.Clone(got)
+					next[k] = v
+					ok, err := try(next)
+					if err != nil {
+						return nil, err
+					}
+					if ok {
+						got, taken = next, true
+						delete(refused, k)
+						break
+					}
+					refused[k] = why
+				}
+			}
 		}
+		if !taken {
+			ch.skipped[field] = why
+			continue
+		}
+		ch.secrets = append(ch.secrets, up.made...)
+		up.unchanged(ch, &node, spec[field], ch.spec[field], field, ptr, "", refused)
 	}
 	return ch, nil
+}
+
+// unchanged lists the values that may change, inside a property the patch
+// changes, which it leaves as they are.
+func (up *updater) unchanged(ch *change, p *apiextv1.JSONSchemaProps, was, now any, path, ptr, why string, refused map[string]string) {
+	if up.fixed(ptr) || up.nested.Has(ptr) {
+		return
+	}
+	switch {
+	case up.secret[path]:
+	case p.Type == "object" && len(p.Properties) > 0:
+		w, _ := was.(map[string]any)
+		n, _ := now.(map[string]any)
+		for _, k := range slices.Sorted(maps.Keys(p.Properties)) {
+			c := p.Properties[k]
+			up.unchanged(ch, &c, w[k], n[k], path+"."+k, ptr+"/"+strings.ToLower(k), cmp.Or(why, refused[k]), nil)
+		}
+		return
+	case p.Type == "array" && p.Items != nil && p.Items.Schema != nil && p.Items.Schema.Type == "object":
+		w, _ := was.([]any)
+		n, _ := now.([]any)
+		var first, second any
+		if len(w) > 0 {
+			first = w[0]
+		}
+		if len(n) > 0 {
+			second = n[0]
+		}
+		up.unchanged(ch, p.Items.Schema, first, second, path, ptr+"/*", why, nil)
+		return
+	}
+	if !reflect.DeepEqual(jsonRound(was), jsonRound(now)) {
+		return
+	}
+	switch {
+	case why != "":
+	case len(p.Enum) == 1 && was != nil:
+		why = "its schema allows one value"
+	case p.Type == "object" && p.AdditionalProperties == nil && p.XPreserveUnknownFields == nil:
+		why = "the CRD gives it no fields"
+	default:
+		why = "not set beside the others (an alternative, or no second value)"
+	}
+	ch.inside = append(ch.inside, fmt.Sprintf("`spec.%s` | %s", path, strings.ReplaceAll(why, "|", `\|`)))
 }
 
 // withoutNewFixed is v without the create-only values that was did not
@@ -217,9 +304,8 @@ func causes(err error) string {
 	return strings.Join(slices.Compact(out), "; ")
 }
 
-// second is a value for the node other than cur that leaves every create-only
-// and read-only value inside it alone. One leaf of an object or list is
-// changed: that makes the property differ.
+// second is a value for the node other than cur, with every value inside it
+// changed that may be: create-only and read-only ones are left alone.
 func (up *updater) second(p *apiextv1.JSONSchemaProps, cur any, path, ptr string) (any, bool) {
 	if up.fixed(ptr) {
 		return nil, false
@@ -259,29 +345,22 @@ func (up *updater) second(p *apiextv1.JSONSchemaProps, cur any, path, ptr string
 				if v, ok = up.second(a.Schema, nil, path+".changed", ptr+"/*"); !ok {
 					return nil, false
 				}
+			} else if p.XPreserveUnknownFields == nil || !*p.XPreserveUnknownFields {
+				// The API server would prune anything added.
+				return nil, false
 			}
 			out["changed"] = v
 			return out, true
 		}
-		// Required and already set first: they are the least likely to
-		// clash with an alternative.
-		keys := slices.Sorted(maps.Keys(p.Properties))
-		sort.SliceStable(keys, func(i, j int) bool { return out[keys[i]] != nil && out[keys[j]] == nil })
-		skip := up.variant
-		for _, k := range keys {
+		// Adding an object is itself a change.
+		changed := cur == nil
+		for _, k := range slices.Sorted(maps.Keys(p.Properties)) {
 			c := p.Properties[k]
-			v, ok := up.second(&c, out[k], path+"."+k, ptr+"/"+strings.ToLower(k))
-			if !ok {
-				continue
+			if v, ok := up.second(&c, out[k], path+"."+k, ptr+"/"+strings.ToLower(k)); ok {
+				out[k], changed = v, true
 			}
-			if skip > 0 {
-				skip--
-				continue
-			}
-			out[k] = v
-			return out, true
 		}
-		return nil, false
+		return out, changed
 	case "array":
 		if p.Items == nil || p.Items.Schema == nil {
 			return nil, false
@@ -392,9 +471,16 @@ func expected(t *testing.T, ty *registry.Type, spec, before map[string]any, ch *
 	sc := ty.Schema()
 	all, _ := sc.ToCFN(sc.Root(), cfn.Normalise(resolve(spec))).(map[string]any)
 	// A size an autoscaler owns stays as it was.
+	asked, _ := jsonRound(all).(map[string]any)
 	resource.KeepScaledSizes(ty.TypeName, all, before)
 	out := map[string]any{}
-	for _, prop := range ch.fields {
+	for field, prop := range ch.fields {
+		kept := jsonRound(all[prop])
+		if !reflect.DeepEqual(kept, asked[prop]) && reflect.DeepEqual(kept, jsonRound(before[prop])) {
+			ch.skipped[field] = "a scaling policy owns it, so the reconciler keeps it"
+			delete(ch.fields, field)
+			continue
+		}
 		out[prop] = all[prop]
 	}
 	return out
@@ -450,6 +536,13 @@ func sentFixed(ty *registry.Type, body string, before map[string]any) ([]string,
 				w, _ := was.(map[string]any)
 				for k, c := range v {
 					walk(ptr+"/"+k, c, w[k])
+				}
+				// A create-only value the resource had, dropped from a
+				// replaced object, is a change of it too.
+				for k, c := range w {
+					if _, ok := v[k]; !ok && c != nil && sets.CreateOnly.Has(ptr+"/"+k) {
+						out = append(out, "removed create-only "+ptr+"/"+k)
+					}
 				}
 			case []any:
 				w, _ := was.([]any)
@@ -507,7 +600,7 @@ func number(v any) (float64, bool) {
 
 // updateList is the list of what the update step leaves out.
 func updateList(changes map[string]*change) []byte {
-	var none, skipped, unsent, cut []string
+	var none, skipped, unsent, inside []string
 	for _, typeName := range slices.Sorted(maps.Keys(changes)) {
 		ch := changes[typeName]
 		if len(ch.fields) == 0 {
@@ -517,11 +610,11 @@ func updateList(changes map[string]*change) []byte {
 			}
 			none = append(none, fmt.Sprintf("| %s | %s |", typeName, why))
 		}
-		for _, v := range slices.Sorted(slices.Values(ch.unsent)) {
+		for _, v := range slices.Compact(slices.Sorted(slices.Values(ch.unsent))) {
 			unsent = append(unsent, fmt.Sprintf("| %s | `%s` |", typeName, v))
 		}
-		for _, v := range slices.Compact(slices.Sorted(slices.Values(ch.cut))) {
-			cut = append(cut, fmt.Sprintf("| %s | `spec.%s` |", typeName, v))
+		for _, v := range slices.Compact(slices.Sorted(slices.Values(ch.inside))) {
+			inside = append(inside, fmt.Sprintf("| %s | %s |", typeName, v))
 		}
 		for _, f := range slices.Sorted(maps.Keys(ch.skipped)) {
 			skipped = append(skipped, fmt.Sprintf("| %s | `spec.%s` | %s |", typeName, f, strings.ReplaceAll(ch.skipped[f], "|", `\|`)))
@@ -534,14 +627,10 @@ func updateList(changes map[string]*change) []byte {
 	b.WriteString(strings.Join(none, "\n"))
 	b.WriteString("\n\n## Mutable properties left unchanged\n\n| Type | Property | Why |\n| --- | --- | --- |\n")
 	b.WriteString(strings.Join(skipped, "\n"))
+	b.WriteString("\n\n## Values left unchanged inside a changed property\n\n")
+	b.WriteString("| Type | Value | Why |\n| --- | --- | --- |\n")
+	b.WriteString(strings.Join(inside, "\n"))
 	b.WriteString("\n")
-	if len(cut) > 0 {
-		b.WriteString("\n## Create-only values left out of an added object\n\n")
-		b.WriteString("The test adds the object, or switches to its other alternative, without\n")
-		b.WriteString("these. The CRD also accepts the edit with them, and then the update sends\n")
-		b.WriteString("them (HFL-1954).\n\n| Type | Value |\n| --- | --- |\n")
-		b.WriteString(strings.Join(cut, "\n") + "\n")
-	}
 	b.WriteString("\n## Write-only values inside a property AWS returns\n\n")
 	b.WriteString("A change to one of these alone is never sent, and the object still reports\n")
 	b.WriteString("synced (HFL-1954). The test leaves them as they are. A Secret reference is\n")

@@ -32,7 +32,7 @@ import (
 // alone (every required field, the smallest valid value), synced and ready
 // with its identifier in the status, the model Cloud Control received equal
 // to the spec, no update on resyncs of the unchanged object, then a second
-// value of every mutable property sent in exactly one update that carries
+// value of each mutable value it can build sent in exactly one update that carries
 // nothing create-only (schemafake_update_test.go; what is left unchanged is
 // in cloudcontrol/zz_generated.update-test.md), and the delete carried
 // through. No per-type code: a type added to types.yaml is in this
@@ -166,7 +166,7 @@ func TestEveryKindOnSchemaFake(t *testing.T) {
 	}
 
 	// Resyncs (every 5 seconds here) of unchanged objects make no update.
-	time.Sleep(12 * time.Second)
+	time.Sleep(20 * time.Second)
 	for _, it := range items {
 		if it.bad {
 			continue
@@ -212,6 +212,13 @@ func TestEveryKindOnSchemaFake(t *testing.T) {
 		}
 		spec, _, _ := unstructured.NestedMap(cur.Object, "spec")
 		want[it] = expected(t, it.ty, spec, before[it], ch)
+		// A change the API server pruned, or a size the reconciler keeps,
+		// would land without an update.
+		for prop, v := range want[it] {
+			if reflect.DeepEqual(jsonRound(v), jsonRound(before[it][prop])) {
+				t.Errorf("%s: the second value of %s is the one it has", it.ty.TypeName, prop)
+			}
+		}
 	}
 	// The change reaches the fake.
 	waitAll("updated", 3*time.Minute, func(it *item) error {
@@ -239,6 +246,16 @@ func TestEveryKindOnSchemaFake(t *testing.T) {
 	for _, it := range items {
 		if it.bad || want[it] == nil {
 			continue
+		}
+		cur := &unstructured.Unstructured{}
+		cur.SetGroupVersionKind(it.u.GroupVersionKind())
+		if err := e.c.Get(e.ctx, client.ObjectKeyFromObject(it.u), cur); err != nil {
+			t.Fatal(err)
+		}
+		synced, msg := condition(cur, ackv1alpha1.ConditionTypeResourceSynced)
+		ready, _ := condition(cur, ackv1alpha1.ConditionTypeReady)
+		if synced != "True" || ready != "True" {
+			t.Errorf("%s: after the update: synced=%q ready=%q: %s", it.ty.TypeName, synced, ready, msg)
 		}
 		calls := e.calls("UpdateResource", it.ty.TypeName)
 		if len(calls) != 1 {

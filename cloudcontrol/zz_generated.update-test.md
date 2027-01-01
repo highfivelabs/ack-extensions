@@ -159,33 +159,137 @@
 
 | Type | Property | Why |
 | --- | --- | --- |
-| AWS::Batch::ComputeEnvironment | `spec.eksConfiguration` | the CRD requires the create-only eksConfiguration.eksClusterArn, eksConfiguration.kubernetesNamespace, which the update would send (HFL-1954) |
-| AWS::Bedrock::KnowledgeBase | `spec.knowledgeBaseConfiguration` | the CRD requires the create-only knowledgeBaseConfiguration.sqlKnowledgeBaseConfiguration.redshiftConfiguration.queryEngineConfiguration, knowledgeBaseConfiguration.sqlKnowledgeBaseConfiguration.redshiftConfiguration.storageConfigurations, knowledgeBaseConfiguration.sqlKnowledgeBaseConfiguration.type, which the update would send (HFL-1954) |
-| AWS::BillingConductor::CustomLineItem | `spec.billingPeriodRange` | every value inside it that could change is create-only |
-| AWS::BillingConductor::CustomLineItem | `spec.customLineItemChargeDetails` | the CRD requires the create-only customLineItemChargeDetails.type, which the update would send (HFL-1954) |
+| AWS::Batch::ComputeEnvironment | `spec.eksConfiguration` | the CRD refuses it once the create-only eksConfiguration.eksClusterArn, eksConfiguration.kubernetesNamespace are left out, so adding it would send them (HFL-1954) |
+| AWS::Bedrock::KnowledgeBase | `spec.knowledgeBaseConfiguration` | the CRD refuses it once the create-only knowledgeBaseConfiguration.sqlKnowledgeBaseConfiguration.redshiftConfiguration.queryEngineConfiguration, knowledgeBaseConfiguration.sqlKnowledgeBaseConfiguration.redshiftConfiguration.storageConfigurations, knowledgeBaseConfiguration.sqlKnowledgeBaseConfiguration.type are left out, so adding it would send them (HFL-1954) |
+| AWS::BillingConductor::CustomLineItem | `spec.customLineItemChargeDetails` | the CRD refuses it once the create-only customLineItemChargeDetails.type are left out, so adding it would send them (HFL-1954) |
 | AWS::CE::CostCategory | `spec.ruleVersion` | its schema allows no value but the one it has |
 | AWS::Cognito::Terms | `spec.enforcement` | its schema allows no value but the one it has |
 | AWS::Cognito::Terms | `spec.termsSource` | its schema allows no value but the one it has |
-| AWS::EntityResolution::IdMappingWorkflow | `spec.idMappingIncrementalRunConfig` | its schema allows no value but the one it has |
-| AWS::EntityResolution::MatchingWorkflow | `spec.incrementalRunConfig` | its schema allows no value but the one it has |
-| AWS::FSx::FileCache | `spec.lustreConfiguration` | the CRD requires the create-only lustreConfiguration.deploymentType, lustreConfiguration.metadataConfiguration, lustreConfiguration.perUnitStorageThroughput, which the update would send (HFL-1954) |
-| AWS::FSx::Volume | `spec.ontapConfiguration` | the CRD requires the create-only ontapConfiguration.storageVirtualMachineId, which the update would send (HFL-1954) |
-| AWS::FSx::Volume | `spec.openZFSConfiguration` | the CRD requires the create-only openZFSConfiguration.parentVolumeId, which the update would send (HFL-1954) |
+| AWS::EMR::InstanceGroupConfig | `spec.instanceCount` | a scaling policy owns it, so the reconciler keeps it |
+| AWS::FSx::FileCache | `spec.lustreConfiguration` | the CRD refuses it once the create-only lustreConfiguration.deploymentType, lustreConfiguration.metadataConfiguration, lustreConfiguration.perUnitStorageThroughput are left out, so adding it would send them (HFL-1954) |
+| AWS::FSx::Volume | `spec.ontapConfiguration` | the CRD refuses it once the create-only ontapConfiguration.storageVirtualMachineId are left out, so adding it would send them (HFL-1954) |
+| AWS::FSx::Volume | `spec.openZFSConfiguration` | the CRD refuses it once the create-only openZFSConfiguration.parentVolumeId are left out, so adding it would send them (HFL-1954) |
 | AWS::GameLift::ContainerGroupDefinition | `spec.operatingSystem` | its schema allows no value but the one it has |
 | AWS::IoT::CertificateProvider | `spec.accountDefaultForOperations` | its schema allows no value but the one it has |
-| AWS::Kinesis::Channel | `spec.s3DestinationConfiguration` | the CRD requires the create-only s3DestinationConfiguration.storageConfiguration, which the update would send (HFL-1954) |
-| AWS::Kinesis::Channel | `spec.s3TablesDestinationConfiguration` | the CRD requires the create-only s3TablesDestinationConfiguration.deadLetterQueueS3Configuration, s3TablesDestinationConfiguration.s3TablesConfigurationList, which the update would send (HFL-1954) |
+| AWS::IoTFleetWise::SignalCatalog | `spec.nodeCounts` | its schema allows no value but the one it has |
+| AWS::Kinesis::Channel | `spec.s3DestinationConfiguration` | the CRD refuses it once the create-only s3DestinationConfiguration.storageConfiguration are left out, so adding it would send them (HFL-1954) |
+| AWS::Kinesis::Channel | `spec.s3TablesDestinationConfiguration` | the CRD refuses it once the create-only s3TablesDestinationConfiguration.deadLetterQueueS3Configuration, s3TablesDestinationConfiguration.s3TablesConfigurationList are left out, so adding it would send them (HFL-1954) |
 | AWS::Lambda::MicrovmImage | `spec.additionalOsCapabilities` | its schema allows no value but the one it has |
+| AWS::Lightsail::Disk | `spec.location` | its schema allows no value but the one it has |
+| AWS::Lightsail::Instance | `spec.location` | its schema allows no value but the one it has |
+| AWS::Lightsail::Instance | `spec.state` | its schema allows no value but the one it has |
 | AWS::Logs::StorageTierPolicy | `spec.storageTier` | its schema allows no value but the one it has |
-| AWS::MSK::Channel | `spec.icebergDestinationConfiguration` | the CRD requires the create-only icebergDestinationConfiguration.appendOnly, icebergDestinationConfiguration.deadLetterQueueS3, icebergDestinationConfiguration.destinationTableList, icebergDestinationConfiguration.schemaEvolution, icebergDestinationConfiguration.serviceExecutionRoleArn, icebergDestinationConfiguration.tableCreation, which the update would send (HFL-1954) |
-| AWS::MSK::Channel | `spec.s3DestinationConfiguration` | the CRD requires the create-only s3DestinationConfiguration.deadLetterQueueS3, s3DestinationConfiguration.serviceExecutionRoleArn, s3DestinationConfiguration.storage, which the update would send (HFL-1954) |
-| AWS::ODB::CloudVmCluster | `spec.dbNodes` | the CRD requires the create-only dbNodes.dbServerId, which the update would send (HFL-1954) |
-| AWS::OpenSearchServerless::SecurityConfig | `spec.iamIdentityCenterOptions` | the CRD requires the create-only iamIdentityCenterOptions.instanceArn, which the update would send (HFL-1954) |
+| AWS::MSK::Channel | `spec.icebergDestinationConfiguration` | the CRD refuses it once the create-only icebergDestinationConfiguration.appendOnly, icebergDestinationConfiguration.deadLetterQueueS3, icebergDestinationConfiguration.destinationTableList, icebergDestinationConfiguration.schemaEvolution, icebergDestinationConfiguration.serviceExecutionRoleArn, icebergDestinationConfiguration.tableCreation are left out, so adding it would send them (HFL-1954) |
+| AWS::MSK::Channel | `spec.s3DestinationConfiguration` | the CRD refuses it once the create-only s3DestinationConfiguration.deadLetterQueueS3, s3DestinationConfiguration.serviceExecutionRoleArn, s3DestinationConfiguration.storage are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaTailor::PlaybackConfiguration | `spec.hlsConfiguration` | its schema allows no value but the one it has |
+| AWS::ODB::CloudVmCluster | `spec.dbNodes` | the CRD refuses it once the create-only dbNodes.dbServerId are left out, so adding it would send them (HFL-1954) |
+| AWS::OpenSearchServerless::SecurityConfig | `spec.iamIdentityCenterOptions` | the CRD refuses it once the create-only iamIdentityCenterOptions.instanceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::Panorama::Package | `spec.storageLocation` | its schema allows no value but the one it has |
 | AWS::QuickSight::ApprovalPolicy | `spec.actions` | its schema allows no value but the one it has |
 | AWS::QuickSight::DLPSetting | `spec.providerType` | its schema allows no value but the one it has |
+| AWS::SageMaker::ModelCard | `spec.createdBy` | its schema allows no value but the one it has |
+| AWS::SageMaker::ModelCard | `spec.lastModifiedBy` | its schema allows no value but the one it has |
 | AWS::SecurityHub::AggregatorV2 | `spec.regionLinkingMode` | its schema allows no value but the one it has |
-| AWS::SecurityHub::ConnectorV2 | `spec.provider` | the CRD requires the create-only provider.azure.awsConfigConnectorArn, which the update would send (HFL-1954) |
 | AWS::ServiceCatalog::ServiceAction | `spec.definitionType` | its schema allows no value but the one it has |
+| AWS::VpcLattice::Service | `spec.dnsEntry` | its schema allows no value but the one it has |
+| AWS::VpcLattice::ServiceNetworkServiceAssociation | `spec.dnsEntry` | its schema allows no value but the one it has |
+
+## Values left unchanged inside a changed property
+
+| Type | Value | Why |
+| --- | --- | --- |
+| AWS::BedrockAgentCore::Evaluator | `spec.evaluatorConfig.derived.modelConfig.bedrockEvaluatorModelConfig.additionalModelRequestFields` | the CRD refuses it once the create-only evaluatorConfig.derived.baseEvaluatorId are left out, so adding it would send them (HFL-1954) |
+| AWS::BedrockAgentCore::Evaluator | `spec.evaluatorConfig.derived.modelConfig.bedrockEvaluatorModelConfig.inferenceConfig.maxTokens` | the CRD refuses it once the create-only evaluatorConfig.derived.baseEvaluatorId are left out, so adding it would send them (HFL-1954) |
+| AWS::BedrockAgentCore::Evaluator | `spec.evaluatorConfig.derived.modelConfig.bedrockEvaluatorModelConfig.inferenceConfig.stopSequences` | the CRD refuses it once the create-only evaluatorConfig.derived.baseEvaluatorId are left out, so adding it would send them (HFL-1954) |
+| AWS::BedrockAgentCore::Evaluator | `spec.evaluatorConfig.derived.modelConfig.bedrockEvaluatorModelConfig.inferenceConfig.temperature` | the CRD refuses it once the create-only evaluatorConfig.derived.baseEvaluatorId are left out, so adding it would send them (HFL-1954) |
+| AWS::BedrockAgentCore::Evaluator | `spec.evaluatorConfig.derived.modelConfig.bedrockEvaluatorModelConfig.inferenceConfig.topP` | the CRD refuses it once the create-only evaluatorConfig.derived.baseEvaluatorId are left out, so adding it would send them (HFL-1954) |
+| AWS::BedrockAgentCore::Evaluator | `spec.evaluatorConfig.derived.modelConfig.bedrockEvaluatorModelConfig.modelId` | the CRD refuses it once the create-only evaluatorConfig.derived.baseEvaluatorId are left out, so adding it would send them (HFL-1954) |
+| AWS::BedrockAgentCore::Evaluator | `spec.evaluatorConfig.derived.modelConfig.responsesEvaluatorModelConfig.maxOutputTokens` | the CRD refuses it once the create-only evaluatorConfig.derived.baseEvaluatorId are left out, so adding it would send them (HFL-1954) |
+| AWS::BedrockAgentCore::Evaluator | `spec.evaluatorConfig.derived.modelConfig.responsesEvaluatorModelConfig.modelId` | the CRD refuses it once the create-only evaluatorConfig.derived.baseEvaluatorId are left out, so adding it would send them (HFL-1954) |
+| AWS::BedrockAgentCore::Evaluator | `spec.evaluatorConfig.derived.modelConfig.responsesEvaluatorModelConfig.reasoning.effort` | the CRD refuses it once the create-only evaluatorConfig.derived.baseEvaluatorId are left out, so adding it would send them (HFL-1954) |
+| AWS::BedrockAgentCore::Evaluator | `spec.evaluatorConfig.derived.modelConfig.responsesEvaluatorModelConfig.temperature` | the CRD refuses it once the create-only evaluatorConfig.derived.baseEvaluatorId are left out, so adding it would send them (HFL-1954) |
+| AWS::BedrockAgentCore::Evaluator | `spec.evaluatorConfig.derived.modelConfig.responsesEvaluatorModelConfig.topP` | the CRD refuses it once the create-only evaluatorConfig.derived.baseEvaluatorId are left out, so adding it would send them (HFL-1954) |
+| AWS::Chime::ChannelFlow | `spec.processors.configuration.lambda.invocationType` | its schema allows one value |
+| AWS::CloudFront::FieldLevelEncryptionConfig | `spec.contentTypeProfileConfig.contentTypeProfiles.format` | its schema allows one value |
+| AWS::EventsV2::EventSource | `spec.configuration.partnerEventsConfiguration.onFailureConfiguration.arn` | the CRD refuses it once the create-only configuration.partnerEventsConfiguration.partnerEventSourceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::EventsV2::EventSource | `spec.configuration.partnerEventsConfiguration.partnerBusKmsKeyIdentifier` | the CRD refuses it once the create-only configuration.partnerEventsConfiguration.partnerEventSourceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::EventsV2::EventSource | `spec.configuration.partnerEventsConfiguration.pattern` | the CRD refuses it once the create-only configuration.partnerEventsConfiguration.partnerEventSourceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::Glue::MLTransform | `spec.transformParameters.findMatchesParameters.accuracyCostTradeoff` | the CRD refuses it once the create-only transformParameters.findMatchesParameters.primaryKeyColumnName are left out, so adding it would send them (HFL-1954) |
+| AWS::Glue::MLTransform | `spec.transformParameters.findMatchesParameters.enforceProvidedLabels` | the CRD refuses it once the create-only transformParameters.findMatchesParameters.primaryKeyColumnName are left out, so adding it would send them (HFL-1954) |
+| AWS::Glue::MLTransform | `spec.transformParameters.findMatchesParameters.precisionRecallTradeoff` | the CRD refuses it once the create-only transformParameters.findMatchesParameters.primaryKeyColumnName are left out, so adding it would send them (HFL-1954) |
+| AWS::IoTFleetWise::DecoderManifest | `spec.networkInterfaces.obdInterface.dtcRequestIntervalSeconds` | not set beside the others (an alternative, or no second value) |
+| AWS::IoTFleetWise::DecoderManifest | `spec.networkInterfaces.obdInterface.pidRequestIntervalSeconds` | not set beside the others (an alternative, or no second value) |
+| AWS::IoTFleetWise::DecoderManifest | `spec.signalDecoders.obdSignal.bitMaskLength` | not set beside the others (an alternative, or no second value) |
+| AWS::IoTFleetWise::DecoderManifest | `spec.signalDecoders.obdSignal.bitRightShift` | not set beside the others (an alternative, or no second value) |
+| AWS::Lightsail::Instance | `spec.networking.monthlyTransfer` | the CRD gives it no fields |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.primarySourceIndex` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.protocolConfigurations.rist.port` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.protocolConfigurations.rist.recoveryLatencyMilliseconds` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.protocolConfigurations.rtp.forwardErrorCorrection` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.protocolConfigurations.rtp.port` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.protocolConfigurations.srtCaller.decryptionConfiguration.encryptionKey.roleArn` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.protocolConfigurations.srtCaller.decryptionConfiguration.encryptionKey.secretArn` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.protocolConfigurations.srtCaller.minimumLatencyMilliseconds` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.protocolConfigurations.srtCaller.sourceAddress` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.protocolConfigurations.srtCaller.sourcePort` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.protocolConfigurations.srtCaller.streamId` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.protocolConfigurations.srtListener.decryptionConfiguration.encryptionKey.roleArn` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.protocolConfigurations.srtListener.decryptionConfiguration.encryptionKey.secretArn` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.protocolConfigurations.srtListener.minimumLatencyMilliseconds` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.protocolConfigurations.srtListener.port` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.failover.sourcePriorityMode` | the CRD refuses it once the create-only configuration.failover.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.merge.mergeRecoveryWindowMilliseconds` | the CRD refuses it once the create-only configuration.merge.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.merge.protocolConfigurations.rist.port` | the CRD refuses it once the create-only configuration.merge.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.merge.protocolConfigurations.rist.recoveryLatencyMilliseconds` | the CRD refuses it once the create-only configuration.merge.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.merge.protocolConfigurations.rtp.forwardErrorCorrection` | the CRD refuses it once the create-only configuration.merge.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.merge.protocolConfigurations.rtp.port` | the CRD refuses it once the create-only configuration.merge.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocolConfiguration.rist.port` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocolConfiguration.rist.recoveryLatencyMilliseconds` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocolConfiguration.rtp.forwardErrorCorrection` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocolConfiguration.rtp.port` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocolConfiguration.srtCaller.decryptionConfiguration.encryptionKey.roleArn` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocolConfiguration.srtCaller.decryptionConfiguration.encryptionKey.secretArn` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocolConfiguration.srtCaller.minimumLatencyMilliseconds` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocolConfiguration.srtCaller.sourceAddress` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocolConfiguration.srtCaller.sourcePort` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocolConfiguration.srtCaller.streamId` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocolConfiguration.srtListener.decryptionConfiguration.encryptionKey.roleArn` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocolConfiguration.srtListener.decryptionConfiguration.encryptionKey.secretArn` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocolConfiguration.srtListener.minimumLatencyMilliseconds` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocolConfiguration.srtListener.port` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterInput | `spec.configuration.standard.protocol` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.rist.destinationAddress` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.rist.destinationPort` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.rtmpPush.applicationName` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.rtmpPush.destinationAddress` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.rtmpPush.destinationPort` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.rtmpPush.streamName` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.rtmpPush.tlsEncryption.encryptionConfiguration.public` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.rtmpPush.tlsEncryption.encryptionType` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.rtp.destinationAddress` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.rtp.destinationPort` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.rtp.forwardErrorCorrection` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.srtCaller.destinationAddress` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.srtCaller.destinationPort` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.srtCaller.encryptionConfiguration.encryptionKey.roleArn` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.srtCaller.encryptionConfiguration.encryptionKey.secretArn` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.srtCaller.minimumLatencyMilliseconds` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.srtCaller.streamId` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.srtListener.encryptionConfiguration.encryptionKey.roleArn` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.srtListener.encryptionConfiguration.encryptionKey.secretArn` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.srtListener.minimumLatencyMilliseconds` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocolConfiguration.srtListener.port` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::MediaConnect::RouterOutput | `spec.configuration.standard.protocol` | the CRD refuses it once the create-only configuration.standard.networkInterfaceArn are left out, so adding it would send them (HFL-1954) |
+| AWS::PCS::Cluster | `spec.scheduler.type` | its schema allows one value |
+| AWS::QuickSight::ApprovalPolicy | `spec.applicableTo.type` | its schema allows one value |
+| AWS::SCN::DataIntegrationFlow | `spec.target.targetType` | its schema allows one value |
+| AWS::SageMaker::Cluster | `spec.instanceGroups.autoPatchConfig.patchSchedule` | the CRD gives it no fields |
+| AWS::SageMaker::InferenceExperiment | `spec.modelVariants.infrastructureConfig.infrastructureType` | its schema allows one value |
+| AWS::SecurityHub::AutomationRule | `spec.actions.type` | its schema allows one value |
+| AWS::SecurityHub::ConnectorV2 | `spec.provider.azure.azureRegions` | the CRD refuses it once the create-only provider.azure.awsConfigConnectorArn are left out, so adding it would send them (HFL-1954) |
+| AWS::SecurityHub::ConnectorV2 | `spec.provider.azure.scopeConfiguration.scopeType` | the CRD refuses it once the create-only provider.azure.awsConfigConnectorArn are left out, so adding it would send them (HFL-1954) |
+| AWS::SecurityHub::ConnectorV2 | `spec.provider.azure.scopeConfiguration.scopeValues` | the CRD refuses it once the create-only provider.azure.awsConfigConnectorArn are left out, so adding it would send them (HFL-1954) |
+| AWS::SecurityHub::ConnectorV2 | `spec.provider.serviceNow.secretArn` | the CRD refuses it once the create-only provider.serviceNow.instanceName are left out, so adding it would send them (HFL-1954) |
 
 ## Write-only values inside a property AWS returns
 
@@ -223,7 +327,6 @@ not listed: its digest is kept, so a change to it is sent.
 | AWS::EntityResolution::IdMappingWorkflow | `IdMappingTechniques/NormalizationVersion` |
 | AWS::FSx::StorageVirtualMachine | `ActiveDirectoryConfiguration/SelfManagedActiveDirectoryConfiguration/FileSystemAdministratorsGroup` |
 | AWS::FSx::StorageVirtualMachine | `ActiveDirectoryConfiguration/SelfManagedActiveDirectoryConfiguration/Password` |
-| AWS::FSx::Volume | `OntapConfiguration/AggregateConfiguration/ConstituentsPerAggregate` |
 | AWS::FSx::Volume | `OpenZFSConfiguration/Options` |
 | AWS::GlobalAccelerator::CrossAccountAttachment | `Resources/*/Region` |
 | AWS::GlobalAccelerator::EndpointGroup | `EndpointConfigurations/*/AttachmentArn` |
@@ -251,7 +354,6 @@ not listed: its digest is kept, so a change to it is sent.
 | AWS::IoTSiteWise::AssetModel | `AssetModelProperties/*/DataTypeSpec` |
 | AWS::IoTSiteWise::AssetModel | `AssetModelProperties/*/Type/Metric/Variables/*/Value/HierarchyId` |
 | AWS::IoTSiteWise::AssetModel | `AssetModelProperties/*/Type/Metric/Variables/*/Value/PropertyPath/*/Name` |
-| AWS::IoTSiteWise::AssetModel | `AssetModelProperties/*/Type/Transform/Variables/*/Value/HierarchyExternalId` |
 | AWS::IoTSiteWise::AssetModel | `AssetModelProperties/*/Type/Transform/Variables/*/Value/HierarchyExternalId` |
 | AWS::IoTSiteWise::AssetModel | `AssetModelProperties/*/Type/Transform/Variables/*/Value/HierarchyId` |
 | AWS::IoTSiteWise::AssetModel | `AssetModelProperties/*/Type/Transform/Variables/*/Value/HierarchyLogicalId` |
@@ -286,7 +388,6 @@ not listed: its digest is kept, so a change to it is sent.
 | AWS::Synthetics::Canary | `Replicas/*/Tags` |
 | AWS::Synthetics::Canary | `RunConfig/EnvironmentVariables` |
 | AWS::Transfer::WebApp | `EndpointDetails/Vpc/IpAddressType` |
-| AWS::Transfer::WebApp | `EndpointDetails/Vpc/SecurityGroupIds` |
 | AWS::Wisdom::MessageTemplate | `MessageTemplateAttachments/*/S3PresignedUrl` |
 | AWS::WorkSpacesWeb::UserSettings | `BrandingConfiguration/Favicon` |
 | AWS::WorkSpacesWeb::UserSettings | `BrandingConfiguration/Logo` |

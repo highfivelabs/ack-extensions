@@ -4497,8 +4497,9 @@ and Azure repositories get the same dashboard with the same CSV schema.
 
 ## 8. What is left
 
-The schema fake test updates every Cloud Control kind it runs (HFL-1954,
-2027-01-01): 1,245 of 1,393 kinds, the rest having nothing it can change.
+The schema fake test updates the Cloud Control kinds it runs (HFL-1954,
+2027-01-01): 1,245 of 1,393, the rest having nothing it can change. The
+40 kinds moto backs are not in it.
 `cloudcontrol/zz_generated.update-test.md` lists what it leaves unchanged
 and why. Two gaps it found are open: a change to only a write-only value
 inside a property AWS returns is never sent, and the CRD accepts an added
