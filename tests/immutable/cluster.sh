@@ -99,6 +99,18 @@ echo "== cluster"
 kind get clusters | grep -qx "${CLUSTER}" && kind delete cluster --name "${CLUSTER}"
 kind create cluster --name "${CLUSTER}" --image "${NODE_IMAGE}" --kubeconfig "${KUBECONFIG}" --wait 120s
 
+# A live run's VM has the live identity: nothing in the cluster may ask the
+# metadata server for its tokens.
+if [[ "${MATRIX_LIVE:-}" == 1 ]]; then
+  for node in $(kind get nodes --name "${CLUSTER}"); do
+    for chain in FORWARD OUTPUT; do
+      docker exec "${node}" iptables -I "${chain}" -d 169.254.169.254 -p tcp -m multiport --dports 80,443 -j DROP
+    done
+    docker exec "${node}" bash -c 'command -v curl >/dev/null && ! curl -s -o /dev/null -m 5 http://169.254.169.254/' \
+      || { echo "matrix: ${node} still reaches the metadata server" >&2; exit 1; }
+  done
+fi
+
 echo "== fake AWS (${FAKE_AWS_CHOICE})"
 # ".svc", not ".svc.cluster.local": moto reads every bucket name from the path
 # on the latter, and the S3 controller puts it in the host name. Naming the

@@ -11,7 +11,6 @@
 # the AWS SDK exchanges it with AssumeRoleWithWebIdentity. No stored keys.
 # Tokens last an hour; a background loop writes a fresh one every 30
 # minutes, and live_creds_stop ends it (docs/live-runs.md).
-LIVE_AUDIENCE="${LIVE_AUDIENCE:-hfl-ack-live-tests}"
 _live_token_pid=""
 
 live_token() {
@@ -21,6 +20,8 @@ live_token() {
 
 live_creds_start() { # live_creds_start <role ARN> <directory>
   local role="$1" dir="$2"
+  # Each role trusts the audience of its own name.
+  LIVE_AUDIENCE="${LIVE_AUDIENCE:-${role##*/}}"
   [[ "${role}" =~ ^arn:aws:iam::[0-9]{12}:role/ ]] || { echo "live: LIVE_ROLE_ARN '${role}' is not a role ARN" >&2; return 1; }
   # No other credential source may be in the environment.
   unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_PROFILE AWS_ENDPOINT_URL

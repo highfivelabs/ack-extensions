@@ -18,6 +18,9 @@ import time
 import boto3
 
 KUBECONFIG, OUT, ONLY = sys.argv[1], sys.argv[2], sys.argv[3]
+TERMS = [t.strip() for t in ONLY.split(",") if t.strip()]
+if ONLY and not TERMS:
+    sys.exit(f"matrix: ONLY={ONLY!r} names no case")
 SETTLE = int(sys.argv[4])
 POLICY = sys.argv[5] == "1"
 
@@ -293,7 +296,7 @@ CASES = []
 
 def case(label, cls, o, change, want, read, revert=None):
     """change is a spec merge patch; revert puts back the same keys."""
-    if not any(t in f"{o['kind']} {cls} {label}" for t in ONLY.split(",")):
+    if TERMS and not any(t in f"{o['kind']} {cls} {label}" for t in TERMS):
         return
     back = revert or {k: o["spec"].get(k) for k in change}
     listed(o["kind"], change)

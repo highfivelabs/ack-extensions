@@ -43,6 +43,7 @@ mkdir -p "${out}"
 tmp="$(mktemp -d)"
 forward_pid="" moto_pid="" emu_name=""
 account=""
+live_started=0
 
 # The artifact of a public repository: no account ID, no access key ID.
 redact() {
@@ -50,6 +51,13 @@ redact() {
   find "${out}" -type f -exec perl -pi -e "s/${account}/ACCOUNT/g; s/(AKIA|ASIA)[0-9A-Z]{16}/ACCESSKEY/g" {} +
 }
 cleanup() {
+  # A real run that got past its first sweep sweeps again however it ends,
+  # while it still holds its credentials.
+  if [[ "${live_started}" == 1 ]]; then
+    kind delete cluster --name ack-matrix >/dev/null 2>&1 || true
+    timeout 55m go run -tags live ./hack/live/sweep --suite matrix 2>&1 | tee "${out}/sweep.log" \
+      || echo "live: the sweep failed: run hack/live/matrix.sh sweep" >&2
+  fi
   [[ -z "${forward_pid}" ]] || kill "${forward_pid}" 2>/dev/null || true
   [[ -z "${forward_pid}" ]] || wait "${forward_pid}" 2>/dev/null || true
   [[ -z "${moto_pid}" ]] || kill "${moto_pid}" 2>/dev/null || true
@@ -126,6 +134,7 @@ run_id="ackx-$(date -u +%m%d%H%M)-$(od -An -N2 -tx1 /dev/urandom | tr -d ' \n')"
 export LIVE_RUN_ID="${run_id}"
 echo "== live matrix ${run_id}: sweeping what an earlier run left"
 sweep 2>&1 | tee "${out}/presweep.log"
+[[ "${dry}" == 1 ]] || live_started=1
 
 # kind uses a docker network named kind; its gateway is this host.
 docker network inspect kind >/dev/null 2>&1 || docker network create kind >/dev/null
@@ -163,7 +172,7 @@ env -u AWS_ROLE_ARN -u AWS_WEB_IDENTITY_TOKEN_FILE -u AWS_LIVE_ROLE_ARN \
   LOG_LEVEL=info LOGS_DIR="${out}/controllers" RESOURCE_TAGS_JSON="${tags}" SETTLE="${settle}" OUT="${out}/matrix.md" \
   MATRIX_LIVE=1 MATRIX_TARGET="${target}" MATRIX_PREFIX=hfl-live-ack- MATRIX_RUN="${run_id}" MATRIX_DOMAIN="${run_id}.hfl-live.test" \
   MATRIX_BOUNDARY="${boundary}" MATRIX_WAIT="${wait}" MATRIX_BUDGET="${budget}" \
-  tests/immutable/matrix.sh 2>&1 | tee "${out}/matrix.log" || status=$?
+  timeout 100m tests/immutable/matrix.sh 2>&1 | tee "${out}/matrix.log" || status=$?
 
 kill "${forward_pid}" && wait "${forward_pid}" || true
 forward_pid=""
