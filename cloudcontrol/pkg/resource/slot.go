@@ -67,6 +67,6 @@ func (m *manager) ReadTags(ctx context.Context, res acktypes.AWSResource) (ackty
 	if err := json.Unmarshal([]byte(*out.ResourceDescription.Properties), &props); err != nil {
 		return m.onError(latest, fmt.Errorf("properties in Cloud Control's answer are not JSON: %w", err))
 	}
-	m.observe(latest, r, id, props)
+	m.observe(latest, r, id, props, false)
 	return latest, nil
 }

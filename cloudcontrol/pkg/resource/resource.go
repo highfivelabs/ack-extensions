@@ -115,6 +115,45 @@ func (r *resource) setDigest(d string) {
 	r.cc()["writeOnlyDigest"] = d
 }
 
+// nestedDigest is the digest of the write-only values last sent inside
+// properties AWS returns (nestedwriteonly.go).
+func (r *resource) nestedDigest() string {
+	s, _, _ := unstructured.NestedString(r.u.Object, "status", "cloudControl", "nestedWriteOnlyDigest")
+	return s
+}
+
+func (r *resource) setNestedDigest(d string) {
+	if d == "" {
+		delete(r.cc(), "nestedWriteOnlyDigest")
+		return
+	}
+	r.cc()["nestedWriteOnlyDigest"] = d
+}
+
+// previousDigests are the two digests as they were before an update still in
+// progress, put back if it fails.
+func (r *resource) previousDigests() (writeOnly, nested string, ok bool) {
+	p, ok, _ := unstructured.NestedMap(r.u.Object, "status", "cloudControl", "previousDigests")
+	writeOnly, _ = p["writeOnly"].(string)
+	nested, _ = p["nestedWriteOnly"].(string)
+	return writeOnly, nested, ok
+}
+
+func (r *resource) setPreviousDigests(writeOnly, nested string) {
+	r.cc()["previousDigests"] = map[string]any{"writeOnly": writeOnly, "nestedWriteOnly": nested}
+}
+
+func (r *resource) dropPreviousDigests() { delete(r.cc(), "previousDigests") }
+
+// restoreDigests puts the digests back as they were before the update.
+func (r *resource) restoreDigests() {
+	if writeOnly, nested, ok := r.previousDigests(); ok {
+		r.setDigest(writeOnly)
+		r.setNestedDigest(nested)
+		r.dropPreviousDigests()
+	}
+}
+
 // fixedDigest is the digest of the type's HiddenFixed values as the
 // resource was made, or as they were when the object took it on.
 func (r *resource) fixedDigest() string {

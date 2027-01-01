@@ -53,7 +53,7 @@ func TestKeepNestedWriteOnly(t *testing.T) {
 			props["Rules"] = c.observed
 		}
 		spec := map[string]any{}
-		m.keepNestedWriteOnly(spec, map[string]any{"rules": rule(443, true)}, props)
+		m.keepNestedWriteOnly(spec, map[string]any{"rules": rule(443, true)}, props, false)
 		if _, kept := spec["rules"]; kept != c.keep {
 			t.Errorf("%s: kept=%v, want %v", c.name, kept, c.keep)
 		}
@@ -74,7 +74,7 @@ func TestKeepNestedWriteOnlyCreateOnly(t *testing.T) {
 	}
 	m := &manager{t: &registry.Type{}, s: s}
 	spec := map[string]any{}
-	m.keepNestedWriteOnly(spec, map[string]any{"source": map[string]any{"bucket": "a", "secret": "s"}}, map[string]any{})
+	m.keepNestedWriteOnly(spec, map[string]any{"source": map[string]any{"bucket": "a", "secret": "s"}}, map[string]any{}, false)
 	if _, kept := spec["source"]; !kept {
 		t.Error("a create-only property AWS omits must stay the object's")
 	}

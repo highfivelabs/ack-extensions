@@ -46,15 +46,18 @@ type change struct {
 	fields  map[string]string // field -> property, of what the patch changes
 	secrets []client.Object
 	skipped map[string]string // field -> why it is not changed
-	unsent  []string          // nested write-only values left as they are
+	unsent  []string          // nested write-only values left as they are | why
 	inside  []string          // "path | why": values left as they are in a changed property
+	// adds are values that put a create-only value into an object the
+	// resource was made without, by field: the update must refuse them.
+	adds map[string]any
 }
 
 // updater makes second values for one kind.
 type updater struct {
 	readOnly, createOnly cfn.PointerSet
-	// nested is the write-only values inside a property AWS does return.
-	// A change to one alone is not sent (HFL-1954), so none is changed.
+	// nested is the write-only values inside a property AWS does return. The
+	// first update leaves them, and planNested then changes them alone.
 	nested  cfn.PointerSet
 	secret  map[string]bool // dotted field paths that are Secret references
 	name    string
@@ -103,7 +106,7 @@ func planUpdate(e *env, t *testing.T, root string, ty *registry.Type, u *unstruc
 	}
 	spec, _, _ := unstructured.NestedMap(cur.Object, "spec")
 
-	ch := &change{spec: map[string]any{}, fields: map[string]string{}, skipped: map[string]string{}}
+	ch := &change{spec: map[string]any{}, fields: map[string]string{}, skipped: map[string]string{}, adds: map[string]any{}}
 	for _, field := range slices.Sorted(maps.Keys(specSchema.Properties)) {
 		prop := names.ToCFN[field]
 		if prop == "" {
@@ -112,13 +115,6 @@ func planUpdate(e *env, t *testing.T, root string, ty *registry.Type, u *unstruc
 		ptr := strings.ToLower(cfn.Pointer(prop))
 		if up.fixed(ptr) {
 			continue
-		}
-		for _, n := range nested {
-			top, _, _ := strings.Cut(strings.TrimPrefix(n, "/properties/"), "/")
-			fields := strings.Split(strings.ReplaceAll(strings.TrimPrefix(n, "/properties/"), "/properties/", "/"), "/")
-			if top == prop && !up.secret[fieldPath(sc, fields)] {
-				ch.unsent = append(ch.unsent, strings.Join(fields, "/"))
-			}
 		}
 		node := specSchema.Properties[field]
 		why := "its schema allows no value but the one it has"
@@ -132,6 +128,7 @@ func planUpdate(e *env, t *testing.T, root string, ty *registry.Type, u *unstruc
 			// An object added after the create, or another alternative of
 			// one, would bring create-only values the resource was not made
 			// with, and they would be sent (HFL-1954): it is added without.
+			full := v
 			v, cut := up.withoutNewFixed(v, spec[field], field, ptr)
 			if reflect.DeepEqual(jsonRound(v), jsonRound(spec[field])) {
 				why = "its second value differs only in create-only values"
@@ -149,7 +146,12 @@ func planUpdate(e *env, t *testing.T, root string, ty *registry.Type, u *unstruc
 			}
 			why = "the CRD refuses the second value: " + causes(err)
 			if len(cut) > 0 {
-				why = "the CRD refuses it once the create-only " + strings.Join(cut, ", ") + " are left out, so adding it would send them (HFL-1954)"
+				why = "the CRD refuses it once the create-only " + strings.Join(cut, ", ") + " are left out"
+				whole := maps.Clone(ch.spec)
+				whole[field] = full
+				if _, have := ch.adds[field]; !have && e.patchSpec(u, whole, client.DryRunAll) == nil {
+					ch.adds[field] = full
+				}
 			}
 			return false, nil
 		}
@@ -201,7 +203,141 @@ func planUpdate(e *env, t *testing.T, root string, ty *registry.Type, u *unstruc
 		ch.secrets = append(ch.secrets, up.made...)
 		up.unchanged(ch, &node, spec[field], ch.spec[field], field, ptr, "", refused)
 	}
+	// What is refused only for its create-only values is tested by adding it
+	// (adds), so it is not left out.
+	tested := func(field, why string) bool {
+		_, ok := ch.adds[field]
+		return ok && strings.HasPrefix(why, "the CRD refuses it once the create-only ")
+	}
+	maps.DeleteFunc(ch.skipped, tested)
+	ch.inside = slices.DeleteFunc(ch.inside, func(row string) bool {
+		path, why, _ := strings.Cut(row, " | ")
+		field, _, _ := strings.Cut(strings.TrimPrefix(path, "`spec."), ".")
+		return tested(strings.TrimSuffix(field, "`"), why)
+	})
 	return ch, nil
+}
+
+// planNested builds the patch that changes only the write-only values inside
+// properties AWS returns, on the object as it is now. Those it cannot change
+// are listed in ch.unsent.
+func planNested(e *env, t *testing.T, root string, ty *registry.Type, u *unstructured.Unstructured, ch *change) (map[string]any, []string, error) {
+	t.Helper()
+	sc := ty.Schema()
+	secrets := map[string]bool{}
+	for _, p := range ty.SecretPaths() {
+		secrets[strings.Join(p, "/")] = true
+	}
+	writeOnly, createOnly := lowerSet(sc.WriteOnlyProperties), lowerSet(sc.CreateOnlyProperties)
+	var paths [][]string
+	for _, ptr := range sc.WriteOnlyProperties {
+		path := strings.Split(strings.ReplaceAll(strings.TrimPrefix(ptr, "/properties/"), "/properties/", "/"), "/")
+		if len(path) > 1 && !writeOnly.Has(strings.ToLower(cfn.Pointer(path[0]))) && !createOnly.Covers(strings.ToLower(ptr)) && !secrets[strings.Join(path, "/")] {
+			paths = append(paths, path)
+		}
+	}
+	if len(paths) == 0 {
+		return nil, nil, nil
+	}
+	b, err := os.ReadFile(filepath.Join(root, "cloudcontrol", "config", ty.CRDFile()))
+	if err != nil {
+		return nil, nil, err
+	}
+	var crd apiextv1.CustomResourceDefinition
+	if err := yaml.Unmarshal(b, &crd); err != nil {
+		return nil, nil, err
+	}
+	specSchema := crd.Spec.Versions[0].Schema.OpenAPIV3Schema.Properties["spec"]
+	cur := &unstructured.Unstructured{}
+	cur.SetGroupVersionKind(u.GroupVersionKind())
+	if err := e.c.Get(e.ctx, client.ObjectKeyFromObject(u), cur); err != nil {
+		return nil, nil, err
+	}
+	spec, _, _ := unstructured.NestedMap(cur.Object, "spec")
+	names, err := cfn.Names(sc.Properties)
+	if err != nil {
+		return nil, nil, err
+	}
+	up := &updater{readOnly: lowerSet(sc.ReadOnlyProperties), createOnly: createOnly, secret: map[string]bool{}, name: u.GetName()}
+	patch, props := map[string]any{}, []string{}
+	for _, path := range paths {
+		field := names.ToField[path[0]]
+		node := specSchema.Properties[field]
+		base := patch[field]
+		if base == nil {
+			base = runtime.DeepCopyJSONValue(spec[field])
+		}
+		why := "the object does not set what holds it"
+		for up.variant = 0; up.variant < 3; up.variant++ {
+			v, ok := up.setAt(&node, runtime.DeepCopyJSONValue(base), path[1:], field, strings.ToLower(cfn.Pointer(path[0])))
+			if !ok {
+				continue
+			}
+			next := maps.Clone(patch)
+			next[field] = v
+			err := e.patchSpec(u, next, client.DryRunAll)
+			if err == nil {
+				patch, why = next, ""
+				props = append(props, path[0])
+				break
+			}
+			if !apierrors.IsInvalid(err) {
+				return nil, nil, err
+			}
+			why = "the CRD refuses the second value: " + causes(err)
+		}
+		if why != "" {
+			ch.unsent = append(ch.unsent, fmt.Sprintf("`%s` | %s", strings.Join(path, "/"), strings.ReplaceAll(why, "|", `\|`)))
+		}
+	}
+	return patch, slices.Compact(slices.Sorted(slices.Values(props))), nil
+}
+
+// setAt is v with another value at path (property names, "*" the first
+// element of a list), if there is something there to hold it.
+func (up *updater) setAt(p *apiextv1.JSONSchemaProps, v any, path []string, at, ptr string) (any, bool) {
+	if path[0] == "*" {
+		list, _ := v.([]any)
+		if len(list) == 0 || p.Items == nil || p.Items.Schema == nil {
+			return nil, false
+		}
+		if len(path) == 1 {
+			second, ok := up.second(p.Items.Schema, list[0], at, ptr+"/*")
+			if !ok {
+				return nil, false
+			}
+			list[0] = second
+			return list, true
+		}
+		e, ok := up.setAt(p.Items.Schema, list[0], path[1:], at, ptr+"/*")
+		if !ok {
+			return nil, false
+		}
+		list[0] = e
+		return list, true
+	}
+	obj, _ := v.(map[string]any)
+	if obj == nil {
+		return nil, false
+	}
+	for name, c := range p.Properties {
+		if !strings.EqualFold(name, path[0]) {
+			continue
+		}
+		var next any
+		var ok bool
+		if len(path) == 1 {
+			next, ok = up.second(&c, obj[name], at+"."+name, ptr+"/"+strings.ToLower(name))
+		} else {
+			next, ok = up.setAt(&c, obj[name], path[1:], at+"."+name, ptr+"/"+strings.ToLower(name))
+		}
+		if !ok || reflect.DeepEqual(jsonRound(next), jsonRound(obj[name])) {
+			return nil, false
+		}
+		obj[name] = next
+		return obj, true
+	}
+	return nil, false
 }
 
 // unchanged lists the values that may change, inside a property the patch
@@ -486,6 +622,16 @@ func expected(t *testing.T, ty *registry.Type, spec, before map[string]any, ch *
 	return out
 }
 
+// fieldsOf are the spec fields of these properties, as change.fields has them.
+func fieldsOf(ty *registry.Type, props []string) map[string]string {
+	names, _ := cfn.Names(ty.Schema().Properties)
+	out := map[string]string{}
+	for _, p := range props {
+		out[names.ToField[p]] = p
+	}
+	return out
+}
+
 // landed is nil once the fake holds every changed property. The tag property
 // also holds the managed tags, so each of the spec's is looked for in it.
 func landed(ty *registry.Type, model, want map[string]any) error {
@@ -611,7 +757,7 @@ func updateList(changes map[string]*change) []byte {
 			none = append(none, fmt.Sprintf("| %s | %s |", typeName, why))
 		}
 		for _, v := range slices.Compact(slices.Sorted(slices.Values(ch.unsent))) {
-			unsent = append(unsent, fmt.Sprintf("| %s | `%s` |", typeName, v))
+			unsent = append(unsent, fmt.Sprintf("| %s | %s |", typeName, v))
 		}
 		for _, v := range slices.Compact(slices.Sorted(slices.Values(ch.inside))) {
 			inside = append(inside, fmt.Sprintf("| %s | %s |", typeName, v))
@@ -632,10 +778,9 @@ func updateList(changes map[string]*change) []byte {
 	b.WriteString(strings.Join(inside, "\n"))
 	b.WriteString("\n")
 	b.WriteString("\n## Write-only values inside a property AWS returns\n\n")
-	b.WriteString("A change to one of these alone is never sent, and the object still reports\n")
-	b.WriteString("synced (HFL-1954). The test leaves them as they are. A Secret reference is\n")
-	b.WriteString("not listed: its digest is kept, so a change to it is sent.\n\n")
-	b.WriteString("| Type | Value |\n| --- | --- |\n")
+	b.WriteString("The test changes each of these alone and checks that it is sent. Those it\n")
+	b.WriteString("could not change are listed. A Secret reference is not: it has its own digest.\n\n")
+	b.WriteString("| Type | Value | Why |\n| --- | --- | --- |\n")
 	b.WriteString(strings.Join(unsent, "\n"))
 	b.WriteString("\n")
 	return []byte(b.String())

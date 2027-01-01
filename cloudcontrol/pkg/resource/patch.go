@@ -88,6 +88,9 @@ func Patch(s *cfn.Schema, desired, observed map[string]any, writeOnlyChanged boo
 			}
 			return nil, &CreateOnlyChange{Property: k, Desired: dv, Current: ov}
 		}
+		if c := addedCreateOnly(s, k, dv, ov); c != nil {
+			return nil, c
+		}
 		if !present {
 			ops = append(ops, Op{Op: "add", Path: "/" + k, Value: dv})
 			continue
@@ -98,6 +101,50 @@ func Patch(s *cfn.Schema, desired, observed map[string]any, writeOnlyChanged boo
 		ops = withAlwaysSent(s, desired, ops)
 	}
 	return ops, nil
+}
+
+// addedCreateOnly is a create-only value inside an object or list the resource
+// does not have: sending the property would add it after the create, which
+// Cloud Control cannot do. A new element of a list it does have may bring its
+// own.
+func addedCreateOnly(s *cfn.Schema, name string, desired, observed any) *CreateOnlyChange {
+	sets := s.Sets()
+	for _, ptr := range s.CreateOnlyProperties {
+		path := strings.Split(strings.ReplaceAll(strings.TrimPrefix(ptr, "/properties/"), "/properties/", "/"), "/")
+		if len(path) < 2 || path[0] != name || sets.WriteOnly.Covers(ptr) {
+			continue
+		}
+		if v, ok := added(desired, observed, path[1:], observed == nil); ok {
+			return &CreateOnlyChange{Property: strings.Join(path, "/"), Desired: v}
+		}
+	}
+	return nil
+}
+
+// added is desired's value at path, when something on the way there is missing
+// from observed.
+func added(desired, observed any, path []string, missing bool) (any, bool) {
+	if len(path) == 0 {
+		return desired, missing && desired != nil
+	}
+	if path[0] == "*" {
+		list, _ := desired.([]any)
+		if have, _ := observed.([]any); len(have) > 0 || !missing {
+			return nil, false
+		}
+		for _, e := range list {
+			if v, ok := added(e, nil, path[1:], true); ok {
+				return v, true
+			}
+		}
+		return nil, false
+	}
+	d, _ := desired.(map[string]any)
+	o, _ := observed.(map[string]any)
+	if d[path[0]] == nil {
+		return nil, false
+	}
+	return added(d[path[0]], o[path[0]], path[1:], missing || (len(path) > 1 && o[path[0]] == nil))
 }
 
 // alwaysSent are write-only properties whose absence from an update means

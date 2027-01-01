@@ -35,6 +35,12 @@ import (
 // moduleDir is a Go module's directory in the module cache.
 func moduleDir(t *testing.T, module string) string {
 	t.Helper()
+	// go list names no directory for a module that is not in the cache yet, and
+	// reports no error.
+	download := exec.CommandContext(t.Context(), "go", "mod", "download", module)
+	if out, err := download.CombinedOutput(); err != nil {
+		t.Fatalf("go mod download %s: %v\n%s", module, err, out)
+	}
 	out, err := exec.Command("go", "list", "-m", "-f", "{{.Dir}}", module).Output()
 	if err != nil {
 		t.Fatalf("go list -m %s: %v", module, err)

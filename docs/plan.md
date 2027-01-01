@@ -4501,9 +4501,11 @@ The schema fake test updates the Cloud Control kinds it runs (HFL-1954,
 2027-01-01): 1,245 of 1,393, the rest having nothing it can change. The
 40 kinds moto backs are not in it.
 `cloudcontrol/zz_generated.update-test.md` lists what it leaves unchanged
-and why. Two gaps it found are open: a change to only a write-only value
-inside a property AWS returns is never sent, and the CRD accepts an added
-object that carries create-only values, which the update then sends.
+and why. Both gaps it found are closed (HFL-1954, 2027-01-01). A changed
+write-only value inside a property AWS returns is noticed by a salted digest
+(`status.cloudControl.nestedWriteOnlyDigest`) and sent; an upgrade records it
+and sends nothing. A create-only value in an added object is refused on the
+object. Proven on the schema fake only.
 
 Moving a resource between clusters (HFL-1035, [slot moves](slot-moves.md)).
 The six hand-written singletons read on a new object under `adopt` and
