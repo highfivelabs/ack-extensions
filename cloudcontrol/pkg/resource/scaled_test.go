@@ -113,7 +113,7 @@ func TestScaledTaskGroupsByName(t *testing.T) {
 		"named by AWS":  {[]any{group(nil, 2)}, []any{group("Task - 1", 5)}, []int{5}},
 	} {
 		desired, observed := model(c.want...), model(c.have...)
-		keepScaledSizes("AWS::EMR::Cluster", desired, observed)
+		KeepScaledSizes("AWS::EMR::Cluster", desired, observed)
 		if name == "another order" && !reflect.DeepEqual(desired, observed) {
 			t.Errorf("%s: still differs: %v, AWS %v", name, desired, observed)
 		}
@@ -146,7 +146,7 @@ func TestScaledSizeOfAGroupOfItsOwn(t *testing.T) {
 		if c.have != nil {
 			observed["AutoScalingPolicy"] = c.have
 		}
-		keepScaledSizes("AWS::EMR::InstanceGroupConfig", desired, observed)
+		KeepScaledSizes("AWS::EMR::InstanceGroupConfig", desired, observed)
 		if desired["InstanceCount"] != c.size {
 			t.Errorf("%s: size %v, want %d", name, desired["InstanceCount"], c.size)
 		}

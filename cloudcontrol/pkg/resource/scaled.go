@@ -28,7 +28,9 @@ func keepSizes(desired, observed map[string]any) {
 	}
 }
 
-func keepScaledSizes(typeName string, desired, observed map[string]any) {
+// KeepScaledSizes applies the type's rule, if it has one; the update test
+// expects the same sizes the reconciler keeps.
+func KeepScaledSizes(typeName string, desired, observed map[string]any) {
 	if f := scaledSizes[typeName]; f != nil {
 		f(desired, observed)
 	}

@@ -4497,6 +4497,13 @@ and Azure repositories get the same dashboard with the same CSV schema.
 
 ## 8. What is left
 
+The schema fake test updates every Cloud Control kind it runs (HFL-1954,
+2027-01-01): 1,245 of 1,393 kinds, the rest having nothing it can change.
+`cloudcontrol/zz_generated.update-test.md` lists what it leaves unchanged
+and why. Two gaps it found are open: a change to only a write-only value
+inside a property AWS returns is never sent, and the CRD accepts an added
+object that carries create-only values, which the update then sends.
+
 Moving a resource between clusters (HFL-1035, [slot moves](slot-moves.md)).
 The six hand-written singletons read on a new object under `adopt` and
 `observe` (HFL-1103, PR #177). SSH public keys can adopt by their key

@@ -5,7 +5,7 @@ moto has the service; the third is sampled over time.
 
 | Level | Where | What it proves | Marked |
 | --- | --- | --- | --- |
-| Schema fake | `task check`, every Cloud Control kind moto lacks (`TestEveryKindOnSchemaFake`) | the CRD is served and accepts an example built from it; the spec reaches Cloud Control as the type's model (names, nesting, Secret references); Cloud Control's own rules (required, read-only, create-only, write-only, asynchronous requests); the identifier and read-only values land in the status; no update on a resync; the delete ends | "unproven on fake" in the coverage data, with the reason |
+| Schema fake | `task check`, every Cloud Control kind moto lacks (`TestEveryKindOnSchemaFake`) | the CRD is served and accepts an example built from it; the spec reaches Cloud Control as the type's model (names, nesting, Secret references); Cloud Control's own rules (required, read-only, create-only, write-only, asynchronous requests); the identifier and read-only values land in the status; no update on a resync; one update carries a second value of every mutable property to Cloud Control, with nothing create-only or read-only in it (what is left unchanged: `cloudcontrol/zz_generated.update-test.md`); the delete ends | "unproven on fake" in the coverage data, with the reason |
 | moto | `task check`, a backend in `cloudcontrol/test/fake` and a test in `cloudcontrol/test/e2e` (Cloud Control kinds), or `tests/e2e` (ACK-generated kinds) | the above, and what the service does in moto: values it validates, state it keeps, drift made through the service's own API put back | proven on fake (no note) |
 | Live | the sandbox account only, sampled (below) | the real service: defaults, validation, eventual consistency, what moto gets wrong | a row in `docs/live-runs.md`'s ledger |
 
@@ -56,12 +56,12 @@ the example fits our kind, not what the service does with its values.
   `.github/workflows/live-aws.yml` is the one that does so, for the mutation
   matrix (`docs/live-runs.md`). Never from a laptop, never with a laptop AWS
   profile or stored keys.
-- **What:** sampled over time, not every kind on every change. Free kinds
-  first (configuration objects: filters, rules, policies, settings), then
-  cheap ones; anything billed hourly (transit gateways, endpoints, firewalls)
-  only with a reason and its teardown checked. One ledger row per kind per
-  run in `docs/live-runs.md`; a kind is "untested on real AWS" until it has
-  one.
+- **What:** sampled over time, not every kind on every change, and only
+  kinds that are free and quick to create (configuration objects: filters,
+  rules, policies, settings). Nothing that costs money, even a little
+  (decided by Brandon, 2027-01-01); a kind that does is tested on the fakes.
+  One ledger row per kind per run in `docs/live-runs.md`; a kind is
+  "untested on real AWS" until it has one.
 - **Identity and scope (BND-502):** `hfl-ack-live-tests` (`tf-infra`
   `terragrunt/global/aws/live-tests/ack-extensions`) is scoped to `us-east-2`
   and the services under test (EC2 networking, Route 53, IAM, KMS, S3, RDS,
