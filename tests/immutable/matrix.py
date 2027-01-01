@@ -293,7 +293,7 @@ CASES = []
 
 def case(label, cls, o, change, want, read, revert=None):
     """change is a spec merge patch; revert puts back the same keys."""
-    if ONLY not in f"{o['kind']} {cls} {label}":
+    if not any(t in f"{o['kind']} {cls} {label}" for t in ONLY.split(",")):
         return
     back = revert or {k: o["spec"].get(k) for k in change}
     listed(o["kind"], change)

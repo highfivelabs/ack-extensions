@@ -21,7 +21,7 @@
 # the cases make through MATRIX_* (matrix.py).
 #
 # Needs what tests/immutable/run.sh needs. KEEP=1 leaves the cluster up,
-# ONLY=<substring> runs matching cases, OUT=<file> also writes the table.
+# ONLY=<text>[,<text>] runs matching cases, OUT=<file> also writes the table.
 set -o errexit -o nounset -o pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
