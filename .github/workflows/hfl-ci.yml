@@ -39,5 +39,5 @@ jobs:
       sibling-ref: ""
       licenses-packages: "./services/iam/cmd/controller ./services/rds/cmd/controller ./cmd/operator"
       govulncheck-packages: "./services/iam/cmd/controller ./services/rds/cmd/controller ./cmd/operator"
-      test-shards: 1
+      test-shards: 3
       trust-offload-status: false
