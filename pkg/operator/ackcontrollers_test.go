@@ -37,7 +37,7 @@ func moduleDir(t *testing.T, module string) string {
 	t.Helper()
 	// go list names no directory for a module that is not in the cache yet, and
 	// reports no error.
-	download := exec.Command("go", "mod", "download", module)
+	download := exec.CommandContext(t.Context(), "go", "mod", "download", module)
 	if out, err := download.CombinedOutput(); err != nil {
 		t.Fatalf("go mod download %s: %v\n%s", module, err, out)
 	}
